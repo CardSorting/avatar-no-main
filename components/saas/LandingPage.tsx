@@ -242,62 +242,35 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </div>
 
       {/* Header */}
-      <header className="border-b border-slate-900 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 transition-all">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          <Link href="/" aria-label="Go to homepage" className="flex items-center gap-3 shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-slate-900 border border-[#00e59b]/35 flex items-center justify-center shadow-lg shadow-emerald-950/20 hover:border-[#00e59b] transition-all">
-              <svg viewBox="0 0 24 24" className="w-6 h-6 fill-[#00e59b]">
+      <header className="border-b border-slate-800 bg-slate-950/95 backdrop-blur-sm sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-slate-900 border border-[#00e59b]/30 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-[#00e59b]">
                 <path d="M19.3 2.5h-5.2l-.4.4-2.8 5.3H7.3v3.6h5.8l-5.3 10v1.7h5.2l.4-.4 2.8-5.3h3.6v-3.6h-5.8l5.3-10V2.5z"/>
               </svg>
             </div>
-            <span className="font-display font-bold text-2xl tracking-tight text-white flex items-center gap-0.5">
-              galx<span className="text-[#00e59b] font-black">/</span>art
-              <span className="text-[10px] font-mono leading-none bg-slate-900 border border-slate-800 text-[#00e59b] px-2 py-0.5 rounded ml-1.5 uppercase font-extrabold tracking-widest">SHOWROOM</span>
-            </span>
+            <span className="font-bold text-xl tracking-tight text-white">galx<span className="text-[#00e59b]">/</span>art</span>
           </Link>
 
-          {/* Search bar in header (centered, desktop only) */}
-          <div className="hidden md:flex items-center relative flex-1 max-w-md mx-4">
-            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
-              <Search className="w-3.5 h-3.5" />
-            </span>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search prompt, artist or tag..."
-              className="w-full bg-slate-900 border border-slate-800 rounded-full py-2 pl-10 pr-4 text-xs font-semibold text-slate-200 focus:border-[#00e59b] focus:ring-1 focus:ring-[#00e59b] outline-none transition"
-            />
-            {searchQuery && (
-              <button 
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200 text-xs font-bold font-mono"
-              >
-                ✕
-              </button>
-            )}
-          </div>
+          <nav className="hidden md:flex items-center gap-8">
+            <Link href="/gallery" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Gallery</Link>
+            <Link href="/explore" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Discover</Link>
+            <Link href="/onboarding" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Create</Link>
+          </nav>
 
-          <div className="flex items-center gap-6 shrink-0">
-            <nav className="hidden lg:flex items-center gap-6 text-xs font-bold tracking-widest uppercase text-slate-400">
-              <Link href="/gallery" className="hover:text-white transition-colors flex items-center gap-1.5"><Compass className="w-3.5 h-3.5" /> Gallery</Link>
-              <Link href="/explore" className="hover:text-white transition-colors flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> Explore</Link>
-              <Link href="/onboarding" className="hover:text-white transition-colors flex items-center gap-1.5"><HelpCircle className="w-3.5 h-3.5" /> FAQ</Link>
-            </nav>
-
-            <div className="h-4 w-px bg-slate-900 hidden lg:block" />
-
+          <div className="flex items-center gap-3">
             <button 
               onClick={onQuickAccess}
-              className="text-xs font-extrabold font-mono text-slate-350 hover:text-white tracking-wide uppercase transition px-2 py-2 cursor-pointer"
+              className="text-sm font-medium text-slate-400 hover:text-white transition-colors px-3 py-1.5"
             >
               Log In
             </button>
             <button 
               onClick={() => onStartOnboarding('free', 'forge')}
-              className="da-btn-green text-xs uppercase tracking-wider px-5 py-2.5 rounded-full shadow-lg shadow-emerald-950/45 transition hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer"
+              className="bg-[#05cc47] hover:bg-[#00e59b] text-black text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
             >
-              <Plus className="w-3.5 h-3.5 stroke-[3px] text-black" /> Submit
+              Sign Up
             </button>
           </div>
         </div>
@@ -823,9 +796,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
           <p>© 2026 galx.ai • Immersive Creative Networks. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="/onboarding" className="hover:text-[#00e59b] transition cursor-pointer">Terms of Service</Link>
-            <Link href="/onboarding" className="hover:text-[#00e59b] transition cursor-pointer">Privacy Policy</Link>
-            <Link href="/onboarding" className="hover:text-[#00e59b] transition cursor-pointer">Cookies Policy</Link>
+            <Link href="/onboarding" className="hover:text-[#00e59b] transition cursor-pointer">Help & FAQ</Link>
+            <Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Gallery</Link>
+            <Link href="/explore" className="hover:text-[#00e59b] transition cursor-pointer">Discover</Link>
           </div>
         </div>
       </footer>

@@ -1,19 +1,22 @@
-# INTEGRITY AUDIT: Exploration Feed Grid Page
+# INTEGRITY AUDIT: Navigation Overhaul
 
-## [TRIAD PROBES]
+## TRIAD PROBES
 
 ### 1. THE ARCHITECT (Boundary Probe)
-- **Vulnerability**: The existing `CommunityFeedPage.tsx` is a monolithic 500+ line component mixing UI state, filtering logic, and presentation. Creating a new grid exploration feed could duplicate this logic.
-- **Proof**: The existing `GalleryGrid.tsx` already provides a reusable grid pattern (`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4`) that delegates to `AvatarCard.tsx` for each item. This abstraction proves a clean separation exists between layout (GalleryGrid) and item rendering (AvatarCard). New exploration grid should follow this same pattern — grid layout component + card item, not a monolithic page.
+- **Vulnerability**: Current nav mixes public routes (`/gallery`, `/explore`, `/onboarding`) with dashboard routes (`/dashboard/forge`, `/dashboard/library`). Footer legal links all point to `/onboarding` which is wrong. The header uses cryptic icons (Compass, Users, HelpCircle) instead of standard labels.
+- **Proof**: LandingPage header: Gallery (Compass icon), Explore (Users icon —wrong!), FAQ (HelpCircle icon). Footer: 3 legal links all → `/onboarding`. Pages (`components/saas/LandingPage.tsx` lines ~147-154, ~560+)
 
 ### 2. THE CRITIC (Assumption Probe)
-- **Weak Point**: Assuming the user wants a *separate new component* rather than a refactor of the existing `CommunityFeedPage.tsx` grid section. The existing feed already has `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6` — the user may want a simpler grid-focused variant.
-- **Hardening**: Create a standalone `ExplorationFeedGrid.tsx` component that focuses purely on grid array rendering of feed items, with minimal filtering (search/tabs only). This can be consumed by or replace the card-grid section of CommunityFeedPage. No business logic — only presentational grid array mapping.
+- **Weak Point**: Assuming users understand "Explore" vs "Gallery" distinction. Industry standard (DeviantArt, ArtStation, Behance) uses: Browse/Gallery, Discover/Explore, Create/Submit, About/FAQ
+- **Hardening**: Replace nav labels with familiar patterns: Gallery, Discover, Create, About. Move FAQ to footer. Move Log In to right side as secondary button.
 
 ### 3. THE SRE (Atomic Probe)
-- **Failure Path**: If the component fails mid-render (e.g., image load errors or broken data), the entire feed grid becomes blank or throws.
-- **Resilience**: Each grid item must have error boundaries — `onError` fallback on images, per-item try-catch via React error boundary wrapper. If grid data is empty, render an empty state (pattern exists in `GalleryGrid.tsx`).
+- **Failure Path**: If a user clicks "Terms of Service" and hits onboarding instead of a legal page, trust is broken.
+- **Resilience**: Create real legal pages at `/legal/privacy`, `/legal/terms` OR if not possible, remove the misleading links entirely. Minimum: ensure they go somewhere meaningful.
 
-## [FINAL RESOLUTION]
-- **Synthesis**: Create `ExplorationFeedGrid.tsx` — a pure UI component using `CommunityPost[]` array data → CSS grid mapping. Grid props: `posts`, `onLikePost`, `onAddComment`, `onRemixPrompt`. Separate from the sidebar/filters/hero of CommunityFeedPage. Reuses `CommunityPost` interface from existing types. Clean, simple, composable.
-- **MANTRA**: Grid array pattern — map data → grid cells. No business logic, no side effects. Pure UI layer.
+## ACTION PLAN
+1. Redesign LandingPage header: clear labels, no cryptic icons
+2. Fix footer: legal links → `/onboarding` is WRONG, change to `#` or remove
+3. Redesign gallery/explore page headers with breadcrumbs and standard patterns
+4. Add "Get Started" CTA as primary nav item
+5. Remove "FAQ" from header (belongs in footer)

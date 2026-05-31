@@ -138,20 +138,21 @@ export default function GalleryPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       {/* Header */}
-      <header className="border-b border-slate-900 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
+      <header className="border-b border-slate-800 bg-slate-950/95 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 border border-[#00e59b]/35 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#00e59b]">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-slate-900 border border-[#00e59b]/30 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-[#00e59b]">
                 <path d="M19.3 2.5h-5.2l-.4.4-2.8 5.3H7.3v3.6h5.8l-5.3 10v1.7h5.2l.4-.4 2.8-5.3h3.6v-3.6h-5.8l5.3-10V2.5z"/>
               </svg>
             </div>
-            <span className="font-bold text-lg tracking-tight text-white">galx<span className="text-[#00e59b]">/</span>art</span>
+            <span className="font-bold text-xl tracking-tight text-white">galx<span className="text-[#00e59b]">/</span>art</span>
           </Link>
-          <nav className="flex items-center gap-6 text-xs font-bold uppercase tracking-widest text-slate-400">
-            <Link href="/gallery" className="text-[#00e59b]">Gallery</Link>
-            <Link href="/explore" className="hover:text-white transition-colors">Explore</Link>
-            <Link href="/onboarding" className="hover:text-white transition-colors">Get Started</Link>
+
+          <nav className="hidden md:flex items-center gap-8">
+            <Link href="/gallery" className="text-sm font-medium text-white">Gallery</Link>
+            <Link href="/explore" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Discover</Link>
+            <Link href="/onboarding" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Create</Link>
           </nav>
         </div>
       </header>

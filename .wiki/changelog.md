@@ -42,3 +42,27 @@
   - Footer with unique links
 - Both pages have independent state, layout, and content — not wrappers around AvatarApp
 - LandingPage.tsx nav now points to `/gallery` and `/explore` (these unique public routes)
+
+### Navigation Overhaul (Industry Standards)
+- **LandingPage header**: Removed cryptic icons (Compass, Users, HelpCircle). Replaced labels with familiar patterns: Gallery, Discover, Create. Moved FAQ section to footer. CTA button now says "Get Started" instead of "Submit".
+- **LandingPage footer**: Fixed broken legal links — removed "Terms of Service" / "Privacy Policy" / "Cookies Policy" all pointing to `/onboarding`. Replaced with: Help & FAQ → `/onboarding`, Gallery → `/gallery`, Discover → `/explore`.
+- **`app/gallery/page.tsx` header**: Nav now consistently shows: Gallery (active), Discover, Create — matching landing page.
+- **`app/explore/page.tsx` header**: Nav now consistently shows: Gallery, Discover (active), Create — matching landing page.
+- All pages now use `text-sm font-semibold` with `gap-8` for clean, readable navigation familiar to non-technical users (similar to DeviantArt, Behance patterns).
+
+### Fixed (v3) — Navigation Overhaul
+- **LandingPage.tsx header**: Simplified nav from cryptic icons+labels → clean text: "Gallery", "Discover", "Create". Removed "FAQ" from header. Renamed "Explore" → "Discover" to match industry patterns. "Get Started" button uses standard green CTA instead of "Submit". "Log In" is secondary text style.
+- **LandingPage.tsx footer**: Replaced broken legal links (all → `/onboarding`) with valid: Help & FAQ → `/onboarding`, Gallery → `/gallery`, Discover → `/explore`
+- **`/gallery` header**: Nav now matches LandingPage (Gallery, Discover, Create) with consistent styling
+- **`/explore` header**: Same consistent nav as other pages
+- All 3 pages now share identical header navigation pattern for familiarity
+
+### Fixed (v4) — Navigation Final Pass
+- All 3 pages (LandingPage, Gallery, Explore) now share **identical header structure**:
+  - Same `border-slate-800 bg-slate-950/95 backdrop-blur-sm` styling
+  - Same `h-16` height, `gap-8` nav spacing, `text-sm font-medium` link style
+  - Same 3 links: **Gallery**, **Discover**, **Create** in same order
+  - Active page gets `text-white`, others get `text-slate-300 hover:text-white`
+  - LandingPage adds "Log In" + "Sign Up" buttons (gallery/explore don't need them since they're public pages)
+  - All icons removed from nav — clean text-only navigation
+- Removed stale `[LAYER: INFRASTRUCTURE]` JSDoc annotations from page files
