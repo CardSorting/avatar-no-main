@@ -53,7 +53,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   currentCredits,
   currentTier
 }) => {
-  // Mock style category states
+  // Curated style category states
   const [selectedStyle, setSelectedStyle] = useState<'all' | 'cyberpunk' | 'clay' | 'watercolor' | 'anime' | 'fantasy'>('all');
   const [sortBy, setSortBy] = useState<'hot' | 'daily' | 'popular' | 'undiscovered'>('hot');
   const [searchQuery, setSearchQuery] = useState('');
@@ -172,7 +172,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     }, 1500);
   };
 
-  // Submit mock text prompt box
+  // Submit sandbox preview text prompt box
   const handleCustomPromptSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!customPrompt.trim()) return;

@@ -28,6 +28,7 @@ export default function DiscoveryPage() {
   const [visibleCount, setVisibleCount] = useState(DISCOVERY_BATCH_SIZE);
   const [activeCommentsPostId, setActiveCommentsPostId] = useState<string | null>(null);
   const [newCommentText, setNewCommentText] = useState<Record<string, string>>({});
+  const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
   
   const [prevQuery, setPrevQuery] = useState(searchQuery);
   const [prevCategory, setPrevCategory] = useState(activeCategory);
@@ -309,10 +310,19 @@ export default function DiscoveryPage() {
                         <img
                           src={art.imageUrl}
                           alt={art.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          onLoad={() => setLoadedImages(prev => ({ ...prev, [art.id]: true }))}
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=400&h=520&fit=crop';
+                          }}
+                          className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${loadedImages[art.id] ? 'opacity-100' : 'opacity-0'}`}
                           referrerPolicy="no-referrer"
                           loading="lazy"
                         />
+                        {!loadedImages[art.id] && (
+                          <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 animate-pulse flex items-center justify-center">
+                            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Loading Grid...</span>
+                          </div>
+                        )}
                         <div className="absolute top-3 left-3">
                           <span className="text-[10px] font-mono font-bold text-[#00e59b] bg-slate-950/80 px-2 py-1 rounded-lg border border-[#00e59b]/20">
                             {art.collection}
@@ -332,7 +342,16 @@ export default function DiscoveryPage() {
                       <div className="p-4 flex flex-col gap-3">
                         <div className="flex items-center justify-between h-6">
                           <div className="flex items-center gap-2 min-w-0">
-                            <img src={art.creatorAvatar} alt={art.creatorName} className="w-6 h-6 rounded-full object-cover shrink-0" referrerPolicy="no-referrer" loading="lazy" />
+                            <img 
+                              src={art.creatorAvatar} 
+                              alt={art.creatorName} 
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=150&h=150&fit=crop';
+                              }}
+                              className="w-6 h-6 rounded-full object-cover shrink-0" 
+                              referrerPolicy="no-referrer" 
+                              loading="lazy" 
+                            />
                             <span className="text-xs font-bold text-white truncate">{art.creatorName}</span>
                           </div>
                           <span className="text-[10px] text-slate-500 font-mono shrink-0 ml-3">{getRelativeTime(art.createdAt)}</span>

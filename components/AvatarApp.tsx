@@ -9,6 +9,7 @@ import { CloudflareAdapter } from '../src/infrastructure/CloudflareAdapter';
 import { StorageAdapter } from '../src/infrastructure/StorageAdapter';
 import { useAvatarStudio } from '../src/ui/hooks/useAvatarStudio';
 import { SubscriptionTier } from '../src/domain/models/UserProfile';
+import { useCommunityFeed } from '../hooks/useCommunityFeed';
 
 // UI Components
 import { IdeationStep } from './steps/IdeationStep';
@@ -84,6 +85,17 @@ export function AvatarApp({
 
   const activeWorkspaceName = session?.workspaceName || 'Demo Creator';
   const activeEmail = session?.email || 'creator@galx.ai';
+
+  const { shareToFeed } = useCommunityFeed(
+    activeWorkspaceName,
+    saasDisplayState.subscription.planName,
+    () => {
+      alert("✨ Avatar design shared successfully to the Community Explore Feed!");
+    },
+    (errorMsg) => {
+      alert(`⚠️ ${errorMsg}`);
+    }
+  );
 
   const prevAvatarIdRef = useRef<string | null>(null);
 
@@ -263,6 +275,7 @@ export function AvatarApp({
                 onDeleteAvatar={actions.deleteAvatar}
                 onNavigateToEditor={() => handleTabChange('sequencer')}
                 onUpdateAvatar={actions.updateAvatar}
+                onShareToFeed={shareToFeed}
               />
             )}
             {dashboardTab === 'sequencer' && !selectedAvatar && (

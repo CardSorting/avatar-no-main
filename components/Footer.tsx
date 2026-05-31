@@ -276,7 +276,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div className="galx-footer-bottom-links">
-            {/* Language Picker Mock */}
+            {/* Interactive Language Selector */}
             <div className="galx-footer-lang-picker">
               <Globe className="w-3.5 h-3.5 text-slate-500" />
               <select 

@@ -53,6 +53,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   // Loading simulation state
   const [bootProgress, setBootProgress] = useState(0);
   const [bootMessage, setBootMessage] = useState('Configuring Cloud Run limits...');
+  const [paymentError, setPaymentError] = useState<string | null>(null);
 
   const handleNextStep = () => {
     if (step === 1) {
@@ -64,6 +65,24 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
         setStep(3);
       }
     } else if (step === 3) {
+      const cleanNum = cardNumber.replace(/\s+/g, '');
+      const cleanExpiry = cardExpiry.trim();
+      const cleanCvc = cardCvc.trim();
+      
+      if (cleanNum.length < 15 || !/^\d+$/.test(cleanNum)) {
+        setPaymentError("Invalid card number format. Must be 15-16 numeric digits.");
+        return;
+      }
+      if (!/^\d{2}\/\d{2}$/.test(cleanExpiry)) {
+        setPaymentError("Invalid expiry format. Must be MM/YY.");
+        return;
+      }
+      if (cleanCvc.length < 3 || !/^\d+$/.test(cleanCvc)) {
+        setPaymentError("Invalid CVC token. Must be 3-4 numeric digits.");
+        return;
+      }
+      
+      setPaymentError(null);
       initiateBoot();
     }
   };
@@ -406,6 +425,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 </div>
               </div>
             </div>
+
+            {paymentError && (
+              <div className="bg-red-950/40 border border-red-500/30 text-red-200 px-4 py-2.5 rounded-xl text-xs font-mono text-left">
+                ⚠️ {paymentError}
+              </div>
+            )}
 
             {/* Cert label security info */}
             <div className="flex gap-2.5 bg-slate-950/40 p-3 rounded-xl border border-slate-850 text-[10px] text-slate-450 leading-relaxed font-mono">

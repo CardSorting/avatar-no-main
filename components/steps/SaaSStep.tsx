@@ -32,6 +32,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
   const [cardExpiry, setCardExpiry] = useState('');
   const [cardCvc, setCardCvc] = useState('');
   const [cardName, setCardName] = useState('Will Cruz');
+  const [paymentError, setPaymentError] = useState<string | null>(null);
   const [checkoutStep, setCheckoutStep] = useState<'details' | 'processing' | 'success'>('details');
   const [processingMessage, setProcessingMessage] = useState('');
 
@@ -55,6 +56,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
     setCardNumber('');
     setCardExpiry('');
     setCardCvc('');
+    setPaymentError(null);
     setIsCheckoutOpen(true);
   };
 
@@ -70,6 +72,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
     setCardNumber('');
     setCardExpiry('');
     setCardCvc('');
+    setPaymentError(null);
     setIsCheckoutOpen(true);
   };
 
@@ -96,6 +99,24 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
 
   // Run Checkout Sandbox Pipeline
   const handleExecutePayment = () => {
+    const cleanNum = cardNumber.replace(/\s+/g, '');
+    const cleanExpiry = cardExpiry.trim();
+    const cleanCvc = cardCvc.trim();
+    
+    if (cleanNum.length < 15 || !/^\d+$/.test(cleanNum)) {
+      setPaymentError("Invalid card number format. Must be 15-16 numeric digits.");
+      return;
+    }
+    if (!/^\d{2}\/\d{2}$/.test(cleanExpiry)) {
+      setPaymentError("Invalid expiry format. Must be MM/YY.");
+      return;
+    }
+    if (cleanCvc.length < 3 || !/^\d+$/.test(cleanCvc)) {
+      setPaymentError("Invalid CVC token. Must be 3-4 numeric digits.");
+      return;
+    }
+
+    setPaymentError(null);
     setCheckoutStep('processing');
     
     const stages = [
@@ -362,11 +383,35 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-slate-700/40">
-                <span className="text-xs text-slate-400 font-medium">Generation Weight:</span>
-                <span className="text-sm font-bold font-mono text-[#00e59b] bg-[#00e59b]/10 px-2 py-1 rounded">
-                  {selectedModel === 'google/nano-banana-2-hd' ? '20 credits' : '10 credits'}
-                </span>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between pt-2 border-t border-slate-700/40">
+                  <span className="text-xs text-slate-400 font-medium">Generation Weight:</span>
+                  <span className="text-sm font-bold font-mono text-[#00e59b] bg-[#00e59b]/10 px-2 py-1 rounded">
+                    {selectedModel === 'google/nano-banana-2-hd' ? '20 credits' : '10 credits'}
+                  </span>
+                </div>
+                
+                {selectedModel === 'google/nano-banana-2' ? (
+                  <button
+                    onClick={() => {
+                      if (subscription.tier === 'free') {
+                        alert('HD Image Generation model is locked on the Free plan. Please upgrade to a Premium plan to unlock.');
+                      } else {
+                        actions.selectModel('google/nano-banana-2-hd');
+                      }
+                    }}
+                    className="w-full bg-[#00e59b]/10 hover:bg-[#00e59b]/20 text-[#00e59b] border border-[#00e59b]/35 py-1.5 rounded text-[10px] font-mono font-bold tracking-wide uppercase transition cursor-pointer"
+                  >
+                    🚀 Switch to HD Model
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => actions.selectModel('google/nano-banana-2')}
+                    className="w-full bg-slate-900 hover:bg-slate-800 text-slate-350 border border-slate-750 py-1.5 rounded text-[10px] font-mono font-bold tracking-wide uppercase transition cursor-pointer"
+                  >
+                    ⬇️ Switch to Standard Model
+                  </button>
+                )}
               </div>
             </div>
 
@@ -925,6 +970,12 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                   </div>
                 </div>
               </div>
+
+              {paymentError && (
+                <div className="bg-red-950/40 border border-red-500/30 text-red-200 px-4 py-2 rounded-lg text-xs font-mono text-left">
+                  ⚠️ {paymentError}
+                </div>
+              )}
 
               {/* Secure Notice lock block */}
               <div className="flex gap-2.5 bg-slate-900/50 p-3 rounded-lg border border-slate-800 text-xs text-slate-400">

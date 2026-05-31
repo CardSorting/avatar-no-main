@@ -64,8 +64,8 @@ export const useCommunityFeed = (
   };
 
   const shareToFeed = async (avatar: Avatar) => {
-    const postMockId = `user-${avatar.id}`;
-    if (communityPosts.some(p => p.id === postMockId)) {
+    const postSharedId = `user-${avatar.id}`;
+    if (communityPosts.some(p => p.id === postSharedId)) {
       if (onTriggerError) {
         onTriggerError("This avatar has already been pinned to Community Explore Showroom!");
       }
@@ -73,7 +73,7 @@ export const useCommunityFeed = (
     }
 
     const brandNewPost: CommunityPost = {
-      id: postMockId,
+      id: postSharedId,
       title: 'Shared Avatar Design',
       creatorName: `@${workspaceName.toLowerCase().replace(/\s+/g, '_')}`,
       creatorAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&h=150&fit=crop',
