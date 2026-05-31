@@ -20,7 +20,6 @@ import { OnboardingFlow } from './saas/OnboardingFlow';
 import { OverviewPage } from './saas/OverviewPage';
 import { DashboardHeader } from './DashboardHeader';
 import { DashboardSidebar } from './DashboardSidebar';
-import { Footer } from './Footer';
 
 import {
   ShieldAlert,
@@ -304,8 +303,6 @@ export function AvatarApp({
           </div>
         </main>
       </div>
-
-      <Footer variant="dashboard" />
 
       {state.error && (
         <div className="fixed bottom-6 right-6 max-w-sm bg-slate-900/95 border-2 border-red-500/30 text-slate-100 p-5 rounded-2xl shadow-2xl backdrop-blur-md z-[100] flex gap-3.5 leading-normal text-xs items-start">

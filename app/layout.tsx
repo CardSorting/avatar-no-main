@@ -4,6 +4,7 @@
 
 import React from 'react';
 import './globals.css';
+import '../components/Footer.css';
 
 export default function RootLayout({
   children,

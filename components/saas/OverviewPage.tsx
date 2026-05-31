@@ -84,7 +84,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         
         {/* Quota 1: Remaining Tokens */}
-        <div className="bg-slate-900 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between relative group hover:border-slate-800 transition-colors">
+        <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col justify-between relative group hover:border-slate-700 transition-colors">
           <div className="space-y-4">
             <div className="flex justify-between items-center">
               <span className="text-[10px] font-bold font-sans tracking-widest text-slate-500 uppercase">Image Credits</span>
@@ -115,7 +115,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         </div>
 
         {/* Quota 2: Library capacity capacity */}
-        <div className="bg-slate-900 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-800 transition-colors">
+        <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-700 transition-colors">
           <div className="space-y-4">
             <div className="flex justify-between items-center">
               <span className="text-[10px] font-bold font-sans tracking-widest text-slate-500 uppercase">Avatar Gallery Space</span>
@@ -131,7 +131,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               </div>
               
               {/* Progress bar */}
-              <div className="w-full bg-slate-950 border border-slate-850 h-2 rounded-full overflow-hidden mt-3">
+              <div className="w-full bg-slate-950 border border-slate-800 h-2 rounded-full overflow-hidden mt-3">
                 <div 
                   className={`h-full rounded-full transition-all duration-500
                     ${capacityPct > 80 ? 'bg-amber-500' : 'bg-[#00e59b]'}`}
@@ -158,7 +158,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         </div>
 
         {/* Quota 3: Rendering model selection node */}
-        <div className="bg-slate-900 border border-slate-850 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-800 transition-colors">
+        <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-700 transition-colors">
           <div className="space-y-4">
             <div className="flex justify-between items-center">
               <span className="text-[10px] font-bold font-sans tracking-widest text-slate-500 uppercase">AI Rendering Quality Mode</span>
@@ -170,13 +170,13 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             <div className="space-y-3">
               <div>
                 <strong className="text-base font-bold text-white block truncate">{selectedModel}</strong>
-                <span className="text-[10px] font-mono text-slate-450 block uppercase mt-0.5">
+                <span className="text-[10px] font-mono text-slate-400 block uppercase mt-0.5">
                   {selectedModel === 'google/nano-banana-2-hd' ? '💎 High-Detail HD Quality (20 credits)' : 'Standard High-Speed Quality (10 credits)'}
                 </span>
               </div>
 
               {/* Fast switch button */}
-              <div className="flex items-center gap-1.5 p-1 bg-slate-955 bg-slate-950 rounded-lg border border-slate-850">
+              <div className="flex items-center gap-1.5 p-1 bg-slate-950 rounded-lg border border-slate-800">
                 <button 
                   onClick={() => onSelectModel('google/nano-banana-2')}
                   className={`w-1/2 text-[10px] font-mono font-bold py-1 px-2 rounded uppercase text-center transition
@@ -192,7 +192,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                   className={`w-1/2 text-[10px] font-mono font-bold py-1 px-2 rounded uppercase text-center transition flex justify-center items-center gap-0.5
                     ${selectedModel === 'google/nano-banana-2-hd' 
                       ? 'bg-[#00e59b] text-black shadow' 
-                      : 'text-slate-455 hover:text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed'}`}
+                      : 'text-slate-400 hover:text-slate-300'}`}
                 >
                   <span>HD 💎</span>
                 </button>
@@ -215,7 +215,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         
         {/* Left Col: Quick Prompt Generator console */}
-        <div className="lg:col-span-2 bg-slate-900 border border-slate-850 rounded-2xl p-6 space-y-4">
+        <div className="lg:col-span-2 bg-slate-900 border border-slate-800 p-6 space-y-4">
           <div className="flex items-center gap-2">
             <span className="text-lg">⚡</span>
             <div>
@@ -231,7 +231,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 value={quickPrompt}
                 onChange={(e) => setQuickPrompt(e.target.value)}
                 placeholder="A futuristic cyber detective standing in rain, neon billboard background, dithered 3d render..."
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-350 text-slate-300 placeholder-slate-700 outline-none focus:ring-1 focus:ring-[#00e59b] h-28 resize-none font-semibold leading-normal"
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 placeholder-slate-700 outline-none focus:ring-1 focus:ring-[#00e59b] h-28 resize-none font-semibold leading-normal"
               />
             </div>
 
@@ -250,7 +250,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         </div>
 
         {/* Right Col: Recent Assets view */}
-        <div className="lg:col-span-3 bg-slate-900 border border-slate-850 rounded-2xl p-6 flex flex-col justify-between">
+        <div className="lg:col-span-3 bg-slate-900 border border-slate-800 p-6 flex flex-col justify-between">
           <div className="space-y-4">
             <div className="flex justify-between items-center border-b border-slate-800/80 pb-3">
               <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
@@ -269,7 +269,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               <div className="py-12 text-center rounded-xl border border-dashed border-slate-800/80 flex flex-col items-center justify-center space-y-2">
                 <span className="text-3xl block">📁</span>
                 <strong className="text-xs text-slate-300 font-bold block">No creations logged yet</strong>
-                <p className="text-[10px] text-slate-450 max-w-xs leading-relaxed">
+                <p className="text-[10px] text-slate-400 max-w-xs leading-relaxed">
                   Your sandbox is set up successfully. Launch your studio prompt or run quick forge triggers above to populate assets.
                 </p>
               </div>
@@ -310,7 +310,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       </div>
 
       {/* Footer / Info Banner */}
-      <div className="bg-slate-900 border border-slate-850 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex gap-4 items-start text-left">
           <div className="w-10 h-10 bg-[#00e59b]/10 border border-[#00e59b]/25 text-[#00e59b] rounded-lg flex items-center justify-center shrink-0 mt-0.5">
             <BookOpen className="w-5 h-5" />
