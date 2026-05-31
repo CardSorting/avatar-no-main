@@ -64,15 +64,15 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
         {/* Submit button to switch tab directly to forge */}
         <button
           onClick={() => onTabChange('forge')}
-          className="da-btn-green text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow transition hover:-translate-y-0.5 flex items-center gap-1 cursor-pointer"
+          className="da-btn-green text-xs font-bold px-3.5 py-1.5 rounded-full shadow transition hover:-translate-y-0.5 flex items-center gap-1 cursor-pointer"
         >
-          <Plus className="w-3.5 h-3.5 stroke-[3px] text-black" /> Submit
+          <Plus className="w-3.5 h-3.5 stroke-[3px] text-black" /> Create
         </button>
 
         {/* Server Connection Status */}
         <div className="hidden sm:flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 border border-slate-850 rounded-full text-[10px] font-mono text-[#00e59b]">
           <span className="w-2 h-2 rounded-full bg-[#00e59b] animate-pulse inline-block" />
-          <span>Studio Engine: Active & Secured</span>
+          <span>Saved</span>
         </div>
 
         {/* Connected Model Select */}
@@ -102,7 +102,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           className="group flex items-center gap-2 bg-slate-900 hover:bg-slate-850 border border-slate-800 rounded-full pl-3 pr-1.5 py-1 cursor-pointer transition active:scale-95 text-xs font-mono font-semibold text-slate-200"
         >
           <span className="text-[#00e59b]">⚡ {creditsRemaining}</span>
-          <span className="text-[10px] text-slate-500 font-normal">/ {creditsLimit} cr</span>
+          <span className="text-[10px] text-slate-500 font-normal">/ {creditsLimit} credits</span>
           <div className={`text-[9px] font-bold tracking-wide uppercase px-2 py-0.5 rounded-full
             ${tier === 'studio' ? 'bg-[#00e59b]/25 text-[#00e59b]' : ''}
             ${tier === 'creator' ? 'bg-[#00e59b]/20 text-[#00e59b]' : ''}

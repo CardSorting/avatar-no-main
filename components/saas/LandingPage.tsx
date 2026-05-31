@@ -12,7 +12,6 @@ import {
   Clock, 
   ArrowRight, 
   Check, 
-  HelpCircle, 
   Sparkles, 
   Plus, 
   Compass, 
@@ -24,6 +23,7 @@ import {
   Code
 } from 'lucide-react';
 import { SubscriptionTier } from '../../types';
+import { Footer } from '../Footer';
 
 interface LandingPageProps {
   onStartOnboarding: (selectedTier: SubscriptionTier, targetTab?: 'overview' | 'forge') => void;
@@ -217,6 +217,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     return arr;
   }, [filteredArt, sortBy]);
 
+  const publicNavItems = [
+    { label: 'Gallery', href: '/discovery' },
+    { label: 'Create', href: '/onboarding' },
+    { label: 'My Studio', href: '/dashboard' },
+    { label: 'Plans', href: '/dashboard/billing' }
+  ];
+
   return (
     <div className="w-full bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-[#00e59b]/20 overflow-x-hidden relative text-left">
       
@@ -253,26 +260,53 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <span className="font-bold text-xl tracking-tight text-white">galx<span className="text-[#00e59b]">/</span>art</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
-            <Link href="/discovery" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Discover</Link>
-            <Link href="/onboarding" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Create</Link>
+          <nav className="hidden md:flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/60 p-1" aria-label="Main navigation">
+            {publicNavItems.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg px-3 py-2 transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
           <div className="flex items-center gap-3">
             <button 
               onClick={onQuickAccess}
-              className="text-sm font-medium text-slate-400 hover:text-white transition-colors px-3 py-1.5"
+              className="hidden sm:inline-flex text-sm font-semibold text-slate-300 hover:text-white transition-colors px-3 py-1.5"
             >
-              Log In
+              Try Demo
             </button>
             <button 
               onClick={() => onStartOnboarding('free', 'forge')}
-              className="bg-[#05cc47] hover:bg-[#00e59b] text-black text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+              className="bg-[#05cc47] hover:bg-[#00e59b] text-black text-sm font-bold px-4 py-2 rounded-lg transition-colors"
             >
-              Sign Up
+              Start Creating
             </button>
           </div>
         </div>
+
+        <nav className="md:hidden border-t border-slate-900 px-4 py-2 overflow-x-auto" aria-label="Mobile navigation">
+          <div className="flex min-w-max items-center gap-2">
+            {publicNavItems.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="text-xs font-bold text-slate-300 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <button
+              onClick={onQuickAccess}
+              className="text-xs font-bold text-slate-300 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2"
+            >
+              Try Demo
+            </button>
+          </div>
+        </nav>
       </header>
 
       {/* Immersive Social Hero Segment */}
@@ -587,219 +621,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* Creators Leaderboard section */}
-      <section id="guilds-leaderboard" className="py-24 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-        <div className="bg-slate-900 border border-slate-850 rounded-3xl p-8 bg-[linear-gradient(to_bottom_right,rgba(10,14,28,0.4),rgba(2,6,23,0.4))] relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-emerald-500/5 blur-[100px] rounded-full pointer-events-none" />
-          
-          <div className="flex flex-col lg:flex-row items-center gap-12 lg:justify-between">
-            <div className="space-y-4 max-w-lg">
-              <div className="inline-flex items-center gap-1.5 bg-[#00e59b]/10 border border-[#00e59b]/25 text-xs text-[#00e59b] font-mono py-1 px-3 rounded-full">
-                <Award className="w-3.5 h-3.5 text-[#00e59b]" /> COMMUNITY SPOTLIGHTS
-              </div>
-              <h2 className="text-3xl font-extrabold text-white tracking-tight">Top Creator Guilds</h2>
-              <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Connect and subscribe with verified high-performance visual designers in the galx.ai networks! Explore their premium prompt blueprints to enrich your libraries.
-              </p>
-
-              <div className="grid grid-cols-3 gap-3 pt-2 text-center">
-                <div className="p-3 bg-slate-950 border border-slate-900 rounded-xl">
-                  <span className="text-xl text-white font-bold block">384K+</span>
-                  <span className="text-[8px] text-slate-500 font-mono uppercase tracking-widest block mt-0.5">Avatars Crafted</span>
-                </div>
-                <div className="p-3 bg-slate-950 border border-slate-900 rounded-xl">
-                  <span className="text-xl text-[#00e59b] font-bold block">12.5M</span>
-                  <span className="text-[8px] text-slate-500 font-mono uppercase tracking-widest block mt-0.5">Social Likes</span>
-                </div>
-                <div className="p-3 bg-slate-950 border border-slate-900 rounded-xl">
-                  <span className="text-xl text-amber-405 text-amber-400 font-bold block">92.4K</span>
-                  <span className="text-[8px] text-slate-500 font-mono uppercase tracking-widest block mt-0.5">Prompt Remixes</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Trending creators layout */}
-            <div className="w-full lg:w-[485px] bg-slate-950 border border-slate-900 rounded-2xl p-5 space-y-4">
-              <span className="text-slate-200 text-xs font-extrabold font-mono uppercase tracking-wider block border-b border-slate-900 pb-3">
-                🔥 Verified Popular Stylists
-              </span>
-
-              <div className="space-y-3.5">
-                {[
-                  { name: '@neon_dreamer', specialty: 'Cyberpunk & Sci-Fi Visors', creations: 1420, followers: '14.2K', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&h=150&fit=crop' },
-                  { name: '@clay_sculptor', specialty: '3D Soft Pastel Vinyl Toys', creations: 841, followers: '9.4K', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&h=150&fit=crop' },
-                  { name: '@retro_shutter', specialty: '1980s Anime Manga Dithers', creations: 2011, followers: '22.8K', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&h=150&fit=crop' },
-                  { name: '@watercolor_mystic', specialty: 'Ethereal Forest Mythicals', creations: 642, followers: '5.1K', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&h=150&fit=crop' }
-                ].map((user, index) => (
-                  <div key={user.name} className="flex items-center justify-between bg-slate-900/50 p-2.5 rounded-xl border border-slate-900 hover:border-slate-800 transition">
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs font-mono font-bold text-slate-500 w-4 block">#{index + 1}</span>
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#00e59b] to-[#05cc47] p-0.5">
-                        <img 
-                          src={user.avatar} 
-                          alt={user.name}
-                          className="w-full h-full object-cover rounded-full bg-slate-950" 
-                          referrerPolicy="no-referrer"
-                        />
-                      </div>
-                      <div className="text-left">
-                        <strong className="text-xs font-extrabold text-white block">{user.name}</strong>
-                        <span className="text-[10px] text-[#00e59b] block">{user.specialty}</span>
-                      </div>
-                    </div>
-
-                    <div className="text-right font-mono text-[10px] text-slate-400">
-                      <span className="block font-bold mt-0.5 text-slate-100">{user.followers} refs</span>
-                      <span className="block text-slate-600 text-[8px] uppercase">{user.creations} posts</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* Join the Community Callout Banner */}
-      <section className="py-16 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-emerald-950/40 via-slate-900 to-emerald-950/40 border border-[#00e59b]/20 p-8 sm:p-12 text-center space-y-6">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,229,155,0.08)_0%,transparent_70%)] pointer-events-none" />
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Join the Largest AI Art Community
-          </h2>
-          <p className="text-sm text-slate-400 max-w-xl mx-auto leading-relaxed">
-            Create, collect, and share your unique prompt blueprints with millions of visual designers. Forge custom personas using high-fidelity rendering systems.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 pt-2">
-            <button 
-              onClick={() => onStartOnboarding('free')}
-              className="da-btn-green text-xs font-mono uppercase tracking-wider px-8 py-4 rounded-xl shadow-lg transition active:scale-95 cursor-pointer animate-pulse"
-            >
-              Join DeviantForge for Free
-            </button>
-            <button 
-              onClick={onQuickAccess}
-              className="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-mono text-xs uppercase tracking-wider px-6 py-4 rounded-xl transition cursor-pointer"
-            >
-              Explore as Guest
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Social Accordion Support FAQ section */}
-      <section id="help-faq" className="py-24 max-w-4xl mx-auto w-full px-4 sm:px-6">
-        <div className="space-y-8">
-          <div className="text-center space-y-2">
-            <span className="text-xs font-bold font-mono text-[#00e59b] uppercase tracking-widest">CREATOR CO-OP GUIDANCE</span>
-            <h2 className="text-3xl font-bold text-white">Frequently Shared Qs</h2>
-            <p className="text-xs sm:text-sm text-slate-400">Everything you need to know about styling presets, credits, and community guidelines.</p>
-          </div>
-
-          <div className="space-y-4">
-            
-            <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-2">
-              <h4 className="font-bold text-white text-sm flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-[#00e59b] shrink-0" /> How do I share my generated avatars?
-              </h4>
-              <p className="text-xs text-slate-400 leading-normal pl-6">
-                Under the <strong>Style Portfolio</strong> tab in your Private Dashboard, select any generated avatar from your portfolio grid, click "Publish Generated Avatar", and it will pin itself to the community showroom.
-              </p>
-            </div>
-
-            <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-2">
-              <h4 className="font-bold text-white text-sm flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-[#00e59b] shrink-0" /> What does the prompt "Remix" feature accomplish?
-              </h4>
-              <p className="text-xs text-slate-400 leading-normal pl-6">
-                Clicking a build or variant action starts a fresh avatar-maker generation from that prompt, so the community grid acts as inspiration for new generated work.
-              </p>
-            </div>
-
-            <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-2">
-              <h4 className="font-bold text-white text-sm flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-[#00e59b] shrink-0" /> How do I obtain more creation credits?
-              </h4>
-              <p className="text-xs text-slate-400 leading-normal pl-6">
-                This community application operates entirely as a sandbox mockup workspace. Every creator receives an initial complimentary balance inside their local memory ledger completely for free!
-              </p>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
       {/* Footer */}
-      <footer className="bg-slate-950 border-t border-slate-900 pt-16 pb-12 relative z-10 font-sans">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-slate-900 pb-12 text-left">
-          {/* Column 1: Brand Info */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-slate-900 border border-[#00e59b]/35 flex items-center justify-center shadow shadow-emerald-950/20">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#00e59b]">
-                  <path d="M19.3 2.5h-5.2l-.4.4-2.8 5.3H7.3v3.6h5.8l-5.3 10v1.7h5.2l.4-.4 2.8-5.3h3.6v-3.6h-5.8l5.3-10V2.5z"/>
-                </svg>
-              </div>
-              <span className="font-display font-black text-lg tracking-tight text-white flex items-center">
-                galx<span className="text-[#00e59b] font-bold">/</span>art
-              </span>
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              The premier AI-driven character creator and artistic design showroom. Synthesize, edit, and curate avatar presets within secure local sandbox ledgers.
-            </p>
-            <div className="flex gap-4 text-slate-500">
-              <span className="text-xs hover:text-[#00e59b] cursor-pointer transition">Twitter</span>
-              <span className="text-xs hover:text-[#00e59b] cursor-pointer transition">Discord</span>
-              <span className="text-xs hover:text-[#00e59b] cursor-pointer transition">GitHub</span>
-            </div>
-          </div>
-
-          {/* Column 2: Community Showcase */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">Community</h4>
-            <ul className="space-y-2 text-xs text-slate-400">
-              <li><Link href="/discovery" className="hover:text-[#00e59b] transition cursor-pointer">Discover Works</Link></li>
-              <li><Link href="/discovery" className="hover:text-[#00e59b] transition cursor-pointer">Daily Deviations</Link></li>
-              <li><Link href="/discovery" className="hover:text-[#00e59b] transition cursor-pointer">Popular Showcase</Link></li>
-              <li><Link href="/discovery" className="hover:text-[#00e59b] transition cursor-pointer">Recent Submissions</Link></li>
-            </ul>
-          </div>
-
-          {/* Column 3: Studio Engine */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">Studio Engine</h4>
-            <ul className="space-y-2 text-xs text-slate-400">
-              <li><Link href="/dashboard/forge" className="hover:text-[#00e59b] transition cursor-pointer">AI Avatar Creator</Link></li>
-              <li><Link href="/dashboard/forge" className="hover:text-[#00e59b] transition cursor-pointer">Magic Trait Editor</Link></li>
-              <li><Link href="/dashboard/library" className="hover:text-[#00e59b] transition cursor-pointer">Style Portfolios</Link></li>
-              <li><Link href="/dashboard/billing" className="hover:text-[#00e59b] transition cursor-pointer">Plan Credit Shop</Link></li>
-            </ul>
-          </div>
-
-          {/* Column 4: Legals & System */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">System Status</h4>
-            <div className="space-y-2 text-xs text-slate-400">
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00e59b] animate-pulse"></span>
-                <span className="text-[11px] font-mono text-[#00e59b]">Cloud Run Core: Stable</span>
-              </div>
-              <p className="text-[11px] leading-relaxed text-slate-500">
-                System operations run on standard sandbox nodes. Memory ledgers synched under local secure sessions.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
-          <p>© 2026 galx.ai • Immersive Creative Networks. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link href="/onboarding" className="hover:text-[#00e59b] transition cursor-pointer">Help & FAQ</Link>
-            <Link href="/discovery" className="hover:text-[#00e59b] transition cursor-pointer">Discover</Link>
-          </div>
-        </div>
-      </footer>
+      <Footer 
+        onStartOnboarding={onStartOnboarding} 
+        onQuickAccess={onQuickAccess} 
+      />
 
     </div>
   );

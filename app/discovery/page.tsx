@@ -3,7 +3,7 @@
  */
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   Search,
@@ -11,10 +11,9 @@ import {
   Heart,
   MessageCircle,
   Layers,
-  Bookmark,
-  ChevronLeft,
-  ChevronRight
+  Bookmark
 } from 'lucide-react';
+import { Footer } from '../../components/Footer';
 
 interface DiscoveryArtwork {
   id: string;
@@ -267,39 +266,27 @@ const MOCK_DISCOVERY: DiscoveryArtwork[] = [
   }
 ];
 
-const DISCOVERY_PAGE_SIZE = 6;
-
-const getPageNumbers = (currentPage: number, totalPages: number) => {
-  if (totalPages <= 5) {
-    return Array.from({ length: totalPages }, (_, index) => index + 1);
-  }
-
-  const pages = new Set([1, totalPages, currentPage, currentPage - 1, currentPage + 1]);
-  return Array.from(pages)
-    .filter((page) => page >= 1 && page <= totalPages)
-    .sort((a, b) => a - b)
-    .reduce<(number | 'gap')[]>((acc, page) => {
-      const previous = acc[acc.length - 1];
-      if (typeof previous === 'number' && page - previous > 1) {
-        acc.push('gap');
-      }
-      acc.push(page);
-      return acc;
-    }, []);
-};
+const DISCOVERY_BATCH_SIZE = 6;
 
 export default function DiscoveryPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
   const [likedIds, setLikedIds] = useState<string[]>([]);
   const [savedIds, setSavedIds] = useState<string[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [visibleCount, setVisibleCount] = useState(DISCOVERY_BATCH_SIZE);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
   const categories = ['all', 'Cyberpunk', '3D Art', 'Anime', 'Watercolor', 'Fantasy'];
   const categoryLabels: Record<string, string> = {
     all: 'All',
     '3D Art': '3D'
   };
+  const publicNavItems = [
+    { label: 'Gallery', href: '/discovery' },
+    { label: 'Create', href: '/onboarding' },
+    { label: 'My Studio', href: '/dashboard' },
+    { label: 'Plans', href: '/dashboard/billing' }
+  ];
 
   const filtered = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
@@ -316,20 +303,28 @@ export default function DiscoveryPage() {
     });
   }, [activeCategory, searchQuery]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / DISCOVERY_PAGE_SIZE));
-  const pageNumbers = useMemo(() => getPageNumbers(currentPage, totalPages), [currentPage, totalPages]);
-  const paginated = useMemo(() => {
-    const startIndex = (currentPage - 1) * DISCOVERY_PAGE_SIZE;
-    return filtered.slice(startIndex, startIndex + DISCOVERY_PAGE_SIZE);
-  }, [currentPage, filtered]);
+  const visibleWorks = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
+  const hasMoreResults = visibleCount < filtered.length;
 
   useEffect(() => {
-    setCurrentPage(1);
+    setVisibleCount(DISCOVERY_BATCH_SIZE);
   }, [activeCategory, searchQuery]);
 
   useEffect(() => {
-    setCurrentPage((page) => Math.min(page, totalPages));
-  }, [totalPages]);
+    const node = loadMoreRef.current;
+    if (!node || !hasMoreResults) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setVisibleCount((count) => Math.min(count + DISCOVERY_BATCH_SIZE, filtered.length));
+      },
+      { rootMargin: '500px 0px' }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [filtered.length, hasMoreResults, visibleCount]);
 
   const toggleLike = (id: string) => {
     setLikedIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
@@ -337,11 +332,6 @@ export default function DiscoveryPage() {
 
   const toggleSave = (id: string) => {
     setSavedIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
-  };
-
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -358,11 +348,39 @@ export default function DiscoveryPage() {
             <span className="font-bold text-xl tracking-tight text-white">galx<span className="text-[#00e59b]">/</span>art</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
-            <Link href="/discovery" className="text-sm font-medium text-white">Discover</Link>
-            <Link href="/onboarding" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Create</Link>
+          <nav className="hidden md:flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/60 p-1" aria-label="Main navigation">
+            {publicNavItems.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={`text-sm font-semibold rounded-lg px-3 py-2 transition-colors ${
+                  item.href === '/discovery'
+                    ? 'bg-slate-800 text-white'
+                    : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
         </div>
+        <nav className="md:hidden border-t border-slate-900 px-4 py-2 overflow-x-auto" aria-label="Mobile navigation">
+          <div className="flex min-w-max items-center gap-2">
+            {publicNavItems.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={`text-xs font-bold border border-slate-800 rounded-lg px-3 py-2 ${
+                  item.href === '/discovery'
+                    ? 'bg-slate-800 text-white'
+                    : 'bg-slate-900 text-slate-300'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
       </header>
 
       {/* Hero */}
@@ -410,7 +428,7 @@ export default function DiscoveryPage() {
         ) : (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" style={{ gridAutoRows: '1fr' }}>
-              {paginated.map(art => {
+              {visibleWorks.map(art => {
                 const isLiked = likedIds.includes(art.id);
                 const isSaved = savedIds.includes(art.id);
                 return (
@@ -477,67 +495,13 @@ export default function DiscoveryPage() {
               })}
             </div>
 
-            {totalPages > 1 && (
-              <nav className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-800 pt-6" aria-label="Discovery pagination">
-                <p className="text-xs font-mono text-slate-500">
-                  Page <span className="text-slate-200 font-bold">{currentPage}</span> of {totalPages}
-                </p>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => handlePageChange(currentPage - 1)}
-                    disabled={currentPage === 1}
-                    className="h-9 w-9 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 flex items-center justify-center transition hover:bg-slate-800 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
-                    aria-label="Previous discovery page"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-
-                  <div className="flex items-center gap-1">
-                    {pageNumbers.map((page, index) => (
-                      page === 'gap' ? (
-                        <span key={`gap-${index}`} className="w-7 text-center text-xs text-slate-600">...</span>
-                      ) : (
-                        <button
-                          key={page}
-                          onClick={() => handlePageChange(page)}
-                          className={`h-9 min-w-9 rounded-lg px-3 text-xs font-bold font-mono transition ${
-                            currentPage === page
-                              ? 'bg-[#05cc47] text-black'
-                              : 'border border-slate-800 bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white'
-                          }`}
-                          aria-current={currentPage === page ? 'page' : undefined}
-                        >
-                          {page}
-                        </button>
-                      )
-                    ))}
-                  </div>
-
-                  <button
-                    onClick={() => handlePageChange(currentPage + 1)}
-                    disabled={currentPage === totalPages}
-                    className="h-9 w-9 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 flex items-center justify-center transition hover:bg-slate-800 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
-                    aria-label="Next discovery page"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </nav>
-            )}
+            <div ref={loadMoreRef} className="h-px" aria-hidden="true" />
           </>
         )}
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-slate-900 py-8 px-4 text-center text-xs text-slate-500">
-        <p>© 2026 galx.ai - Discovery</p>
-        <div className="flex justify-center gap-4 mt-2">
-          <Link href="/" className="hover:text-[#00e59b] transition">Home</Link>
-          <Link href="/discovery" className="hover:text-[#00e59b] transition">Discover</Link>
-          <Link href="/onboarding" className="hover:text-[#00e59b] transition">Get Started</Link>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

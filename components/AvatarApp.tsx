@@ -20,6 +20,7 @@ import { OnboardingFlow } from './saas/OnboardingFlow';
 import { OverviewPage } from './saas/OverviewPage';
 import { DashboardHeader } from './DashboardHeader';
 import { DashboardSidebar } from './DashboardSidebar';
+import { Footer } from './Footer';
 
 import {
   ShieldAlert,
@@ -304,10 +305,7 @@ export function AvatarApp({
         </main>
       </div>
 
-      <footer className="py-4 text-center text-[10px] font-mono text-slate-600 border-t border-slate-900 bg-slate-950 flex flex-col sm:flex-row items-center sm:justify-between px-6 gap-2 shrink-0">
-        <p>Verified Sandbox Workspace • galx.ai Immersive Creator Showroom</p>
-        <p>Your custom style assets are indexed in secure sandbox node ledger</p>
-      </footer>
+      <Footer variant="dashboard" />
 
       {state.error && (
         <div className="fixed bottom-6 right-6 max-w-sm bg-slate-900/95 border-2 border-red-500/30 text-slate-100 p-5 rounded-2xl shadow-2xl backdrop-blur-md z-[100] flex gap-3.5 leading-normal text-xs items-start">

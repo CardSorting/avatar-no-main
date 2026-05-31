@@ -1,3 +1,6 @@
 {
-  "/discovery/page": "app/discovery/page.js"
+  "/dashboard/billing/page": "app/dashboard/billing/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/discovery/page": "app/discovery/page.js",
+  "/page": "app/page.js"
 }

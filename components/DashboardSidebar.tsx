@@ -24,11 +24,11 @@ interface DashboardSidebarProps {
 }
 
 const NAVIGATION_ITEMS = [
-  { id: 'overview', name: 'Dashboard Hub', icon: LayoutDashboard },
-  { id: 'forge', name: 'AI Avatar Creator', icon: Sparkles },
-  { id: 'library', name: 'My Style Portfolio', icon: ImageIcon },
-  { id: 'sequencer', name: 'Magic Trait Editor', icon: Layers },
-  { id: 'billing', name: 'Plan & Credit Shop', icon: CreditCard }
+  { id: 'overview', name: 'Home', icon: LayoutDashboard },
+  { id: 'forge', name: 'Create Avatar', icon: Sparkles },
+  { id: 'library', name: 'My Gallery', icon: ImageIcon },
+  { id: 'sequencer', name: 'Edit Details', icon: Layers },
+  { id: 'billing', name: 'Plans', icon: CreditCard }
 ] as const;
 
 export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
@@ -73,7 +73,7 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => onTabChange(item.id)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold tracking-wide transition uppercase font-mono cursor-pointer
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition cursor-pointer
                     ${isActive 
                       ? 'bg-[#00e59b]/10 border-l-2 border-[#00e59b] text-[#00e59b]' 
                       : 'text-slate-400 hover:bg-slate-950 hover:text-white'}`}
@@ -93,7 +93,7 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
             onClick={onLogout}
             className="w-full flex items-center justify-between px-3 py-2.5 text-xs text-slate-500 hover:text-red-400 font-sans font-bold tracking-wider transition rounded-lg hover:bg-red-950/20 cursor-pointer"
           >
-            <span>SIGN OUT & EXIT</span>
+            <span>Sign out</span>
             <LogOut className="w-4 h-4" />
           </button>
         </div>
@@ -107,7 +107,7 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
             
             <div className="space-y-6">
               <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
-                <span className="font-mono text-[10px] text-slate-500 font-extrabold uppercase">MENU NAVIGATION</span>
+                <span className="text-xs text-slate-500 font-bold">Menu</span>
                 <button 
                   type="button"
                   onClick={() => setIsMobileMenuOpen(false)} 
@@ -139,7 +139,7 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
                         onTabChange(item.id);
                         setIsMobileMenuOpen(false);
                       }}
-                      className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-xs font-mono font-bold tracking-wide transition uppercase cursor-pointer
+                      className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition cursor-pointer
                         ${isActive 
                           ? 'bg-[#00e59b]/10 text-[#00e59b] border-l-2 border-[#00e59b]' 
                           : 'text-slate-400 hover:bg-slate-950'}`}
@@ -158,7 +158,7 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
                 onClick={onLogout}
                 className="w-full text-center text-xs font-mono font-bold text-red-400 hover:text-red-300 border border-red-500/20 hover:border-red-500/40 py-2.5 rounded-lg bg-red-950/10 cursor-pointer"
               >
-                Disconnect Session
+                Sign out
               </button>
             </div>
 
