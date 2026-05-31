@@ -20,7 +20,7 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({
       className={`
         relative aspect-square rounded-xl overflow-hidden cursor-pointer transition-all duration-200 group
         ${isSelected 
-          ? 'ring-2 ring-indigo-500 ring-offset-2 ring-offset-slate-900 z-10' 
+          ? 'ring-2 ring-[#00e59b] ring-offset-2 ring-offset-slate-900 z-10' 
           : 'ring-1 ring-slate-700 hover:ring-slate-500 hover:shadow-xl'
         }
       `}
@@ -53,7 +53,7 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({
           <div className={`
             w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all
             ${isSelected 
-              ? 'bg-indigo-600 border-indigo-500 text-white' 
+              ? 'bg-[#05cc47] border-[#00e59b] text-slate-950' 
               : 'bg-black/40 border-slate-400 text-transparent hover:border-white'
             }
           `}>

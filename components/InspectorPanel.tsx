@@ -52,9 +52,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   if (isBatch) {
       return (
         <div className="bg-slate-800/60 backdrop-blur-md border border-slate-700/60 rounded-2xl overflow-hidden shadow-2xl flex flex-col animate-slide-in-right">
-             <div className="p-4 border-b border-slate-700/50 bg-indigo-900/20 flex items-center justify-between">
-                 <span className="text-xs font-bold uppercase tracking-wider text-indigo-300">Batch Selection</span>
-                 <span className="text-[10px] font-mono text-indigo-200 bg-indigo-500/20 px-2 py-0.5 rounded-full">{count} items</span>
+             <div className="p-4 border-b border-slate-700/50 bg-[#00e59b]/5 flex items-center justify-between">
+                 <span className="text-xs font-bold uppercase tracking-wider text-[#00e59b]">Batch Selection</span>
+                 <span className="text-[10px] font-mono text-[#00e59b] bg-[#00e59b]/15 px-2 py-0.5 rounded-full">{count} items</span>
              </div>
              
              <div className="p-6 flex-1 overflow-y-auto custom-scrollbar">
@@ -73,7 +73,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                 </p>
 
                 <div className="space-y-2 border-t border-slate-700/30 pt-4 mb-4">
-                    <label className="text-[10px] text-indigo-300 font-bold uppercase tracking-wider block text-center">Organize Selection</label>
+                    <label className="text-[10px] text-[#00e59b] font-bold uppercase tracking-wider block text-center">Organize Selection</label>
                     <div className="flex gap-2 justify-center">
                         {(['Drafts', 'Favorites', 'Remixes'] as const).map(catName => {
                             return (
@@ -133,7 +133,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
         <div className="p-5 space-y-6">
             <div className="space-y-2">
-                <label className="text-xs text-indigo-300 font-semibold uppercase tracking-wider">Prompt</label>
+                <label className="text-xs text-[#00e59b] font-semibold uppercase tracking-wider">Prompt</label>
                 <div className="bg-slate-950 p-3 rounded-lg border border-slate-800/80">
                     <p className="text-xs text-slate-300 leading-relaxed max-h-[100px] overflow-y-auto custom-scrollbar italic">
                         "{primaryAvatar.prompt}"
@@ -142,12 +142,12 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             </div>
 
             <div className="space-y-2 pt-2 border-t border-slate-700/30">
-                <label className="text-xs text-indigo-300 font-semibold uppercase tracking-wider block">Category Tag</label>
+                <label className="text-xs text-[#00e59b] font-semibold uppercase tracking-wider block">Category Tag</label>
                 <div className="flex gap-2">
                     {(['Drafts', 'Favorites', 'Remixes'] as const).map(catName => {
                         const isSelected = (primaryAvatar.category || 'Drafts') === catName;
                         const badgeColor = isSelected 
-                            ? 'bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-950/45' 
+                            ? 'bg-[#05cc47] border-[#00e59b] text-black shadow-lg shadow-emerald-950/45' 
                             : 'bg-slate-950 text-slate-400 hover:text-slate-200 hover:bg-slate-900 border-slate-850';
                         return (
                             <button
@@ -180,7 +180,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                   <Button 
                     onClick={() => onShareToFeed(primaryAvatar)}
                     variant="secondary"
-                    className="w-full justify-center text-xs border border-indigo-500/30 text-indigo-300 hover:bg-indigo-500/10 flex items-center justify-center gap-1.5 py-2.5"
+                    className="w-full justify-center text-xs border border-[#00e59b]/30 text-[#00e59b] hover:bg-[#00e59b]/10 flex items-center justify-center gap-1.5 py-2.5"
                   >
                     <span>Share to galx.ai Feed 🌌</span>
                   </Button>

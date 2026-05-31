@@ -156,12 +156,12 @@ const ImagePreview: React.FC<{ src: string; alt: string; isLoading: boolean; loa
         className={`absolute inset-0 flex flex-col items-center justify-center backdrop-blur-sm z-20 transition-all duration-300
         ${isLoading ? 'bg-slate-900/60 opacity-100 visible' : 'bg-transparent opacity-0 invisible pointer-events-none'}`}
       >
-        <div className="bg-slate-900/80 p-4 rounded-2xl shadow-2xl border border-indigo-500/30 flex flex-col items-center animate-bounce-in">
-            <svg className="animate-spin h-8 w-8 text-indigo-400 mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <div className="bg-slate-900/80 p-4 rounded-2xl shadow-2xl border border-[#00e59b]/30 flex flex-col items-center animate-bounce-in">
+            <svg className="animate-spin h-8 w-8 text-[#00e59b] mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
-            <span className="text-indigo-200 font-bold text-xs uppercase tracking-widest">{loadingMessage || 'Processing'}</span>
+            <span className="text-[#00e59b] font-bold text-xs uppercase tracking-widest">{loadingMessage || 'Processing'}</span>
         </div>
       </div>
     </div>
@@ -192,7 +192,7 @@ const BatchFilmstrip: React.FC<{
             className={`
               relative shrink-0 w-16 h-16 rounded-lg overflow-hidden border transition-all snap-start group
               ${avatar.id === selectedId 
-                ? 'border-indigo-500 ring-2 ring-indigo-500/30 opacity-100 scale-105 z-10' 
+                ? 'border-[#00e59b] ring-2 ring-[#00e59b]/30 opacity-100 scale-105 z-10' 
                 : 'border-slate-700 opacity-60 hover:opacity-100 hover:border-slate-500 hover:scale-105'}
             `}
           >
@@ -204,7 +204,7 @@ const BatchFilmstrip: React.FC<{
             />
             {/* Active Indicator */}
             {avatar.id === selectedId && (
-              <div className="absolute inset-0 ring-inset ring-2 ring-indigo-500 rounded-lg"></div>
+              <div className="absolute inset-0 ring-inset ring-2 ring-[#00e59b] rounded-lg"></div>
             )}
           </button>
         ))}
@@ -435,7 +435,7 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                     value={editPrompt}
                     onChange={(e) => setEditPrompt(e.target.value)}
                     placeholder="Custom instruction (e.g., 'Make it cybernetic')"
-                    className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all placeholder-slate-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-[#00e59b] outline-none transition-all placeholder-slate-600 disabled:opacity-50 disabled:cursor-not-allowed"
                     disabled={isLoading}
                   />
                   <Button 
@@ -462,14 +462,14 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                <button 
                   onClick={() => setMode('instant')}
                   disabled={isBatching}
-                  className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${mode === 'instant' ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}`}
+                  className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${mode === 'instant' ? 'bg-[#05cc47] text-slate-950 shadow-lg' : 'text-slate-400 hover:text-white'}`}
                >
                   Instant Edit
                </button>
                <button 
                   onClick={() => setMode('batch')}
                   disabled={isBatching}
-                  className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${mode === 'batch' ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}`}
+                  className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${mode === 'batch' ? 'bg-[#05cc47] text-slate-950 shadow-lg' : 'text-slate-400 hover:text-white'}`}
                >
                   Batch Variations
                </button>
@@ -496,13 +496,13 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
         {/* Sequence Queue UI (Only in Batch Mode) */}
         {mode === 'batch' && (
            <div className={`mb-8 p-5 rounded-xl border border-dashed transition-all animate-scale-in flex flex-col gap-4 
-             ${state.queue.length > 0 ? 'bg-slate-950 border-indigo-500/30' : 'bg-slate-800/30 border-slate-700/30'}
+             ${state.queue.length > 0 ? 'bg-slate-950 border-[#00e59b]/30' : 'bg-slate-800/30 border-slate-700/30'}
            `}>
              
              {/* HEADER AND CLEAR BUTTON */}
              <div className="flex items-center justify-between border-b border-slate-800 pb-2">
                <div className="flex items-center gap-2">
-                   <div className="h-2 w-2 rounded-full bg-indigo-500 animate-pulse"></div>
+                   <div className="h-2 w-2 rounded-full bg-[#00e59b] animate-pulse"></div>
                    <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">Staging Area</span>
                    <span className="bg-slate-800 text-slate-400 text-[10px] px-2 py-0.5 rounded-full font-mono border border-slate-700">{state.queue.length} Pending</span>
                </div>
@@ -513,14 +513,14 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
 
              {/* GLOBAL PROGRESS BAR */}
              {isBatching && state.batchProgress && (
-               <div className="w-full space-y-1.5 bg-slate-900 p-3 rounded-lg border border-indigo-500/20 shadow-inner">
-                 <div className="flex justify-between text-[10px] uppercase font-bold text-indigo-300 tracking-wider">
+               <div className="w-full space-y-1.5 bg-slate-900 p-3 rounded-lg border border-[#00e59b]/20 shadow-inner">
+                 <div className="flex justify-between text-[10px] uppercase font-bold text-[#00e59b] tracking-wider">
                     <span>Batch Progress</span>
                     <span>{Math.round((state.batchProgress.current / state.batchProgress.total) * 100)}%</span>
                  </div>
                  <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
                     <div 
-                      className="h-full bg-gradient-to-r from-indigo-600 to-purple-500 transition-all duration-500 ease-out relative"
+                      className="h-full bg-gradient-to-r from-[#00e59b] to-[#05cc47] transition-all duration-500 ease-out relative"
                       style={{ width: `${(state.batchProgress.current / state.batchProgress.total) * 100}%` }}
                     >
                       <div className="absolute inset-0 bg-white/20 animate-[shimmer_1s_infinite] w-full h-full"></div>
@@ -544,7 +544,7 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
              ) : (
                <div className="relative pl-4">
                    {/* Vertical Connector Line for Branching */}
-                   <div className="absolute left-0 top-2 bottom-2 w-0.5 bg-indigo-900/50 rounded-full"></div>
+                   <div className="absolute left-0 top-2 bottom-2 w-0.5 bg-emerald-900/50 rounded-full"></div>
                    
                    <div className="grid grid-cols-1 gap-2 relative max-h-[300px] overflow-y-auto custom-scrollbar pr-1">
                        {state.queue.map((item, idx) => {
@@ -563,11 +563,11 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                          return (
                            <div key={item.id} className="relative group">
                              {/* Connector Branch */}
-                             <div className="absolute -left-4 top-1/2 w-4 h-0.5 bg-indigo-900/50 -translate-y-1/2"></div>
+                             <div className="absolute -left-4 top-1/2 w-4 h-0.5 bg-emerald-900/50 -translate-y-1/2"></div>
                              
                              <div 
                                className={`flex items-center gap-3 bg-slate-900 text-slate-300 text-sm p-3 rounded-lg border shadow-sm animate-pop-in transition-all duration-300 overflow-hidden
-                                 ${status === 'processing' ? 'border-indigo-500 ring-1 ring-indigo-500/50 bg-indigo-950/80 shadow-indigo-900/20' : ''}
+                                 ${status === 'processing' ? 'border-[#00e59b] ring-1 ring-[#00e59b]/50 bg-emerald-950/20 shadow-emerald-950/20' : ''}
                                  ${status === 'success' ? 'border-emerald-800 bg-emerald-950/30 opacity-75 grayscale-[0.3]' : ''}
                                  ${status === 'failure' ? 'border-red-500 bg-red-900/20' : ''}
                                  ${status === 'pending' ? 'border-slate-800 hover:border-slate-600' : ''}
@@ -575,7 +575,7 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                              >
                                {/* Status Indicator */}
                                <span className={`flex items-center justify-center w-6 h-6 rounded-full text-xs font-mono border z-10 shrink-0 transition-all duration-300
-                                   ${status === 'processing' ? 'bg-indigo-600 border-indigo-500 text-white scale-110 shadow-lg shadow-indigo-500/50' : ''}
+                                   ${status === 'processing' ? 'bg-[#05cc47] border-[#00e59b] text-slate-950 scale-110 shadow-lg shadow-emerald-950/50' : ''}
                                    ${status === 'success' ? 'bg-emerald-600 border-emerald-500 text-white' : ''}
                                    ${status === 'failure' ? 'bg-red-600 border-red-500 text-white' : ''}
                                    ${status === 'pending' ? 'bg-slate-800 border-slate-700 text-slate-500' : ''}
@@ -598,7 +598,7 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                                <span className="text-xl w-8 text-center">{item.icon}</span>
                                <div className="flex-1 min-w-0">
                                  <p className={`font-medium truncate transition-colors text-xs uppercase tracking-wide
-                                   ${status === 'processing' ? 'text-indigo-300' : 'text-slate-400'}
+                                   ${status === 'processing' ? 'text-[#00e59b]' : 'text-slate-400'}
                                  `}>
                                    Variation {idx + 1}
                                  </p>
@@ -606,7 +606,7 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                                     {item.label}
                                  </p>
                                  
-                                 {status === 'processing' && <p className="text-[10px] text-indigo-400 animate-pulse mt-0.5">Processing...</p>}
+                                 {status === 'processing' && <p className="text-[10px] text-[#00e59b] animate-pulse mt-0.5">Processing...</p>}
                                </div>
 
                                {/* Actions (Only visible when pending) */}
@@ -630,7 +630,7 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
 
              <Button 
                onClick={actions.runBatch}
-               className="w-full mt-2 py-3 text-sm font-bold shadow-lg shadow-indigo-900/20"
+               className="w-full mt-2 py-3 text-sm font-bold shadow-lg shadow-emerald-950/20"
                isLoading={isBatching}
                disabled={state.queue.length === 0}
                variant="primary"
@@ -646,7 +646,7 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                 <button
                     onClick={() => setActiveTab('traits')}
                     className={`flex-1 pb-3 text-sm font-medium transition-colors border-b-2 
-                        ${activeTab === 'traits' ? 'border-indigo-500 text-indigo-400' : 'border-transparent text-slate-500 hover:text-slate-300'}
+                        ${activeTab === 'traits' ? 'border-[#00e59b] text-[#00e59b]' : 'border-transparent text-slate-500 hover:text-slate-300'}
                     `}
                 >
                     Visual Traits
@@ -654,7 +654,7 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                 <button
                     onClick={() => setActiveTab('text')}
                     className={`flex-1 pb-3 text-sm font-medium transition-colors border-b-2
-                        ${activeTab === 'text' ? 'border-indigo-500 text-indigo-400' : 'border-transparent text-slate-500 hover:text-slate-300'}
+                        ${activeTab === 'text' ? 'border-[#00e59b] text-[#00e59b]' : 'border-transparent text-slate-500 hover:text-slate-300'}
                     `}
                 >
                     Custom Instructions
@@ -685,7 +685,7 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                                             value={bulkText}
                                             onChange={(e) => setBulkText(e.target.value)}
                                             placeholder={`Enter multiple instructions, one per line.\nExample:\nMake it blue\nAdd sunglasses\nChange background to mars`}
-                                            className="w-full h-32 bg-slate-800 border border-slate-700 rounded-lg p-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none resize-none mb-3 placeholder-slate-600"
+                                            className="w-full h-32 bg-slate-800 border border-slate-700 rounded-lg p-3 text-sm focus:ring-2 focus:ring-[#00e59b] outline-none resize-none mb-3 placeholder-slate-600"
                                             disabled={isLoading}
                                         />
                                         <div className="flex flex-col gap-2">
@@ -699,7 +699,7 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                                             </Button>
                                             <button 
                                                 onClick={() => setIsBulkPasteMode(false)}
-                                                className="text-xs text-slate-500 hover:text-indigo-400 underline transition-colors"
+                                                className="text-xs text-slate-500 hover:text-[#00e59b] underline transition-colors"
                                             >
                                                 Back to single entry
                                             </button>
@@ -719,14 +719,14 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                                                     }
                                                 }}
                                                 placeholder="e.g., Change hair to neon green"
-                                                className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition-all placeholder-slate-600 disabled:opacity-50"
+                                                className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#00e59b] outline-none transition-all placeholder-slate-600 disabled:opacity-50"
                                                 disabled={isLoading}
                                                 autoFocus
                                             />
                                             <button
                                                 onClick={handleSingleTextSubmit}
                                                 disabled={!textInput.trim() || isLoading}
-                                                className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white rounded-lg px-3 flex items-center justify-center transition-colors"
+                                                className="bg-[#05cc47] hover:bg-[#00e59b] disabled:opacity-50 text-slate-950 font-bold rounded-lg px-3 flex items-center justify-center transition-colors"
                                                 title="Add to queue"
                                             >
                                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
@@ -738,14 +738,14 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                                         <div className="flex items-center justify-center gap-6 pt-2 border-t border-slate-700/50">
                                             <button 
                                                 onClick={() => setIsBulkPasteMode(true)}
-                                                className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1 transition-colors group"
+                                                className="text-xs text-[#00e59b] hover:text-[#00e59b]/80 flex items-center gap-1 transition-colors group"
                                             >
                                                 <span className="opacity-50 group-hover:opacity-100">📋</span> Paste Text List
                                             </button>
                                             <div className="w-px h-3 bg-slate-700"></div>
                                             <button 
                                                 onClick={() => setIsJsonModalOpen(true)}
-                                                className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1 transition-colors group"
+                                                className="text-xs text-[#00e59b] hover:text-[#00e59b]/80 flex items-center gap-1 transition-colors group"
                                             >
                                                 <span className="opacity-50 group-hover:opacity-100">{}</span> Import JSON
                                             </button>
@@ -777,7 +777,7 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
                     value={jsonInput}
                     onChange={(e) => setJsonInput(e.target.value)}
                     placeholder={EDIT_JSON_TEMPLATE}
-                    className="w-full h-64 bg-slate-950 border border-slate-700 rounded-lg p-4 font-mono text-xs text-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none resize-none custom-scrollbar"
+                    className="w-full h-64 bg-slate-950 border border-slate-700 rounded-lg p-4 font-mono text-xs text-slate-300 focus:ring-2 focus:ring-[#00e59b] outline-none resize-none custom-scrollbar"
                 />
                  <button 
                     onClick={handleCopyTemplate}

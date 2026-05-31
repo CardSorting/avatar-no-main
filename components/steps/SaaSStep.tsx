@@ -177,22 +177,22 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
     <div className="w-full max-w-6xl mx-auto space-y-8 pb-20 animate-fade-in text-slate-200">
       
       {/* 1. Header Hero Card */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-slate-850 to-indigo-950/40 rounded-3xl p-8 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl shadow-indigo-950/10">
+      <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-slate-850 to-[#00e59b]/5 rounded-3xl p-8 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl shadow-emerald-950/10">
         <div className="absolute inset-0 bg-grid-white/[0.02] -z-10" />
-        <div className="absolute right-0 bottom-0 w-80 h-80 bg-indigo-505/10 blur-3xl rounded-full pointer-events-none" />
+        <div className="absolute right-0 bottom-0 w-80 h-80 bg-[#00e59b]/10 blur-3xl rounded-full pointer-events-none" />
         
         {/* Left Side: Profile and current state */}
         <div className="space-y-4 flex-1 text-center md:text-left">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 justify-center md:justify-start">
-            <div className="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center text-xl shadow-lg border border-indigo-400/20">
+            <div className="w-12 h-12 rounded-xl bg-[#05cc47] text-black flex items-center justify-center text-xl shadow-lg border border-[#00e59b]/25">
               ⚡
             </div>
             <div>
               <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2 justify-center sm:justify-start">
                 Pricing & Resource Allocation
                 <span className={`text-xs px-2.5 py-1 rounded-full font-sans font-bold tracking-wider uppercase inline-block
-                  ${subscription.tier === 'studio' ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40' : ''}
-                  ${subscription.tier === 'creator' ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40' : ''}
+                  ${subscription.tier === 'studio' ? 'bg-[#00e59b]/25 text-[#00e59b] border border-[#00e59b]/40' : ''}
+                  ${subscription.tier === 'creator' ? 'bg-[#00e59b]/20 text-[#00e59b] border border-[#00e59b]/35' : ''}
                   ${subscription.tier === 'free' ? 'bg-slate-800 text-slate-400 border border-slate-700' : ''}
                 `}>
                   {subscription.planName}
@@ -210,14 +210,14 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
         <div className="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 text-center space-y-3 shrink-0 w-full md:w-auto min-w-[200px]">
           <span className="text-xs font-sans text-slate-500 uppercase tracking-widest block">Available Image Credits</span>
           <div className="flex items-baseline justify-center gap-1.5 font-sans font-semibold">
-            <span className="text-4xl font-extrabold text-indigo-400 tracking-tight animate-pulse">
+            <span className="text-4xl font-extrabold text-[#00e59b] tracking-tight animate-pulse">
               {subscription.creditsRemaining}
             </span>
             <span className="text-slate-500 text-sm">/ {subscription.creditsLimit} total</span>
           </div>
           <div className="w-full bg-slate-850 h-1.5 rounded-full overflow-hidden">
             <div 
-              className="h-full bg-gradient-to-r from-indigo-500 to-indigo-400 rounded-full transition-all duration-500"
+              className="h-full bg-gradient-to-r from-[#00e59b] to-[#05cc47] rounded-full transition-all duration-500"
               style={{ width: `${Math.min(100, (subscription.creditsRemaining / subscription.creditsLimit) * 100)}%` }}
             />
           </div>
@@ -225,7 +225,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
           <div className="flex gap-2 justify-center pt-2">
             <button 
               onClick={handleRequestTrialBoost}
-              className="text-[10px] font-sans font-bold tracking-wider bg-indigo-500/10 hover:bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 px-2.5 py-1 rounded-md transition-all uppercase"
+              className="text-[10px] font-sans font-bold tracking-wider bg-[#00e59b]/10 hover:bg-[#00e59b]/15 text-[#00e59b] border border-[#00e59b]/35 px-2.5 py-1 rounded-md transition-all uppercase"
             >
               🎁 Collect Trial +20 Credits
             </button>
@@ -237,19 +237,19 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
       <div className="flex border-b border-slate-800">
         <button 
           onClick={() => setActiveSubTab('overview')}
-          className={`px-6 py-3 text-sm font-semibold tracking-wide border-b-2 transition-all cursor-pointer ${activeSubTab === 'overview' ? 'border-indigo-500 text-indigo-400' : 'border-transparent text-slate-400 hover:text-slate-200'}`}
+          className={`px-6 py-3 text-sm font-semibold tracking-wide border-b-2 transition-all cursor-pointer ${activeSubTab === 'overview' ? 'border-[#00e59b] text-[#00e59b]' : 'border-transparent text-slate-400 hover:text-slate-200'}`}
         >
           Plans & Add-Ons Overview
         </button>
         <button 
           onClick={() => setActiveSubTab('billing')}
-          className={`px-6 py-3 text-sm font-semibold tracking-wide border-b-2 transition-all cursor-pointer ${activeSubTab === 'billing' ? 'border-indigo-500 text-indigo-400' : 'border-transparent text-slate-400 hover:text-slate-200'}`}
+          className={`px-6 py-3 text-sm font-semibold tracking-wide border-b-2 transition-all cursor-pointer ${activeSubTab === 'billing' ? 'border-[#00e59b] text-[#00e59b]' : 'border-transparent text-slate-400 hover:text-slate-200'}`}
         >
           Payment Invoices & Receipts
         </button>
         <button 
           onClick={() => setActiveSubTab('transactions')}
-          className={`px-6 py-3 text-sm font-semibold tracking-wide border-b-2 transition-all cursor-pointer ${activeSubTab === 'transactions' ? 'border-indigo-500 text-indigo-400' : 'border-transparent text-slate-400 hover:text-slate-200'}`}
+          className={`px-6 py-3 text-sm font-semibold tracking-wide border-b-2 transition-all cursor-pointer ${activeSubTab === 'transactions' ? 'border-[#00e59b] text-[#00e59b]' : 'border-transparent text-slate-400 hover:text-slate-200'}`}
         >
           Credits Usage Logs
         </button>
@@ -285,7 +285,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                 </div>
                 <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
                   <div 
-                    className="h-full bg-indigo-500 rounded-full transition-all duration-350"
+                    className="h-full bg-[#00e59b] rounded-full transition-all duration-350"
                     style={{ width: `${storagePercentage}%` }}
                   />
                 </div>
@@ -306,7 +306,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
 
               <div className="flex items-center justify-between pt-2 border-t border-slate-700/40">
                 <span className="text-xs text-slate-400 font-medium">Generation Weight:</span>
-                <span className="text-sm font-bold font-mono text-indigo-400 bg-indigo-505/10 px-2 py-1 rounded">
+                <span className="text-sm font-bold font-mono text-[#00e59b] bg-[#00e59b]/10 px-2 py-1 rounded">
                   {selectedModel === 'google/nano-banana-2-hd' ? '20 credits' : '10 credits'}
                 </span>
               </div>
@@ -341,11 +341,11 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
               </div>
               <div className="flex items-center gap-4 text-xs font-mono text-slate-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-indigo-500" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#00e59b]" />
                   Generation Items
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-indigo-400 opacity-50" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#05cc47] opacity-50" />
                   Average Costs Rate (15/day)
                 </span>
               </div>
@@ -356,8 +356,8 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
               <svg className="w-full h-full" viewBox="0 0 700 150" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="glowGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#6366f1" stopOpacity="0.32" />
-                    <stop offset="100%" stopColor="#6366f1" stopOpacity="0.0" />
+                    <stop offset="0%" stopColor="#00e59b" stopOpacity="0.32" />
+                    <stop offset="100%" stopColor="#00e59b" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
                 
@@ -380,7 +380,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                 <path 
                   d="M 50 130 C 120 110, 175 100, 250 85 C 325 50, 375 75, 450 60 C 525 50, 575 110, 650 100" 
                   fill="none" 
-                  stroke="#4f46e5" 
+                  stroke="#05cc47" 
                   strokeWidth="3.5" 
                   strokeLinecap="round" 
                 />
@@ -401,10 +401,10 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                   <g key={i}>
                     <circle 
                       cx={pt.x} cy={pt.y} r="5" 
-                      fill="#6366f1" 
+                      fill="#00e59b" 
                       stroke="#0f172a" 
                       strokeWidth="2.5" 
-                      className="cursor-pointer hover:scale-150 hover:fill-indigo-300 transition-transform"
+                      className="cursor-pointer hover:scale-150 hover:fill-emerald-300 transition-transform"
                     />
                     
                     {/* Tooltip text above vertices (Only on hover is simulated, displayed here subtly) */}
@@ -420,7 +420,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                 ))}
               </svg>
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-indigo-400 bg-indigo-950/20 px-3 py-2 border border-indigo-900/30 rounded-lg">
+            <div className="flex items-center gap-1.5 text-xs text-[#00e59b] bg-emerald-950/20 px-3 py-2 border border-emerald-900/30 rounded-lg">
               <span>ℹ️</span>
               <p>Weekly peak consumption: <strong>34 credits burnt</strong> processing complex traits batch cues on Wednesday.</p>
             </div>
@@ -437,10 +437,10 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
               
               {/* PLAN 1: Free Starter */}
               <div className={`p-6 rounded-2xl border flex flex-col justify-between gap-6 transition-all relative overflow-hidden
-                ${subscription.tier === 'free' ? 'bg-slate-900/60 border-indigo-500/80 shadow-2xl ring-1 ring-indigo-500/35' : 'bg-slate-800/25 border-slate-800 hover:border-slate-700/60'}`}
+                ${subscription.tier === 'free' ? 'bg-slate-900/60 border-[#00e59b]/80 shadow-2xl ring-1 ring-[#00e59b]/35' : 'bg-slate-800/25 border-slate-800 hover:border-slate-700/60'}`}
               >
                 {subscription.tier === 'free' && (
-                  <span className="absolute top-3 right-3 text-[10px] font-mono tracking-widest bg-indigo-505/20 text-indigo-300 border border-indigo-500/40 px-2.5 py-0.5 rounded-full font-bold uppercase">Active</span>
+                  <span className="absolute top-3 right-3 text-[10px] font-mono tracking-widest bg-[#00e59b]/20 text-[#00e59b] border border-[#00e59b]/40 px-2.5 py-0.5 rounded-full font-bold uppercase">Active</span>
                 )}
                 
                 <div className="space-y-4">
@@ -487,19 +487,19 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
 
               {/* PLAN 2: Premium Creator */}
               <div className={`p-6 rounded-2xl border flex flex-col justify-between gap-6 transition-all relative overflow-hidden
-                ${subscription.tier === 'creator' ? 'bg-slate-900/60 border-indigo-500/80 shadow-2xl ring-1 ring-indigo-500/35' : 'bg-slate-800/25 border-slate-850 hover:border-slate-800/60'}`}
+                ${subscription.tier === 'creator' ? 'bg-slate-900/60 border-[#00e59b]/80 shadow-2xl ring-1 ring-[#00e59b]/35' : 'bg-slate-800/25 border-slate-850 hover:border-slate-800/60'}`}
               >
                 {subscription.tier === 'creator' && (
-                  <span className="absolute top-3 right-3 text-[10px] font-mono tracking-widest bg-indigo-500/25 text-indigo-300 border border-indigo-500/50 px-2.5 py-0.5 rounded-full font-bold uppercase">Active</span>
+                  <span className="absolute top-3 right-3 text-[10px] font-mono tracking-widest bg-[#00e59b]/25 text-[#00e59b] border border-[#00e59b]/50 px-2.5 py-0.5 rounded-full font-bold uppercase">Active</span>
                 )}
-                <div className="absolute -top-10 -right-10 w-28 h-28 bg-indigo-500/10 blur-xl rounded-full pointer-events-none" />
+                <div className="absolute -top-10 -right-10 w-28 h-28 bg-[#00e59b]/10 blur-xl rounded-full pointer-events-none" />
                 
                 <div className="space-y-4">
                   <div className="space-y-1">
-                    <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest font-mono">Best Value</span>
+                    <span className="text-xs font-mono font-bold text-[#00e59b] uppercase tracking-widest font-mono">Best Value</span>
                     <h4 className="text-xl font-bold text-white flex items-center gap-1.5">
                       Premium Creator
-                      <span className="text-[9px] font-mono leading-none bg-indigo-500 text-white font-bold px-1.5 py-0.5 rounded uppercase">PRO</span>
+                      <span className="text-[9px] font-mono leading-none bg-[#00e59b] text-white font-bold px-1.5 py-0.5 rounded uppercase">PRO</span>
                     </h4>
                     <p className="text-xs text-slate-400">Designed for artists executing complex trait combinations.</p>
                   </div>
@@ -512,19 +512,19 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                   {/* Benefit checklists */}
                   <ul className="space-y-2 text-xs text-slate-300 border-t border-slate-700/40 pt-4">
                     <li className="flex items-center gap-2">
-                      <span className="text-indigo-400">✓</span> <strong>250 Credits Refill Monthly</strong>
+                      <span className="text-[#00e59b]">✓</span> <strong>250 Credits Refill Monthly</strong>
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="text-indigo-400">✓</span> <strong>HD Image Generation Model</strong>
+                      <span className="text-[#00e59b]">✓</span> <strong>HD Image Generation Model</strong>
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="text-indigo-400">✓</span> 100 Library avatar slots scale
+                      <span className="text-[#00e59b]">✓</span> 100 Library avatar slots scale
                     </li>
                     <li className="flex items-center gap-2 font-semibold">
-                      <span className="text-indigo-400">✓</span> Batch processing loops (max 10)
+                      <span className="text-[#00e59b]">✓</span> Batch processing loops (max 10)
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="text-indigo-400">✓</span> Expedited prompt processing queue
+                      <span className="text-[#00e59b]">✓</span> Expedited prompt processing queue
                     </li>
                   </ul>
                 </div>
@@ -540,15 +540,15 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
 
               {/* PLAN 3: Studio / Pro */}
               <div className={`p-6 rounded-2xl border flex flex-col justify-between gap-6 transition-all relative overflow-hidden
-                ${subscription.tier === 'studio' ? 'bg-slate-900/60 border-purple-500/80 shadow-2xl ring-1 ring-purple-500/35' : 'bg-slate-800/25 border-slate-850 hover:border-slate-800/60'}`}
+                ${subscription.tier === 'studio' ? 'bg-slate-900/60 border-[#00e59b]/80 shadow-2xl ring-1 ring-[#00e59b]/35' : 'bg-slate-800/25 border-slate-850 hover:border-slate-800/60'}`}
               >
                 {subscription.tier === 'studio' && (
-                  <span className="absolute top-3 right-3 text-[10px] font-mono tracking-widest bg-purple-500/20 text-purple-300 border border-purple-500/40 px-2.5 py-0.5 rounded-full font-bold uppercase">Active</span>
+                  <span className="absolute top-3 right-3 text-[10px] font-mono tracking-widest bg-[#00e59b]/20 text-[#00e59b] border border-[#00e59b]/40 px-2.5 py-0.5 rounded-full font-bold uppercase">Active</span>
                 )}
                 
                 <div className="space-y-4">
                   <div className="space-y-1">
-                    <span className="text-xs font-mono font-bold text-purple-400 uppercase tracking-widest font-mono">Enterprise spec</span>
+                    <span className="text-xs font-mono font-bold text-[#00e59b] uppercase tracking-widest font-mono">Enterprise spec</span>
                     <h4 className="text-xl font-bold text-white">Pro Studio</h4>
                     <p className="text-xs text-slate-400">High frequency queues and infinite production assets.</p>
                   </div>
@@ -560,20 +560,20 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
 
                   {/* Benefit checklists */}
                   <ul className="space-y-2 text-xs text-slate-300 border-t border-slate-700/40 pt-4">
-                    <li className="flex items-center gap-2 animate-pulse font-bold text-purple-300">
-                      <span className="text-purple-400">⚡</span> 1,200 Credits Refill Monthly
+                    <li className="flex items-center gap-2 animate-pulse font-bold text-[#00e59b]">
+                      <span className="text-[#00e59b]">⚡</span> 1,200 Credits Refill Monthly
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="text-purple-400">✓</span> Uncapped HD model generation
+                      <span className="text-[#00e59b]">✓</span> Uncapped HD model generation
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="text-purple-400">✓</span> <strong>Unlimited library storage slots</strong>
+                      <span className="text-[#00e59b]">✓</span> <strong>Unlimited library storage slots</strong>
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="text-purple-400">✓</span> Batch processing loops (max 30)
+                      <span className="text-[#00e59b]">✓</span> Batch processing loops (max 30)
                     </li>
                     <li className="flex items-center gap-2 font-semibold">
-                      <span className="text-purple-400">✓</span> Commercial use assets licensing
+                      <span className="text-[#00e59b]">✓</span> Commercial use assets licensing
                     </li>
                   </ul>
                 </div>
@@ -618,7 +618,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                 <div>
                   <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
                     💎 Mega Boost Pack
-                    <span className="text-[10px] font-mono bg-indigo-500/10 border border-indigo-400/20 px-1 rounded text-indigo-300">+150 tokens</span>
+                    <span className="text-[10px] font-mono bg-[#00e59b]/10 border border-[#00e59b]/20 px-1 rounded text-[#00e59b]">+150 tokens</span>
                   </h4>
                   <p className="text-xs text-slate-450 mt-1">Refills 15 more standard generations instantly.</p>
                 </div>
@@ -671,9 +671,9 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                       <td className="p-4 font-mono text-slate-400">{new Date(tx.timestamp).toLocaleString()}</td>
                       <td className="p-4 font-semibold uppercase tracking-wider text-[10px]">
                         <span className={`px-2 py-0.5 rounded font-mono
-                          ${tx.type === 'generation' ? 'bg-indigo-500/15 text-indigo-300' : ''}
+                          ${tx.type === 'generation' ? 'bg-[#00e59b]/15 text-[#00e59b]' : ''}
                           ${tx.type === 'edit' ? 'bg-amber-500/15 text-amber-300' : ''}
-                          ${tx.type === 'batch' ? 'bg-purple-500/15 text-purple-300' : ''}
+                          ${tx.type === 'batch' ? 'bg-[#00e59b]/15 text-[#00e59b]' : ''}
                           ${tx.type === 'upgrade' || tx.type === 'purchase' ? 'bg-emerald-500/15 text-emerald-300' : ''}
                         `}>
                           {tx.type}
@@ -710,7 +710,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
             <div className="bg-slate-800/20 p-5 rounded-xl border border-slate-850 flex flex-col justify-between">
               <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Active Stripe customer token</span>
               <span className="text-sm font-mono font-bold text-slate-200 block mt-2 select-all">cus_Rf9XkBananaBllng77</span>
-              <div className="text-[10px] text-indigo-400 mt-4 leading-relaxed bg-indigo-950/20 p-2.5 rounded border border-indigo-900/30">
+              <div className="text-[10px] text-[#00e59b] mt-4 leading-relaxed bg-emerald-950/20 p-2.5 rounded border border-emerald-900/30">
                 ⚡ Linked to visa payment ending in **** 4242
               </div>
             </div>
@@ -737,7 +737,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                     setStripeStatus("Access Stripe Portal config (external link)");
                   }, 2500);
                 }}
-                className="text-[10px] text-indigo-400 font-semibold underline hover:text-indigo-300 text-left mt-4 block"
+                className="text-[10px] text-[#00e59b] font-semibold underline hover:text-[#00e59b] text-left mt-4 block"
               >
                 {stripeStatus}
               </button>
@@ -783,7 +783,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                             link.click();
                             URL.revokeObjectURL(url);
                           }}
-                          className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 font-mono transition-colors underline flex items-center gap-1 justify-end ml-auto"
+                          className="text-xs font-semibold text-[#00e59b] hover:text-emerald-300 font-mono transition-colors underline flex items-center gap-1 justify-end ml-auto"
                         >
                           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
                           Download Invoice
@@ -816,7 +816,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                 </div>
                 <div className="text-right shrink-0">
                   <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest block">Total due</span>
-                  <strong className="text-indigo-400 text-xl font-bold font-mono">${checkoutTarget.cost.toFixed(2)}</strong>
+                  <strong className="text-[#00e59b] text-xl font-bold font-mono">${checkoutTarget.cost.toFixed(2)}</strong>
                 </div>
               </div>
 
@@ -832,7 +832,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                     value={cardName}
                     onChange={(e) => setCardName(e.target.value)}
                     placeholder="E.g., WILL CRUZ"
-                    className="w-full bg-slate-950 border border-slate-750 rounded-lg py-2.5 px-4 text-sm font-semibold tracking-wide text-white focus:ring-1 focus:ring-indigo-500 outline-none placeholder-slate-700 transition"
+                    className="w-full bg-slate-950 border border-slate-750 rounded-lg py-2.5 px-4 text-sm font-semibold tracking-wide text-white focus:ring-1 focus:ring-[#00e59b] outline-none placeholder-slate-700 transition"
                   />
                 </div>
 
@@ -845,7 +845,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                       value={cardNumber}
                       onChange={handleCardNumberChange}
                       placeholder="4242 4242 4242 4242"
-                      className="w-full bg-slate-950 border border-slate-755 rounded-lg py-2.5 px-4 pl-11 text-sm font-bold tracking-widest text-indigo-200 font-mono focus:ring-1 focus:ring-indigo-500 outline-none placeholder-slate-700 transition"
+                      className="w-full bg-slate-950 border border-slate-755 rounded-lg py-2.5 px-4 pl-11 text-sm font-bold tracking-widest text-[#00e59b] font-mono focus:ring-1 focus:ring-[#00e59b] outline-none placeholder-slate-700 transition"
                     />
                     <span className="absolute left-4 top-1/2 -translate-y-1/2 block text-slate-500 text-sm">💳</span>
                   </div>
@@ -860,7 +860,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                       value={cardExpiry}
                       onChange={handleExpiryChange}
                       placeholder="12/28"
-                      className="w-full bg-slate-950 border border-slate-750 rounded-lg py-2.5 px-4 text-sm font-bold tracking-widest text-center text-slate-200 font-mono focus:ring-1 focus:ring-indigo-500 outline-none placeholder-slate-700 transition"
+                      className="w-full bg-slate-950 border border-slate-750 rounded-lg py-2.5 px-4 text-sm font-bold tracking-widest text-center text-slate-200 font-mono focus:ring-1 focus:ring-[#00e59b] outline-none placeholder-slate-700 transition"
                     />
                   </div>
                   <div className="space-y-2">
@@ -870,7 +870,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                       value={cardCvc}
                       onChange={handleCvcChange}
                       placeholder="***"
-                      className="w-full bg-slate-950 border border-slate-750 rounded-lg py-2.5 px-4 text-sm font-bold tracking-widest text-center text-slate-200 font-mono focus:ring-1 focus:ring-indigo-500 outline-none placeholder-slate-700 transition"
+                      className="w-full bg-slate-950 border border-slate-750 rounded-lg py-2.5 px-4 text-sm font-bold tracking-widest text-center text-slate-200 font-mono focus:ring-1 focus:ring-[#00e59b] outline-none placeholder-slate-700 transition"
                     />
                   </div>
                 </div>
@@ -878,7 +878,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
 
               {/* Secure Notice lock block */}
               <div className="flex gap-2.5 bg-slate-900/50 p-3 rounded-lg border border-slate-800 text-xs text-slate-400">
-                <span className="text-indigo-400 text-sm">🔒</span>
+                <span className="text-[#00e59b] text-sm">🔒</span>
                 <div>
                   <strong>SSL Secured 256-bit Stripe Protocol</strong>
                   <p className="mt-0.5 opacity-80 leading-relaxed">Payments are sandbox simulated. No physical balance is charged. Dynamic token bounds update instantly.</p>
@@ -907,10 +907,10 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
           {/* Processing Loading Stage */}
           {checkoutStep === 'processing' && (
             <div className="py-12 flex flex-col items-center justify-center space-y-6 text-center animate-pulse">
-              <div className="w-16 h-16 rounded-full border-4 border-indigo-400 border-t-indigo-600 animate-spin" />
+              <div className="w-16 h-16 rounded-full border-4 border-[#00e59b]/30 border-t-[#00e59b] animate-spin" />
               <div className="space-y-1.5">
                 <h4 className="text-sm font-bold text-white uppercase font-mono tracking-wider">Authorizing Transaction</h4>
-                <p className="text-sm font-mono text-indigo-400">{processingMessage}</p>
+                <p className="text-sm font-mono text-[#00e59b]">{processingMessage}</p>
               </div>
               <p className="text-[10px] text-slate-500 leading-normal max-w-sm">
                 Bypassing active financial sandbox routing. Do not close this browser modal.
@@ -944,7 +944,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                 </div>
                 <div className="py-2 flex justify-between">
                   <span className="text-slate-500">Item:</span>
-                  <span className="text-indigo-400 font-semibold">{checkoutTarget.name}</span>
+                  <span className="text-[#00e59b] font-semibold">{checkoutTarget.name}</span>
                 </div>
                 <div className="pt-2 flex justify-between">
                   <span className="text-slate-500">Amount Paid:</span>

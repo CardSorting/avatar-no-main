@@ -19,7 +19,7 @@ interface OverviewPageProps {
   email: string;
   subscription: SaasSubscription;
   avatars: Avatar[];
-  onNavigateTab: (tab: 'forge' | 'library' | 'sequencer' | 'billing' | 'developers') => void;
+  onNavigateTab: (tab: 'forge' | 'library' | 'sequencer' | 'billing') => void;
   onQuickGenerate: (prompt: string) => void;
   selectedModel: string;
   onSelectModel: (model: string) => void;
@@ -55,13 +55,13 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       {/* 1. Header Banner of Welcome */}
       <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-[linear-gradient(45deg,#0f172a_0%,#020617_100%)] p-6 sm:p-8">
         {/* Background visual spotlight elements */}
-        <div className="absolute top-0 right-0 w-[400px] h-full bg-gradient-to-l from-indigo-500/10 to-transparent blur-2xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[400px] h-full bg-gradient-to-l from-[#00e59b]/10 to-transparent blur-2xl pointer-events-none" />
         <div className="absolute bottom-[-10px] right-20 text-[100px] leading-none opacity-[0.02] font-extrabold font-mono pointer-events-none select-none">BANANA</div>
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 relative z-10">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider font-mono">
-              <Sparkles className="w-3 h-3 text-indigo-400" /> ACTIVE STUDIO WORKSPACE
+            <div className="inline-flex items-center gap-1.5 bg-[#00e59b]/10 border border-[#00e59b]/25 text-[#00e59b] px-3 py-1 rounded-full text-[10px] font-bold tracking-wider font-mono">
+              <Sparkles className="w-3 h-3 text-[#00e59b]" /> ACTIVE STUDIO WORKSPACE
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-none">
               Welcome Back, {workspaceName || 'Creative Director'}
@@ -73,7 +73,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 
           <button 
             onClick={() => onNavigateTab('forge')}
-            className="self-start sm:self-auto bg-indigo-650 hover:bg-indigo-555 text-white font-mono text-xs font-bold py-3 px-5 rounded-xl transition flex items-center gap-1.5 bg-indigo-600 shadow-lg shadow-indigo-950/20"
+            className="self-start sm:self-auto da-btn-green text-black font-mono text-xs font-bold py-3 px-5 rounded-xl transition flex items-center gap-1.5 shadow-lg shadow-emerald-950/20"
           >
             Launch Creator Studio <ArrowRight className="w-4 h-4" />
           </button>
@@ -88,7 +88,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           <div className="space-y-4">
             <div className="flex justify-between items-center">
               <span className="text-[10px] font-bold font-sans tracking-widest text-slate-500 uppercase">Image Credits</span>
-              <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 uppercase">
+              <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-[#00e59b]/10 border border-[#00e59b]/25 text-[#00e59b] uppercase">
                 {subscription.planName.split(' ')[0]}
               </span>
             </div>
@@ -107,7 +107,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           <div className="pt-6 border-t border-slate-800/80 mt-4">
             <button 
               onClick={() => onNavigateTab('billing')}
-              className="text-xs font-bold font-mono text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1"
+              className="text-xs font-bold font-mono text-[#00e59b] hover:text-[#05cc47] transition-colors flex items-center gap-1"
             >
               Configure Subscription Credits <ArrowRight className="w-3.5 h-3.5" />
             </button>
@@ -134,7 +134,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               <div className="w-full bg-slate-950 border border-slate-850 h-2 rounded-full overflow-hidden mt-3">
                 <div 
                   className={`h-full rounded-full transition-all duration-500
-                    ${capacityPct > 80 ? 'bg-amber-500' : 'bg-indigo-500'}`}
+                    ${capacityPct > 80 ? 'bg-amber-500' : 'bg-[#00e59b]'}`}
                   style={{ width: `${activeLimit === Infinity ? 10 : capacityPct}%` }}
                 />
               </div>
@@ -150,7 +150,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           <div className="pt-6 border-t border-slate-800/80 mt-4">
             <button 
               onClick={() => onNavigateTab('library')}
-              className="text-xs font-bold font-mono text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1"
+              className="text-xs font-bold font-mono text-[#00e59b] hover:text-[#05cc47] transition-colors flex items-center gap-1"
             >
               Browse Asset Library <ArrowRight className="w-3.5 h-3.5" />
             </button>
@@ -181,8 +181,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                   onClick={() => onSelectModel('google/nano-banana-2')}
                   className={`w-1/2 text-[10px] font-mono font-bold py-1 px-2 rounded uppercase text-center transition
                     ${selectedModel === 'google/nano-banana-2' 
-                      ? 'bg-indigo-600 text-white' 
-                      : 'text-slate-450 hover:text-slate-300'}`}
+                      ? 'bg-[#00e59b] text-black shadow' 
+                      : 'text-slate-400 hover:text-slate-300'}`}
                 >
                   Standard
                 </button>
@@ -191,8 +191,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                   disabled={subscription.tier === 'free'}
                   className={`w-1/2 text-[10px] font-mono font-bold py-1 px-2 rounded uppercase text-center transition flex justify-center items-center gap-0.5
                     ${selectedModel === 'google/nano-banana-2-hd' 
-                      ? 'bg-indigo-600 text-white' 
-                      : 'text-slate-450 hover:text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed'}`}
+                      ? 'bg-[#00e59b] text-black shadow' 
+                      : 'text-slate-455 hover:text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed'}`}
                 >
                   <span>HD 💎</span>
                 </button>
@@ -206,12 +206,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             ) : (
               <span className="text-[10px] font-mono text-slate-500">Selected engine verified</span>
             )}
-            <button 
-              onClick={() => onNavigateTab('developers')}
-              className="text-xs font-bold font-mono text-indigo-404 text-indigo-400 hover:text-indigo-300 flex items-center gap-1 transition"
-            >
-              API SDK Code <ArrowRight className="w-3.5 h-3.5" />
-            </button>
           </div>
         </div>
 
@@ -226,7 +220,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             <span className="text-lg">⚡</span>
             <div>
               <h3 className="text-sm font-bold text-white uppercase tracking-wider">Quick Generator</h3>
-              <p className="text-[10.5px] text-indigo-400 block font-sans">CREATE A NEW AVATAR INSTANTLY</p>
+              <p className="text-[10.5px] text-[#00e59b] block font-sans">CREATE A NEW AVATAR INSTANTLY</p>
             </div>
           </div>
 
@@ -237,14 +231,14 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 value={quickPrompt}
                 onChange={(e) => setQuickPrompt(e.target.value)}
                 placeholder="A futuristic cyber detective standing in rain, neon billboard background, dithered 3d render..."
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-350 text-slate-300 placeholder-slate-700 outline-none focus:ring-1 focus:ring-indigo-500 h-28 resize-none font-semibold leading-normal"
+                className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-350 text-slate-300 placeholder-slate-700 outline-none focus:ring-1 focus:ring-[#00e59b] h-28 resize-none font-semibold leading-normal"
               />
             </div>
 
             <button 
               type="submit"
               disabled={!quickPrompt.trim()}
-              className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-sans text-xs font-bold py-3 uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2"
+              className="w-full da-btn-green hover:bg-emerald-450 disabled:opacity-40 disabled:cursor-not-allowed text-black font-sans text-xs font-bold py-3 uppercase tracking-wider rounded-xl transition flex items-center justify-center gap-2"
             >
               <PlusCircle className="w-4 h-4" /> Start Quick Render
             </button>
@@ -264,7 +258,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               </h3>
               <button 
                 onClick={() => onNavigateTab('library')}
-                className="text-xs font-sans text-indigo-400 hover:text-indigo-305 transition underline"
+                className="text-xs font-sans text-[#00e59b] hover:text-emerald-300 transition underline"
               >
                 View Gallery
               </button>
@@ -315,26 +309,19 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 
       </div>
 
-      {/* 4. Help Documentation Card snippet */}
+      {/* Footer / Info Banner */}
       <div className="bg-slate-900 border border-slate-850 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex gap-4 items-start text-left">
-          <div className="w-10 h-10 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+          <div className="w-10 h-10 bg-[#00e59b]/10 border border-[#00e59b]/25 text-[#00e59b] rounded-lg flex items-center justify-center shrink-0 mt-0.5">
             <BookOpen className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wide">Software Documentation and SDKs</h4>
+            <h4 className="text-sm font-bold text-white uppercase tracking-wide">Immersive Character Creation Portal</h4>
             <p className="text-xs text-slate-400 leading-relaxed mt-1 max-w-xl">
-              Integrate the synthesized avatars programmatically using Node.js API secrets and the @google/genai certified SDK wrappers. Review instructions in the developer tab.
+              Use custom style tags, lighting, dynamic preset cues, and visual traits to forge unique, high-fidelity avatar concepts.
             </p>
           </div>
         </div>
-
-        <button 
-          onClick={() => onNavigateTab('developers')}
-          className="text-xs font-bold font-mono bg-slate-950 hover:bg-slate-850 text-indigo-305 text-indigo-300 border border-slate-800 py-3 px-5 rounded-xl transition flex items-center gap-1 whitespace-nowrap shrink-0"
-        >
-          Browse Developer Hub <ArrowRight className="w-3.5 h-3.5" />
-        </button>
       </div>
 
     </div>

@@ -90,13 +90,13 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
       
       {/* 1. Header Banner of Welcome */}
       <div className="relative overflow-hidden rounded-3xl border border-slate-900 bg-[linear-gradient(45deg,#0d111d_0%,#020617_100%)] p-6 sm:p-8">
-        <div className="absolute top-0 right-0 w-[400px] h-full bg-gradient-to-l from-indigo-500/5 to-transparent blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[400px] h-full bg-gradient-to-l from-emerald-500/5 to-transparent blur-3xl pointer-events-none" />
         <div className="absolute bottom-[-20px] right-20 text-[110px] leading-none opacity-[0.03] font-extrabold font-mono pointer-events-none select-none">GALX.AI</div>
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 relative z-10">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider font-mono">
-              <Sparkles className="w-3 h-3 text-indigo-400" /> COMMUNITY CREATOR EXPLORE
+            <div className="inline-flex items-center gap-1.5 bg-[#00e59b]/10 border border-[#00e59b]/25 text-[#00e59b] px-3 py-1 rounded-full text-[10px] font-bold tracking-wider font-mono">
+              <Sparkles className="w-3 h-3 text-[#00e59b]" /> COMMUNITY CREATOR EXPLORE
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-none">
               galx.ai Social Grid
@@ -112,7 +112,7 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
                 <span className="text-[9px] text-slate-500 block font-mono uppercase leading-none">Global Drops</span>
                 <span className="text-sm font-bold text-slate-100 font-mono leading-none mt-1 inline-block">{posts.length} Avatars</span>
               </div>
-              <div className="w-1 h-8 bg-indigo-500/30 rounded-full" />
+              <div className="w-1 h-8 bg-[#00e59b]/35 rounded-full" />
               <div className="text-right">
                 <span className="text-[9px] text-slate-500 block font-mono uppercase leading-none font-bold">Trending Rank</span>
                 <span className="text-sm font-bold text-amber-400 font-mono leading-none mt-1 inline-block">1st Page</span>
@@ -136,9 +136,9 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
               <button
                 key={tab.id}
                 onClick={() => setFilter(tab.id)}
-                className={`flex-1 sm:flex-none text-[11px] font-semibold px-3 py-2 rounded-lg transition uppercase flex items-center justify-center gap-1.5 whitespace-nowrap
+                className={`flex-1 sm:flex-none text-[11px] font-semibold px-3 py-2 rounded-lg transition uppercase flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer
                   ${filter === tab.id 
-                    ? 'bg-indigo-605 bg-indigo-600 text-white shadow' 
+                    ? 'bg-[#05cc47] text-black shadow font-bold' 
                     : 'text-slate-400 hover:text-white hover:bg-slate-900'}`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -158,7 +158,7 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search prompt, style or artist..."
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 pl-10 pr-4 text-xs font-semibold text-slate-200 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition"
+            className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 pl-10 pr-4 text-xs font-semibold text-slate-200 focus:border-[#00e59b] focus:ring-1 focus:ring-[#00e59b] outline-none transition"
           />
         </div>
       </div>
@@ -167,7 +167,7 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
       {filteredPosts.length === 0 ? (
         filter === 'user' ? (
           <div className="py-20 px-6 text-center rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-850/80 space-y-6 max-w-lg mx-auto">
-            <div className="w-16 h-16 mx-auto rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-2xl animate-pulse">
+            <div className="w-16 h-16 mx-auto rounded-full bg-[#00e59b]/10 border border-[#00e59b]/25 flex items-center justify-center text-2xl animate-pulse">
               🌌
             </div>
             <div className="space-y-2">
@@ -181,13 +181,13 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
                 <>
                   <button 
                     onClick={() => onNavigateTab('forge')}
-                    className="w-full sm:w-auto text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-mono font-bold uppercase tracking-wider py-2.5 px-5 rounded-xl shadow-lg shadow-indigo-950/50 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                    className="w-full sm:w-auto text-xs da-btn-green uppercase py-2.5 px-5 rounded-xl shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                   >
                     Forge New Avatar ✨
                   </button>
                   <button 
                     onClick={() => onNavigateTab('library')}
-                    className="w-full sm:w-auto text-xs bg-slate-900 hover:bg-slate-850 text-indigo-305 text-indigo-300 font-mono font-bold uppercase tracking-wider py-2.5 px-5 rounded-xl border border-slate-800 transition cursor-pointer"
+                    className="w-full sm:w-auto text-xs bg-slate-900 hover:bg-slate-850 text-[#00e59b] font-mono font-bold uppercase tracking-wider py-2.5 px-5 rounded-xl border border-slate-800 transition cursor-pointer"
                   >
                     Open Style Portfolio 🖼️
                   </button>
@@ -206,7 +206,7 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
             </div>
             <button 
               onClick={() => { setFilter('all'); setSearchQuery(''); }}
-              className="text-xs bg-slate-950 hover:bg-slate-850 text-indigo-300 font-mono py-2 px-4 rounded-xl border border-slate-800 transition"
+              className="text-xs bg-slate-950 hover:bg-slate-850 text-[#00e59b] font-mono py-2 px-4 rounded-xl border border-slate-800 transition"
             >
               Reset Explorations
             </button>
@@ -224,7 +224,7 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
               <div className="p-4 flex items-center justify-between border-b border-slate-850 bg-slate-900/60">
                 <div className="flex items-center gap-3">
                   {/* Creator Avatar with neon layout */}
-                  <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 p-0.5 shadow-md">
+                  <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#00e59b] to-[#05cc47] p-0.5 shadow-md">
                     <img 
                       src={post.creatorAvatar} 
                       alt={post.creatorName}
@@ -236,10 +236,10 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
                     <h4 className="text-xs font-bold text-white flex items-center gap-1">
                       {post.creatorName}
                       {post.isUserPost && (
-                        <span className="text-[8px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-1 py-0.2 rounded font-mono font-bold leading-normal">YOU</span>
+                        <span className="text-[8px] bg-[#00e59b]/20 text-[#00e59b] border border-[#00e59b]/30 px-1 py-0.2 rounded font-mono font-bold leading-normal">YOU</span>
                       )}
                     </h4>
-                    <span className="text-[9px] text-slate-500 uppercase font-mono font-bold">
+                    <span className="text-[9px] text-[#00e59b] uppercase font-mono font-bold">
                       {post.creatorTier}
                     </span>
                   </div>
@@ -264,10 +264,10 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
                   <div className="flex gap-2">
                     <button 
                       onClick={() => handleRemixClick(post.id, post.prompt)}
-                      className="bg-indigo-600 hover:bg-indigo-550 text-white font-mono text-[9px] font-bold uppercase tracking-wider px-3 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 shadow-lg shadow-indigo-950"
+                      className="da-btn-green text-[9px] font-black uppercase tracking-wider px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 shadow-lg shadow-emerald-950/20"
                     >
-                      <Layers className="w-3 h-3" />
-                      {remixedStatusText[post.id] ? 'Prompt Copied! ✓' : 'Remix Prompt'}
+                      <Layers className="w-3 h-3 text-black" />
+                      {remixedStatusText[post.id] ? 'Copied! ✓' : 'Remix Prompt'}
                     </button>
                     
                     <button 
@@ -306,10 +306,10 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
                 <div className="ml-auto">
                   <button 
                     onClick={() => handleRemixClick(post.id, post.prompt)}
-                    className="text-[10px] text-indigo-400 hover:text-indigo-305 hover:underline font-mono font-bold flex items-center gap-0.5"
+                    className="text-[10px] text-[#00e59b] hover:underline font-mono font-bold flex items-center gap-0.5"
                   >
                     <span>Instant Remix</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[#00e59b]" />
                   </button>
                 </div>
               </div>
@@ -320,14 +320,14 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
                   {/* Tags cluster */}
                   <div className="flex flex-wrap gap-1">
                     {post.tags.map((tag, idx) => (
-                      <span key={idx} className="text-[8.5px] font-mono font-bold text-indigo-300 bg-indigo-950/40 px-1.5 py-0.5 rounded border border-indigo-900/30">
+                      <span key={idx} className="text-[8.5px] font-mono font-bold text-[#00e59b] bg-emerald-950/40 px-1.5 py-0.5 rounded border border-[#00e59b]/20">
                         {tag.startsWith('#') ? tag : `#${tag}`}
                       </span>
                     ))}
                   </div>
 
                   {/* Character visual descriptor caption */}
-                  <p className="text-xs text-slate-300 leading-normal font-semibold font-sans italic selection:bg-indigo-900">
+                  <p className="text-xs text-slate-300 leading-normal font-semibold font-sans italic selection:bg-emerald-950">
                     "{post.prompt}"
                   </p>
                 </div>
@@ -358,14 +358,14 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
                         value={newCommentText[post.id] || ''}
                         onChange={(e) => setNewCommentText(prev => ({ ...prev, [post.id]: e.target.value }))}
                         placeholder="Type amazing response..."
-                        className="flex-1 bg-slate-950 border border-slate-800 rounded-lg py-1.5 px-2.5 text-[11px] text-slate-300 focus:border-indigo-505 outline-none placeholder-slate-700"
+                        className="flex-1 bg-slate-950 border border-slate-800 rounded-lg py-1.5 px-2.5 text-[11px] text-slate-300 focus:border-[#00e59b] outline-none placeholder-slate-700"
                         maxLength={100}
                       />
                       <button 
                         type="submit"
-                        className="bg-indigo-600 hover:bg-indigo-500 text-white p-1.5 rounded-lg transition"
+                        className="bg-[#05cc47] hover:bg-[#00e59b] text-black p-1.5 rounded-lg transition"
                       >
-                        <Send className="w-3.5 h-3.5" />
+                        <Send className="w-3.5 h-3.5 text-black" />
                       </button>
                     </form>
                   </div>
@@ -380,8 +380,8 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
       {/* 4. Creator Callout banner for Sharing */}
       <div className="bg-slate-900 border border-slate-850 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="flex gap-4 items-start text-left">
-          <div className="w-10 h-10 bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
-            <Award className="w-5 h-5 animate-pulse" />
+          <div className="w-10 h-10 bg-[#00e59b]/10 border border-[#00e59b]/25 text-[#00e59b] rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+            <Award className="w-5 h-5 animate-pulse text-[#00e59b]" />
           </div>
           <div>
             <h4 className="text-sm font-bold text-white uppercase tracking-wide">Share Your Creations to community Drop Feed</h4>

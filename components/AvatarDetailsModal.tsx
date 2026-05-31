@@ -64,7 +64,7 @@ export const AvatarDetailsModal: React.FC<AvatarDetailsModalProps> = ({ isOpen, 
             {avatar.parentId && (
               <div className="col-span-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Lineage</h3>
-                <p className="text-indigo-400 text-sm flex items-center gap-1">
+                <p className="text-[#00e59b] text-sm flex items-center gap-1">
                   <span className="text-lg">↳</span> Derived from previous iteration
                 </p>
               </div>

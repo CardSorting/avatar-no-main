@@ -22,7 +22,7 @@ import {
 import { SubscriptionTier } from '../../types';
 
 interface LandingPageProps {
-  onStartOnboarding: (selectedTier: SubscriptionTier) => void;
+  onStartOnboarding: (selectedTier: SubscriptionTier, targetTab?: 'overview' | 'forge') => void;
   onQuickAccess: () => void;
   currentCredits: number;
   currentTier: string;
@@ -164,7 +164,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     localStorage.setItem('galx_remix_seed_prompt', prompt);
     showToast("✨ Action Locked! Style seed cloned to your canvas. Launching setup wizard...");
     setTimeout(() => {
-      onStartOnboarding('free');
+      onStartOnboarding('free', 'forge');
     }, 1500);
   };
 
@@ -175,7 +175,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     localStorage.setItem('galx_remix_seed_prompt', customPrompt);
     showToast("🚀 Synthesis Seed loaded successfully into local workspace ledger! Initiating onboarding...");
     setTimeout(() => {
-      onStartOnboarding('creator');
+      onStartOnboarding('creator', 'forge');
     }, 1800);
   };
 
@@ -285,15 +285,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             <button 
               onClick={onQuickAccess}
-              className="text-xs font-extrabold font-mono text-slate-300 hover:text-[#00e59b] tracking-wider uppercase transition-colors px-2 py-2"
+              className="text-xs font-extrabold font-mono text-slate-350 hover:text-white tracking-wide uppercase transition px-2 py-2 cursor-pointer"
             >
-              Sandbox
+              Log In
             </button>
             <button 
-              onClick={() => onStartOnboarding('free')}
-              className="da-btn-green text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-lg shadow-emerald-950/45 transition-all hover:-translate-y-0.5 flex items-center gap-2 cursor-pointer"
+              onClick={() => onStartOnboarding('free', 'forge')}
+              className="da-btn-green text-xs uppercase tracking-wider px-5 py-2.5 rounded-full shadow-lg shadow-emerald-950/45 transition hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer"
             >
-              Establish Handle <ArrowRight className="w-4 h-4" />
+              <Plus className="w-3.5 h-3.5 stroke-[3px] text-black" /> Submit
             </button>
           </div>
         </div>
@@ -681,6 +681,33 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      {/* Join the Community Callout Banner */}
+      <section className="py-16 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-emerald-950/40 via-slate-900 to-emerald-950/40 border border-[#00e59b]/20 p-8 sm:p-12 text-center space-y-6">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,229,155,0.08)_0%,transparent_70%)] pointer-events-none" />
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Join the Largest AI Art Community
+          </h2>
+          <p className="text-sm text-slate-400 max-w-xl mx-auto leading-relaxed">
+            Create, collect, and share your unique prompt blueprints with millions of visual designers. Forge custom personas using high-fidelity rendering systems.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <button 
+              onClick={() => onStartOnboarding('free')}
+              className="da-btn-green text-xs font-mono uppercase tracking-wider px-8 py-4 rounded-xl shadow-lg transition active:scale-95 cursor-pointer animate-pulse"
+            >
+              Join DeviantForge for Free
+            </button>
+            <button 
+              onClick={onQuickAccess}
+              className="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-mono text-xs uppercase tracking-wider px-6 py-4 rounded-xl transition cursor-pointer"
+            >
+              Explore as Guest
+            </button>
           </div>
         </div>
       </section>

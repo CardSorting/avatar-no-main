@@ -57,21 +57,21 @@ export const SequencerStep: React.FC<SequencerStepProps> = ({ avatar, state, act
             {state.loadingState === 'batching' && (
               <div className="absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center backdrop-blur-md z-10 transition-all">
                 <div className="relative">
-                  <svg className="animate-spin h-16 w-16 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <svg className="animate-spin h-16 w-16 text-[#00e59b]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                   </svg>
                 </div>
                 <div className="mt-6 text-center space-y-2">
-                  <p className="text-indigo-200 font-display font-bold text-xl animate-pulse">Running Sequence...</p>
+                  <p className="text-[#00e59b] font-display font-bold text-xl animate-pulse">Running Sequence...</p>
                   {state.batchProgress && (
                       <div className="flex flex-col items-center gap-2">
-                        <p className="text-indigo-400 text-sm font-mono">
+                        <p className="text-[#00e59b] text-sm font-mono">
                           Step {state.batchProgress.current} / {state.batchProgress.total}
                         </p>
                         <div className="w-48 h-1.5 bg-slate-800 rounded-full overflow-hidden">
                           <div 
-                            className="h-full bg-indigo-500 transition-all duration-300 ease-out"
+                            className="h-full bg-[#00e59b] transition-all duration-300 ease-out"
                             style={{ width: `${(state.batchProgress.current / state.batchProgress.total) * 100}%` }}
                           />
                         </div>
@@ -83,7 +83,7 @@ export const SequencerStep: React.FC<SequencerStepProps> = ({ avatar, state, act
             
             <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 to-transparent p-4">
                <div className="flex items-center gap-2">
-                 <span className="text-xs font-mono text-indigo-400 bg-indigo-900/30 border border-indigo-500/30 px-1.5 rounded">SEQ MODE</span>
+                 <span className="text-xs font-mono text-[#00e59b] bg-[#00e59b]/10 border border-[#00e59b]/25 px-1.5 rounded">SEQ MODE</span>
                  <p className="text-white/90 text-sm font-medium line-clamp-1">{avatar.prompt}</p>
                </div>
             </div>
@@ -101,16 +101,16 @@ export const SequencerStep: React.FC<SequencerStepProps> = ({ avatar, state, act
             <button 
               onClick={handleRandomize}
               disabled={state.loadingState !== 'idle'}
-              className="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="text-xs da-btn-green text-black px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors disabled:opacity-50 disabled:cursor-not-allowed border-none"
             >
               <span>🎲</span> Randomize
             </button>
         </div>
 
         {/* Queue Visualization */}
-        <div className={`mb-8 p-5 rounded-xl border transition-all ${state.queue.length > 0 ? 'bg-indigo-900/10 border-indigo-500/30' : 'bg-slate-800/30 border-slate-700/30 border-dashed'}`}>
+        <div className={`mb-8 p-5 rounded-xl border transition-all ${state.queue.length > 0 ? 'bg-[#00e59b]/5 border-[#00e59b]/25' : 'bg-slate-800/30 border-slate-700/30 border-dashed'}`}>
           <div className="flex items-center justify-between mb-4">
-            <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">Processing Queue</span>
+            <span className="text-xs font-bold text-[#00e59b] uppercase tracking-wider">Processing Queue</span>
             {state.queue.length > 0 && state.loadingState === 'idle' && (
                 <button onClick={actions.clearQueue} className="text-xs text-red-400 hover:text-red-300">Clear All</button>
             )}
@@ -124,7 +124,7 @@ export const SequencerStep: React.FC<SequencerStepProps> = ({ avatar, state, act
           ) : (
             <div className="space-y-2 mb-4 relative">
                 {/* Visual Connector Line */}
-                <div className="absolute left-2.5 top-2 bottom-2 w-0.5 bg-indigo-900/50 -z-10"></div>
+                <div className="absolute left-2.5 top-2 bottom-2 w-0.5 bg-[#00e59b]/20 -z-10"></div>
                 
                 {state.queue.map((t, idx) => {
                   const isProcessing = state.loadingState === 'batching' && state.batchProgress?.current === idx + 1;
@@ -134,12 +134,12 @@ export const SequencerStep: React.FC<SequencerStepProps> = ({ avatar, state, act
                     <div 
                       key={`${t.id}-${idx}`} 
                       className={`flex items-center gap-3 bg-slate-900 text-slate-300 text-sm p-3 rounded-lg border shadow-sm animate-pop-in group transition-colors 
-                        ${isProcessing ? 'border-indigo-500 ring-1 ring-indigo-500/50 bg-indigo-900/20' : 'border-slate-700'}
+                        ${isProcessing ? 'border-[#00e59b] ring-1 ring-[#00e59b]/35 bg-[#00e59b]/10' : 'border-slate-700'}
                         ${isCompleted ? 'border-green-800 opacity-70' : ''}
                       `}
                     >
                       <span className={`flex items-center justify-center w-5 h-5 rounded-full text-xs font-mono border z-10 
-                          ${isProcessing ? 'bg-indigo-600 border-indigo-500 text-white' : 'bg-slate-800 border-slate-700 text-slate-500'}
+                          ${isProcessing ? 'bg-[#00e59b] border-[#00e59b] text-black font-extrabold' : 'bg-slate-800 border-slate-700 text-slate-500'}
                           ${isCompleted ? 'bg-green-700 border-green-600 text-green-100' : ''}
                         `}>
                           {isProcessing ? (
@@ -154,7 +154,7 @@ export const SequencerStep: React.FC<SequencerStepProps> = ({ avatar, state, act
                           )}
                       </span>
                       <span className="text-lg">{t.icon}</span>
-                      <span className={`font-medium flex-1 ${isProcessing ? 'text-indigo-300' : 'text-indigo-100'}`}>
+                      <span className={`font-medium flex-1 ${isProcessing ? 'text-[#00e59b]' : 'text-slate-100'}`}>
                         {isProcessing ? `Applying ${t.label}...` : t.label}
                       </span>
                       {state.loadingState === 'idle' && (
@@ -173,7 +173,7 @@ export const SequencerStep: React.FC<SequencerStepProps> = ({ avatar, state, act
 
           <Button 
             onClick={actions.runBatch}
-            className="w-full"
+            className="w-full da-btn-green text-black hover:bg-emerald-450 border-none mt-2"
             isLoading={state.loadingState === 'batching'}
             disabled={state.queue.length === 0}
             variant="primary"

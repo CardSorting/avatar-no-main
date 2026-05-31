@@ -17,8 +17,8 @@ interface DashboardSidebarProps {
   workspaceName: string;
   email: string;
   planName: string;
-  dashboardTab: 'overview' | 'feed' | 'forge' | 'library' | 'sequencer' | 'billing' | 'developers';
-  onTabChange: (tabId: 'overview' | 'feed' | 'forge' | 'library' | 'sequencer' | 'billing' | 'developers') => void;
+  dashboardTab: 'overview' | 'feed' | 'forge' | 'library' | 'sequencer' | 'billing';
+  onTabChange: (tabId: 'overview' | 'feed' | 'forge' | 'library' | 'sequencer' | 'billing') => void;
   onLogout: () => void;
   isMobileMenuOpen: boolean;
   setIsMobileMenuOpen: (isOpen: boolean) => void;
@@ -52,13 +52,13 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
           {/* Identity Profile Badge */}
           <div className="px-4">
             <div className="bg-slate-950 border border-slate-850 rounded-2xl p-4 flex gap-3 items-center">
-              <div className="w-10 h-10 rounded-full bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center font-display text-white font-black text-sm uppercase">
+              <div className="w-10 h-10 rounded-full bg-[#00e59b]/10 border border-[#00e59b]/25 flex items-center justify-center font-display text-white font-black text-sm uppercase">
                 {workspaceName.slice(0, 2)}
               </div>
               <div className="min-w-0 flex-1">
                 <h4 className="text-xs font-bold text-white truncate leading-none">{workspaceName}</h4>
                 <p className="text-[9px] text-slate-400 mt-1 truncate max-w-[130px]">{email}</p>
-                <span className="text-[9px] font-mono uppercase mt-2 inline-block bg-indigo-950/40 text-indigo-305 text-indigo-300 px-1.5 py-0.5 rounded border border-indigo-905/60 border-indigo-900/60 leading-none">
+                <span className="text-[9px] font-mono uppercase mt-2 inline-block bg-[#00e59b]/5 text-[#00e59b] px-1.5 py-0.5 rounded border border-[#00e59b]/25 leading-none">
                   {planName}
                 </span>
               </div>
@@ -77,10 +77,10 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
                   onClick={() => onTabChange(item.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold tracking-wide transition uppercase font-mono cursor-pointer
                     ${isActive 
-                      ? 'bg-indigo-900/30 border-l-2 border-indigo-500 text-indigo-305 text-indigo-300' 
+                      ? 'bg-[#00e59b]/10 border-l-2 border-[#00e59b] text-[#00e59b]' 
                       : 'text-slate-400 hover:bg-slate-950 hover:text-white'}`}
                 >
-                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-indigo-400' : 'text-slate-500'}`} />
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#00e59b]' : 'text-slate-500'}`} />
                   <span>{item.name}</span>
                 </button>
               );
@@ -120,7 +120,7 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
               </div>
 
               <div className="bg-slate-950 p-4 rounded-xl border border-slate-850 gap-3 flex items-center">
-                <div className="w-9 h-9 rounded-full bg-indigo-600/10 flex items-center justify-center font-display text-white font-black text-xs uppercase border border-indigo-500/30">
+                <div className="w-9 h-9 rounded-full bg-[#00e59b]/10 flex items-center justify-center font-display text-white font-black text-xs uppercase border border-[#00e59b]/25">
                   {workspaceName.slice(0, 2)}
                 </div>
                 <div className="min-w-0">
@@ -143,7 +143,7 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
                       }}
                       className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-xs font-mono font-bold tracking-wide transition uppercase cursor-pointer
                         ${isActive 
-                          ? 'bg-indigo-900/30 text-indigo-300 border-l-2 border-indigo-500' 
+                          ? 'bg-[#00e59b]/10 text-[#00e59b] border-l-2 border-[#00e59b]' 
                           : 'text-slate-400 hover:bg-slate-950'}`}
                     >
                       <Icon className="w-4 h-4 text-slate-500 shrink-0" />

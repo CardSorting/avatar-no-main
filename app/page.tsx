@@ -11,6 +11,7 @@ import { StorageAdapter } from '../src/infrastructure/StorageAdapter';
 import { SaasStorageAdapter } from '../src/infrastructure/SaasStorageAdapter';
 import { useAvatarStudio } from '../src/ui/hooks/useAvatarStudio';
 import { SubscriptionTier } from '../src/domain/models/UserProfile';
+import { Avatar } from '../types';
 
 // UI Components
 import { IdeationStep } from '../components/steps/IdeationStep';
@@ -20,8 +21,7 @@ import { SaaSStep } from '../components/steps/SaaSStep';
 import { LandingPage } from '../components/saas/LandingPage';
 import { OnboardingFlow } from '../components/saas/OnboardingFlow';
 import { OverviewPage } from '../components/saas/OverviewPage';
-import { CommunityFeedPage } from '../components/saas/CommunityFeedPage';
-import { DeveloperConsolePage } from '../components/saas/DeveloperConsolePage';
+import { CommunityFeedPage, CommunityPost } from '../components/saas/CommunityFeedPage';
 import { DashboardHeader } from '../components/DashboardHeader';
 import { DashboardSidebar } from '../components/DashboardSidebar';
 
@@ -40,15 +40,90 @@ const storageService = new StorageAdapter();
 const saasStorage = new SaasStorageAdapter();
 const saasOrchestrator = new SaasOrchestrator(saasStorage);
 
+const DEFAULT_POSTS: CommunityPost[] = [
+  {
+    id: 'art-cyber-1',
+    creatorName: '@neon_dreamer',
+    creatorAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&h=150&fit=crop',
+    creatorTier: 'PRO ARTIST',
+    imageUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&h=520&fit=crop',
+    prompt: 'Vivid portrait of a cyberpunk female pilot, neon pink hair, mechanical traits, holographic projections, anime cell-shaded overlay',
+    likesCount: 245,
+    hasLiked: false,
+    comments: [
+      { id: 'c1', author: '@paladipixel', text: 'Stunning neon glow work!', timestamp: Date.now() - 3600000 },
+      { id: 'c2', author: '@retro_shutter', text: 'Reminds me of 80s Cyberpunk!', timestamp: Date.now() - 1800000 }
+    ],
+    tags: ['#cyberpunk', '#plasma', '#neon', '#scifi'],
+    createdAt: Date.now() - 7200000
+  },
+  {
+    id: 'art-clay-1',
+    creatorName: '@clay_sculptor',
+    creatorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&h=150&fit=crop',
+    creatorTier: 'CREATIVE GURU',
+    imageUrl: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=400&h=400&fit=crop',
+    prompt: 'Bubbly 3D vinyl toy character, cute stylized mechanic boy with circular goggles and leather details, soft pastel studio lighting',
+    likesCount: 189,
+    hasLiked: false,
+    comments: [],
+    tags: ['#clay', '#3dtoy', '#cute', '#vinyl'],
+    createdAt: Date.now() - 18000000
+  },
+  {
+    id: 'art-anime-1',
+    creatorName: '@retro_shutter',
+    creatorAvatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&h=150&fit=crop',
+    creatorTier: 'GUILD LEADER',
+    imageUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=400&h=580&fit=crop',
+    prompt: 'A classic 1980s retro anime manga print illustration, stylish cyberpunk ranger wearing huge glowing visor, high contrast dithered pixel shading',
+    likesCount: 312,
+    hasLiked: false,
+    comments: [
+      { id: 'c3', author: '@neon_dreamer', text: 'The dithered pixel shading is perfect.', timestamp: Date.now() - 12000000 }
+    ],
+    tags: ['#vintageanime', '#manga', '#1980s', '#visor'],
+    createdAt: Date.now() - 86400000
+  },
+  {
+    id: 'art-watercolor-1',
+    creatorName: '@watercolor_mystic',
+    creatorAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&h=150&fit=crop',
+    creatorTier: 'MASTER COLORIST',
+    imageUrl: 'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?q=80&w=400&h=300&fit=crop',
+    prompt: 'Whimsical watercolor illustration, forest elf princess sitting on a magic crystal, soft atmospheric bloom, highly detailed paper texture',
+    likesCount: 156,
+    hasLiked: false,
+    comments: [],
+    tags: ['#watercolor', '#elf', '#fantasy', '#fairytale'],
+    createdAt: Date.now() - 43200000
+  },
+  {
+    id: 'art-fantasy-1',
+    creatorName: '@paladipixel',
+    creatorAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&h=150&fit=crop',
+    creatorTier: 'STYLIST PRO',
+    imageUrl: 'https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=400&h=500&fit=crop',
+    prompt: 'Heroic golden paladin clad in glowing white armor, intricate Norse rune engravings, epic cinematic mood, volumetric smoke highlights',
+    likesCount: 221,
+    hasLiked: false,
+    comments: [],
+    tags: ['#fantasy', '#armor', '#paladin', '#cinematic'],
+    createdAt: Date.now() - 172800000
+  }
+];
+
 export default function HomePage() {
   const { state, selectedAvatar, traits, actions, evolutionState, getTraitsByCategory } =
     useAvatarStudio(aiService, storageService);
 
   const [route, setRoute] = useState<'landing' | 'onboarding' | 'dashboard'>('landing');
   const [dashboardTab, setDashboardTab] = useState<
-    'overview' | 'feed' | 'forge' | 'library' | 'sequencer' | 'billing' | 'developers'
+    'overview' | 'feed' | 'forge' | 'library' | 'sequencer' | 'billing'
   >('overview');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [posts, setPosts] = useState<CommunityPost[]>(DEFAULT_POSTS);
+  const [onboardingTargetTab, setOnboardingTargetTab] = useState<'overview' | 'forge'>('overview');
 
   const [session, setSession] = useState<{
     workspaceName: string;
@@ -109,8 +184,9 @@ export default function HomePage() {
     prevAvatarIdRef.current = state.selectedAvatarId;
   }, [state.selectedAvatarId, dashboardTab]);
 
-  const handleStartOnboarding = (selectedTier: SubscriptionTier) => {
+  const handleStartOnboarding = (selectedTier: SubscriptionTier, targetTab: 'overview' | 'forge' = 'overview') => {
     setSession((prev) => (prev ? { ...prev, tier: selectedTier } : null));
+    setOnboardingTargetTab(targetTab);
     setRoute('onboarding');
   };
 
@@ -125,7 +201,7 @@ export default function HomePage() {
     setSession(data);
     actions.setModel(state.selectedModel);
     setRoute('dashboard');
-    setDashboardTab('overview');
+    setDashboardTab(onboardingTargetTab);
   };
 
   const handleLogout = () => {
@@ -157,6 +233,64 @@ export default function HomePage() {
     actions.generate(prompt);
   };
 
+  const handleLikePost = (postId: string) => {
+    setPosts(prev => prev.map(p => {
+      if (p.id === postId) {
+        const toggle = !p.hasLiked;
+        return {
+          ...p,
+          hasLiked: toggle,
+          likesCount: toggle ? p.likesCount + 1 : p.likesCount - 1
+        };
+      }
+      return p;
+    }));
+  };
+
+  const handleAddComment = (postId: string, commentText: string) => {
+    setPosts(prev => prev.map(p => {
+      if (p.id === postId) {
+        return {
+          ...p,
+          comments: [
+            ...p.comments,
+            {
+              id: `c-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+              author: `@${activeWorkspaceName.toLowerCase().replace(/\s+/g, '_')}`,
+              text: commentText,
+              timestamp: Date.now()
+            }
+          ]
+        };
+      }
+      return p;
+    }));
+  };
+
+  const handleShareToFeed = (avatar: Avatar) => {
+    const isAlreadyShared = posts.some(p => p.imageUrl === avatar.imageData);
+    if (isAlreadyShared) {
+      alert("This artwork is already shared to the feed!");
+      return;
+    }
+    const newPost: CommunityPost = {
+      id: `post-shared-${avatar.id}-${Date.now()}`,
+      creatorName: `@${activeWorkspaceName.toLowerCase().replace(/\s+/g, '_')}`,
+      creatorAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=150&h=150&fit=crop',
+      creatorTier: activePlanName.toUpperCase(),
+      imageUrl: avatar.imageData,
+      prompt: avatar.prompt,
+      likesCount: 0,
+      hasLiked: false,
+      comments: [],
+      tags: (avatar.category ? [`#${avatar.category.toLowerCase()}`] : []).concat(['#generative', '#deviantforge']),
+      createdAt: Date.now(),
+      isUserPost: true
+    };
+    setPosts(prev => [newPost, ...prev]);
+    setDashboardTab('feed');
+  };
+
   const handleTabChange = (tabId: typeof dashboardTab) => {
     setDashboardTab(tabId);
     setIsMobileMenuOpen(false);
@@ -184,7 +318,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500/30">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-[#00e59b]/20">
       <DashboardHeader
         isMobileMenuOpen={isMobileMenuOpen}
         setIsMobileMenuOpen={setIsMobileMenuOpen}
@@ -238,7 +372,7 @@ export default function HomePage() {
                 onDeleteAll={actions.deleteAll}
                 onDeleteAvatar={actions.deleteAvatar}
                 onNavigateToEditor={() => setDashboardTab('sequencer')}
-                onShareToFeed={() => {}}
+                onShareToFeed={handleShareToFeed}
                 onUpdateAvatar={actions.updateAvatar}
               />
             )}
@@ -253,7 +387,7 @@ export default function HomePage() {
                 </div>
                 <button
                   onClick={() => setDashboardTab('library')}
-                  className="bg-slate-950 hover:bg-slate-850 text-indigo-300 font-mono text-xs font-semibold py-2.5 px-5 rounded-xl border border-slate-850 transition"
+                  className="bg-slate-950 hover:bg-slate-850 text-[#00e59b] font-mono text-xs font-semibold py-2.5 px-5 rounded-xl border border-slate-850 transition"
                 >
                   Select Avatar from Library
                 </button>
@@ -281,16 +415,14 @@ export default function HomePage() {
             {dashboardTab === 'feed' && (
               <CommunityFeedPage
                 workspaceName={activeWorkspaceName}
-                posts={[]}
-                onLikePost={() => {}}
-                onAddComment={() => {}}
+                posts={posts}
+                onLikePost={handleLikePost}
+                onAddComment={handleAddComment}
                 onRemixPrompt={handleRemixPrompt}
                 onNavigateTab={handleTabChange}
               />
             )}
-            {dashboardTab === 'developers' && (
-              <DeveloperConsolePage onBackToHub={() => handleTabChange('overview')} />
-            )}
+
           </div>
         </main>
       </div>
@@ -314,7 +446,7 @@ export default function HomePage() {
               <button onClick={actions.dismissError} className="text-slate-200 hover:text-white transition font-bold text-[10px] uppercase">Dismiss</button>
               <button
                 onClick={() => { actions.dismissError(); handleTabChange('billing'); }}
-                className="text-indigo-400 hover:text-indigo-300 font-bold transition text-[10px] uppercase tracking-wider"
+                className="text-[#00e59b] hover:text-emerald-300 font-bold transition text-[10px] uppercase tracking-wider"
               >
                 Upgrade Plan Credits →
               </button>

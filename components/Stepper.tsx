@@ -13,7 +13,7 @@ export const Stepper: React.FC<StepperProps> = ({ currentStep, onStepClick, step
         {/* Connecting Line */}
         <div className="absolute top-1/2 left-0 w-full h-1 bg-slate-800 -z-10 rounded-full"></div>
         <div 
-          className="absolute top-1/2 left-0 h-1 bg-indigo-600 transition-all duration-500 rounded-full -z-10"
+          className="absolute top-1/2 left-0 h-1 bg-[#05cc47] transition-all duration-500 rounded-full -z-10"
           style={{ width: `${((currentStep - 1) / (steps.length - 1)) * 100}%` }}
         ></div>
 
@@ -25,13 +25,13 @@ export const Stepper: React.FC<StepperProps> = ({ currentStep, onStepClick, step
           return (
             <div 
               key={label} 
-              className={`flex flex-col items-center gap-2 cursor-pointer group ${isActive || isCompleted ? 'text-indigo-400' : 'text-slate-600'}`}
+              className={`flex flex-col items-center gap-2 cursor-pointer group ${isActive || isCompleted ? 'text-[#00e59b]' : 'text-slate-600'}`}
               onClick={() => onStepClick(stepNum)}
             >
               <div 
                 className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm border-2 transition-all duration-300 z-10 bg-slate-900 
-                  ${isActive ? 'border-indigo-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.5)] scale-110' : ''}
-                  ${isCompleted ? 'border-indigo-600 bg-indigo-600 text-white' : ''}
+                  ${isActive ? 'border-[#00e59b] text-white shadow-[0_0_15px_rgba(0,229,155,0.4)] scale-110' : ''}
+                  ${isCompleted ? 'border-[#05cc47] bg-[#05cc47] text-slate-950' : ''}
                   ${!isActive && !isCompleted ? 'border-slate-700 text-slate-500 group-hover:border-slate-500' : ''}
                 `}
               >

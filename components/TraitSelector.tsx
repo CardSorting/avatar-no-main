@@ -29,7 +29,7 @@ export const TraitSelector: React.FC<TraitSelectorProps> = ({
           <div key={category} className="space-y-3">
             <div className="flex items-center gap-2">
                 <div className="h-px bg-slate-700 flex-1"></div>
-                <h3 className="text-xs font-bold text-indigo-400 uppercase tracking-widest">{category}</h3>
+                <h3 className="text-xs font-bold text-[#00e59b] uppercase tracking-widest">{category}</h3>
                 <div className="h-px bg-slate-700 flex-1"></div>
             </div>
             
@@ -41,12 +41,12 @@ export const TraitSelector: React.FC<TraitSelectorProps> = ({
                 // Active style indicates it's selected/in queue
                 let baseStyle = "bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700 hover:border-slate-600";
                 if (isSelected) {
-                  baseStyle = "bg-indigo-900/50 border-indigo-500/50 text-indigo-100 ring-1 ring-indigo-500/30";
+                  baseStyle = "bg-emerald-950/20 border-[#00e59b]/50 text-[#00e59b] ring-1 ring-[#00e59b]/30";
                 }
                 
                 // Loading override
                 if (isLoading) {
-                   baseStyle = "bg-slate-700 border-indigo-500/50 text-indigo-200 cursor-wait";
+                   baseStyle = "bg-slate-700 border-[#00e59b]/50 text-[#00e59b] cursor-wait";
                 }
 
                 return (
@@ -58,7 +58,7 @@ export const TraitSelector: React.FC<TraitSelectorProps> = ({
                   >
                     {isLoading ? (
                       <span className="flex items-center justify-center w-6 h-6 shrink-0">
-                        <svg className="animate-spin h-4 w-4 text-indigo-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <svg className="animate-spin h-4 w-4 text-[#00e59b]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
@@ -73,8 +73,8 @@ export const TraitSelector: React.FC<TraitSelectorProps> = ({
                     
                     {isSelected && !isLoading && (
                       <span className="absolute top-1 right-1 flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00e59b] opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00e59b]"></span>
                       </span>
                     )}
                   </button>

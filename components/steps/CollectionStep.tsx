@@ -173,7 +173,7 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
           ].map(cat => {
             const isActive = filterCategory === cat.id;
             const activeStyle = isActive 
-              ? 'bg-indigo-600/90 border-indigo-500 text-white shadow-md shadow-indigo-950/30 font-semibold' 
+              ? 'bg-[#05cc47] border-[#00e59b] text-slate-950 shadow-md shadow-emerald-950/30 font-semibold' 
               : 'bg-slate-900/45 border-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-900 border-slate-800';
             return (
               <button
@@ -183,7 +183,7 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
               >
                 <span>{cat.icon}</span>
                 <span>{cat.label}</span>
-                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${isActive ? 'bg-indigo-500/50 text-indigo-100' : 'bg-slate-950/60 text-slate-500'}`}>
+                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${isActive ? 'bg-[#00e59b]/25 text-[#00e59b]' : 'bg-slate-950/60 text-slate-500'}`}>
                   {cat.count}
                 </span>
               </button>
