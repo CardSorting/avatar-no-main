@@ -2,7 +2,7 @@
 import { Trait } from './types';
 import { TraitManager } from './services/TraitFactories';
 
-export const GEMINI_MODEL = 'gemini-2.5-flash-image';
+export const CLOUDFLARE_MODEL = 'google/nano-banana-2';
 
 export const DEFAULT_AVATAR_PROMPT = "A close-up portrait of a futuristic cyberpunk character, neon lighting, detailed digital art style";
 

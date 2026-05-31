@@ -6,7 +6,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { AvatarStudioOrchestrator } from '../src/core/AvatarStudioOrchestrator';
 import { SaasOrchestrator } from '../src/core/SaasOrchestrator';
-import { GeminiAdapter } from '../src/infrastructure/GeminiAdapter';
+import { CloudflareAdapter } from '../src/infrastructure/CloudflareAdapter';
 import { StorageAdapter } from '../src/infrastructure/StorageAdapter';
 import { SaasStorageAdapter } from '../src/infrastructure/SaasStorageAdapter';
 import { useAvatarStudio } from '../src/ui/hooks/useAvatarStudio';
@@ -35,7 +35,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-const aiService = new GeminiAdapter();
+const aiService = new CloudflareAdapter();
 const storageService = new StorageAdapter();
 const saasStorage = new SaasStorageAdapter();
 const saasOrchestrator = new SaasOrchestrator(saasStorage);

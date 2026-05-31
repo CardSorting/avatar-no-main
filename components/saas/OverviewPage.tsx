@@ -171,26 +171,26 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               <div>
                 <strong className="text-base font-bold text-white block truncate">{selectedModel}</strong>
                 <span className="text-[10px] font-mono text-slate-450 block uppercase mt-0.5">
-                  {selectedModel === 'gemini-3.1-flash-image' ? '💎 High-Detail HD Quality (20 credits)' : 'Standard High-Speed Quality (10 credits)'}
+                  {selectedModel === 'google/nano-banana-2-hd' ? '💎 High-Detail HD Quality (20 credits)' : 'Standard High-Speed Quality (10 credits)'}
                 </span>
               </div>
 
               {/* Fast switch button */}
               <div className="flex items-center gap-1.5 p-1 bg-slate-955 bg-slate-950 rounded-lg border border-slate-850">
                 <button 
-                  onClick={() => onSelectModel('gemini-2.5-flash-image')}
+                  onClick={() => onSelectModel('google/nano-banana-2')}
                   className={`w-1/2 text-[10px] font-mono font-bold py-1 px-2 rounded uppercase text-center transition
-                    ${selectedModel === 'gemini-2.5-flash-image' 
+                    ${selectedModel === 'google/nano-banana-2' 
                       ? 'bg-indigo-600 text-white' 
                       : 'text-slate-450 hover:text-slate-300'}`}
                 >
                   Standard
                 </button>
                 <button 
-                  onClick={() => onSelectModel('gemini-3.1-flash-image')}
+                  onClick={() => onSelectModel('google/nano-banana-2-hd')}
                   disabled={subscription.tier === 'free'}
                   className={`w-1/2 text-[10px] font-mono font-bold py-1 px-2 rounded uppercase text-center transition flex justify-center items-center gap-0.5
-                    ${selectedModel === 'gemini-3.1-flash-image' 
+                    ${selectedModel === 'google/nano-banana-2-hd' 
                       ? 'bg-indigo-600 text-white' 
                       : 'text-slate-450 hover:text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed'}`}
                 >

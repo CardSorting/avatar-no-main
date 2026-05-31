@@ -1,21 +1,36 @@
 /**
  * [LAYER: INFRASTRUCTURE]
  */
-// [INFRASTRUCTURE LAYER] Adapter — wraps external Gemini API, depends on IAiService contract
+// [INFRASTRUCTURE LAYER] Adapter — wraps external Cloudflare Workers AI API, depends on IAiService contract
 
 import { IAiService } from './contracts/IAiService';
-import {
-  generateAvatarImage,
-  editAvatarImage,
-} from '../../services/geminiService';
 
-export class GeminiAdapter implements IAiService {
+export class CloudflareAdapter implements IAiService {
   async generateAvatar(
     prompt: string,
     referenceImage?: string,
     model?: string
   ): Promise<string> {
-    return generateAvatarImage(prompt, referenceImage, model);
+    const response = await fetch('/api/avatar', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'generate',
+        prompt,
+        referenceImage,
+        model,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.error || `Generation failed: ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return data.imageUrl;
   }
 
   async editAvatar(
@@ -23,6 +38,25 @@ export class GeminiAdapter implements IAiService {
     instruction: string,
     model?: string
   ): Promise<string> {
-    return editAvatarImage(base64Image, instruction, model);
+    const response = await fetch('/api/avatar', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'edit',
+        base64Image,
+        instruction,
+        model,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.error || `Edit failed: ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return data.imageUrl;
   }
 }

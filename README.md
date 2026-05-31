@@ -15,6 +15,6 @@ View your app in AI Studio: https://ai.studio/apps/c97bc6f2-5433-4925-81cf-c78fb
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. Set the `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in [.env.local](.env.local) to your Cloudflare credentials
 3. Run the app:
    `npm run dev`

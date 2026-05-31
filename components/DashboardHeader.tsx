@@ -65,18 +65,18 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
         <div className="hidden lg:flex items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-850">
           <button 
             type="button"
-            onClick={() => onSelectModel('gemini-2.5-flash-image')}
+            onClick={() => onSelectModel('google/nano-banana-2')}
             className={`text-[9px] font-mono font-bold px-2.5 py-1 rounded transition uppercase cursor-pointer
-              ${selectedModel === 'gemini-2.5-flash-image' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}
+              ${selectedModel === 'google/nano-banana-2' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}
           >
             Standard
           </button>
           <button 
             type="button"
-            onClick={() => onSelectModel('gemini-3.1-flash-image')}
+            onClick={() => onSelectModel('google/nano-banana-2-hd')}
             disabled={tier === 'free'}
             className={`text-[9px] font-mono font-bold px-2.5 py-1 rounded transition uppercase flex items-center gap-0.5 cursor-pointer
-              ${selectedModel === 'gemini-3.1-flash-image' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200 disabled:opacity-30'}`}
+              ${selectedModel === 'google/nano-banana-2-hd' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200 disabled:opacity-30'}`}
           >
             💎 HD
           </button>

@@ -307,7 +307,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
               <div className="flex items-center justify-between pt-2 border-t border-slate-700/40">
                 <span className="text-xs text-slate-400 font-medium">Generation Weight:</span>
                 <span className="text-sm font-bold font-mono text-indigo-400 bg-indigo-505/10 px-2 py-1 rounded">
-                  {selectedModel === 'gemini-3.1-flash-image' ? '20 credits' : '10 credits'}
+                  {selectedModel === 'google/nano-banana-2-hd' ? '20 credits' : '10 credits'}
                 </span>
               </div>
             </div>

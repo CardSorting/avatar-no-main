@@ -54,7 +54,7 @@ export function createInitialState(): AvatarStudioState {
     creditsRemaining: 30,
     creditsLimit: 50,
     tier: 'free',
-    selectedModel: 'gemini-2.5-flash-image',
+    selectedModel: 'google/nano-banana-2',
     evolution: createEvolutionState(EvolutionStage.CONCEPT),
   };
 }
@@ -105,7 +105,7 @@ export class AvatarStudioOrchestrator {
   // --- Credit Management ---
 
   private getCreditCost(type: 'generation' | 'edit'): number {
-    return type === 'edit' ? 2 : this._state.selectedModel === 'gemini-3.1-flash-image' ? 20 : 10;
+    return type === 'edit' ? 2 : this._state.selectedModel === 'google/nano-banana-2-hd' ? 20 : 10;
   }
 
   private deductCredits(amount: number, tx?: CreditTxLog): void {
@@ -121,10 +121,10 @@ export class AvatarStudioOrchestrator {
     const { tier, selectedModel: model, creditsRemaining, avatars } = this._state;
 
     // Model restriction check
-    if (model === 'gemini-3.1-flash-image' && tier === 'free') {
+    if (model === 'google/nano-banana-2-hd' && tier === 'free') {
       this.setState({
         loadingState: 'error',
-        error: 'HD Image Generation model is locked on the Free plan. Switch back to gemini-2.5-flash-image or upgrade.',
+        error: 'HD Image Generation model is locked on the Free plan. Switch back to google/nano-banana-2 or upgrade.',
       });
       return;
     }
@@ -236,7 +236,7 @@ export class AvatarStudioOrchestrator {
 
     const { tier, selectedModel: model, creditsRemaining, avatars } = this._state;
 
-    if (model === 'gemini-3.1-flash-image' && tier === 'free') {
+    if (model === 'google/nano-banana-2-hd' && tier === 'free') {
       this.setState({
         loadingState: 'error',
         error: 'HD Image Generation model is locked on the Free plan.',

@@ -276,7 +276,7 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
 
         <div className="flex items-center justify-center gap-2 text-xs text-slate-500 mt-6">
           <span>Powered by</span>
-          <span className="font-mono text-indigo-400">gemini-2.5-flash-image</span>
+          <span className="font-mono text-indigo-400">Cloudflare Workers AI (google/nano-banana-2)</span>
         </div>
       </div>
 

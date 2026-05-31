@@ -63,50 +63,66 @@ export const DeveloperConsolePage: React.FC<DeveloperConsolePageProps> = ({ onBa
   };
 
   const codeSnippets = {
-    node: `// Install official SDK via: npm install @google/genai
-import { GoogleGenAI } from "@google/genai";
-
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    node: `// Call Cloudflare Workers AI REST API via fetch
+const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+const apiToken = process.env.CLOUDFLARE_API_TOKEN;
 
 async function renderAvatar() {
-  const response = await ai.models.generateImages({
-    model: "gemini-2.5-flash-image",
-    prompt: "Vivid cyberpunk detective avatar, flat design vector",
-    config: {
-      numberOfImages: 1,
-      aspectRatio: "1:1",
-      outputMimeType: "image/jpeg"
+  const response = await fetch(
+    \`https://api.cloudflare.com/client/v4/accounts/\${accountId}/ai/run\`,
+    {
+      method: "POST",
+      headers: {
+        "Authorization": \`Bearer \${apiToken}\`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: "google/nano-banana-2",
+        input: {
+          prompt: "Vivid cyberpunk detective avatar, flat design vector",
+          aspect_ratio: "1:1"
+        }
+      }),
     }
-  });
+  );
 
-  console.log("Avatar complete. URL:", response.generatedImages[0].image.url);
+  const data = await response.json();
+  const imageUrl = data.result?.image || data.image;
+  console.log("Avatar complete. Image Data/URL:", imageUrl);
 }`,
-    python: `# Install official SDK via: pip install google-genai
-from google import genai
-from google.genai import types
+    python: `# Call Cloudflare Workers AI via requests
+import os
+import requests
 
-client = genai.Client()
+account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+api_token = os.environ.get("CLOUDFLARE_API_TOKEN")
 
-response = client.models.generate_images(
-    model='gemini-2.5-flash-image',
-    prompt='Vivid cyberpunk detective avatar, flat design vector',
-    config=types.GenerateImagesConfig(
-        number_of_images=1,
-        aspect_ratio='1:1',
-        output_mime_type='image/jpeg'
-    )
-)
+url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run"
+headers = {
+    "Authorization": f"Bearer {api_token}",
+    "Content-Type": "application/json"
+}
+payload = {
+    "model": "google/nano-banana-2",
+    "input": {
+        "prompt": "Vivid cyberpunk detective avatar, flat design vector",
+        "aspect_ratio": "1:1"
+    }
+}
 
-for index, generated_image in enumerate(response.generated_images):
-    print(f"Generated character: {generated_image.image.url}")`,
-    curl: `curl -X POST "https://api.galx.ai/v1/avatars/generate" \\
-  -H "Authorization: Bearer gx_sk_live_94f83b2762a1..." \\
+response = requests.post(url, headers=headers, json=payload)
+data = response.json()
+image_url = data.get("result", {}).get("image") or data.get("image")
+print(f"Generated character: {image_url}")`,
+    curl: `curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run" \\
+  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \\
   -H "Content-Type: application/json" \\
   -d '{
-    "engine": "gemini-3.1-flash-image",
-    "prompt": "Vivid cyberpunk detective avatar, flat design vector",
-    "style": "neon",
-    "traits": ["goggles", "cyberware"]
+    "model": "google/nano-banana-2",
+    "input": {
+      "prompt": "Vivid cyberpunk detective avatar, flat design vector",
+      "aspect_ratio": "1:1"
+    }
   }'`
   };
 
@@ -121,7 +137,7 @@ for index, generated_image in enumerate(response.generated_images):
             <Code className="w-6 h-6 text-indigo-500" /> Developer Engine Portal
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            Query sandbox keys, access official Gemini SDK code guidelines, and inspect background webhook events.
+            Query sandbox keys, access official Cloudflare Workers AI integration guidelines, and inspect background webhook events.
           </p>
         </div>
         
@@ -300,7 +316,7 @@ for index, generated_image in enumerate(response.generated_images):
           </div>
 
           <div className="pt-4 border-t border-slate-800/80 text-[10px] font-mono text-slate-500 flex justify-between items-center mt-4">
-            <span>SDK PROTOCOL: GEMINI_TS_SDK V2.5+</span>
+            <span>INTEGRATION PROTOCOL: CLOUDFLARE_WORKERS_AI V1.0+</span>
             <span className="text-slate-400">Documentation v3.1-Stable</span>
           </div>
 

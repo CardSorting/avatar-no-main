@@ -1,10 +1,10 @@
 import { useReducer, useCallback, useEffect } from 'react';
 import { avatarReducer, initialState } from '../store/avatarReducer';
-import { generateAvatarImage, editAvatarImage } from '../services/geminiService';
+import { IAiService } from '../src/infrastructure/contracts/IAiService';
 import { avatarStorage } from '../services/storageService';
 import { Avatar, Trait, QueueItem, SubscriptionTier, CreditTxLog, InvoiceItem } from '../types';
 
-export const useAvatarStudio = () => {
+export const useAvatarStudio = (aiService: IAiService) => {
   const [state, dispatch] = useReducer(avatarReducer, initialState);
 
   // Initial load of Avatars from IndexedDB and SaaS settings from LocalStorage
@@ -46,7 +46,7 @@ export const useAvatarStudio = () => {
   const getCreditCost = useCallback((model: string, type: 'generation' | 'edit') => {
     if (type === 'edit') return 2;
     // Generation
-    return model === 'gemini-3.1-flash-image' ? 20 : 10;
+    return model === 'google/nano-banana-2-hd' ? 20 : 10;
   }, []);
 
   // --- SaaS Action Creators (propagated to dashboard) ---
@@ -139,10 +139,10 @@ export const useAvatarStudio = () => {
     const remainingCredits = saasState.subscription.creditsRemaining;
 
     // 1. Tier Model Restrictions Check
-    if (model === 'gemini-3.1-flash-image' && tier === 'free') {
+    if (model === 'google/nano-banana-2-hd' && tier === 'free') {
       dispatch({ 
         type: 'GENERATE_FAILURE', 
-        payload: 'HD Image Generation model (gemini-3.1-flash-image) is locked on the Free plan. Switch back to gemini-2.5-flash-image or upgrade your plan in the SaaS Dashboard.' 
+        payload: 'HD Image Generation model (google/nano-banana-2-hd) is locked on the Free plan. Switch back to google/nano-banana-2 or upgrade your plan in the SaaS Dashboard.' 
       });
       return;
     }
@@ -169,8 +169,8 @@ export const useAvatarStudio = () => {
 
     dispatch({ type: 'GENERATE_START' });
     try {
-      // Execute the genuine Gemini prompt
-      const imageData = await generateAvatarImage(prompt, referenceImage, model);
+      // Execute the genuine Cloudflare Workers AI prompt
+      const imageData = await aiService.generateAvatar(prompt, referenceImage, model);
       
       const newAvatar: Avatar = {
         id: crypto.randomUUID(),
@@ -212,10 +212,10 @@ export const useAvatarStudio = () => {
     const remainingCredits = saasState.subscription.creditsRemaining;
 
     // 1. Model Check
-    if (model === 'gemini-3.1-flash-image' && tier === 'free') {
+    if (model === 'google/nano-banana-2-hd' && tier === 'free') {
       dispatch({ 
         type: 'GENERATE_FAILURE', 
-        payload: 'HD Image Generation model is locked on the Free plan. Please upgrade to run batch sequences with gemini-3.1-flash-image.' 
+        payload: 'HD Image Generation model is locked on the Free plan. Please upgrade to run batch sequences with google/nano-banana-2-hd.' 
       });
       return;
     }
@@ -264,7 +264,7 @@ export const useAvatarStudio = () => {
         // Rate limit space buffer (6s)
         if (i > 0) await new Promise(r => setTimeout(r, 6000));
 
-        const imageData = await generateAvatarImage(item.prompt, item.referenceImage, model);
+        const imageData = await aiService.generateAvatar(item.prompt, item.referenceImage, model);
         const newAvatar: Avatar = {
           id: crypto.randomUUID(),
           imageData,
@@ -327,7 +327,7 @@ export const useAvatarStudio = () => {
 
     dispatch({ type: 'EDIT_START' });
     try {
-      const imageData = await editAvatarImage(selectedAvatar.imageData, instruction, model);
+      const imageData = await aiService.editAvatar(selectedAvatar.imageData, instruction, model);
       const newAvatar: Avatar = {
         id: crypto.randomUUID(),
         imageData,
@@ -471,7 +471,7 @@ export const useAvatarStudio = () => {
             // Rate limit space buffer (6s)
             if (i > 0) await new Promise(r => setTimeout(r, 6000));
             
-            const newImageData = await editAvatarImage(sourceImageData, item.prompt, model);
+            const newImageData = await aiService.editAvatar(sourceImageData, item.prompt, model);
             
             const newAvatar: Avatar = {
                 id: crypto.randomUUID(),

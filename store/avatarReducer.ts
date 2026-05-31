@@ -71,7 +71,7 @@ export const initialSaasState: AvatarState['saas'] = {
       planName: 'Free Starter Trial Setup'
     }
   ],
-  selectedModel: 'gemini-2.5-flash-image'
+  selectedModel: 'google/nano-banana-2'
 };
 
 export const initialState: AvatarState = {

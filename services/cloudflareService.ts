@@ -1,28 +1,6 @@
+import { CLOUDFLARE_MODEL } from "../constants";
 
-import { GoogleGenAI } from "@google/genai";
-import { GEMINI_MODEL } from "../constants";
-
-// Initialize the client
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
-/**
- * Extracts the base64 image data from the Gemini response parts.
- */
-function extractImageFromResponse(response: any): string | null {
-  if (!response.candidates || response.candidates.length === 0) return null;
-  
-  const parts = response.candidates[0].content?.parts || [];
-  for (const part of parts) {
-    if (part.inlineData && part.inlineData.data) {
-      return `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
-    }
-  }
-  return null;
-}
-
-/**
- * Helper to extract mime type from base64 string
- */
+// Helper to extract mime type from base64 string
 function getMimeType(base64String: string): string {
   const match = base64String.match(/^data:(image\/[a-zA-Z+]+);base64,/);
   return match ? match[1] : 'image/png';
@@ -39,34 +17,20 @@ async function withRetry<T>(operation: () => Promise<T>, retries = 3, delay = 20
       return await operation();
     } catch (error: any) {
       lastError = error;
-      // Check for network/XHR errors (code 6) or server errors (5xx)
+      
       const isNetworkError = error.message?.includes('xhr') || 
                              error.message?.includes('fetch') || 
                              error.message?.includes('network') ||
-                             error.message?.includes('Rpc failed');
-      const isServerError = error.status && error.status >= 500;
+                             error.message?.includes('status 5') ||
+                             error.message?.includes('status 429');
       
-      // Explicitly check for Rate Limiting (429 / RESOURCE_EXHAUSTED)
-      const isRateLimit = error.status === 429 || 
-                          (error.message && (
-                            error.message.includes('429') || 
-                            error.message.includes('RESOURCE_EXHAUSTED') ||
-                            error.message.includes('Too Many Requests')
-                          ));
-      
-      if (isNetworkError || isServerError || isRateLimit) {
-        // If rate limited, use a more aggressive initial delay (minimum 5s)
-        const currentDelay = isRateLimit ? Math.max(delay, 5000) : delay;
-        
-        console.warn(`Gemini API attempt ${i + 1} failed. Retrying in ${currentDelay}ms...`, error.message);
-        await new Promise(resolve => setTimeout(resolve, currentDelay));
-        
-        // Exponential backoff
+      if (isNetworkError) {
+        console.warn(`Cloudflare AI API attempt ${i + 1} failed. Retrying in ${delay}ms...`, error.message);
+        await new Promise(resolve => setTimeout(resolve, delay));
         delay *= 2; 
         continue;
       }
       
-      // If it's a non-retriable error (like 400 Bad Request), throw immediately
       throw error;
     }
   }
@@ -76,39 +40,58 @@ async function withRetry<T>(operation: () => Promise<T>, retries = 3, delay = 20
 /**
  * Generates a new avatar based on a text prompt and optional reference image.
  */
-export async function generateAvatarImage(prompt: string, referenceImage?: string, model: string = GEMINI_MODEL): Promise<string> {
+export async function generateAvatarImage(prompt: string, referenceImage?: string, model: string = "google/nano-banana-2"): Promise<string> {
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+
+  if (!accountId || !apiToken) {
+    throw new Error("Cloudflare configuration missing. Please ensure CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN are set in your environment variables.");
+  }
+
+  // Map the legacy model names to the correct Cloudflare model name
+  const activeModel = model === "gemini-2.5-flash-image" || model === "gemini-3.1-flash-image" ? "google/nano-banana-2" : model;
+
   return withRetry(async () => {
     try {
-      const parts: any[] = [{ text: prompt }];
+      const input: any = {
+        prompt,
+        aspect_ratio: "1:1"
+      };
 
-      // If a reference image is provided, add it to the parts (multimodal input)
       if (referenceImage) {
-        const mimeType = getMimeType(referenceImage);
-        // Strip prefix to get raw base64
-        const cleanBase64 = referenceImage.replace(/^data:image\/(png|jpeg|jpg|webp);base64,/, '');
-        
-        parts.unshift({
-          inlineData: {
-            data: cleanBase64,
-            mimeType: mimeType, 
+        input.image_input = [referenceImage];
+      }
+
+      const response = await fetch(
+        `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run`,
+        {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${apiToken}`,
+            "Content-Type": "application/json",
           },
-        });
+          body: JSON.stringify({
+            model: activeModel,
+            input
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        const errorMsg = await response.text().catch(() => "");
+        throw new Error(`Cloudflare API error (status ${response.status}): ${errorMsg}`);
       }
 
-      const response = await ai.models.generateContent({
-        model: model,
-        contents: {
-          parts: parts
-        },
-      });
+      const data = await response.json();
+      const imageUrl = data.result?.image || data.image;
 
-      const imageUrl = extractImageFromResponse(response);
       if (!imageUrl) {
-        throw new Error("No image generated by the model. The prompt might have been blocked or the model failed.");
+        throw new Error("No image generated by the Cloudflare model.");
       }
+
       return imageUrl;
     } catch (error) {
-      console.error("Error generating avatar:", error);
+      console.error("Error generating avatar via Cloudflare:", error);
       throw error;
     }
   });
@@ -117,39 +100,55 @@ export async function generateAvatarImage(prompt: string, referenceImage?: strin
 /**
  * Edits an existing avatar based on an image and a text prompt (instruction).
  */
-export async function editAvatarImage(base64Image: string, instruction: string, model: string = GEMINI_MODEL): Promise<string> {
-  // 1. Detect proper MIME type from the existing data URI
-  const mimeType = getMimeType(base64Image);
-  
-  // 2. Strip the data URI prefix to get raw base64
-  const cleanBase64 = base64Image.replace(/^data:image\/(png|jpeg|jpg|webp);base64,/, '');
+export async function editAvatarImage(base64Image: string, instruction: string, model: string = "google/nano-banana-2"): Promise<string> {
+  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const apiToken = process.env.CLOUDFLARE_API_TOKEN;
+
+  if (!accountId || !apiToken) {
+    throw new Error("Cloudflare configuration missing. Please ensure CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN are set in your environment variables.");
+  }
+
+  // Map the legacy model names to the correct Cloudflare model name
+  const activeModel = model === "gemini-2.5-flash-image" || model === "gemini-3.1-flash-image" ? "google/nano-banana-2" : model;
 
   return withRetry(async () => {
     try {
-      const response = await ai.models.generateContent({
-        model: model,
-        contents: {
-          parts: [
-            {
-              inlineData: {
-                data: cleanBase64,
-                mimeType: mimeType, 
-              },
-            },
-            {
-              text: instruction,
-            },
-          ],
-        },
-      });
+      const input: any = {
+        prompt: instruction,
+        aspect_ratio: "1:1",
+        image_input: [base64Image]
+      };
 
-      const imageUrl = extractImageFromResponse(response);
-      if (!imageUrl) {
-        throw new Error("No edited image generated by the model.");
+      const response = await fetch(
+        `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run`,
+        {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${apiToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            model: activeModel,
+            input
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        const errorMsg = await response.text().catch(() => "");
+        throw new Error(`Cloudflare API error (status ${response.status}): ${errorMsg}`);
       }
+
+      const data = await response.json();
+      const imageUrl = data.result?.image || data.image;
+
+      if (!imageUrl) {
+        throw new Error("No edited image generated by the Cloudflare model.");
+      }
+
       return imageUrl;
     } catch (error) {
-      console.error("Error editing avatar:", error);
+      console.error("Error editing avatar via Cloudflare:", error);
       throw error;
     }
   });
