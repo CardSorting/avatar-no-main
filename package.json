@@ -3,13 +3,14 @@
   "private": true,
   "version": "0.0.0",
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/dev.mjs",
     "dev:frontend": "next dev",
     "dev:backend": "cd backend && mix run --no-halt",
-    "build": "next build",
+    "build": "npm run build:backend && npm run build:frontend",
     "build:frontend": "next build",
     "build:backend": "cd backend && mix compile",
-    "start": "next start"
+    "start": "next start",
+    "clean": "node scripts/clean.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.30.0",

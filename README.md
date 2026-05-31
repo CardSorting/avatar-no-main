@@ -30,7 +30,27 @@ View your app in AI Studio: https://ai.studio/apps/c97bc6f2-5433-4925-81cf-c78fb
    export CLOUDFLARE_API_TOKEN="your-api-token"
    ```
 
-3. Start the Elixir backend:
+3. Start both apps:
+
+   ```sh
+   npm run dev
+   ```
+
+   This starts the Elixir backend first, waits for `GET /health`, then starts Next.js.
+   Press `Ctrl-C` once to stop both services.
+
+   The frontend runs at `http://localhost:3000` and calls `http://localhost:4000/api/avatar` by default.
+   If either default port is busy and you did not pin it with an environment variable, the dev script picks the next free port.
+   If this repo already has a `next dev` server running, the script reuses it and only starts the backend.
+   Override ports or API target with:
+
+   ```sh
+   PORT=4000 NEXT_PORT=3000 NEXT_PUBLIC_AVATAR_API_URL="http://localhost:4000/api/avatar" npm run dev
+   ```
+
+## Individual Apps
+
+Run the backend only:
 
    ```sh
    npm run dev:backend
@@ -41,7 +61,7 @@ View your app in AI Studio: https://ai.studio/apps/c97bc6f2-5433-4925-81cf-c78fb
    - `GET /health`
    - `POST /api/avatar`
 
-4. Start the Next.js frontend in another terminal:
+Run the frontend only:
 
    ```sh
    npm run dev:frontend
@@ -58,4 +78,18 @@ View your app in AI Studio: https://ai.studio/apps/c97bc6f2-5433-4925-81cf-c78fb
 ```sh
 npm run build:backend
 npm run build:frontend
+```
+
+Or build both:
+
+```sh
+npm run build
+```
+
+## Cleanup
+
+Remove generated build and test artifacts:
+
+```sh
+npm run clean
 ```
