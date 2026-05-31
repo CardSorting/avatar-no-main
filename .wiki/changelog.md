@@ -19,3 +19,12 @@
   - Footer Community column: links to `/dashboard/library`, `/dashboard/sequencer`, `/dashboard/forge`
   - Footer Studio Engine column: links to `/dashboard/forge`, `/dashboard/library`, `/dashboard/billing`
   - Footer legal links → `/onboarding`
+
+### Fixed
+- `LandingPage.tsx` navigation now points to unique public routes:
+  - Added: `app/gallery/page.tsx` — public gallery page
+  - Added: `app/explore/page.tsx` — public explore page
+  - Header nav: Gallery → `/gallery`, Explore → `/explore`, FAQ → `/onboarding`
+  - Footer Community: links to `/gallery`, `/explore`
+  - Studio Engine remains on `/dashboard/forge` (authenticated tool routes)
+  - Legal links → `/onboarding`

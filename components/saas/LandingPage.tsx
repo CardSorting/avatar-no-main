@@ -280,8 +280,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           <div className="flex items-center gap-6 shrink-0">
             <nav className="hidden lg:flex items-center gap-6 text-xs font-bold tracking-widest uppercase text-slate-400">
-              <Link href="/dashboard/library" className="hover:text-white transition-colors flex items-center gap-1.5"><Compass className="w-3.5 h-3.5" /> Explore</Link>
-              <Link href="/dashboard/sequencer" className="hover:text-white transition-colors flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> Guilds</Link>
+              <Link href="/gallery" className="hover:text-white transition-colors flex items-center gap-1.5"><Compass className="w-3.5 h-3.5" /> Gallery</Link>
+              <Link href="/explore" className="hover:text-white transition-colors flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> Explore</Link>
               <Link href="/onboarding" className="hover:text-white transition-colors flex items-center gap-1.5"><HelpCircle className="w-3.5 h-3.5" /> FAQ</Link>
             </nav>
 
@@ -787,10 +787,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="space-y-3">
             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">Community</h4>
             <ul className="space-y-2 text-xs text-slate-400">
-              <li><Link href="/dashboard/library" className="hover:text-[#00e59b] transition cursor-pointer">Explore Gallery</Link></li>
-              <li><Link href="/dashboard/sequencer" className="hover:text-[#00e59b] transition cursor-pointer">Daily Deviations</Link></li>
-              <li><Link href="/dashboard/forge" className="hover:text-[#00e59b] transition cursor-pointer">Popular Showcase</Link></li>
-              <li><Link href="/dashboard/library" className="hover:text-[#00e59b] transition cursor-pointer">Recent Submissions</Link></li>
+              <li><Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Explore Gallery</Link></li>
+              <li><Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Daily Deviations</Link></li>
+              <li><Link href="/explore" className="hover:text-[#00e59b] transition cursor-pointer">Popular Showcase</Link></li>
+              <li><Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Recent Submissions</Link></li>
             </ul>
           </div>
 
