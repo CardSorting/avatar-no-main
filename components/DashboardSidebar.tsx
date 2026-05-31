@@ -5,7 +5,6 @@ import React from 'react';
 import { 
   LayoutDashboard, 
   Image as ImageIcon, 
-  Layers, 
   CreditCard, 
   LogOut, 
   X,
@@ -16,8 +15,8 @@ interface DashboardSidebarProps {
   workspaceName: string;
   email: string;
   planName: string;
-  dashboardTab: 'overview' | 'forge' | 'library' | 'sequencer' | 'billing';
-  onTabChange: (tabId: 'overview' | 'forge' | 'library' | 'sequencer' | 'billing') => void;
+  dashboardTab: 'overview' | 'forge' | 'library' | 'billing';
+  onTabChange: (tabId: 'overview' | 'forge' | 'library' | 'billing') => void;
   onLogout: () => void;
   isMobileMenuOpen: boolean;
   setIsMobileMenuOpen: (isOpen: boolean) => void;
@@ -27,7 +26,6 @@ const NAVIGATION_ITEMS = [
   { id: 'overview', name: 'Home', icon: LayoutDashboard },
   { id: 'forge', name: 'Create Avatar', icon: Sparkles },
   { id: 'library', name: 'My Gallery', icon: ImageIcon },
-  { id: 'sequencer', name: 'Edit Details', icon: Layers },
   { id: 'billing', name: 'Plans', icon: CreditCard }
 ] as const;
 

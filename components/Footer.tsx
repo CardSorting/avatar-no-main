@@ -10,9 +10,7 @@ import {
   Send, 
   Check, 
   Globe, 
-  Activity, 
-  ArrowRight,
-  ShieldCheck
+  ArrowRight
 } from 'lucide-react';
 import { SubscriptionTier } from '../types';
 
@@ -161,7 +159,7 @@ export const Footer: React.FC<FooterProps> = ({
                     </Link>
                   </li>
                   <li className="galx-footer-link-item">
-                    <Link href="/dashboard/sequencer">
+                    <Link href="/dashboard/library">
                       Avatar Editor
                       <span className="galx-footer-link-sublabel">Adjust traits, lighting & lenses</span>
                     </Link>
@@ -200,27 +198,6 @@ export const Footer: React.FC<FooterProps> = ({
                 </ul>
               </div>
 
-              {/* Col 3 */}
-              <div className="galx-footer-link-group">
-                <h4 className="galx-footer-col-title">Platform Status</h4>
-                <ul className="galx-footer-status-list">
-                  <li className="galx-footer-status-node">
-                    <span className="galx-footer-pulse">
-                      <span className="galx-footer-pulse-ping" />
-                      <span className="galx-footer-pulse-dot" />
-                    </span>
-                    <span className="text-slate-300 font-medium">Nodes Operational</span>
-                  </li>
-                  <li className="galx-footer-status-item">
-                    <Activity className="w-3.5 h-3.5" />
-                    <span>SLA 2.4s avg render</span>
-                  </li>
-                  <li className="galx-footer-status-item">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>Database Online</span>
-                  </li>
-                </ul>
-              </div>
             </div>
           </div>
 

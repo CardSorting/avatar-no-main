@@ -19,7 +19,7 @@ interface OverviewPageProps {
   email: string;
   subscription: SaasSubscription;
   avatars: Avatar[];
-  onNavigateTab: (tab: 'forge' | 'library' | 'sequencer' | 'billing') => void;
+  onNavigateTab: (tab: 'forge' | 'library' | 'billing') => void;
   onQuickGenerate: (prompt: string) => void;
   selectedModel: string;
   onSelectModel: (model: string) => void;

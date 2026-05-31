@@ -217,12 +217,13 @@ interface EditorStepProps {
   avatar: Avatar;
   state: AvatarState;
   actions: any;
+  onBackToLibrary?: () => void;
 }
 
 type EditorMode = 'instant' | 'batch';
 type TabType = 'traits' | 'text';
 
-export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }) => {
+export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions, onBackToLibrary }) => {
   const [mode, setMode] = useState<EditorMode>('instant');
   const [activeTab, setActiveTab] = useState<TabType>('traits');
   
@@ -387,6 +388,14 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions }
       {/* Left Column: Visualizer */}
       <div className="flex-1 lg:max-w-md">
         <div className="sticky top-24 space-y-4">
+          {onBackToLibrary && (
+            <button
+              onClick={onBackToLibrary}
+              className="flex items-center gap-2 px-4 py-2 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/60 rounded-xl text-xs font-bold text-slate-300 hover:text-[#00e59b] transition-all cursor-pointer w-fit mb-2 shadow-lg backdrop-blur-sm group/back"
+            >
+              <span className="text-slate-400 group-hover/back:text-[#00e59b] transition-colors">←</span> Back to Gallery
+            </button>
+          )}
           <div className="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-700 shadow-2xl aspect-square group ring-1 ring-white/5">
              <ImagePreview 
                 src={avatar.imageData} 

@@ -293,11 +293,7 @@
   gap: 1.5rem;
 }
 
-@media (min-width: 640px) {
-  .galx-footer-nav-inner {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
+
 
 .galx-footer-link-group {
   display: flex;

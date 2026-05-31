@@ -30,7 +30,7 @@ const aiService = new CloudflareAdapter();
 const storageService = new StorageAdapter();
 
 export type AppRoute = 'landing' | 'onboarding' | 'dashboard';
-export type DashboardTab = 'overview' | 'forge' | 'library' | 'sequencer' | 'billing';
+export type DashboardTab = 'overview' | 'forge' | 'library' | 'billing';
 export type OnboardingTargetTab = 'overview' | 'forge';
 
 const dashboardPath = (tab: DashboardTab): string =>
@@ -55,6 +55,7 @@ export function AvatarApp({
 
   const [route, setRoute] = useState<AppRoute>(initialRoute);
   const [dashboardTab, setDashboardTab] = useState<DashboardTab>(initialDashboardTab);
+  const [isEditingAvatar, setIsEditingAvatar] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [onboardingTargetTab, setOnboardingTargetTab] =
     useState<OnboardingTargetTab>(initialOnboardingTargetTab);
@@ -104,6 +105,7 @@ export function AvatarApp({
     setDashboardTab(initialDashboardTab);
     setOnboardingTargetTab(initialOnboardingTargetTab);
     setIsMobileMenuOpen(false);
+    setIsEditingAvatar(false);
   }, [initialRoute, initialDashboardTab, initialOnboardingTargetTab]);
 
   useEffect(() => {
@@ -129,6 +131,7 @@ export function AvatarApp({
     if (state.selectedAvatarId && state.selectedAvatarId !== prevAvatarIdRef.current) {
       if (dashboardTab === 'forge' || dashboardTab === 'overview') {
         setDashboardTab('library');
+        setIsEditingAvatar(false);
         router.push(dashboardPath('library'));
       }
     }
@@ -187,6 +190,7 @@ export function AvatarApp({
   const handleTabChange = (tabId: DashboardTab) => {
     setDashboardTab(tabId);
     setIsMobileMenuOpen(false);
+    setIsEditingAvatar(false);
     router.push(dashboardPath(tabId));
   };
 
@@ -267,40 +271,25 @@ export function AvatarApp({
               />
             )}
             {dashboardTab === 'library' && (
-              <CollectionStep
-                avatars={state.avatars}
-                selectedAvatarId={state.selectedAvatarId}
-                onSelect={handleCollectionSelect}
-                onDeleteAll={actions.deleteAll}
-                onDeleteAvatar={actions.deleteAvatar}
-                onNavigateToEditor={() => handleTabChange('sequencer')}
-                onUpdateAvatar={actions.updateAvatar}
-                onShareToFeed={shareToFeed}
-              />
-            )}
-            {dashboardTab === 'sequencer' && !selectedAvatar && (
-              <div className="text-center py-24 bg-slate-900 border-2 border-dashed border-slate-800 rounded-3xl max-w-lg mx-auto space-y-4">
-                <span className="text-4xl block animate-bounce">🎨</span>
-                <div className="space-y-1">
-                  <h3 className="text-lg font-bold text-white">No active character selected</h3>
-                  <p className="text-xs text-slate-400 max-w-sm mx-auto leading-normal">
-                    The Trait Sequencer overlays custom lighting, lenses, camera grids, and artistic category assets on top of existing creations.
-                  </p>
-                </div>
-                <button
-                  onClick={() => handleTabChange('library')}
-                  className="bg-slate-950 hover:bg-slate-850 text-[#00e59b] font-mono text-xs font-semibold py-2.5 px-5 rounded-xl border border-slate-850 transition"
-                >
-                  Select Avatar from Library
-                </button>
-              </div>
-            )}
-            {dashboardTab === 'sequencer' && selectedAvatar && (
-              <EditorStep
-                avatar={selectedAvatar}
-                state={{ ...state, saas: saasDisplayState } as any}
-                actions={actions as any}
-              />
+              isEditingAvatar && selectedAvatar ? (
+                <EditorStep
+                  avatar={selectedAvatar}
+                  state={{ ...state, saas: saasDisplayState } as any}
+                  actions={actions as any}
+                  onBackToLibrary={() => setIsEditingAvatar(false)}
+                />
+              ) : (
+                <CollectionStep
+                  avatars={state.avatars}
+                  selectedAvatarId={state.selectedAvatarId}
+                  onSelect={handleCollectionSelect}
+                  onDeleteAll={actions.deleteAll}
+                  onDeleteAvatar={actions.deleteAvatar}
+                  onNavigateToEditor={() => setIsEditingAvatar(true)}
+                  onUpdateAvatar={actions.updateAvatar}
+                  onShareToFeed={shareToFeed}
+                />
+              )
             )}
             {dashboardTab === 'billing' && (
               <SaaSStep

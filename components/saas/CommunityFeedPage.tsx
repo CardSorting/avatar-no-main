@@ -42,7 +42,7 @@ interface CommunityFeedPageProps {
   onLikePost: (postId: string) => void;
   onAddComment: (postId: string, commentText: string) => void;
   onRemixPrompt: (prompt: string) => void;
-  onNavigateTab?: (tabId: 'overview' | 'feed' | 'forge' | 'library' | 'sequencer' | 'billing') => void;
+  onNavigateTab?: (tabId: 'overview' | 'forge' | 'library' | 'billing') => void;
 }
 
 type FeedFilter = 'all' | 'trending' | 'recent' | 'watched' | 'saved' | 'user';
