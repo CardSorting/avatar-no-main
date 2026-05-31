@@ -255,7 +255,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           <nav className="hidden md:flex items-center gap-8">
             <Link href="/gallery" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Gallery</Link>
-            <Link href="/explore" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Discover</Link>
+            <Link href="/gallery" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Discover</Link>
             <Link href="/onboarding" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Create</Link>
           </nav>
 
@@ -762,7 +762,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <ul className="space-y-2 text-xs text-slate-400">
               <li><Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Explore Gallery</Link></li>
               <li><Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Daily Deviations</Link></li>
-              <li><Link href="/explore" className="hover:text-[#00e59b] transition cursor-pointer">Popular Showcase</Link></li>
+              <li><Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Popular Showcase</Link></li>
               <li><Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Recent Submissions</Link></li>
             </ul>
           </div>
@@ -798,7 +798,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="flex gap-6">
             <Link href="/onboarding" className="hover:text-[#00e59b] transition cursor-pointer">Help & FAQ</Link>
             <Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Gallery</Link>
-            <Link href="/explore" className="hover:text-[#00e59b] transition cursor-pointer">Discover</Link>
+            <Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Discover</Link>
           </div>
         </div>
       </footer>
