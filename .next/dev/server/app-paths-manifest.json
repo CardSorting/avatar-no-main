@@ -1,3 +1,4 @@
 {
+  "/discovery/page": "app/discovery/page.js",
   "/page": "app/page.js"
 }
