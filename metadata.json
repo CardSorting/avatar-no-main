@@ -1,0 +1,6 @@
+{
+  "name": "galx.ai: AI Avatar Creator & UGC Showroom",
+  "description": "An Instagram-style AI avatar creator and social grid showroom powered by Gemini. Design unique characters, follow community drops, and remix visual styles instantly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,476 @@
+import React, { useState } from 'react';
+import { 
+  Building2, 
+  Mail, 
+  Workflow, 
+  Sparkles, 
+  Check, 
+  ArrowRight, 
+  ArrowLeft,
+  CreditCard,
+  Lock,
+  Cpu,
+  Smile
+} from 'lucide-react';
+import { SubscriptionTier, CreditTxLog, InvoiceItem } from '../../types';
+
+interface OnboardingFlowProps {
+  initialTier: SubscriptionTier;
+  onComplete: (data: {
+    workspaceName: string;
+    email: string;
+    tier: SubscriptionTier;
+    stylePreset: string;
+    cardDetails?: {
+      number: string;
+      holder: string;
+    };
+  }) => void;
+  onCancel: () => void;
+}
+
+export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ 
+  initialTier, 
+  onComplete,
+  onCancel
+}) => {
+  // Wizard steps: 1 = Profile setup, 2 = Preset Choice, 3 = Stripe Billing (for creator/studio), 4 = Booting
+  const [step, setStep] = useState<number>(1);
+  const [selectedTier, setSelectedTier] = useState<SubscriptionTier>(initialTier);
+  
+  // Form values
+  const [workspaceName, setWorkspaceName] = useState('Cruz Studio');
+  const [email, setEmail] = useState('will@cruz.design');
+  const [purpose, setPurpose] = useState('Visual Content Creator');
+  const [stylePreset, setStylePreset] = useState('cyberpunk');
+
+  // CC values
+  const [cardName, setCardName] = useState('WILL CRUZ');
+  const [cardNumber, setCardNumber] = useState('4242 4242 4242 4242');
+  const [cardExpiry, setCardExpiry] = useState('08/29');
+  const [cardCvc, setCardCvc] = useState('443');
+
+  // Loading simulation state
+  const [bootProgress, setBootProgress] = useState(0);
+  const [bootMessage, setBootMessage] = useState('Configuring Cloud Run limits...');
+
+  const handleNextStep = () => {
+    if (step === 1) {
+      setStep(2);
+    } else if (step === 2) {
+      if (selectedTier === 'free') {
+        initiateBoot();
+      } else {
+        setStep(3);
+      }
+    } else if (step === 3) {
+      initiateBoot();
+    }
+  };
+
+  const initiateBoot = () => {
+    setStep(4);
+    // Simulate setup processes
+    const steps = [
+      { prg: 20, msg: 'Preparing showroom space handles...' },
+      { prg: 45, msg: 'Connecting to galx.ai social style showroom grid...' },
+      { prg: 70, msg: 'Synchronizing Gemini visual rendering pipelines...' },
+      { prg: 90, msg: 'Provisioning initial token credits to layout reducer...' },
+      { prg: 100, msg: 'Creator handle secured! Transitioning to private creator Dashboard...' }
+    ];
+
+    let index = 0;
+    const interval = setInterval(() => {
+      if (index < steps.length) {
+        setBootProgress(steps[index].prg);
+        setBootMessage(steps[index].msg);
+        index++;
+      } else {
+        clearInterval(interval);
+        onComplete({
+          workspaceName,
+          email,
+          tier: selectedTier,
+          stylePreset,
+          cardDetails: selectedTier !== 'free' ? {
+            number: cardNumber,
+            holder: cardName
+          } : undefined
+        });
+      }
+    }, 900);
+  };
+
+  const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let raw = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+    let matches = raw.match(/\d{4,16}/g);
+    let match = (matches && matches[0]) || '';
+    let parts = [];
+
+    for (let i = 0, len = match.length; i < len; i += 4) {
+      parts.push(match.substring(i, i + 4));
+    }
+
+    if (parts.length > 0) {
+      setCardNumber(parts.join(' '));
+    } else {
+      setCardNumber(raw);
+    }
+  };
+
+  return (
+    <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 relative overflow-hidden font-sans">
+      
+      {/* Background radial spotlights */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-505/5 blur-[120px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-0 left-0 right-0 h-[400px] bg-[linear-gradient(to_right,#020617_1px,transparent_1px),linear-gradient(to_bottom,#020617_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none -z-10 opacity-20" />
+
+      {/* Main Glass Centered Card container */}
+      <div className="w-full max-w-xl bg-slate-900/90 rounded-3xl border border-slate-800 shadow-2xl p-6 sm:p-10 relative backdrop-blur-xl">
+        
+        {/* Step dots overlay */}
+        {step < 4 && (
+          <div className="flex items-center justify-between border-b border-sidebar-divider border-slate-800/80 pb-6 mb-8">
+            <div className="flex items-center gap-2">
+              <div className="w-6 h-6 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center select-none text-xs"><Sparkles className="w-3.5 h-3.5 text-indigo-400" /></div>
+              <span className="font-mono text-xs text-indigo-400 font-bold tracking-wider">CREATOR ONboarding FLOW</span>
+            </div>
+            
+            <div className="flex items-center gap-1.5 font-mono text-xs text-slate-500">
+              <span className={`${step >= 1 ? 'text-indigo-400 font-bold' : ''}`}>Handle</span>
+              <span>/</span>
+              <span className={`${step >= 2 ? 'text-indigo-400 font-bold' : ''}`}>Preset Style</span>
+              {selectedTier !== 'free' && (
+                <>
+                  <span>/</span>
+                  <span className={`${step >= 3 ? 'text-indigo-400 font-bold' : ''}`}>Checkout</span>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* STEP 1: profile setups */}
+        {step === 1 && (
+          <div className="space-y-6 animate-scale-in">
+            <div className="space-y-2">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Create Your Creator Handle</h2>
+              <p className="text-xs text-slate-400 leading-normal">
+                Set up your public creator profile and handles to share style cards with the grid, buy rendering credit packs, and manage shared social assets.
+              </p>
+            </div>
+
+            <div className="space-y-4 pt-2">
+              {/* Workspace name label */}
+              <div className="space-y-2">
+                <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Studio Profile Name / Handle</label>
+                <div className="relative">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 block text-slate-505"><Smile className="w-4 h-4 text-indigo-400" /></span>
+                  <input 
+                    type="text"
+                    value={workspaceName}
+                    onChange={(e) => setWorkspaceName(e.target.value)}
+                    className="w-full bg-slate-950 border border-slate-750 rounded-xl py-3 pl-11 pr-4 text-sm font-semibold text-white focus:ring-1 focus:ring-indigo-500 outline-none transition"
+                    placeholder="E.g., @Neon_Dreamer"
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Email Address label */}
+              <div className="space-y-2">
+                <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Primary Account Email</label>
+                <div className="relative">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 block text-slate-500"><Mail className="w-4 h-4" /></span>
+                  <input 
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full bg-slate-950 border border-slate-755 rounded-xl py-3 pl-11 pr-4 text-sm font-semibold text-white focus:ring-1 focus:ring-indigo-500 outline-none transition"
+                    placeholder="will@cruz.design"
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Purpose and Usage Dropdown */}
+              <div className="space-y-2">
+                <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Primary Purpose</label>
+                <select 
+                  value={purpose}
+                  onChange={(e) => setPurpose(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-750 rounded-xl py-3 px-4 text-sm font-semibold text-slate-200 focus:ring-1 focus:ring-indigo-505 outline-none transition"
+                >
+                  <option value="Visual Content Creator">AI Visual Research & Content Creator</option>
+                  <option value="Game Developer">Game Designer & Character Illustrator</option>
+                  <option value="Visual Designer">Professional Graphic & UI Designer</option>
+                  <option value="Hobbyist Explorer">Creative Hobbyist Explorer</option>
+                </select>
+              </div>
+
+              {/* Subscription Toggle */}
+              <div className="space-y-2 pt-2">
+                <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Plan Package Choice</label>
+                <div className="grid grid-cols-3 gap-3">
+                  {([
+                    { key: 'free', label: 'Free' },
+                    { key: 'creator', label: 'Creator' },
+                    { key: 'studio', label: 'Pro Studio' }
+                  ] as const).map(item => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => setSelectedTier(item.key)}
+                      className={`py-3 px-2 text-center rounded-xl font-mono text-[10px] font-bold uppercase tracking-wider border transition
+                        ${selectedTier === item.key 
+                          ? 'bg-indigo-900/30 border-indigo-500 text-indigo-300' 
+                          : 'bg-slate-950 border-slate-800 text-slate-500 hover:border-slate-700 hover:text-slate-350'
+                        }`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Navigation row buttons */}
+            <div className="flex items-center justify-between pt-6 border-t border-slate-800/80">
+              <button 
+                type="button"
+                onClick={onCancel}
+                className="text-xs font-bold font-mono tracking-wider text-slate-500 hover:text-slate-300 uppercase transition-colors"
+              >
+                Go Back
+              </button>
+              
+              <button 
+                type="button"
+                onClick={handleNextStep}
+                disabled={!workspaceName.trim() || !email.trim()}
+                className="bg-indigo-650 hover:bg-indigo-555 text-white font-mono text-xs font-semibold py-3 px-6 rounded-xl transition duration-200 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 bg-indigo-600"
+              >
+                Configure style preset <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* STEP 2: default model style presets */}
+        {step === 2 && (
+          <div className="space-y-6 animate-scale-in">
+            <div className="space-y-2">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Select Creative Preset</h2>
+              <p className="text-xs text-slate-400 leading-normal">
+                Setting a primary style preset automatically pre-fills your initial Generation studio prompt parameters for superfast results.
+              </p>
+            </div>
+
+            {/* Preset items grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[300px] overflow-y-auto pr-1">
+              {[
+                { 
+                  id: 'cyberpunk', 
+                  title: 'Cyberpunk Neon Street', 
+                  desc: 'High contrast vector overlays, neon accents, cinematic rain reflections.',
+                  emoji: '🌆'
+                },
+                { 
+                  id: 'clay', 
+                  title: '3D Clay Render', 
+                  desc: 'Cute clay textures, soft shadows, pastel gradients, stylized and bubbly.',
+                  emoji: '🧸'
+                },
+                { 
+                  id: 'anime', 
+                  title: 'Cute Anime Vector', 
+                  desc: 'Cel shaded vector style, vibrant primary colors, beautiful visual lines.',
+                  emoji: '🌸'
+                },
+                { 
+                  id: 'retro8', 
+                  title: 'Retro 8-Bit Pixel', 
+                  desc: 'Pixelated retro layout, arcade colors, dithered shading blocks.',
+                  emoji: '👾'
+                }
+              ].map(preset => (
+                <div 
+                  key={preset.id}
+                  onClick={() => setStylePreset(preset.id)}
+                  className={`border p-4 rounded-2xl cursor-pointer transition flex items-start gap-3.5
+                    ${stylePreset === preset.id 
+                      ? 'border-indigo-520 bg-indigo-950/20 shadow-lg shadow-indigo-950/10' 
+                      : 'border-slate-800 hover:border-slate-700 bg-slate-950/40 hover:bg-slate-950/80'}`}
+                >
+                  <span className="text-2xl pt-1 block">{preset.emoji}</span>
+                  <div className="space-y-1">
+                    <h4 className="text-xs font-bold text-white tracking-wide">{preset.title}</h4>
+                    <p className="text-[10px] text-slate-400 leading-normal">{preset.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Navigation row buttons */}
+            <div className="flex items-center justify-between pt-6 border-t border-slate-800/80">
+              <button 
+                type="button"
+                onClick={() => setStep(1)}
+                className="text-xs font-bold font-mono tracking-wider text-slate-500 hover:text-slate-300 uppercase transition-colors flex items-center gap-1"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" /> Back
+              </button>
+              
+              <button 
+                type="button"
+                onClick={handleNextStep}
+                className="bg-indigo-650 hover:bg-indigo-555 text-white font-mono text-xs font-semibold py-3 px-6 rounded-xl transition duration-200 flex items-center gap-1 bg-indigo-600"
+              >
+                {selectedTier === 'free' ? 'Authorize Workspace' : 'Billing checkout Setup'} <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* STEP 3: payment checkout trial setups */}
+        {step === 3 && (
+          <div className="space-y-6 animate-scale-in">
+            <div className="space-y-2">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
+                <CreditCard className="text-indigo-400 w-6 h-6" /> Secured Billing Sandbox
+              </h2>
+              <p className="text-xs text-slate-400 leading-normal">
+                You selected the <strong className="text-indigo-300 uppercase">{selectedTier} plan</strong>. Secure the container transaction trail by launching simulated Stripe details.
+              </p>
+            </div>
+
+            {/* Item sum */}
+            <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 flex justify-between items-center text-xs font-mono">
+              <div>
+                <span className="text-slate-500 block uppercase text-[9px]">SaaS subscription package</span>
+                <strong className="text-white font-sans text-sm">{selectedTier === 'creator' ? 'Premium Creator Plan' : 'Pro Studio Package'}</strong>
+              </div>
+              <div className="text-right">
+                <span className="text-slate-500 block uppercase text-[9px]">Due Monthly (Simulated)</span>
+                <strong className="text-indigo-400 text-lg font-bold">${selectedTier === 'creator' ? '19.00' : '49.00'}</strong>
+              </div>
+            </div>
+
+            {/* Stripe simulated inputs form */}
+            <div className="space-y-3 pt-2">
+              {/* Account Holder */}
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-mono font-bold text-slate-450 uppercase block">Billing Card Holder</label>
+                <input 
+                  type="text"
+                  value={cardName}
+                  onChange={(e) => setCardName(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 px-4 text-xs font-semibold text-white focus:ring-1 focus:ring-indigo-500 outline-none placeholder-slate-705"
+                  placeholder="WILL CRUZ"
+                />
+              </div>
+
+              {/* CC card number */}
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-mono font-bold text-slate-455 uppercase block">Credit Card Token Sequence</label>
+                <input 
+                  type="text"
+                  value={cardNumber}
+                  onChange={handleCardNumberChange}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 px-4 text-xs font-bold font-mono tracking-widest text-indigo-200 focus:ring-1 focus:ring-indigo-500 outline-none"
+                  placeholder="4242 4242 4242 4242"
+                />
+              </div>
+
+              {/* Expiry and cvc rows */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-mono font-bold text-slate-450 uppercase block">Expiration (MM/YY)</label>
+                  <input 
+                    type="text"
+                    value={cardExpiry}
+                    onChange={(e) => setCardExpiry(e.target.value)}
+                    className="w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 px-4 text-xs font-mono text-center text-slate-200 focus:ring-1 focus:ring-indigo-500 outline-none"
+                    placeholder="12/28"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-mono font-bold text-slate-455 uppercase block">Secure CVC</label>
+                  <input 
+                    type="password"
+                    value={cardCvc}
+                    onChange={(e) => setCardCvc(e.target.value)}
+                    className="w-full bg-slate-950 border border-slate-800 rounded-lg py-2.5 px-4 text-xs font-mono text-center text-slate-200 focus:ring-1 focus:ring-indigo-530 outline-none"
+                    placeholder="***"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Cert label security info */}
+            <div className="flex gap-2.5 bg-slate-950/40 p-3 rounded-xl border border-slate-850 text-[10px] text-slate-450 leading-relaxed font-mono">
+              <Lock className="w-4 h-4 text-emerald-450 shrink-0 mt-0.5" />
+              <span>Simulated SSL certified pipeline. Financial statements are fully trial virtualized inside internal localStorage state hooks. No real charges are made.</span>
+            </div>
+
+            {/* Navigation row buttons */}
+            <div className="flex items-center justify-between pt-4 border-t border-slate-800/80">
+              <button 
+                type="button"
+                onClick={() => setStep(2)}
+                className="text-xs font-bold font-mono tracking-wider text-slate-500 hover:text-slate-300 uppercase transition-colors flex items-center gap-1"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" /> Back
+              </button>
+              
+              <button 
+                type="button"
+                onClick={handleNextStep}
+                disabled={!cardNumber || !cardName || !cardCvc || !cardExpiry}
+                className="bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold py-3 px-6 rounded-xl transition duration-200 disabled:opacity-40 disabled:cursor-not-allowed uppercase tracking-wider bg-emerald-600 shadow-md shadow-emerald-905"
+              >
+                Complete Payment Setup
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* STEP 4: booting loading states screen */}
+        {step === 4 && (
+          <div className="py-12 space-y-8 text-center animate-scale-in">
+            <div className="relative w-20 h-20 mx-auto">
+              {/* Spinning visual orbits */}
+              <div className="absolute inset-0 rounded-full border-4 border-indigo-500/10 border-t-indigo-500 animate-spin" />
+              <div className="absolute inset-2.5 rounded-full border-4 border-purple-500/10 border-t-purple-400 rotate-45 animate-spin duration-3000" />
+              <span className="absolute inset-0 flex items-center justify-center text-3xl">💻</span>
+            </div>
+            
+            <div className="space-y-3">
+              <h3 className="text-xl font-extrabold text-white tracking-tight uppercase font-mono">Provisioning Environment</h3>
+              <p className="text-sm font-mono text-indigo-400">{bootMessage}</p>
+            </div>
+
+            {/* Progress Bar container */}
+            <div className="max-w-xs mx-auto space-y-1.5">
+              <div className="w-full bg-slate-950 border border-slate-850 h-2 rounded-full overflow-hidden">
+                <div 
+                  className="bg-gradient-to-r from-indigo-500 to-purple-600 h-full rounded-full transition-all duration-300"
+                  style={{ width: `${bootProgress}%` }}
+                />
+              </div>
+              <div className="flex justify-between text-[10px] font-mono text-slate-500">
+                <span>SECTOR_BOOT</span>
+                <span>{bootProgress}%</span>
+              </div>
+            </div>
+
+            <p className="text-[10px] text-slate-500 max-w-sm mx-auto leading-normal font-mono">
+              Mapping workspace structures across sandboxed states. This simulated latency matches cold starts from production containers.
+            </p>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+};
