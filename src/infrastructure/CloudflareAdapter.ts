@@ -5,13 +5,16 @@
 
 import { IAiService } from './contracts/IAiService';
 
+const AVATAR_API_URL =
+  process.env.NEXT_PUBLIC_AVATAR_API_URL || 'http://localhost:4000/api/avatar';
+
 export class CloudflareAdapter implements IAiService {
   async generateAvatar(
     prompt: string,
     referenceImage?: string,
     model?: string
   ): Promise<string> {
-    const response = await fetch('/api/avatar', {
+    const response = await fetch(AVATAR_API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -38,7 +41,7 @@ export class CloudflareAdapter implements IAiService {
     instruction: string,
     model?: string
   ): Promise<string> {
-    const response = await fetch('/api/avatar', {
+    const response = await fetch(AVATAR_API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
