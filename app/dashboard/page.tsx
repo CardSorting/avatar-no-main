@@ -1,4 +1,4 @@
-import { AvatarApp } from '../page';
+import { AvatarApp } from '../../components/AvatarApp';
 
 export default function DashboardPage() {
   return (

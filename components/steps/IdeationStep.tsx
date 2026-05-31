@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button } from '../Button';
 import { Modal } from '../Modal';
 import { DEFAULT_AVATAR_PROMPT } from '../../constants';
@@ -23,14 +23,16 @@ const JSON_TEMPLATE = `[
 ]`;
 
 export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchGenerate, isGenerating }) => {
-  const [prompt, setPrompt] = useState(() => {
+  const [prompt, setPrompt] = useState(DEFAULT_AVATAR_PROMPT);
+
+  useEffect(() => {
     const seed = localStorage.getItem('galx_remix_seed_prompt');
     if (seed) {
       localStorage.removeItem('galx_remix_seed_prompt');
-      return seed;
+      setPrompt(seed);
     }
-    return DEFAULT_AVATAR_PROMPT;
-  });
+  }, []);
+
   // Prompt helper function for non-technical users
   const handleKeywordSelect = (keyword: string) => {
     setPrompt(prev => {

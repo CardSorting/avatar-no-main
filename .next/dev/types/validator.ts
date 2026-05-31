@@ -36,10 +36,28 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
 }
 
 
-// Validate ../../../app/dashboard/[tab]/page.tsx
+// Validate ../../../app/dashboard/billing/page.tsx
 {
-  type __IsExpected<Specific extends AppPageConfig<"/dashboard/[tab]">> = Specific
-  const handler = {} as typeof import("../../../app/dashboard/[tab]/page.js")
+  type __IsExpected<Specific extends AppPageConfig<"/dashboard/billing">> = Specific
+  const handler = {} as typeof import("../../../app/dashboard/billing/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/dashboard/forge/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/dashboard/forge">> = Specific
+  const handler = {} as typeof import("../../../app/dashboard/forge/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/dashboard/library/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/dashboard/library">> = Specific
+  const handler = {} as typeof import("../../../app/dashboard/library/page.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check
@@ -49,6 +67,15 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
 {
   type __IsExpected<Specific extends AppPageConfig<"/dashboard">> = Specific
   const handler = {} as typeof import("../../../app/dashboard/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/dashboard/sequencer/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/dashboard/sequencer">> = Specific
+  const handler = {} as typeof import("../../../app/dashboard/sequencer/page.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

@@ -6,7 +6,7 @@ interface DashboardHeaderProps {
   isMobileMenuOpen: boolean;
   setIsMobileMenuOpen: (isOpen: boolean) => void;
   dashboardTab: string;
-  onTabChange: (tabId: 'overview' | 'feed' | 'forge' | 'library' | 'sequencer' | 'billing') => void;
+  onTabChange: (tabId: 'overview' | 'forge' | 'library' | 'sequencer' | 'billing') => void;
   creditsRemaining: number;
   creditsLimit: number;
   tier: SubscriptionTier;

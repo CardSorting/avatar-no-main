@@ -1,4 +1,4 @@
-import { AvatarApp, OnboardingTargetTab } from '../page';
+import { AvatarApp, OnboardingTargetTab } from '../../components/AvatarApp';
 import { SubscriptionTier } from '../../src/domain/models/UserProfile';
 
 interface OnboardingPageProps {

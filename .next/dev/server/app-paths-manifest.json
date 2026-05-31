@@ -1,5 +1,9 @@
 {
-  "/dashboard/[tab]/page": "app/dashboard/[tab]/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/dashboard/billing/page": "app/dashboard/billing/page.js",
+  "/dashboard/forge/page": "app/dashboard/forge/page.js",
+  "/dashboard/library/page": "app/dashboard/library/page.js",
   "/dashboard/page": "app/dashboard/page.js",
+  "/dashboard/sequencer/page": "app/dashboard/sequencer/page.js",
   "/page": "app/page.js"
 }

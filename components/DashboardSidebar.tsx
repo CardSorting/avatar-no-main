@@ -4,7 +4,6 @@
 import React from 'react';
 import { 
   LayoutDashboard, 
-  Compass, 
   Image as ImageIcon, 
   Layers, 
   CreditCard, 
@@ -17,8 +16,8 @@ interface DashboardSidebarProps {
   workspaceName: string;
   email: string;
   planName: string;
-  dashboardTab: 'overview' | 'feed' | 'forge' | 'library' | 'sequencer' | 'billing';
-  onTabChange: (tabId: 'overview' | 'feed' | 'forge' | 'library' | 'sequencer' | 'billing') => void;
+  dashboardTab: 'overview' | 'forge' | 'library' | 'sequencer' | 'billing';
+  onTabChange: (tabId: 'overview' | 'forge' | 'library' | 'sequencer' | 'billing') => void;
   onLogout: () => void;
   isMobileMenuOpen: boolean;
   setIsMobileMenuOpen: (isOpen: boolean) => void;
@@ -26,7 +25,6 @@ interface DashboardSidebarProps {
 
 const NAVIGATION_ITEMS = [
   { id: 'overview', name: 'Dashboard Hub', icon: LayoutDashboard },
-  { id: 'feed', name: 'Community Showroom', icon: Compass },
   { id: 'forge', name: 'AI Avatar Creator', icon: Sparkles },
   { id: 'library', name: 'My Style Portfolio', icon: ImageIcon },
   { id: 'sequencer', name: 'Magic Trait Editor', icon: Layers },
