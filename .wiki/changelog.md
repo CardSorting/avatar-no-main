@@ -28,3 +28,17 @@
   - Footer Community: links to `/gallery`, `/explore`
   - Studio Engine remains on `/dashboard/forge` (authenticated tool routes)
   - Legal links → `/onboarding`
+
+### Fixed (v2)
+- Rebuilt `app/gallery/page.tsx` as a **standalone page** with its own:
+  - Unique header with nav (Gallery, Explore, Get Started)
+  - 6-item artwork grid with category filters, search, like/save toggles
+  - Footer with unique links
+- Rebuilt `app/explore/page.tsx` as a **standalone page** with its own:
+  - Creator leaderboard (5 top creators with avatars/specialties/followers)
+  - Trending tags filter bar
+  - Community stats counter
+  - Call-to-action banner
+  - Footer with unique links
+- Both pages have independent state, layout, and content — not wrappers around AvatarApp
+- LandingPage.tsx nav now points to `/gallery` and `/explore` (these unique public routes)
