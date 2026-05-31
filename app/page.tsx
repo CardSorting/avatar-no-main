@@ -46,6 +46,9 @@ const DEFAULT_POSTS: CommunityPost[] = [
     creatorName: '@neon_dreamer',
     creatorAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&h=150&fit=crop',
     creatorTier: 'PRO ARTIST',
+    title: 'Neon Pilot Avatar',
+    collection: 'Original Characters',
+    remixesCount: 38,
     imageUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&h=520&fit=crop',
     prompt: 'Vivid portrait of a cyberpunk female pilot, neon pink hair, mechanical traits, holographic projections, anime cell-shaded overlay',
     likesCount: 245,
@@ -62,6 +65,9 @@ const DEFAULT_POSTS: CommunityPost[] = [
     creatorName: '@clay_sculptor',
     creatorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&h=150&fit=crop',
     creatorTier: 'CREATIVE GURU',
+    title: 'Vinyl Mechanic Adoptable',
+    collection: 'Adoptables',
+    remixesCount: 24,
     imageUrl: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=400&h=400&fit=crop',
     prompt: 'Bubbly 3D vinyl toy character, cute stylized mechanic boy with circular goggles and leather details, soft pastel studio lighting',
     likesCount: 189,
@@ -75,6 +81,9 @@ const DEFAULT_POSTS: CommunityPost[] = [
     creatorName: '@retro_shutter',
     creatorAvatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&h=150&fit=crop',
     creatorTier: 'GUILD LEADER',
+    title: 'Retro Ranger OC',
+    collection: 'Original Characters',
+    remixesCount: 51,
     imageUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=400&h=580&fit=crop',
     prompt: 'A classic 1980s retro anime manga print illustration, stylish cyberpunk ranger wearing huge glowing visor, high contrast dithered pixel shading',
     likesCount: 312,
@@ -90,6 +99,9 @@ const DEFAULT_POSTS: CommunityPost[] = [
     creatorName: '@watercolor_mystic',
     creatorAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&h=150&fit=crop',
     creatorTier: 'MASTER COLORIST',
+    title: 'Forest Crystal Avatar',
+    collection: 'Challenge Builds',
+    remixesCount: 19,
     imageUrl: 'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?q=80&w=400&h=300&fit=crop',
     prompt: 'Whimsical watercolor illustration, forest elf princess sitting on a magic crystal, soft atmospheric bloom, highly detailed paper texture',
     likesCount: 156,
@@ -103,6 +115,9 @@ const DEFAULT_POSTS: CommunityPost[] = [
     creatorName: '@paladipixel',
     creatorAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&h=150&fit=crop',
     creatorTier: 'STYLIST PRO',
+    title: 'Golden Paladin Portrait',
+    collection: 'Challenge Builds',
+    remixesCount: 32,
     imageUrl: 'https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=400&h=500&fit=crop',
     prompt: 'Heroic golden paladin clad in glowing white armor, intricate Norse rune engravings, epic cinematic mood, volumetric smoke highlights',
     likesCount: 221,
@@ -270,7 +285,7 @@ export default function HomePage() {
   const handleShareToFeed = (avatar: Avatar) => {
     const isAlreadyShared = posts.some(p => p.imageUrl === avatar.imageData);
     if (isAlreadyShared) {
-      alert("This artwork is already shared to the feed!");
+      alert("This generated avatar is already published to the showroom.");
       return;
     }
     const newPost: CommunityPost = {
@@ -280,10 +295,13 @@ export default function HomePage() {
       creatorTier: activePlanName.toUpperCase(),
       imageUrl: avatar.imageData,
       prompt: avatar.prompt,
+      title: 'Generated Avatar Study',
+      collection: avatar.category === 'Challenge Builds' ? 'Challenge Builds' : avatar.category === 'Showcase' ? 'Showcase' : 'My Generated Portfolio',
+      remixesCount: 0,
       likesCount: 0,
       hasLiked: false,
       comments: [],
-      tags: (avatar.category ? [`#${avatar.category.toLowerCase()}`] : []).concat(['#generative', '#deviantforge']),
+      tags: (avatar.category ? [`#${avatar.category.toLowerCase().replace(/\s+/g, '-')}`] : []).concat(['#avatar-maker', '#generated']),
       createdAt: Date.now(),
       isUserPost: true
     };

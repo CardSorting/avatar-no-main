@@ -14,6 +14,16 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({
   isMultiSelectMode,
   onClick 
 }) => {
+  const categoryMark = avatar.category === 'Favorites'
+    ? 'Fav'
+    : avatar.category === 'Remixes'
+      ? 'Mix'
+      : avatar.category === 'Showcase'
+        ? 'Show'
+        : avatar.category === 'Challenge Builds'
+          ? 'Brief'
+          : 'Draft';
+
   return (
     <div 
       onClick={onClick}
@@ -29,7 +39,7 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({
       {avatar.category && (
         <div className="absolute top-2 left-2 z-10">
           <div className="bg-slate-900/80 backdrop-blur-md text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-md border border-slate-700/65 flex items-center gap-1 shadow-lg text-slate-300">
-            <span>{avatar.category === 'Favorites' ? '⭐' : avatar.category === 'Remixes' ? '🔄' : '📝'}</span>
+            <span>{categoryMark}</span>
             <span className="capitalize">{avatar.category}</span>
           </div>
         </div>

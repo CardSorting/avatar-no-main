@@ -22,7 +22,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({
             <span className="text-3xl grayscale opacity-40">🖼️</span>
         </div>
         <h3 className="text-lg font-bold text-slate-300 mb-2">Collection Empty</h3>
-        <p className="text-slate-500 text-sm max-w-xs mx-auto">Generate content to build your library.</p>
+        <p className="text-slate-500 text-sm max-w-xs mx-auto">Generate avatar work in Forge to build your portfolio.</p>
       </div>
     );
   }

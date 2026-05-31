@@ -1,5 +1,5 @@
 
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { Button } from '../Button';
 import { Modal } from '../Modal';
 import { DEFAULT_AVATAR_PROMPT } from '../../constants';
@@ -31,10 +31,6 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
     }
     return DEFAULT_AVATAR_PROMPT;
   });
-  const [referenceImage, setReferenceImage] = useState<string | null>(null);
-  const [fileError, setFileError] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
   // Prompt helper function for non-technical users
   const handleKeywordSelect = (keyword: string) => {
     setPrompt(prev => {
@@ -47,12 +43,18 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
   };
 
   const starterKeywords = [
-    { label: '🧸 3D Toy Style', keyword: 'cute 3D plastic toy style, bubbly chibi features' },
-    { label: '🌸 Cute Anime', keyword: 'vintage cell-shaded anime vector style' },
-    { label: '👾 Retro 8-Bit', keyword: 'retro 8-bit pixel art style, dithered arcade colors' },
-    { label: '🌆 Neon Cyber', keyword: 'futuristic cyberpunk outfit, high-contrast neon accents' },
-    { label: '⚡ Cinematic Glow', keyword: 'dramatic volumetric rim lighting, crisp textures' },
-    { label: '🎨 Pastel Minimal', keyword: 'aesthetic minimalist soft pastel clay textures' },
+    { label: '3D Toy Style', keyword: 'cute 3D plastic toy style, bubbly chibi features' },
+    { label: 'Cute Anime', keyword: 'vintage cell-shaded anime vector style' },
+    { label: 'Retro 8-Bit', keyword: 'retro 8-bit pixel art style, dithered arcade colors' },
+    { label: 'Neon Cyber', keyword: 'futuristic cyberpunk outfit, high-contrast neon accents' },
+    { label: 'Cinematic Glow', keyword: 'dramatic volumetric rim lighting, crisp textures' },
+    { label: 'Pastel Minimal', keyword: 'aesthetic minimalist soft pastel clay textures' },
+  ];
+
+  const starterBriefs = [
+    'Original character portrait, expressive face, memorable silhouette, portfolio-ready avatar composition',
+    'Adoptable character icon, clear visual theme, charming accessories, high-readability profile image',
+    'Fantasy guild avatar, ornate costume details, dramatic lighting, strong emblem-inspired color palette',
   ];
 
   // Modal State
@@ -60,31 +62,6 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
   const [jsonInput, setJsonInput] = useState('');
   const [jsonError, setJsonError] = useState<string | null>(null);
   const [copyButtonText, setCopyButtonText] = useState('Copy Template');
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (file.size > 5 * 1024 * 1024) {
-        setFileError("File must be less than 5MB!");
-        setTimeout(() => setFileError(null), 3000);
-        return;
-      }
-      setFileError(null);
-      
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setReferenceImage(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const clearImage = () => {
-    setReferenceImage(null);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  };
 
   const handleCopyTemplate = () => {
     navigator.clipboard.writeText(JSON_TEMPLATE);
@@ -127,7 +104,7 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
             💡
           </div>
           <h2 className="text-2xl font-bold text-white mb-2">Create Your Concept</h2>
-          <p className="text-slate-400">Describe your character or upload a reference sketch to start.</p>
+          <p className="text-slate-400">Describe a character and generate avatar artwork inside the maker.</p>
         </div>
 
         {/* Batch Toggle Button */}
@@ -138,7 +115,7 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
                 className="text-xs font-semibold text-[#00e59b] hover:text-[#05cc47] flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#00e59b]/30 hover:bg-[#00e59b]/10 transition-colors disabled:opacity-50"
             >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" /></svg>
-                Bulk Prompt Creator ✨
+                Bulk Prompt Creator
             </button>
         </div>
 
@@ -166,7 +143,7 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
               {/* Spark Imagination Prompt Starters */}
               <div className="space-y-2 bg-slate-950/60 p-3.5 rounded-xl border border-slate-850">
                 <span className="text-[10px] font-mono font-bold text-slate-450 uppercase tracking-widest block">
-                  ✨ Spark Imagination (Tap to insert rich description tags)
+                  Avatar Style Tags
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {starterKeywords.map((item, i) => (
@@ -184,42 +161,43 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
               </div>
             </div>
 
-            {/* Image Upload Trigger */}
-            {!referenceImage && (
-              <div className="space-y-2">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-400 ml-1">Reference Image (Optional)</label>
-                <div 
-                  onClick={() => !isGenerating && fileInputRef.current?.click()}
-                  className={`
-                    border-2 border-dashed border-slate-700 rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all hover:bg-slate-800/50 hover:border-[#00e59b]/50 group
-                    ${isGenerating ? 'opacity-50 cursor-not-allowed' : ''}
-                  `}
-                >
-                  <div className="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center mb-3 group-hover:scale-110 transition-transform text-[#00e59b]">
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                  </div>
-                  <p className="text-sm text-slate-300 font-medium group-hover:text-[#00e59b]">Upload Concept Image</p>
-                  {fileError ? (
-                    <p className="text-xs text-red-400 mt-1 font-semibold animate-pulse">{fileError}</p>
-                  ) : (
-                    <p className="text-xs text-slate-500 mt-1">Supports PNG, JPG (Max 5MB)</p>
-                  )}
-                  <input 
-                    type="file" 
-                    ref={fileInputRef} 
-                    className="hidden" 
-                    accept="image/*"
-                    onChange={handleFileChange}
+            <div className="space-y-2 bg-slate-950/60 p-3.5 rounded-xl border border-slate-850">
+              <span className="text-[10px] font-mono font-bold text-slate-450 uppercase tracking-widest block">
+                Maker Briefs
+              </span>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                {starterBriefs.map((brief) => (
+                  <button
+                    key={brief}
+                    type="button"
                     disabled={isGenerating}
-                  />
+                    onClick={() => setPrompt(brief)}
+                    className="text-left text-[11px] leading-normal p-3 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-[#00e59b] text-slate-300 hover:text-white transition-all"
+                  >
+                    {brief}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-slate-950/60 border border-slate-850 rounded-xl p-4">
+              <div className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-lg bg-[#00e59b]/10 border border-[#00e59b]/25 flex items-center justify-center shrink-0">
+                  <span className="text-[#00e59b] font-mono text-xs font-bold">AI</span>
+                </div>
+                <div>
+                  <h3 className="text-xs font-bold text-white uppercase tracking-wider">Avatar-Maker Only</h3>
+                  <p className="text-xs text-slate-400 leading-relaxed mt-1">
+                    This studio creates new avatars from prompts and brief presets. Finished work lands in My Style Portfolio for editing, organizing, and publishing.
+                  </p>
                 </div>
               </div>
-            )}
+            </div>
 
             {/* Action Button */}
             <div className="flex flex-col gap-3">
                 <Button 
-                  onClick={() => onGenerate(prompt, referenceImage || undefined)} 
+                  onClick={() => onGenerate(prompt)} 
                   disabled={isGenerating || !prompt.trim()} 
                   isLoading={isGenerating}
                   className="w-full py-4 text-lg shadow-xl shadow-emerald-950/20 mt-2 da-btn-green text-black hover:bg-emerald-450 border-none"
@@ -234,44 +212,9 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
                     className="md:hidden w-full text-center text-xs text-[#00e59b] py-2 border border-[#00e59b]/30 rounded-lg hover:bg-[#00e59b]/10 disabled:opacity-50"
                 >
                     Or use Bulk Prompt Creator
-                </button>
+              </button>
             </div>
           </div>
-
-          {/* Right: Image Preview (Only visible if image uploaded) */}
-          {referenceImage && (
-            <div className="w-full md:w-64 shrink-0 animate-scale-in">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-400 ml-1 mb-2 block">Reference</label>
-              <div className="relative group rounded-xl overflow-hidden border border-[#00e59b]/35 shadow-lg bg-black/40">
-                <img 
-                  src={referenceImage} 
-                  alt="Reference" 
-                  className="w-full h-auto max-h-64 object-contain"
-                />
-                
-                {/* Overlay Controls */}
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-3">
-                  <button 
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={isGenerating}
-                    className="text-white text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg border border-white/20 backdrop-blur-sm transition-colors"
-                  >
-                    Change Image
-                  </button>
-                  <button 
-                    onClick={clearImage}
-                    disabled={isGenerating}
-                    className="text-red-300 text-xs bg-red-500/10 hover:bg-red-500/30 px-3 py-1.5 rounded-lg border border-red-500/20 backdrop-blur-sm transition-colors"
-                  >
-                    Remove
-                  </button>
-                </div>
-              </div>
-              <p className="text-[10px] text-center text-slate-500 mt-2">
-                This image will guide the AI generation process.
-              </p>
-            </div>
-          )}
         </div>
 
         <div className="flex items-center justify-center gap-2 text-xs text-slate-500 mt-6">
@@ -281,7 +224,7 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
       </div>
 
       {/* Bulk Prompter Modal */}
-      <Modal isOpen={isJsonModalOpen} onClose={() => setIsJsonModalOpen(false)} title="Bulk Prompt Creator Hub ✨">
+      <Modal isOpen={isJsonModalOpen} onClose={() => setIsJsonModalOpen(false)} title="Bulk Prompt Creator Hub">
          <div className="p-6 space-y-4">
             <p className="text-sm text-slate-300">
                 Generate multiple custom characters at once! Simply input a list of prompts. Follow our template format below to queue up multiple rendering tasks automatically.
@@ -304,7 +247,7 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
 
             {jsonError && (
                 <div className="p-3 bg-red-900/30 border border-red-500/30 rounded-lg text-red-200 text-xs flex items-center gap-2">
-                    <span>⚠️</span> {jsonError}
+                    <span>!</span> {jsonError}
                 </div>
             )}
 

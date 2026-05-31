@@ -728,7 +728,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <HelpCircle className="w-4 h-4 text-[#00e59b] shrink-0" /> How do I share my generated avatars?
               </h4>
               <p className="text-xs text-slate-400 leading-normal pl-6">
-                Under the <strong>Style Portfolio</strong> tab in your Private Dashboard, select any created avatar from your portfolio grid, click "Share to galx.ai Feed", and it will immediately pin itself to the community showroom explore grid for other artists to admire!
+                Under the <strong>Style Portfolio</strong> tab in your Private Dashboard, select any generated avatar from your portfolio grid, click "Publish Generated Avatar", and it will pin itself to the community showroom.
               </p>
             </div>
 
@@ -737,7 +737,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <HelpCircle className="w-4 h-4 text-[#00e59b] shrink-0" /> What does the prompt "Remix" feature accomplish?
               </h4>
               <p className="text-xs text-slate-400 leading-normal pl-6">
-                Clicking the "Remix" button on any artwork copies its exact style configuration prompt directly onto your local synthesis machine. When you enter the editor studio, the seed is already mounted and ready to mold.
+                Clicking a build or variant action starts a fresh avatar-maker generation from that prompt, so the community grid acts as inspiration for new generated work.
               </p>
             </div>
 
@@ -755,10 +755,75 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
 
       {/* Footer */}
-      <footer className="bg-slate-950 border-t border-slate-900 py-12 text-center text-xs text-slate-600 font-mono mt-auto relative z-10">
-        <p className="max-w-[420px] mx-auto text-[10px]">
-          © 2026 galx.ai • Immersive Creative Networks. All aesthetic style presets cached within secure local sandbox memory ledgers.
-        </p>
+      <footer className="bg-slate-950 border-t border-slate-900 pt-16 pb-12 relative z-10 font-sans">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-slate-900 pb-12 text-left">
+          {/* Column 1: Brand Info */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-slate-900 border border-[#00e59b]/35 flex items-center justify-center shadow shadow-emerald-950/20">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#00e59b]">
+                  <path d="M19.3 2.5h-5.2l-.4.4-2.8 5.3H7.3v3.6h5.8l-5.3 10v1.7h5.2l.4-.4 2.8-5.3h3.6v-3.6h-5.8l5.3-10V2.5z"/>
+                </svg>
+              </div>
+              <span className="font-display font-black text-lg tracking-tight text-white flex items-center">
+                galx<span className="text-[#00e59b] font-bold">/</span>art
+              </span>
+            </div>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              The premier AI-driven character creator and artistic design showroom. Synthesize, edit, and curate avatar presets within secure local sandbox ledgers.
+            </p>
+            <div className="flex gap-4 text-slate-500">
+              <span className="text-xs hover:text-[#00e59b] cursor-pointer transition">Twitter</span>
+              <span className="text-xs hover:text-[#00e59b] cursor-pointer transition">Discord</span>
+              <span className="text-xs hover:text-[#00e59b] cursor-pointer transition">GitHub</span>
+            </div>
+          </div>
+
+          {/* Column 2: Community Showcase */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">Community</h4>
+            <ul className="space-y-2 text-xs text-slate-400">
+              <li className="hover:text-[#00e59b] transition cursor-pointer">Explore Gallery</li>
+              <li className="hover:text-[#00e59b] transition cursor-pointer">Daily Deviations</li>
+              <li className="hover:text-[#00e59b] transition cursor-pointer">Popular Showcase</li>
+              <li className="hover:text-[#00e59b] transition cursor-pointer">Recent Submissions</li>
+            </ul>
+          </div>
+
+          {/* Column 3: Studio Engine */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">Studio Engine</h4>
+            <ul className="space-y-2 text-xs text-slate-400">
+              <li className="hover:text-[#00e59b] transition cursor-pointer">AI Avatar Creator</li>
+              <li className="hover:text-[#00e59b] transition cursor-pointer">Magic Trait Editor</li>
+              <li className="hover:text-[#00e59b] transition cursor-pointer">Style Portfolios</li>
+              <li className="hover:text-[#00e59b] transition cursor-pointer">Plan Credit Shop</li>
+            </ul>
+          </div>
+
+          {/* Column 4: Legals & System */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">System Status</h4>
+            <div className="space-y-2 text-xs text-slate-400">
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00e59b] animate-pulse"></span>
+                <span className="text-[11px] font-mono text-[#00e59b]">Cloud Run Core: Stable</span>
+              </div>
+              <p className="text-[11px] leading-relaxed text-slate-500">
+                System operations run on standard sandbox nodes. Memory ledgers synched under local secure sessions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+          <p>© 2026 galx.ai • Immersive Creative Networks. All rights reserved.</p>
+          <div className="flex gap-6">
+            <span className="hover:text-[#00e59b] transition cursor-pointer">Terms of Service</span>
+            <span className="hover:text-[#00e59b] transition cursor-pointer">Privacy Policy</span>
+            <span className="hover:text-[#00e59b] transition cursor-pointer">Cookies Policy</span>
+          </div>
+        </div>
       </footer>
 
     </div>

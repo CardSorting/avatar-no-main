@@ -18,6 +18,14 @@ interface CollectionStepProps {
 }
 
 const ITEMS_PER_PAGE = 12;
+const CATEGORY_FILTERS = [
+  { id: 'all', label: 'All Items', icon: 'All' },
+  { id: 'Favorites', label: 'Favorites', icon: 'Fav' },
+  { id: 'Remixes', label: 'Remixes', icon: 'Mix' },
+  { id: 'Showcase', label: 'Showcase', icon: 'Show' },
+  { id: 'Challenge Builds', label: 'Challenge Builds', icon: 'Brief' },
+  { id: 'Drafts', label: 'Drafts', icon: 'Draft' },
+] as const;
 
 export const CollectionStep: React.FC<CollectionStepProps> = ({ 
   avatars, 
@@ -165,13 +173,13 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
 
         {/* Category Filters Pills Box */}
         <div className="flex flex-wrap gap-2 mb-6">
-          {[
-            { id: 'all', label: 'All Items', icon: '🌌', count: avatars.length },
-            { id: 'Favorites', label: 'Favorites', icon: '⭐', count: avatars.filter(a => a.category === 'Favorites').length },
-            { id: 'Remixes', label: 'Remixes', icon: '🔄', count: avatars.filter(a => a.category === 'Remixes').length },
-            { id: 'Drafts', label: 'Drafts', icon: '📝', count: avatars.filter(a => (a.category === 'Drafts' || !a.category)).length },
-          ].map(cat => {
+          {CATEGORY_FILTERS.map(cat => {
             const isActive = filterCategory === cat.id;
+            const count = cat.id === 'all'
+              ? avatars.length
+              : cat.id === 'Drafts'
+                ? avatars.filter(a => (a.category === 'Drafts' || !a.category)).length
+                : avatars.filter(a => a.category === cat.id).length;
             const activeStyle = isActive 
               ? 'bg-[#05cc47] border-[#00e59b] text-slate-950 shadow-md shadow-emerald-950/30 font-semibold' 
               : 'bg-slate-900/45 border-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-900 border-slate-800';
@@ -181,10 +189,10 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
                 onClick={() => setFilterCategory(cat.id)}
                 className={`flex items-center gap-2 px-3  py-1.5 rounded-xl border text-xs tracking-wide transition duration-150 cursor-pointer ${activeStyle}`}
               >
-                <span>{cat.icon}</span>
+                <span className="text-[9px] font-mono uppercase">{cat.icon}</span>
                 <span>{cat.label}</span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${isActive ? 'bg-[#00e59b]/25 text-[#00e59b]' : 'bg-slate-950/60 text-slate-500'}`}>
-                  {cat.count}
+                  {count}
                 </span>
               </button>
             );

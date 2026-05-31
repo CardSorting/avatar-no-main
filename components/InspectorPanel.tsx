@@ -26,6 +26,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   const count = selectedAvatars.length;
   const isBatch = count > 1;
   const primaryAvatar = selectedAvatars[0];
+  const categoryOptions = [
+    { name: 'Drafts', icon: 'D' },
+    { name: 'Favorites', icon: '*' },
+    { name: 'Remixes', icon: 'R' },
+    { name: 'Showcase', icon: 'S' },
+    { name: 'Challenge Builds', icon: 'C' },
+  ] as const;
 
   const formatDate = (timestamp: number) => {
     return new Date(timestamp).toLocaleString(undefined, {
@@ -74,15 +81,15 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
 
                 <div className="space-y-2 border-t border-slate-700/30 pt-4 mb-4">
                     <label className="text-[10px] text-[#00e59b] font-bold uppercase tracking-wider block text-center">Organize Selection</label>
-                    <div className="flex gap-2 justify-center">
-                        {(['Drafts', 'Favorites', 'Remixes'] as const).map(catName => {
+                    <div className="flex gap-2 justify-center flex-wrap">
+                        {categoryOptions.map((cat) => {
                             return (
                                 <button
-                                    key={catName}
-                                    onClick={() => onUpdateCategory && onUpdateCategory(selectedAvatars, catName)}
+                                    key={cat.name}
+                                    onClick={() => onUpdateCategory && onUpdateCategory(selectedAvatars, cat.name)}
                                     className="px-3 py-1.5 rounded-xl border border-slate-705 bg-slate-950 text-slate-400 hover:text-white hover:bg-slate-900 text-[10px] font-mono font-bold transition flex items-center gap-1 cursor-pointer"
                                 >
-                                    {catName === 'Favorites' ? '⭐' : catName === 'Remixes' ? '🔄' : '📝'} {catName}
+                                    <span>{cat.icon}</span> {cat.name}
                                 </button>
                             );
                         })}
@@ -144,18 +151,18 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
             <div className="space-y-2 pt-2 border-t border-slate-700/30">
                 <label className="text-xs text-[#00e59b] font-semibold uppercase tracking-wider block">Category Tag</label>
                 <div className="flex gap-2">
-                    {(['Drafts', 'Favorites', 'Remixes'] as const).map(catName => {
-                        const isSelected = (primaryAvatar.category || 'Drafts') === catName;
+                    {categoryOptions.map(cat => {
+                        const isSelected = (primaryAvatar.category || 'Drafts') === cat.name;
                         const badgeColor = isSelected 
                             ? 'bg-[#05cc47] border-[#00e59b] text-black shadow-lg shadow-emerald-950/45' 
                             : 'bg-slate-950 text-slate-400 hover:text-slate-200 hover:bg-slate-900 border-slate-850';
                         return (
                             <button
-                                key={catName}
-                                onClick={() => onUpdateCategory && onUpdateCategory([primaryAvatar], catName)}
+                                key={cat.name}
+                                onClick={() => onUpdateCategory && onUpdateCategory([primaryAvatar], cat.name)}
                                 className={`px-3 py-1.5 rounded-xl border text-[10px] font-mono font-bold transition duration-150 flex items-center gap-1 cursor-pointer ${badgeColor}`}
                             >
-                                {catName === 'Favorites' ? '⭐' : catName === 'Remixes' ? '🔄' : '📝'} {catName}
+                                <span>{cat.icon}</span> {cat.name}
                             </button>
                         );
                     })}
@@ -182,7 +189,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     variant="secondary"
                     className="w-full justify-center text-xs border border-[#00e59b]/30 text-[#00e59b] hover:bg-[#00e59b]/10 flex items-center justify-center gap-1.5 py-2.5"
                   >
-                    <span>Share to galx.ai Feed 🌌</span>
+                    <span>Publish Generated Avatar</span>
                   </Button>
                 )}
                 <Button onClick={onNavigateToEditor} variant="primary" className="w-full justify-center">
