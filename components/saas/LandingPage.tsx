@@ -1,4 +1,8 @@
+/**
+ * [LAYER: INFRASTRUCTURE]
+ */
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { 
   Heart, 
   MessageCircle, 
@@ -240,7 +244,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Header */}
       <header className="border-b border-slate-900 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          <a href="/" aria-label="Go to homepage" className="flex items-center gap-3 shrink-0">
+          <Link href="/" aria-label="Go to homepage" className="flex items-center gap-3 shrink-0">
             <div className="w-10 h-10 rounded-xl bg-slate-900 border border-[#00e59b]/35 flex items-center justify-center shadow-lg shadow-emerald-950/20 hover:border-[#00e59b] transition-all">
               <svg viewBox="0 0 24 24" className="w-6 h-6 fill-[#00e59b]">
                 <path d="M19.3 2.5h-5.2l-.4.4-2.8 5.3H7.3v3.6h5.8l-5.3 10v1.7h5.2l.4-.4 2.8-5.3h3.6v-3.6h-5.8l5.3-10V2.5z"/>
@@ -250,7 +254,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               galx<span className="text-[#00e59b] font-black">/</span>art
               <span className="text-[10px] font-mono leading-none bg-slate-900 border border-slate-800 text-[#00e59b] px-2 py-0.5 rounded ml-1.5 uppercase font-extrabold tracking-widest">SHOWROOM</span>
             </span>
-          </a>
+          </Link>
 
           {/* Search bar in header (centered, desktop only) */}
           <div className="hidden md:flex items-center relative flex-1 max-w-md mx-4">
@@ -276,9 +280,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           <div className="flex items-center gap-6 shrink-0">
             <nav className="hidden lg:flex items-center gap-6 text-xs font-bold tracking-widest uppercase text-slate-400">
-              <a href="#showroom-grid" className="hover:text-white transition-colors flex items-center gap-1.5"><Compass className="w-3.5 h-3.5" /> Explore</a>
-              <a href="#guilds-leaderboard" className="hover:text-white transition-colors flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> Guilds</a>
-              <a href="#help-faq" className="hover:text-white transition-colors flex items-center gap-1.5"><HelpCircle className="w-3.5 h-3.5" /> FAQ</a>
+              <Link href="/dashboard/library" className="hover:text-white transition-colors flex items-center gap-1.5"><Compass className="w-3.5 h-3.5" /> Explore</Link>
+              <Link href="/dashboard/sequencer" className="hover:text-white transition-colors flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> Guilds</Link>
+              <Link href="/onboarding" className="hover:text-white transition-colors flex items-center gap-1.5"><HelpCircle className="w-3.5 h-3.5" /> FAQ</Link>
             </nav>
 
             <div className="h-4 w-px bg-slate-900 hidden lg:block" />
@@ -783,10 +787,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="space-y-3">
             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">Community</h4>
             <ul className="space-y-2 text-xs text-slate-400">
-              <li className="hover:text-[#00e59b] transition cursor-pointer">Explore Gallery</li>
-              <li className="hover:text-[#00e59b] transition cursor-pointer">Daily Deviations</li>
-              <li className="hover:text-[#00e59b] transition cursor-pointer">Popular Showcase</li>
-              <li className="hover:text-[#00e59b] transition cursor-pointer">Recent Submissions</li>
+              <li><Link href="/dashboard/library" className="hover:text-[#00e59b] transition cursor-pointer">Explore Gallery</Link></li>
+              <li><Link href="/dashboard/sequencer" className="hover:text-[#00e59b] transition cursor-pointer">Daily Deviations</Link></li>
+              <li><Link href="/dashboard/forge" className="hover:text-[#00e59b] transition cursor-pointer">Popular Showcase</Link></li>
+              <li><Link href="/dashboard/library" className="hover:text-[#00e59b] transition cursor-pointer">Recent Submissions</Link></li>
             </ul>
           </div>
 
@@ -794,10 +798,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="space-y-3">
             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">Studio Engine</h4>
             <ul className="space-y-2 text-xs text-slate-400">
-              <li className="hover:text-[#00e59b] transition cursor-pointer">AI Avatar Creator</li>
-              <li className="hover:text-[#00e59b] transition cursor-pointer">Magic Trait Editor</li>
-              <li className="hover:text-[#00e59b] transition cursor-pointer">Style Portfolios</li>
-              <li className="hover:text-[#00e59b] transition cursor-pointer">Plan Credit Shop</li>
+              <li><Link href="/dashboard/forge" className="hover:text-[#00e59b] transition cursor-pointer">AI Avatar Creator</Link></li>
+              <li><Link href="/dashboard/forge" className="hover:text-[#00e59b] transition cursor-pointer">Magic Trait Editor</Link></li>
+              <li><Link href="/dashboard/library" className="hover:text-[#00e59b] transition cursor-pointer">Style Portfolios</Link></li>
+              <li><Link href="/dashboard/billing" className="hover:text-[#00e59b] transition cursor-pointer">Plan Credit Shop</Link></li>
             </ul>
           </div>
 
@@ -819,9 +823,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
           <p>© 2026 galx.ai • Immersive Creative Networks. All rights reserved.</p>
           <div className="flex gap-6">
-            <span className="hover:text-[#00e59b] transition cursor-pointer">Terms of Service</span>
-            <span className="hover:text-[#00e59b] transition cursor-pointer">Privacy Policy</span>
-            <span className="hover:text-[#00e59b] transition cursor-pointer">Cookies Policy</span>
+            <Link href="/onboarding" className="hover:text-[#00e59b] transition cursor-pointer">Terms of Service</Link>
+            <Link href="/onboarding" className="hover:text-[#00e59b] transition cursor-pointer">Privacy Policy</Link>
+            <Link href="/onboarding" className="hover:text-[#00e59b] transition cursor-pointer">Cookies Policy</Link>
           </div>
         </div>
       </footer>
