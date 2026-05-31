@@ -19,4 +19,13 @@ config :avatar_backend, AvatarBackendWeb.Endpoint,
   check_origin: false,
   server: false
 
+config :avatar_backend, worker_callback_secret: "test-worker-secret"
+
+config :avatar_backend, AvatarBackend.Batches,
+  max_global_concurrency: 100,
+  max_per_user_concurrency: 5,
+  max_jobs_per_batch: 100,
+  store: AvatarBackend.Batches.Store.InMemory,
+  cloud_tasks: AvatarBackend.CloudTasks.Inline
+
 config :logger, level: :warning

@@ -48,6 +48,29 @@ config :avatar_backend, AvatarBackendWeb.Endpoint,
 
 config :phoenix, :json_library, Jason
 
+# Batch orchestration. Phoenix is the orchestration brain: it owns scheduling,
+# concurrency, progress tracking and realtime, while Cloud Tasks owns durable
+# execution/retries and Firestore stays the durable source of truth.
+config :avatar_backend, AvatarBackend.Batches,
+  max_global_concurrency: String.to_integer(System.get_env("BATCH_MAX_GLOBAL_CONCURRENCY") || "100"),
+  max_per_user_concurrency: String.to_integer(System.get_env("BATCH_MAX_PER_USER_CONCURRENCY") || "5"),
+  max_jobs_per_batch: String.to_integer(System.get_env("BATCH_MAX_JOBS_PER_BATCH") || "100"),
+  store: AvatarBackend.Batches.Store.InMemory,
+  cloud_tasks: AvatarBackend.CloudTasks.Inline
+
+# Real Google Cloud Tasks dispatch (used when cloud_tasks is set to the Google
+# adapter). The worker URL is the EXTERNAL image worker, never Phoenix.
+config :avatar_backend, AvatarBackend.CloudTasks.Google,
+  project_id: System.get_env("GCP_PROJECT_ID") || System.get_env("FIREBASE_PROJECT_ID"),
+  location: System.get_env("CLOUD_TASKS_LOCATION") || "us-central1",
+  queue: System.get_env("CLOUD_TASKS_QUEUE") || "avatar-jobs",
+  worker_url: System.get_env("AVATAR_WORKER_URL"),
+  callback_base_url: System.get_env("WORKER_CALLBACK_BASE_URL") || "http://localhost:4000"
+
+# Shared secret workers present (Authorization: Bearer <secret>) when reporting
+# job results back to Phoenix. Not a user-auth system; just trusted-caller auth.
+config :avatar_backend, worker_callback_secret: System.get_env("WORKER_CALLBACK_SECRET")
+
 env_config = "#{config_env()}.exs"
 
 if File.exists?(Path.join(__DIR__, env_config)) do

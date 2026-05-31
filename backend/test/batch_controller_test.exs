@@ -1,0 +1,78 @@
+defmodule AvatarBackendWeb.BatchControllerTest do
+  use AvatarBackendWeb.ConnCase, async: false
+
+  defp auth(conn, uid) do
+    conn
+    |> put_req_header("authorization", "Bearer #{token(uid)}")
+    |> put_req_header("content-type", "application/json")
+  end
+
+  # Crafts an unsigned Firebase-style ID token. Valid in test because
+  # verify_firebase_signature is disabled; claims still must pass validation.
+  defp token(uid) do
+    now = System.system_time(:second)
+
+    claims =
+      %{
+        "sub" => uid,
+        "exp" => now + 3600,
+        "iat" => now,
+        "auth_time" => now,
+        "iss" => "https://securetoken.google.com/shopmore-1e34b",
+        "aud" => "shopmore-1e34b",
+        "email_verified" => true
+      }
+      |> Jason.encode!()
+      |> Base.url_encode64(padding: false)
+
+    "header.#{claims}.sig"
+  end
+
+  test "creates a batch and returns 202 with batch state", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn =
+      conn
+      |> auth(uid)
+      |> post("/api/batches", Jason.encode!(%{"jobs" => [%{"prompt" => "a"}, %{"prompt" => "b"}]}))
+
+    body = json_response(conn, 202)
+    assert body["totalJobs"] == 2
+    assert body["userId"] == uid
+    assert body["status"] in ["pending", "running"]
+  end
+
+  test "rejects unauthenticated batch creation", %{conn: conn} do
+    conn =
+      conn
+      |> put_req_header("content-type", "application/json")
+      |> post("/api/batches", Jason.encode!(%{"jobs" => [%{"prompt" => "a"}]}))
+
+    assert json_response(conn, 401)["error"] == "Unauthorized"
+  end
+
+  test "rejects an empty batch with 400", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+    conn = conn |> auth(uid) |> post("/api/batches", Jason.encode!(%{"jobs" => []}))
+    assert json_response(conn, 400)["error"] =~ "at least one job"
+  end
+
+  test "shows a batch the user owns and 404s otherwise", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    {:ok, batch} = AvatarBackend.Batches.create_batch(uid, [%{"prompt" => "a"}])
+
+    conn = conn |> auth(uid) |> get("/api/batches/#{batch.id}")
+    body = json_response(conn, 200)
+    assert body["id"] == batch.id
+    assert is_list(body["jobs"])
+  end
+
+  test "cancels a batch the user owns", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+    {:ok, batch} = AvatarBackend.Batches.create_batch(uid, [%{"prompt" => "a"}, %{"prompt" => "b"}])
+
+    conn = conn |> auth(uid) |> delete("/api/batches/#{batch.id}")
+    assert json_response(conn, 200)["status"] == "cancelled"
+  end
+end

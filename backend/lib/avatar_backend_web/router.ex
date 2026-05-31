@@ -16,6 +16,10 @@ defmodule AvatarBackendWeb.Router do
     plug AvatarBackendWeb.Plugs.FirebaseAuth
   end
 
+  pipeline :worker_auth do
+    plug AvatarBackendWeb.Plugs.WorkerAuth
+  end
+
   scope "/", AvatarBackendWeb do
     get "/health", HealthController, :show
   end
@@ -25,6 +29,25 @@ defmodule AvatarBackendWeb.Router do
 
     post "/avatar", AvatarController, :create
     post "/billing/checkout", BillingController, :checkout
+    post "/batches", BatchController, :create
+  end
+
+  scope "/api", AvatarBackendWeb do
+    # Browser reads/cancels — authenticated, but no request body to type-check.
+    pipe_through [:app_check, :firebase_auth]
+
+    get "/batches/:id", BatchController, :show
+    delete "/batches/:id", BatchController, :cancel
+  end
+
+  scope "/api/internal", AvatarBackendWeb do
+    # Worker → Phoenix callbacks. Trusted-caller auth via shared secret; no
+    # Firebase/App Check/CORS (server-to-server).
+    pipe_through [:worker_auth]
+
+    post "/jobs/:id/started", JobCallbackController, :started
+    post "/jobs/:id/completed", JobCallbackController, :completed
+    post "/jobs/:id/failed", JobCallbackController, :failed
   end
 
   scope "/api", AvatarBackendWeb do

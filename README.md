@@ -108,6 +108,94 @@ Configure the client socket URL (defaults to the backend origin with a `/socket`
 NEXT_PUBLIC_REALTIME_URL="ws://localhost:4000/socket"   # use wss:// in production
 ```
 
+## Batch Orchestration
+
+Phoenix is the **orchestration brain** for large avatar batches (a single user action may create 50–100 jobs). It does **not** generate images: Cloud Tasks owns durable execution/retries, the external worker generates, Firestore is the durable store, and Phoenix owns scheduling, concurrency, progress tracking, and realtime.
+
+### Architecture
+
+```
+                         ┌──────────────────────── Phoenix (orchestration brain) ─────────────────────────┐
+ Next.js ──POST/batches──▶ BatchController ─▶ Batches context ─▶ Store (Firestore | InMemory)              │
+   │                     │        │                  │                                                     │
+   │  WebSocket          │        ▼                  ▼                                                     │
+   │  batch:{id}         │   Orchestrator      Scheduler (global + per-user concurrency, queue)            │
+   │  user:{uid}         │   (1 per batch)           │                                                     │
+   ◀── PubSub events ────┤        ▲                  └─enqueue──▶ Cloud Tasks ──HTTP──▶ external worker     │
+                         │        │                                                          │             │
+                         │  JobCallbackController ◀── POST /api/internal/jobs/:id/* ─────────┘ (reports)   │
+                         └────────────────────────────────────────────────────────────────────────────────┘
+```
+
+1. Client `POST /api/batches` → `Batches.create_batch/2` persists a `Batch` + N `AvatarJob`s and starts an `Orchestrator`.
+2. The orchestrator flips the batch to `running`, broadcasts `batch_started`, and hands all jobs to the global `Scheduler`.
+3. The `Scheduler` dispatches jobs to **Cloud Tasks** up to the global and per-user concurrency limits; the rest wait in an in-memory queue.
+4. Cloud Tasks invokes the **external worker** (durable, retried). The worker reports `started`/`completed`/`failed` back to `POST /api/internal/jobs/:id/*`.
+5. The orchestrator updates counts, persists, broadcasts (`avatar_*`, `batch_progress`), and releases a scheduler slot — which drains the queue.
+6. When all jobs reach a terminal state, it broadcasts `batch_completed`/`batch_failed` and stops.
+
+### Domain model
+
+- **`AvatarBackend.Batches.Batch`** — `id`, `user_id`, `status` (`pending|running|completed|failed|cancelled`), `total_jobs`, `completed_jobs`, `failed_jobs`, `cancelled_jobs`, timestamps. `progress/1` and `finished?/1` are pure functions over the counters.
+- **`AvatarBackend.Batches.AvatarJob`** — `id`, `batch_id`, `user_id`, `status` (`pending|dispatched|running|completed|failed|cancelled`), `prompt`, `model`, `image_url`, `error`, `task_name`, `attempts`, timestamps.
+
+### Context structure (business logic lives here)
+
+- **`AvatarBackend.Batches`** — public API: `create_batch/2`, `get_batch/1`, `list_jobs/1`, `owner?/2`, `cancel_batch/2`, `report/3`.
+- **`Batches.Orchestrator`** — one supervised `GenServer` per active batch (registered by id), the single source of truth for a batch's progress. Idempotent on duplicate/late callbacks; stops when finished.
+- **`Batches.Scheduler`** — one global `GenServer` enforcing concurrency and dispatching to Cloud Tasks. A user at its limit never head-of-line-blocks other users.
+- **`Batches.Store`** behaviour — `Store.InMemory` (dev/test) and `Store.Firestore` (prod). Phoenix keeps live scheduling state in memory; the store is the durable read model.
+- **`AvatarBackend.CloudTasks`** behaviour — `CloudTasks.Inline` (dev/test) and `CloudTasks.Google` (real Cloud Tasks REST). One HTTP-target task per job, pointed at the external worker.
+
+### Design answers
+
+- **Concurrency** — the `Scheduler` tracks a global in-flight count and a per-user count, both configurable (`BATCH_MAX_GLOBAL_CONCURRENCY`, `BATCH_MAX_PER_USER_CONCURRENCY`). Jobs over the limit queue and dispatch as slots free up. (Cloud Tasks queue `maxConcurrentDispatches`/`maxAttempts` provide a second, durable backpressure layer.)
+- **Cloud Tasks scheduling** — Phoenix decides *when* to enqueue; it never enqueues more than the limits allow. Each task carries the job id and a callback base URL; the worker reports back.
+- **Retries** — owned by Cloud Tasks (queue retry config). Phoenix marks a job `failed` only on a terminal failure callback. A dispatch-time failure is reported through the same path so the batch still accounts for it.
+- **Cancellation** — `cancel_batch/2` prunes pending jobs from the scheduler queue, deletes not-yet-started Cloud Tasks, frees their slots, and marks the batch `cancelled`. In-flight (running) jobs are left to finish; late callbacks are handled idempotently.
+- **Progress** — `(completed + failed + cancelled) / total`, computed in the orchestrator and broadcast as `batch_progress`.
+- **Failures** — aggregated as `failed_jobs` with per-job `error` persisted on the `AvatarJob`. A batch is `failed` only if every job failed; otherwise `completed` with a non-zero `failed_jobs` count.
+- **Scaling** — orchestrators are cheap processes; the global cap bounds outstanding Cloud Tasks regardless of how many users submit simultaneously, and the durable queue absorbs bursts. For multi-node, run the `Scheduler` as a cluster singleton (e.g. `:global`/`Highlander`) or shard per-queue; PubSub already gossips across nodes (see Production Deployment). No Redis.
+
+### PubSub events
+
+Broadcast on both `batch:{batch_id}` and `user:{uid}`:
+
+`batch_started` · `avatar_started` · `avatar_completed` · `avatar_failed` · `batch_progress` · `batch_completed` · `batch_failed` · `batch_cancelled`
+
+### Channels (thin)
+
+- **`BatchChannel`** (`batch:{id}`) — authorizes by direct ownership (the batch must belong to the socket's verified uid), since Phoenix owns batch data. Joined clients auto-receive the topic's events.
+- **`UserChannel`** (`user:{uid}`) — a user's firehose of their own batch/job events.
+
+### Controllers (thin)
+
+- `POST /api/batches` → create (Firebase-authed, App Check, JSON) → `202 Accepted` with batch state.
+- `GET /api/batches/:id` / `DELETE /api/batches/:id` → read / cancel (Firebase-authed, ownership-checked).
+- `POST /api/internal/jobs/:id/{started,completed,failed}` → worker callbacks, authenticated by a shared secret (`WORKER_CALLBACK_SECRET`) via the `WorkerAuth` plug — **not** a user-auth system; workers only report status.
+
+### Frontend
+
+- `src/infrastructure/batchApi.ts` — `createBatch/getBatch/cancelBatch`.
+- `src/ui/hooks/useBatchProgress.ts` — backfills via REST, then mirrors realtime `batch:{id}` events.
+- `components/realtime/BatchProgress.tsx` — progress bar, completed/failed counts, live image grid, cancel button.
+
+### Configuration
+
+```sh
+BATCH_MAX_GLOBAL_CONCURRENCY=100      # max jobs dispatched to Cloud Tasks at once (all users)
+BATCH_MAX_PER_USER_CONCURRENCY=5      # max in-flight jobs per user
+BATCH_MAX_JOBS_PER_BATCH=100          # hard cap per batch
+WORKER_CALLBACK_SECRET=...            # shared secret workers present to report results
+AVATAR_WORKER_URL=https://worker...   # external image worker (Cloud Tasks HTTP target)
+WORKER_CALLBACK_BASE_URL=https://api... # base URL workers call back (your Phoenix host)
+GCP_PROJECT_ID=...                    # falls back to FIREBASE_PROJECT_ID
+CLOUD_TASKS_LOCATION=us-central1
+CLOUD_TASKS_QUEUE=avatar-jobs
+```
+
+In dev/test the store is in-memory and Cloud Tasks is an inline no-op (no GCP needed). In production the store is Firestore and dispatch uses real Cloud Tasks.
+
 ## Build
 
 ```sh

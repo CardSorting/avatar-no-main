@@ -10,6 +10,7 @@ defmodule AvatarBackendWeb.UserSocket do
   use Phoenix.Socket
 
   channel "user:*", AvatarBackendWeb.UserChannel
+  channel "batch:*", AvatarBackendWeb.BatchChannel
   channel "generation:*", AvatarBackendWeb.ResourceChannel
   channel "project:*", AvatarBackendWeb.ResourceChannel
   channel "dream:*", AvatarBackendWeb.ResourceChannel

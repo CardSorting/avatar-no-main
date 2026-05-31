@@ -21,3 +21,8 @@ config :avatar_backend, AvatarBackendWeb.Endpoint,
       raise("SECRET_KEY_BASE is required in production. Generate one with `mix phx.gen.secret`."),
   check_origin: [frontend_origin],
   server: true
+
+# In production, persist batch/job state to Firestore and dispatch real Cloud Tasks.
+config :avatar_backend, AvatarBackend.Batches,
+  store: AvatarBackend.Batches.Store.Firestore,
+  cloud_tasks: AvatarBackend.CloudTasks.Google

@@ -1,0 +1,71 @@
+defmodule AvatarBackendWeb.BatchController do
+  @moduledoc """
+  Thin HTTP layer over `AvatarBackend.Batches`. Authentication, App Check and CORS
+  are handled by plugs; this controller only shapes input/output.
+  """
+  use Phoenix.Controller, formats: [:json]
+
+  alias AvatarBackend.Batches
+  alias AvatarBackend.Batches.{AvatarJob, Batch}
+
+  @doc "POST /api/batches — create a batch of avatar jobs."
+  def create(conn, params) do
+    uid = conn.assigns.firebase_uid
+
+    case Batches.create_batch(uid, job_specs(params)) do
+      {:ok, %Batch{} = batch} ->
+        conn |> put_status(:accepted) |> json(Batch.to_map(batch))
+
+      {:error, :empty_batch} ->
+        error(conn, 400, "A batch must contain at least one job")
+
+      {:error, :too_many_jobs} ->
+        error(conn, 400, "Batch exceeds the maximum of #{Batches.max_jobs_per_batch()} jobs")
+
+      {:error, _reason} ->
+        error(conn, 500, "Could not create batch")
+    end
+  end
+
+  @doc "GET /api/batches/:id — batch state and jobs."
+  def show(conn, %{"id" => batch_id}) do
+    uid = conn.assigns.firebase_uid
+
+    case Batches.get_batch(batch_id) do
+      {:ok, %Batch{user_id: ^uid} = batch} ->
+        jobs = batch_id |> Batches.list_jobs() |> Enum.map(&AvatarJob.to_map/1)
+        json(conn, Map.put(Batch.to_map(batch), "jobs", jobs))
+
+      {:ok, _other} ->
+        error(conn, 403, "Forbidden")
+
+      :error ->
+        error(conn, 404, "Batch not found")
+    end
+  end
+
+  @doc "DELETE /api/batches/:id — cancel a batch."
+  def cancel(conn, %{"id" => batch_id}) do
+    uid = conn.assigns.firebase_uid
+
+    case Batches.cancel_batch(uid, batch_id) do
+      {:ok, %Batch{} = batch} -> json(conn, Batch.to_map(batch))
+      {:ok, _} -> json(conn, %{"status" => "cancelled"})
+      {:error, :forbidden} -> error(conn, 403, "Forbidden")
+      {:error, :not_found} -> error(conn, 404, "Batch not found")
+    end
+  end
+
+  # Accepts either a list of specs under "jobs", or a flat list of "prompts".
+  defp job_specs(%{"jobs" => jobs}) when is_list(jobs), do: jobs
+
+  defp job_specs(%{"prompts" => prompts}) when is_list(prompts) do
+    Enum.map(prompts, fn prompt -> %{"prompt" => prompt} end)
+  end
+
+  defp job_specs(_params), do: []
+
+  defp error(conn, status, message) do
+    conn |> put_status(status) |> json(%{"error" => message})
+  end
+end

@@ -37,4 +37,5 @@ defmodule AvatarBackend.Events do
   def generation_topic(id) when is_binary(id), do: "generation:" <> id
   def project_topic(id) when is_binary(id), do: "project:" <> id
   def dream_topic(id) when is_binary(id), do: "dream:" <> id
+  def batch_topic(id) when is_binary(id), do: "batch:" <> id
 end
