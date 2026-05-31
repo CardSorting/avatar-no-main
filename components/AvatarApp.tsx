@@ -77,10 +77,10 @@ export function AvatarApp({
       expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000,
       autoRenew: true,
     },
-    transactions: [],
-    invoices: [],
+    transactions: state.transactions || [],
+    invoices: state.invoices || [],
     selectedModel: state.selectedModel,
-  }), [state.tier, state.creditsRemaining, state.creditsLimit, state.selectedModel]);
+  }), [state.tier, state.creditsRemaining, state.creditsLimit, state.selectedModel, state.transactions, state.invoices]);
 
   const activeWorkspaceName = session?.workspaceName || 'Demo Creator';
   const activeEmail = session?.email || 'creator@galx.ai';
@@ -139,6 +139,7 @@ export function AvatarApp({
   }) => {
     localStorage.setItem('galx_workspace_session', JSON.stringify(data));
     setSession(data);
+    actions.changePlan(data.tier);
     actions.setModel(state.selectedModel);
     setRoute('dashboard');
     setDashboardTab(onboardingTargetTab);
@@ -294,9 +295,9 @@ export function AvatarApp({
                 avatarsCount={state.avatars.length}
                 actions={{
                   selectModel: actions.setModel,
-                  changePlan: (tier: SubscriptionTier) => {},
-                  topUpCredits: (amount, cost) => {},
-                  resetToDefaults: () => {},
+                  changePlan: actions.changePlan,
+                  topUpCredits: actions.topUpCredits,
+                  resetToDefaults: actions.resetToDefaults,
                 }}
               />
             )}

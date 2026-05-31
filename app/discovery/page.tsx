@@ -3,8 +3,9 @@
  */
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Search,
   Compass,
@@ -14,267 +15,30 @@ import {
   Bookmark
 } from 'lucide-react';
 import { Footer } from '../../components/Footer';
-
-interface DiscoveryArtwork {
-  id: string;
-  title: string;
-  creatorName: string;
-  creatorAvatar: string;
-  imageUrl: string;
-  prompt: string;
-  likesCount: number;
-  commentsCount: number;
-  tags: string[];
-  category: string;
-  createdAt: string;
-}
-
-const MOCK_DISCOVERY: DiscoveryArtwork[] = [
-  {
-    id: 'g-1',
-    title: 'Neon Cyberpunk Pilot',
-    creatorName: '@neon_dreamer',
-    creatorAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&h=520&fit=crop',
-    prompt: 'Vivid portrait of a cyberpunk female pilot, neon pink hair, mechanical traits, holographic projections',
-    likesCount: 245,
-    commentsCount: 28,
-    tags: ['#cyberpunk', '#neon', '#scifi'],
-    category: 'Cyberpunk',
-    createdAt: '2 hours ago'
-  },
-  {
-    id: 'g-2',
-    title: 'Clay Mechanic Boy',
-    creatorName: '@clay_sculptor',
-    creatorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=400&h=400&fit=crop',
-    prompt: 'Bubbly 3D vinyl toy character, cute stylized mechanic boy with circular goggles',
-    likesCount: 189,
-    commentsCount: 14,
-    tags: ['#clay', '#3dtoy', '#cute'],
-    category: '3D Art',
-    createdAt: '5 hours ago'
-  },
-  {
-    id: 'g-3',
-    title: 'Retro Anime Ranger',
-    creatorName: '@retro_shutter',
-    creatorAvatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=400&h=580&fit=crop',
-    prompt: 'Classic 1980s retro anime manga illustration, cyberpunk ranger with glowing visor',
-    likesCount: 312,
-    commentsCount: 42,
-    tags: ['#anime', '#manga', '#retro'],
-    category: 'Anime',
-    createdAt: '1 day ago'
-  },
-  {
-    id: 'g-4',
-    title: 'Watercolor Forest Elf',
-    creatorName: '@watercolor_mystic',
-    creatorAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?q=80&w=400&h=300&fit=crop',
-    prompt: 'Whimsical watercolor illustration, forest elf princess on a magic crystal',
-    likesCount: 156,
-    commentsCount: 9,
-    tags: ['#watercolor', '#elf', '#fantasy'],
-    category: 'Watercolor',
-    createdAt: '12 hours ago'
-  },
-  {
-    id: 'g-5',
-    title: 'Golden Paladin',
-    creatorName: '@paladipixel',
-    creatorAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=400&h=500&fit=crop',
-    prompt: 'Heroic golden paladin in glowing white armor, Norse rune engravings',
-    likesCount: 221,
-    commentsCount: 23,
-    tags: ['#fantasy', '#armor', '#cinematic'],
-    category: 'Fantasy',
-    createdAt: '2 days ago'
-  },
-  {
-    id: 'g-6',
-    title: 'Vaporwave Singer',
-    creatorName: '@gravity_hacker',
-    creatorAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=400&h=380&fit=crop',
-    prompt: 'Glitch-art vaporwave singer with purple chrome sunglasses, holographic projections',
-    likesCount: 298,
-    commentsCount: 31,
-    tags: ['#vaporwave', '#glitch', '#neon'],
-    category: 'Cyberpunk',
-    createdAt: '3 days ago'
-  },
-  {
-    id: 'g-7',
-    title: 'Moonlit Shrine Guardian',
-    creatorName: '@miko_maker',
-    creatorAvatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=400&h=520&fit=crop',
-    prompt: 'Anime shrine guardian with fox-mask ornaments, moonlit fabric folds, luminous ink details',
-    likesCount: 264,
-    commentsCount: 19,
-    tags: ['#anime', '#guardian', '#moonlight'],
-    category: 'Anime',
-    createdAt: '4 days ago'
-  },
-  {
-    id: 'g-8',
-    title: 'Tiny Astral Courier',
-    creatorName: '@orbitalsketch',
-    creatorAvatar: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=400&h=500&fit=crop',
-    prompt: 'Cute 3D courier mascot with star satchel, toy-like silhouette, soft studio lighting',
-    likesCount: 178,
-    commentsCount: 11,
-    tags: ['#3dtoy', '#space', '#mascot'],
-    category: '3D Art',
-    createdAt: '4 days ago'
-  },
-  {
-    id: 'g-9',
-    title: 'Ink Bloom Witch',
-    creatorName: '@brushspell',
-    creatorAvatar: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=400&h=560&fit=crop',
-    prompt: 'Watercolor witch avatar with botanical cloak, ink blooms, soft transparent pigment edges',
-    likesCount: 203,
-    commentsCount: 17,
-    tags: ['#watercolor', '#witch', '#botanical'],
-    category: 'Watercolor',
-    createdAt: '5 days ago'
-  },
-  {
-    id: 'g-10',
-    title: 'Obsidian Dragon Knight',
-    creatorName: '@forge_lore',
-    creatorAvatar: 'https://images.unsplash.com/photo-1507591064344-4c6ce005b128?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?q=80&w=400&h=520&fit=crop',
-    prompt: 'Dark fantasy dragon knight, obsidian armor, ember-lit cape, cinematic crest design',
-    likesCount: 336,
-    commentsCount: 38,
-    tags: ['#fantasy', '#dragon', '#armor'],
-    category: 'Fantasy',
-    createdAt: '6 days ago'
-  },
-  {
-    id: 'g-11',
-    title: 'Chrome Alley Hacker',
-    creatorName: '@cipherghost',
-    creatorAvatar: 'https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1519608487953-e999c86e7455?q=80&w=400&h=460&fit=crop',
-    prompt: 'Cyberpunk hacker portrait in rain-gloss alley, chrome jacket, terminal light reflections',
-    likesCount: 287,
-    commentsCount: 26,
-    tags: ['#cyberpunk', '#hacker', '#chrome'],
-    category: 'Cyberpunk',
-    createdAt: '1 week ago'
-  },
-  {
-    id: 'g-12',
-    title: 'Porcelain Cloud Dancer',
-    creatorName: '@softvolume',
-    creatorAvatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=400&h=500&fit=crop',
-    prompt: 'Elegant 3D porcelain dancer avatar floating through clouds, glossy toy finish',
-    likesCount: 147,
-    commentsCount: 8,
-    tags: ['#3dtoy', '#porcelain', '#clouds'],
-    category: '3D Art',
-    createdAt: '1 week ago'
-  },
-  {
-    id: 'g-13',
-    title: 'Sunblade Cartographer',
-    creatorName: '@mapmage',
-    creatorAvatar: 'https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=400&h=560&fit=crop',
-    prompt: 'Fantasy cartographer hero with glowing map tattoos, brass compass halo, explorer cloak',
-    likesCount: 192,
-    commentsCount: 16,
-    tags: ['#fantasy', '#map', '#explorer'],
-    category: 'Fantasy',
-    createdAt: '8 days ago'
-  },
-  {
-    id: 'g-14',
-    title: 'Rain Garden Poet',
-    creatorName: '@paperlantern',
-    creatorAvatar: 'https://images.unsplash.com/photo-1520813792240-56fc4a3765a7?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=400&h=520&fit=crop',
-    prompt: 'Soft watercolor poet avatar in rain garden, translucent umbrella, gentle blue-green wash',
-    likesCount: 169,
-    commentsCount: 12,
-    tags: ['#watercolor', '#rain', '#poet'],
-    category: 'Watercolor',
-    createdAt: '9 days ago'
-  },
-  {
-    id: 'g-15',
-    title: 'Circuit Idol Unit',
-    creatorName: '@idolbyte',
-    creatorAvatar: 'https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=400&h=520&fit=crop',
-    prompt: 'High-energy anime idol avatar with circuit-pattern jacket, stage lights, electric smile',
-    likesCount: 318,
-    commentsCount: 35,
-    tags: ['#anime', '#idol', '#stage'],
-    category: 'Anime',
-    createdAt: '10 days ago'
-  },
-  {
-    id: 'g-16',
-    title: 'Low-Poly Grove Sprite',
-    creatorName: '@polybean',
-    creatorAvatar: 'https://images.unsplash.com/photo-1499996860823-5214fcc65f8f?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=400&h=500&fit=crop',
-    prompt: 'Low-poly 3D grove sprite with leaf cape, rounded toy proportions, collectible pose',
-    likesCount: 132,
-    commentsCount: 7,
-    tags: ['#3dtoy', '#sprite', '#forest'],
-    category: '3D Art',
-    createdAt: '11 days ago'
-  },
-  {
-    id: 'g-17',
-    title: 'Signal Ronin',
-    creatorName: '@neon_katana',
-    creatorAvatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=400&h=500&fit=crop',
-    prompt: 'Cyberpunk ronin avatar with signal-scrambled armor, green visor, rain and neon signage',
-    likesCount: 276,
-    commentsCount: 24,
-    tags: ['#cyberpunk', '#ronin', '#neon'],
-    category: 'Cyberpunk',
-    createdAt: '12 days ago'
-  },
-  {
-    id: 'g-18',
-    title: 'Crystal Orchard Healer',
-    creatorName: '@aetherbloom',
-    creatorAvatar: 'https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?q=80&w=150&h=150&fit=crop',
-    imageUrl: 'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?q=80&w=400&h=520&fit=crop',
-    prompt: 'Fantasy healer avatar with crystal orchard staff, luminous fruit charms, embroidered robe',
-    likesCount: 238,
-    commentsCount: 20,
-    tags: ['#fantasy', '#healer', '#crystal'],
-    category: 'Fantasy',
-    createdAt: '2 weeks ago'
-  }
-];
+import { avatarStorage, CommunityPost } from '../../services/storageService';
 
 const DISCOVERY_BATCH_SIZE = 6;
 
 export default function DiscoveryPage() {
+  const router = useRouter();
+  const [posts, setPosts] = useState<CommunityPost[]>([]);
+  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
-  const [likedIds, setLikedIds] = useState<string[]>([]);
-  const [savedIds, setSavedIds] = useState<string[]>([]);
   const [visibleCount, setVisibleCount] = useState(DISCOVERY_BATCH_SIZE);
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const [activeCommentsPostId, setActiveCommentsPostId] = useState<string | null>(null);
+  const [newCommentText, setNewCommentText] = useState<Record<string, string>>({});
+  
+  const [prevQuery, setPrevQuery] = useState(searchQuery);
+  const [prevCategory, setPrevCategory] = useState(activeCategory);
+
+  if (searchQuery !== prevQuery || activeCategory !== prevCategory) {
+    setPrevQuery(searchQuery);
+    setPrevCategory(activeCategory);
+    setVisibleCount(DISCOVERY_BATCH_SIZE);
+  }
+
+  const observerRef = useRef<IntersectionObserver | null>(null);
 
   const categories = ['all', 'Cyberpunk', '3D Art', 'Anime', 'Watercolor', 'Fantasy'];
   const categoryLabels: Record<string, string> = {
@@ -288,51 +52,157 @@ export default function DiscoveryPage() {
     { label: 'Plans', href: '/dashboard/billing' }
   ];
 
+  useEffect(() => {
+    const fetchPosts = async () => {
+      try {
+        const items = await avatarStorage.getAllCommunityPosts();
+        setPosts(items);
+      } catch (err) {
+        console.error("Failed to load community explore feed:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchPosts();
+  }, []);
+
   const filtered = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
 
-    return MOCK_DISCOVERY.filter(art => {
+    return posts.filter(art => {
       const matchSearch = normalizedQuery === '' ||
         art.title.toLowerCase().includes(normalizedQuery) ||
         art.creatorName.toLowerCase().includes(normalizedQuery) ||
         art.prompt.toLowerCase().includes(normalizedQuery) ||
-        art.category.toLowerCase().includes(normalizedQuery) ||
+        art.collection.toLowerCase().includes(normalizedQuery) ||
         art.tags.some(t => t.toLowerCase().includes(normalizedQuery));
-      const matchCategory = activeCategory === 'all' || art.category === activeCategory;
+      const matchCategory = activeCategory === 'all' || art.collection === activeCategory;
       return matchSearch && matchCategory;
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery, posts]);
 
   const visibleWorks = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
   const hasMoreResults = visibleCount < filtered.length;
 
-  useEffect(() => {
-    setVisibleCount(DISCOVERY_BATCH_SIZE);
-  }, [activeCategory, searchQuery]);
+  const loadMoreCallbackRef = useCallback((node: HTMLDivElement | null) => {
+    if (observerRef.current) {
+      observerRef.current.disconnect();
+      observerRef.current = null;
+    }
+    if (node && hasMoreResults) {
+      observerRef.current = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setVisibleCount((count) => Math.min(count + DISCOVERY_BATCH_SIZE, filtered.length));
+          }
+        },
+        { rootMargin: '500px 0px' }
+      );
+      observerRef.current.observe(node);
+    }
+  }, [hasMoreResults, filtered.length]);
 
-  useEffect(() => {
-    const node = loadMoreRef.current;
-    if (!node || !hasMoreResults) return;
+  const toggleLike = async (id: string) => {
+    const updated = posts.map(post => {
+      if (post.id === id) {
+        const toggled = !post.hasLiked;
+        const updatedPost = {
+          ...post,
+          hasLiked: toggled,
+          likesCount: toggled ? post.likesCount + 1 : post.likesCount - 1
+        };
+        avatarStorage.saveCommunityPost(updatedPost);
+        return updatedPost;
+      }
+      return post;
+    });
+    setPosts(updated);
+  };
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setVisibleCount((count) => Math.min(count + DISCOVERY_BATCH_SIZE, filtered.length));
-      },
-      { rootMargin: '500px 0px' }
+  const toggleSave = async (id: string) => {
+    const updated = posts.map(post => {
+      if (post.id === id) {
+        const toggled = !post.hasSaved;
+        const updatedPost = {
+          ...post,
+          hasSaved: toggled
+        };
+        avatarStorage.saveCommunityPost(updatedPost);
+        
+        if (toggled) {
+          const savedAvatar = {
+            id: `saved-avatar-${post.id}-${Date.now()}`,
+            imageData: post.imageUrl,
+            prompt: post.prompt,
+            createdAt: Date.now(),
+            category: 'Saved Gallery'
+          };
+          avatarStorage.saveAvatar(savedAvatar);
+        }
+        
+        return updatedPost;
+      }
+      return post;
+    });
+    setPosts(updated);
+  };
+
+  const handleRemix = (prompt: string) => {
+    try {
+      localStorage.setItem('galx_remix_seed_prompt', prompt);
+      router.push('/onboarding?plan=free&target=forge');
+    } catch (e) {
+      console.warn("Storage is blocked, redirecting directly", e);
+      router.push('/onboarding?plan=free&target=forge');
+    }
+  };
+
+  const handleCommentSubmit = async (postId: string, e: React.FormEvent) => {
+    e.preventDefault();
+    const commentText = newCommentText[postId]?.trim();
+    if (!commentText) return;
+
+    const updated = posts.map(post => {
+      if (post.id === postId) {
+        const updatedPost = {
+          ...post,
+          comments: [
+            ...post.comments,
+            {
+              id: `c-user-${Date.now()}-${Math.random()}`,
+              author: '@you',
+              text: commentText,
+              timestamp: Date.now()
+            }
+          ]
+        };
+        avatarStorage.saveCommunityPost(updatedPost);
+        return updatedPost;
+      }
+      return post;
+    });
+
+    setPosts(updated);
+    setNewCommentText(prev => ({ ...prev, [postId]: '' }));
+  };
+  const getRelativeTime = (timestamp: number) => {
+    const diff = Date.now() - timestamp;
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    if (hours < 1) return 'Just now';
+    if (hours < 24) return `${hours}h ago`;
+    const days = Math.floor(hours / 24);
+    if (days === 1) return 'Yesterday';
+    return `${days}d ago`;
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center gap-4">
+        <div className="w-10 h-10 border-4 border-[#00e59b] border-t-transparent rounded-full animate-spin" />
+        <span className="text-xs font-mono text-slate-500 uppercase tracking-widest">Hydrating explore registry...</span>
+      </div>
     );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [filtered.length, hasMoreResults, visibleCount]);
-
-  const toggleLike = (id: string) => {
-    setLikedIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
-  };
-
-  const toggleSave = (id: string) => {
-    setSavedIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
-  };
+  }
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
@@ -427,75 +297,118 @@ export default function DiscoveryPage() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" style={{ gridAutoRows: '1fr' }}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" style={{ gridAutoRows: 'auto' }}>
               {visibleWorks.map(art => {
-                const isLiked = likedIds.includes(art.id);
-                const isSaved = savedIds.includes(art.id);
+                const isLiked = art.hasLiked;
+                const isSaved = art.hasSaved;
                 return (
-                  <div key={art.id} className="h-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden group hover:border-slate-700 transition flex flex-col">
-                    {/* Image */}
-                    <div className="w-full shrink-0 relative overflow-hidden bg-slate-950" style={{ aspectRatio: '4 / 5' }}>
-                      <img
-                        src={art.imageUrl}
-                        alt={art.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        referrerPolicy="no-referrer"
-                      />
-                      <div className="absolute top-3 left-3">
-                        <span className="text-[10px] font-mono font-bold text-[#00e59b] bg-slate-950/80 px-2 py-1 rounded-lg border border-[#00e59b]/20">
-                          {art.category}
-                        </span>
-                      </div>
-                      <button
-                        onClick={() => toggleSave(art.id)}
-                        className={`absolute top-3 right-3 p-2 rounded-lg border backdrop-blur-sm transition ${
-                          isSaved ? 'bg-[#00e59b] border-[#00e59b] text-black' : 'bg-slate-950/80 border-slate-700 text-slate-300 hover:text-white'
-                        }`}
-                        aria-label={isSaved ? `Unsave ${art.title}` : `Save ${art.title}`}
-                      >
-                        <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-black' : ''}`} />
-                      </button>
-                    </div>
-                    {/* Info */}
-                    <div className="p-4 flex flex-1 flex-col gap-3">
-                      <div className="flex items-center justify-between h-6">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <img src={art.creatorAvatar} alt={art.creatorName} className="w-6 h-6 rounded-full object-cover shrink-0" referrerPolicy="no-referrer" />
-                          <span className="text-xs font-bold text-white truncate">{art.creatorName}</span>
+                  <div key={art.id} className="h-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden group hover:border-slate-700 transition flex flex-col justify-between">
+                    <div>
+                      {/* Image */}
+                      <div className="w-full shrink-0 relative overflow-hidden bg-slate-950" style={{ aspectRatio: '4 / 5' }}>
+                        <img
+                          src={art.imageUrl}
+                          alt={art.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                        />
+                        <div className="absolute top-3 left-3">
+                          <span className="text-[10px] font-mono font-bold text-[#00e59b] bg-slate-950/80 px-2 py-1 rounded-lg border border-[#00e59b]/20">
+                            {art.collection}
+                          </span>
                         </div>
-                        <span className="text-[10px] text-slate-500 font-mono shrink-0 ml-3">{art.createdAt}</span>
-                      </div>
-                      <h3 className="text-sm font-bold text-white leading-tight line-clamp-1 h-5">{art.title}</h3>
-                      <div className="flex items-center gap-4 text-xs text-slate-400 h-5">
                         <button
-                          onClick={() => toggleLike(art.id)}
-                          className={`flex items-center gap-1 transition ${isLiked ? 'text-red-400' : 'hover:text-white'}`}
-                          aria-label={isLiked ? `Unlike ${art.title}` : `Like ${art.title}`}
+                          onClick={() => toggleSave(art.id)}
+                          className={`absolute top-3 right-3 p-2 rounded-lg border backdrop-blur-sm transition ${
+                            isSaved ? 'bg-[#00e59b] border-[#00e59b] text-black' : 'bg-slate-950/80 border-slate-700 text-slate-300 hover:text-white'
+                          }`}
+                          aria-label={isSaved ? `Unsave ${art.title}` : `Save ${art.title}`}
                         >
-                          <Heart className={`w-4 h-4 ${isLiked ? 'fill-red-400' : ''}`} />
-                          <span>{art.likesCount + (isLiked ? 1 : 0)}</span>
+                          <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-black' : ''}`} />
                         </button>
-                        <span className="flex items-center gap-1">
-                          <MessageCircle className="w-4 h-4" />
-                          <span>{art.commentsCount}</span>
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Layers className="w-4 h-4" />
-                          <span>Remix</span>
-                        </span>
                       </div>
-                      <div className="flex flex-wrap gap-1 overflow-hidden mt-auto" style={{ minHeight: 22, maxHeight: 45 }}>
-                        {art.tags.map(tag => (
-                          <span key={tag} className="text-[9px] font-mono text-[#00e59b] bg-emerald-950/40 px-1.5 py-0.5 rounded border border-[#00e59b]/20">{tag}</span>
-                        ))}
+                      {/* Info */}
+                      <div className="p-4 flex flex-col gap-3">
+                        <div className="flex items-center justify-between h-6">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <img src={art.creatorAvatar} alt={art.creatorName} className="w-6 h-6 rounded-full object-cover shrink-0" referrerPolicy="no-referrer" loading="lazy" />
+                            <span className="text-xs font-bold text-white truncate">{art.creatorName}</span>
+                          </div>
+                          <span className="text-[10px] text-slate-500 font-mono shrink-0 ml-3">{getRelativeTime(art.createdAt)}</span>
+                        </div>
+                        <h3 className="text-sm font-bold text-white leading-tight line-clamp-1 h-5">{art.title}</h3>
+                        <div className="flex items-center gap-4 text-xs text-slate-400 h-5">
+                          <button
+                            onClick={() => toggleLike(art.id)}
+                            className={`flex items-center gap-1 transition ${isLiked ? 'text-red-400' : 'hover:text-white'}`}
+                            aria-label={isLiked ? `Unlike ${art.title}` : `Like ${art.title}`}
+                          >
+                            <Heart className={`w-4 h-4 ${isLiked ? 'fill-red-400' : ''}`} />
+                            <span>{art.likesCount}</span>
+                          </button>
+                          <button
+                            onClick={() => setActiveCommentsPostId(activeCommentsPostId === art.id ? null : art.id)}
+                            className={`flex items-center gap-1 transition hover:text-white ${activeCommentsPostId === art.id ? 'text-[#00e59b]' : ''}`}
+                            aria-label="Toggle comments"
+                          >
+                            <MessageCircle className="w-4 h-4" />
+                            <span>{art.comments.length}</span>
+                          </button>
+                          <button
+                            onClick={() => handleRemix(art.prompt)}
+                            className="flex items-center gap-1 text-[#00e59b] hover:text-[#05cc47] transition"
+                            aria-label="Remix avatar prompt"
+                          >
+                            <Layers className="w-4 h-4" />
+                            <span>Remix</span>
+                          </button>
+                        </div>
+                        <div className="flex flex-wrap gap-1 overflow-hidden" style={{ minHeight: 22, maxHeight: 45 }}>
+                          {art.tags.map(tag => (
+                            <span key={tag} className="text-[9px] font-mono text-[#00e59b] bg-emerald-950/40 px-1.5 py-0.5 rounded border border-[#00e59b]/20">#{tag}</span>
+                          ))}
+                        </div>
                       </div>
                     </div>
+
+                    {/* Comments Drawer inside Card */}
+                    {activeCommentsPostId === art.id && (
+                      <div className="px-4 pb-4 pt-3 border-t border-slate-800 space-y-2 text-left bg-slate-950/30">
+                        <span className="text-[9px] font-mono font-bold text-slate-500 uppercase block">Creator Notes ({art.comments.length})</span>
+                        <div className="space-y-1.5 max-h-28 overflow-y-auto pr-1">
+                          {art.comments.length === 0 ? (
+                            <p className="text-[10px] text-slate-500 italic">No notes yet. Add a note below.</p>
+                          ) : (
+                            art.comments.map(comm => (
+                              <div key={comm.id} className="text-[10px] bg-slate-950 p-2 rounded border border-slate-850 flex flex-col gap-0.5">
+                                <span className="font-bold text-white font-mono text-[8px] uppercase">{comm.author}</span>
+                                <span className="text-slate-400">{comm.text}</span>
+                              </div>
+                            ))
+                          )}
+                        </div>
+                        <form onSubmit={(e) => handleCommentSubmit(art.id, e)} className="flex gap-2 mt-1">
+                          <input
+                            type="text"
+                            value={newCommentText[art.id] || ''}
+                            onChange={(e) => setNewCommentText(prev => ({ ...prev, [art.id]: e.target.value }))}
+                            placeholder="Add a creator note..."
+                            className="flex-1 bg-slate-950 border border-slate-800 rounded px-2.5 py-1 text-[11px] text-slate-350 focus:border-[#00e59b] outline-none"
+                            maxLength={100}
+                          />
+                          <button type="submit" className="bg-[#05cc47] hover:bg-[#00e59b] text-black px-2.5 py-1 rounded text-[10px] font-bold transition">
+                            Send
+                          </button>
+                        </form>
+                      </div>
+                    )}
                   </div>
                 );
               })}
             </div>
 
-            <div ref={loadMoreRef} className="h-px" aria-hidden="true" />
+            <div ref={loadMoreCallbackRef} className="h-px animate-pulse bg-slate-900 mt-6" aria-hidden="true" />
           </>
         )}
       </section>
@@ -505,3 +418,4 @@ export default function DiscoveryPage() {
     </div>
   );
 }
+

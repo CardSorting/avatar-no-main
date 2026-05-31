@@ -11,6 +11,7 @@ import {
   getPlanConfig,
   createCreditTx,
   createInvoice,
+  InvoiceItem,
 } from '../domain/models/UserProfile';
 import {
   EvolutionStage,
@@ -41,6 +42,8 @@ export interface AvatarStudioState {
   tier: SubscriptionTier;
   selectedModel: string;
   evolution: EvolutionState;
+  transactions: CreditTxLog[];
+  invoices: InvoiceItem[];
 }
 
 export function createInitialState(): AvatarStudioState {
@@ -56,6 +59,8 @@ export function createInitialState(): AvatarStudioState {
     tier: 'free',
     selectedModel: 'google/nano-banana-2',
     evolution: createEvolutionState(EvolutionStage.CONCEPT),
+    transactions: [],
+    invoices: [],
   };
 }
 
@@ -102,15 +107,154 @@ export class AvatarStudioOrchestrator {
     return getPlanConfig(this._state.tier).maxBatchSize;
   }
 
-  // --- Credit Management ---
+  // --- SaaS Storage & Upgrade Methods ---
+
+  saveSaaSToStorage(): void {
+    try {
+      const saasData = {
+        subscription: {
+          tier: this._state.tier,
+          planName: getPlanConfig(this._state.tier).planName,
+          creditsRemaining: this._state.creditsRemaining,
+          creditsLimit: this._state.creditsLimit,
+          priceMonthly: getPlanConfig(this._state.tier).priceMonthly,
+          status: 'active',
+          expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000,
+          autoRenew: true
+        },
+        transactions: this._state.transactions,
+        invoices: this._state.invoices,
+        selectedModel: this._state.selectedModel
+      };
+      localStorage.setItem('nanobanana_saas_data', JSON.stringify(saasData));
+    } catch (e) {
+      console.warn('Failed to save SaaS state to localStorage:', e);
+    }
+  }
+
+  hydrateSaaS(): void {
+    try {
+      const cached = localStorage.getItem('nanobanana_saas_data');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && parsed.subscription && Array.isArray(parsed.transactions)) {
+          const sub = parsed.subscription;
+          this.setState({
+            tier: sub.tier || 'free',
+            creditsRemaining: typeof sub.creditsRemaining === 'number' ? sub.creditsRemaining : 30,
+            creditsLimit: typeof sub.creditsLimit === 'number' ? sub.creditsLimit : 50,
+            transactions: parsed.transactions || [],
+            invoices: parsed.invoices || [],
+            selectedModel: parsed.selectedModel || 'google/nano-banana-2'
+          });
+          return;
+        }
+      }
+
+      const workspaceSession = localStorage.getItem('galx_workspace_session');
+      if (workspaceSession) {
+        const parsed = JSON.parse(workspaceSession);
+        if (parsed && parsed.tier) {
+          const config = getPlanConfig(parsed.tier);
+          this.setState({
+            tier: parsed.tier,
+            creditsLimit: config.creditsLimit,
+            creditsRemaining: config.creditsLimit,
+            transactions: [
+              {
+                id: 'tx-init-welcome',
+                timestamp: Date.now(),
+                type: 'upgrade',
+                creditsDeducted: -config.creditsLimit,
+                details: `Welcome Bonus: ${config.planName} Credits package`,
+                status: 'success'
+              }
+            ],
+            invoices: [
+              {
+                id: 'inv-init-signup',
+                date: Date.now(),
+                amount: config.priceMonthly,
+                status: 'paid',
+                planName: `${config.planName} Trial Setup`
+              }
+            ]
+          });
+          this.saveSaaSToStorage();
+        }
+      }
+    } catch (e) {
+      console.warn('Failed to hydrate SaaS data from storage:', e);
+    }
+  }
+
+  changePlan(tier: SubscriptionTier): void {
+    const config = getPlanConfig(tier);
+    const oldLimit = this._state.creditsLimit;
+    const newLimit = config.creditsLimit;
+    const price = config.priceMonthly;
+
+    const txId = `tx-up-${Math.random().toString(36).slice(2, 9)}`;
+    const tx = createCreditTx({
+      id: txId,
+      type: 'upgrade',
+      creditsDeducted: -(newLimit - oldLimit),
+      details: `Upgraded to ${config.planName} Package`,
+    });
+
+    const invId = `inv-${Math.random().toString(36).slice(2, 9)}`;
+    const invoice = createInvoice({
+      id: invId,
+      amount: price,
+      planName: `${config.planName} Subscription (Monthly Recurrent)`,
+    });
+
+    this.setState({
+      tier,
+      creditsLimit: newLimit,
+      creditsRemaining: newLimit,
+      transactions: [tx, ...this._state.transactions],
+      invoices: [invoice, ...this._state.invoices],
+    });
+
+    this.saveSaaSToStorage();
+  }
+
+  topUpCredits(amount: number, costDollars: number): void {
+    const txId = `tx-topup-${Math.random().toString(36).slice(2, 9)}`;
+    const tx = createCreditTx({
+      id: txId,
+      type: 'purchase',
+      creditsDeducted: -amount,
+      details: `Purchased Credit Boost (+${amount} Credits pack)`,
+    });
+
+    const invId = `inv-${Math.random().toString(36).slice(2, 9)}`;
+    const invoice = createInvoice({
+      id: invId,
+      amount: costDollars,
+      planName: `Credit Micro-boost Pack (+${amount} Token Balance)`,
+    });
+
+    this.setState({
+      creditsRemaining: Math.min(this._state.creditsLimit * 2, this._state.creditsRemaining + amount),
+      transactions: [tx, ...this._state.transactions],
+      invoices: [invoice, ...this._state.invoices],
+    });
+
+    this.saveSaaSToStorage();
+  }
+
+  resetToDefaults(): void {
+    try {
+      localStorage.removeItem('nanobanana_saas_data');
+      localStorage.removeItem('galx_workspace_session');
+    } catch {}
+    window.location.reload();
+  }
 
   private getCreditCost(type: 'generation' | 'edit'): number {
     return type === 'edit' ? 2 : this._state.selectedModel === 'google/nano-banana-2-hd' ? 20 : 10;
-  }
-
-  private deductCredits(amount: number, tx?: CreditTxLog): void {
-    const newRemaining = Math.max(0, this._state.creditsRemaining - amount);
-    this.setState({ creditsRemaining: newRemaining });
   }
 
   // --- Avatar Operations ---
@@ -160,13 +304,23 @@ export class AvatarStudioOrchestrator {
       });
 
       await this.storageService.saveAvatar(newAvatar);
-      this.deductCredits(creditCost);
+      
+      const txId = `tx-gen-${Math.random().toString(36).slice(2, 9)}`;
+      const tx = createCreditTx({
+        id: txId,
+        type: 'generation',
+        creditsDeducted: creditCost,
+        details: `Generated: "${prompt.slice(0, 36)}..." using ${model}`,
+      });
 
       this.setState({
         loadingState: 'idle',
         avatars: [newAvatar, ...this._state.avatars],
         selectedAvatarId: newAvatar.id,
+        creditsRemaining: Math.max(0, this._state.creditsRemaining - creditCost),
+        transactions: [tx, ...this._state.transactions],
       });
+      this.saveSaaSToStorage();
     } catch (error: any) {
       this.setState({
         loadingState: 'error',
@@ -216,13 +370,23 @@ export class AvatarStudioOrchestrator {
       });
 
       await this.storageService.saveAvatar(newAvatar);
-      this.deductCredits(editCost);
+      
+      const txId = `tx-edit-${Math.random().toString(36).slice(2, 9)}`;
+      const tx = createCreditTx({
+        id: txId,
+        type: 'edit',
+        creditsDeducted: editCost,
+        details: `Variation Applied: "${instruction.slice(0, 36)}..."`,
+      });
 
       this.setState({
         loadingState: 'idle',
         avatars: [newAvatar, ...this._state.avatars],
         selectedAvatarId: newAvatar.id,
+        creditsRemaining: Math.max(0, this._state.creditsRemaining - editCost),
+        transactions: [tx, ...this._state.transactions],
       });
+      this.saveSaaSToStorage();
     } catch (error: any) {
       this.setState({
         loadingState: 'error',
@@ -312,12 +476,22 @@ export class AvatarStudioOrchestrator {
       }
 
       const deductedCost = successes * costPerItem;
-      this.deductCredits(deductedCost);
+      const txId = `tx-batch-${Math.random().toString(36).slice(2, 9)}`;
+      const tx = createCreditTx({
+        id: txId,
+        type: 'batch',
+        creditsDeducted: deductedCost,
+        details: `Batch completed: Generated ${successes} avatars using ${model}`,
+      });
+
       this.setState({
         loadingState: 'idle',
         batchProgress: null,
         queue: [],
+        creditsRemaining: Math.max(0, this._state.creditsRemaining - deductedCost),
+        transactions: [tx, ...this._state.transactions],
       });
+      this.saveSaaSToStorage();
     } catch (error: any) {
       this.setState({
         loadingState: 'error',
@@ -393,12 +567,22 @@ export class AvatarStudioOrchestrator {
       }
 
       const finalCost = successes * costPerItem;
-      this.deductCredits(finalCost);
+      const txId = `tx-seq-${Math.random().toString(36).slice(2, 9)}`;
+      const tx = createCreditTx({
+        id: txId,
+        type: 'batch',
+        creditsDeducted: finalCost,
+        details: `Processed sequencer queue: ${successes} variations loaded using ${model}`,
+      });
+
       this.setState({
         loadingState: 'idle',
         batchProgress: null,
         queue: [],
+        creditsRemaining: Math.max(0, this._state.creditsRemaining - finalCost),
+        transactions: [tx, ...this._state.transactions],
       });
+      this.saveSaaSToStorage();
     } catch (error: any) {
       this.setState({
         loadingState: 'error',

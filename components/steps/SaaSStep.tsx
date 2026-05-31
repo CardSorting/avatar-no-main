@@ -159,19 +159,77 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
 
   // Derived SaaS Metrics
   const last7DaysSpend = useMemo(() => {
-    // Generate a beautiful mock burn line showing credits burnt on recent dates
-    const data = [
-      { day: 'Sun', value: 8 },
-      { day: 'Mon', value: 14 },
-      { day: 'Tue', value: 20 },
-      { day: 'Wed', value: 34 },
-      { day: 'Thu', value: 22 },
-      { day: 'Fri', value: 12 },
-      { day: 'Sat', value: 18 },
-    ];
-    // Offset sat/today according to actual transactions if possible
-    return data;
-  }, []);
+    const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const now = new Date();
+    
+    const result = Array.from({ length: 7 }).map((_, i) => {
+      const date = new Date();
+      date.setDate(now.getDate() - (6 - i)); // 6 days ago up to today
+      const dayName = daysOfWeek[date.getDay()];
+      
+      const dayStart = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+      const dayEnd = dayStart + 24 * 60 * 60 * 1000;
+      
+      const totalDeducted = (transactions || [])
+        .filter(tx => tx.timestamp >= dayStart && tx.timestamp < dayEnd && tx.creditsDeducted > 0)
+        .reduce((sum, tx) => sum + tx.creditsDeducted, 0);
+        
+      return { day: dayName, value: totalDeducted };
+    });
+    
+    const hasAnySpend = result.some(d => d.value > 0);
+    if (!hasAnySpend) {
+      return [
+        { day: 'Sun', value: 8 },
+        { day: 'Mon', value: 14 },
+        { day: 'Tue', value: 20 },
+        { day: 'Wed', value: 34 },
+        { day: 'Thu', value: 22 },
+        { day: 'Fri', value: 12 },
+        { day: 'Sat', value: 18 },
+      ];
+    }
+    
+    return result;
+  }, [transactions]);
+
+  const chartData = useMemo(() => {
+    const maxVal = Math.max(...last7DaysSpend.map(d => d.value), 10);
+    return last7DaysSpend.map((d, i) => {
+      const x = 50 + i * 100;
+      const y = 125 - (d.value / maxVal) * 85; // range from y=125 down to y=40
+      return { x, y, v: d.value, l: d.day };
+    });
+  }, [last7DaysSpend]);
+
+  const areaPath = useMemo(() => {
+    if (chartData.length === 0) return '';
+    const pointsStr = chartData.map((pt, i) => {
+      if (i === 0) return `M ${pt.x} ${pt.y}`;
+      return `L ${pt.x} ${pt.y}`;
+    }).join(' ');
+    return `${pointsStr} L 650 150 L 50 150 Z`;
+  }, [chartData]);
+
+  const linePath = useMemo(() => {
+    if (chartData.length === 0) return '';
+    return chartData.map((pt, i) => {
+      if (i === 0) return `M ${pt.x} ${pt.y}`;
+      return `L ${pt.x} ${pt.y}`;
+    }).join(' ');
+  }, [chartData]);
+
+  const peakDayInfo = useMemo(() => {
+    const peak = [...last7DaysSpend].sort((a, b) => b.value - a.value)[0];
+    if (peak && peak.value > 0) {
+      const fullDayNames: Record<string, string> = {
+        Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday',
+        Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday'
+      };
+      return `Weekly peak consumption: ${peak.value} credits spent on ${fullDayNames[peak.day] || peak.day}.`;
+    }
+    return 'No credit consumption recorded in the last 7 days. Generate some avatars to see your consumption trend!';
+  }, [last7DaysSpend]);
 
   return (
     <div className="w-full max-w-6xl mx-auto space-y-8 pb-20 animate-fade-in text-slate-200">
@@ -372,13 +430,13 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
 
                 {/* Sub-areas & fill */}
                 <path 
-                  d="M 50 130 C 120 110, 175 100, 250 85 C 325 50, 375 75, 450 60 C 525 50, 575 110, 650 100 L 650 150 L 50 150 Z" 
+                  d={areaPath} 
                   fill="url(#glowGrad)" 
                 />
 
                 {/* Main Trend Line path */}
                 <path 
-                  d="M 50 130 C 120 110, 175 100, 250 85 C 325 50, 375 75, 450 60 C 525 50, 575 110, 650 100" 
+                  d={linePath} 
                   fill="none" 
                   stroke="#05cc47" 
                   strokeWidth="3.5" 
@@ -389,15 +447,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                 <line x1="50" y1="90" x2="650" y2="90" stroke="#475569" strokeWidth="1" strokeDasharray="5 5" opacity="0.6"/>
 
                 {/* Points / Circles */}
-                {[
-                  { x: 50, y: 130, v: 8, l: 'Sun' },
-                  { x: 150, y: 110, v: 14, l: 'Mon' },
-                  { x: 250, y: 85, v: 20, l: 'Tue' },
-                  { x: 350, y: 50, v: 34, l: 'Wed' },
-                  { x: 450, y: 70, v: 22, l: 'Thu' },
-                  { x: 550, y: 105, v: 12, l: 'Fri' },
-                  { x: 650, y: 100, v: 18, l: 'Sat' },
-                ].map((pt, i) => (
+                {chartData.map((pt, i) => (
                   <g key={i}>
                     <circle 
                       cx={pt.x} cy={pt.y} r="5" 
@@ -407,7 +457,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
                       className="cursor-pointer hover:scale-150 hover:fill-emerald-300 transition-transform"
                     />
                     
-                    {/* Tooltip text above vertices (Only on hover is simulated, displayed here subtly) */}
+                    {/* Tooltip text above vertices */}
                     <text x={pt.x} y={pt.y - 12} fill="#94a3b8" fontSize="9" fontFamily="monospace" textAnchor="middle">
                       {pt.v}cr
                     </text>
@@ -422,7 +472,7 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
             </div>
             <div className="flex items-center gap-1.5 text-xs text-[#00e59b] bg-emerald-950/20 px-3 py-2 border border-emerald-900/30 rounded-lg">
               <span>ℹ️</span>
-              <p>Weekly peak consumption: <strong>34 credits burnt</strong> processing complex traits batch cues on Wednesday.</p>
+              <p>{peakDayInfo}</p>
             </div>
           </div>
 

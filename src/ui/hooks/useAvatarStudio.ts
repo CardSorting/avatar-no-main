@@ -34,6 +34,9 @@ export interface UseAvatarStudioResult {
     setQueue: (items: QueueItem[]) => void;
     clearQueue: () => void;
     setModel: (model: string) => void;
+    changePlan: (tier: SubscriptionTier) => void;
+    topUpCredits: (amount: number, costDollars: number) => void;
+    resetToDefaults: () => void;
   };
   evolutionState: EvolutionState;
   getTraitsByCategory: (category: string) => Trait[];
@@ -64,6 +67,7 @@ export function useAvatarStudio(
 
     const hydrateAvatars = async () => {
       try {
+        orchestrator.hydrateSaaS();
         const savedAvatars = await storageService.getAllAvatars();
         if (isMounted) {
           await orchestrator.hydrate(savedAvatars);
@@ -145,6 +149,18 @@ export function useAvatarStudio(
       clearQueue: useCallback(() => orchestrator.clearQueue(), [orchestrator]),
       setModel: useCallback(
         (model: string) => orchestrator.setModel(model),
+        [orchestrator]
+      ),
+      changePlan: useCallback(
+        (tier: SubscriptionTier) => orchestrator.changePlan(tier),
+        [orchestrator]
+      ),
+      topUpCredits: useCallback(
+        (amount: number, costDollars: number) => orchestrator.topUpCredits(amount, costDollars),
+        [orchestrator]
+      ),
+      resetToDefaults: useCallback(
+        () => orchestrator.resetToDefaults(),
         [orchestrator]
       ),
     },
