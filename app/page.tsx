@@ -314,6 +314,12 @@ export default function HomePage() {
     setIsMobileMenuOpen(false);
   };
 
+  const handleGoHome = () => {
+    setRoute('landing');
+    setDashboardTab('overview');
+    setIsMobileMenuOpen(false);
+  };
+
   if (route === 'landing') {
     return (
       <LandingPage
@@ -347,6 +353,7 @@ export default function HomePage() {
         tier={state.tier}
         selectedModel={state.selectedModel}
         onSelectModel={actions.setModel}
+        onGoHome={handleGoHome}
       />
 
       <div className="flex-1 w-full flex relative overflow-hidden">

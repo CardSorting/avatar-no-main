@@ -59,6 +59,27 @@ export function useAvatarStudio(
     return unsubscribe;
   }, [orchestrator]);
 
+  useEffect(() => {
+    let isMounted = true;
+
+    const hydrateAvatars = async () => {
+      try {
+        const savedAvatars = await storageService.getAllAvatars();
+        if (isMounted) {
+          await orchestrator.hydrate(savedAvatars);
+        }
+      } catch (error) {
+        console.warn('Failed to hydrate avatar library', error);
+      }
+    };
+
+    hydrateAvatars();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [orchestrator, storageService]);
+
   const selectedAvatar = orchestrator.selectedAvatar;
 
   return {

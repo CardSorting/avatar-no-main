@@ -240,7 +240,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Header */}
       <header className="border-b border-slate-900 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 shrink-0">
+          <a href="/" aria-label="Go to homepage" className="flex items-center gap-3 shrink-0">
             <div className="w-10 h-10 rounded-xl bg-slate-900 border border-[#00e59b]/35 flex items-center justify-center shadow-lg shadow-emerald-950/20 hover:border-[#00e59b] transition-all">
               <svg viewBox="0 0 24 24" className="w-6 h-6 fill-[#00e59b]">
                 <path d="M19.3 2.5h-5.2l-.4.4-2.8 5.3H7.3v3.6h5.8l-5.3 10v1.7h5.2l.4-.4 2.8-5.3h3.6v-3.6h-5.8l5.3-10V2.5z"/>
@@ -250,7 +250,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               galx<span className="text-[#00e59b] font-black">/</span>art
               <span className="text-[10px] font-mono leading-none bg-slate-900 border border-slate-800 text-[#00e59b] px-2 py-0.5 rounded ml-1.5 uppercase font-extrabold tracking-widest">SHOWROOM</span>
             </span>
-          </div>
+          </a>
 
           {/* Search bar in header (centered, desktop only) */}
           <div className="hidden md:flex items-center relative flex-1 max-w-md mx-4">

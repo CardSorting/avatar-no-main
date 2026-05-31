@@ -12,6 +12,7 @@ interface DashboardHeaderProps {
   tier: SubscriptionTier;
   selectedModel: string;
   onSelectModel: (model: string) => void;
+  onGoHome: () => void;
 }
 
 export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
@@ -24,6 +25,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   tier,
   selectedModel,
   onSelectModel,
+  onGoHome,
 }) => {
   return (
     <header className="border-b border-slate-900 bg-slate-950/95 sticky top-0 z-40 shadow-sm flex items-center justify-between px-4 sm:px-6 h-18 shrink-0">
@@ -39,8 +41,10 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
         
-        <div 
-          onClick={() => onTabChange('overview')}
+        <button
+          type="button"
+          onClick={onGoHome}
+          aria-label="Go to homepage"
           className="flex items-center gap-2 cursor-pointer select-none animate-fade-in"
         >
           <div className="w-8 h-8 rounded-lg bg-slate-900 border border-[#00e59b]/35 flex items-center justify-center shadow shadow-emerald-950/20 hover:border-[#00e59b] transition-all">
@@ -51,7 +55,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           <span className="font-display font-black text-lg tracking-tight text-white flex items-center">
             galx<span className="text-[#00e59b] font-bold">/</span>art
           </span>
-        </div>
+        </button>
       </div>
 
       {/* Right header segment indicators block */}
