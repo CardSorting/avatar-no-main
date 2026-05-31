@@ -4,6 +4,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { AvatarStudioOrchestrator } from '../src/core/AvatarStudioOrchestrator';
 import { SaasOrchestrator } from '../src/core/SaasOrchestrator';
 import { CloudflareAdapter } from '../src/infrastructure/CloudflareAdapter';
@@ -26,19 +27,20 @@ import { DashboardHeader } from '../components/DashboardHeader';
 import { DashboardSidebar } from '../components/DashboardSidebar';
 
 import {
-  LayoutDashboard,
-  Compass,
-  Image as ImageIcon,
-  Layers,
-  CreditCard,
   ShieldAlert,
-  Sparkles,
 } from 'lucide-react';
 
 const aiService = new CloudflareAdapter();
 const storageService = new StorageAdapter();
 const saasStorage = new SaasStorageAdapter();
 const saasOrchestrator = new SaasOrchestrator(saasStorage);
+
+export type AppRoute = 'landing' | 'onboarding' | 'dashboard';
+export type DashboardTab = 'overview' | 'feed' | 'forge' | 'library' | 'sequencer' | 'billing';
+export type OnboardingTargetTab = 'overview' | 'forge';
+
+const dashboardPath = (tab: DashboardTab): string =>
+  tab === 'overview' ? '/dashboard' : `/dashboard/${tab}`;
 
 const DEFAULT_POSTS: CommunityPost[] = [
   {
@@ -128,17 +130,29 @@ const DEFAULT_POSTS: CommunityPost[] = [
   }
 ];
 
-export default function HomePage() {
+interface AvatarAppProps {
+  initialRoute?: AppRoute;
+  initialDashboardTab?: DashboardTab;
+  initialOnboardingTargetTab?: OnboardingTargetTab;
+  initialOnboardingTier?: SubscriptionTier;
+}
+
+export function AvatarApp({
+  initialRoute = 'landing',
+  initialDashboardTab = 'overview',
+  initialOnboardingTargetTab = 'overview',
+  initialOnboardingTier = 'free',
+}: AvatarAppProps) {
+  const router = useRouter();
   const { state, selectedAvatar, traits, actions, evolutionState, getTraitsByCategory } =
     useAvatarStudio(aiService, storageService);
 
-  const [route, setRoute] = useState<'landing' | 'onboarding' | 'dashboard'>('landing');
-  const [dashboardTab, setDashboardTab] = useState<
-    'overview' | 'feed' | 'forge' | 'library' | 'sequencer' | 'billing'
-  >('overview');
+  const [route, setRoute] = useState<AppRoute>(initialRoute);
+  const [dashboardTab, setDashboardTab] = useState<DashboardTab>(initialDashboardTab);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [posts, setPosts] = useState<CommunityPost[]>(DEFAULT_POSTS);
-  const [onboardingTargetTab, setOnboardingTargetTab] = useState<'overview' | 'forge'>('overview');
+  const [onboardingTargetTab, setOnboardingTargetTab] =
+    useState<OnboardingTargetTab>(initialOnboardingTargetTab);
 
   const [session, setSession] = useState<{
     workspaceName: string;
@@ -171,6 +185,13 @@ export default function HomePage() {
   const prevAvatarIdRef = useRef<string | null>(null);
 
   useEffect(() => {
+    setRoute(initialRoute);
+    setDashboardTab(initialDashboardTab);
+    setOnboardingTargetTab(initialOnboardingTargetTab);
+    setIsMobileMenuOpen(false);
+  }, [initialRoute, initialDashboardTab, initialOnboardingTargetTab]);
+
+  useEffect(() => {
     const hydrate = async () => {
       try {
         const stored =
@@ -180,7 +201,6 @@ export default function HomePage() {
           const parsed = JSON.parse(stored);
           if (parsed && parsed.workspaceName) {
             setSession(parsed);
-            setRoute('dashboard');
           }
         }
       } catch (e) {
@@ -194,15 +214,17 @@ export default function HomePage() {
     if (state.selectedAvatarId && state.selectedAvatarId !== prevAvatarIdRef.current) {
       if (dashboardTab === 'forge' || dashboardTab === 'overview') {
         setDashboardTab('library');
+        router.push(dashboardPath('library'));
       }
     }
     prevAvatarIdRef.current = state.selectedAvatarId;
-  }, [state.selectedAvatarId, dashboardTab]);
+  }, [state.selectedAvatarId, dashboardTab, router]);
 
-  const handleStartOnboarding = (selectedTier: SubscriptionTier, targetTab: 'overview' | 'forge' = 'overview') => {
+  const handleStartOnboarding = (selectedTier: SubscriptionTier, targetTab: OnboardingTargetTab = 'overview') => {
     setSession((prev) => (prev ? { ...prev, tier: selectedTier } : null));
     setOnboardingTargetTab(targetTab);
     setRoute('onboarding');
+    router.push(`/onboarding?plan=${selectedTier}&target=${targetTab}`);
   };
 
   const handleOnboardingComplete = (data: {
@@ -217,6 +239,7 @@ export default function HomePage() {
     actions.setModel(state.selectedModel);
     setRoute('dashboard');
     setDashboardTab(onboardingTargetTab);
+    router.push(dashboardPath(onboardingTargetTab));
   };
 
   const handleLogout = () => {
@@ -226,11 +249,13 @@ export default function HomePage() {
     setRoute('landing');
     setDashboardTab('overview');
     setIsMobileMenuOpen(false);
+    router.push('/');
   };
 
   const handleCollectionSelect = (id: string) => actions.selectAvatar(id);
   const handleQuickGenerate = (promptText: string) => {
     setDashboardTab('forge');
+    router.push(dashboardPath('forge'));
     actions.generate(promptText);
   };
 
@@ -245,6 +270,7 @@ export default function HomePage() {
 
   const handleRemixPrompt = (prompt: string) => {
     setDashboardTab('forge');
+    router.push(dashboardPath('forge'));
     actions.generate(prompt);
   };
 
@@ -307,17 +333,20 @@ export default function HomePage() {
     };
     setPosts(prev => [newPost, ...prev]);
     setDashboardTab('feed');
+    router.push(dashboardPath('feed'));
   };
 
-  const handleTabChange = (tabId: typeof dashboardTab) => {
+  const handleTabChange = (tabId: DashboardTab) => {
     setDashboardTab(tabId);
     setIsMobileMenuOpen(false);
+    router.push(dashboardPath(tabId));
   };
 
   const handleGoHome = () => {
     setRoute('landing');
     setDashboardTab('overview');
     setIsMobileMenuOpen(false);
+    router.push('/');
   };
 
   if (route === 'landing') {
@@ -334,9 +363,9 @@ export default function HomePage() {
   if (route === 'onboarding') {
     return (
       <OnboardingFlow
-        initialTier={session?.tier || 'free'}
+        initialTier={session?.tier || initialOnboardingTier}
         onComplete={handleOnboardingComplete}
-        onCancel={() => setRoute('landing')}
+        onCancel={handleGoHome}
       />
     );
   }
@@ -396,7 +425,7 @@ export default function HomePage() {
                 onSelect={handleCollectionSelect}
                 onDeleteAll={actions.deleteAll}
                 onDeleteAvatar={actions.deleteAvatar}
-                onNavigateToEditor={() => setDashboardTab('sequencer')}
+                onNavigateToEditor={() => handleTabChange('sequencer')}
                 onShareToFeed={handleShareToFeed}
                 onUpdateAvatar={actions.updateAvatar}
               />
@@ -411,7 +440,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <button
-                  onClick={() => setDashboardTab('library')}
+                  onClick={() => handleTabChange('library')}
                   className="bg-slate-950 hover:bg-slate-850 text-[#00e59b] font-mono text-xs font-semibold py-2.5 px-5 rounded-xl border border-slate-850 transition"
                 >
                   Select Avatar from Library
@@ -481,4 +510,8 @@ export default function HomePage() {
       )}
     </div>
   );
+}
+
+export default function HomePage() {
+  return <AvatarApp initialRoute="landing" />;
 }
