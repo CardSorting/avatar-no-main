@@ -11,11 +11,10 @@ import {
   Heart,
   MessageCircle,
   Layers,
-  Sparkles,
   Bookmark
 } from 'lucide-react';
 
-interface GalleryArtwork {
+interface DiscoveryArtwork {
   id: string;
   title: string;
   creatorName: string;
@@ -29,7 +28,7 @@ interface GalleryArtwork {
   createdAt: string;
 }
 
-const MOCK_GALLERY: GalleryArtwork[] = [
+const MOCK_DISCOVERY: DiscoveryArtwork[] = [
   {
     id: 'g-1',
     title: 'Neon Cyberpunk Pilot',
@@ -110,7 +109,7 @@ const MOCK_GALLERY: GalleryArtwork[] = [
   }
 ];
 
-export default function GalleryPage() {
+export default function DiscoveryPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
   const [likedIds, setLikedIds] = useState<string[]>([]);
@@ -118,7 +117,7 @@ export default function GalleryPage() {
 
   const categories = ['all', 'Cyberpunk', '3D Art', 'Anime', 'Watercolor', 'Fantasy'];
 
-  const filtered = MOCK_GALLERY.filter(art => {
+  const filtered = MOCK_DISCOVERY.filter(art => {
     const matchSearch = searchQuery === '' ||
       art.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       art.creatorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -150,8 +149,7 @@ export default function GalleryPage() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">
-            <Link href="/gallery" className="text-sm font-medium text-white">Gallery</Link>
-            <Link href="/explore" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Discover</Link>
+            <Link href="/discovery" className="text-sm font-medium text-white">Discover</Link>
             <Link href="/onboarding" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Create</Link>
           </nav>
         </div>
@@ -161,7 +159,7 @@ export default function GalleryPage() {
       <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-8">
           <div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Public Gallery</h1>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Discovery</h1>
             <p className="text-sm text-slate-400 mt-2">Browse community-created avatars and artwork</p>
           </div>
           <div className="relative w-full md:w-72">
@@ -170,7 +168,7 @@ export default function GalleryPage() {
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search gallery..."
+              placeholder="Search discovery..."
               className="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 pl-10 pr-4 text-sm text-slate-200 focus:border-[#00e59b] outline-none transition"
             />
           </div>
@@ -268,10 +266,10 @@ export default function GalleryPage() {
 
       {/* Footer */}
       <footer className="border-t border-slate-900 py-8 px-4 text-center text-xs text-slate-500">
-        <p>© 2026 galx.ai — Public Gallery</p>
+        <p>© 2026 galx.ai - Discovery</p>
         <div className="flex justify-center gap-4 mt-2">
           <Link href="/" className="hover:text-[#00e59b] transition">Home</Link>
-          <Link href="/explore" className="hover:text-[#00e59b] transition">Explore</Link>
+          <Link href="/discovery" className="hover:text-[#00e59b] transition">Discover</Link>
           <Link href="/onboarding" className="hover:text-[#00e59b] transition">Get Started</Link>
         </div>
       </footer>

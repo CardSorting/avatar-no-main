@@ -254,8 +254,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">
-            <Link href="/gallery" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Gallery</Link>
-            <Link href="/gallery" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Discover</Link>
+            <Link href="/discovery" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Discover</Link>
             <Link href="/onboarding" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Create</Link>
           </nav>
 
@@ -397,7 +396,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* Community Gallery Showroom section (DeviantArt style) */}
+      {/* Community discovery section (DeviantArt style) */}
       <section id="showroom-grid" className="py-20 border-t border-slate-900 bg-[linear-gradient(to_bottom,#06080e_0%,#020617_100%)] relative">
         <div className="absolute inset-0 bg-radial-[ellipse_60%_50%_at_50%_100%] from-emerald-950/5 to-transparent pointer-events-none" />
 
@@ -760,10 +759,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="space-y-3">
             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">Community</h4>
             <ul className="space-y-2 text-xs text-slate-400">
-              <li><Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Explore Gallery</Link></li>
-              <li><Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Daily Deviations</Link></li>
-              <li><Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Popular Showcase</Link></li>
-              <li><Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Recent Submissions</Link></li>
+              <li><Link href="/discovery" className="hover:text-[#00e59b] transition cursor-pointer">Discover Works</Link></li>
+              <li><Link href="/discovery" className="hover:text-[#00e59b] transition cursor-pointer">Daily Deviations</Link></li>
+              <li><Link href="/discovery" className="hover:text-[#00e59b] transition cursor-pointer">Popular Showcase</Link></li>
+              <li><Link href="/discovery" className="hover:text-[#00e59b] transition cursor-pointer">Recent Submissions</Link></li>
             </ul>
           </div>
 
@@ -797,8 +796,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <p>© 2026 galx.ai • Immersive Creative Networks. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/onboarding" className="hover:text-[#00e59b] transition cursor-pointer">Help & FAQ</Link>
-            <Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Gallery</Link>
-            <Link href="/gallery" className="hover:text-[#00e59b] transition cursor-pointer">Discover</Link>
+            <Link href="/discovery" className="hover:text-[#00e59b] transition cursor-pointer">Discover</Link>
           </div>
         </div>
       </footer>
