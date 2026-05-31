@@ -40,8 +40,9 @@ View your app in AI Studio: https://ai.studio/apps/c97bc6f2-5433-4925-81cf-c78fb
    Press `Ctrl-C` once to stop both services.
 
    The frontend runs at `http://localhost:3000` and calls `http://localhost:4000/api/avatar` by default.
-   If either default port is busy and you did not pin it with an environment variable, the dev script picks the next free port.
-   If this repo already has a `next dev` server running, the script reuses it and only starts the backend.
+   On start, the dev script releases any existing Next.js dev server for this repo plus stale listeners on the requested backend and frontend ports before launching services.
+   On `Ctrl-C`, it stops both services and verifies those ports are closed. Set `DEV_CLEAN_PORTS=0` to disable automatic port cleanup.
+   If either requested port is still busy and you did not pin it with an environment variable, the dev script picks the next free port.
    Override ports or API target with:
 
    ```sh

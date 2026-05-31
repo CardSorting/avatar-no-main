@@ -7,12 +7,16 @@ import { fileURLToPath } from 'node:url';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const backendDir = path.join(rootDir, 'backend');
+const nextDevLockPath = path.join(rootDir, '.next', 'dev', 'lock');
 const requestedBackendPort = Number(process.env.PORT || '4000');
 const requestedFrontendPort = Number(process.env.NEXT_PORT || process.env.PORT_FRONTEND || '3000');
 const shouldPinBackendPort = Boolean(process.env.PORT);
 const shouldPinFrontendPort = Boolean(process.env.NEXT_PORT || process.env.PORT_FRONTEND);
+const shouldCleanPorts = process.env.DEV_CLEAN_PORTS !== '0';
+const portShutdownWaitMs = Number(process.env.DEV_PORT_SHUTDOWN_WAIT_MS || '3000');
 
 const children = new Map();
+const managedPorts = new Map();
 let shuttingDown = false;
 let backendPort = requestedBackendPort;
 let frontendPort = requestedFrontendPort;
@@ -60,24 +64,6 @@ function spawnService(name, command, args, options = {}) {
   return child;
 }
 
-async function readExistingNextDev() {
-  const lockPath = path.join(rootDir, '.next', 'dev', 'lock');
-
-  try {
-    const raw = await fs.readFile(lockPath, 'utf8');
-    const lock = JSON.parse(raw);
-
-    if (!lock.pid || !isProcessAlive(lock.pid)) {
-      await fs.rm(lockPath, { force: true });
-      return null;
-    }
-
-    return lock;
-  } catch {
-    return null;
-  }
-}
-
 function isProcessAlive(pid) {
   try {
     process.kill(pid, 0);
@@ -85,6 +71,47 @@ function isProcessAlive(pid) {
   } catch (error) {
     return error?.code === 'EPERM';
   }
+}
+
+function runCommand(command, args) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk.toString();
+    });
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk.toString();
+    });
+    child.on('error', reject);
+    child.on('close', (code, signal) => {
+      resolve({ code, signal, stdout, stderr });
+    });
+  });
+}
+
+async function getListeningPids(port) {
+  if (process.platform === 'win32') {
+    return [];
+  }
+
+  const result = await runCommand('lsof', ['-nP', `-iTCP:${port}`, '-sTCP:LISTEN', '-t']);
+
+  if (result.code !== 0 && !result.stdout.trim()) {
+    return [];
+  }
+
+  return [
+    ...new Set(
+      result.stdout
+        .trim()
+        .split(/\s+/)
+        .map((pid) => Number(pid))
+        .filter((pid) => Number.isInteger(pid) && pid > 0 && pid !== process.pid)
+    ),
+  ];
 }
 
 function isPortFree(port) {
@@ -97,6 +124,150 @@ function isPortFree(port) {
     });
     server.listen(port);
   });
+}
+
+async function waitForPortFree(port, timeoutMs = portShutdownWaitMs) {
+  const startedAt = Date.now();
+
+  while (Date.now() - startedAt < timeoutMs) {
+    if (await isPortFree(port)) {
+      return true;
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+
+  return isPortFree(port);
+}
+
+function killPid(pid, signal) {
+  try {
+    process.kill(pid, signal);
+    return true;
+  } catch (error) {
+    return error?.code === 'ESRCH';
+  }
+}
+
+function killProcessGroup(pid, signal) {
+  if (process.platform === 'win32') {
+    const args = ['/pid', String(pid), '/T'];
+
+    if (signal === 'SIGKILL') {
+      args.push('/F');
+    }
+
+    spawn('taskkill', args, { stdio: 'ignore' });
+    return;
+  }
+
+  try {
+    process.kill(-pid, signal);
+  } catch {
+    killPid(pid, signal);
+  }
+}
+
+async function waitForProcessExit(pid, timeoutMs = portShutdownWaitMs) {
+  const startedAt = Date.now();
+
+  while (Date.now() - startedAt < timeoutMs) {
+    if (!isProcessAlive(pid)) {
+      return true;
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
+
+  return !isProcessAlive(pid);
+}
+
+async function readNextDevLock() {
+  try {
+    return JSON.parse(await fs.readFile(nextDevLockPath, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+async function cleanExistingNextDev() {
+  if (!shouldCleanPorts) {
+    return;
+  }
+
+  const lock = await readNextDevLock();
+  const pid = Number(lock?.pid);
+
+  if (!Number.isInteger(pid) || pid <= 0) {
+    await fs.rm(nextDevLockPath, { force: true });
+    return;
+  }
+
+  if (!isProcessAlive(pid)) {
+    await fs.rm(nextDevLockPath, { force: true });
+    return;
+  }
+
+  const port = Number(lock.port);
+  const target = lock.appUrl || (Number.isInteger(port) ? `http://localhost:${port}` : `pid ${pid}`);
+
+  process.stdout.write(`[dev] Releasing existing Next.js dev server at ${target} (pid ${pid}).\n`);
+  killProcessGroup(pid, 'SIGTERM');
+
+  if (!(await waitForProcessExit(pid))) {
+    process.stdout.write(`[dev] Force releasing existing Next.js dev server pid ${pid}.\n`);
+    killProcessGroup(pid, 'SIGKILL');
+    await waitForProcessExit(pid);
+  }
+
+  if (Number.isInteger(port) && port > 0) {
+    await waitForPortFree(port);
+  }
+
+  await fs.rm(nextDevLockPath, { force: true });
+}
+
+async function cleanPort(port, label) {
+  if (!shouldCleanPorts) {
+    return;
+  }
+
+  let pids;
+
+  try {
+    pids = await getListeningPids(port);
+  } catch (error) {
+    process.stderr.write(`[dev] Unable to inspect ${label} port ${port}: ${error.message}\n`);
+    return;
+  }
+
+  if (pids.length === 0) {
+    return;
+  }
+
+  process.stdout.write(`[dev] Releasing ${label} port ${port} from pid${pids.length === 1 ? '' : 's'} ${pids.join(', ')}.\n`);
+
+  for (const pid of pids) {
+    killPid(pid, 'SIGTERM');
+  }
+
+  if (await waitForPortFree(port)) {
+    return;
+  }
+
+  const remainingPids = await getListeningPids(port);
+
+  if (remainingPids.length === 0) {
+    return;
+  }
+
+  process.stdout.write(`[dev] Force releasing ${label} port ${port} from pid${remainingPids.length === 1 ? '' : 's'} ${remainingPids.join(', ')}.\n`);
+
+  for (const pid of remainingPids) {
+    killPid(pid, 'SIGKILL');
+  }
+
+  await waitForPortFree(port);
 }
 
 async function findAvailablePort(startPort, { pinned = false } = {}) {
@@ -159,11 +330,7 @@ function terminateChild(child) {
     return;
   }
 
-  try {
-    process.kill(-child.pid, 'SIGTERM');
-  } catch {
-    child.kill('SIGTERM');
-  }
+  killProcessGroup(child.pid, 'SIGTERM');
 }
 
 function shutdown(exitCode = 0) {
@@ -178,7 +345,7 @@ function shutdown(exitCode = 0) {
     terminateChild(child);
   }
 
-  setTimeout(() => {
+  setTimeout(async () => {
     for (const child of children.values()) {
       if (child.exitCode === null && child.signalCode === null) {
         try {
@@ -189,8 +356,14 @@ function shutdown(exitCode = 0) {
       }
     }
 
+    for (const [port, label] of managedPorts) {
+      if (!(await waitForPortFree(port))) {
+        await cleanPort(port, label);
+      }
+    }
+
     process.exit(exitCode);
-  }, 2_000).unref();
+  }, 2_000);
 }
 
 process.on('SIGINT', () => shutdown(0));
@@ -207,12 +380,15 @@ process.on('unhandledRejection', (error) => {
 });
 
 try {
+  await cleanExistingNextDev();
+  await cleanPort(requestedBackendPort, 'backend');
+  await cleanPort(requestedFrontendPort, 'frontend');
+
   backendPort = await findAvailablePort(requestedBackendPort, { pinned: shouldPinBackendPort });
-  const existingNextDev = await readExistingNextDev();
-  frontendPort = existingNextDev
-    ? Number(existingNextDev.port || requestedFrontendPort)
-    : await findAvailablePort(requestedFrontendPort, { pinned: shouldPinFrontendPort });
+  frontendPort = await findAvailablePort(requestedFrontendPort, { pinned: shouldPinFrontendPort });
   avatarApiUrl = process.env.NEXT_PUBLIC_AVATAR_API_URL || `http://localhost:${backendPort}/api/avatar`;
+  managedPorts.set(backendPort, 'backend');
+  managedPorts.set(frontendPort, 'frontend');
 
   if (backendPort !== requestedBackendPort) {
     process.stdout.write(`[dev] Backend port ${requestedBackendPort} is busy; using ${backendPort}.\n`);
@@ -232,26 +408,19 @@ try {
 
   await waitForBackend();
 
-  if (existingNextDev) {
-    process.stdout.write(
-      `[dev] Next.js is already running for this repo at ${existingNextDev.appUrl || `http://localhost:${frontendPort}`} (pid ${existingNextDev.pid}); reusing it.\n`
-    );
-    process.stdout.write('[dev] Press Ctrl-C here to stop the backend started by this command.\n');
-  } else {
-    process.stdout.write(`[dev] Backend ready; starting Next.js frontend on http://localhost:${frontendPort}\n`);
-    process.stdout.write(`[dev] Frontend API target: ${avatarApiUrl}\n`);
+  process.stdout.write(`[dev] Backend ready; starting Next.js frontend on http://localhost:${frontendPort}\n`);
+  process.stdout.write(`[dev] Frontend API target: ${avatarApiUrl}\n`);
 
-    const nextBin =
-      process.platform === 'win32'
-        ? path.join(rootDir, 'node_modules', '.bin', 'next.cmd')
-        : path.join(rootDir, 'node_modules', '.bin', 'next');
+  const nextBin =
+    process.platform === 'win32'
+      ? path.join(rootDir, 'node_modules', '.bin', 'next.cmd')
+      : path.join(rootDir, 'node_modules', '.bin', 'next');
 
-    spawnService('frontend', nextBin, ['dev', '-p', String(frontendPort)], {
-      env: {
-        NEXT_PUBLIC_AVATAR_API_URL: avatarApiUrl,
-      },
-    });
-  }
+  spawnService('frontend', nextBin, ['dev', '-p', String(frontendPort)], {
+    env: {
+      NEXT_PUBLIC_AVATAR_API_URL: avatarApiUrl,
+    },
+  });
 } catch (error) {
   process.stderr.write(`[dev] ${error.message}\n`);
   shutdown(1);
