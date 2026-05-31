@@ -238,7 +238,6 @@ export default function GalleryPage() {
                       <span className="text-[10px] text-slate-500 font-mono">{art.createdAt}</span>
                     </div>
                     <h3 className="text-sm font-bold text-white leading-tight">{art.title}</h3>
-                    <p className="text-xs text-slate-400 italic line-clamp-2">&ldquo;{art.prompt}&rdquo;</p>
                     <div className="flex items-center gap-4 text-xs text-slate-400">
                       <button onClick={() => toggleLike(art.id)} className={`flex items-center gap-1 transition ${isLiked ? 'text-red-400' : 'hover:text-white'}`}>
                         <Heart className={`w-4 h-4 ${isLiked ? 'fill-red-400' : ''}`} />
