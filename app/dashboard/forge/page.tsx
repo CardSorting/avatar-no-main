@@ -1,10 +1,15 @@
 import { AvatarApp } from '../../../components/AvatarApp';
+import { GenerationRealtime } from '../../../components/realtime/GenerationRealtime';
 
 export default function ForgePage() {
   return (
-    <AvatarApp
-      initialRoute="dashboard"
-      initialDashboardTab="forge"
-    />
+    <>
+      {/* Tiny realtime client component; the page itself stays a Server Component. */}
+      <GenerationRealtime />
+      <AvatarApp
+        initialRoute="dashboard"
+        initialDashboardTab="forge"
+      />
+    </>
   );
 }

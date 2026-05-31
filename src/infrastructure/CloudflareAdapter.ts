@@ -3,63 +3,63 @@
  */
 // [INFRASTRUCTURE LAYER] Adapter — wraps external Cloudflare Workers AI API, depends on IAiService contract
 
-import { IAiService } from './contracts/IAiService';
-
-const AVATAR_API_URL =
-  process.env.NEXT_PUBLIC_AVATAR_API_URL || 'http://localhost:4000/api/avatar';
+import { AvatarApiResult, IAiService } from './contracts/IAiService';
+import { parseAvatarApiError, postAvatarRequest } from './avatarApi';
 
 export class CloudflareAdapter implements IAiService {
   async generateAvatar(
     prompt: string,
     referenceImage?: string,
     model?: string
-  ): Promise<string> {
-    const response = await fetch(AVATAR_API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        action: 'generate',
-        prompt,
-        referenceImage,
-        model,
-      }),
+  ): Promise<AvatarApiResult> {
+    return this.requestAvatar({
+      action: 'generate',
+      prompt,
+      referenceImage,
+      model,
     });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.error || `Generation failed: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-    return data.imageUrl;
   }
 
   async editAvatar(
     base64Image: string,
     instruction: string,
     model?: string
-  ): Promise<string> {
-    const response = await fetch(AVATAR_API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        action: 'edit',
-        base64Image,
-        instruction,
-        model,
-      }),
+  ): Promise<AvatarApiResult> {
+    return this.requestAvatar({
+      action: 'edit',
+      base64Image,
+      instruction,
+      model,
     });
+  }
+
+  private async requestAvatar(
+    payload: Parameters<typeof postAvatarRequest>[0]
+  ): Promise<AvatarApiResult> {
+    const response = await postAvatarRequest(payload);
 
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.error || `Edit failed: ${response.statusText}`);
+      throw new Error(await parseAvatarApiError(response));
     }
 
     const data = await response.json();
-    return data.imageUrl;
+
+    if (typeof data.imageUrl !== 'string' || data.imageUrl.length === 0) {
+      throw new Error('Avatar API returned an invalid image response.');
+    }
+
+    if (
+      typeof data.creditsRemaining !== 'number' ||
+      !Number.isFinite(data.creditsRemaining) ||
+      data.creditsRemaining < 0
+    ) {
+      throw new Error('Avatar API returned an invalid credit balance.');
+    }
+
+    return {
+      imageUrl: data.imageUrl,
+      creditsRemaining: data.creditsRemaining,
+      creditCost: typeof data.creditCost === 'number' ? data.creditCost : 0,
+    };
   }
 }

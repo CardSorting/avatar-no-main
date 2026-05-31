@@ -1,7 +1,31 @@
 import { Avatar } from '../types';
+import { auth, db } from '../src/infrastructure/firebase';
+import { 
+  collection, 
+  doc, 
+  getDoc, 
+  getDocs, 
+  setDoc, 
+  deleteDoc, 
+  query, 
+  orderBy,
+  updateDoc,
+  arrayUnion,
+  arrayRemove,
+  increment
+} from 'firebase/firestore';
+
+function requireSignedInUser() {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('Sign in is required for this operation.');
+  }
+  return user;
+}
 
 export interface CommunityPost {
   id: string;
+  creatorId?: string;
   title: string;
   creatorName: string;
   creatorAvatar: string;
@@ -16,12 +40,10 @@ export interface CommunityPost {
   createdAt: number;
   isUserPost?: boolean;
   hasSaved?: boolean;
+  likedBy?: string[];
 }
 
-const DB_NAME = 'NanoBananaDB';
-const STORE_NAME = 'avatars';
-const COMMUNITY_STORE_NAME = 'community_posts';
-const DB_VERSION = 2;
+
 const SEED_AVATAR_PREFIX = 'seed-avatar-';
 const SEED_FLAG_KEY = 'galx_example_avatars_seeded';
 const SEED_COMMUNITY_FLAG_KEY = 'galx_community_posts_seeded';
@@ -357,9 +379,6 @@ const createSeedCommunityPosts = (): CommunityPost[] => {
 };
 
 class AvatarStorageService {
-  private db: IDBDatabase | null = null;
-  private connectionPromise: Promise<IDBDatabase> | null = null;
-
   private hasSeededExampleAvatars(): boolean {
     try {
       return localStorage.getItem(SEED_FLAG_KEY) === 'true';
@@ -393,129 +412,57 @@ class AvatarStorageService {
   }
 
   /**
-   * Initializes or returns the existing database connection.
-   * Implements a Singleton pattern to prevent multiple open connections.
-   */
-  private async getDB(): Promise<IDBDatabase> {
-    if (this.db) return this.db;
-
-    if (!this.connectionPromise) {
-      this.connectionPromise = new Promise((resolve, reject) => {
-        if (!window.indexedDB) {
-          reject(new Error("IndexedDB is not supported in this browser."));
-          return;
-        }
-
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
-
-        request.onupgradeneeded = (event) => {
-          const db = (event.target as IDBOpenDBRequest).result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-          }
-          if (!db.objectStoreNames.contains(COMMUNITY_STORE_NAME)) {
-            db.createObjectStore(COMMUNITY_STORE_NAME, { keyPath: 'id' });
-          }
-        };
-
-        request.onsuccess = (event) => {
-          this.db = (event.target as IDBOpenDBRequest).result;
-          
-          this.db.onversionchange = () => {
-            this.db?.close();
-            this.db = null;
-            this.connectionPromise = null;
-          };
-          
-          resolve(this.db);
-        };
-
-        request.onerror = (event) => {
-          this.connectionPromise = null;
-          reject(new Error(`Failed to open database: ${(event.target as IDBOpenDBRequest).error?.message}`));
-        };
-      });
-    }
-
-    return this.connectionPromise;
-  }
-
-  /**
-   * Loads all avatars from the store.
+   * Loads all avatars from Firestore for the signed-in user.
    */
   async getAllAvatars(): Promise<Avatar[]> {
-    try {
-      const db = await this.getDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const request = store.getAll();
-
-        request.onsuccess = () => {
-          let items = request.result as Avatar[];
-
-          if (items.length === 0 && !this.hasSeededExampleAvatars()) {
-            items = createSeedAvatars();
-            items.forEach((avatar) => store.put(avatar));
-            this.markExampleAvatarsSeeded();
-          }
-
-          items.sort((a, b) => b.createdAt - a.createdAt);
-          resolve(items);
-        };
-
-        request.onerror = () => reject(request.error);
-      });
-    } catch (error) {
-      console.error("Storage Error (getAll):", error);
+    const user = auth.currentUser;
+    if (!user) {
       return [];
     }
+
+    const avatarsRef = collection(db, 'users', user.uid, 'avatars');
+    const q = query(avatarsRef, orderBy('createdAt', 'desc'));
+    const snapshot = await getDocs(q);
+    let items = snapshot.docs.map((docSnap) => docSnap.data() as Avatar);
+
+    if (items.length === 0 && !this.hasSeededExampleAvatars()) {
+      items = createSeedAvatars();
+      for (const avatar of items) {
+        await setDoc(doc(db, 'users', user.uid, 'avatars', avatar.id), avatar);
+      }
+      this.markExampleAvatarsSeeded();
+    }
+
+    return items;
   }
 
   /**
-   * Saves or updates a single avatar.
+   * Saves or updates a single avatar in Firestore.
    */
   async saveAvatar(avatar: Avatar): Promise<void> {
-    const db = await this.getDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      const store = tx.objectStore(STORE_NAME);
-      const request = store.put(avatar);
-
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-      request.onerror = () => reject(request.error);
-    });
+    const user = requireSignedInUser();
+    await setDoc(doc(db, 'users', user.uid, 'avatars', avatar.id), avatar);
   }
 
   /**
-   * Deletes a single avatar by ID.
+   * Deletes a single avatar by ID from Firestore.
    */
   async deleteAvatar(id: string): Promise<void> {
-    const db = await this.getDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      const store = tx.objectStore(STORE_NAME);
-      const request = store.delete(id);
-
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
+    const user = requireSignedInUser();
+    await deleteDoc(doc(db, 'users', user.uid, 'avatars', id));
   }
 
   /**
-   * Clears the entire store.
+   * Clears all avatars for the signed-in user.
    */
   async clearStore(): Promise<void> {
-    const db = await this.getDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      const store = tx.objectStore(STORE_NAME);
-      const request = store.clear();
+    const user = requireSignedInUser();
+    const avatarsRef = collection(db, 'users', user.uid, 'avatars');
+    const snapshot = await getDocs(avatarsRef);
 
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
+    for (const docSnap of snapshot.docs) {
+      await deleteDoc(doc(db, 'users', user.uid, 'avatars', docSnap.id));
+    }
   }
 
   /* =========================================================================
@@ -527,30 +474,33 @@ class AvatarStorageService {
    */
   async getAllCommunityPosts(): Promise<CommunityPost[]> {
     try {
-      const db = await this.getDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(COMMUNITY_STORE_NAME, 'readwrite');
-        const store = tx.objectStore(COMMUNITY_STORE_NAME);
-        const request = store.getAll();
+      const postsRef = collection(db, 'community_posts');
+      const q = query(postsRef, orderBy('createdAt', 'desc'));
+      const snapshot = await getDocs(q);
+      let items = snapshot.docs.map(docSnap => docSnap.data() as CommunityPost);
 
-        request.onsuccess = () => {
-          let items = request.result as CommunityPost[];
+      if (items.length === 0 && !this.hasSeededCommunityPosts()) {
+        items = createSeedCommunityPosts();
+        this.markCommunityPostsSeeded();
+      }
 
-          if (items.length === 0 && !this.hasSeededCommunityPosts()) {
-            items = createSeedCommunityPosts();
-            items.forEach((post) => store.put(post));
-            this.markCommunityPostsSeeded();
-          }
+      // Identify posts created by the current user and update liked status
+      const user = auth.currentUser;
+      if (user) {
+        const creatorName = `@${(user.displayName || user.email?.split('@')[0] || 'creator').toLowerCase()}`;
+        items = items.map(item => {
+          const likedBy = item.likedBy || [];
+          return {
+            ...item,
+            hasLiked: likedBy.includes(user.uid),
+            isUserPost: item.creatorName.toLowerCase() === creatorName
+          };
+        });
+      }
 
-          // Sort by creation date (newest first)
-          items.sort((a, b) => b.createdAt - a.createdAt);
-          resolve(items);
-        };
-
-        request.onerror = () => reject(request.error);
-      });
+      return items;
     } catch (error) {
-      console.error("Storage Error (getAllCommunityPosts):", error);
+      console.error("Firestore Error (getAllCommunityPosts):", error);
       return [];
     }
   }
@@ -559,15 +509,53 @@ class AvatarStorageService {
    * Saves or updates a single community post.
    */
   async saveCommunityPost(post: CommunityPost): Promise<void> {
-    const db = await this.getDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(COMMUNITY_STORE_NAME, 'readwrite');
-      const store = tx.objectStore(COMMUNITY_STORE_NAME);
-      const request = store.put(post);
+    const user = requireSignedInUser();
 
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-      request.onerror = () => reject(request.error);
+    const ref = doc(db, 'community_posts', post.id);
+    const existing = await getDoc(ref);
+    if (existing.exists()) {
+      throw new Error('Community post already exists. Use like or comment actions instead.');
+    }
+
+    const safePost: CommunityPost = {
+      ...post,
+      creatorId: user.uid,
+      likedBy: post.likedBy || (post.hasLiked ? [user.uid] : []),
+      likesCount: post.likesCount ?? 0,
+      hasLiked: post.hasLiked ?? false,
+      comments: post.comments ?? [],
+    };
+
+    await setDoc(ref, safePost);
+  }
+
+  /**
+   * Atomically likes or unlikes a community post in Firestore.
+   */
+  async likeCommunityPost(postId: string, userId: string, hasLiked: boolean): Promise<void> {
+    const user = requireSignedInUser();
+    if (user.uid !== userId) {
+      throw new Error('Cannot like posts on behalf of another user.');
+    }
+    const docRef = doc(db, 'community_posts', postId);
+    const incrementVal = hasLiked ? 1 : -1;
+    await updateDoc(docRef, {
+      likesCount: increment(incrementVal),
+      likedBy: hasLiked ? arrayUnion(userId) : arrayRemove(userId),
+    });
+  }
+
+  /**
+   * Atomically appends a comment to a community post in Firestore.
+   */
+  async addCommunityComment(
+    postId: string,
+    comment: { id: string; author: string; text: string; timestamp: number }
+  ): Promise<void> {
+    requireSignedInUser();
+    const docRef = doc(db, 'community_posts', postId);
+    await updateDoc(docRef, {
+      comments: arrayUnion(comment),
     });
   }
 
@@ -575,15 +563,8 @@ class AvatarStorageService {
    * Deletes a community post by ID.
    */
   async deleteCommunityPost(id: string): Promise<void> {
-    const db = await this.getDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(COMMUNITY_STORE_NAME, 'readwrite');
-      const store = tx.objectStore(COMMUNITY_STORE_NAME);
-      const request = store.delete(id);
-
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
+    requireSignedInUser();
+    await deleteDoc(doc(db, 'community_posts', id));
   }
 }
 

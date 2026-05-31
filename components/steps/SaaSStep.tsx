@@ -8,8 +8,8 @@ interface SaaSStepProps {
   avatarsCount: number;
   actions: {
     selectModel: (model: string) => void;
-    changePlan: (tier: SubscriptionTier) => void;
-    topUpCredits: (amount: number, costDollars: number) => void;
+    changePlan: (tier: SubscriptionTier) => Promise<void>;
+    topUpCredits: (amount: number, costDollars: number) => Promise<void>;
     resetToDefaults: () => void;
   };
 }
@@ -97,73 +97,31 @@ export const SaaSStep: React.FC<SaaSStepProps> = ({ saas, avatarsCount, actions 
     setCardCvc(raw.slice(0, 4));
   };
 
-  // Run Checkout Sandbox Pipeline
-  const handleExecutePayment = () => {
-    const cleanNum = cardNumber.replace(/\s+/g, '');
-    const cleanExpiry = cardExpiry.trim();
-    const cleanCvc = cardCvc.trim();
-    
-    if (cleanNum.length < 15 || !/^\d+$/.test(cleanNum)) {
-      setPaymentError("Invalid card number format. Must be 15-16 numeric digits.");
-      return;
-    }
-    if (!/^\d{2}\/\d{2}$/.test(cleanExpiry)) {
-      setPaymentError("Invalid expiry format. Must be MM/YY.");
-      return;
-    }
-    if (cleanCvc.length < 3 || !/^\d+$/.test(cleanCvc)) {
-      setPaymentError("Invalid CVC token. Must be 3-4 numeric digits.");
-      return;
-    }
+  // Redirect to Stripe Checkout
+  const handleExecutePayment = async () => {
+    if (!checkoutTarget) return;
 
     setPaymentError(null);
     setCheckoutStep('processing');
-    
-    const stages = [
-      "Contacting secure Stripe card network...",
-      "Validating credential tokens & postal zip...",
-      "Authorizing dynamic credit charge settlement...",
-      "Saving transaction records to secure node, finalizing..."
-    ];
+    setProcessingMessage('Redirecting to secure Stripe checkout...');
 
-    let currentStage = 0;
-    setProcessingMessage(stages[0]);
-
-    const interval = setInterval(() => {
-      currentStage++;
-      if (currentStage < stages.length) {
-        setProcessingMessage(stages[currentStage]);
-      } else {
-        clearInterval(interval);
-        
-        // Execute the action in state
-        if (checkoutTarget) {
-          if (checkoutTarget.type === 'plan' && checkoutTarget.tier) {
-            actions.changePlan(checkoutTarget.tier);
-          } else if (checkoutTarget.type === 'topup' && checkoutTarget.amount) {
-            actions.topUpCredits(checkoutTarget.amount, checkoutTarget.cost);
-          }
-        }
-        
-        setCheckoutStep('success');
+    try {
+      if (checkoutTarget.type === 'plan' && checkoutTarget.tier) {
+        await actions.changePlan(checkoutTarget.tier);
+      } else if (checkoutTarget.type === 'topup' && checkoutTarget.amount) {
+        await actions.topUpCredits(checkoutTarget.amount, checkoutTarget.cost);
       }
-    }, 1200);
+    } catch (error) {
+      setCheckoutStep('details');
+      setPaymentError(
+        error instanceof Error ? error.message : 'Unable to redirect to Stripe checkout.'
+      );
+    }
   };
 
   // Quick Trial credit injector!
   const handleRequestTrialBoost = () => {
-    const boostTxId = `tx-promo-${Math.random().toString(36).slice(2, 9)}`;
-    const tx: CreditTxLog = {
-      id: boostTxId,
-      timestamp: Date.now(),
-      type: 'upgrade',
-      creditsDeducted: -20, // Negative deduction = gain credits
-      details: 'SaaS Developer sandbox top-up (+20 Credits)',
-      status: 'success'
-    };
-    
-    // Direct dispatch bypass or use purchase flow simulation with 0 cost
-    actions.topUpCredits(20, 0);
+    setPaymentError('Credit top-ups require Stripe checkout. Use a top-up pack below.');
   };
 
   // Plan limits

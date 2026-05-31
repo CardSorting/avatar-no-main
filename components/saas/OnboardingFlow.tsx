@@ -12,7 +12,16 @@ import {
   Cpu,
   Smile
 } from 'lucide-react';
-import { SubscriptionTier, CreditTxLog, InvoiceItem } from '../../types';
+import { SubscriptionTier } from '../../types';
+import { auth, db } from '../../src/infrastructure/firebase';
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile,
+} from 'firebase/auth';
+import { doc, getDoc } from 'firebase/firestore';
+import { createUserProfile, loadWorkspaceProfile } from '../../src/infrastructure/userProfile';
+
 
 interface OnboardingFlowProps {
   initialTier: SubscriptionTier;
@@ -29,6 +38,26 @@ interface OnboardingFlowProps {
   onCancel: () => void;
 }
 
+const defaultSubscription = (tier: SubscriptionTier) => {
+  const plan =
+    tier === 'studio'
+      ? { planName: 'Pro Studio', creditsLimit: 1200, priceMonthly: 49 }
+      : tier === 'creator'
+        ? { planName: 'Premium Creator', creditsLimit: 250, priceMonthly: 19 }
+        : { planName: 'Free Starter', creditsLimit: 50, priceMonthly: 0 };
+
+  return {
+    tier,
+    planName: plan.planName,
+    creditsRemaining: plan.creditsLimit,
+    creditsLimit: plan.creditsLimit,
+    priceMonthly: plan.priceMonthly,
+    status: 'active',
+    expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000,
+    autoRenew: true,
+  };
+};
+
 export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ 
   initialTier, 
   onComplete,
@@ -43,6 +72,9 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   const [email, setEmail] = useState('will@cruz.design');
   const [purpose, setPurpose] = useState('Visual Content Creator');
   const [stylePreset, setStylePreset] = useState('cyberpunk');
+  const [password, setPassword] = useState('');
+  const [isSigningIn, setIsSigningIn] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   // CC values
   const [cardName, setCardName] = useState('WILL CRUZ');
@@ -57,6 +89,11 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
 
   const handleNextStep = () => {
     if (step === 1) {
+      if (password.length < 6) {
+        setAuthError("Password must be at least 6 characters.");
+        return;
+      }
+      setAuthError(null);
       setStep(2);
     } else if (step === 2) {
       if (selectedTier === 'free') {
@@ -89,6 +126,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
 
   const initiateBoot = () => {
     setStep(4);
+    setAuthError(null);
     // Simulate setup processes
     const steps = [
       { prg: 20, msg: 'Preparing showroom space handles...' },
@@ -99,25 +137,106 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
     ];
 
     let index = 0;
-    const interval = setInterval(() => {
-      if (index < steps.length) {
+    const interval = setInterval(async () => {
+      if (index < steps.length - 1) {
         setBootProgress(steps[index].prg);
         setBootMessage(steps[index].msg);
         index++;
       } else {
         clearInterval(interval);
-        onComplete({
-          workspaceName,
-          email,
-          tier: selectedTier,
-          stylePreset,
-          cardDetails: selectedTier !== 'free' ? {
-            number: cardNumber,
-            holder: cardName
-          } : undefined
-        });
+        try {
+          // Register Firebase User
+          const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+          const user = userCredential.user;
+          await updateProfile(user, { displayName: workspaceName });
+
+          await createUserProfile({
+            uid: user.uid,
+            workspaceName,
+            email: user.email || email,
+            purpose,
+            stylePreset,
+            subscription: defaultSubscription('free'),
+          });
+
+          setBootProgress(100);
+          setBootMessage(steps[steps.length - 1].msg);
+
+          setTimeout(() => {
+            onComplete({
+              workspaceName,
+              email,
+              tier: selectedTier,
+              stylePreset,
+              cardDetails: selectedTier !== 'free' ? {
+                number: cardNumber,
+                holder: cardName
+              } : undefined
+            });
+          }, 500);
+        } catch (err: any) {
+          console.error("Firebase Registration Error:", err);
+          setStep(1);
+          setAuthError(err.message || "Failed to register account. Please try again.");
+        }
       }
-    }, 900);
+    }, 600);
+  };
+
+  const handleSignInSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStep(4);
+    setAuthError(null);
+    setBootProgress(20);
+    setBootMessage("Authenticating credentials...");
+
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      setBootProgress(60);
+      setBootMessage("Syncing workspace parameters...");
+
+      const userDoc = await getDoc(doc(db, 'users', user.uid));
+      if (userDoc.exists() && userDoc.data()?.subscription) {
+        const profile = await loadWorkspaceProfile(user);
+        if (!profile) {
+          throw new Error('Profile is missing subscription data.');
+        }
+
+        setBootProgress(100);
+        setBootMessage('Authorized! Welcome back to the dashboard...');
+        setTimeout(() => {
+          onComplete(profile);
+        }, 500);
+      } else {
+        const defaultName = user.displayName || email.split('@')[0];
+        await createUserProfile({
+          uid: user.uid,
+          workspaceName: defaultName,
+          email: user.email || email,
+          stylePreset: 'cyberpunk',
+          subscription: defaultSubscription('free'),
+        });
+
+        const profile = {
+          workspaceName: defaultName,
+          email: user.email || email,
+          tier: 'free' as SubscriptionTier,
+          stylePreset: 'cyberpunk',
+        };
+
+        setBootProgress(100);
+        setBootMessage("Authorized! Welcome back to the dashboard...");
+        setTimeout(() => {
+          onComplete(profile);
+        }, 500);
+      }
+    } catch (err: any) {
+      console.error("Firebase Sign-in Error:", err);
+      setStep(1);
+      setAuthError(err.message || "Invalid email or password.");
+    }
   };
 
   const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -172,106 +291,202 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
         {/* STEP 1: profile setups */}
         {step === 1 && (
           <div className="space-y-6 animate-scale-in">
-            <div className="space-y-2">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Create Your Creator Handle</h2>
-              <p className="text-xs text-slate-400 leading-normal">
-                Set up your public creator profile and handles to share style cards with the grid, buy rendering credit packs, and manage shared social assets.
-              </p>
-            </div>
-
-            <div className="space-y-4 pt-2">
-              {/* Workspace name label */}
-              <div className="space-y-2">
-                <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Studio Profile Name / Handle</label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 block text-slate-505"><Smile className="w-4 h-4 text-[#00e59b]" /></span>
-                  <input 
-                    type="text"
-                    value={workspaceName}
-                    onChange={(e) => setWorkspaceName(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-750 rounded-xl py-3 pl-11 pr-4 text-sm font-semibold text-white focus:ring-1 focus:ring-[#00e59b] outline-none transition"
-                    placeholder="E.g., @Neon_Dreamer"
-                    required
-                  />
+            {isSigningIn ? (
+              // SIGN IN LAYOUT
+              <>
+                <div className="space-y-2">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Sign In to Creator Dashboard</h2>
+                  <p className="text-xs text-slate-400 leading-normal">
+                    Enter your email and password to reload your workspaces, credits, and community posts.
+                  </p>
                 </div>
-              </div>
 
-              {/* Email Address label */}
-              <div className="space-y-2">
-                <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Primary Account Email</label>
-                <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 block text-slate-500"><Mail className="w-4 h-4" /></span>
-                  <input 
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-755 rounded-xl py-3 pl-11 pr-4 text-sm font-semibold text-white focus:ring-1 focus:ring-[#00e59b] outline-none transition"
-                    placeholder="will@cruz.design"
-                    required
-                  />
-                </div>
-              </div>
+                <form onSubmit={handleSignInSubmit} className="space-y-4 pt-2">
+                  {authError && (
+                    <div className="bg-red-950/40 border border-red-500/30 text-red-200 px-4 py-2.5 rounded-xl text-xs font-mono text-left">
+                      ⚠️ {authError}
+                    </div>
+                  )}
 
-              {/* Purpose and Usage Dropdown */}
-              <div className="space-y-2">
-                <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Primary Purpose</label>
-                <select 
-                  value={purpose}
-                  onChange={(e) => setPurpose(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-750 rounded-xl py-3 px-4 text-sm font-semibold text-slate-200 focus:ring-1 focus:ring-[#00e59b] outline-none transition"
-                >
-                  <option value="Visual Content Creator">AI Visual Research & Content Creator</option>
-                  <option value="Game Developer">Game Designer & Character Illustrator</option>
-                  <option value="Visual Designer">Professional Graphic & UI Designer</option>
-                  <option value="Hobbyist Explorer">Creative Hobbyist Explorer</option>
-                </select>
-              </div>
+                  {/* Email Address label */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Account Email</label>
+                    <div className="relative">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 block text-slate-500"><Mail className="w-4 h-4" /></span>
+                      <input 
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-11 pr-4 text-sm font-semibold text-white focus:ring-1 focus:ring-[#00e59b] outline-none transition"
+                        placeholder="will@cruz.design"
+                        required
+                      />
+                    </div>
+                  </div>
 
-              {/* Subscription Toggle */}
-              <div className="space-y-2 pt-2">
-                <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Plan Package Choice</label>
-                <div className="grid grid-cols-3 gap-3">
-                  {([
-                    { key: 'free', label: 'Free' },
-                    { key: 'creator', label: 'Creator' },
-                    { key: 'studio', label: 'Pro Studio' }
-                  ] as const).map(item => (
-                    <button
-                      key={item.key}
+                  {/* Password label */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Password</label>
+                    <div className="relative">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 block text-slate-500"><Lock className="w-4 h-4 text-emerald-500" /></span>
+                      <input 
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-11 pr-4 text-sm font-semibold text-white focus:ring-1 focus:ring-[#00e59b] outline-none transition"
+                        placeholder="••••••••"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  {/* Navigation row buttons */}
+                  <div className="flex items-center justify-between pt-6 border-t border-slate-800/80">
+                    <button 
                       type="button"
-                      onClick={() => setSelectedTier(item.key)}
-                      className={`py-3 px-2 text-center rounded-xl font-mono text-[10px] font-bold uppercase tracking-wider border transition
-                        ${selectedTier === item.key 
-                          ? 'bg-emerald-950/20 border-[#00e59b] text-[#00e59b]' 
-                          : 'bg-slate-950 border-slate-800 text-slate-500 hover:border-slate-700 hover:text-slate-350'
-                        }`}
+                      onClick={() => { setIsSigningIn(false); setAuthError(null); }}
+                      className="text-xs font-bold font-mono tracking-wider text-slate-500 hover:text-slate-350 uppercase transition-colors"
                     >
-                      {item.label}
+                      Need an account? Sign Up
                     </button>
-                  ))}
+                    
+                    <button 
+                      type="submit"
+                      disabled={!email.trim() || !password.trim()}
+                      className="bg-[#05cc47] hover:bg-[#00e59b] text-slate-950 font-mono text-xs font-bold py-3 px-6 rounded-xl transition duration-200 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1"
+                    >
+                      Log In to Studio <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </form>
+              </>
+            ) : (
+              // SIGN UP LAYOUT
+              <>
+                <div className="space-y-2">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Create Your Creator Handle</h2>
+                  <p className="text-xs text-slate-400 leading-normal">
+                    Set up your public creator profile and credentials to sync your avatars to Firestore, share designs with the feed, and manage your billing plan.
+                  </p>
                 </div>
-              </div>
-            </div>
 
-            {/* Navigation row buttons */}
-            <div className="flex items-center justify-between pt-6 border-t border-slate-800/80">
-              <button 
-                type="button"
-                onClick={onCancel}
-                className="text-xs font-bold font-mono tracking-wider text-slate-500 hover:text-slate-300 uppercase transition-colors"
-              >
-                Go Back
-              </button>
-              
-              <button 
-                type="button"
-                onClick={handleNextStep}
-                disabled={!workspaceName.trim() || !email.trim()}
-                className="bg-[#05cc47] hover:bg-[#00e59b] text-slate-950 font-mono text-xs font-bold py-3 px-6 rounded-xl transition duration-200 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1"
-              >
-                Configure style preset <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+                <div className="space-y-4 pt-2">
+                  {authError && (
+                    <div className="bg-red-950/40 border border-red-500/30 text-red-200 px-4 py-2.5 rounded-xl text-xs font-mono text-left">
+                      ⚠️ {authError}
+                    </div>
+                  )}
+
+                  {/* Workspace name label */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Studio Profile Name / Handle</label>
+                    <div className="relative">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 block text-slate-555"><Smile className="w-4 h-4 text-[#00e59b]" /></span>
+                      <input 
+                        type="text"
+                        value={workspaceName}
+                        onChange={(e) => setWorkspaceName(e.target.value)}
+                        className="w-full bg-slate-950 border border-slate-750 rounded-xl py-3 pl-11 pr-4 text-sm font-semibold text-white focus:ring-1 focus:ring-[#00e59b] outline-none transition"
+                        placeholder="E.g., @Neon_Dreamer"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  {/* Email Address label */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Primary Account Email</label>
+                    <div className="relative">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 block text-slate-500"><Mail className="w-4 h-4" /></span>
+                      <input 
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full bg-slate-950 border border-slate-755 rounded-xl py-3 pl-11 pr-4 text-sm font-semibold text-white focus:ring-1 focus:ring-[#00e59b] outline-none transition"
+                        placeholder="will@cruz.design"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  {/* Password label */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Choose Password (Min 6 chars)</label>
+                    <div className="relative">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 block text-slate-500"><Lock className="w-4 h-4 text-emerald-500" /></span>
+                      <input 
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="w-full bg-slate-950 border border-slate-755 rounded-xl py-3 pl-11 pr-4 text-sm font-semibold text-white focus:ring-1 focus:ring-[#00e59b] outline-none transition"
+                        placeholder="••••••••"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  {/* Purpose and Usage Dropdown */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Primary Purpose</label>
+                    <select 
+                      value={purpose}
+                      onChange={(e) => setPurpose(e.target.value)}
+                      className="w-full bg-slate-950 border border-slate-750 rounded-xl py-3 px-4 text-sm font-semibold text-slate-200 focus:ring-1 focus:ring-[#00e59b] outline-none transition"
+                    >
+                      <option value="Visual Content Creator">AI Visual Research & Content Creator</option>
+                      <option value="Game Developer">Game Designer & Character Illustrator</option>
+                      <option value="Visual Designer">Professional Graphic & UI Designer</option>
+                      <option value="Hobbyist Explorer">Creative Hobbyist Explorer</option>
+                    </select>
+                  </div>
+
+                  {/* Subscription Toggle */}
+                  <div className="space-y-2 pt-2">
+                    <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Plan Package Choice</label>
+                    <div className="grid grid-cols-3 gap-3">
+                      {([
+                        { key: 'free', label: 'Free' },
+                        { key: 'creator', label: 'Creator' },
+                        { key: 'studio', label: 'Pro Studio' }
+                      ] as const).map(item => (
+                        <button
+                          key={item.key}
+                          type="button"
+                          onClick={() => setSelectedTier(item.key)}
+                          className={`py-3 px-2 text-center rounded-xl font-mono text-[10px] font-bold uppercase tracking-wider border transition
+                            ${selectedTier === item.key 
+                              ? 'bg-emerald-950/20 border-[#00e59b] text-[#00e59b]' 
+                              : 'bg-slate-950 border-slate-800 text-slate-500 hover:border-slate-700 hover:text-slate-350'
+                            }`}
+                        >
+                          {item.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Navigation row buttons */}
+                <div className="flex items-center justify-between pt-6 border-t border-slate-800/80">
+                  <button 
+                    type="button"
+                    onClick={() => { setIsSigningIn(true); setAuthError(null); }}
+                    className="text-xs font-bold font-mono tracking-wider text-slate-500 hover:text-slate-350 uppercase transition-colors"
+                  >
+                    Already have account? Log In
+                  </button>
+                  
+                  <button 
+                    type="button"
+                    onClick={handleNextStep}
+                    disabled={!workspaceName.trim() || !email.trim() || !password.trim()}
+                    className="bg-[#05cc47] hover:bg-[#00e59b] text-slate-950 font-mono text-xs font-bold py-3 px-6 rounded-xl transition duration-200 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1"
+                  >
+                    Configure style preset <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         )}
 
@@ -435,7 +650,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
             {/* Cert label security info */}
             <div className="flex gap-2.5 bg-slate-950/40 p-3 rounded-xl border border-slate-850 text-[10px] text-slate-450 leading-relaxed font-mono">
               <Lock className="w-4 h-4 text-emerald-450 shrink-0 mt-0.5" />
-              <span>Simulated SSL certified pipeline. Financial statements are fully trial virtualized inside internal localStorage state hooks. No real charges are made.</span>
+              <span>Simulated SSL certified pipeline. Credits and billing are managed in Firestore by the backend. No real charges are made.</span>
             </div>
 
             {/* Navigation row buttons */}

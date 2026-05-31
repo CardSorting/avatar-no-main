@@ -13,6 +13,9 @@ import { EvolutionStage, EvolutionState } from '../../domain/state-machines/Evol
 import { getAllTraits, getTraitById, getTraitsByCategory } from '../../infrastructure/TraitLibrary';
 import { IStorageService as IAvatarStorage } from '../../infrastructure/contracts/IStorageService';
 import { Avatar } from '../../domain/models/Avatar';
+import { auth } from '../../infrastructure/firebase';
+import { onAuthStateChanged } from 'firebase/auth';
+
 
 export interface UseAvatarStudioResult {
   state: AvatarStudioState;
@@ -34,8 +37,9 @@ export interface UseAvatarStudioResult {
     setQueue: (items: QueueItem[]) => void;
     clearQueue: () => void;
     setModel: (model: string) => void;
-    changePlan: (tier: SubscriptionTier) => void;
-    topUpCredits: (amount: number, costDollars: number) => void;
+    changePlan: (tier: SubscriptionTier) => Promise<void>;
+    topUpCredits: (amount: number, costDollars: number) => Promise<void>;
+    syncFromFirestore: () => Promise<void>;
     resetToDefaults: () => void;
   };
   evolutionState: EvolutionState;
@@ -63,26 +67,35 @@ export function useAvatarStudio(
   }, [orchestrator]);
 
   useEffect(() => {
-    let isMounted = true;
-
-    const hydrateAvatars = async () => {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
       try {
-        orchestrator.hydrateSaaS();
-        const savedAvatars = await storageService.getAllAvatars();
-        if (isMounted) {
+        await orchestrator.syncFromFirestore();
+        if (user) {
+          const savedAvatars = await storageService.getAllAvatars();
           await orchestrator.hydrate(savedAvatars);
         }
       } catch (error) {
-        console.warn('Failed to hydrate avatar library', error);
+        console.warn('Failed to hydrate avatar studio on auth change', error);
+      }
+    });
+
+    return unsubscribe;
+  }, [orchestrator, storageService]);
+
+  useEffect(() => {
+    const syncCredits = () => {
+      if (document.visibilityState === 'visible' && auth.currentUser) {
+        void orchestrator.syncFromFirestore();
       }
     };
 
-    hydrateAvatars();
-
+    window.addEventListener('focus', syncCredits);
+    document.addEventListener('visibilitychange', syncCredits);
     return () => {
-      isMounted = false;
+      window.removeEventListener('focus', syncCredits);
+      document.removeEventListener('visibilitychange', syncCredits);
     };
-  }, [orchestrator, storageService]);
+  }, [orchestrator]);
 
   const selectedAvatar = orchestrator.selectedAvatar;
 
@@ -157,6 +170,10 @@ export function useAvatarStudio(
       ),
       topUpCredits: useCallback(
         (amount: number, costDollars: number) => orchestrator.topUpCredits(amount, costDollars),
+        [orchestrator]
+      ),
+      syncFromFirestore: useCallback(
+        () => orchestrator.syncFromFirestore(),
         [orchestrator]
       ),
       resetToDefaults: useCallback(

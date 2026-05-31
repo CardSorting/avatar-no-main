@@ -8,10 +8,13 @@ import { useRouter } from 'next/navigation';
 import { CloudflareAdapter } from '../src/infrastructure/CloudflareAdapter';
 import { StorageAdapter } from '../src/infrastructure/StorageAdapter';
 import { useAvatarStudio } from '../src/ui/hooks/useAvatarStudio';
+import { useCommunityFeedActions } from '../src/ui/hooks/useCommunityFeedActions';
 import { SubscriptionTier } from '../src/domain/models/UserProfile';
-import { useCommunityFeed } from '../hooks/useCommunityFeed';
+import { auth } from '../src/infrastructure/firebase';
+import { signOut } from 'firebase/auth';
+import { loadWorkspaceProfile } from '../src/infrastructure/userProfile';
+import { useFirebaseSession } from '../src/ui/hooks/useFirebaseSession';
 
-// UI Components
 import { IdeationStep } from './steps/IdeationStep';
 import { EditorStep } from './steps/EditorStep';
 import { CollectionStep } from './steps/CollectionStep';
@@ -22,9 +25,7 @@ import { OverviewPage } from './saas/OverviewPage';
 import { DashboardHeader } from './DashboardHeader';
 import { DashboardSidebar } from './DashboardSidebar';
 
-import {
-  ShieldAlert,
-} from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
 
 const aiService = new CloudflareAdapter();
 const storageService = new StorageAdapter();
@@ -53,6 +54,8 @@ export function AvatarApp({
   const { state, selectedAvatar, traits, actions, evolutionState, getTraitsByCategory } =
     useAvatarStudio(aiService, storageService);
 
+  const { authReady, user, profile, isAuthenticated, requiresOnboarding } = useFirebaseSession();
+
   const [route, setRoute] = useState<AppRoute>(initialRoute);
   const [dashboardTab, setDashboardTab] = useState<DashboardTab>(initialDashboardTab);
   const [isEditingAvatar, setIsEditingAvatar] = useState(false);
@@ -60,38 +63,45 @@ export function AvatarApp({
   const [onboardingTargetTab, setOnboardingTargetTab] =
     useState<OnboardingTargetTab>(initialOnboardingTargetTab);
 
-  const [session, setSession] = useState<{
-    workspaceName: string;
-    email: string;
-    tier: SubscriptionTier;
-    stylePreset: string;
-    cardDetails?: { number: string; holder: string };
-  } | null>(null);
+  const saasDisplayState = useMemo(
+    () => ({
+      subscription: {
+        tier: state.tier,
+        planName:
+          state.tier === 'free'
+            ? 'Free Starter'
+            : state.tier === 'creator'
+              ? 'Premium Creator'
+              : 'Pro Studio',
+        creditsRemaining: state.creditsRemaining,
+        creditsLimit: state.creditsLimit,
+        priceMonthly: state.tier === 'free' ? 0 : state.tier === 'creator' ? 19 : 49,
+        status: 'active' as const,
+        expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000,
+        autoRenew: true,
+      },
+      transactions: state.transactions || [],
+      invoices: state.invoices || [],
+      selectedModel: state.selectedModel,
+    }),
+    [
+      state.tier,
+      state.creditsRemaining,
+      state.creditsLimit,
+      state.selectedModel,
+      state.transactions,
+      state.invoices,
+    ]
+  );
 
-  const saasDisplayState = useMemo(() => ({
-    subscription: {
-      tier: state.tier,
-      planName: state.tier === 'free' ? 'Free Starter' : state.tier === 'creator' ? 'Premium Creator' : 'Pro Studio',
-      creditsRemaining: state.creditsRemaining,
-      creditsLimit: state.creditsLimit,
-      priceMonthly: state.tier === 'free' ? 0 : state.tier === 'creator' ? 19 : 49,
-      status: 'active' as const,
-      expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000,
-      autoRenew: true,
-    },
-    transactions: state.transactions || [],
-    invoices: state.invoices || [],
-    selectedModel: state.selectedModel,
-  }), [state.tier, state.creditsRemaining, state.creditsLimit, state.selectedModel, state.transactions, state.invoices]);
+  const activeWorkspaceName = profile?.workspaceName || 'Creator';
+  const activeEmail = profile?.email || '';
 
-  const activeWorkspaceName = session?.workspaceName || 'Demo Creator';
-  const activeEmail = session?.email || 'creator@galx.ai';
-
-  const { shareToFeed } = useCommunityFeed(
+  const { shareToFeed } = useCommunityFeedActions(
     activeWorkspaceName,
     saasDisplayState.subscription.planName,
     () => {
-      alert("✨ Avatar design shared successfully to the Community Explore Feed!");
+      alert('✨ Avatar design shared successfully to the Community Explore Feed!');
     },
     (errorMsg) => {
       alert(`⚠️ ${errorMsg}`);
@@ -109,23 +119,47 @@ export function AvatarApp({
   }, [initialRoute, initialDashboardTab, initialOnboardingTargetTab]);
 
   useEffect(() => {
-    const hydrate = async () => {
-      try {
-        const stored =
-          localStorage.getItem('galx_workspace_session') ||
-          localStorage.getItem('nanobanana_workspace_session');
-        if (stored) {
-          const parsed = JSON.parse(stored);
-          if (parsed && parsed.workspaceName) {
-            setSession(parsed);
-          }
-        }
-      } catch (e) {
-        console.warn('Failed to retrieve workspace session', e);
+    if (!authReady || !profile || !isAuthenticated) return;
+    void actions.syncFromFirestore();
+  }, [authReady, profile, isAuthenticated, actions]);
+
+  useEffect(() => {
+    if (!authReady) return;
+
+    if (route === 'dashboard') {
+      if (!isAuthenticated) {
+        setRoute('landing');
+        router.push('/');
+        return;
       }
-    };
-    hydrate();
-  }, []);
+      if (requiresOnboarding) {
+        setRoute('onboarding');
+        router.push(`/onboarding?plan=${initialOnboardingTier}&target=${onboardingTargetTab}`);
+      }
+    }
+  }, [
+    authReady,
+    route,
+    isAuthenticated,
+    requiresOnboarding,
+    router,
+    initialOnboardingTier,
+    onboardingTargetTab,
+  ]);
+
+  useEffect(() => {
+    if (!authReady || route !== 'dashboard') return;
+    if (!user) {
+      setRoute('landing');
+      router.push('/');
+    }
+  }, [authReady, route, user, router]);
+
+  useEffect(() => {
+    if (!authReady || route !== 'onboarding' || !profile) return;
+    setRoute('dashboard');
+    router.push(dashboardPath(onboardingTargetTab));
+  }, [authReady, route, profile, router, onboardingTargetTab]);
 
   useEffect(() => {
     if (state.selectedAvatarId && state.selectedAvatarId !== prevAvatarIdRef.current) {
@@ -138,23 +172,26 @@ export function AvatarApp({
     prevAvatarIdRef.current = state.selectedAvatarId;
   }, [state.selectedAvatarId, dashboardTab, router]);
 
-  const handleStartOnboarding = (selectedTier: SubscriptionTier, targetTab: OnboardingTargetTab = 'overview') => {
-    setSession((prev) => (prev ? { ...prev, tier: selectedTier } : null));
+  const handleStartOnboarding = (
+    selectedTier: SubscriptionTier,
+    targetTab: OnboardingTargetTab = 'overview'
+  ) => {
     setOnboardingTargetTab(targetTab);
     setRoute('onboarding');
     router.push(`/onboarding?plan=${selectedTier}&target=${targetTab}`);
   };
 
-  const handleOnboardingComplete = (data: {
+  const handleOnboardingComplete = async (_data?: {
     workspaceName: string;
     email: string;
     tier: SubscriptionTier;
     stylePreset: string;
     cardDetails?: { number: string; holder: string };
   }) => {
-    localStorage.setItem('galx_workspace_session', JSON.stringify(data));
-    setSession(data);
-    actions.changePlan(data.tier);
+    if (user) {
+      await loadWorkspaceProfile(user).catch(() => null);
+    }
+    await actions.syncFromFirestore();
     actions.setModel(state.selectedModel);
     setRoute('dashboard');
     setDashboardTab(onboardingTargetTab);
@@ -162,9 +199,7 @@ export function AvatarApp({
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('galx_workspace_session');
-    localStorage.removeItem('nanobanana_workspace_session');
-    setSession(null);
+    signOut(auth).catch((e) => console.warn('Failed to sign out from Firebase Auth:', e));
     setRoute('landing');
     setDashboardTab('overview');
     setIsMobileMenuOpen(false);
@@ -176,15 +211,6 @@ export function AvatarApp({
     setDashboardTab('forge');
     router.push(dashboardPath('forge'));
     actions.generate(promptText);
-  };
-
-  const handleDemoAccess = () => {
-    handleOnboardingComplete({
-      workspaceName: 'Demo Creator',
-      email: 'creator@galx.ai',
-      tier: 'free' as SubscriptionTier,
-      stylePreset: 'neon',
-    });
   };
 
   const handleTabChange = (tabId: DashboardTab) => {
@@ -205,7 +231,7 @@ export function AvatarApp({
     return (
       <LandingPage
         onStartOnboarding={handleStartOnboarding}
-        onQuickAccess={handleDemoAccess}
+        onQuickAccess={() => handleStartOnboarding('free', 'overview')}
         currentCredits={state.creditsRemaining}
         currentTier={saasDisplayState.subscription.planName}
       />
@@ -213,13 +239,21 @@ export function AvatarApp({
   }
 
   if (route === 'onboarding') {
+    if (authReady && profile) {
+      return null;
+    }
+
     return (
       <OnboardingFlow
-        initialTier={session?.tier || initialOnboardingTier}
+        initialTier={initialOnboardingTier}
         onComplete={handleOnboardingComplete}
         onCancel={handleGoHome}
       />
     );
+  }
+
+  if (!authReady || !user || !profile) {
+    return null;
   }
 
   return (

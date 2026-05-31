@@ -1,7 +1,7 @@
 /**
  * [LAYER: INFRASTRUCTURE]
  */
-// [INFRASTRUCTURE LAYER] Adapter — wraps IndexedDB storage, depends on IStorageService contract
+// [INFRASTRUCTURE LAYER] Adapter — wraps Firestore-backed storage, depends on IStorageService contract
 
 import { Avatar } from '../domain/models/Avatar';
 import { IStorageService } from './contracts/IStorageService';

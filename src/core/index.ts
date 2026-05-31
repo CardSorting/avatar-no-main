@@ -8,4 +8,3 @@ export type { AvatarStudioState, LoadingState, BatchProgress } from './AvatarStu
 export { EvolutionEngine } from './EvolutionEngine';
 export { CommunityFeedCoordinator } from './CommunityFeedCoordinator';
 export type { CommunityPost } from './CommunityFeedCoordinator';
-export { SaasOrchestrator } from './SaasOrchestrator';

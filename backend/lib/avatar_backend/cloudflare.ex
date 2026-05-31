@@ -56,22 +56,14 @@ defmodule AvatarBackend.Cloudflare do
   end
 
   defp request_cloudflare(account_id, api_token, model, input, attempt \\ 1) do
-    url =
-      "https://api.cloudflare.com/client/v4/accounts/#{account_id}/ai/run"
-      |> String.to_charlist()
+    url = "https://api.cloudflare.com/client/v4/accounts/#{account_id}/ai/run"
 
     body =
       %{"model" => model, "input" => input}
       |> :json.encode()
       |> IO.iodata_to_binary()
 
-    headers = [
-      {~c"authorization", ~c"Bearer " ++ String.to_charlist(api_token)}
-    ]
-
-    request = {:post, {url, headers, ~c"application/json", body}, [], [body_format: :binary]}
-
-    case :httpc.request(request) do
+    case AvatarBackend.HttpClient.request(:post, url, [{"authorization", "Bearer #{api_token}"}], body) do
       {:ok, {{_, status, _}, _headers, response_body}} when status in 200..299 ->
         decode_cloudflare_response(response_body)
 

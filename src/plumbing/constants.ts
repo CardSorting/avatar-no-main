@@ -10,5 +10,3 @@ export const DEFAULT_AVATAR_PROMPT =
 export const DB_NAME = 'NanoBananaDB';
 export const STORE_NAME = 'avatars';
 export const DB_VERSION = 1;
-
-export const SAAS_STORAGE_KEY = 'nanobanana_saas_data';

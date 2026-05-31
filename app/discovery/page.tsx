@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { Footer } from '../../components/Footer';
 import { avatarStorage, CommunityPost } from '../../services/storageService';
+import { auth } from '../../src/infrastructure/firebase';
 
 const DISCOVERY_BATCH_SIZE = 6;
 
@@ -103,49 +104,71 @@ export default function DiscoveryPage() {
     }
   }, [hasMoreResults, filtered.length]);
 
+  const requireSignedIn = (): boolean => {
+    const user = auth.currentUser;
+    if (!user || user.isAnonymous) {
+      router.push('/onboarding?plan=free');
+      return false;
+    }
+    return true;
+  };
+
   const toggleLike = async (id: string) => {
-    const updated = posts.map(post => {
-      if (post.id === id) {
-        const toggled = !post.hasLiked;
-        const updatedPost = {
-          ...post,
-          hasLiked: toggled,
-          likesCount: toggled ? post.likesCount + 1 : post.likesCount - 1
-        };
-        avatarStorage.saveCommunityPost(updatedPost);
-        return updatedPost;
-      }
-      return post;
-    });
-    setPosts(updated);
+    if (!requireSignedIn()) return;
+
+    const user = auth.currentUser!;
+    const post = posts.find((item) => item.id === id);
+    if (!post) return;
+
+    const toggled = !post.hasLiked;
+    const previous = posts;
+
+    setPosts(
+      posts.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              hasLiked: toggled,
+              likesCount: toggled ? item.likesCount + 1 : item.likesCount - 1,
+            }
+          : item
+      )
+    );
+
+    try {
+      await avatarStorage.likeCommunityPost(id, user.uid, toggled);
+    } catch (error) {
+      console.error('Failed to like community post:', error);
+      setPosts(previous);
+    }
   };
 
   const toggleSave = async (id: string) => {
-    const updated = posts.map(post => {
-      if (post.id === id) {
-        const toggled = !post.hasSaved;
-        const updatedPost = {
-          ...post,
-          hasSaved: toggled
-        };
-        avatarStorage.saveCommunityPost(updatedPost);
-        
-        if (toggled) {
-          const savedAvatar = {
-            id: `saved-avatar-${post.id}-${Date.now()}`,
-            imageData: post.imageUrl,
-            prompt: post.prompt,
-            createdAt: Date.now(),
-            category: 'Saved Gallery'
-          };
-          avatarStorage.saveAvatar(savedAvatar);
-        }
-        
-        return updatedPost;
-      }
-      return post;
-    });
-    setPosts(updated);
+    if (!requireSignedIn()) return;
+
+    const post = posts.find((item) => item.id === id);
+    if (!post) return;
+
+    const toggled = !post.hasSaved;
+
+    setPosts(
+      posts.map((item) => (item.id === id ? { ...item, hasSaved: toggled } : item))
+    );
+
+    if (!toggled) return;
+
+    try {
+      await avatarStorage.saveAvatar({
+        id: `saved-avatar-${post.id}-${Date.now()}`,
+        imageData: post.imageUrl,
+        prompt: post.prompt,
+        createdAt: Date.now(),
+        category: 'Saved Gallery',
+      });
+    } catch (error) {
+      console.error('Failed to save avatar from discovery feed:', error);
+      setPosts(posts);
+    }
   };
 
   const handleRemix = (prompt: string) => {
@@ -160,31 +183,35 @@ export default function DiscoveryPage() {
 
   const handleCommentSubmit = async (postId: string, e: React.FormEvent) => {
     e.preventDefault();
+    if (!requireSignedIn()) return;
+
     const commentText = newCommentText[postId]?.trim();
     if (!commentText) return;
 
-    const updated = posts.map(post => {
-      if (post.id === postId) {
-        const updatedPost = {
-          ...post,
-          comments: [
-            ...post.comments,
-            {
-              id: `c-user-${Date.now()}-${Math.random()}`,
-              author: '@you',
-              text: commentText,
-              timestamp: Date.now()
-            }
-          ]
-        };
-        avatarStorage.saveCommunityPost(updatedPost);
-        return updatedPost;
-      }
-      return post;
-    });
+    const newComment = {
+      id: `c-user-${Date.now()}-${Math.random()}`,
+      author: '@you',
+      text: commentText,
+      timestamp: Date.now(),
+    };
 
-    setPosts(updated);
-    setNewCommentText(prev => ({ ...prev, [postId]: '' }));
+    const previous = posts;
+
+    setPosts(
+      posts.map((post) =>
+        post.id === postId
+          ? { ...post, comments: [...post.comments, newComment] }
+          : post
+      )
+    );
+
+    try {
+      await avatarStorage.addCommunityComment(postId, newComment);
+      setNewCommentText((prev) => ({ ...prev, [postId]: '' }));
+    } catch (error) {
+      console.error('Failed to add community comment:', error);
+      setPosts(previous);
+    }
   };
   const getRelativeTime = (timestamp: number) => {
     const diff = Date.now() - timestamp;

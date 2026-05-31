@@ -1,0 +1,215 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function validString(value, maxLength) {
+      return value is string && value.size() > 0 && value.size() <= maxLength;
+    }
+
+    function validOptionalString(value, maxLength) {
+      return value == null || (value is string && value.size() <= maxLength);
+    }
+
+    function validTimestampNumber(value) {
+      return value is int && value > 0 && value <= request.time.toMillis() + 300000;
+    }
+
+    function validFreeSubscription(sub) {
+      return sub is map
+        && sub.keys().hasOnly([
+          'tier', 'planName', 'creditsRemaining', 'creditsLimit',
+          'priceMonthly', 'status', 'expiresAt', 'autoRenew'
+        ])
+        && sub.tier == 'free'
+        && sub.planName == 'Free Starter'
+        && sub.creditsRemaining is int
+        && sub.creditsRemaining >= 0
+        && sub.creditsRemaining <= 50
+        && sub.creditsLimit == 50
+        && sub.priceMonthly == 0
+        && sub.status in ['active', 'canceled', 'past_due']
+        && sub.expiresAt is int
+        && sub.autoRenew is bool;
+    }
+
+    function validProfileCreate(userId) {
+      return request.resource.data.keys().hasOnly([
+          'uid', 'workspaceName', 'email', 'purpose',
+          'stylePreset', 'subscription', 'createdAt'
+        ])
+        && request.resource.data.uid == userId
+        && validString(request.resource.data.workspaceName, 80)
+        && validString(request.resource.data.email, 254)
+        && (
+          !('email' in request.auth.token)
+          || request.resource.data.email == request.auth.token.email
+        )
+        && (!('purpose' in request.resource.data) || validOptionalString(request.resource.data.purpose, 120))
+        && (!('stylePreset' in request.resource.data) || validOptionalString(request.resource.data.stylePreset, 60))
+        && validFreeSubscription(request.resource.data.subscription)
+        && validTimestampNumber(request.resource.data.createdAt);
+    }
+
+    function validProfileUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return changed.hasOnly([
+          'workspaceName', 'email', 'purpose', 'stylePreset', 'subscription'
+        ])
+        && (!changed.hasAny(['workspaceName']) || validString(request.resource.data.workspaceName, 80))
+        && (!changed.hasAny(['email']) || validString(request.resource.data.email, 254))
+        && (!changed.hasAny(['purpose']) || validOptionalString(request.resource.data.purpose, 120))
+        && (!changed.hasAny(['stylePreset']) || validOptionalString(request.resource.data.stylePreset, 60))
+        && (!changed.hasAny(['subscription']) || validSubscriptionDecrease());
+    }
+
+    function validClientMetadataUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return changed.hasOnly(['transactions', 'invoices', 'selectedModel'])
+        && (!changed.hasAny(['transactions']) || (
+          request.resource.data.transactions is list
+          && request.resource.data.transactions.size() <= 500
+        ))
+        && (!changed.hasAny(['invoices']) || (
+          request.resource.data.invoices is list
+          && request.resource.data.invoices.size() <= 200
+        ))
+        && (!changed.hasAny(['selectedModel']) || (
+          request.resource.data.selectedModel is string
+          && request.resource.data.selectedModel.size() > 0
+          && request.resource.data.selectedModel.size() <= 80
+        ));
+    }
+
+    function validSubscriptionDecrease() {
+      return ('subscription' in resource.data)
+        && ('subscription' in request.resource.data)
+        && request.resource.data.subscription.diff(resource.data.subscription).affectedKeys().hasOnly(['creditsRemaining'])
+        && request.resource.data.subscription.creditsRemaining is int
+        && request.resource.data.subscription.creditsRemaining >= 0
+        && request.resource.data.subscription.creditsRemaining <= resource.data.subscription.creditsRemaining
+        && request.resource.data.subscription.tier == resource.data.subscription.tier
+        && request.resource.data.subscription.creditsLimit == resource.data.subscription.creditsLimit
+        && request.resource.data.subscription.planName == resource.data.subscription.planName
+        && request.resource.data.subscription.priceMonthly == resource.data.subscription.priceMonthly
+        && request.resource.data.subscription.status == resource.data.subscription.status;
+    }
+
+    function validAvatar(avatarId) {
+      return request.resource.data.keys().hasOnly([
+          'id', 'imageData', 'prompt', 'createdAt', 'parentId', 'category'
+        ])
+        && request.resource.data.id == avatarId
+        && validString(request.resource.data.imageData, 12000000)
+        && validString(request.resource.data.prompt, 4000)
+        && validTimestampNumber(request.resource.data.createdAt)
+        && (!('parentId' in request.resource.data) || validOptionalString(request.resource.data.parentId, 160))
+        && (!('category' in request.resource.data) || validOptionalString(request.resource.data.category, 80));
+    }
+
+    function validComment(comment) {
+      return comment is map
+        && comment.keys().hasOnly(['id', 'author', 'text', 'timestamp'])
+        && validString(comment.id, 160)
+        && validString(comment.author, 80)
+        && validString(comment.text, 500)
+        && validTimestampNumber(comment.timestamp);
+    }
+
+    function validCommentList(comments) {
+      return comments is list
+        && comments.size() <= 200;
+    }
+
+    function validCommunityPostCreate(postId) {
+      return request.resource.data.keys().hasOnly([
+          'id', 'creatorId', 'title', 'creatorName', 'creatorAvatar',
+          'creatorTier', 'imageUrl', 'prompt', 'likesCount', 'hasLiked',
+          'comments', 'tags', 'collection', 'createdAt', 'isUserPost',
+          'hasSaved', 'likedBy'
+        ])
+        && request.resource.data.id == postId
+        && request.resource.data.creatorId == request.auth.uid
+        && validString(request.resource.data.title, 120)
+        && validString(request.resource.data.creatorName, 80)
+        && validOptionalString(request.resource.data.creatorAvatar, 2048)
+        && validString(request.resource.data.creatorTier, 80)
+        && validString(request.resource.data.imageUrl, 12000000)
+        && validString(request.resource.data.prompt, 4000)
+        && request.resource.data.likesCount is int
+        && request.resource.data.likesCount >= 0
+        && request.resource.data.likesCount <= 1000000
+        && request.resource.data.hasLiked is bool
+        && request.resource.data.comments is list
+        && request.resource.data.comments.size() == 0
+        && request.resource.data.tags is list
+        && request.resource.data.tags.size() <= 12
+        && validString(request.resource.data.collection, 80)
+        && validTimestampNumber(request.resource.data.createdAt)
+        && request.resource.data.likedBy is list
+        && request.resource.data.likedBy.hasOnly([request.auth.uid]);
+    }
+
+    function validLikeUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return changed.hasOnly(['likesCount', 'likedBy'])
+        && request.resource.data.likesCount is int
+        && request.resource.data.likesCount >= 0
+        && request.resource.data.likesCount <= 1000000
+        && request.resource.data.likedBy is list
+        && resource.data.likedBy is list
+        && request.resource.data.likedBy.size() <= 1000000
+        && (
+          (
+            request.resource.data.likesCount == resource.data.likesCount + 1
+            && request.auth.uid in request.resource.data.likedBy
+            && !(request.auth.uid in resource.data.likedBy)
+            && request.resource.data.likedBy.size() == resource.data.likedBy.size() + 1
+          ) ||
+          (
+            request.resource.data.likesCount == resource.data.likesCount - 1
+            && !(request.auth.uid in request.resource.data.likedBy)
+            && request.auth.uid in resource.data.likedBy
+            && request.resource.data.likedBy.size() == resource.data.likedBy.size() - 1
+          )
+        );
+    }
+
+    function validCommentUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return changed.hasOnly(['comments'])
+        && validCommentList(request.resource.data.comments)
+        && resource.data.comments is list
+        && request.resource.data.comments.size() == resource.data.comments.size() + 1
+        && validComment(request.resource.data.comments[request.resource.data.comments.size() - 1]);
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && validProfileCreate(userId);
+      allow update: if isOwner(userId) && (validProfileUpdate() || validClientMetadataUpdate());
+      allow delete: if false;
+
+      match /avatars/{avatarId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validAvatar(avatarId);
+      }
+    }
+
+    match /community_posts/{postId} {
+      allow read: if true;
+      allow create: if isSignedIn() && validCommunityPostCreate(postId);
+      allow update: if isSignedIn() && (validLikeUpdate() || validCommentUpdate());
+      allow delete: if isSignedIn() && (
+        resource.data.creatorId == request.auth.uid ||
+        request.auth.token.admin == true
+      );
+    }
+  }
+}

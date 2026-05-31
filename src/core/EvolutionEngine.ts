@@ -40,7 +40,7 @@ export class EvolutionEngine {
     if (!this.can(refineEvent)) return null;
 
     try {
-      const imageData = await this.aiService.editAvatar(
+      const result = await this.aiService.editAvatar(
         avatar.imageData,
         refinementPrompt,
         model
@@ -48,7 +48,7 @@ export class EvolutionEngine {
 
       const evolvedAvatar = createAvatar({
         id: crypto.randomUUID(),
-        imageData,
+        imageData: result.imageUrl,
         prompt: refinementPrompt,
         parentId: avatar.id,
       });
@@ -68,7 +68,7 @@ export class EvolutionEngine {
 
     try {
       const finalPrompt = 'Polish and finalize the image with cinematic quality';
-      const imageData = await this.aiService.editAvatar(
+      const result = await this.aiService.editAvatar(
         avatar.imageData,
         finalPrompt,
         model
@@ -76,7 +76,7 @@ export class EvolutionEngine {
 
       const finalizedAvatar = createAvatar({
         id: crypto.randomUUID(),
-        imageData,
+        imageData: result.imageUrl,
         prompt: finalPrompt,
         parentId: avatar.id,
         category: 'Favorites',

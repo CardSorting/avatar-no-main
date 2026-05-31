@@ -5,14 +5,8 @@
 
 import { Avatar, createAvatar, isAvatar } from '../domain/models/Avatar';
 import { QueueItem } from '../domain/models/Trait';
-import {
-  SubscriptionTier,
-  CreditTxLog,
-  getPlanConfig,
-  createCreditTx,
-  createInvoice,
-  InvoiceItem,
-} from '../domain/models/UserProfile';
+import { getPlanConfig, SubscriptionTier, CreditTxLog, createCreditTx, InvoiceItem } from '../domain/models/UserProfile';
+import { createPlanCheckoutSession, createTopUpCheckoutSession } from '../infrastructure/billingApi';
 import {
   EvolutionStage,
   EvolutionState,
@@ -22,6 +16,10 @@ import {
 import { validateAvatar } from '../domain/rules/AvatarValidation';
 import { IAiService } from '../infrastructure/contracts/IAiService';
 import { IStorageService } from '../infrastructure/contracts/IStorageService';
+import { auth, db } from '../infrastructure/firebase';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { hasCompletedOnboarding } from '../infrastructure/userProfile';
+
 
 export type LoadingState = 'idle' | 'generating' | 'editing' | 'batching' | 'error';
 
@@ -54,8 +52,8 @@ export function createInitialState(): AvatarStudioState {
     error: null,
     queue: [],
     batchProgress: null,
-    creditsRemaining: 30,
-    creditsLimit: 50,
+    creditsRemaining: 0,
+    creditsLimit: 0,
     tier: 'free',
     selectedModel: 'google/nano-banana-2',
     evolution: createEvolutionState(EvolutionStage.CONCEPT),
@@ -109,147 +107,122 @@ export class AvatarStudioOrchestrator {
 
   // --- SaaS Storage & Upgrade Methods ---
 
-  saveSaaSToStorage(): void {
+  async saveSaaSToStorage(): Promise<void> {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    const persistedData = {
+      transactions: this._state.transactions.slice(0, 500),
+      invoices: this._state.invoices.slice(0, 200),
+      selectedModel: this._state.selectedModel,
+    };
+
     try {
-      const saasData = {
-        subscription: {
-          tier: this._state.tier,
-          planName: getPlanConfig(this._state.tier).planName,
-          creditsRemaining: this._state.creditsRemaining,
-          creditsLimit: this._state.creditsLimit,
-          priceMonthly: getPlanConfig(this._state.tier).priceMonthly,
-          status: 'active',
-          expiresAt: Date.now() + 30 * 24 * 60 * 60 * 1000,
-          autoRenew: true
-        },
-        transactions: this._state.transactions,
-        invoices: this._state.invoices,
-        selectedModel: this._state.selectedModel
-      };
-      localStorage.setItem('nanobanana_saas_data', JSON.stringify(saasData));
+      await setDoc(doc(db, 'users', user.uid), persistedData, { merge: true });
     } catch (e) {
-      console.warn('Failed to save SaaS state to localStorage:', e);
+      console.warn('Failed to save SaaS state to Firestore:', e);
     }
   }
 
-  hydrateSaaS(): void {
+  async hydrateSaaS(): Promise<void> {
+    const user = auth.currentUser;
+    if (!user) {
+      this.setState({
+        creditsRemaining: 0,
+        creditsLimit: 0,
+        tier: 'free',
+        transactions: [],
+        invoices: [],
+      });
+      return;
+    }
+
     try {
-      const cached = localStorage.getItem('nanobanana_saas_data');
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (parsed && parsed.subscription && Array.isArray(parsed.transactions)) {
+      const userDoc = await getDoc(doc(db, 'users', user.uid));
+      if (userDoc.exists()) {
+        const parsed = userDoc.data();
+        if (parsed?.subscription) {
           const sub = parsed.subscription;
           this.setState({
             tier: sub.tier || 'free',
-            creditsRemaining: typeof sub.creditsRemaining === 'number' ? sub.creditsRemaining : 30,
+            creditsRemaining: typeof sub.creditsRemaining === 'number' ? sub.creditsRemaining : 0,
             creditsLimit: typeof sub.creditsLimit === 'number' ? sub.creditsLimit : 50,
-            transactions: parsed.transactions || [],
-            invoices: parsed.invoices || [],
-            selectedModel: parsed.selectedModel || 'google/nano-banana-2'
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+            invoices: Array.isArray(parsed.invoices) ? parsed.invoices : [],
+            selectedModel: parsed.selectedModel || 'google/nano-banana-2',
           });
           return;
         }
       }
 
-      const workspaceSession = localStorage.getItem('galx_workspace_session');
-      if (workspaceSession) {
-        const parsed = JSON.parse(workspaceSession);
-        if (parsed && parsed.tier) {
-          const config = getPlanConfig(parsed.tier);
-          this.setState({
-            tier: parsed.tier,
-            creditsLimit: config.creditsLimit,
-            creditsRemaining: config.creditsLimit,
-            transactions: [
-              {
-                id: 'tx-init-welcome',
-                timestamp: Date.now(),
-                type: 'upgrade',
-                creditsDeducted: -config.creditsLimit,
-                details: `Welcome Bonus: ${config.planName} Credits package`,
-                status: 'success'
-              }
-            ],
-            invoices: [
-              {
-                id: 'inv-init-signup',
-                date: Date.now(),
-                amount: config.priceMonthly,
-                status: 'paid',
-                planName: `${config.planName} Trial Setup`
-              }
-            ]
-          });
-          this.saveSaaSToStorage();
-        }
-      }
+      this.setState({
+        creditsRemaining: 0,
+        creditsLimit: 0,
+        tier: 'free',
+        transactions: [],
+        invoices: [],
+      });
     } catch (e) {
-      console.warn('Failed to hydrate SaaS data from storage:', e);
+      console.warn('Failed to hydrate SaaS data from Firestore:', e);
     }
   }
 
-  changePlan(tier: SubscriptionTier): void {
-    const config = getPlanConfig(tier);
-    const oldLimit = this._state.creditsLimit;
-    const newLimit = config.creditsLimit;
-    const price = config.priceMonthly;
-
-    const txId = `tx-up-${Math.random().toString(36).slice(2, 9)}`;
-    const tx = createCreditTx({
-      id: txId,
-      type: 'upgrade',
-      creditsDeducted: -(newLimit - oldLimit),
-      details: `Upgraded to ${config.planName} Package`,
-    });
-
-    const invId = `inv-${Math.random().toString(36).slice(2, 9)}`;
-    const invoice = createInvoice({
-      id: invId,
-      amount: price,
-      planName: `${config.planName} Subscription (Monthly Recurrent)`,
-    });
-
-    this.setState({
-      tier,
-      creditsLimit: newLimit,
-      creditsRemaining: newLimit,
-      transactions: [tx, ...this._state.transactions],
-      invoices: [invoice, ...this._state.invoices],
-    });
-
-    this.saveSaaSToStorage();
+  async syncFromFirestore(): Promise<void> {
+    await this.hydrateSaaS();
   }
 
-  topUpCredits(amount: number, costDollars: number): void {
-    const txId = `tx-topup-${Math.random().toString(36).slice(2, 9)}`;
-    const tx = createCreditTx({
-      id: txId,
-      type: 'purchase',
-      creditsDeducted: -amount,
-      details: `Purchased Credit Boost (+${amount} Credits pack)`,
-    });
+  async changePlan(tier: SubscriptionTier): Promise<void> {
+    if (!auth.currentUser) {
+      this.setState({
+        loadingState: 'error',
+        error: 'Sign in to manage your subscription.',
+      });
+      return;
+    }
 
-    const invId = `inv-${Math.random().toString(36).slice(2, 9)}`;
-    const invoice = createInvoice({
-      id: invId,
-      amount: costDollars,
-      planName: `Credit Micro-boost Pack (+${amount} Token Balance)`,
-    });
+    if (tier === this._state.tier) {
+      return;
+    }
 
-    this.setState({
-      creditsRemaining: Math.min(this._state.creditsLimit * 2, this._state.creditsRemaining + amount),
-      transactions: [tx, ...this._state.transactions],
-      invoices: [invoice, ...this._state.invoices],
-    });
+    try {
+      this.setState({ loadingState: 'idle', error: null });
+      const checkoutUrl = await createPlanCheckoutSession(tier);
+      window.location.href = checkoutUrl;
+    } catch (error) {
+      this.setState({
+        loadingState: 'error',
+        error: error instanceof Error ? error.message : 'Unable to start plan checkout.',
+      });
+    }
+  }
 
-    this.saveSaaSToStorage();
+  async topUpCredits(amount: number, costDollars: number): Promise<void> {
+    if (!auth.currentUser) {
+      this.setState({
+        loadingState: 'error',
+        error: 'Sign in to purchase credits.',
+      });
+      return;
+    }
+
+    if (amount <= 0) {
+      return;
+    }
+
+    try {
+      this.setState({ loadingState: 'idle', error: null });
+      const amountCents = Math.max(100, Math.round(costDollars * 100));
+      const checkoutUrl = await createTopUpCheckoutSession(amount, amountCents);
+      window.location.href = checkoutUrl;
+    } catch (error) {
+      this.setState({
+        loadingState: 'error',
+        error: error instanceof Error ? error.message : 'Unable to start credit checkout.',
+      });
+    }
   }
 
   resetToDefaults(): void {
-    try {
-      localStorage.removeItem('nanobanana_saas_data');
-      localStorage.removeItem('galx_workspace_session');
-    } catch {}
     window.location.reload();
   }
 
@@ -257,10 +230,45 @@ export class AvatarStudioOrchestrator {
     return type === 'edit' ? 2 : this._state.selectedModel === 'google/nano-banana-2-hd' ? 20 : 10;
   }
 
+  private async persistAvatar(avatar: Avatar): Promise<void> {
+    const validation = validateAvatar(avatar);
+    if (!validation.valid) {
+      throw new Error(validation.errors.join(' '));
+    }
+    await this.storageService.saveAvatar(avatar);
+  }
+
   // --- Avatar Operations ---
+
+  private requireSignedIn(): boolean {
+    if (!auth.currentUser) {
+      this.setState({
+        loadingState: 'error',
+        error: 'Sign in and complete onboarding before generating avatars.',
+      });
+      return false;
+    }
+    return true;
+  }
+
+  private async requireOnboarded(): Promise<boolean> {
+    if (!this.requireSignedIn()) return false;
+
+    const onboarded = await hasCompletedOnboarding(auth.currentUser!);
+    if (!onboarded) {
+      this.setState({
+        loadingState: 'error',
+        error: 'Complete onboarding before generating avatars.',
+      });
+      return false;
+    }
+
+    return true;
+  }
 
   async generate(prompt: string, referenceImage?: string): Promise<void> {
     if (!prompt.trim()) return;
+    if (!(await this.requireOnboarded())) return;
 
     const { tier, selectedModel: model, creditsRemaining, avatars } = this._state;
 
@@ -296,20 +304,20 @@ export class AvatarStudioOrchestrator {
     this.setState({ loadingState: 'generating', error: null });
 
     try {
-      const imageData = await this.aiService.generateAvatar(prompt, referenceImage, model);
+      const result = await this.aiService.generateAvatar(prompt, referenceImage, model);
       const newAvatar = createAvatar({
         id: crypto.randomUUID(),
-        imageData,
+        imageData: result.imageUrl,
         prompt,
       });
 
-      await this.storageService.saveAvatar(newAvatar);
+      await this.persistAvatar(newAvatar);
       
       const txId = `tx-gen-${Math.random().toString(36).slice(2, 9)}`;
       const tx = createCreditTx({
         id: txId,
         type: 'generation',
-        creditsDeducted: creditCost,
+        creditsDeducted: result.creditCost || creditCost,
         details: `Generated: "${prompt.slice(0, 36)}..." using ${model}`,
       });
 
@@ -317,7 +325,7 @@ export class AvatarStudioOrchestrator {
         loadingState: 'idle',
         avatars: [newAvatar, ...this._state.avatars],
         selectedAvatarId: newAvatar.id,
-        creditsRemaining: Math.max(0, this._state.creditsRemaining - creditCost),
+        creditsRemaining: result.creditsRemaining,
         transactions: [tx, ...this._state.transactions],
       });
       this.saveSaaSToStorage();
@@ -332,6 +340,7 @@ export class AvatarStudioOrchestrator {
   async edit(instruction: string): Promise<void> {
     const { selectedAvatar } = this;
     if (!selectedAvatar || !instruction.trim()) return;
+    if (!(await this.requireOnboarded())) return;
 
     const { creditsRemaining, avatars, tier } = this._state;
     const storageLimit = this.storageLimit;
@@ -356,7 +365,7 @@ export class AvatarStudioOrchestrator {
     this.setState({ loadingState: 'editing', error: null });
 
     try {
-      const imageData = await this.aiService.editAvatar(
+      const result = await this.aiService.editAvatar(
         selectedAvatar.imageData,
         instruction,
         this._state.selectedModel
@@ -364,18 +373,18 @@ export class AvatarStudioOrchestrator {
 
       const newAvatar = createAvatar({
         id: crypto.randomUUID(),
-        imageData,
+        imageData: result.imageUrl,
         prompt: instruction,
         parentId: selectedAvatar.id,
       });
 
-      await this.storageService.saveAvatar(newAvatar);
+      await this.persistAvatar(newAvatar);
       
       const txId = `tx-edit-${Math.random().toString(36).slice(2, 9)}`;
       const tx = createCreditTx({
         id: txId,
         type: 'edit',
-        creditsDeducted: editCost,
+        creditsDeducted: result.creditCost || editCost,
         details: `Variation Applied: "${instruction.slice(0, 36)}..."`,
       });
 
@@ -383,7 +392,7 @@ export class AvatarStudioOrchestrator {
         loadingState: 'idle',
         avatars: [newAvatar, ...this._state.avatars],
         selectedAvatarId: newAvatar.id,
-        creditsRemaining: Math.max(0, this._state.creditsRemaining - editCost),
+        creditsRemaining: result.creditsRemaining,
         transactions: [tx, ...this._state.transactions],
       });
       this.saveSaaSToStorage();
@@ -397,6 +406,7 @@ export class AvatarStudioOrchestrator {
 
   async generateBatch(items: { prompt: string; referenceImage?: string }[]): Promise<void> {
     if (!items || items.length === 0) return;
+    if (!(await this.requireOnboarded())) return;
 
     const { tier, selectedModel: model, creditsRemaining, avatars } = this._state;
 
@@ -444,6 +454,8 @@ export class AvatarStudioOrchestrator {
 
     try {
       let successes = 0;
+      let latestCredits = this._state.creditsRemaining;
+
       for (let i = 0; i < items.length; i++) {
         const item = items[i];
         if (!item.prompt) continue;
@@ -454,19 +466,21 @@ export class AvatarStudioOrchestrator {
 
         if (i > 0) await new Promise((r) => setTimeout(r, 6000));
 
-        const imageData = await this.aiService.generateAvatar(
+        const result = await this.aiService.generateAvatar(
           item.prompt,
           item.referenceImage,
           model
         );
 
+        latestCredits = result.creditsRemaining;
+
         const newAvatar = createAvatar({
           id: crypto.randomUUID(),
-          imageData,
+          imageData: result.imageUrl,
           prompt: item.prompt,
         });
 
-        await this.storageService.saveAvatar(newAvatar);
+        await this.persistAvatar(newAvatar);
 
         this.setState({
           avatars: [newAvatar, ...this._state.avatars],
@@ -488,7 +502,7 @@ export class AvatarStudioOrchestrator {
         loadingState: 'idle',
         batchProgress: null,
         queue: [],
-        creditsRemaining: Math.max(0, this._state.creditsRemaining - deductedCost),
+        creditsRemaining: latestCredits,
         transactions: [tx, ...this._state.transactions],
       });
       this.saveSaaSToStorage();
@@ -504,6 +518,7 @@ export class AvatarStudioOrchestrator {
     const { queue } = this._state;
     const selectedAvatar = this.selectedAvatar;
     if (queue.length === 0 || !selectedAvatar) return;
+    if (!(await this.requireOnboarded())) return;
 
     const { tier, selectedModel: model, creditsRemaining, avatars } = this._state;
 
@@ -536,6 +551,8 @@ export class AvatarStudioOrchestrator {
 
     try {
       let successes = 0;
+      let latestCredits = this._state.creditsRemaining;
+
       for (let i = 0; i < queue.length; i++) {
         const item = queue[i];
         this.setState({
@@ -544,20 +561,22 @@ export class AvatarStudioOrchestrator {
 
         if (i > 0) await new Promise((r) => setTimeout(r, 6000));
 
-        const newImageData = await this.aiService.editAvatar(
+        const result = await this.aiService.editAvatar(
           sourceImageData,
           item.prompt,
           model
         );
 
+        latestCredits = result.creditsRemaining;
+
         const newAvatar = createAvatar({
           id: crypto.randomUUID(),
-          imageData: newImageData,
+          imageData: result.imageUrl,
           prompt: item.prompt,
           parentId,
         });
 
-        await this.storageService.saveAvatar(newAvatar);
+        await this.persistAvatar(newAvatar);
 
         this.setState({
           avatars: [newAvatar, ...this._state.avatars],
@@ -579,7 +598,7 @@ export class AvatarStudioOrchestrator {
         loadingState: 'idle',
         batchProgress: null,
         queue: [],
-        creditsRemaining: Math.max(0, this._state.creditsRemaining - finalCost),
+        creditsRemaining: latestCredits,
         transactions: [tx, ...this._state.transactions],
       });
       this.saveSaaSToStorage();
@@ -612,7 +631,7 @@ export class AvatarStudioOrchestrator {
   }
 
   async updateAvatar(updated: Avatar): Promise<void> {
-    await this.storageService.saveAvatar(updated);
+    await this.persistAvatar(updated);
     this.setState({
       avatars: this._state.avatars.map((a) =>
         a.id === updated.id ? updated : a
@@ -661,9 +680,7 @@ export class AvatarStudioOrchestrator {
   }
 
   async hydrate(savedAvatars: Avatar[]): Promise<void> {
-    if (savedAvatars.length > 0) {
-      this.setState({ avatars: savedAvatars });
-    }
+    this.setState({ avatars: savedAvatars });
   }
 
   setCredits(remaining: number, limit: number, tier: SubscriptionTier): void {

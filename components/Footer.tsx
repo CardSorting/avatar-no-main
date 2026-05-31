@@ -153,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <h4 className="galx-footer-col-title">Create & Customize</h4>
                 <ul className="galx-footer-links-list">
                   <li className="galx-footer-link-item">
-                    <Link href="/onboarding">
+                    <Link href="/dashboard/forge">
                       AI Creator Studio
                       <span className="galx-footer-link-sublabel">Create avatars from descriptions</span>
                     </Link>
