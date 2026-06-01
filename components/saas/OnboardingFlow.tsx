@@ -18,6 +18,9 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   updateProfile,
+  GoogleAuthProvider,
+  signInWithPopup,
+  sendPasswordResetEmail,
 } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { createUserProfile, loadWorkspaceProfile } from '../../src/infrastructure/userProfile';
@@ -80,6 +83,10 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   React.useEffect(() => {
     setIsSigningIn(initialIsSigningIn);
   }, [initialIsSigningIn]);
+
+  const [isLostPassword, setIsLostPassword] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
+  const [resetError, setResetError] = useState<string | null>(null);
 
   const [authError, setAuthError] = useState<string | null>(null);
 
@@ -246,6 +253,76 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
     }
   };
 
+  const handleGoogleSignIn = async () => {
+    setStep(4);
+    setAuthError(null);
+    setBootProgress(20);
+    setBootMessage("Initiating Google Sign-In...");
+
+    try {
+      const provider = new GoogleAuthProvider();
+      const userCredential = await signInWithPopup(auth, provider);
+      const user = userCredential.user;
+
+      setBootProgress(60);
+      setBootMessage("Syncing workspace parameters...");
+
+      const userDoc = await getDoc(doc(db, 'users', user.uid));
+      if (userDoc.exists() && userDoc.data()?.subscription) {
+        const profile = await loadWorkspaceProfile(user);
+        if (!profile) {
+          throw new Error('Profile is missing subscription data.');
+        }
+
+        setBootProgress(100);
+        setBootMessage('Authorized! Welcome back to the dashboard...');
+        setTimeout(() => {
+          onComplete(profile);
+        }, 500);
+      } else {
+        const defaultName = user.displayName || user.email?.split('@')[0] || 'Creator';
+        await createUserProfile({
+          uid: user.uid,
+          workspaceName: defaultName,
+          email: user.email || '',
+          stylePreset: 'cyberpunk',
+          subscription: defaultSubscription('free'),
+        });
+
+        const profile = {
+          workspaceName: defaultName,
+          email: user.email || '',
+          tier: 'free' as SubscriptionTier,
+          stylePreset: 'cyberpunk',
+        };
+
+        setBootProgress(100);
+        setBootMessage("Authorized! Welcome back to the dashboard...");
+        setTimeout(() => {
+          onComplete(profile);
+        }, 500);
+      }
+    } catch (err: any) {
+      console.error("Firebase Google Sign-in Error:", err);
+      setStep(1);
+      setAuthError(err.message || "Failed to sign in with Google.");
+    }
+  };
+
+  const handleForgotPasswordSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setResetSent(false);
+    setResetError(null);
+    try {
+      await sendPasswordResetEmail(auth, email);
+      setResetSent(true);
+    } catch (err: any) {
+      console.error("Firebase Password Reset Error:", err);
+      setResetError(err.message || "Failed to send reset link. Please check the email address.");
+    }
+  };
+
   const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let raw = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
     let matches = raw.match(/\d{4,16}/g);
@@ -298,7 +375,67 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
         {/* STEP 1: profile setups */}
         {step === 1 && (
           <div className="space-y-6 animate-scale-in">
-            {isSigningIn ? (
+            {isLostPassword ? (
+              // LOST PASSWORD LAYOUT
+              <>
+                <div className="space-y-2">
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Reset Your Password</h2>
+                  <p className="text-xs text-slate-400 leading-normal">
+                    Enter your account email below. We'll send you a secure link to reset your studio password.
+                  </p>
+                </div>
+
+                <form onSubmit={handleForgotPasswordSubmit} className="space-y-4 pt-2">
+                  {resetError && (
+                    <div className="bg-red-950/40 border border-red-500/30 text-red-200 px-4 py-2.5 rounded-xl text-xs font-mono text-left">
+                      ⚠️ {resetError}
+                    </div>
+                  )}
+
+                  {resetSent && (
+                    <div className="bg-emerald-950/40 border border-[#00e59b]/30 text-[#00e59b] px-4 py-2.5 rounded-xl text-xs font-mono text-left">
+                      ✨ Reset link sent successfully! Check your inbox for instructions.
+                    </div>
+                  )}
+
+                  {/* Email Address label */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Account Email</label>
+                    <div className="relative">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 block text-slate-500"><Mail className="w-4 h-4" /></span>
+                      <input 
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="w-full bg-slate-950 border border-slate-800 rounded-xl py-3 pl-11 pr-4 text-sm font-semibold text-white focus:ring-1 focus:ring-[#00e59b] outline-none transition"
+                        placeholder="will@cruz.design"
+                        required
+                        disabled={resetSent}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Navigation row buttons */}
+                  <div className="flex items-center justify-between pt-6 border-t border-slate-800/80">
+                    <button 
+                      type="button"
+                      onClick={() => { setIsLostPassword(false); setResetSent(false); setResetError(null); }}
+                      className="text-xs font-bold font-mono tracking-wider text-slate-500 hover:text-slate-350 uppercase transition-colors flex items-center gap-1"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" /> Back to Log In
+                    </button>
+                    
+                    <button 
+                      type="submit"
+                      disabled={!email.trim() || resetSent}
+                      className="bg-[#05cc47] hover:bg-[#00e59b] text-slate-950 font-mono text-xs font-bold py-3 px-6 rounded-xl transition duration-200 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1"
+                    >
+                      Send Reset Link <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </form>
+              </>
+            ) : isSigningIn ? (
               // SIGN IN LAYOUT
               <>
                 <div className="space-y-2">
@@ -309,6 +446,26 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 </div>
 
                 <form onSubmit={handleSignInSubmit} className="space-y-4 pt-2">
+                  <button
+                    type="button"
+                    onClick={handleGoogleSignIn}
+                    className="w-full bg-white hover:bg-slate-100 text-slate-900 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2.5 transition active:scale-95 border border-slate-200"
+                  >
+                    <svg className="w-5 h-5" viewBox="0 0 24 24">
+                      <path fill="#EA4335" d="M12 5.04c1.66 0 3.2.57 4.38 1.69l3.27-3.27C17.68 1.54 14.98 1 12 1 7.35 1 3.37 3.65 1.42 7.55l3.86 2.99C6.2 7.74 8.87 5.04 12 5.04z"/>
+                      <path fill="#4285F4" d="M23.49 12.27c0-.81-.07-1.59-.2-2.34H12v4.47h6.46c-.28 1.48-1.12 2.74-2.38 3.58l3.69 2.87c2.16-1.99 3.42-4.92 3.42-8.58z"/>
+                      <path fill="#FBBC05" d="M5.28 14.77c-.24-.72-.38-1.5-.38-2.3s.14-1.58.38-2.3L1.42 7.18C.51 9.01 0 11.05 0 13.2s.51 4.19 1.42 6.02l3.86-2.99s.001 0 0 0z"/>
+                      <path fill="#34A853" d="M12 23c3.24 0 5.97-1.07 7.96-2.92l-3.69-2.87c-1.1.74-2.52 1.18-4.27 1.18-3.13 0-5.8-2.7-6.72-5.5l-3.86 2.99C3.37 20.35 7.35 23 12 23z"/>
+                    </svg>
+                    <span>Sign In with Google</span>
+                  </button>
+
+                  <div className="flex items-center gap-3 py-1">
+                    <div className="h-px bg-slate-800 flex-1" />
+                    <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">or email credentials</span>
+                    <div className="h-px bg-slate-800 flex-1" />
+                  </div>
+
                   {authError && (
                     <div className="bg-red-950/40 border border-red-500/30 text-red-200 px-4 py-2.5 rounded-xl text-xs font-mono text-left">
                       ⚠️ {authError}
@@ -333,7 +490,16 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
 
                   {/* Password label */}
                   <div className="space-y-2">
-                    <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Password</label>
+                    <div className="flex justify-between items-center">
+                      <label className="text-xs font-mono font-bold text-slate-400 uppercase tracking-widest block">Password</label>
+                      <button
+                        type="button"
+                        onClick={() => setIsLostPassword(true)}
+                        className="text-[10px] font-mono text-[#00e59b] hover:text-[#05cc47] transition-colors"
+                      >
+                        Lost Password?
+                      </button>
+                    </div>
                     <div className="relative">
                       <span className="absolute left-3.5 top-1/2 -translate-y-1/2 block text-slate-500"><Lock className="w-4 h-4 text-emerald-500" /></span>
                       <input 
@@ -378,6 +544,26 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
                 </div>
 
                 <div className="space-y-4 pt-2">
+                  <button
+                    type="button"
+                    onClick={handleGoogleSignIn}
+                    className="w-full bg-white hover:bg-slate-100 text-slate-900 font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2.5 transition active:scale-95 border border-slate-200"
+                  >
+                    <svg className="w-5 h-5" viewBox="0 0 24 24">
+                      <path fill="#EA4335" d="M12 5.04c1.66 0 3.2.57 4.38 1.69l3.27-3.27C17.68 1.54 14.98 1 12 1 7.35 1 3.37 3.65 1.42 7.55l3.86 2.99C6.2 7.74 8.87 5.04 12 5.04z"/>
+                      <path fill="#4285F4" d="M23.49 12.27c0-.81-.07-1.59-.2-2.34H12v4.47h6.46c-.28 1.48-1.12 2.74-2.38 3.58l3.69 2.87c2.16-1.99 3.42-4.92 3.42-8.58z"/>
+                      <path fill="#FBBC05" d="M5.28 14.77c-.24-.72-.38-1.5-.38-2.3s.14-1.58.38-2.3L1.42 7.18C.51 9.01 0 11.05 0 13.2s.51 4.19 1.42 6.02l3.86-2.99s.001 0 0 0z"/>
+                      <path fill="#34A853" d="M12 23c3.24 0 5.97-1.07 7.96-2.92l-3.69-2.87c-1.1.74-2.52 1.18-4.27 1.18-3.13 0-5.8-2.7-6.72-5.5l-3.86 2.99C3.37 20.35 7.35 23 12 23z"/>
+                    </svg>
+                    <span>Sign Up with Google</span>
+                  </button>
+
+                  <div className="flex items-center gap-3 py-1">
+                    <div className="h-px bg-slate-800 flex-1" />
+                    <span className="text-[10px] font-mono text-slate-550 uppercase tracking-widest">or email credentials</span>
+                    <div className="h-px bg-slate-800 flex-1" />
+                  </div>
+
                   {authError && (
                     <div className="bg-red-950/40 border border-red-500/30 text-red-200 px-4 py-2.5 rounded-xl text-xs font-mono text-left">
                       ⚠️ {authError}

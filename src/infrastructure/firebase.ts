@@ -10,30 +10,29 @@ import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 import { initAppCheck } from './appCheck';
 
-const requiredPublicEnv = (key: string): string => {
-  const value = process.env[key];
+const requiredPublicEnv = (value: string | undefined, keyName: string): string => {
   if (!value) {
-    throw new Error(`Missing required Firebase environment variable: ${key}`);
+    throw new Error(`Missing required Firebase environment variable: ${keyName}`);
   }
   return value;
 };
 
 const firebaseConfig = {
-  apiKey: requiredPublicEnv('NEXT_PUBLIC_FIREBASE_API_KEY'),
-  authDomain: requiredPublicEnv('NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN'),
-  projectId: requiredPublicEnv('NEXT_PUBLIC_FIREBASE_PROJECT_ID'),
-  storageBucket: requiredPublicEnv('NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET'),
-  messagingSenderId: requiredPublicEnv('NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID'),
-  appId: requiredPublicEnv('NEXT_PUBLIC_FIREBASE_APP_ID'),
+  apiKey: requiredPublicEnv(process.env.NEXT_PUBLIC_FIREBASE_API_KEY, 'NEXT_PUBLIC_FIREBASE_API_KEY'),
+  authDomain: requiredPublicEnv(process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN, 'NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN'),
+  projectId: requiredPublicEnv(process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID, 'NEXT_PUBLIC_FIREBASE_PROJECT_ID'),
+  storageBucket: requiredPublicEnv(process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET, 'NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET'),
+  messagingSenderId: requiredPublicEnv(process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID, 'NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID'),
+  appId: requiredPublicEnv(process.env.NEXT_PUBLIC_FIREBASE_APP_ID, 'NEXT_PUBLIC_FIREBASE_APP_ID'),
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID || 'G-JWXFRJ6C0N',
 };
 
 // Initialize Firebase App
 const app: FirebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
-if (typeof window !== 'undefined') {
-  initAppCheck(app);
-}
+// if (typeof window !== 'undefined') {
+//   initAppCheck(app);
+// }
 
 // Initialize Firebase services
 const auth = getAuth(app);

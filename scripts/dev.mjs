@@ -27,7 +27,7 @@ function loadEnvFile(filePath) {
       value = value.slice(1, -1);
     }
 
-    if (!(key in process.env)) {
+    if (!process.env[key]) {
       process.env[key] = value;
     }
   }
@@ -441,6 +441,8 @@ try {
 
   process.stdout.write(`[dev] Backend ready; starting Next.js frontend on http://localhost:${frontendPort}\n`);
   process.stdout.write(`[dev] Frontend API target: ${avatarApiUrl}\n`);
+  const keys = Object.keys(process.env).filter(k => k.startsWith('NEXT_PUBLIC_'));
+  process.stdout.write(`[dev] NEXT_PUBLIC_* env keys: ${JSON.stringify(keys)}\n`);
 
   const nextBin =
     process.platform === 'win32'

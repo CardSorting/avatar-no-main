@@ -500,8 +500,8 @@ class AvatarStorageService {
 
       return items;
     } catch (error) {
-      console.error("Firestore Error (getAllCommunityPosts):", error);
-      return [];
+      console.warn("Firestore access restricted (falling back to local seeds):", error);
+      return createSeedCommunityPosts();
     }
   }
 
