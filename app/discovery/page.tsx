@@ -50,7 +50,7 @@ export default function DiscoveryPage() {
   const publicNavItems = [
     { label: 'Gallery', href: '/discovery' },
     { label: 'Discover', href: '/discovery?sort=daily' },
-    { label: 'Create', href: '/onboarding' },
+    { label: 'Create', href: '/onboarding/free/forge' },
     { label: 'About', href: '/#showroom-grid' }
   ];
 
@@ -107,7 +107,7 @@ export default function DiscoveryPage() {
   const requireSignedIn = (): boolean => {
     const user = auth.currentUser;
     if (!user || user.isAnonymous) {
-      router.push('/onboarding?plan=free');
+      router.push('/onboarding/free/overview');
       return false;
     }
     return true;
@@ -174,10 +174,10 @@ export default function DiscoveryPage() {
   const handleRemix = (prompt: string) => {
     try {
       localStorage.setItem('galx_remix_seed_prompt', prompt);
-      router.push('/onboarding?plan=free&target=forge');
+      router.push('/onboarding/free/forge');
     } catch (e) {
       console.warn("Storage is blocked, redirecting directly", e);
-      router.push('/onboarding?plan=free&target=forge');
+      router.push('/onboarding/free/forge');
     }
   };
 
@@ -264,13 +264,13 @@ export default function DiscoveryPage() {
 
           <div className="flex items-center gap-3">
             <Link 
-              href="/onboarding?login=true"
+              href="/login"
               className="text-sm font-semibold text-slate-300 hover:text-white transition-colors px-3.5 py-2 hover:bg-slate-900 rounded-xl"
             >
               Log In
             </Link>
             <Link 
-              href="/onboarding?plan=free&target=forge"
+              href="/onboarding/free/forge"
               className="bg-[#05cc47] hover:bg-[#00e59b] text-black text-sm font-bold px-4 py-2 rounded-xl transition-colors shadow-lg shadow-emerald-950/20"
             >
               Get Started
@@ -293,13 +293,13 @@ export default function DiscoveryPage() {
               </Link>
             ))}
             <Link
-              href="/onboarding?login=true"
+              href="/login"
               className="text-xs font-bold text-slate-300 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2"
             >
               Log In
             </Link>
             <Link
-              href="/onboarding?plan=free&target=forge"
+              href="/onboarding/free/forge"
               className="text-xs font-bold text-black bg-[#05cc47] rounded-lg px-3 py-2"
             >
               Get Started

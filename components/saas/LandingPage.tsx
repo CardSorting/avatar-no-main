@@ -220,7 +220,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const publicNavItems = [
     { label: 'Gallery', href: '/discovery' },
     { label: 'Discover', href: '/discovery?sort=daily' },
-    { label: 'Create', href: '/onboarding' },
+    { label: 'Create', href: '/onboarding/free/forge' },
     { label: 'About', href: '#showroom-grid' }
   ];
 

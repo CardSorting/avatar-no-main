@@ -1,5 +1,4 @@
-import { AvatarApp, OnboardingTargetTab } from '../../components/AvatarApp';
-import { SubscriptionTier } from '../../src/domain/models/UserProfile';
+import { redirect } from 'next/navigation';
 
 interface OnboardingPageProps {
   searchParams: Promise<{
@@ -9,21 +8,15 @@ interface OnboardingPageProps {
   }>;
 }
 
-const isSubscriptionTier = (value: string | undefined): value is SubscriptionTier =>
-  value === 'free' || value === 'creator' || value === 'studio';
-
-const isOnboardingTargetTab = (value: string | undefined): value is OnboardingTargetTab =>
-  value === 'overview' || value === 'forge';
-
 export default async function OnboardingPage({ searchParams }: OnboardingPageProps) {
   const { plan, target, login } = await searchParams;
 
-  return (
-    <AvatarApp
-      initialRoute="onboarding"
-      initialOnboardingTier={isSubscriptionTier(plan) ? plan : 'free'}
-      initialOnboardingTargetTab={isOnboardingTargetTab(target) ? target : 'overview'}
-      initialOnboardingLogin={login === 'true'}
-    />
-  );
+  if (login === 'true') {
+    redirect('/login');
+  }
+
+  const cleanPlan = plan === 'free' || plan === 'creator' || plan === 'studio' ? plan : 'free';
+  const cleanTarget = target === 'overview' || target === 'forge' ? target : 'overview';
+
+  redirect(`/onboarding/${cleanPlan}/${cleanTarget}`);
 }

@@ -138,7 +138,7 @@ export function AvatarApp({
       }
       if (requiresOnboarding) {
         setRoute('onboarding');
-        router.push(`/onboarding?plan=${initialOnboardingTier}&target=${onboardingTargetTab}`);
+        router.push(`/onboarding/${initialOnboardingTier}/${onboardingTargetTab}`);
       }
     }
   }, [
@@ -184,7 +184,11 @@ export function AvatarApp({
     setOnboardingLogin(isLogin);
     setOnboardingTargetTab(targetTab);
     setRoute('onboarding');
-    router.push(`/onboarding?plan=${selectedTier}&target=${targetTab}${isLogin ? '&login=true' : ''}`);
+    if (isLogin) {
+      router.push('/login');
+    } else {
+      router.push(`/onboarding/${selectedTier}/${targetTab}`);
+    }
   };
 
   const handleOnboardingComplete = async (_data?: {
