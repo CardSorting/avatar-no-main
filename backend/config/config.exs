@@ -26,7 +26,9 @@ config :avatar_backend,
   b2_bucket: System.get_env("B2_BUCKET") || System.get_env("VITE_B2_BUCKET"),
   b2_key_id: System.get_env("B2_KEY_ID") || System.get_env("VITE_B2_KEY_ID"),
   b2_app_key: System.get_env("B2_APP_KEY") || System.get_env("VITE_B2_APP_KEY"),
-  b2_public_url: System.get_env("B2_PUBLIC_URL") || System.get_env("VITE_B2_PUBLIC_URL")
+  b2_public_url:
+    System.get_env("B2_PUBLIC_URL") || System.get_env("VITE_B2_PUBLIC_URL") ||
+      "https://cdn.galx.ai"
 
 # Phoenix endpoint: hosts both the migrated REST routes and the realtime socket.
 # Firebase remains the source of truth for auth; no Phoenix sessions are used.

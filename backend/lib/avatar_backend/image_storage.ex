@@ -20,6 +20,7 @@ defmodule AvatarBackend.ImageStorage do
     :b2_app_key,
     :b2_public_url
   ]
+  @upload_keys @required_keys -- [:b2_public_url]
 
   def store_avatar_image(source, uid, request_id)
       when is_binary(source) and is_binary(uid) and is_binary(request_id) do
@@ -47,7 +48,7 @@ defmodule AvatarBackend.ImageStorage do
         {key, Application.get_env(:avatar_backend, key)}
       end)
 
-    present? = values |> Map.values() |> Enum.any?(&present?/1)
+    present? = @upload_keys |> Enum.map(&Map.fetch!(values, &1)) |> Enum.any?(&present?/1)
 
     if present? do
       missing =
@@ -196,6 +197,13 @@ defmodule AvatarBackend.ImageStorage do
     case URI.parse(public_url) do
       %{path: path} when is_binary(path) and path != "" and path != "/" ->
         "#{public_url}/#{uri_path([key])}"
+
+      %{host: host} when is_binary(host) ->
+        if String.ends_with?(host, "backblazeb2.com") do
+          "#{public_url}/file/#{uri_path([bucket, key])}"
+        else
+          "#{public_url}/#{uri_path([key])}"
+        end
 
       _ ->
         "#{public_url}/file/#{uri_path([bucket, key])}"

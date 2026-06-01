@@ -29,6 +29,14 @@ defmodule AvatarBackend.ImageStorageTest do
              {:ok, source}
   end
 
+  test "default CDN URL alone does not enable B2 uploads" do
+    Application.put_env(:avatar_backend, :b2_public_url, "https://cdn.galx.ai")
+    source = "https://example.com/generated.png"
+
+    assert AvatarBackend.ImageStorage.store_avatar_image(source, "user-1", "request-1") ==
+             {:ok, source}
+  end
+
   test "reports missing config when B2 is partially configured" do
     Application.put_env(:avatar_backend, :b2_endpoint, "https://s3.example.test")
 
