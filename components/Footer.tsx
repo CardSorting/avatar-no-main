@@ -195,6 +195,12 @@ export const Footer: React.FC<FooterProps> = ({
                       <span className="galx-footer-link-sublabel">Upgrade credits and unlock HD</span>
                     </Link>
                   </li>
+                  <li className="galx-footer-link-item">
+                    <Link href="#faq">
+                      FAQ
+                      <span className="galx-footer-link-sublabel">Answers to common design inquiries</span>
+                    </Link>
+                  </li>
                 </ul>
               </div>
 
@@ -268,8 +274,9 @@ export const Footer: React.FC<FooterProps> = ({
               </select>
             </div>
             
-            <Link href="/">Privacy Policy</Link>
-            <Link href="/">Terms of Service</Link>
+            <Link href="#privacy">Privacy Policy</Link>
+            <Link href="#terms">Terms of Service</Link>
+            <Link href="#cookies">Cookie Policy</Link>
           </div>
         </div>
 

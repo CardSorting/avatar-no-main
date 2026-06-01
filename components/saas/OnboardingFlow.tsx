@@ -25,6 +25,7 @@ import { createUserProfile, loadWorkspaceProfile } from '../../src/infrastructur
 
 interface OnboardingFlowProps {
   initialTier: SubscriptionTier;
+  initialIsSigningIn?: boolean;
   onComplete: (data: {
     workspaceName: string;
     email: string;
@@ -60,6 +61,7 @@ const defaultSubscription = (tier: SubscriptionTier) => {
 
 export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ 
   initialTier, 
+  initialIsSigningIn = false,
   onComplete,
   onCancel
 }) => {
@@ -73,7 +75,12 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   const [purpose, setPurpose] = useState('Visual Content Creator');
   const [stylePreset, setStylePreset] = useState('cyberpunk');
   const [password, setPassword] = useState('');
-  const [isSigningIn, setIsSigningIn] = useState(false);
+  const [isSigningIn, setIsSigningIn] = useState(initialIsSigningIn);
+
+  React.useEffect(() => {
+    setIsSigningIn(initialIsSigningIn);
+  }, [initialIsSigningIn]);
+
   const [authError, setAuthError] = useState<string | null>(null);
 
   // CC values

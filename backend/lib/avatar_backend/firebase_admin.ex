@@ -116,7 +116,7 @@ defmodule AvatarBackend.FirebaseAdmin do
     end
   end
 
-  defp fetch_access_token(credentials, scope \\ @scope) do
+  defp fetch_access_token(credentials, scope) do
     %{client_email: client_email, private_key: private_key, token_uri: token_uri} = credentials
     now = System.system_time(:second)
 

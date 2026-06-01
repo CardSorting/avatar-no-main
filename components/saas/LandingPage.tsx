@@ -26,7 +26,7 @@ import { SubscriptionTier } from '../../types';
 import { Footer } from '../Footer';
 
 interface LandingPageProps {
-  onStartOnboarding: (selectedTier: SubscriptionTier, targetTab?: 'overview' | 'forge') => void;
+  onStartOnboarding: (selectedTier: SubscriptionTier, targetTab?: 'overview' | 'forge', isLogin?: boolean) => void;
   onQuickAccess: () => void;
   currentCredits: number;
   currentTier: string;
@@ -219,9 +219,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
   const publicNavItems = [
     { label: 'Gallery', href: '/discovery' },
+    { label: 'Discover', href: '/discovery?sort=daily' },
     { label: 'Create', href: '/onboarding' },
-    { label: 'My Studio', href: '/dashboard' },
-    { label: 'Plans', href: '/dashboard/billing' }
+    { label: 'About', href: '#showroom-grid' }
   ];
 
   return (
@@ -264,16 +264,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           <div className="flex items-center gap-3">
             <button 
-              onClick={onQuickAccess}
-              className="hidden sm:inline-flex text-sm font-semibold text-slate-300 hover:text-white transition-colors px-3 py-1.5"
+              onClick={() => onStartOnboarding('free', 'overview', true)}
+              className="text-sm font-semibold text-slate-300 hover:text-white transition-colors px-3.5 py-2 hover:bg-slate-900 rounded-xl"
             >
-              Try Demo
+              Log In
             </button>
             <button 
               onClick={() => onStartOnboarding('free', 'forge')}
-              className="bg-[#05cc47] hover:bg-[#00e59b] text-black text-sm font-bold px-4 py-2 rounded-lg transition-colors"
+              className="bg-[#05cc47] hover:bg-[#00e59b] text-black text-sm font-bold px-4 py-2 rounded-xl transition-colors shadow-lg shadow-emerald-950/20"
             >
-              Start Creating
+              Get Started
             </button>
           </div>
         </div>
@@ -290,10 +290,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </Link>
             ))}
             <button
-              onClick={onQuickAccess}
+              onClick={() => onStartOnboarding('free', 'overview', true)}
               className="text-xs font-bold text-slate-300 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2"
             >
-              Try Demo
+              Log In
+            </button>
+            <button
+              onClick={() => onStartOnboarding('free', 'forge')}
+              className="text-xs font-bold text-black bg-[#05cc47] rounded-lg px-3 py-2"
+            >
+              Get Started
             </button>
           </div>
         </nav>

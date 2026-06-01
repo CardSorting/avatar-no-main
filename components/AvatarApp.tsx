@@ -42,6 +42,7 @@ interface AvatarAppProps {
   initialDashboardTab?: DashboardTab;
   initialOnboardingTargetTab?: OnboardingTargetTab;
   initialOnboardingTier?: SubscriptionTier;
+  initialOnboardingLogin?: boolean;
 }
 
 export function AvatarApp({
@@ -49,6 +50,7 @@ export function AvatarApp({
   initialDashboardTab = 'overview',
   initialOnboardingTargetTab = 'overview',
   initialOnboardingTier = 'free',
+  initialOnboardingLogin = false,
 }: AvatarAppProps) {
   const router = useRouter();
   const { state, selectedAvatar, traits, actions, evolutionState, getTraitsByCategory } =
@@ -62,6 +64,7 @@ export function AvatarApp({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [onboardingTargetTab, setOnboardingTargetTab] =
     useState<OnboardingTargetTab>(initialOnboardingTargetTab);
+  const [onboardingLogin, setOnboardingLogin] = useState(initialOnboardingLogin);
 
   const saasDisplayState = useMemo(
     () => ({
@@ -114,9 +117,10 @@ export function AvatarApp({
     setRoute(initialRoute);
     setDashboardTab(initialDashboardTab);
     setOnboardingTargetTab(initialOnboardingTargetTab);
+    setOnboardingLogin(initialOnboardingLogin);
     setIsMobileMenuOpen(false);
     setIsEditingAvatar(false);
-  }, [initialRoute, initialDashboardTab, initialOnboardingTargetTab]);
+  }, [initialRoute, initialDashboardTab, initialOnboardingTargetTab, initialOnboardingLogin]);
 
   useEffect(() => {
     if (!authReady || !profile || !isAuthenticated) return;
@@ -174,11 +178,13 @@ export function AvatarApp({
 
   const handleStartOnboarding = (
     selectedTier: SubscriptionTier,
-    targetTab: OnboardingTargetTab = 'overview'
+    targetTab: OnboardingTargetTab = 'overview',
+    isLogin: boolean = false
   ) => {
+    setOnboardingLogin(isLogin);
     setOnboardingTargetTab(targetTab);
     setRoute('onboarding');
-    router.push(`/onboarding?plan=${selectedTier}&target=${targetTab}`);
+    router.push(`/onboarding?plan=${selectedTier}&target=${targetTab}${isLogin ? '&login=true' : ''}`);
   };
 
   const handleOnboardingComplete = async (_data?: {
@@ -246,6 +252,7 @@ export function AvatarApp({
     return (
       <OnboardingFlow
         initialTier={initialOnboardingTier}
+        initialIsSigningIn={onboardingLogin}
         onComplete={handleOnboardingComplete}
         onCancel={handleGoHome}
       />

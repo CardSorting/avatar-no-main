@@ -5,6 +5,7 @@ interface OnboardingPageProps {
   searchParams: Promise<{
     plan?: string;
     target?: string;
+    login?: string;
   }>;
 }
 
@@ -15,13 +16,14 @@ const isOnboardingTargetTab = (value: string | undefined): value is OnboardingTa
   value === 'overview' || value === 'forge';
 
 export default async function OnboardingPage({ searchParams }: OnboardingPageProps) {
-  const { plan, target } = await searchParams;
+  const { plan, target, login } = await searchParams;
 
   return (
     <AvatarApp
       initialRoute="onboarding"
       initialOnboardingTier={isSubscriptionTier(plan) ? plan : 'free'}
       initialOnboardingTargetTab={isOnboardingTargetTab(target) ? target : 'overview'}
+      initialOnboardingLogin={login === 'true'}
     />
   );
 }

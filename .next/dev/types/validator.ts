@@ -36,6 +36,24 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
 }
 
 
+// Validate ../../../app/billing/cancel/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/billing/cancel">> = Specific
+  const handler = {} as typeof import("../../../app/billing/cancel/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../app/billing/success/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/billing/success">> = Specific
+  const handler = {} as typeof import("../../../app/billing/success/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../../app/dashboard/billing/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/dashboard/billing">> = Specific

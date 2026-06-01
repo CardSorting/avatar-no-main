@@ -49,9 +49,9 @@ export default function DiscoveryPage() {
   };
   const publicNavItems = [
     { label: 'Gallery', href: '/discovery' },
+    { label: 'Discover', href: '/discovery?sort=daily' },
     { label: 'Create', href: '/onboarding' },
-    { label: 'My Studio', href: '/dashboard' },
-    { label: 'Plans', href: '/dashboard/billing' }
+    { label: 'About', href: '/#showroom-grid' }
   ];
 
   useEffect(() => {
@@ -261,6 +261,21 @@ export default function DiscoveryPage() {
               </Link>
             ))}
           </nav>
+
+          <div className="flex items-center gap-3">
+            <Link 
+              href="/onboarding?login=true"
+              className="text-sm font-semibold text-slate-300 hover:text-white transition-colors px-3.5 py-2 hover:bg-slate-900 rounded-xl"
+            >
+              Log In
+            </Link>
+            <Link 
+              href="/onboarding?plan=free&target=forge"
+              className="bg-[#05cc47] hover:bg-[#00e59b] text-black text-sm font-bold px-4 py-2 rounded-xl transition-colors shadow-lg shadow-emerald-950/20"
+            >
+              Get Started
+            </Link>
+          </div>
         </div>
         <nav className="md:hidden border-t border-slate-900 px-4 py-2 overflow-x-auto" aria-label="Mobile navigation">
           <div className="flex min-w-max items-center gap-2">
@@ -277,35 +292,61 @@ export default function DiscoveryPage() {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/onboarding?login=true"
+              className="text-xs font-bold text-slate-300 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2"
+            >
+              Log In
+            </Link>
+            <Link
+              href="/onboarding?plan=free&target=forge"
+              className="text-xs font-bold text-black bg-[#05cc47] rounded-lg px-3 py-2"
+            >
+              Get Started
+            </Link>
           </div>
         </nav>
       </header>
 
       {/* Hero */}
       <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Discover</h1>
+        {/* Breadcrumbs */}
+        <nav className="flex items-center gap-2 text-[10px] font-mono font-bold tracking-wider text-slate-500 mb-6 uppercase" aria-label="Breadcrumb">
+          <Link href="/" className="hover:text-[#00e59b] transition-colors">Home</Link>
+          <span className="text-slate-800">/</span>
+          <span className="text-slate-300">Discover</span>
+        </nav>
 
-          <div className="flex flex-col md:flex-row md:items-center gap-3 w-full lg:w-auto">
-            <div className="relative w-full md:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8 border-b border-slate-900 pb-8">
+          <div className="space-y-2 text-left">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Community Gallery
+            </h1>
+            <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
+              Explore the social collection of community-generated visual designs. Click "Remix" to load prompts directly into your canvas workspace.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:w-auto shrink-0">
+            <div className="relative w-full sm:w-64">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Search"
-                className="w-full bg-slate-900 border border-slate-800 rounded-xl py-2.5 pl-10 pr-4 text-sm text-slate-200 focus:border-[#00e59b] outline-none transition"
+                placeholder="Search prompt, tag, creator..."
+                className="w-full bg-slate-900 border border-slate-850 focus:border-[#00e59b] text-xs text-slate-200 placeholder-slate-600 rounded-xl py-3 pl-11 pr-4 outline-none transition"
               />
             </div>
 
-            <div className="flex gap-2 overflow-x-auto pb-1 md:pb-0">
+            <div className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
               {categories.map(cat => (
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`text-xs font-bold font-mono uppercase px-3 py-2 rounded-xl transition cursor-pointer whitespace-nowrap ${
+                  className={`text-[11px] font-extrabold font-mono uppercase px-3.5 py-2.5 rounded-xl transition cursor-pointer whitespace-nowrap ${
                     activeCategory === cat
-                      ? 'bg-[#05cc47] text-black'
+                      ? 'bg-[#05cc47] text-black shadow-md shadow-emerald-950/20 font-black'
                       : 'bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800'
                   }`}
                 >
