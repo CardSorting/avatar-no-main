@@ -11,9 +11,11 @@
  */
 
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
 import { AvatarApp, OnboardingTargetTab } from '@/components/AvatarApp';
 import { SubscriptionTier } from '@/src/domain/models/UserProfile';
+
+const STATIC_PLANS = ['free', 'creator', 'studio'] as const;
+const STATIC_TARGETS = ['overview', 'forge'] as const;
 
 const PLAN_META: Record<
   string,
@@ -46,6 +48,17 @@ const isSubscriptionTier = (value: string | undefined): value is SubscriptionTie
 
 const isOnboardingTargetTab = (value: string | undefined): value is OnboardingTargetTab =>
   value === 'overview' || value === 'forge';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return STATIC_PLANS.flatMap((plan) =>
+    STATIC_TARGETS.map((target) => ({
+      plan,
+      target,
+    }))
+  );
+}
 
 export async function generateMetadata({
   params,
@@ -95,18 +108,14 @@ export default async function OnboardingPlanPage({ params }: OnboardingPlanPageP
 
   const planValid = isSubscriptionTier(plan);
   const targetValid = isOnboardingTargetTab(target);
-
-  if (!planValid || !targetValid) {
-    const cleanPlan = planValid ? plan : 'free';
-    const cleanTarget = targetValid ? target : 'overview';
-    redirect(`/onboarding/${cleanPlan}/${cleanTarget}`);
-  }
+  const cleanPlan = planValid ? plan : 'free';
+  const cleanTarget = targetValid ? target : 'overview';
 
   return (
     <AvatarApp
       initialRoute="onboarding"
-      initialOnboardingTier={plan as SubscriptionTier}
-      initialOnboardingTargetTab={target as OnboardingTargetTab}
+      initialOnboardingTier={cleanPlan}
+      initialOnboardingTargetTab={cleanTarget}
       initialOnboardingLogin={false}
     />
   );

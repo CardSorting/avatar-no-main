@@ -11,7 +11,7 @@ View your app in AI Studio: https://ai.studio/apps/c97bc6f2-5433-4925-81cf-c78fb
 ## Apps
 
 - `app/`, `components/`, `src/`, `services/storageService.ts`: Next.js frontend.
-- `backend/`: Elixir/Phoenix backend for Cloudflare image generation, editing, billing, and realtime (Phoenix PubSub + Channels) on a single endpoint.
+- `backend/`: Elixir/Phoenix backend for OpenRouter image generation, editing, billing, and realtime (Phoenix PubSub + Channels) on a single endpoint.
 
 ## Run Locally
 
@@ -26,8 +26,7 @@ View your app in AI Studio: https://ai.studio/apps/c97bc6f2-5433-4925-81cf-c78fb
 2. Set backend environment variables:
 
    ```sh
-   export CLOUDFLARE_ACCOUNT_ID="your-account-id"
-   export CLOUDFLARE_API_TOKEN="your-api-token"
+   export OPENROUTER_API_KEY="your-openrouter-api-key"
    export FIREBASE_PROJECT_ID="shopmore-1e34b"
    export FIREBASE_API_KEY="your-firebase-web-api-key"
    export FRONTEND_ORIGIN="http://localhost:3000"
@@ -223,13 +222,13 @@ The avatar API uses a layered trust boundary between the Next.js frontend, Elixi
 
 - **Frontend auth**: Firebase Auth issues ID tokens. The frontend sends `Authorization: Bearer <token>` to the backend and never writes credit balances to Firestore for signed-in users.
 - **Backend verification**: The Elixir backend validates JWT claims (issuer, audience, expiry, auth session age, anonymous provider rejection, unverified email rejection) and confirms tokens with Firebase Identity Toolkit before accepting requests.
-- **Credit authority**: Credits are reserved atomically in Firestore by the backend before Cloudflare generation runs. The API response returns the authoritative `creditsRemaining` balance; the frontend must not deduct credits locally.
+- **Credit authority**: Credits are reserved atomically in Firestore by the backend before OpenRouter generation runs. The API response returns the authoritative `creditsRemaining` balance; the frontend must not deduct credits locally.
 - **Service account (production)**: Set `GOOGLE_APPLICATION_CREDENTIALS` or `FIREBASE_SERVICE_ACCOUNT_JSON` so the backend uses a Firebase service account for Firestore credit writes instead of forwarding user ID tokens. Production releases enable `strict_production_hardening` and will fail startup if the service account, API key, project ID, or explicit `FRONTEND_ORIGIN` are missing.
 - **Idempotency**: The frontend sends an `Idempotency-Key` header on avatar API requests to prevent duplicate credit charges on network retries. Failed requests release the key server-side so clients can safely retry; production requires the header.
 - **CORS (production)**: Browser requests must include an `Origin` header matching `FRONTEND_ORIGIN` when `require_browser_origin` is enabled.
 - **Signed-in only**: Dashboard and avatar generation require Firebase Auth (no anonymous sessions), a verified email when present on the token, and a completed Firestore onboarding profile. Profile email must match the auth account; Firestore rules enforce this on create.
 - **Route guards**: `useFirebaseSession` centralizes auth/profile state. Direct `/dashboard` access redirects to onboarding when no profile exists; discovery feed mutations require sign-in.
-- **Storage**: Avatar and community writes go to Firestore only — IndexedDB fallbacks were removed.
+- **Storage**: Generated avatar image bytes are uploaded server-side to Backblaze B2 when `B2_ENDPOINT`, `B2_REGION`, `B2_BUCKET`, `B2_KEY_ID`, `B2_APP_KEY`, and `B2_PUBLIC_URL` are configured. Firestore stores only the resulting CDN URL. Community metadata writes also go to Firestore; IndexedDB fallbacks were removed.
 - **Idempotency replay**: Successful avatar API responses are cached server-side by `Idempotency-Key`. Retries return the same `imageUrl` and `creditsRemaining` with `idempotentReplay: true` instead of charging twice.
 - **Firebase App Check**: Optional in development; enforce in production with `APP_CHECK_ENFORCE=true`, a reCAPTCHA v3 site key, and service account verification on the backend.
 - **Stripe billing**: Plan upgrades and credit top-ups go through Stripe Checkout. The backend webhook updates Firestore subscription/credits via the service account — the frontend never writes tier or credit increases.

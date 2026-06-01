@@ -8,17 +8,23 @@ defmodule AvatarBackend.HttpClient do
     charlist_url = to_charlist(url)
     charlist_headers = Enum.map(headers, fn {k, v} -> {to_charlist(k), to_charlist(v)} end)
 
-    request =
-      case body do
-        nil ->
-          {method, {charlist_url, charlist_headers}}
+    http_options = [{:timeout, timeout}]
+    options = [{:body_format, body_format}]
 
-        body when is_binary(body) ->
-          content_type = Keyword.get(opts, :content_type, "application/json")
-          {method, {charlist_url, charlist_headers, to_charlist(content_type), body}}
-      end
+    case body do
+      nil ->
+        :httpc.request(method, {charlist_url, charlist_headers}, http_options, options)
 
-    :httpc.request(request, [{:timeout, timeout}, {:body_format, body_format}])
+      body when is_binary(body) ->
+        content_type = Keyword.get(opts, :content_type, "application/json")
+
+        :httpc.request(
+          method,
+          {charlist_url, charlist_headers, to_charlist(content_type), body},
+          http_options,
+          options
+        )
+    end
   end
 
   defp http_timeout_ms do

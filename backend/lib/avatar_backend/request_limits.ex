@@ -2,6 +2,7 @@ defmodule AvatarBackend.RequestLimits do
   @allowed_models [
     "google/nano-banana-2",
     "google/nano-banana-2-hd",
+    "google/gemini-2.5-flash-image",
     "gemini-2.5-flash-image",
     "gemini-3.1-flash-image"
   ]

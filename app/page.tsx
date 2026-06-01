@@ -13,7 +13,7 @@ import { JsonLd } from '../components/seo/JsonLd';
 
 const TITLE = 'galx.ai — AI Avatar Creator & Social Showroom';
 const DESCRIPTION =
-  'Design unique AI avatars, follow community drops, and remix visual styles instantly. galx.ai is an Instagram-style AI avatar studio powered by Cloudflare Workers AI.';
+  'Design unique AI avatars, follow community drops, and remix visual styles instantly. galx.ai is an Instagram-style AI avatar studio powered by OpenRouter.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     'text to avatar',
     'avatar forge',
     'social avatar showroom',
-    'Cloudflare Workers AI',
+    'OpenRouter',
     'galx.ai',
   ],
   alternates: { canonical: '/' },

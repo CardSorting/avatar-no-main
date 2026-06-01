@@ -107,7 +107,7 @@ export default function CookiesPage() {
 
       <h2>5. Third-party cookies</h2>
       <p>Some cookies are set by third parties whose services we use to
-        run galx.ai (Firebase, Cloudflare, Stripe). Their use is governed
+        run galx.ai (Firebase, OpenRouter, Stripe). Their use is governed
         by the respective third party&rsquo;s privacy policy.</p>
 
       <h2>6. Your choices</h2>

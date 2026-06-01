@@ -11,7 +11,15 @@ defmodule AvatarBackend.Avatar do
   """
   require Logger
 
-  alias AvatarBackend.{Cloudflare, Events, Firestore, Idempotency, RateLimiter, RequestLimits}
+  alias AvatarBackend.{
+    Events,
+    Firestore,
+    Idempotency,
+    ImageStorage,
+    OpenRouter,
+    RateLimiter,
+    RequestLimits
+  }
 
   @doc """
   Runs the full avatar pipeline for an already-authenticated user.
@@ -78,29 +86,28 @@ defmodule AvatarBackend.Avatar do
         "model" => model
       })
 
-      case Cloudflare.handle_avatar(payload) do
-        {:ok, image_url} ->
-          Logger.info(
-            "Avatar request #{request_id} completed for #{uid}: cost=#{cost}, remaining=#{reservation.credits_remaining}"
-          )
+      case OpenRouter.handle_avatar(payload) do
+        {:ok, raw_image_url} ->
+          case ImageStorage.store_avatar_image(raw_image_url, uid, request_id) do
+            {:ok, image_url} ->
+              complete_generation(uid, request_id, cost, reservation, image_url)
 
-          response = %{
-            "imageUrl" => image_url,
-            "creditsRemaining" => reservation.credits_remaining,
-            "creditCost" => cost,
-            "requestId" => request_id
-          }
+            {:error, reason} ->
+              refund_after_failure(uid, token, cost)
+              Logger.error("Avatar image storage failed for #{uid}: #{inspect(reason)}")
 
-          broadcast(uid, request_id, "generation_completed", response)
-          {:ok, response}
+              broadcast(uid, request_id, "generation_failed", %{
+                "generationId" => request_id,
+                "error" => "Image storage failed"
+              })
 
-        {:error, reason} ->
-          case Firestore.refund_credits(uid, token, cost) do
-            {:ok, _} -> :ok
-            refund_error -> Logger.error("Credit refund failed for #{uid}: #{inspect(refund_error)}")
+              {:error, 502, %{"error" => "Image storage failed"}}
           end
 
-          {status, body} = cloudflare_error_response(reason)
+        {:error, reason} ->
+          refund_after_failure(uid, token, cost)
+
+          {status, body} = openrouter_error_response(reason)
 
           broadcast(uid, request_id, "generation_failed", %{
             "generationId" => request_id,
@@ -110,26 +117,48 @@ defmodule AvatarBackend.Avatar do
           {:error, status, body}
       end
     else
-      {:error, :bad_json} -> {:error, 400, %{"error" => "Request body must be valid JSON"}}
-      {:error, :invalid_action} -> {:error, 400, %{"error" => "Invalid action"}}
-      {:error, :invalid_model} -> {:error, 400, %{"error" => "Unsupported model"}}
-      {:error, :missing_prompt} -> {:error, 400, %{"error" => "Prompt is required"}}
-      {:error, :missing_image} -> {:error, 400, %{"error" => "Image is required"}}
-      {:error, :missing_instruction} -> {:error, 400, %{"error" => "Instruction is required"}}
-      {:error, :payload_too_large} -> {:error, 413, %{"error" => "Request payload is too large"}}
-      {:error, :insufficient_credits} -> {:error, 402, %{"error" => "Insufficient credits"}}
+      {:error, :bad_json} ->
+        {:error, 400, %{"error" => "Request body must be valid JSON"}}
+
+      {:error, :invalid_action} ->
+        {:error, 400, %{"error" => "Invalid action"}}
+
+      {:error, :invalid_model} ->
+        {:error, 400, %{"error" => "Unsupported model"}}
+
+      {:error, :missing_prompt} ->
+        {:error, 400, %{"error" => "Prompt is required"}}
+
+      {:error, :missing_image} ->
+        {:error, 400, %{"error" => "Image is required"}}
+
+      {:error, :missing_instruction} ->
+        {:error, 400, %{"error" => "Instruction is required"}}
+
+      {:error, :payload_too_large} ->
+        {:error, 413, %{"error" => "Request payload is too large"}}
+
+      {:error, :insufficient_credits} ->
+        {:error, 402, %{"error" => "Insufficient credits"}}
+
       {:error, :model_locked} ->
         {:error, 403, %{"error" => "HD Image Generation model is locked on the Free plan"}}
 
-      {:error, :unauthorized} -> {:error, 401, %{"error" => "Unauthorized"}}
-      {:error, :forbidden} -> {:error, 403, %{"error" => "Forbidden"}}
+      {:error, :unauthorized} ->
+        {:error, 401, %{"error" => "Unauthorized"}}
+
+      {:error, :forbidden} ->
+        {:error, 403, %{"error" => "Forbidden"}}
+
       {:error, :profile_missing} ->
         {:error, 403, %{"error" => "Complete onboarding before generating avatars"}}
 
       {:error, :rate_limited} ->
         {:error, 429, %{"error" => "Too many requests. Please wait and try again."}}
 
-      {:error, :duplicate_request} -> {:error, 409, %{"error" => "Duplicate request"}}
+      {:error, :duplicate_request} ->
+        {:error, 409, %{"error" => "Duplicate request"}}
+
       {:error, :missing_idempotency_key} ->
         {:error, 400, %{"error" => "Idempotency-Key header is required"}}
 
@@ -139,11 +168,35 @@ defmodule AvatarBackend.Avatar do
       {:error, :firestore_write_failed} ->
         {:error, 503, %{"error" => "Unable to reserve credits right now"}}
 
-      {:error, :invalid_uid} -> {:error, 401, %{"error" => "Unauthorized"}}
+      {:error, :invalid_uid} ->
+        {:error, 401, %{"error" => "Unauthorized"}}
 
       error ->
         Logger.error("Avatar request failed: #{inspect(error)}")
         {:error, 500, %{"error" => "Internal server error"}}
+    end
+  end
+
+  defp complete_generation(uid, request_id, cost, reservation, image_url) do
+    Logger.info(
+      "Avatar request #{request_id} completed for #{uid}: cost=#{cost}, remaining=#{reservation.credits_remaining}"
+    )
+
+    response = %{
+      "imageUrl" => image_url,
+      "creditsRemaining" => reservation.credits_remaining,
+      "creditCost" => cost,
+      "requestId" => request_id
+    }
+
+    broadcast(uid, request_id, "generation_completed", response)
+    {:ok, response}
+  end
+
+  defp refund_after_failure(uid, token, cost) do
+    case Firestore.refund_credits(uid, token, cost) do
+      {:ok, _} -> :ok
+      refund_error -> Logger.error("Credit refund failed for #{uid}: #{inspect(refund_error)}")
     end
   end
 
@@ -175,19 +228,24 @@ defmodule AvatarBackend.Avatar do
 
   defp maybe_begin_idempotency(_uid, _key), do: {:ok, :new}
 
-  defp normalize_model(nil), do: "google/nano-banana-2"
+  defp normalize_model(nil), do: "google/gemini-2.5-flash-image"
 
-  defp normalize_model(model) when model in ["gemini-2.5-flash-image", "gemini-3.1-flash-image"],
-    do: "google/nano-banana-2"
+  defp normalize_model(model) when model in ["google/nano-banana-2", "gemini-2.5-flash-image"],
+    do: "google/gemini-2.5-flash-image"
+
+  defp normalize_model("gemini-3.1-flash-image"), do: "google/gemini-2.5-flash-image"
 
   defp normalize_model(model) when is_binary(model) and model != "", do: model
-  defp normalize_model(_model), do: "google/nano-banana-2"
+  defp normalize_model(_model), do: "google/gemini-2.5-flash-image"
 
   defp get_credit_cost("edit", _model), do: 2
   defp get_credit_cost(_, "google/nano-banana-2-hd"), do: 20
   defp get_credit_cost(_, _), do: 10
 
-  defp cloudflare_error_response(:invalid_action), do: {400, %{"error" => "Invalid action"}}
-  defp cloudflare_error_response(message) when is_binary(message), do: {502, %{"error" => message}}
-  defp cloudflare_error_response(_error), do: {502, %{"error" => "Upstream generation failed"}}
+  defp openrouter_error_response(:invalid_action), do: {400, %{"error" => "Invalid action"}}
+
+  defp openrouter_error_response(message) when is_binary(message),
+    do: {502, %{"error" => message}}
+
+  defp openrouter_error_response(_error), do: {502, %{"error" => "Upstream generation failed"}}
 end

@@ -104,7 +104,7 @@ export default function TermsPage() {
       <p>We may suspend or terminate accounts that violate this section.</p>
 
       <h2>6. Third-party services</h2>
-      <p>The Service depends on third parties including Firebase, Cloudflare,
+      <p>The Service depends on third parties including Firebase, OpenRouter,
         and Stripe. We are not responsible for outages or policy changes
         caused by those providers.</p>
 

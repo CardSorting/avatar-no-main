@@ -3,20 +3,30 @@ import Config
 config :avatar_backend,
   port: String.to_integer(System.get_env("PORT") || "4000"),
   frontend_origin: System.get_env("FRONTEND_ORIGIN") || "*",
-  firebase_project_id: System.get_env("FIREBASE_PROJECT_ID") || System.get_env("NEXT_PUBLIC_FIREBASE_PROJECT_ID") || "shopmore-1e34b",
-  firebase_api_key: System.get_env("FIREBASE_API_KEY") || System.get_env("NEXT_PUBLIC_FIREBASE_API_KEY"),
+  firebase_project_id:
+    System.get_env("FIREBASE_PROJECT_ID") || System.get_env("NEXT_PUBLIC_FIREBASE_PROJECT_ID") ||
+      "shopmore-1e34b",
+  firebase_api_key:
+    System.get_env("FIREBASE_API_KEY") || System.get_env("NEXT_PUBLIC_FIREBASE_API_KEY"),
   verify_firebase_signature: System.get_env("VERIFY_FIREBASE_SIGNATURE", "true") != "false",
   http_timeout_ms: String.to_integer(System.get_env("HTTP_TIMEOUT_MS") || "15000"),
   firebase_service_account_json: System.get_env("FIREBASE_SERVICE_ACCOUNT_JSON"),
   firebase_service_account_path: System.get_env("GOOGLE_APPLICATION_CREDENTIALS"),
-  firebase_app_id: System.get_env("FIREBASE_APP_ID") || System.get_env("NEXT_PUBLIC_FIREBASE_APP_ID"),
+  firebase_app_id:
+    System.get_env("FIREBASE_APP_ID") || System.get_env("NEXT_PUBLIC_FIREBASE_APP_ID"),
   app_check_enforce: System.get_env("APP_CHECK_ENFORCE", "false") == "true",
   stripe_secret_key: System.get_env("STRIPE_SECRET_KEY"),
   stripe_webhook_secret: System.get_env("STRIPE_WEBHOOK_SECRET"),
   stripe_price_creator: System.get_env("STRIPE_PRICE_CREATOR"),
   stripe_price_studio: System.get_env("STRIPE_PRICE_STUDIO"),
   billing_success_url: System.get_env("BILLING_SUCCESS_URL"),
-  billing_cancel_url: System.get_env("BILLING_CANCEL_URL")
+  billing_cancel_url: System.get_env("BILLING_CANCEL_URL"),
+  b2_endpoint: System.get_env("B2_ENDPOINT") || System.get_env("VITE_B2_ENDPOINT"),
+  b2_region: System.get_env("B2_REGION") || System.get_env("VITE_B2_REGION"),
+  b2_bucket: System.get_env("B2_BUCKET") || System.get_env("VITE_B2_BUCKET"),
+  b2_key_id: System.get_env("B2_KEY_ID") || System.get_env("VITE_B2_KEY_ID"),
+  b2_app_key: System.get_env("B2_APP_KEY") || System.get_env("VITE_B2_APP_KEY"),
+  b2_public_url: System.get_env("B2_PUBLIC_URL") || System.get_env("VITE_B2_PUBLIC_URL")
 
 # Phoenix endpoint: hosts both the migrated REST routes and the realtime socket.
 # Firebase remains the source of truth for auth; no Phoenix sessions are used.
@@ -52,8 +62,10 @@ config :phoenix, :json_library, Jason
 # concurrency, progress tracking and realtime, while Cloud Tasks owns durable
 # execution/retries and Firestore stays the durable source of truth.
 config :avatar_backend, AvatarBackend.Batches,
-  max_global_concurrency: String.to_integer(System.get_env("BATCH_MAX_GLOBAL_CONCURRENCY") || "100"),
-  max_per_user_concurrency: String.to_integer(System.get_env("BATCH_MAX_PER_USER_CONCURRENCY") || "5"),
+  max_global_concurrency:
+    String.to_integer(System.get_env("BATCH_MAX_GLOBAL_CONCURRENCY") || "100"),
+  max_per_user_concurrency:
+    String.to_integer(System.get_env("BATCH_MAX_PER_USER_CONCURRENCY") || "5"),
   max_jobs_per_batch: String.to_integer(System.get_env("BATCH_MAX_JOBS_PER_BATCH") || "100"),
   store: AvatarBackend.Batches.Store.InMemory,
   cloud_tasks: AvatarBackend.CloudTasks.Inline

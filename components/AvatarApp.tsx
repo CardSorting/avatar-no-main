@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { CloudflareAdapter } from '../src/infrastructure/CloudflareAdapter';
+import { OpenRouterAdapter } from '../src/infrastructure/OpenRouterAdapter';
 import { StorageAdapter } from '../src/infrastructure/StorageAdapter';
 import { useAvatarStudio } from '../src/ui/hooks/useAvatarStudio';
 import { useCommunityFeedActions } from '../src/ui/hooks/useCommunityFeedActions';
@@ -26,7 +26,7 @@ import { DashboardSidebar } from './DashboardSidebar';
 
 import { ShieldAlert } from 'lucide-react';
 
-const aiService = new CloudflareAdapter();
+const aiService = new OpenRouterAdapter();
 const storageService = new StorageAdapter();
 
 export type AppRoute = 'landing' | 'onboarding' | 'dashboard';

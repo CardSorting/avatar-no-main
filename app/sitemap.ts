@@ -14,6 +14,8 @@ import type { MetadataRoute } from 'next';
 const SITE_URL =
   (process.env.NEXT_PUBLIC_SITE_URL || 'https://galx.ai').replace(/\/+$/, '');
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const lastMonth = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);

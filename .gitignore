@@ -24,6 +24,7 @@ next-env.d.ts
 # =========================================================================
 .vercel/
 .wrangler/
+.firebase/
 
 # =========================================================================
 # Environment Variables & Secrets (Prevent credentials leaks)

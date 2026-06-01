@@ -90,7 +90,7 @@ export default function PrivacyPage() {
       <p>We do not sell your personal information. We share data only with:</p>
       <ul>
         <li><strong>Service providers</strong> — Firebase / Google Cloud
-          (auth, database, storage), Cloudflare (image generation), Stripe
+          (auth, database, storage), OpenRouter (image generation), Stripe
           (payments), and our email provider. Each is bound by a
           data-processing agreement.</li>
         <li><strong>The public gallery</strong> — anything you post to the

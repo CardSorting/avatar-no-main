@@ -324,7 +324,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </h1>
 
             <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl">
-              Welcome to the social frontier of visual identities. Browse stunning AI avatars generated via Cloudflare Workers AI visual engine, rate community drops, instantly remix exact prompt presets, and secure your design spot as a verified creator.
+              Welcome to the social frontier of visual identities. Browse stunning AI avatars generated via OpenRouter, rate community drops, instantly remix exact prompt presets, and secure your design spot as a verified creator.
             </p>
 
             {/* Quick Prompt Playground input box */}

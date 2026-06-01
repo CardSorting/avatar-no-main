@@ -1,12 +1,12 @@
 /**
  * [LAYER: INFRASTRUCTURE]
  */
-// [INFRASTRUCTURE LAYER] Adapter — wraps external Cloudflare Workers AI API, depends on IAiService contract
+// [INFRASTRUCTURE LAYER] Adapter — wraps the backend OpenRouter avatar API, depends on IAiService contract
 
 import { AvatarApiResult, IAiService } from './contracts/IAiService';
 import { parseAvatarApiError, postAvatarRequest } from './avatarApi';
 
-export class CloudflareAdapter implements IAiService {
+export class OpenRouterAdapter implements IAiService {
   async generateAvatar(
     prompt: string,
     referenceImage?: string,
