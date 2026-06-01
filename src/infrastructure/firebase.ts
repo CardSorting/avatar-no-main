@@ -30,9 +30,9 @@ const firebaseConfig = {
 // Initialize Firebase App
 const app: FirebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
-// if (typeof window !== 'undefined') {
-//   initAppCheck(app);
-// }
+if (typeof window !== 'undefined') {
+  initAppCheck(app);
+}
 
 // Initialize Firebase services
 const auth = getAuth(app);

@@ -5,7 +5,6 @@ import { Button } from './Button';
 interface InspectorPanelProps {
   selectedAvatars: Avatar[];
   onClose: () => void;
-  onNavigateToEditor: () => void;
   onDelete: (ids: string[]) => void;
   onDownload: (avatars: Avatar[]) => void;
   onViewDetails: (avatar: Avatar) => void;
@@ -16,7 +15,6 @@ interface InspectorPanelProps {
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   selectedAvatars,
   onClose,
-  onNavigateToEditor,
   onDelete,
   onDownload,
   onViewDetails,
@@ -192,9 +190,6 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
                     <span>Publish Generated Avatar</span>
                   </Button>
                 )}
-                <Button onClick={onNavigateToEditor} variant="primary" className="w-full justify-center">
-                    Edit Avatar
-                </Button>
                 <div className="flex gap-2">
                     <Button onClick={() => onDownload([primaryAvatar])} variant="secondary" className="flex-1 justify-center text-xs">
                         Download

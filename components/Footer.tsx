@@ -160,12 +160,6 @@ export const Footer: React.FC<FooterProps> = ({
                   </li>
                   <li className="galx-footer-link-item">
                     <Link href="/dashboard/library">
-                      Avatar Editor
-                      <span className="galx-footer-link-sublabel">Adjust traits, lighting & lenses</span>
-                    </Link>
-                  </li>
-                  <li className="galx-footer-link-item">
-                    <Link href="/dashboard/library">
                       Saved Gallery
                       <span className="galx-footer-link-sublabel">View and manage your library</span>
                     </Link>

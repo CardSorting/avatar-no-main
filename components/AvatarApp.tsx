@@ -16,7 +16,6 @@ import { loadWorkspaceProfile } from '../src/infrastructure/userProfile';
 import { useFirebaseSession } from '../src/ui/hooks/useFirebaseSession';
 
 import { IdeationStep } from './steps/IdeationStep';
-import { EditorStep } from './steps/EditorStep';
 import { CollectionStep } from './steps/CollectionStep';
 import { SaaSStep } from './steps/SaaSStep';
 import { LandingPage } from './saas/LandingPage';
@@ -60,7 +59,6 @@ export function AvatarApp({
 
   const [route, setRoute] = useState<AppRoute>(initialRoute);
   const [dashboardTab, setDashboardTab] = useState<DashboardTab>(initialDashboardTab);
-  const [isEditingAvatar, setIsEditingAvatar] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [onboardingTargetTab, setOnboardingTargetTab] =
     useState<OnboardingTargetTab>(initialOnboardingTargetTab);
@@ -119,7 +117,6 @@ export function AvatarApp({
     setOnboardingTargetTab(initialOnboardingTargetTab);
     setOnboardingLogin(initialOnboardingLogin);
     setIsMobileMenuOpen(false);
-    setIsEditingAvatar(false);
   }, [initialRoute, initialDashboardTab, initialOnboardingTargetTab, initialOnboardingLogin]);
 
   useEffect(() => {
@@ -169,7 +166,6 @@ export function AvatarApp({
     if (state.selectedAvatarId && state.selectedAvatarId !== prevAvatarIdRef.current) {
       if (dashboardTab === 'forge' || dashboardTab === 'overview') {
         setDashboardTab('library');
-        setIsEditingAvatar(false);
         router.push(dashboardPath('library'));
       }
     }
@@ -226,7 +222,6 @@ export function AvatarApp({
   const handleTabChange = (tabId: DashboardTab) => {
     setDashboardTab(tabId);
     setIsMobileMenuOpen(false);
-    setIsEditingAvatar(false);
     router.push(dashboardPath(tabId));
   };
 
@@ -316,25 +311,15 @@ export function AvatarApp({
               />
             )}
             {dashboardTab === 'library' && (
-              isEditingAvatar && selectedAvatar ? (
-                <EditorStep
-                  avatar={selectedAvatar}
-                  state={{ ...state, saas: saasDisplayState } as any}
-                  actions={actions as any}
-                  onBackToLibrary={() => setIsEditingAvatar(false)}
-                />
-              ) : (
-                <CollectionStep
-                  avatars={state.avatars}
-                  selectedAvatarId={state.selectedAvatarId}
-                  onSelect={handleCollectionSelect}
-                  onDeleteAll={actions.deleteAll}
-                  onDeleteAvatar={actions.deleteAvatar}
-                  onNavigateToEditor={() => setIsEditingAvatar(true)}
-                  onUpdateAvatar={actions.updateAvatar}
-                  onShareToFeed={shareToFeed}
-                />
-              )
+              <CollectionStep
+                avatars={state.avatars}
+                selectedAvatarId={state.selectedAvatarId}
+                onSelect={handleCollectionSelect}
+                onDeleteAll={actions.deleteAll}
+                onDeleteAvatar={actions.deleteAvatar}
+                onUpdateAvatar={actions.updateAvatar}
+                onShareToFeed={shareToFeed}
+              />
             )}
             {dashboardTab === 'billing' && (
               <SaaSStep

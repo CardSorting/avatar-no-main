@@ -23,6 +23,17 @@ function requireSignedInUser() {
   return user;
 }
 
+function isFirestorePermissionError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') {
+    return false;
+  }
+
+  const maybeFirebaseError = error as { code?: unknown; message?: unknown };
+  return maybeFirebaseError.code === 'permission-denied'
+    || (typeof maybeFirebaseError.message === 'string'
+      && maybeFirebaseError.message.includes('Missing or insufficient permissions'));
+}
+
 export interface CommunityPost {
   id: string;
   creatorId?: string;
@@ -500,7 +511,9 @@ class AvatarStorageService {
 
       return items;
     } catch (error) {
-      console.warn("Firestore access restricted (falling back to local seeds):", error);
+      if (!isFirestorePermissionError(error)) {
+        console.warn('Failed to load community posts from Firestore; falling back to local seeds:', error);
+      }
       return createSeedCommunityPosts();
     }
   }

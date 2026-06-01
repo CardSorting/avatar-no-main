@@ -11,7 +11,6 @@ interface CollectionStepProps {
   selectedAvatarId: string | null;
   onSelect: (id: string) => void;
   onDeleteAll: () => void;
-  onNavigateToEditor: () => void;
   onDeleteAvatar?: (id: string) => void; // Keeping singular for backward compat logic if needed
   onShareToFeed?: (avatar: Avatar) => void;
   onUpdateAvatar?: (updated: Avatar) => void;
@@ -32,7 +31,6 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
   selectedAvatarId, 
   onSelect, 
   onDeleteAll,
-  onNavigateToEditor,
   onDeleteAvatar,
   onShareToFeed,
   onUpdateAvatar
@@ -223,7 +221,6 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
                 setSelectedIds([]);
                 onSelect('');
             }}
-            onNavigateToEditor={onNavigateToEditor}
             onDelete={handleBatchDelete}
             onDownload={handleBatchDownload}
             onViewDetails={(a) => {
