@@ -10,6 +10,8 @@ import {
   Search,
   Compass,
   Heart,
+  LayoutGrid,
+  LayoutList,
   MessageCircle,
   Layers,
   Bookmark
@@ -22,6 +24,7 @@ import { auth } from '../../src/infrastructure/firebase';
 
 const DEFAULT_DISCOVERY_PAGE_SIZE = 9;
 const DISCOVERY_PAGE_SIZE_OPTIONS = [9, 18, 27] as const;
+type DiscoveryViewMode = 'grid' | 'list';
 const getPostCommentsCount = (post: CommunityPost) => post.commentsCount ?? post.comments.length;
 
 export default function DiscoveryPage() {
@@ -31,6 +34,7 @@ export default function DiscoveryPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [activeCategory, setActiveCategory] = useState('all');
+  const [viewMode, setViewMode] = useState<DiscoveryViewMode>('grid');
   const [currentPage, setCurrentPage] = useState(1);
   const [postsPerPage, setPostsPerPage] = useState(DEFAULT_DISCOVERY_PAGE_SIZE);
   const [activeCommentsPostId, setActiveCommentsPostId] = useState<string | null>(null);
@@ -378,6 +382,26 @@ export default function DiscoveryPage() {
                   ))}
                 </select>
               </label>
+              <div className="grid grid-cols-2 rounded-xl border border-slate-850 bg-slate-900 p-1">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('grid')}
+                  className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-[10px] font-bold uppercase ${viewMode === 'grid' ? 'bg-[#05cc47] text-black' : 'text-slate-400 hover:text-slate-200'}`}
+                  aria-pressed={viewMode === 'grid'}
+                >
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                  Grid
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('list')}
+                  className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-[10px] font-bold uppercase ${viewMode === 'list' ? 'bg-[#05cc47] text-black' : 'text-slate-400 hover:text-slate-200'}`}
+                  aria-pressed={viewMode === 'list'}
+                >
+                  <LayoutList className="h-3.5 w-3.5" />
+                  List
+                </button>
+              </div>
             </div>
 
             <div className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
@@ -432,10 +456,108 @@ export default function DiscoveryPage() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" style={{ gridAutoRows: 'auto' }}>
+            <div
+              className={viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6' : 'flex flex-col gap-3'}
+              style={viewMode === 'grid' ? { gridAutoRows: 'auto' } : undefined}
+            >
               {visibleWorks.map(art => {
                 const isLiked = art.hasLiked;
                 const isSaved = art.hasSaved;
+                if (viewMode === 'list') {
+                  return (
+                    <div key={art.id} className="rounded-2xl border border-slate-800 bg-slate-900 p-4 space-y-3 [content-visibility:auto] [contain-intrinsic-size:170px]">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div className="min-w-0 flex-1 space-y-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <ManagedImage
+                              src={art.creatorAvatar}
+                              alt={art.creatorName}
+                              className="h-8 w-8 rounded-full object-cover bg-slate-950 shrink-0"
+                              referrerPolicy="no-referrer"
+                            />
+                            <div className="min-w-0">
+                              <h3 className="text-sm font-bold text-white truncate">{art.title}</h3>
+                              <p className="text-[10px] text-slate-500 font-mono truncate">{art.creatorName} · {getRelativeTime(art.createdAt)}</p>
+                            </div>
+                          </div>
+                          <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">{art.prompt}</p>
+                          <div className="flex flex-wrap gap-1 overflow-hidden">
+                            <span className="text-[9px] font-mono text-[#00e59b] bg-emerald-950/40 px-1.5 py-0.5 rounded border border-[#00e59b]/20">{art.collection}</span>
+                            {art.tags.slice(0, 4).map(tag => (
+                              <span key={tag} className="text-[9px] font-mono text-slate-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800">#{tag}</span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap sm:justify-end items-center gap-2 shrink-0 text-xs text-slate-400">
+                          <button
+                            onClick={() => toggleLike(art.id)}
+                            className={`flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-2 transition ${isLiked ? 'text-red-400' : 'hover:text-white'}`}
+                            aria-label={isLiked ? `Unlike ${art.title}` : `Like ${art.title}`}
+                          >
+                            <Heart className={`w-4 h-4 ${isLiked ? 'fill-red-400' : ''}`} />
+                            <span>{art.likesCount}</span>
+                          </button>
+                          <button
+                            onClick={() => toggleCommentsPanel(art.id)}
+                            className={`flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-2 transition hover:text-white ${activeCommentsPostId === art.id ? 'text-[#00e59b]' : ''}`}
+                            aria-label="Toggle comments"
+                          >
+                            <MessageCircle className="w-4 h-4" />
+                            <span>{getPostCommentsCount(art)}</span>
+                          </button>
+                          <button
+                            onClick={() => toggleSave(art.id)}
+                            className={`p-2 rounded-lg border transition ${isSaved ? 'bg-[#00e59b] border-[#00e59b] text-black' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'}`}
+                            aria-label={isSaved ? `Unsave ${art.title}` : `Save ${art.title}`}
+                          >
+                            <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-black' : ''}`} />
+                          </button>
+                          <button
+                            onClick={() => handleRemix(art.prompt)}
+                            className="flex items-center gap-1 rounded-lg border border-[#00e59b]/25 bg-[#00e59b]/10 px-2.5 py-2 text-[#00e59b] hover:text-[#05cc47] transition"
+                            aria-label="Remix avatar prompt"
+                          >
+                            <Layers className="w-4 h-4" />
+                            <span>Remix</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {activeCommentsPostId === art.id && (
+                        <div className="pt-3 border-t border-slate-800 space-y-2 text-left">
+                          <span className="text-[9px] font-mono font-bold text-slate-500 uppercase block">Creator Notes ({getPostCommentsCount(art)})</span>
+                          <div className="space-y-1.5 max-h-28 overflow-y-auto pr-1">
+                            {art.comments.length === 0 ? (
+                              <p className="text-[10px] text-slate-500 italic">No notes yet. Add a note below.</p>
+                            ) : (
+                              art.comments.map(comm => (
+                                <div key={comm.id} className="text-[10px] bg-slate-950 p-2 rounded border border-slate-850 flex flex-col gap-0.5">
+                                  <span className="font-bold text-white font-mono text-[8px] uppercase">{comm.author}</span>
+                                  <span className="text-slate-400">{comm.text}</span>
+                                </div>
+                              ))
+                            )}
+                          </div>
+                          <form onSubmit={(e) => handleCommentSubmit(art.id, e)} className="flex gap-2 mt-1">
+                            <input
+                              type="text"
+                              value={commentDraft}
+                              onChange={(e) => setCommentDraft(e.target.value)}
+                              placeholder="Add a creator note..."
+                              className="flex-1 bg-slate-950 border border-slate-800 rounded px-2.5 py-1 text-[11px] text-slate-350 focus:border-[#00e59b] outline-none"
+                              maxLength={100}
+                            />
+                            <button type="submit" className="bg-[#05cc47] hover:bg-[#00e59b] text-black px-2.5 py-1 rounded text-[10px] font-bold transition">
+                              Send
+                            </button>
+                          </form>
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
                 return (
                   <div key={art.id} className="h-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden group hover:border-slate-700 transition flex flex-col justify-between [content-visibility:auto] [contain-intrinsic-size:560px]">
                     <div>

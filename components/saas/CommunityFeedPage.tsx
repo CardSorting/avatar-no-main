@@ -9,6 +9,8 @@ import {
   Folder,
   Heart,
   Layers,
+  LayoutGrid,
+  LayoutList,
   MessageCircle,
   Plus,
   Search,
@@ -49,6 +51,7 @@ interface CommunityFeedPageProps {
 }
 
 type FeedFilter = 'all' | 'trending' | 'recent' | 'watched' | 'saved' | 'user';
+type FeedViewMode = 'grid' | 'list';
 
 const DEFAULT_COLLECTION = 'Avatar Studies';
 const DEFAULT_POSTS_PER_PAGE = 12;
@@ -105,6 +108,8 @@ interface CommunityFeedPostCardProps {
   onCommentDraftChange: (draft: string) => void;
   onCommentSubmit: (postId: string, event: React.FormEvent) => void;
 }
+
+interface CommunityFeedPostListItemProps extends CommunityFeedPostCardProps {}
 
 const CommunityFeedPostCard: React.FC<CommunityFeedPostCardProps> = React.memo(({
   post,
@@ -296,6 +301,150 @@ const CommunityFeedPostCard: React.FC<CommunityFeedPostCardProps> = React.memo((
   );
 });
 
+const CommunityFeedPostListItem: React.FC<CommunityFeedPostListItemProps> = React.memo(({
+  post,
+  isSaved,
+  isWatched,
+  isRemixed,
+  isCopied,
+  isCommentsOpen,
+  commentDraft,
+  onLikePost,
+  onToggleSaved,
+  onToggleWatchedCreator,
+  onToggleComments,
+  onRemixPost,
+  onCopyPrompt,
+  onCommentDraftChange,
+  onCommentSubmit,
+}) => {
+  const collection = getPostCollection(post);
+  const title = getPostTitle(post);
+  const remixCount = post.remixesCount || Math.floor(post.likesCount / 9);
+
+  return (
+    <div className="rounded-2xl border border-slate-850 bg-slate-900 p-4 space-y-3 [content-visibility:auto] [contain-intrinsic-size:180px]">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <div className="min-w-0 flex-1 space-y-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <ManagedImage
+              src={post.creatorAvatar}
+              alt={post.creatorName}
+              className="h-8 w-8 rounded-full object-cover bg-slate-950 shrink-0"
+              referrerPolicy="no-referrer"
+            />
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <h3 className="text-sm font-bold text-white truncate">{title}</h3>
+                {post.isUserPost && (
+                  <span className="text-[8px] bg-[#00e59b]/20 text-[#00e59b] border border-[#00e59b]/30 px-1 py-0.2 rounded font-mono font-bold leading-normal shrink-0">YOU</span>
+                )}
+              </div>
+              <p className="text-[10px] text-slate-500 font-mono truncate">{post.creatorName} · {post.creatorTier}</p>
+            </div>
+          </div>
+
+          <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">{post.prompt}</p>
+
+          <div className="flex flex-wrap gap-1">
+            <span className="text-[8.5px] font-mono font-bold text-[#00e59b] bg-emerald-950/40 px-1.5 py-0.5 rounded border border-[#00e59b]/20">
+              {collection}
+            </span>
+            {post.tags.slice(0, 4).map((tag, idx) => (
+              <span key={`${post.id}-${tag}-${idx}`} className="text-[8.5px] font-mono font-bold text-slate-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800">
+                {tag.startsWith('#') ? tag : `#${tag}`}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap sm:justify-end items-center gap-2 shrink-0">
+          <button
+            onClick={() => onLikePost(post.id)}
+            className={`flex items-center gap-1.5 text-xs font-bold font-mono rounded-lg border border-slate-800 px-2.5 py-2 ${post.hasLiked ? 'text-red-500 bg-red-950/20' : 'text-slate-400 hover:text-slate-200 bg-slate-950'}`}
+          >
+            <Heart className={`w-4 h-4 ${post.hasLiked ? 'fill-red-500 text-red-500' : ''}`} />
+            <span>{post.likesCount}</span>
+          </button>
+          <button
+            onClick={() => onToggleComments(post.id)}
+            className={`flex items-center gap-1.5 text-xs font-bold font-mono rounded-lg border border-slate-800 px-2.5 py-2 ${isCommentsOpen ? 'text-[#00e59b] bg-[#00e59b]/10' : 'text-slate-400 hover:text-slate-200 bg-slate-950'}`}
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>{getPostCommentsCount(post)}</span>
+          </button>
+          <span className="flex items-center gap-1.5 text-xs font-bold font-mono text-slate-500 rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-2">
+            <Layers className="w-4 h-4 text-slate-500" />
+            {remixCount}
+          </span>
+          <button
+            onClick={() => onToggleSaved(post.id)}
+            className={`p-2 rounded-lg border transition ${isSaved ? 'bg-[#00e59b] border-[#00e59b] text-black' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'}`}
+            title={isSaved ? 'Remove from saved prompts' : 'Save prompt reference'}
+          >
+            <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-black text-black' : ''}`} />
+          </button>
+          <button
+            onClick={() => onToggleWatchedCreator(post.creatorName)}
+            className={`text-[9px] font-mono font-bold uppercase tracking-wider px-2.5 py-2 rounded-lg border transition flex items-center gap-1 ${isWatched ? 'bg-[#00e59b]/10 border-[#00e59b]/25 text-[#00e59b]' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'}`}
+          >
+            <UserPlus className="w-3 h-3" />
+            {isWatched ? 'Watching' : 'Watch'}
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <button
+          onClick={() => onRemixPost(post.id, post.prompt)}
+          className="da-btn-green text-[9px] font-black uppercase tracking-wider px-3 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 shadow-lg shadow-emerald-950/20"
+        >
+          <Layers className="w-3 h-3 text-black" />
+          {isRemixed ? 'Sent to Forge' : 'Make Variant'}
+        </button>
+        <button
+          onClick={() => onCopyPrompt(post.id, post.prompt)}
+          className="bg-slate-950 hover:bg-slate-800 text-slate-200 font-mono text-[9px] font-bold uppercase tracking-wider px-3 py-2 rounded-xl border border-slate-800 flex items-center gap-1 transition"
+        >
+          <Copy className="w-3 h-3 text-slate-400" />
+          <span>{isCopied ? 'Copied' : 'Copy Prompt'}</span>
+        </button>
+      </div>
+
+      {isCommentsOpen && (
+        <div className="pt-3 border-t border-slate-800 space-y-3 animate-scale-in">
+          <span className="text-[9px] font-mono font-extrabold text-slate-500 block uppercase">Creator Notes ({getPostCommentsCount(post)})</span>
+          <div className="space-y-2 max-h-[140px] overflow-y-auto pr-1 scrollbar-thin">
+            {post.comments.length === 0 ? (
+              <p className="text-[10px] text-slate-550 font-sans italic">No notes yet. Add a response below.</p>
+            ) : (
+              post.comments.map((comm) => (
+                <div key={comm.id} className="text-[11px] leading-normal bg-slate-950 p-2 rounded-lg border border-slate-850 flex flex-col gap-0.5">
+                  <span className="font-bold text-white font-mono text-[9px] uppercase tracking-wide">{comm.author}</span>
+                  <span className="text-slate-400">{comm.text}</span>
+                </div>
+              ))
+            )}
+          </div>
+          <form onSubmit={(event) => onCommentSubmit(post.id, event)} className="flex gap-2">
+            <input
+              type="text"
+              value={commentDraft}
+              onChange={(event) => onCommentDraftChange(event.target.value)}
+              placeholder="Add a creator note"
+              className="flex-1 bg-slate-950 border border-slate-800 rounded-lg py-1.5 px-2.5 text-[11px] text-slate-300 focus:border-[#00e59b] outline-none placeholder-slate-700"
+              maxLength={100}
+            />
+            <button type="submit" className="bg-[#05cc47] hover:bg-[#00e59b] text-black p-1.5 rounded-lg transition">
+              <Send className="w-3.5 h-3.5 text-black" />
+            </button>
+          </form>
+        </div>
+      )}
+    </div>
+  );
+});
+
 export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
   workspaceName,
   posts,
@@ -313,6 +462,7 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
   const [savedPostIds, setSavedPostIds] = useState<string[]>([]);
   const [watchedCreators, setWatchedCreators] = useState<string[]>(['@neon_dreamer']);
   const [collectionFilter, setCollectionFilter] = useState<string>('all');
+  const [viewMode, setViewMode] = useState<FeedViewMode>('grid');
   const [currentPage, setCurrentPage] = useState(1);
   const [postsPerPage, setPostsPerPage] = useState(DEFAULT_POSTS_PER_PAGE);
   const deferredSearchQuery = useDeferredValue(searchQuery);
@@ -614,6 +764,26 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
                     ))}
                   </select>
                 </label>
+                <div className="grid grid-cols-2 rounded-xl border border-slate-800 bg-slate-950 p-1">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('grid')}
+                    className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[10px] font-bold uppercase ${viewMode === 'grid' ? 'bg-[#05cc47] text-black' : 'text-slate-400 hover:text-slate-200'}`}
+                    aria-pressed={viewMode === 'grid'}
+                  >
+                    <LayoutGrid className="h-3.5 w-3.5" />
+                    Grid
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('list')}
+                    className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[10px] font-bold uppercase ${viewMode === 'list' ? 'bg-[#05cc47] text-black' : 'text-slate-400 hover:text-slate-200'}`}
+                    aria-pressed={viewMode === 'list'}
+                  >
+                    <LayoutList className="h-3.5 w-3.5" />
+                    List
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -664,9 +834,29 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
             </div>
           ) : (
             <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className={viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' : 'flex flex-col gap-3'}>
               {paginatedPosts.map((post) => (
-                <CommunityFeedPostCard
+                viewMode === 'grid' ? (
+                  <CommunityFeedPostCard
+                    key={post.id}
+                    post={post}
+                    isSaved={savedPostIdSet.has(post.id)}
+                    isWatched={watchedCreatorSet.has(post.creatorName)}
+                    isRemixed={Boolean(remixedStatusText[post.id])}
+                    isCopied={copiedPromptId === post.id}
+                    isCommentsOpen={activeCommentsPostId === post.id}
+                    commentDraft={activeCommentsPostId === post.id ? commentDraft : ''}
+                    onLikePost={onLikePost}
+                    onToggleSaved={toggleSaved}
+                    onToggleWatchedCreator={toggleWatchedCreator}
+                    onToggleComments={toggleCommentsPanel}
+                    onRemixPost={handleRemixClick}
+                    onCopyPrompt={handleCopyPrompt}
+                    onCommentDraftChange={setCommentDraft}
+                    onCommentSubmit={handleCommentSubmit}
+                  />
+                ) : (
+                  <CommunityFeedPostListItem
                   key={post.id}
                   post={post}
                   isSaved={savedPostIdSet.has(post.id)}
@@ -684,6 +874,7 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
                   onCommentDraftChange={setCommentDraft}
                   onCommentSubmit={handleCommentSubmit}
                 />
+                )
               ))}
             </div>
             <Pagination
