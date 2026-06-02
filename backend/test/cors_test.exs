@@ -1,5 +1,5 @@
 defmodule AvatarBackend.CorsTest do
-  use ExUnit.Case, async: true
+  use ExUnit.Case, async: false
 
   setup do
     original_origin = Application.get_env(:avatar_backend, :frontend_origin)

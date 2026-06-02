@@ -34,7 +34,10 @@ defmodule AvatarBackendWeb.BatchControllerTest do
     conn =
       conn
       |> auth(uid)
-      |> post("/api/batches", Jason.encode!(%{"jobs" => [%{"prompt" => "a"}, %{"prompt" => "b"}]}))
+      |> post(
+        "/api/batches",
+        Jason.encode!(%{"jobs" => [%{"prompt" => "a"}, %{"prompt" => "b"}]})
+      )
 
     body = json_response(conn, 202)
     assert body["totalJobs"] == 2
@@ -57,6 +60,74 @@ defmodule AvatarBackendWeb.BatchControllerTest do
     assert json_response(conn, 400)["error"] =~ "at least one job"
   end
 
+  test "rejects blank prompts and unsupported models", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    blank_conn =
+      conn
+      |> auth(uid)
+      |> post("/api/batches", Jason.encode!(%{"jobs" => [%{"prompt" => "   "}]}))
+
+    assert json_response(blank_conn, 400)["error"] =~ "prompt"
+
+    model_conn =
+      Phoenix.ConnTest.build_conn()
+      |> auth(uid)
+      |> post(
+        "/api/batches",
+        Jason.encode!(%{"jobs" => [%{"prompt" => "a", "model" => "not/a-model"}]})
+      )
+
+    assert json_response(model_conn, 400)["error"] == "Unsupported model"
+  end
+
+  test "rejects oversized batch prompt and reference image", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    prompt_conn =
+      conn
+      |> auth(uid)
+      |> post(
+        "/api/batches",
+        Jason.encode!(%{"jobs" => [%{"prompt" => String.duplicate("a", 4_001)}]})
+      )
+
+    assert json_response(prompt_conn, 413)["error"] =~ "prompt"
+
+    reference_conn =
+      Phoenix.ConnTest.build_conn()
+      |> auth(uid)
+      |> post(
+        "/api/batches",
+        Jason.encode!(%{
+          "referenceImage" => String.duplicate("a", 12_000_001),
+          "jobs" => [%{"prompt" => "a"}]
+        })
+      )
+
+    assert json_response(reference_conn, 413)["error"] =~ "Reference image"
+  end
+
+  test "shared reference image is accepted but not returned to the browser", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn =
+      conn
+      |> auth(uid)
+      |> post(
+        "/api/batches",
+        Jason.encode!(%{
+          "referenceImage" => "https://cdn.example.test/source.png",
+          "jobs" => [%{"prompt" => "a"}]
+        })
+      )
+
+    body = json_response(conn, 202)
+    assert body["referenceImage"] == nil
+    assert {:ok, batch} = AvatarBackend.Batches.get_batch(body["id"])
+    assert batch.reference_image == "https://cdn.example.test/source.png"
+  end
+
   test "shows a batch the user owns and 404s otherwise", %{conn: conn} do
     uid = "u-#{System.unique_integer([:positive])}"
 
@@ -70,7 +141,9 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
   test "cancels a batch the user owns", %{conn: conn} do
     uid = "u-#{System.unique_integer([:positive])}"
-    {:ok, batch} = AvatarBackend.Batches.create_batch(uid, [%{"prompt" => "a"}, %{"prompt" => "b"}])
+
+    {:ok, batch} =
+      AvatarBackend.Batches.create_batch(uid, [%{"prompt" => "a"}, %{"prompt" => "b"}])
 
     conn = conn |> auth(uid) |> delete("/api/batches/#{batch.id}")
     assert json_response(conn, 200)["status"] == "cancelled"

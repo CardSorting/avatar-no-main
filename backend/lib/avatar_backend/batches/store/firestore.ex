@@ -17,6 +17,7 @@ defmodule AvatarBackend.Batches.Store.Firestore do
 
   @batches "batches"
   @jobs "avatar_jobs"
+  @known_statuses ~w[pending dispatched running completed failed cancelled]
 
   @impl true
   def create_batch(%Batch{} = batch, jobs) do
@@ -43,6 +44,13 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       {:ok, fields} -> {:ok, decode_job(job_id, fields)}
       _ -> :error
     end
+  end
+
+  @impl true
+  def list_recoverable_batches do
+    [:pending, :running]
+    |> Enum.flat_map(&query_batches_by_status/1)
+    |> Enum.uniq_by(& &1.id)
   end
 
   @impl true
@@ -143,6 +151,31 @@ defmodule AvatarBackend.Batches.Store.Firestore do
     end
   end
 
+  defp query_batches_by_status(status) do
+    query = %{
+      "structuredQuery" => %{
+        "from" => [%{"collectionId" => @batches}],
+        "where" => %{
+          "fieldFilter" => %{
+            "field" => %{"fieldPath" => "status"},
+            "op" => "EQUAL",
+            "value" => %{"stringValue" => Atom.to_string(status)}
+          }
+        }
+      }
+    }
+
+    case run_query(query) do
+      {:ok, rows} ->
+        for %{"document" => %{"name" => name, "fields" => fields}} <- rows do
+          decode_batch(id_from_name(name), fields)
+        end
+
+      _ ->
+        []
+    end
+  end
+
   defp authed_request(method, url, body) do
     case FirebaseAdmin.get_access_token() do
       {:ok, token} ->
@@ -193,7 +226,10 @@ defmodule AvatarBackend.Batches.Store.Firestore do
 
   defp encode_value(nil), do: %{"nullValue" => nil}
   defp encode_value(value) when is_binary(value), do: %{"stringValue" => value}
-  defp encode_value(value) when is_integer(value), do: %{"integerValue" => Integer.to_string(value)}
+
+  defp encode_value(value) when is_integer(value),
+    do: %{"integerValue" => Integer.to_string(value)}
+
   defp encode_value(value) when is_atom(value), do: %{"stringValue" => Atom.to_string(value)}
   defp encode_value(%DateTime{} = dt), do: %{"timestampValue" => DateTime.to_iso8601(dt)}
 
@@ -247,8 +283,8 @@ defmodule AvatarBackend.Batches.Store.Firestore do
 
   defp status(fields, key) do
     case str(fields, key) do
-      nil -> :pending
-      value -> String.to_existing_atom(value)
+      value when value in @known_statuses -> String.to_existing_atom(value)
+      _ -> :pending
     end
   end
 

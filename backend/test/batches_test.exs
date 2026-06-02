@@ -1,3 +1,38 @@
+defmodule AvatarBackend.Test.FailingCloudTasks do
+  @behaviour AvatarBackend.CloudTasks
+
+  @impl true
+  def enqueue(_job), do: {:error, :forced_failure}
+
+  @impl true
+  def cancel(_task_name), do: :ok
+end
+
+defmodule AvatarBackend.Test.FailingBatchStore do
+  @behaviour AvatarBackend.Batches.Store
+
+  @impl true
+  def create_batch(_batch, _jobs), do: {:error, :store_unavailable}
+
+  @impl true
+  def get_batch(_batch_id), do: :error
+
+  @impl true
+  def get_job(_job_id), do: :error
+
+  @impl true
+  def list_recoverable_batches, do: []
+
+  @impl true
+  def list_jobs(_batch_id), do: []
+
+  @impl true
+  def update_batch(_batch_id, _attrs), do: {:error, :store_unavailable}
+
+  @impl true
+  def update_job(_job_id, _attrs), do: {:error, :store_unavailable}
+end
+
 defmodule AvatarBackend.BatchesTest do
   # async: false — exercises the global Scheduler/Store singletons and app env.
   use ExUnit.Case, async: false
@@ -7,6 +42,7 @@ defmodule AvatarBackend.BatchesTest do
   alias AvatarBackend.Events
 
   setup do
+    reset_batch_system()
     Application.put_env(:avatar_backend, :cloud_tasks_test_pid, self())
     on_exit(fn -> Application.delete_env(:avatar_backend, :cloud_tasks_test_pid) end)
     :ok
@@ -23,6 +59,65 @@ defmodule AvatarBackend.BatchesTest do
     end
   end
 
+  defp stop_orchestrator(batch_id) do
+    [{pid, _}] = Registry.lookup(AvatarBackend.Batches.Registry, batch_id)
+    ref = Process.monitor(pid)
+    GenServer.stop(pid)
+    assert_receive {:DOWN, ^ref, :process, ^pid, _reason}, 1_000
+  end
+
+  defp wait_for_orchestrator(batch_id, attempts \\ 20)
+  defp wait_for_orchestrator(_batch_id, 0), do: flunk("orchestrator did not recover")
+
+  defp wait_for_orchestrator(batch_id, attempts) do
+    case Registry.lookup(AvatarBackend.Batches.Registry, batch_id) do
+      [{pid, _}] when is_pid(pid) ->
+        pid
+
+      _ ->
+        Process.sleep(25)
+        wait_for_orchestrator(batch_id, attempts - 1)
+    end
+  end
+
+  defp reset_batch_system do
+    if Process.whereis(AvatarBackend.Batches.OrchestratorSupervisor) do
+      AvatarBackend.Batches.OrchestratorSupervisor
+      |> DynamicSupervisor.which_children()
+      |> Enum.each(fn
+        {_, pid, _, _} when is_pid(pid) ->
+          DynamicSupervisor.terminate_child(AvatarBackend.Batches.OrchestratorSupervisor, pid)
+
+        _child ->
+          :ok
+      end)
+    end
+
+    if Process.whereis(AvatarBackend.Batches.Scheduler) do
+      AvatarBackend.Batches.Scheduler.reset()
+    end
+
+    if Process.whereis(AvatarBackend.Batches.Store.InMemory) do
+      AvatarBackend.Batches.Store.InMemory.reset()
+    end
+  end
+
+  defp assert_batch(batch_id, predicate, attempts \\ 20)
+
+  defp assert_batch(batch_id, _predicate, 0),
+    do: flunk("batch #{batch_id} did not reach expected state")
+
+  defp assert_batch(batch_id, predicate, attempts) do
+    {:ok, batch} = Batches.get_batch(batch_id)
+
+    if predicate.(batch) do
+      batch
+    else
+      Process.sleep(25)
+      assert_batch(batch_id, predicate, attempts - 1)
+    end
+  end
+
   test "creates a batch, persists it, and starts running" do
     u = uid()
     Events.subscribe(Events.user_topic(u))
@@ -33,6 +128,23 @@ defmodule AvatarBackend.BatchesTest do
     assert stored.user_id == u
 
     assert_receive %Phoenix.Socket.Broadcast{event: "batch_started"}, 1_000
+  end
+
+  test "create_batch returns durable store errors without crashing" do
+    original_config = Application.get_env(:avatar_backend, AvatarBackend.Batches)
+
+    Application.put_env(
+      :avatar_backend,
+      AvatarBackend.Batches,
+      Keyword.put(original_config, :store, AvatarBackend.Test.FailingBatchStore)
+    )
+
+    on_exit(fn ->
+      Application.put_env(:avatar_backend, AvatarBackend.Batches, original_config)
+    end)
+
+    assert {:error, :store_unavailable} = Batches.create_batch(uid(), specs(1))
+    refute_receive {:cloud_task_enqueued, _job}, 200
   end
 
   test "enforces the per-user concurrency limit and drains as jobs finish" do
@@ -50,6 +162,32 @@ defmodule AvatarBackend.BatchesTest do
 
     assert {:ok, b} = Batches.get_batch(batch.id)
     assert b.completed_jobs == 1
+  end
+
+  test "dispatch failures fail jobs without leaking scheduler slots" do
+    original_config = Application.get_env(:avatar_backend, AvatarBackend.Batches)
+
+    Application.put_env(
+      :avatar_backend,
+      AvatarBackend.Batches,
+      Keyword.put(original_config, :cloud_tasks, AvatarBackend.Test.FailingCloudTasks)
+    )
+
+    on_exit(fn ->
+      Application.put_env(:avatar_backend, AvatarBackend.Batches, original_config)
+    end)
+
+    u = uid()
+    {:ok, batch} = Batches.create_batch(u, specs(2))
+
+    assert_batch(batch.id, fn stored ->
+      stored.status == :failed and stored.failed_jobs == 2
+    end)
+
+    stats = AvatarBackend.Batches.Scheduler.stats()
+    assert stats.global == 0
+    assert stats.queued == 0
+    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
   end
 
   test "broadcasts progress and completes the batch when all jobs succeed" do
@@ -100,11 +238,113 @@ defmodule AvatarBackend.BatchesTest do
     assert b.status == :cancelled
   end
 
+  test "cancelling a completed batch is an idempotent no-op" do
+    u = uid()
+    {:ok, batch} = Batches.create_batch(u, specs(1))
+    [job] = receive_enqueued(u, 1)
+
+    assert {:ok, completed} =
+             Batches.report(job.id, :completed, %{"imageUrl" => "https://img/1.png"})
+
+    assert completed.status == :completed
+
+    assert {:ok, still_completed} = Batches.cancel_batch(u, batch.id)
+    assert still_completed.status == :completed
+    assert still_completed.completed_jobs == 1
+    assert still_completed.cancelled_jobs == 0
+  end
+
+  test "late worker callbacks after cancellation do not resurrect the batch" do
+    original_config = Application.get_env(:avatar_backend, AvatarBackend.Batches)
+
+    Application.put_env(
+      :avatar_backend,
+      AvatarBackend.Batches,
+      Keyword.put(original_config, :max_per_user_concurrency, 1)
+    )
+
+    on_exit(fn ->
+      Application.put_env(:avatar_backend, AvatarBackend.Batches, original_config)
+    end)
+
+    AvatarBackend.Batches.Scheduler.reset()
+
+    u = uid()
+    {:ok, batch} = Batches.create_batch(u, specs(2))
+    [running] = receive_enqueued(u, 1)
+    assert {:ok, _} = Batches.report(running.id, :started)
+
+    assert {:ok, cancelled} = Batches.cancel_batch(u, batch.id)
+    assert cancelled.status == :cancelled
+    assert cancelled.cancelled_jobs == 1
+    assert AvatarBackend.Batches.Scheduler.stats().global == 1
+
+    assert {:ok, :ignored} =
+             Batches.report(running.id, :completed, %{"imageUrl" => "https://img/late.png"})
+
+    assert {:ok, stored} = Batches.get_batch(batch.id)
+    assert stored.status == :cancelled
+    assert stored.completed_jobs == 0
+    assert stored.cancelled_jobs == 2
+    assert AvatarBackend.Batches.Scheduler.stats().global == 0
+    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+  end
+
+  test "late callbacks against completed batches release restored in-flight slots" do
+    u = uid()
+    {:ok, batch} = Batches.create_batch(u, specs(1))
+    [job] = receive_enqueued(u, 1)
+    assert AvatarBackend.Batches.Scheduler.stats().global == 1
+
+    {:ok, _} =
+      AvatarBackend.Batches.store_impl().update_batch(batch.id, %{
+        status: :completed,
+        completed_jobs: 1
+      })
+
+    assert {:ok, :ignored} =
+             Batches.report(job.id, :completed, %{"imageUrl" => "https://img/late.png"})
+
+    assert AvatarBackend.Batches.Scheduler.stats().global == 0
+    assert {:ok, stored_job} = AvatarBackend.Batches.store_impl().get_job(job.id)
+    assert stored_job.status == :completed
+    assert {:ok, stored_batch} = Batches.get_batch(batch.id)
+    assert stored_batch.status == :completed
+  end
+
   test "rejects empty and oversized batches" do
     u = uid()
     assert {:error, :empty_batch} = Batches.create_batch(u, [])
     too_many = Batches.max_jobs_per_batch() + 1
     assert {:error, :too_many_jobs} = Batches.create_batch(u, specs(too_many))
+  end
+
+  test "rejects invalid job specs before scheduling" do
+    u = uid()
+
+    assert {:error, :missing_prompt} = Batches.create_batch(u, [%{"prompt" => ""}])
+
+    assert {:error, :invalid_model} =
+             Batches.create_batch(u, [%{"prompt" => "a", "model" => "bad/model"}])
+
+    assert {:error, :payload_too_large} =
+             Batches.create_batch(u, [%{"prompt" => String.duplicate("a", 4_001)}])
+
+    refute_receive {:cloud_task_enqueued, _job}, 200
+  end
+
+  test "keeps shared batch reference server-side only" do
+    u = uid()
+
+    assert {:ok, %Batch{} = batch} =
+             Batches.create_batch(u, [%{"prompt" => "avatar"}],
+               reference_image: "https://cdn.example.test/source.png"
+             )
+
+    assert batch.reference_image == "https://cdn.example.test/source.png"
+    assert Batch.to_map(batch)["referenceImage"] == nil
+    [job] = receive_enqueued(u, 1)
+    assert job.reference_image == nil
   end
 
   test "report on an unknown job returns an error" do
@@ -119,5 +359,195 @@ defmodule AvatarBackend.BatchesTest do
     assert {:ok, _} = Batches.report(job.id, :completed, %{"imageUrl" => "https://img/x.png"})
     # Orchestrator has stopped after finishing; duplicate degrades gracefully.
     assert {:ok, _} = Batches.report(job.id, :completed, %{"imageUrl" => "https://img/x.png"})
+  end
+
+  test "degraded worker callbacks update batch counters after orchestrator exits" do
+    u = uid()
+    Events.subscribe(Events.user_topic(u))
+
+    {:ok, batch} = Batches.create_batch(u, specs(2))
+    [first, second] = receive_enqueued(u, 2)
+    stop_orchestrator(batch.id)
+
+    assert {:ok, :degraded} =
+             Batches.report(first.id, :completed, %{"imageUrl" => "https://img/1.png"})
+
+    assert_receive %Phoenix.Socket.Broadcast{event: "batch_progress", payload: payload}, 1_000
+    assert payload["completedJobs"] == 1
+
+    assert {:ok, :degraded} =
+             Batches.report(second.id, :completed, %{"imageUrl" => "https://img/2.png"})
+
+    assert_receive %Phoenix.Socket.Broadcast{event: "batch_completed", payload: completed}, 1_000
+    assert completed["status"] == "completed"
+    assert completed["completedJobs"] == 2
+
+    assert {:ok, stored} = Batches.get_batch(batch.id)
+    assert stored.status == :completed
+    assert stored.completed_jobs == 2
+
+    assert {:ok, :ignored} =
+             Batches.report(second.id, :completed, %{"imageUrl" => "https://img/2.png"})
+
+    assert {:ok, still_stored} = Batches.get_batch(batch.id)
+    assert still_stored.completed_jobs == 2
+  end
+
+  test "degraded cancellation updates queued jobs after orchestrator exits" do
+    u = uid()
+    {:ok, batch} = Batches.create_batch(u, specs(3))
+    receive_enqueued(u, 3)
+    stop_orchestrator(batch.id)
+
+    assert {:ok, cancelled} = Batches.cancel_batch(u, batch.id)
+    assert cancelled.status == :cancelled
+    assert cancelled.cancelled_jobs == 3
+
+    jobs = Batches.list_jobs(batch.id)
+    assert Enum.all?(jobs, &(&1.status == :cancelled))
+  end
+
+  test "recovers orphaned running batches by restarting orchestration" do
+    u = uid()
+    {:ok, batch} = Batches.create_batch(u, specs(2))
+    receive_enqueued(u, 2)
+    stop_orchestrator(batch.id)
+
+    Batches.recover_active_batches()
+    assert is_pid(wait_for_orchestrator(batch.id))
+  end
+
+  test "recovery restores in-flight slots before dispatching pending jobs" do
+    original_config = Application.get_env(:avatar_backend, AvatarBackend.Batches)
+
+    Application.put_env(
+      :avatar_backend,
+      AvatarBackend.Batches,
+      Keyword.put(original_config, :max_per_user_concurrency, 1)
+    )
+
+    on_exit(fn ->
+      Application.put_env(:avatar_backend, AvatarBackend.Batches, original_config)
+    end)
+
+    AvatarBackend.Batches.Scheduler.reset()
+
+    u = uid()
+    {:ok, batch} = Batches.create_batch(u, specs(2))
+    [first] = receive_enqueued(u, 1)
+    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+
+    stop_orchestrator(batch.id)
+    AvatarBackend.Batches.Scheduler.reset()
+    assert AvatarBackend.Batches.Scheduler.stats().global == 0
+
+    Batches.recover_active_batches()
+    assert is_pid(wait_for_orchestrator(batch.id))
+    assert AvatarBackend.Batches.Scheduler.stats().global == 1
+    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+
+    assert {:ok, _} = Batches.report(first.id, :completed, %{"imageUrl" => "https://img/1.png"})
+    [second] = receive_enqueued(u, 1)
+    assert {:ok, _} = Batches.report(second.id, :completed, %{"imageUrl" => "https://img/2.png"})
+  end
+
+  test "recovery seeds all in-flight slots before dispatching other recovered batches" do
+    original_config = Application.get_env(:avatar_backend, AvatarBackend.Batches)
+
+    Application.put_env(
+      :avatar_backend,
+      AvatarBackend.Batches,
+      original_config
+      |> Keyword.put(:max_global_concurrency, 1)
+      |> Keyword.put(:max_per_user_concurrency, 1)
+    )
+
+    on_exit(fn ->
+      Application.put_env(:avatar_backend, AvatarBackend.Batches, original_config)
+    end)
+
+    AvatarBackend.Batches.Scheduler.reset()
+
+    first_user = uid()
+    second_user = uid()
+
+    {:ok, first_batch} = Batches.create_batch(first_user, specs(1))
+    [first_job] = receive_enqueued(first_user, 1)
+
+    {:ok, second_batch} = Batches.create_batch(second_user, specs(1))
+    refute_receive {:cloud_task_enqueued, %{user_id: ^second_user}}, 200
+
+    stop_orchestrator(first_batch.id)
+    stop_orchestrator(second_batch.id)
+    AvatarBackend.Batches.Scheduler.reset()
+
+    Batches.recover_active_batches()
+    assert is_pid(wait_for_orchestrator(first_batch.id))
+    assert is_pid(wait_for_orchestrator(second_batch.id))
+    assert AvatarBackend.Batches.Scheduler.stats().global == 1
+    refute_receive {:cloud_task_enqueued, %{user_id: ^second_user}}, 200
+
+    assert {:ok, _} =
+             Batches.report(first_job.id, :completed, %{"imageUrl" => "https://img/1.png"})
+
+    [second_job] = receive_enqueued(second_user, 1)
+
+    assert {:ok, completed} =
+             Batches.report(second_job.id, :completed, %{"imageUrl" => "https://img/2.png"})
+
+    assert completed.status == :completed
+  end
+
+  test "recovery reconciles stale batch counters from terminal jobs" do
+    u = uid()
+    {:ok, batch} = Batches.create_batch(u, specs(3))
+    [first, second, third] = receive_enqueued(u, 3)
+    stop_orchestrator(batch.id)
+
+    {:ok, _} =
+      AvatarBackend.Batches.store_impl().update_job(first.id, %{
+        status: :completed,
+        image_url: "https://img/1.png"
+      })
+
+    Batches.recover_active_batches()
+    assert is_pid(wait_for_orchestrator(batch.id))
+
+    assert {:ok, _} = Batches.report(second.id, :completed, %{"imageUrl" => "https://img/2.png"})
+
+    assert {:ok, completed} =
+             Batches.report(third.id, :completed, %{"imageUrl" => "https://img/3.png"})
+
+    assert completed.status == :completed
+
+    assert {:ok, stored} = Batches.get_batch(batch.id)
+    assert stored.status == :completed
+    assert stored.completed_jobs == 3
+  end
+
+  test "recovery finalizes stale batches whose jobs are already terminal" do
+    u = uid()
+    {:ok, batch} = Batches.create_batch(u, specs(2))
+    [first, second] = receive_enqueued(u, 2)
+    stop_orchestrator(batch.id)
+
+    {:ok, _} =
+      AvatarBackend.Batches.store_impl().update_job(first.id, %{
+        status: :completed,
+        image_url: "https://img/1.png"
+      })
+
+    {:ok, _} =
+      AvatarBackend.Batches.store_impl().update_job(second.id, %{
+        status: :completed,
+        image_url: "https://img/2.png"
+      })
+
+    stats = Batches.recover_active_batches()
+    assert stats.finalized >= 1
+
+    assert {:ok, stored} = Batches.get_batch(batch.id)
+    assert stored.status == :completed
+    assert stored.completed_jobs == 2
   end
 end

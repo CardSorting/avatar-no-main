@@ -37,11 +37,23 @@ defmodule AvatarBackend.Batches.Orchestrator do
 
   @impl true
   def handle_continue({:start, jobs}, state) do
-    batch = %{state.batch | status: :running}
+    batch =
+      state.batch
+      |> reconcile_counts(jobs)
+      |> Map.put(:status, :running)
+
     persist_batch(batch)
     broadcast(batch, "batch_started", Batch.to_map(batch))
 
-    entries = Enum.map(jobs, fn %AvatarJob{} = job -> %{job_id: job.id, user_id: job.user_id} end)
+    jobs
+    |> Enum.filter(&AvatarJob.in_flight?/1)
+    |> Scheduler.restore_in_flight()
+
+    entries =
+      jobs
+      |> Enum.filter(&(&1.status == :pending))
+      |> Enum.map(fn %AvatarJob{} = job -> %{job_id: job.id, user_id: job.user_id} end)
+
     Scheduler.enqueue(entries)
 
     {:noreply, %{state | batch: batch}}
@@ -87,14 +99,16 @@ defmodule AvatarBackend.Batches.Orchestrator do
 
   defp apply_event(state, job_id, :completed, attrs) do
     image_url = Map.get(attrs, "imageUrl") || Map.get(attrs, :image_url)
-    {:ok, job} = Batches.store_impl().update_job(job_id, %{status: :completed, image_url: image_url})
+
+    {:ok, job} =
+      Batches.store_impl().update_job(job_id, %{status: :completed, image_url: image_url})
 
     batch = %{state.batch | completed_jobs: state.batch.completed_jobs + 1}
     persist_counts(batch)
 
     broadcast(batch, "avatar_completed", AvatarJob.to_map(job))
     broadcast_progress(batch)
-    Scheduler.done(batch.user_id)
+    Scheduler.done(job)
 
     %{state | batch: batch, statuses: Map.put(state.statuses, job_id, :completed)}
   end
@@ -108,7 +122,7 @@ defmodule AvatarBackend.Batches.Orchestrator do
 
     broadcast(batch, "avatar_failed", AvatarJob.to_map(job))
     broadcast_progress(batch)
-    Scheduler.done(batch.user_id)
+    Scheduler.done(job)
 
     %{state | batch: batch, statuses: Map.put(state.statuses, job_id, :failed)}
   end
@@ -125,8 +139,9 @@ defmodule AvatarBackend.Batches.Orchestrator do
     end
   end
 
-  defp finished_status(%Batch{total_jobs: total, failed_jobs: failed}) when failed >= total and total > 0,
-    do: :failed
+  defp finished_status(%Batch{total_jobs: total, failed_jobs: failed})
+       when failed >= total and total > 0,
+       do: :failed
 
   defp finished_status(_batch), do: :completed
 
@@ -139,7 +154,7 @@ defmodule AvatarBackend.Batches.Orchestrator do
 
   defp cancel_job(state, %AvatarJob{status: :dispatched} = job) do
     CloudTasks.cancel(job.task_name)
-    Scheduler.done(job.user_id)
+    Scheduler.done(job)
     Batches.store_impl().update_job(job.id, %{status: :cancelled})
     bump_cancelled(state, job.id)
   end
@@ -151,6 +166,17 @@ defmodule AvatarBackend.Batches.Orchestrator do
     batch = %{state.batch | cancelled_jobs: state.batch.cancelled_jobs + 1}
     %{state | batch: batch, statuses: Map.put(state.statuses, job_id, :cancelled)}
   end
+
+  defp reconcile_counts(%Batch{} = batch, jobs) do
+    %{
+      batch
+      | completed_jobs: count_existing(jobs, :completed),
+        failed_jobs: count_existing(jobs, :failed),
+        cancelled_jobs: count_existing(jobs, :cancelled)
+    }
+  end
+
+  defp count_existing(jobs, status), do: Enum.count(jobs, &(&1.status == status))
 
   # --- persistence / broadcasting ---------------------------------------------
 

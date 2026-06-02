@@ -8,6 +8,10 @@ import { getFreshIdToken } from './authToken';
 import { getAppCheckHeaderToken } from './appCheck';
 import { AVATAR_API_URL } from './avatarApi';
 
+const MAX_BATCH_JOBS = 100;
+const MAX_BATCH_PROMPT_CHARS = 4000;
+const MAX_BATCH_REFERENCE_IMAGE_CHARS = 12_000_000;
+
 function apiBase(): string {
   try {
     return `${new URL(AVATAR_API_URL).origin}/api`;
@@ -58,18 +62,49 @@ async function parseError(response: Response): Promise<string> {
   return typeof data.error === 'string' ? data.error : `Request failed: ${response.statusText}`;
 }
 
+function assertBatchWithinMemoryBudget(jobs: AvatarJobSpec[], options: { referenceImage?: string }): void {
+  if (jobs.length === 0) {
+    throw new Error('A batch must contain at least one job.');
+  }
+
+  if (jobs.length > MAX_BATCH_JOBS) {
+    throw new Error(`Batch exceeds the maximum of ${MAX_BATCH_JOBS} jobs.`);
+  }
+
+  for (const job of jobs) {
+    if (!job.prompt?.trim()) {
+      throw new Error('Every batch job must include a prompt.');
+    }
+    if (job.prompt.length > MAX_BATCH_PROMPT_CHARS) {
+      throw new Error(`Batch prompts must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
+    }
+    if (job.referenceImage && job.referenceImage.length > MAX_BATCH_REFERENCE_IMAGE_CHARS) {
+      throw new Error('Reference image is too large for queued processing.');
+    }
+  }
+
+  if (options.referenceImage && options.referenceImage.length > MAX_BATCH_REFERENCE_IMAGE_CHARS) {
+    throw new Error('Reference image is too large for queued processing.');
+  }
+}
+
 /** Creates a batch of avatar jobs. Returns the initial batch state (202 Accepted). */
 export async function createBatch(
   jobs: AvatarJobSpec[],
   options: { referenceImage?: string } = {}
 ): Promise<BatchState> {
+  assertBatchWithinMemoryBudget(jobs, options);
   const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
+  const body = JSON.stringify({
+    jobs,
+    ...(options.referenceImage ? { referenceImage: options.referenceImage } : {}),
+  });
 
   const response = await fetch(`${apiBase()}/batches`, {
     method: 'POST',
     credentials: 'omit',
     headers,
-    body: JSON.stringify({ jobs, ...(options.referenceImage ? { referenceImage: options.referenceImage } : {}) }),
+    body,
   });
 
   if (!response.ok) {

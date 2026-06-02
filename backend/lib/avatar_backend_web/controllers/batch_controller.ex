@@ -22,6 +22,27 @@ defmodule AvatarBackendWeb.BatchController do
       {:error, :too_many_jobs} ->
         error(conn, 400, "Batch exceeds the maximum of #{Batches.max_jobs_per_batch()} jobs")
 
+      {:error, :missing_prompt} ->
+        error(conn, 400, "Every batch job must include a prompt")
+
+      {:error, :invalid_model} ->
+        error(conn, 400, "Unsupported model")
+
+      {:error, :invalid_job} ->
+        error(conn, 400, "Batch jobs must be objects with a prompt")
+
+      {:error, :invalid_reference_image} ->
+        error(conn, 400, "Reference image must be a string")
+
+      {:error, :payload_too_large} ->
+        error(conn, 413, "Batch prompt is too large")
+
+      {:error, :reference_image_too_large} ->
+        error(conn, 413, "Reference image is too large for queued processing")
+
+      {:error, {:reference_image_storage_failed, _reason}} ->
+        error(conn, 502, "Reference image storage failed")
+
       {:error, _reason} ->
         error(conn, 500, "Could not create batch")
     end

@@ -19,6 +19,7 @@ defmodule AvatarBackend.Application do
           AvatarBackend.Batches.Scheduler,
           {DynamicSupervisor,
            name: AvatarBackend.Batches.OrchestratorSupervisor, strategy: :one_for_one},
+          AvatarBackend.Batches.Recovery,
           AvatarBackendWeb.Endpoint
         ]
 

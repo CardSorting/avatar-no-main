@@ -13,6 +13,7 @@ defmodule AvatarBackend.Batches.Store do
   @callback create_batch(Batch.t(), [AvatarJob.t()]) :: :ok | {:error, term()}
   @callback get_batch(batch_id :: String.t()) :: {:ok, Batch.t()} | :error
   @callback get_job(job_id :: String.t()) :: {:ok, AvatarJob.t()} | :error
+  @callback list_recoverable_batches() :: [Batch.t()]
   @callback list_jobs(batch_id :: String.t()) :: [AvatarJob.t()]
   @callback update_batch(batch_id :: String.t(), attrs :: map()) ::
               {:ok, Batch.t()} | {:error, term()}

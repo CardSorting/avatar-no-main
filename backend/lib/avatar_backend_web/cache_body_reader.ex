@@ -7,9 +7,22 @@ defmodule AvatarBackendWeb.CacheBodyReader do
 
   @doc false
   def read_body(conn, opts) do
-    {:ok, body, conn} = Plug.Conn.read_body(conn, opts)
-    conn = update_in(conn.assigns[:raw_body], fn chunks -> [body | chunks || []] end)
-    {:ok, body, conn}
+    read_body(conn, opts, [])
+  end
+
+  defp read_body(conn, opts, acc) do
+    case Plug.Conn.read_body(conn, opts) do
+      {:ok, body, conn} ->
+        body = IO.iodata_to_binary(Enum.reverse([body | acc]))
+        conn = update_in(conn.assigns[:raw_body], fn chunks -> [body | chunks || []] end)
+        {:ok, body, conn}
+
+      {:more, body, conn} ->
+        read_body(conn, opts, [body | acc])
+
+      {:error, reason} ->
+        {:error, reason}
+    end
   end
 
   @doc "Returns the cached raw request body as a single binary."

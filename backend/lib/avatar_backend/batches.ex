@@ -7,10 +7,13 @@ defmodule AvatarBackend.Batches do
   require Logger
 
   alias AvatarBackend.Batches.{AvatarJob, Batch, Orchestrator}
-  alias AvatarBackend.Events
+  alias AvatarBackend.{CloudTasks, Events, ImageStorage, RequestLimits}
 
   @registry AvatarBackend.Batches.Registry
   @supervisor AvatarBackend.Batches.OrchestratorSupervisor
+  @max_prompt_chars 4_000
+  @max_reference_image_chars 12_000_000
+  @max_durable_reference_image_chars 900_000
 
   # --- configuration accessors -------------------------------------------------
 
@@ -26,42 +29,43 @@ defmodule AvatarBackend.Batches do
   persists them, and starts the orchestrator. Returns `{:ok, batch}`.
   """
   def create_batch(uid, job_specs, attrs \\ %{}) when is_binary(uid) and is_list(job_specs) do
-    with :ok <- validate_count(job_specs) do
+    with {:ok, job_specs} <- normalize_job_specs(job_specs) do
       now = DateTime.utc_now()
       batch_id = generate_id("batch")
-      reference_image = Map.get(attrs, "referenceImage") || Map.get(attrs, :reference_image)
 
-      batch = %Batch{
-        id: batch_id,
-        user_id: uid,
-        status: :pending,
-        total_jobs: length(job_specs),
-        reference_image: reference_image,
-        created_at: now,
-        updated_at: now
-      }
+      with {:ok, reference_image} <- normalize_batch_reference(uid, batch_id, attrs) do
+        batch = %Batch{
+          id: batch_id,
+          user_id: uid,
+          status: :pending,
+          total_jobs: length(job_specs),
+          reference_image: reference_image,
+          created_at: now,
+          updated_at: now
+        }
 
-      jobs =
-        Enum.map(job_specs, fn spec ->
-          %AvatarJob{
-            id: generate_id("job"),
-            batch_id: batch_id,
-            user_id: uid,
-            status: :pending,
-            prompt: to_string(Map.get(spec, "prompt") || Map.get(spec, :prompt) || ""),
-            model: Map.get(spec, "model") || Map.get(spec, :model),
-            reference_image: Map.get(spec, "referenceImage") || Map.get(spec, :reference_image),
-            created_at: now,
-            updated_at: now
-          }
-        end)
+        jobs =
+          Enum.map(job_specs, fn spec ->
+            %AvatarJob{
+              id: generate_id("job"),
+              batch_id: batch_id,
+              user_id: uid,
+              status: :pending,
+              prompt: spec.prompt,
+              model: spec.model,
+              reference_image: spec.reference_image,
+              created_at: now,
+              updated_at: now
+            }
+          end)
 
-      :ok = store_impl().create_batch(batch, jobs)
-
-      case DynamicSupervisor.start_child(@supervisor, {Orchestrator, {batch, jobs}}) do
-        {:ok, _pid} -> {:ok, batch}
-        {:error, {:already_started, _pid}} -> {:ok, batch}
-        {:error, reason} -> {:error, reason}
+        with :ok <- store_impl().create_batch(batch, jobs) do
+          case DynamicSupervisor.start_child(@supervisor, {Orchestrator, {batch, jobs}}) do
+            {:ok, _pid} -> {:ok, batch}
+            {:error, {:already_started, _pid}} -> {:ok, batch}
+            {:error, reason} -> {:error, reason}
+          end
+        end
       end
     end
   end
@@ -83,13 +87,21 @@ defmodule AvatarBackend.Batches do
   @doc "Cancels a batch the user owns."
   def cancel_batch(uid, batch_id) do
     case get_batch(batch_id) do
+      {:ok, %Batch{user_id: ^uid, status: status} = batch}
+      when status in [:completed, :failed, :cancelled] ->
+        {:ok, batch}
+
       {:ok, %Batch{user_id: ^uid}} ->
         case whereis(batch_id) do
           {:ok, pid} ->
-            Orchestrator.cancel(pid)
+            try do
+              Orchestrator.cancel(pid)
+            catch
+              :exit, _ -> cancel_without_orchestrator(batch_id)
+            end
 
           :error ->
-            store_impl().update_batch(batch_id, %{status: :cancelled})
+            cancel_without_orchestrator(batch_id)
         end
 
       {:ok, _other} ->
@@ -101,6 +113,33 @@ defmodule AvatarBackend.Batches do
   end
 
   @doc """
+  Restarts orchestration for persisted pending/running batches.
+
+  Used on application startup after the durable store, scheduler, registry and
+  orchestrator supervisor are running. Terminal-but-not-finalized batches are
+  finalized from their job projection; batches with pending/running work get a
+  fresh orchestrator.
+  """
+  def recover_active_batches do
+    recoverable =
+      store_impl().list_recoverable_batches()
+      |> Enum.map(fn %Batch{} = batch -> {batch, list_jobs(batch.id)} end)
+
+    recoverable
+    |> Enum.flat_map(fn {_batch, jobs} -> Enum.filter(jobs, &AvatarJob.in_flight?/1) end)
+    |> AvatarBackend.Batches.Scheduler.restore_in_flight()
+
+    recoverable
+    |> Enum.reduce(%{recovered: 0, finalized: 0, skipped: 0}, fn batch, acc ->
+      case recover_batch(batch) do
+        :recovered -> Map.update!(acc, :recovered, &(&1 + 1))
+        :finalized -> Map.update!(acc, :finalized, &(&1 + 1))
+        :skipped -> Map.update!(acc, :skipped, &(&1 + 1))
+      end
+    end)
+  end
+
+  @doc """
   Reports a worker event for a job (`:started | :completed | :failed`). Routes to
   the batch's orchestrator; degrades to a direct store update + broadcast if the
   orchestrator is no longer running.
@@ -108,16 +147,26 @@ defmodule AvatarBackend.Batches do
   def report(job_id, event, attrs \\ %{}) when event in [:started, :completed, :failed] do
     case store_impl().get_job(job_id) do
       {:ok, %AvatarJob{} = job} ->
-        case whereis(job.batch_id) do
-          {:ok, pid} ->
-            try do
-              Orchestrator.report(pid, job_id, event, attrs)
-            catch
-              :exit, _ -> degraded_report(job, event, attrs)
-            end
+        if AvatarJob.terminal?(job) do
+          {:ok, :ignored}
+        else
+          case report_gate(job, event, attrs) do
+            :continue ->
+              case whereis(job.batch_id) do
+                {:ok, pid} ->
+                  try do
+                    Orchestrator.report(pid, job_id, event, attrs)
+                  catch
+                    :exit, _ -> degraded_report(job, event, attrs)
+                  end
 
-          :error ->
-            degraded_report(job, event, attrs)
+                :error ->
+                  degraded_report(job, event, attrs)
+              end
+
+            {:halt, result} ->
+              result
+          end
         end
 
       :error ->
@@ -126,6 +175,177 @@ defmodule AvatarBackend.Batches do
   end
 
   # --- helpers -----------------------------------------------------------------
+
+  defp recover_batch({%Batch{} = batch, jobs}) do
+    case whereis(batch.id) do
+      {:ok, _pid} ->
+        :skipped
+
+      :error ->
+        cond do
+          jobs == [] ->
+            :skipped
+
+          Enum.all?(jobs, &AvatarJob.terminal?/1) ->
+            finalize_recovered_batch(batch, jobs)
+            :finalized
+
+          true ->
+            start_recovered_orchestrator(batch, jobs)
+        end
+    end
+  end
+
+  defp start_recovered_orchestrator(batch, jobs) do
+    case DynamicSupervisor.start_child(@supervisor, {Orchestrator, {batch, jobs}}) do
+      {:ok, _pid} ->
+        :recovered
+
+      {:error, {:already_started, _pid}} ->
+        :skipped
+
+      {:error, reason} ->
+        Logger.error("Failed to recover batch #{batch.id}: #{inspect(reason)}")
+        :skipped
+    end
+  end
+
+  defp finalize_recovered_batch(batch, jobs) do
+    counts = job_counts(jobs)
+
+    status =
+      if counts.failed_jobs >= batch.total_jobs and batch.total_jobs > 0,
+        do: :failed,
+        else: :completed
+
+    store_impl().update_batch(batch.id, Map.put(counts, :status, status))
+  end
+
+  defp job_counts(jobs) do
+    %{
+      completed_jobs: count_existing(jobs, :completed),
+      failed_jobs: count_existing(jobs, :failed),
+      cancelled_jobs: count_existing(jobs, :cancelled)
+    }
+  end
+
+  defp normalize_job_specs(job_specs) do
+    normalized =
+      Enum.reduce_while(job_specs, {:ok, []}, fn spec, {:ok, acc} ->
+        case normalize_job_spec(spec) do
+          {:ok, normalized} -> {:cont, {:ok, [normalized | acc]}}
+          {:error, reason} -> {:halt, {:error, reason}}
+        end
+      end)
+
+    with {:ok, specs} <- normalized,
+         specs <- Enum.reverse(specs),
+         :ok <- validate_count(specs) do
+      {:ok, specs}
+    end
+  end
+
+  defp normalize_job_spec(spec) when is_map(spec) do
+    prompt = Map.get(spec, "prompt") || Map.get(spec, :prompt)
+    model = Map.get(spec, "model") || Map.get(spec, :model)
+    reference_image = Map.get(spec, "referenceImage") || Map.get(spec, :reference_image)
+
+    with {:ok, prompt} <- normalize_prompt(prompt),
+         :ok <- validate_model(model),
+         {:ok, reference_image} <- normalize_job_reference(reference_image) do
+      {:ok, %{prompt: prompt, model: model, reference_image: reference_image}}
+    end
+  end
+
+  defp normalize_job_spec(_spec), do: {:error, :invalid_job}
+
+  defp normalize_prompt(prompt) when is_binary(prompt) do
+    trimmed = String.trim(prompt)
+
+    cond do
+      trimmed == "" -> {:error, :missing_prompt}
+      byte_size(trimmed) > @max_prompt_chars -> {:error, :payload_too_large}
+      true -> {:ok, trimmed}
+    end
+  end
+
+  defp normalize_prompt(_prompt), do: {:error, :missing_prompt}
+
+  defp validate_model(nil), do: :ok
+
+  defp validate_model(model) when is_binary(model) do
+    if model in RequestLimits.allowed_models() do
+      :ok
+    else
+      {:error, :invalid_model}
+    end
+  end
+
+  defp validate_model(_model), do: {:error, :invalid_model}
+
+  defp normalize_job_reference(nil), do: {:ok, nil}
+
+  defp normalize_job_reference(reference_image) when is_binary(reference_image) do
+    with {:ok, reference_image} <- normalize_reference_string(reference_image) do
+      ensure_durable_reference(reference_image)
+    end
+  end
+
+  defp normalize_job_reference(_reference_image), do: {:error, :invalid_reference_image}
+
+  defp normalize_batch_reference(uid, batch_id, attrs) do
+    attrs = attrs_map(attrs)
+    reference_image = Map.get(attrs, "referenceImage") || Map.get(attrs, :reference_image)
+
+    with {:ok, reference_image} <- normalize_reference_string(reference_image) do
+      cond do
+        is_nil(reference_image) ->
+          {:ok, nil}
+
+        remote_image?(reference_image) ->
+          {:ok, reference_image}
+
+        true ->
+          case ImageStorage.store_avatar_image(reference_image, uid, "#{batch_id}-reference") do
+            {:ok, stored_reference} -> ensure_durable_reference(stored_reference)
+            {:error, reason} -> {:error, {:reference_image_storage_failed, reason}}
+          end
+      end
+    end
+  end
+
+  defp attrs_map(attrs) when is_map(attrs), do: attrs
+  defp attrs_map(attrs) when is_list(attrs), do: Map.new(attrs)
+  defp attrs_map(_attrs), do: %{}
+
+  defp normalize_reference_string(nil), do: {:ok, nil}
+
+  defp normalize_reference_string(reference_image) when is_binary(reference_image) do
+    trimmed = String.trim(reference_image)
+
+    cond do
+      trimmed == "" -> {:ok, nil}
+      byte_size(trimmed) > @max_reference_image_chars -> {:error, :reference_image_too_large}
+      true -> {:ok, trimmed}
+    end
+  end
+
+  defp normalize_reference_string(_reference_image), do: {:error, :invalid_reference_image}
+
+  defp ensure_durable_reference(reference_image) do
+    if durable_store?() and !remote_image?(reference_image) and
+         byte_size(reference_image) > @max_durable_reference_image_chars do
+      {:error, :reference_image_too_large}
+    else
+      {:ok, reference_image}
+    end
+  end
+
+  defp durable_store?, do: store_impl() == AvatarBackend.Batches.Store.Firestore
+
+  defp remote_image?("http://" <> _), do: true
+  defp remote_image?("https://" <> _), do: true
+  defp remote_image?(_), do: false
 
   defp validate_count(job_specs) do
     count = length(job_specs)
@@ -144,20 +364,157 @@ defmodule AvatarBackend.Batches do
     end
   end
 
+  defp cancel_without_orchestrator(batch_id) do
+    jobs = store_impl().list_jobs(batch_id)
+    AvatarBackend.Batches.Scheduler.remove(Enum.map(jobs, & &1.id))
+
+    cancelled =
+      Enum.reduce(jobs, 0, fn
+        %AvatarJob{status: status}, count when status in [:pending, :dispatched] ->
+          count + 1
+
+        _job, count ->
+          count
+      end)
+
+    Enum.each(jobs, fn
+      %AvatarJob{status: :dispatched} = job ->
+        CloudTasks.cancel(job.task_name)
+        AvatarBackend.Batches.Scheduler.done(job)
+        store_impl().update_job(job.id, %{status: :cancelled})
+
+      %AvatarJob{status: status} = job when status in [:pending, :dispatched] ->
+        store_impl().update_job(job.id, %{status: :cancelled})
+
+      _job ->
+        :ok
+    end)
+
+    store_impl().update_batch(batch_id, %{
+      status: :cancelled,
+      cancelled_jobs: cancelled + count_existing(jobs, :cancelled),
+      completed_jobs: count_existing(jobs, :completed),
+      failed_jobs: count_existing(jobs, :failed)
+    })
+  end
+
+  defp report_gate(%AvatarJob{} = job, event, attrs) do
+    case store_impl().get_batch(job.batch_id) do
+      {:ok, %Batch{status: :cancelled}} ->
+        {:halt, absorb_cancelled_batch_report(job)}
+
+      {:ok, %Batch{status: status}} when status in [:completed, :failed] ->
+        {:halt, absorb_terminal_batch_report(job, status, event, attrs)}
+
+      {:ok, %Batch{}} ->
+        :continue
+
+      :error ->
+        :continue
+    end
+  end
+
+  defp absorb_cancelled_batch_report(%AvatarJob{} = job) do
+    {:ok, _updated} = store_impl().update_job(job.id, %{status: :cancelled})
+    recompute_batch_progress(job.batch_id, :cancelled)
+    AvatarBackend.Batches.Scheduler.done(job)
+    {:ok, :ignored}
+  end
+
+  defp absorb_terminal_batch_report(%AvatarJob{} = job, batch_status, event, attrs) do
+    {status, extra} = degraded_status(event, attrs)
+    {:ok, _updated} = store_impl().update_job(job.id, Map.put(extra, :status, status))
+    recompute_batch_progress(job.batch_id, batch_status)
+    AvatarBackend.Batches.Scheduler.done(job)
+    {:ok, :ignored}
+  end
+
   defp degraded_report(%AvatarJob{} = job, event, attrs) do
     Logger.warning("Orchestrator gone for batch=#{job.batch_id}; degraded report job=#{job.id}")
     {status, extra} = degraded_status(event, attrs)
     {:ok, updated} = store_impl().update_job(job.id, Map.put(extra, :status, status))
+    batch = update_degraded_batch(job.batch_id, event)
 
     name = "avatar_" <> Atom.to_string(event)
     Events.broadcast(Events.batch_topic(job.batch_id), name, AvatarJob.to_map(updated))
     Events.broadcast(Events.user_topic(job.user_id), name, AvatarJob.to_map(updated))
+    maybe_broadcast_degraded_progress(batch)
+    maybe_release_degraded_slot(job, event)
     {:ok, :degraded}
   end
 
+  defp update_degraded_batch(batch_id, :started), do: get_batch_or_nil(batch_id)
+
+  defp update_degraded_batch(batch_id, event) when event in [:completed, :failed] do
+    recompute_batch_progress(batch_id)
+  end
+
+  defp recompute_batch_progress(batch_id, status_override \\ nil) do
+    with {:ok, batch} <- store_impl().get_batch(batch_id) do
+      jobs = list_jobs(batch_id)
+      counts = job_counts(jobs)
+      attrs = maybe_finish_batch(batch, counts, status_override)
+      {:ok, updated} = store_impl().update_batch(batch_id, attrs)
+      updated
+    else
+      _ -> nil
+    end
+  end
+
+  defp maybe_finish_batch(_batch, attrs, status_override) when not is_nil(status_override) do
+    Map.put(attrs, :status, status_override)
+  end
+
+  defp maybe_finish_batch(batch, attrs, _status_override) do
+    projected = struct(batch, attrs)
+
+    if Batch.finished?(projected) do
+      Map.put(attrs, :status, finished_status(projected))
+    else
+      attrs
+    end
+  end
+
+  defp finished_status(%Batch{total_jobs: total, failed_jobs: failed})
+       when failed >= total and total > 0,
+       do: :failed
+
+  defp finished_status(_batch), do: :completed
+
+  defp maybe_broadcast_degraded_progress(nil), do: :ok
+
+  defp maybe_broadcast_degraded_progress(%Batch{} = batch) do
+    Events.broadcast(Events.batch_topic(batch.id), "batch_progress", Batch.to_map(batch))
+    Events.broadcast(Events.user_topic(batch.user_id), "batch_progress", Batch.to_map(batch))
+
+    if Batch.finished?(batch) do
+      event = if batch.status == :failed, do: "batch_failed", else: "batch_completed"
+      Events.broadcast(Events.batch_topic(batch.id), event, Batch.to_map(batch))
+      Events.broadcast(Events.user_topic(batch.user_id), event, Batch.to_map(batch))
+    end
+  end
+
+  defp maybe_release_degraded_slot(%AvatarJob{} = job, event)
+       when event in [:completed, :failed] do
+    AvatarBackend.Batches.Scheduler.done(job)
+  end
+
+  defp maybe_release_degraded_slot(_job, _event), do: :ok
+
+  defp get_batch_or_nil(batch_id) do
+    case store_impl().get_batch(batch_id) do
+      {:ok, batch} -> batch
+      _ -> nil
+    end
+  end
+
+  defp count_existing(jobs, status), do: Enum.count(jobs, &(&1.status == status))
+
   defp degraded_status(:started, _attrs), do: {:running, %{}}
   defp degraded_status(:completed, attrs), do: {:completed, %{image_url: attrs["imageUrl"]}}
-  defp degraded_status(:failed, attrs), do: {:failed, %{error: attrs["error"] || "generation failed"}}
+
+  defp degraded_status(:failed, attrs),
+    do: {:failed, %{error: attrs["error"] || "generation failed"}}
 
   defp generate_id(prefix) do
     prefix <> "_" <> Base.encode16(:crypto.strong_rand_bytes(12), case: :lower)
