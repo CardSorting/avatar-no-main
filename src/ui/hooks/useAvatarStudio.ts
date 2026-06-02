@@ -83,19 +83,45 @@ export function useAvatarStudio(
   }, [orchestrator, storageService]);
 
   useEffect(() => {
-    const syncCredits = () => {
-      if (document.visibilityState === 'visible' && auth.currentUser) {
-        void orchestrator.syncFromFirestore();
+    let syncing = false;
+
+    const syncWorkspace = () => {
+      if (syncing || document.visibilityState !== 'visible' || !auth.currentUser) {
+        return;
+      }
+
+      syncing = true;
+      void (async () => {
+        await orchestrator.flushPendingAvatarSaves();
+        await orchestrator.syncFromFirestore();
+        const savedAvatars = await storageService.getAllAvatars();
+        await orchestrator.hydrate(savedAvatars);
+      })()
+        .catch((error) => {
+          console.warn('Failed to sync avatar studio workspace', error);
+        })
+        .finally(() => {
+          syncing = false;
+        });
+    };
+
+    const flushPendingSaves = () => {
+      if (auth.currentUser) {
+        void orchestrator.flushPendingAvatarSaves();
       }
     };
 
-    window.addEventListener('focus', syncCredits);
-    document.addEventListener('visibilitychange', syncCredits);
+    window.addEventListener('focus', syncWorkspace);
+    window.addEventListener('pagehide', flushPendingSaves);
+    document.addEventListener('visibilitychange', syncWorkspace);
+    document.addEventListener('visibilitychange', flushPendingSaves);
     return () => {
-      window.removeEventListener('focus', syncCredits);
-      document.removeEventListener('visibilitychange', syncCredits);
+      window.removeEventListener('focus', syncWorkspace);
+      window.removeEventListener('pagehide', flushPendingSaves);
+      document.removeEventListener('visibilitychange', syncWorkspace);
+      document.removeEventListener('visibilitychange', flushPendingSaves);
     };
-  }, [orchestrator]);
+  }, [orchestrator, storageService]);
 
   const selectedAvatar = orchestrator.selectedAvatar;
 

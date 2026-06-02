@@ -452,7 +452,7 @@ class AvatarStorageService {
    */
   async saveAvatar(avatar: Avatar): Promise<void> {
     const user = requireSignedInUser();
-    await setDoc(doc(db, 'users', user.uid, 'avatars', avatar.id), avatar);
+    await setDoc(doc(db, 'users', user.uid, 'avatars', avatar.id), avatar, { merge: true });
   }
 
   /**

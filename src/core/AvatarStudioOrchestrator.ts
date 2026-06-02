@@ -70,6 +70,9 @@ export class AvatarStudioOrchestrator {
 
   private _state: AvatarStudioState = createInitialState();
   private _listeners: Array<() => void> = [];
+  private _activeAvatarSaves = new Set<string>();
+  private _queuedAvatarSaves = new Set<string>();
+  private _failedAvatarSaves = new Set<string>();
 
   get state(): AvatarStudioState {
     return this._state;
@@ -230,12 +233,119 @@ export class AvatarStudioOrchestrator {
     return type === 'edit' ? 2 : this._state.selectedModel === 'google/nano-banana-2-hd' ? 20 : 10;
   }
 
-  private async persistAvatar(avatar: Avatar): Promise<void> {
+  private async wait(ms: number): Promise<void> {
+    await new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  private assertValidAvatar(avatar: Avatar): void {
     const validation = validateAvatar(avatar);
     if (!validation.valid) {
       throw new Error(validation.errors.join(' '));
     }
+  }
+
+  private async persistAvatar(avatar: Avatar): Promise<void> {
+    this.assertValidAvatar(avatar);
     await this.storageService.saveAvatar(avatar);
+  }
+
+  private saveGeneratedAvatarAutomatically(avatarId: string): void {
+    this.saveAvatarAutomatically(avatarId);
+  }
+
+  private saveAvatarAutomatically(avatarId: string): void {
+    this._failedAvatarSaves.delete(avatarId);
+    this._queuedAvatarSaves.add(avatarId);
+
+    if (this._activeAvatarSaves.has(avatarId)) {
+      return;
+    }
+
+    void this.flushAvatarSaveQueue(avatarId).catch((error) => {
+      this._failedAvatarSaves.add(avatarId);
+      console.warn(`Failed to auto-save avatar ${avatarId}:`, error);
+    });
+  }
+
+  private async flushAvatarSaveQueue(avatarId: string): Promise<void> {
+    this._activeAvatarSaves.add(avatarId);
+
+    try {
+      while (this._queuedAvatarSaves.has(avatarId)) {
+        this._queuedAvatarSaves.delete(avatarId);
+        await this.persistLatestAvatarWithRetry(avatarId);
+      }
+    } finally {
+      this._activeAvatarSaves.delete(avatarId);
+    }
+  }
+
+  private async waitForAvatarSaveToFinish(avatarId: string): Promise<void> {
+    while (this._activeAvatarSaves.has(avatarId)) {
+      await this.wait(50);
+    }
+  }
+
+  private async waitForAvatarSavesToFinish(avatarIds: string[]): Promise<void> {
+    await Promise.all(avatarIds.map((avatarId) => this.waitForAvatarSaveToFinish(avatarId)));
+  }
+
+  private hasPendingAvatarSave(avatarId: string): boolean {
+    return (
+      this._activeAvatarSaves.has(avatarId) ||
+      this._queuedAvatarSaves.has(avatarId) ||
+      this._failedAvatarSaves.has(avatarId)
+    );
+  }
+
+  private mergeSavedAvatarsWithPending(savedAvatars: Avatar[]): Avatar[] {
+    const savedIds = new Set(savedAvatars.map((avatar) => avatar.id));
+    const pendingLocalAvatars = this._state.avatars.filter((avatar) =>
+      this.hasPendingAvatarSave(avatar.id)
+    );
+    const pendingLocalById = new Map(pendingLocalAvatars.map((avatar) => [avatar.id, avatar]));
+    const pendingOnly = pendingLocalAvatars.filter((avatar) => !savedIds.has(avatar.id));
+
+    return [
+      ...pendingOnly,
+      ...savedAvatars.map((avatar) => pendingLocalById.get(avatar.id) ?? avatar),
+    ];
+  }
+
+  private async persistLatestAvatarWithRetry(avatarId: string): Promise<void> {
+    let lastError: unknown;
+
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const latestAvatar = this._state.avatars.find((avatar) => avatar.id === avatarId);
+      if (!latestAvatar) return;
+
+      try {
+        await this.persistAvatar(latestAvatar);
+        this._failedAvatarSaves.delete(avatarId);
+        return;
+      } catch (error) {
+        lastError = error;
+        if (attempt < 3) {
+          await this.wait(500 * attempt);
+        }
+      }
+    }
+
+    throw lastError;
+  }
+
+  async flushPendingAvatarSaves(): Promise<void> {
+    const retryAvatarIds = [...this._failedAvatarSaves].filter((avatarId) =>
+      this._state.avatars.some((avatar) => avatar.id === avatarId)
+    );
+
+    retryAvatarIds.forEach((avatarId) => this.saveAvatarAutomatically(avatarId));
+
+    const pendingAvatarIds = [
+      ...new Set([...this._activeAvatarSaves, ...this._queuedAvatarSaves]),
+    ];
+
+    await this.waitForAvatarSavesToFinish(pendingAvatarIds);
   }
 
   // --- Avatar Operations ---
@@ -309,10 +419,9 @@ export class AvatarStudioOrchestrator {
         id: crypto.randomUUID(),
         imageData: result.imageUrl,
         prompt,
+        category: 'Drafts',
       });
 
-      await this.persistAvatar(newAvatar);
-      
       const txId = `tx-gen-${Math.random().toString(36).slice(2, 9)}`;
       const tx = createCreditTx({
         id: txId,
@@ -328,6 +437,7 @@ export class AvatarStudioOrchestrator {
         creditsRemaining: result.creditsRemaining,
         transactions: [tx, ...this._state.transactions],
       });
+      this.saveGeneratedAvatarAutomatically(newAvatar.id);
       this.saveSaaSToStorage();
     } catch (error: any) {
       this.setState({
@@ -376,10 +486,9 @@ export class AvatarStudioOrchestrator {
         imageData: result.imageUrl,
         prompt: instruction,
         parentId: selectedAvatar.id,
+        category: 'Drafts',
       });
 
-      await this.persistAvatar(newAvatar);
-      
       const txId = `tx-edit-${Math.random().toString(36).slice(2, 9)}`;
       const tx = createCreditTx({
         id: txId,
@@ -395,6 +504,7 @@ export class AvatarStudioOrchestrator {
         creditsRemaining: result.creditsRemaining,
         transactions: [tx, ...this._state.transactions],
       });
+      this.saveGeneratedAvatarAutomatically(newAvatar.id);
       this.saveSaaSToStorage();
     } catch (error: any) {
       this.setState({
@@ -478,14 +588,14 @@ export class AvatarStudioOrchestrator {
           id: crypto.randomUUID(),
           imageData: result.imageUrl,
           prompt: item.prompt,
+          category: 'Drafts',
         });
-
-        await this.persistAvatar(newAvatar);
 
         this.setState({
           avatars: [newAvatar, ...this._state.avatars],
           selectedAvatarId: newAvatar.id,
         });
+        this.saveGeneratedAvatarAutomatically(newAvatar.id);
         successes++;
       }
 
@@ -574,14 +684,14 @@ export class AvatarStudioOrchestrator {
           imageData: result.imageUrl,
           prompt: item.prompt,
           parentId,
+          category: 'Drafts',
         });
-
-        await this.persistAvatar(newAvatar);
 
         this.setState({
           avatars: [newAvatar, ...this._state.avatars],
           selectedAvatarId: newAvatar.id,
         });
+        this.saveGeneratedAvatarAutomatically(newAvatar.id);
         successes++;
       }
 
@@ -617,31 +727,65 @@ export class AvatarStudioOrchestrator {
   }
 
   async deleteAvatar(id: string): Promise<void> {
-    try {
-      await this.storageService.deleteAvatar(id);
-    } catch {
-      // proceed even if storage fails
-    }
-    const remaining = this._state.avatars.filter((a) => a.id !== id);
+    const previousAvatars = this._state.avatars;
+    const previousSelectedAvatarId = this._state.selectedAvatarId;
+    this._queuedAvatarSaves.delete(id);
+    this._failedAvatarSaves.delete(id);
+
+    const remaining = previousAvatars.filter((a) => a.id !== id);
     this.setState({
       avatars: remaining,
-      selectedAvatarId:
-        this._state.selectedAvatarId === id ? null : this._state.selectedAvatarId,
+      selectedAvatarId: previousSelectedAvatarId === id ? null : previousSelectedAvatarId,
     });
+
+    try {
+      await this.waitForAvatarSaveToFinish(id);
+      await this.storageService.deleteAvatar(id);
+    } catch (error) {
+      this.setState({
+        avatars: previousAvatars,
+        selectedAvatarId: previousSelectedAvatarId,
+        loadingState: 'error',
+        error: error instanceof Error ? error.message : 'Unable to delete avatar.',
+      });
+    }
   }
 
   async updateAvatar(updated: Avatar): Promise<void> {
-    await this.persistAvatar(updated);
+    this.assertValidAvatar(updated);
     this.setState({
       avatars: this._state.avatars.map((a) =>
         a.id === updated.id ? updated : a
       ),
     });
+    this.saveAvatarAutomatically(updated.id);
   }
 
   async deleteAll(): Promise<void> {
-    await this.storageService.clearStore();
+    const previousAvatars = this._state.avatars;
+    const previousSelectedAvatarId = this._state.selectedAvatarId;
+    const previousQueue = this._state.queue;
+    const pendingAvatarIds = [
+      ...new Set([...this._activeAvatarSaves, ...this._queuedAvatarSaves, ...this._failedAvatarSaves]),
+    ];
+
+    this._queuedAvatarSaves.clear();
+    this._failedAvatarSaves.clear();
     this.setState({ avatars: [], selectedAvatarId: null, queue: [] });
+
+    try {
+      await this.waitForAvatarSavesToFinish(pendingAvatarIds);
+      this._failedAvatarSaves.clear();
+      await this.storageService.clearStore();
+    } catch (error) {
+      this.setState({
+        avatars: previousAvatars,
+        selectedAvatarId: previousSelectedAvatarId,
+        queue: previousQueue,
+        loadingState: 'error',
+        error: error instanceof Error ? error.message : 'Unable to clear avatars.',
+      });
+    }
   }
 
   dismissError(): void {
@@ -680,7 +824,7 @@ export class AvatarStudioOrchestrator {
   }
 
   async hydrate(savedAvatars: Avatar[]): Promise<void> {
-    this.setState({ avatars: savedAvatars });
+    this.setState({ avatars: this.mergeSavedAvatarsWithPending(savedAvatars) });
   }
 
   setCredits(remaining: number, limit: number, tier: SubscriptionTier): void {

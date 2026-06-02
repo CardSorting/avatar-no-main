@@ -11,6 +11,9 @@ defmodule AvatarBackend.ImageStorage do
   @service "s3"
   @terminal "aws4_request"
   @upload_timeout_ms 60_000
+  @empty_payload_hash :crypto.hash(:sha256, "") |> Base.encode16(case: :lower)
+  @retryable_statuses [408, 429, 500, 502, 503, 504]
+  @default_cache_control "public, max-age=31536000, immutable"
 
   @required_keys [
     :b2_endpoint,
@@ -63,7 +66,8 @@ defmodule AvatarBackend.ImageStorage do
              bucket: values.b2_bucket,
              key_id: values.b2_key_id,
              app_key: values.b2_app_key,
-             public_url: String.trim_trailing(values.b2_public_url, "/")
+             public_url: String.trim_trailing(values.b2_public_url, "/"),
+             cache_control: b2_cache_control()
            }}
 
         missing ->
@@ -95,7 +99,7 @@ defmodule AvatarBackend.ImageStorage do
   end
 
   defp download_image(url) do
-    case AvatarBackend.HttpClient.request(:get, url, [], nil, timeout: @upload_timeout_ms) do
+    case retry(fn -> http_client().request(:get, url, [], nil, timeout: @upload_timeout_ms) end) do
       {:ok, {{_, status, _}, headers, body}} when status in 200..299 ->
         {:ok, %{body: body, content_type: response_content_type(headers)}}
 
@@ -109,27 +113,35 @@ defmodule AvatarBackend.ImageStorage do
 
   defp upload(cfg, key, %{body: body, content_type: content_type}) do
     url = "#{cfg.endpoint}/#{uri_path([cfg.bucket, key])}"
-    uri = URI.parse(cfg.endpoint)
-    host = uri.host
-    now = DateTime.utc_now()
-    amz_date = Calendar.strftime(now, "%Y%m%dT%H%M%SZ")
-    short_date = Calendar.strftime(now, "%Y%m%d")
     payload_hash = sha256_hex(body)
+    md5_base64 = md5_base64(body)
+    md5_hex = md5_hex(body)
 
-    headers = [
-      {"authorization",
-       authorization_header(cfg, host, key, content_type, payload_hash, amz_date, short_date)},
-      {"host", host},
-      {"x-amz-content-sha256", payload_hash},
-      {"x-amz-date", amz_date}
-    ]
+    headers =
+      signed_headers(
+        cfg,
+        :put,
+        key,
+        payload_hash,
+        [
+          {"cache-control", cfg.cache_control},
+          {"content-md5", md5_base64},
+          {"content-type", content_type},
+          {"x-amz-meta-sha256", payload_hash}
+        ]
+      )
 
-    case AvatarBackend.HttpClient.request(:put, url, headers, body,
-           content_type: content_type,
-           timeout: @upload_timeout_ms
-         ) do
+    put_result =
+      retry(fn ->
+        http_client().request(:put, url, headers, body,
+          content_type: content_type,
+          timeout: @upload_timeout_ms
+        )
+      end)
+
+    case put_result do
       {:ok, {{_, status, _}, _headers, _body}} when status in 200..299 ->
-        :ok
+        verify_upload(cfg, key, byte_size(body), md5_hex, payload_hash)
 
       {:ok, {{_, status, _}, _headers, body}} ->
         Logger.error("B2 avatar upload failed status=#{status} body=#{inspect(body)}")
@@ -141,23 +153,146 @@ defmodule AvatarBackend.ImageStorage do
     end
   end
 
-  defp authorization_header(cfg, host, key, content_type, payload_hash, amz_date, short_date) do
+  defp verify_upload(cfg, key, expected_bytes, expected_md5_hex, expected_sha256_hex) do
+    url = "#{cfg.endpoint}/#{uri_path([cfg.bucket, key])}"
+    headers = signed_headers(cfg, :head, key, @empty_payload_hash, [])
+
+    case retry(fn ->
+           http_client().request(:head, url, headers, nil, timeout: @upload_timeout_ms)
+         end) do
+      {:ok, {{_, status, _}, headers, _body}} when status in 200..299 ->
+        verify_response_headers(headers, expected_bytes, expected_md5_hex, expected_sha256_hex)
+
+      {:ok, {{_, status, _}, _headers, body}} ->
+        Logger.error(
+          "B2 avatar upload verification failed status=#{status} body=#{inspect(body)}"
+        )
+
+        {:error, {:b2_upload_verify_failed, status}}
+
+      {:error, reason} ->
+        Logger.error("B2 avatar upload verification unavailable: #{inspect(reason)}")
+        {:error, {:b2_upload_verify_unavailable, reason}}
+    end
+  end
+
+  defp verify_response_headers(headers, expected_bytes, expected_md5_hex, expected_sha256_hex) do
+    with :ok <- verify_content_length(headers, expected_bytes),
+         :ok <- verify_etag(headers, expected_md5_hex),
+         :ok <- verify_sha256_metadata(headers, expected_sha256_hex) do
+      :ok
+    end
+  end
+
+  defp verify_content_length(headers, expected_bytes) do
+    case response_content_length(headers) do
+      nil ->
+        :ok
+
+      ^expected_bytes ->
+        :ok
+
+      actual_bytes ->
+        Logger.error(
+          "B2 avatar upload verification failed expected_bytes=#{expected_bytes} actual_bytes=#{actual_bytes}"
+        )
+
+        {:error, {:b2_upload_verify_failed, :content_length_mismatch}}
+    end
+  end
+
+  defp verify_etag(headers, expected_md5_hex) do
+    case response_etag_md5(headers) do
+      nil ->
+        :ok
+
+      ^expected_md5_hex ->
+        :ok
+
+      actual_md5_hex ->
+        Logger.error(
+          "B2 avatar upload verification failed expected_md5=#{expected_md5_hex} actual_etag=#{actual_md5_hex}"
+        )
+
+        {:error, {:b2_upload_verify_failed, :etag_mismatch}}
+    end
+  end
+
+  defp verify_sha256_metadata(headers, expected_sha256_hex) do
+    case response_sha256_metadata(headers) do
+      nil ->
+        :ok
+
+      ^expected_sha256_hex ->
+        :ok
+
+      actual_sha256_hex ->
+        Logger.error(
+          "B2 avatar upload verification failed expected_sha256=#{expected_sha256_hex} actual_sha256=#{actual_sha256_hex}"
+        )
+
+        {:error, {:b2_upload_verify_failed, :sha256_metadata_mismatch}}
+    end
+  end
+
+  defp signed_headers(cfg, method, key, payload_hash, request_headers) do
+    host = URI.parse(cfg.endpoint).host
+    now = DateTime.utc_now()
+    amz_date = Calendar.strftime(now, "%Y%m%dT%H%M%SZ")
+    short_date = Calendar.strftime(now, "%Y%m%d")
+
+    signed_request_headers =
+      request_headers
+      |> Enum.reject(fn {_name, value} -> is_nil(value) end)
+      |> Enum.concat([
+        {"host", host},
+        {"x-amz-content-sha256", payload_hash},
+        {"x-amz-date", amz_date}
+      ])
+      |> canonical_headers()
+
+    signed_header_names = signed_header_names(signed_request_headers)
+
+    [
+      {"authorization",
+       authorization_header(
+         cfg,
+         method,
+         key,
+         payload_hash,
+         amz_date,
+         short_date,
+         signed_request_headers,
+         signed_header_names
+       )},
+      signed_request_headers
+    ]
+    |> List.flatten()
+  end
+
+  defp authorization_header(
+         cfg,
+         method,
+         key,
+         payload_hash,
+         amz_date,
+         short_date,
+         signed_request_headers,
+         signed_headers
+       ) do
     credential_scope = "#{short_date}/#{cfg.region}/#{@service}/#{@terminal}"
-    signed_headers = "content-type;host;x-amz-content-sha256;x-amz-date"
 
     canonical_request =
       [
-        "PUT",
+        method |> Atom.to_string() |> String.upcase(),
         "/" <> uri_path([cfg.bucket, key]),
         "",
-        "content-type:#{content_type}",
-        "host:#{host}",
-        "x-amz-content-sha256:#{payload_hash}",
-        "x-amz-date:#{amz_date}",
+        canonical_header_lines(signed_request_headers),
         "",
         signed_headers,
         payload_hash
       ]
+      |> Enum.reject(&is_nil/1)
       |> Enum.join("\n")
 
     string_to_sign =
@@ -178,6 +313,32 @@ defmodule AvatarBackend.ImageStorage do
     "AWS4-HMAC-SHA256 Credential=#{cfg.key_id}/#{credential_scope}, SignedHeaders=#{signed_headers}, Signature=#{signature}"
   end
 
+  defp canonical_headers(headers) do
+    headers
+    |> Enum.map(fn {name, value} ->
+      {name |> to_string() |> String.downcase(), value |> to_string() |> normalize_header_value()}
+    end)
+    |> Enum.sort_by(&elem(&1, 0))
+  end
+
+  defp signed_header_names(headers) do
+    headers
+    |> Enum.map(&elem(&1, 0))
+    |> Enum.join(";")
+  end
+
+  defp canonical_header_lines(headers) do
+    headers
+    |> Enum.map(fn {name, value} -> "#{name}:#{value}" end)
+    |> Enum.join("\n")
+  end
+
+  defp normalize_header_value(value) do
+    value
+    |> String.trim()
+    |> String.replace(~r/\s+/, " ")
+  end
+
   defp signing_key(secret, short_date, region) do
     ("AWS4" <> secret)
     |> hmac(short_date)
@@ -187,6 +348,8 @@ defmodule AvatarBackend.ImageStorage do
   end
 
   defp hmac(key, value), do: :crypto.mac(:hmac, :sha256, key, value)
+  defp md5_base64(value), do: :crypto.hash(:md5, value) |> Base.encode64()
+  defp md5_hex(value), do: :crypto.hash(:md5, value) |> Base.encode16(case: :lower)
   defp sha256_hex(value), do: :crypto.hash(:sha256, value) |> Base.encode16(case: :lower)
 
   defp object_key(uid, request_id, content_type) do
@@ -230,19 +393,73 @@ defmodule AvatarBackend.ImageStorage do
 
   defp response_content_type(headers) do
     headers
-    |> Enum.find_value(fn
+    |> response_header_value("content-type")
+    |> case do
+      nil -> "image/png"
+      content_type -> normalize_content_type(content_type)
+    end
+  end
+
+  defp response_content_length(headers) do
+    headers
+    |> response_header_value("content-length")
+    |> case do
+      nil -> nil
+      value -> value |> String.trim() |> Integer.parse()
+    end
+    |> case do
+      {length, ""} when length >= 0 -> length
+      _ -> nil
+    end
+  end
+
+  defp response_etag_md5(headers) do
+    headers
+    |> response_header_value("etag")
+    |> case do
+      nil ->
+        nil
+
+      value ->
+        value
+        |> String.trim()
+        |> String.trim("\"")
+        |> String.downcase()
+    end
+    |> case do
+      <<_::binary-size(32)>> = md5 -> if String.match?(md5, ~r/^[a-f0-9]{32}$/), do: md5
+      _ -> nil
+    end
+  end
+
+  defp response_sha256_metadata(headers) do
+    headers
+    |> response_header_value("x-amz-meta-sha256")
+    |> case do
+      nil ->
+        nil
+
+      value ->
+        value
+        |> String.trim()
+        |> String.downcase()
+    end
+    |> case do
+      <<_::binary-size(64)>> = sha -> if String.match?(sha, ~r/^[a-f0-9]{64}$/), do: sha
+      _ -> nil
+    end
+  end
+
+  defp response_header_value(headers, target) do
+    Enum.find_value(headers, fn
       {key, value} ->
-        if key |> to_string() |> String.downcase() == "content-type" do
-          value |> to_string() |> normalize_content_type()
+        if key |> to_string() |> String.downcase() == target do
+          to_string(value)
         end
 
       _ ->
         nil
     end)
-    |> case do
-      nil -> "image/png"
-      content_type -> content_type
-    end
   end
 
   defp normalize_content_type(value) when is_binary(value) do
@@ -262,4 +479,44 @@ defmodule AvatarBackend.ImageStorage do
   end
 
   defp present?(value), do: is_binary(value) and String.trim(value) != ""
+
+  defp b2_cache_control do
+    Application.get_env(:avatar_backend, :b2_cache_control, @default_cache_control)
+  end
+
+  defp retry(fun), do: retry(fun, upload_attempts(), 1)
+
+  defp retry(fun, attempts, attempt) do
+    case fun.() do
+      {:ok, {{_, status, _}, _headers, _body}}
+      when status in @retryable_statuses and attempt < attempts ->
+        sleep_before_retry(attempt)
+        retry(fun, attempts, attempt + 1)
+
+      {:error, _reason} when attempt < attempts ->
+        sleep_before_retry(attempt)
+        retry(fun, attempts, attempt + 1)
+
+      result ->
+        result
+    end
+  end
+
+  defp sleep_before_retry(attempt) do
+    if retry_sleep_ms() > 0 do
+      Process.sleep(retry_sleep_ms() * attempt)
+    end
+  end
+
+  defp upload_attempts do
+    Application.get_env(:avatar_backend, :b2_upload_attempts, 3)
+  end
+
+  defp retry_sleep_ms do
+    Application.get_env(:avatar_backend, :b2_retry_sleep_ms, 250)
+  end
+
+  defp http_client do
+    Application.get_env(:avatar_backend, :image_storage_http_client, AvatarBackend.HttpClient)
+  end
 end
