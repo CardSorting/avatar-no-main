@@ -21,15 +21,25 @@ export const useCommunityFeedActions = (
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchPosts = async () => {
       try {
-        const items = await avatarStorage.getAllCommunityPosts();
+        const items = await avatarStorage.getAllCommunityPosts({
+          maxPosts: 120,
+          maxCommentsPerPost: 20,
+        });
+        if (cancelled) return;
         setCommunityPosts(items);
       } catch (err) {
         console.error('Failed to load community feed:', err);
       }
     };
     fetchPosts();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const requireAuth = (): boolean => {
@@ -49,25 +59,24 @@ export const useCommunityFeedActions = (
 
     const user = auth.currentUser!;
     const toggled = !post.hasLiked;
+    const previousPost = post;
 
-    const updated = communityPosts.map((p) => {
-      if (p.id === postId) {
-        return {
-          ...p,
-          hasLiked: toggled,
-          likesCount: toggled ? p.likesCount + 1 : p.likesCount - 1,
-        };
-      }
-      return p;
-    });
-    setCommunityPosts(updated);
+    setCommunityPosts((currentPosts) => currentPosts.map((p) => {
+      if (p.id !== postId) return p;
+
+      return {
+        ...p,
+        hasLiked: toggled,
+        likesCount: toggled ? p.likesCount + 1 : p.likesCount - 1,
+      };
+    }));
 
     try {
       await avatarStorage.likeCommunityPost(postId, user.uid, toggled);
     } catch (error) {
       console.error('Failed to like community post:', error);
       onTriggerError?.('Unable to update like. Please try again.');
-      setCommunityPosts(communityPosts);
+      setCommunityPosts((currentPosts) => currentPosts.map((p) => (p.id === postId ? previousPost : p)));
     }
   };
 
@@ -81,24 +90,27 @@ export const useCommunityFeedActions = (
       text: commentText,
       timestamp: Date.now(),
     };
+    const previousPost = communityPosts.find((p) => p.id === postId);
 
-    const updated = communityPosts.map((p) => {
+    setCommunityPosts((currentPosts) => currentPosts.map((p) => {
       if (p.id === postId) {
         return {
           ...p,
-          comments: [...p.comments, newComment],
+          comments: [...p.comments, newComment].slice(-20),
+          commentsCount: (p.commentsCount ?? p.comments.length) + 1,
         };
       }
       return p;
-    });
-    setCommunityPosts(updated);
+    }));
 
     try {
       await avatarStorage.addCommunityComment(postId, newComment);
     } catch (error) {
       console.error('Failed to add community comment:', error);
       onTriggerError?.('Unable to post comment. Please try again.');
-      setCommunityPosts(communityPosts);
+      if (previousPost) {
+        setCommunityPosts((currentPosts) => currentPosts.map((p) => (p.id === postId ? previousPost : p)));
+      }
     }
   };
 

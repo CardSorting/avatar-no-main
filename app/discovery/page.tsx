@@ -3,7 +3,7 @@
  */
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import React, { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -15,32 +15,26 @@ import {
   Bookmark
 } from 'lucide-react';
 import { Footer } from '../../components/Footer';
+import { ManagedImage } from '../../components/ManagedImage';
+import { Pagination } from '../../components/Pagination';
 import { avatarStorage, CommunityPost } from '../../services/storageService';
 import { auth } from '../../src/infrastructure/firebase';
 
-const DISCOVERY_BATCH_SIZE = 6;
+const DEFAULT_DISCOVERY_PAGE_SIZE = 9;
+const DISCOVERY_PAGE_SIZE_OPTIONS = [9, 18, 27] as const;
+const getPostCommentsCount = (post: CommunityPost) => post.commentsCount ?? post.comments.length;
 
 export default function DiscoveryPage() {
   const router = useRouter();
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [activeCategory, setActiveCategory] = useState('all');
-  const [visibleCount, setVisibleCount] = useState(DISCOVERY_BATCH_SIZE);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [postsPerPage, setPostsPerPage] = useState(DEFAULT_DISCOVERY_PAGE_SIZE);
   const [activeCommentsPostId, setActiveCommentsPostId] = useState<string | null>(null);
-  const [newCommentText, setNewCommentText] = useState<Record<string, string>>({});
-  const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
-  
-  const [prevQuery, setPrevQuery] = useState(searchQuery);
-  const [prevCategory, setPrevCategory] = useState(activeCategory);
-
-  if (searchQuery !== prevQuery || activeCategory !== prevCategory) {
-    setPrevQuery(searchQuery);
-    setPrevCategory(activeCategory);
-    setVisibleCount(DISCOVERY_BATCH_SIZE);
-  }
-
-  const observerRef = useRef<IntersectionObserver | null>(null);
+  const [commentDraft, setCommentDraft] = useState('');
 
   const categories = ['all', 'Cyberpunk', '3D Art', 'Anime', 'Watercolor', 'Fantasy'];
   const categoryLabels: Record<string, string> = {
@@ -55,21 +49,35 @@ export default function DiscoveryPage() {
   ];
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchPosts = async () => {
       try {
-        const items = await avatarStorage.getAllCommunityPosts();
+        const items = await avatarStorage.getAllCommunityPosts({
+          maxPosts: 150,
+          maxCommentsPerPost: 20,
+        });
+        if (cancelled) return;
         setPosts(items);
       } catch (err) {
         console.error("Failed to load community explore feed:", err);
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     };
     fetchPosts();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
+  const postById = useMemo(() => new Map(posts.map((post) => [post.id, post])), [posts]);
+
   const filtered = useMemo(() => {
-    const normalizedQuery = searchQuery.trim().toLowerCase();
+    const normalizedQuery = deferredSearchQuery.trim().toLowerCase();
 
     return posts.filter(art => {
       const matchSearch = normalizedQuery === '' ||
@@ -81,28 +89,31 @@ export default function DiscoveryPage() {
       const matchCategory = activeCategory === 'all' || art.collection === activeCategory;
       return matchSearch && matchCategory;
     });
-  }, [activeCategory, searchQuery, posts]);
+  }, [activeCategory, deferredSearchQuery, posts]);
 
-  const visibleWorks = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
-  const hasMoreResults = visibleCount < filtered.length;
+  const totalPages = Math.ceil(filtered.length / postsPerPage);
+  const visibleWorks = useMemo(() => {
+    const start = (currentPage - 1) * postsPerPage;
+    return filtered.slice(start, start + postsPerPage);
+  }, [currentPage, filtered, postsPerPage]);
+  const resultStart = filtered.length === 0 ? 0 : (currentPage - 1) * postsPerPage + 1;
+  const resultEnd = Math.min(currentPage * postsPerPage, filtered.length);
+  const hasActiveFilters = activeCategory !== 'all' || searchQuery.trim().length > 0;
 
-  const loadMoreCallbackRef = useCallback((node: HTMLDivElement | null) => {
-    if (observerRef.current) {
-      observerRef.current.disconnect();
-      observerRef.current = null;
-    }
-    if (node && hasMoreResults) {
-      observerRef.current = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setVisibleCount((count) => Math.min(count + DISCOVERY_BATCH_SIZE, filtered.length));
-          }
-        },
-        { rootMargin: '500px 0px' }
-      );
-      observerRef.current.observe(node);
-    }
-  }, [hasMoreResults, filtered.length]);
+  useEffect(() => {
+    setCurrentPage(1);
+    setActiveCommentsPostId(null);
+    setCommentDraft('');
+  }, [activeCategory, deferredSearchQuery, postsPerPage]);
+
+  useEffect(() => {
+    setCurrentPage((page) => Math.min(page, Math.max(1, totalPages)));
+  }, [totalPages]);
+
+  const resetFilters = useCallback(() => {
+    setSearchQuery('');
+    setActiveCategory('all');
+  }, []);
 
   const requireSignedIn = (): boolean => {
     const user = auth.currentUser;
@@ -117,14 +128,14 @@ export default function DiscoveryPage() {
     if (!requireSignedIn()) return;
 
     const user = auth.currentUser!;
-    const post = posts.find((item) => item.id === id);
+    const post = postById.get(id);
     if (!post) return;
 
     const toggled = !post.hasLiked;
-    const previous = posts;
+    const previousPost = post;
 
-    setPosts(
-      posts.map((item) =>
+    setPosts((currentPosts) =>
+      currentPosts.map((item) =>
         item.id === id
           ? {
               ...item,
@@ -139,20 +150,21 @@ export default function DiscoveryPage() {
       await avatarStorage.likeCommunityPost(id, user.uid, toggled);
     } catch (error) {
       console.error('Failed to like community post:', error);
-      setPosts(previous);
+      setPosts((currentPosts) => currentPosts.map((item) => (item.id === id ? previousPost : item)));
     }
   };
 
   const toggleSave = async (id: string) => {
     if (!requireSignedIn()) return;
 
-    const post = posts.find((item) => item.id === id);
+    const post = postById.get(id);
     if (!post) return;
 
     const toggled = !post.hasSaved;
+    const previousPost = post;
 
-    setPosts(
-      posts.map((item) => (item.id === id ? { ...item, hasSaved: toggled } : item))
+    setPosts((currentPosts) =>
+      currentPosts.map((item) => (item.id === id ? { ...item, hasSaved: toggled } : item))
     );
 
     if (!toggled) return;
@@ -167,7 +179,7 @@ export default function DiscoveryPage() {
       });
     } catch (error) {
       console.error('Failed to save avatar from discovery feed:', error);
-      setPosts(posts);
+      setPosts((currentPosts) => currentPosts.map((item) => (item.id === id ? previousPost : item)));
     }
   };
 
@@ -185,7 +197,7 @@ export default function DiscoveryPage() {
     e.preventDefault();
     if (!requireSignedIn()) return;
 
-    const commentText = newCommentText[postId]?.trim();
+    const commentText = commentDraft.trim();
     if (!commentText) return;
 
     const newComment = {
@@ -195,24 +207,38 @@ export default function DiscoveryPage() {
       timestamp: Date.now(),
     };
 
-    const previous = posts;
+    const previousPost = postById.get(postId);
 
-    setPosts(
-      posts.map((post) =>
+    setPosts((currentPosts) =>
+      currentPosts.map((post) =>
         post.id === postId
-          ? { ...post, comments: [...post.comments, newComment] }
+          ? {
+              ...post,
+              comments: [...post.comments, newComment].slice(-20),
+              commentsCount: getPostCommentsCount(post) + 1,
+            }
           : post
       )
     );
 
     try {
       await avatarStorage.addCommunityComment(postId, newComment);
-      setNewCommentText((prev) => ({ ...prev, [postId]: '' }));
+      setCommentDraft('');
     } catch (error) {
       console.error('Failed to add community comment:', error);
-      setPosts(previous);
+      if (previousPost) {
+        setPosts((currentPosts) => currentPosts.map((post) => (post.id === postId ? previousPost : post)));
+      }
     }
   };
+
+  const toggleCommentsPanel = useCallback((postId: string) => {
+    setActiveCommentsPostId((currentPostId) => {
+      const nextPostId = currentPostId === postId ? null : postId;
+      setCommentDraft('');
+      return nextPostId;
+    });
+  }, []);
   const getRelativeTime = (timestamp: number) => {
     const diff = Date.now() - timestamp;
     const hours = Math.floor(diff / (1000 * 60 * 60));
@@ -328,15 +354,30 @@ export default function DiscoveryPage() {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:w-auto shrink-0">
-            <div className="relative w-full sm:w-64">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Search prompt, tag, creator..."
-                className="w-full bg-slate-900 border border-slate-850 focus:border-[#00e59b] text-xs text-slate-200 placeholder-slate-600 rounded-xl py-3 pl-11 pr-4 outline-none transition"
-              />
+            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+              <div className="relative w-full sm:w-64">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  placeholder="Search prompt, tag, creator..."
+                  className="w-full bg-slate-900 border border-slate-850 focus:border-[#00e59b] text-xs text-slate-200 placeholder-slate-600 rounded-xl py-3 pl-11 pr-4 outline-none transition"
+                />
+              </div>
+
+              <label>
+                <span className="sr-only">Artwork per page</span>
+                <select
+                  value={postsPerPage}
+                  onChange={(event) => setPostsPerPage(Number(event.target.value))}
+                  className="w-full sm:w-[130px] bg-slate-900 border border-slate-850 focus:border-[#00e59b] text-xs text-slate-200 rounded-xl py-3 px-3 outline-none transition"
+                >
+                  {DISCOVERY_PAGE_SIZE_OPTIONS.map((size) => (
+                    <option key={size} value={size}>{size} / page</option>
+                  ))}
+                </select>
+              </label>
             </div>
 
             <div className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
@@ -357,12 +398,37 @@ export default function DiscoveryPage() {
           </div>
         </div>
 
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span>
+            Showing <span className="text-slate-300">{resultStart}-{resultEnd}</span> of{' '}
+            <span className="text-slate-300">{filtered.length}</span>
+          </span>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="text-slate-400 hover:text-slate-200 underline-offset-4 hover:underline"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+
         {/* Grid */}
         {filtered.length === 0 ? (
           <div className="py-20 text-center">
             <Compass className="w-12 h-12 text-slate-600 mx-auto mb-4" />
             <h3 className="text-lg font-bold text-white">No artwork found</h3>
             <p className="text-sm text-slate-400 mt-2">Try adjusting your search or filters</p>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="mt-5 text-xs bg-slate-900 hover:bg-slate-800 text-[#00e59b] font-mono py-2.5 px-4 rounded-xl border border-slate-800 transition"
+              >
+                Reset Filters
+              </button>
+            )}
           </div>
         ) : (
           <>
@@ -371,26 +437,16 @@ export default function DiscoveryPage() {
                 const isLiked = art.hasLiked;
                 const isSaved = art.hasSaved;
                 return (
-                  <div key={art.id} className="h-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden group hover:border-slate-700 transition flex flex-col justify-between">
+                  <div key={art.id} className="h-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden group hover:border-slate-700 transition flex flex-col justify-between [content-visibility:auto] [contain-intrinsic-size:560px]">
                     <div>
                       {/* Image */}
                       <div className="w-full shrink-0 relative overflow-hidden bg-slate-950" style={{ aspectRatio: '4 / 5' }}>
-                        <img
+                        <ManagedImage
                           src={art.imageUrl}
                           alt={art.title}
-                          onLoad={() => setLoadedImages(prev => ({ ...prev, [art.id]: true }))}
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=400&h=520&fit=crop';
-                          }}
-                          className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${loadedImages[art.id] ? 'opacity-100' : 'opacity-0'}`}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           referrerPolicy="no-referrer"
-                          loading="lazy"
                         />
-                        {!loadedImages[art.id] && (
-                          <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 animate-pulse flex items-center justify-center">
-                            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Loading Grid...</span>
-                          </div>
-                        )}
                         <div className="absolute top-3 left-3">
                           <span className="text-[10px] font-mono font-bold text-[#00e59b] bg-slate-950/80 px-2 py-1 rounded-lg border border-[#00e59b]/20">
                             {art.collection}
@@ -410,15 +466,11 @@ export default function DiscoveryPage() {
                       <div className="p-4 flex flex-col gap-3">
                         <div className="flex items-center justify-between h-6">
                           <div className="flex items-center gap-2 min-w-0">
-                            <img 
+                            <ManagedImage
                               src={art.creatorAvatar} 
                               alt={art.creatorName} 
-                              onError={(e) => {
-                                (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=150&h=150&fit=crop';
-                              }}
                               className="w-6 h-6 rounded-full object-cover shrink-0" 
                               referrerPolicy="no-referrer" 
-                              loading="lazy" 
                             />
                             <span className="text-xs font-bold text-white truncate">{art.creatorName}</span>
                           </div>
@@ -435,12 +487,12 @@ export default function DiscoveryPage() {
                             <span>{art.likesCount}</span>
                           </button>
                           <button
-                            onClick={() => setActiveCommentsPostId(activeCommentsPostId === art.id ? null : art.id)}
+                            onClick={() => toggleCommentsPanel(art.id)}
                             className={`flex items-center gap-1 transition hover:text-white ${activeCommentsPostId === art.id ? 'text-[#00e59b]' : ''}`}
                             aria-label="Toggle comments"
                           >
                             <MessageCircle className="w-4 h-4" />
-                            <span>{art.comments.length}</span>
+                            <span>{getPostCommentsCount(art)}</span>
                           </button>
                           <button
                             onClick={() => handleRemix(art.prompt)}
@@ -462,7 +514,7 @@ export default function DiscoveryPage() {
                     {/* Comments Drawer inside Card */}
                     {activeCommentsPostId === art.id && (
                       <div className="px-4 pb-4 pt-3 border-t border-slate-800 space-y-2 text-left bg-slate-950/30">
-                        <span className="text-[9px] font-mono font-bold text-slate-500 uppercase block">Creator Notes ({art.comments.length})</span>
+                        <span className="text-[9px] font-mono font-bold text-slate-500 uppercase block">Creator Notes ({getPostCommentsCount(art)})</span>
                         <div className="space-y-1.5 max-h-28 overflow-y-auto pr-1">
                           {art.comments.length === 0 ? (
                             <p className="text-[10px] text-slate-500 italic">No notes yet. Add a note below.</p>
@@ -478,8 +530,8 @@ export default function DiscoveryPage() {
                         <form onSubmit={(e) => handleCommentSubmit(art.id, e)} className="flex gap-2 mt-1">
                           <input
                             type="text"
-                            value={newCommentText[art.id] || ''}
-                            onChange={(e) => setNewCommentText(prev => ({ ...prev, [art.id]: e.target.value }))}
+                            value={commentDraft}
+                            onChange={(e) => setCommentDraft(e.target.value)}
                             placeholder="Add a creator note..."
                             className="flex-1 bg-slate-950 border border-slate-800 rounded px-2.5 py-1 text-[11px] text-slate-350 focus:border-[#00e59b] outline-none"
                             maxLength={100}
@@ -495,7 +547,12 @@ export default function DiscoveryPage() {
               })}
             </div>
 
-            <div ref={loadMoreCallbackRef} className="h-px animate-pulse bg-slate-900 mt-6" aria-hidden="true" />
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+              ariaLabel="Discovery gallery pages"
+            />
           </>
         )}
       </section>
@@ -505,4 +562,3 @@ export default function DiscoveryPage() {
     </div>
   );
 }
-

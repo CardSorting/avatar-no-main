@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
   Bookmark,
@@ -17,6 +17,8 @@ import {
   TrendingUp,
   UserPlus
 } from 'lucide-react';
+import { ManagedImage } from '../ManagedImage';
+import { Pagination } from '../Pagination';
 
 export interface CommunityPost {
   id: string;
@@ -28,6 +30,7 @@ export interface CommunityPost {
   likesCount: number;
   hasLiked: boolean;
   comments: { id: string; author: string; text: string; timestamp: number }[];
+  commentsCount?: number;
   tags: string[];
   createdAt: number;
   isUserPost?: boolean;
@@ -48,6 +51,8 @@ interface CommunityFeedPageProps {
 type FeedFilter = 'all' | 'trending' | 'recent' | 'watched' | 'saved' | 'user';
 
 const DEFAULT_COLLECTION = 'Avatar Studies';
+const DEFAULT_POSTS_PER_PAGE = 12;
+const POSTS_PER_PAGE_OPTIONS = [9, 12, 24] as const;
 
 const CREATOR_BRIEFS = [
   {
@@ -81,6 +86,216 @@ const getPostTitle = (post: CommunityPost) => {
   return firstTag ? `${firstTag.charAt(0).toUpperCase()}${firstTag.slice(1)} Avatar` : 'Community Avatar';
 };
 
+const getPostCommentsCount = (post: CommunityPost) => post.commentsCount ?? post.comments.length;
+
+interface CommunityFeedPostCardProps {
+  post: CommunityPost;
+  isSaved: boolean;
+  isWatched: boolean;
+  isRemixed: boolean;
+  isCopied: boolean;
+  isCommentsOpen: boolean;
+  commentDraft: string;
+  onLikePost: (postId: string) => void;
+  onToggleSaved: (postId: string) => void;
+  onToggleWatchedCreator: (creatorName: string) => void;
+  onToggleComments: (postId: string) => void;
+  onRemixPost: (postId: string, prompt: string) => void;
+  onCopyPrompt: (postId: string, prompt: string) => void;
+  onCommentDraftChange: (draft: string) => void;
+  onCommentSubmit: (postId: string, event: React.FormEvent) => void;
+}
+
+const CommunityFeedPostCard: React.FC<CommunityFeedPostCardProps> = React.memo(({
+  post,
+  isSaved,
+  isWatched,
+  isRemixed,
+  isCopied,
+  isCommentsOpen,
+  commentDraft,
+  onLikePost,
+  onToggleSaved,
+  onToggleWatchedCreator,
+  onToggleComments,
+  onRemixPost,
+  onCopyPrompt,
+  onCommentDraftChange,
+  onCommentSubmit,
+}) => {
+  const collection = getPostCollection(post);
+  const title = getPostTitle(post);
+  const remixCount = post.remixesCount || Math.floor(post.likesCount / 9);
+
+  return (
+    <div className="bg-slate-900 border border-slate-850 rounded-2xl flex flex-col justify-between overflow-hidden shadow-lg transition-transform hover:scale-[1.01] hover:border-slate-800 [content-visibility:auto] [contain-intrinsic-size:520px]">
+      <div className="p-4 flex items-center justify-between border-b border-slate-850 bg-slate-900/60 gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#00e59b] to-[#05cc47] p-0.5 shadow-md shrink-0">
+            <ManagedImage
+              src={post.creatorAvatar}
+              alt={post.creatorName}
+              className="w-full h-full object-cover rounded-full bg-slate-950"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+          <div className="min-w-0">
+            <h4 className="text-xs font-bold text-white flex items-center gap-1 truncate">
+              <span className="truncate">{post.creatorName}</span>
+              {post.isUserPost && (
+                <span className="text-[8px] bg-[#00e59b]/20 text-[#00e59b] border border-[#00e59b]/30 px-1 py-0.2 rounded font-mono font-bold leading-normal shrink-0">YOU</span>
+              )}
+            </h4>
+            <span className="text-[9px] text-[#00e59b] uppercase font-mono font-bold truncate block">
+              {post.creatorTier}
+            </span>
+          </div>
+        </div>
+
+        <button
+          onClick={() => onToggleWatchedCreator(post.creatorName)}
+          className={`text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-1.5 rounded-lg border transition flex items-center gap-1 shrink-0 ${isWatched ? 'bg-[#00e59b]/10 border-[#00e59b]/25 text-[#00e59b]' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'}`}
+        >
+          <UserPlus className="w-3 h-3" />
+          {isWatched ? 'Watching' : 'Watch'}
+        </button>
+      </div>
+
+      <div className="aspect-square w-full relative bg-slate-950 group overflow-hidden border-b border-slate-850">
+        <ManagedImage
+          src={post.imageUrl}
+          alt={post.prompt}
+          className="w-full h-full object-cover transition-transform duration-500 select-none group-hover:scale-[1.03]"
+          referrerPolicy="no-referrer"
+        />
+
+        <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+          <span className="text-[9px] font-mono font-bold uppercase text-[#00e59b] bg-slate-950/80 border border-[#00e59b]/20 px-2 py-1 rounded-lg backdrop-blur-sm truncate">
+            {collection}
+          </span>
+          <button
+            onClick={() => onToggleSaved(post.id)}
+            className={`p-2 rounded-lg border backdrop-blur-sm transition ${isSaved ? 'bg-[#00e59b] border-[#00e59b] text-black' : 'bg-slate-950/80 border-slate-700 text-slate-300 hover:text-white'}`}
+            title={isSaved ? 'Remove from saved prompts' : 'Save prompt reference'}
+          >
+            <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-black text-black' : ''}`} />
+          </button>
+        </div>
+
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-4 flex flex-col justify-end">
+          <div className="flex gap-2">
+            <button
+              onClick={() => onRemixPost(post.id, post.prompt)}
+              className="da-btn-green text-[9px] font-black uppercase tracking-wider px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 shadow-lg shadow-emerald-950/20"
+            >
+              <Layers className="w-3 h-3 text-black" />
+              {isRemixed ? 'Sent to Forge' : 'Make Variant'}
+            </button>
+
+            <button
+              onClick={() => onCopyPrompt(post.id, post.prompt)}
+              className="bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-mono text-[9px] font-bold uppercase tracking-wider px-3 py-2 rounded-xl border border-slate-700/80 flex items-center gap-1 transition"
+            >
+              <Copy className="w-3 h-3 text-slate-400" />
+              <span>{isCopied ? 'Copied' : 'Copy Prompt'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="px-4 py-3 border-b border-slate-850 flex items-center gap-4">
+        <button
+          onClick={() => onLikePost(post.id)}
+          className={`flex items-center gap-1.5 text-xs font-bold font-mono transition-transform active:scale-125 ${post.hasLiked ? 'text-red-500' : 'text-slate-400 hover:text-slate-200'}`}
+        >
+          <Heart className={`w-5 h-5 ${post.hasLiked ? 'fill-red-500 text-red-500' : ''}`} />
+          <span className="text-[11px] mt-0.5">{post.likesCount}</span>
+        </button>
+
+        <button
+          onClick={() => onToggleComments(post.id)}
+          className="flex items-center gap-1.5 text-xs font-bold font-mono text-slate-400 hover:text-slate-200"
+        >
+          <MessageCircle className="w-5 h-5" />
+          <span className="text-[11px] mt-0.5">{getPostCommentsCount(post)}</span>
+        </button>
+
+        <span className="flex items-center gap-1.5 text-[11px] font-bold font-mono text-slate-500">
+          <Layers className="w-4 h-4 text-slate-500" />
+          {remixCount}
+        </span>
+
+        <div className="ml-auto">
+          <button
+            onClick={() => onRemixPost(post.id, post.prompt)}
+            className="text-[10px] text-[#00e59b] hover:underline font-mono font-bold flex items-center gap-0.5"
+          >
+            <span>Start Build</span>
+            <ChevronRight className="w-3.5 h-3.5 text-[#00e59b]" />
+          </button>
+        </div>
+      </div>
+
+      <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
+        <div className="space-y-2">
+          <div>
+            <h3 className="text-sm text-white font-bold leading-tight">{title}</h3>
+            <p className="text-[10px] text-slate-500 font-mono uppercase mt-0.5">Generated with avatar maker</p>
+          </div>
+
+          <div className="flex flex-wrap gap-1">
+            {post.tags.map((tag, idx) => (
+              <span key={idx} className="text-[8.5px] font-mono font-bold text-[#00e59b] bg-emerald-950/40 px-1.5 py-0.5 rounded border border-[#00e59b]/20">
+                {tag.startsWith('#') ? tag : `#${tag}`}
+              </span>
+            ))}
+          </div>
+
+          <p className="text-xs text-slate-300 leading-normal font-semibold font-sans italic selection:bg-emerald-950">
+            "{post.prompt}"
+          </p>
+        </div>
+
+        {isCommentsOpen && (
+          <div className="pt-3 border-t border-slate-800 space-y-3 animate-scale-in">
+            <span className="text-[9px] font-mono font-extrabold text-slate-500 block uppercase">Creator Notes ({getPostCommentsCount(post)})</span>
+
+            <div className="space-y-2 max-h-[140px] overflow-y-auto pr-1 scrollbar-thin">
+              {post.comments.length === 0 ? (
+                <p className="text-[10px] text-slate-550 font-sans italic">No notes yet. Add a response below.</p>
+              ) : (
+                post.comments.map((comm) => (
+                  <div key={comm.id} className="text-[11px] leading-normal bg-slate-950 p-2 rounded-lg border border-slate-850 flex flex-col gap-0.5">
+                    <span className="font-bold text-white font-mono text-[9px] uppercase tracking-wide">{comm.author}</span>
+                    <span className="text-slate-400">{comm.text}</span>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <form onSubmit={(event) => onCommentSubmit(post.id, event)} className="flex gap-2">
+              <input
+                type="text"
+                value={commentDraft}
+                onChange={(event) => onCommentDraftChange(event.target.value)}
+                placeholder="Add a creator note"
+                className="flex-1 bg-slate-950 border border-slate-800 rounded-lg py-1.5 px-2.5 text-[11px] text-slate-300 focus:border-[#00e59b] outline-none placeholder-slate-700"
+                maxLength={100}
+              />
+              <button
+                type="submit"
+                className="bg-[#05cc47] hover:bg-[#00e59b] text-black p-1.5 rounded-lg transition"
+              >
+                <Send className="w-3.5 h-3.5 text-black" />
+              </button>
+            </form>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+});
+
 export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
   workspaceName,
   posts,
@@ -92,12 +307,30 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
   const [filter, setFilter] = useState<FeedFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCommentsPostId, setActiveCommentsPostId] = useState<string | null>(null);
-  const [newCommentText, setNewCommentText] = useState<{ [postId: string]: string }>({});
+  const [commentDraft, setCommentDraft] = useState('');
   const [remixedStatusText, setRemixedStatusText] = useState<{ [postId: string]: boolean }>({});
   const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
   const [savedPostIds, setSavedPostIds] = useState<string[]>([]);
   const [watchedCreators, setWatchedCreators] = useState<string[]>(['@neon_dreamer']);
   const [collectionFilter, setCollectionFilter] = useState<string>('all');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [postsPerPage, setPostsPerPage] = useState(DEFAULT_POSTS_PER_PAGE);
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+  const remixedTimersRef = useRef<Map<string, number>>(new Map());
+  const copiedTimerRef = useRef<number | null>(null);
+
+  const savedPostIdSet = useMemo(() => new Set(savedPostIds), [savedPostIds]);
+  const watchedCreatorSet = useMemo(() => new Set(watchedCreators), [watchedCreators]);
+
+  useEffect(() => {
+    return () => {
+      remixedTimersRef.current.forEach((timerId) => window.clearTimeout(timerId));
+      remixedTimersRef.current.clear();
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+    };
+  }, []);
 
   const collectionStats = useMemo(() => {
     return posts.reduce<Record<string, number>>((acc, post) => {
@@ -107,10 +340,12 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
     }, {});
   }, [posts]);
 
-  const totalRemixes = posts.reduce((sum, post) => sum + (post.remixesCount || Math.floor(post.likesCount / 9)), 0);
+  const totalRemixes = useMemo(() => {
+    return posts.reduce((sum, post) => sum + (post.remixesCount || Math.floor(post.likesCount / 9)), 0);
+  }, [posts]);
 
   const filteredPosts = useMemo(() => {
-    const normalizedQuery = searchQuery.trim().toLowerCase();
+    const normalizedQuery = deferredSearchQuery.trim().toLowerCase();
 
     return posts
       .filter((post) => {
@@ -128,8 +363,8 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
         if (collectionFilter !== 'all' && collection !== collectionFilter) return false;
         if (filter === 'trending') return post.likesCount > 180;
         if (filter === 'recent') return Date.now() - post.createdAt < 4 * 24 * 60 * 60 * 1000;
-        if (filter === 'watched') return watchedCreators.includes(post.creatorName);
-        if (filter === 'saved') return savedPostIds.includes(post.id);
+        if (filter === 'watched') return watchedCreatorSet.has(post.creatorName);
+        if (filter === 'saved') return savedPostIdSet.has(post.id);
         if (filter === 'user') return post.isUserPost === true;
         return true;
       })
@@ -138,42 +373,87 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
         if (filter === 'recent') return b.createdAt - a.createdAt;
         return 0;
       });
-  }, [collectionFilter, filter, posts, savedPostIds, searchQuery, watchedCreators]);
+  }, [collectionFilter, deferredSearchQuery, filter, posts, savedPostIdSet, watchedCreatorSet]);
 
-  const handleCommentSubmit = (postId: string, e: React.FormEvent) => {
+  const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
+  const paginatedPosts = useMemo(() => {
+    const start = (currentPage - 1) * postsPerPage;
+    return filteredPosts.slice(start, start + postsPerPage);
+  }, [currentPage, filteredPosts, postsPerPage]);
+  const resultStart = filteredPosts.length === 0 ? 0 : (currentPage - 1) * postsPerPage + 1;
+  const resultEnd = Math.min(currentPage * postsPerPage, filteredPosts.length);
+  const hasActiveFilters = filter !== 'all' || collectionFilter !== 'all' || searchQuery.trim().length > 0;
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [collectionFilter, deferredSearchQuery, filter, postsPerPage]);
+
+  useEffect(() => {
+    setCurrentPage((page) => Math.min(page, Math.max(1, totalPages)));
+  }, [totalPages]);
+
+  const resetFilters = useCallback(() => {
+    setFilter('all');
+    setSearchQuery('');
+    setCollectionFilter('all');
+  }, []);
+
+  const handleCommentSubmit = useCallback((postId: string, e: React.FormEvent) => {
     e.preventDefault();
-    const commentText = newCommentText[postId]?.trim();
+    const commentText = commentDraft.trim();
     if (!commentText) return;
 
     onAddComment(postId, commentText);
-    setNewCommentText((prev) => ({ ...prev, [postId]: '' }));
-  };
+    setCommentDraft('');
+  }, [commentDraft, onAddComment]);
 
-  const handleRemixClick = (postId: string, prompt: string) => {
+  const toggleCommentsPanel = useCallback((postId: string) => {
+    setActiveCommentsPostId((currentPostId) => {
+      const nextPostId = currentPostId === postId ? null : postId;
+      setCommentDraft('');
+      return nextPostId;
+    });
+  }, []);
+
+  const handleRemixClick = useCallback((postId: string, prompt: string) => {
     onRemixPrompt(prompt);
     setRemixedStatusText((prev) => ({ ...prev, [postId]: true }));
-    setTimeout(() => {
-      setRemixedStatusText((prev) => ({ ...prev, [postId]: false }));
-    }, 2000);
-  };
+    const existingTimer = remixedTimersRef.current.get(postId);
+    if (existingTimer) window.clearTimeout(existingTimer);
 
-  const handleCopyPrompt = async (postId: string, prompt: string) => {
+    const nextTimer = window.setTimeout(() => {
+      setRemixedStatusText((prev) => {
+        const { [postId]: _removed, ...rest } = prev;
+        return rest;
+      });
+      remixedTimersRef.current.delete(postId);
+    }, 2000);
+    remixedTimersRef.current.set(postId, nextTimer);
+  }, [onRemixPrompt]);
+
+  const handleCopyPrompt = useCallback(async (postId: string, prompt: string) => {
     await navigator.clipboard.writeText(prompt);
     setCopiedPromptId(postId);
-    setTimeout(() => setCopiedPromptId(null), 1800);
-  };
+    if (copiedTimerRef.current !== null) {
+      window.clearTimeout(copiedTimerRef.current);
+    }
+    copiedTimerRef.current = window.setTimeout(() => {
+      setCopiedPromptId(null);
+      copiedTimerRef.current = null;
+    }, 1800);
+  }, []);
 
-  const toggleSaved = (postId: string) => {
+  const toggleSaved = useCallback((postId: string) => {
     setSavedPostIds((prev) => (
       prev.includes(postId) ? prev.filter((id) => id !== postId) : [...prev, postId]
     ));
-  };
+  }, []);
 
-  const toggleWatchedCreator = (creatorName: string) => {
+  const toggleWatchedCreator = useCallback((creatorName: string) => {
     setWatchedCreators((prev) => (
       prev.includes(creatorName) ? prev.filter((name) => name !== creatorName) : [...prev, creatorName]
     ));
-  };
+  }, []);
 
   const feedTabs = [
     { id: 'all', label: 'All Avatars', icon: Sparkles },
@@ -309,18 +589,48 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
                 })}
               </div>
 
-              <div className="relative w-full md:w-auto md:min-w-[200px]">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
-                  <Search className="w-4 h-4" />
-                </span>
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search prompts, tags, creators"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 pl-10 pr-4 text-xs font-semibold text-slate-200 focus:border-[#00e59b] focus:ring-1 focus:ring-[#00e59b] outline-none transition"
-                />
+              <div className="flex w-full md:w-auto flex-col sm:flex-row gap-2">
+                <div className="relative w-full md:min-w-[240px]">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
+                    <Search className="w-4 h-4" />
+                  </span>
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search prompts, tags, creators"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 pl-10 pr-4 text-xs font-semibold text-slate-200 focus:border-[#00e59b] focus:ring-1 focus:ring-[#00e59b] outline-none transition"
+                  />
+                </div>
+                <label>
+                  <span className="sr-only">Posts per page</span>
+                  <select
+                    value={postsPerPage}
+                    onChange={(event) => setPostsPerPage(Number(event.target.value))}
+                    className="w-full sm:w-[130px] bg-slate-950 border border-slate-800 rounded-xl py-2 px-3 text-xs font-semibold text-slate-200 focus:border-[#00e59b] focus:ring-1 focus:ring-[#00e59b] outline-none transition"
+                  >
+                    {POSTS_PER_PAGE_OPTIONS.map((size) => (
+                      <option key={size} value={size}>{size} / page</option>
+                    ))}
+                  </select>
+                </label>
               </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <span>
+                Showing <span className="text-slate-300">{resultStart}-{resultEnd}</span> of{' '}
+                <span className="text-slate-300">{filteredPosts.length}</span>
+              </span>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="text-slate-400 hover:text-slate-200 underline-offset-4 hover:underline"
+                >
+                  Clear filters
+                </button>
+              )}
             </div>
           </div>
 
@@ -337,11 +647,7 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
               </div>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button
-                  onClick={() => {
-                    setFilter('all');
-                    setSearchQuery('');
-                    setCollectionFilter('all');
-                  }}
+                  onClick={resetFilters}
                   className="w-full sm:w-auto text-xs bg-slate-950 hover:bg-slate-850 text-[#00e59b] font-mono py-2.5 px-4 rounded-xl border border-slate-800 transition"
                 >
                   Reset Filters
@@ -357,186 +663,36 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
               </div>
             </div>
           ) : (
+            <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredPosts.map((post) => {
-                const isSaved = savedPostIds.includes(post.id);
-                const isWatched = watchedCreators.includes(post.creatorName);
-                const collection = getPostCollection(post);
-                const title = getPostTitle(post);
-                const remixCount = post.remixesCount || Math.floor(post.likesCount / 9);
-
-                return (
-                  <div
-                    key={post.id}
-                    className="bg-slate-900 border border-slate-850 rounded-2xl flex flex-col justify-between overflow-hidden shadow-lg transition-transform hover:scale-[1.01] hover:border-slate-800"
-                  >
-                    <div className="p-4 flex items-center justify-between border-b border-slate-850 bg-slate-900/60 gap-3">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#00e59b] to-[#05cc47] p-0.5 shadow-md shrink-0">
-                          <img
-                            src={post.creatorAvatar}
-                            alt={post.creatorName}
-                            className="w-full h-full object-cover rounded-full bg-slate-950"
-                            referrerPolicy="no-referrer"
-                          />
-                        </div>
-                        <div className="min-w-0">
-                          <h4 className="text-xs font-bold text-white flex items-center gap-1 truncate">
-                            <span className="truncate">{post.creatorName}</span>
-                            {post.isUserPost && (
-                              <span className="text-[8px] bg-[#00e59b]/20 text-[#00e59b] border border-[#00e59b]/30 px-1 py-0.2 rounded font-mono font-bold leading-normal shrink-0">YOU</span>
-                            )}
-                          </h4>
-                          <span className="text-[9px] text-[#00e59b] uppercase font-mono font-bold truncate block">
-                            {post.creatorTier}
-                          </span>
-                        </div>
-                      </div>
-
-                      <button
-                        onClick={() => toggleWatchedCreator(post.creatorName)}
-                        className={`text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-1.5 rounded-lg border transition flex items-center gap-1 shrink-0 ${isWatched ? 'bg-[#00e59b]/10 border-[#00e59b]/25 text-[#00e59b]' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'}`}
-                      >
-                        <UserPlus className="w-3 h-3" />
-                        {isWatched ? 'Watching' : 'Watch'}
-                      </button>
-                    </div>
-
-                    <div className="aspect-square w-full relative bg-slate-950 group overflow-hidden border-b border-slate-850">
-                      <img
-                        src={post.imageUrl}
-                        alt={post.prompt}
-                        className="w-full h-full object-cover transition-transform duration-500 select-none group-hover:scale-[1.03]"
-                        referrerPolicy="no-referrer"
-                      />
-
-                      <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
-                        <span className="text-[9px] font-mono font-bold uppercase text-[#00e59b] bg-slate-950/80 border border-[#00e59b]/20 px-2 py-1 rounded-lg backdrop-blur-sm truncate">
-                          {collection}
-                        </span>
-                        <button
-                          onClick={() => toggleSaved(post.id)}
-                          className={`p-2 rounded-lg border backdrop-blur-sm transition ${isSaved ? 'bg-[#00e59b] border-[#00e59b] text-black' : 'bg-slate-950/80 border-slate-700 text-slate-300 hover:text-white'}`}
-                          title={isSaved ? 'Remove from saved prompts' : 'Save prompt reference'}
-                        >
-                          <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-black text-black' : ''}`} />
-                        </button>
-                      </div>
-
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-4 flex flex-col justify-end">
-                        <div className="flex gap-2">
-                          <button
-                            onClick={() => handleRemixClick(post.id, post.prompt)}
-                            className="da-btn-green text-[9px] font-black uppercase tracking-wider px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition active:scale-95 shadow-lg shadow-emerald-950/20"
-                          >
-                            <Layers className="w-3 h-3 text-black" />
-                            {remixedStatusText[post.id] ? 'Sent to Forge' : 'Make Variant'}
-                          </button>
-
-                          <button
-                            onClick={() => handleCopyPrompt(post.id, post.prompt)}
-                            className="bg-slate-900/90 hover:bg-slate-800 text-slate-200 font-mono text-[9px] font-bold uppercase tracking-wider px-3 py-2 rounded-xl border border-slate-700/80 flex items-center gap-1 transition"
-                          >
-                            <Copy className="w-3 h-3 text-slate-400" />
-                            <span>{copiedPromptId === post.id ? 'Copied' : 'Copy Prompt'}</span>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="px-4 py-3 border-b border-slate-850 flex items-center gap-4">
-                      <button
-                        onClick={() => onLikePost(post.id)}
-                        className={`flex items-center gap-1.5 text-xs font-bold font-mono transition-transform active:scale-125 ${post.hasLiked ? 'text-red-500' : 'text-slate-400 hover:text-slate-200'}`}
-                      >
-                        <Heart className={`w-5 h-5 ${post.hasLiked ? 'fill-red-500 text-red-500' : ''}`} />
-                        <span className="text-[11px] mt-0.5">{post.likesCount}</span>
-                      </button>
-
-                      <button
-                        onClick={() => setActiveCommentsPostId(activeCommentsPostId === post.id ? null : post.id)}
-                        className="flex items-center gap-1.5 text-xs font-bold font-mono text-slate-400 hover:text-slate-200"
-                      >
-                        <MessageCircle className="w-5 h-5" />
-                        <span className="text-[11px] mt-0.5">{post.comments.length}</span>
-                      </button>
-
-                      <span className="flex items-center gap-1.5 text-[11px] font-bold font-mono text-slate-500">
-                        <Layers className="w-4 h-4 text-slate-500" />
-                        {remixCount}
-                      </span>
-
-                      <div className="ml-auto">
-                        <button
-                          onClick={() => handleRemixClick(post.id, post.prompt)}
-                          className="text-[10px] text-[#00e59b] hover:underline font-mono font-bold flex items-center gap-0.5"
-                        >
-                          <span>Start Build</span>
-                          <ChevronRight className="w-3.5 h-3.5 text-[#00e59b]" />
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
-                      <div className="space-y-2">
-                        <div>
-                          <h3 className="text-sm text-white font-bold leading-tight">{title}</h3>
-                          <p className="text-[10px] text-slate-500 font-mono uppercase mt-0.5">Generated with avatar maker</p>
-                        </div>
-
-                        <div className="flex flex-wrap gap-1">
-                          {post.tags.map((tag, idx) => (
-                            <span key={idx} className="text-[8.5px] font-mono font-bold text-[#00e59b] bg-emerald-950/40 px-1.5 py-0.5 rounded border border-[#00e59b]/20">
-                              {tag.startsWith('#') ? tag : `#${tag}`}
-                            </span>
-                          ))}
-                        </div>
-
-                        <p className="text-xs text-slate-300 leading-normal font-semibold font-sans italic selection:bg-emerald-950">
-                          "{post.prompt}"
-                        </p>
-                      </div>
-
-                      {activeCommentsPostId === post.id && (
-                        <div className="pt-3 border-t border-slate-800 space-y-3 animate-scale-in">
-                          <span className="text-[9px] font-mono font-extrabold text-slate-500 block uppercase">Creator Notes ({post.comments.length})</span>
-
-                          <div className="space-y-2 max-h-[140px] overflow-y-auto pr-1 scrollbar-thin">
-                            {post.comments.length === 0 ? (
-                              <p className="text-[10px] text-slate-550 font-sans italic">No notes yet. Add a response below.</p>
-                            ) : (
-                              post.comments.map((comm) => (
-                                <div key={comm.id} className="text-[11px] leading-normal bg-slate-950 p-2 rounded-lg border border-slate-850 flex flex-col gap-0.5">
-                                  <span className="font-bold text-white font-mono text-[9px] uppercase tracking-wide">{comm.author}</span>
-                                  <span className="text-slate-400">{comm.text}</span>
-                                </div>
-                              ))
-                            )}
-                          </div>
-
-                          <form onSubmit={(e) => handleCommentSubmit(post.id, e)} className="flex gap-2">
-                            <input
-                              type="text"
-                              value={newCommentText[post.id] || ''}
-                              onChange={(e) => setNewCommentText((prev) => ({ ...prev, [post.id]: e.target.value }))}
-                              placeholder="Add a creator note"
-                              className="flex-1 bg-slate-950 border border-slate-800 rounded-lg py-1.5 px-2.5 text-[11px] text-slate-300 focus:border-[#00e59b] outline-none placeholder-slate-700"
-                              maxLength={100}
-                            />
-                            <button
-                              type="submit"
-                              className="bg-[#05cc47] hover:bg-[#00e59b] text-black p-1.5 rounded-lg transition"
-                            >
-                              <Send className="w-3.5 h-3.5 text-black" />
-                            </button>
-                          </form>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
+              {paginatedPosts.map((post) => (
+                <CommunityFeedPostCard
+                  key={post.id}
+                  post={post}
+                  isSaved={savedPostIdSet.has(post.id)}
+                  isWatched={watchedCreatorSet.has(post.creatorName)}
+                  isRemixed={Boolean(remixedStatusText[post.id])}
+                  isCopied={copiedPromptId === post.id}
+                  isCommentsOpen={activeCommentsPostId === post.id}
+                  commentDraft={activeCommentsPostId === post.id ? commentDraft : ''}
+                  onLikePost={onLikePost}
+                  onToggleSaved={toggleSaved}
+                  onToggleWatchedCreator={toggleWatchedCreator}
+                  onToggleComments={toggleCommentsPanel}
+                  onRemixPost={handleRemixClick}
+                  onCopyPrompt={handleCopyPrompt}
+                  onCommentDraftChange={setCommentDraft}
+                  onCommentSubmit={handleCommentSubmit}
+                />
+              ))}
             </div>
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+              ariaLabel="Community feed pages"
+            />
+            </>
           )}
         </div>
       </div>

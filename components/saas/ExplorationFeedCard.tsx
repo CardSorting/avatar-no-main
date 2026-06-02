@@ -1,7 +1,7 @@
 /**
  * [LAYER: INFRASTRUCTURE]
  */
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Bookmark,
   ChevronRight,
@@ -13,6 +13,7 @@ import {
   UserPlus
 } from 'lucide-react';
 import { CommunityPost } from './CommunityFeedPage';
+import { ManagedImage } from '../ManagedImage';
 
 interface ExplorationFeedCardProps {
   post: CommunityPost;
@@ -39,7 +40,9 @@ const getPostTitle = (post: CommunityPost): string => {
   return firstTag ? `${firstTag.charAt(0).toUpperCase()}${firstTag.slice(1)} Avatar` : 'Community Avatar';
 };
 
-export const ExplorationFeedCard: React.FC<ExplorationFeedCardProps> = ({
+const getPostCommentsCount = (post: CommunityPost) => post.commentsCount ?? post.comments.length;
+
+export const ExplorationFeedCard: React.FC<ExplorationFeedCardProps> = React.memo(({
   post,
   isSaved,
   isWatched,
@@ -53,11 +56,33 @@ export const ExplorationFeedCard: React.FC<ExplorationFeedCardProps> = ({
   const [commentText, setCommentText] = useState('');
   const [remixedStatus, setRemixedStatus] = useState(false);
   const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
-  const [imgError, setImgError] = useState(false);
+  const [creatorImageError, setCreatorImageError] = useState(false);
+  const [postImageError, setPostImageError] = useState(false);
+  const remixedTimerRef = useRef<number | null>(null);
+  const copiedTimerRef = useRef<number | null>(null);
 
   const collection = getPostCollection(post);
   const title = getPostTitle(post);
   const remixCount = post.remixesCount || Math.floor(post.likesCount / 9);
+
+  useEffect(() => {
+    setCreatorImageError(false);
+  }, [post.creatorAvatar]);
+
+  useEffect(() => {
+    setPostImageError(false);
+  }, [post.imageUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (remixedTimerRef.current !== null) {
+        window.clearTimeout(remixedTimerRef.current);
+      }
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCommentSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -70,28 +95,40 @@ export const ExplorationFeedCard: React.FC<ExplorationFeedCardProps> = ({
   const handleRemixClick = () => {
     onRemixPrompt(post.prompt);
     setRemixedStatus(true);
-    setTimeout(() => setRemixedStatus(false), 2000);
+    if (remixedTimerRef.current !== null) {
+      window.clearTimeout(remixedTimerRef.current);
+    }
+    remixedTimerRef.current = window.setTimeout(() => {
+      setRemixedStatus(false);
+      remixedTimerRef.current = null;
+    }, 2000);
   };
 
   const handleCopyPrompt = async () => {
     await navigator.clipboard.writeText(post.prompt);
     setCopiedPromptId(post.id);
-    setTimeout(() => setCopiedPromptId(null), 1800);
+    if (copiedTimerRef.current !== null) {
+      window.clearTimeout(copiedTimerRef.current);
+    }
+    copiedTimerRef.current = window.setTimeout(() => {
+      setCopiedPromptId(null);
+      copiedTimerRef.current = null;
+    }, 1800);
   };
 
   return (
-    <div className="bg-slate-900 border border-slate-850 rounded-2xl flex flex-col justify-between overflow-hidden shadow-lg transition-transform hover:scale-[1.01] hover:border-slate-800">
+    <div className="bg-slate-900 border border-slate-850 rounded-2xl flex flex-col justify-between overflow-hidden shadow-lg transition-transform hover:scale-[1.01] hover:border-slate-800 [content-visibility:auto] [contain-intrinsic-size:520px]">
       {/* Creator header */}
       <div className="p-4 flex items-center justify-between border-b border-slate-850 bg-slate-900/60 gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#00e59b] to-[#05cc47] p-0.5 shadow-md shrink-0">
-            {post.creatorAvatar && !imgError ? (
-              <img
+            {post.creatorAvatar && !creatorImageError ? (
+              <ManagedImage
                 src={post.creatorAvatar}
                 alt={post.creatorName}
                 className="w-full h-full object-cover rounded-full bg-slate-950"
                 referrerPolicy="no-referrer"
-                onError={() => setImgError(true)}
+                onError={() => setCreatorImageError(true)}
               />
             ) : (
               <div className="w-full h-full rounded-full bg-slate-700 flex items-center justify-center text-xs text-slate-300 font-bold">
@@ -123,13 +160,13 @@ export const ExplorationFeedCard: React.FC<ExplorationFeedCardProps> = ({
 
       {/* Image area */}
       <div className="aspect-square w-full relative bg-slate-950 group overflow-hidden border-b border-slate-850">
-        {post.imageUrl && !imgError ? (
-          <img
+        {post.imageUrl && !postImageError ? (
+          <ManagedImage
             src={post.imageUrl}
             alt={post.prompt}
             className="w-full h-full object-cover transition-transform duration-500 select-none group-hover:scale-[1.03]"
             referrerPolicy="no-referrer"
-            onError={() => setImgError(true)}
+            onError={() => setPostImageError(true)}
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900">
@@ -186,7 +223,7 @@ export const ExplorationFeedCard: React.FC<ExplorationFeedCardProps> = ({
           className="flex items-center gap-1.5 text-xs font-bold font-mono text-slate-400 hover:text-slate-200"
         >
           <MessageCircle className="w-5 h-5" />
-          <span className="text-[11px] mt-0.5">{post.comments.length}</span>
+          <span className="text-[11px] mt-0.5">{getPostCommentsCount(post)}</span>
         </button>
 
         <span className="flex items-center gap-1.5 text-[11px] font-bold font-mono text-slate-500">
@@ -229,7 +266,7 @@ export const ExplorationFeedCard: React.FC<ExplorationFeedCardProps> = ({
         {/* Comments section */}
         {activeComments && (
           <div className="pt-3 border-t border-slate-800 space-y-3 animate-scale-in">
-            <span className="text-[9px] font-mono font-extrabold text-slate-500 block uppercase">Creator Notes ({post.comments.length})</span>
+            <span className="text-[9px] font-mono font-extrabold text-slate-500 block uppercase">Creator Notes ({getPostCommentsCount(post)})</span>
 
             <div className="space-y-2 max-h-[140px] overflow-y-auto pr-1 scrollbar-thin">
               {post.comments.length === 0 ? (
@@ -265,4 +302,4 @@ export const ExplorationFeedCard: React.FC<ExplorationFeedCardProps> = ({
       </div>
     </div>
   );
-};
+});

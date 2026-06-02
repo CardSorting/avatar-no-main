@@ -1,7 +1,7 @@
 /**
  * [LAYER: INFRASTRUCTURE]
  */
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Search } from 'lucide-react';
 import { CommunityPost } from './CommunityFeedPage';
 import { ExplorationFeedCard } from './ExplorationFeedCard';
@@ -30,6 +30,9 @@ export const ExplorationFeedGrid: React.FC<ExplorationFeedGridProps> = ({
   onToggleWatchedCreator,
   onResetFilters
 }) => {
+  const savedPostIdSet = useMemo(() => new Set(savedPostIds), [savedPostIds]);
+  const watchedCreatorSet = useMemo(() => new Set(watchedCreators), [watchedCreators]);
+
   if (posts.length === 0) {
     return (
       <div className="py-20 px-6 text-center rounded-2xl bg-slate-900 border border-slate-850 space-y-5 max-w-lg mx-auto">
@@ -60,8 +63,8 @@ export const ExplorationFeedGrid: React.FC<ExplorationFeedGridProps> = ({
         <ExplorationFeedCard
           key={post.id}
           post={post}
-          isSaved={savedPostIds.includes(post.id)}
-          isWatched={watchedCreators.includes(post.creatorName)}
+          isSaved={savedPostIdSet.has(post.id)}
+          isWatched={watchedCreatorSet.has(post.creatorName)}
           onLikePost={onLikePost}
           onAddComment={onAddComment}
           onRemixPrompt={onRemixPrompt}

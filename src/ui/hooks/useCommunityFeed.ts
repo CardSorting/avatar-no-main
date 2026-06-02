@@ -14,28 +14,39 @@ export interface UseCommunityFeedResult {
   hasMore: boolean;
 }
 
-export function useCommunityFeed(pageSize: number = 10): UseCommunityFeedResult {
+export function useCommunityFeed(pageSize: number = 10, maxCachedPages: number = 5): UseCommunityFeedResult {
   const coordinatorRef = useRef(new CommunityFeedCoordinator());
+  const mountedRef = useRef(true);
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
+  const maxCachedPosts = pageSize * maxCachedPages;
+
+  useEffect(() => {
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const loadMore = useCallback(async () => {
     if (loading || !hasMore) return;
     setLoading(true);
     try {
       const newPosts = await coordinatorRef.current.getFeed(page, pageSize);
+      if (!mountedRef.current) return;
       if (newPosts.length === 0) {
         setHasMore(false);
       } else {
-        setPosts((prev) => [...prev, ...newPosts]);
+        setPosts((prev) => [...prev, ...newPosts].slice(-maxCachedPosts));
         setPage((p) => p + 1);
       }
     } finally {
-      setLoading(false);
+      if (mountedRef.current) {
+        setLoading(false);
+      }
     }
-  }, [page, pageSize, loading, hasMore]);
+  }, [page, pageSize, loading, hasMore, maxCachedPosts]);
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -43,15 +54,18 @@ export function useCommunityFeed(pageSize: number = 10): UseCommunityFeedResult 
     setHasMore(true);
     try {
       const freshPosts = await coordinatorRef.current.getFeed(1, pageSize);
+      if (!mountedRef.current) return;
       setPosts(freshPosts);
     } finally {
-      setLoading(false);
+      if (mountedRef.current) {
+        setLoading(false);
+      }
     }
   }, [pageSize]);
 
   useEffect(() => {
     refresh();
-  }, []);
+  }, [refresh]);
 
   return { posts, loading, loadMore, refresh, hasMore };
 }

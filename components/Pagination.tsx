@@ -5,9 +5,15 @@ interface PaginationProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
+  ariaLabel?: string;
 }
 
-export const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPageChange }) => {
+export const Pagination: React.FC<PaginationProps> = ({
+  currentPage,
+  totalPages,
+  onPageChange,
+  ariaLabel = 'Pages',
+}) => {
   if (totalPages <= 1) return null;
 
   const goToFirst = () => onPageChange(1);
@@ -18,7 +24,7 @@ export const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages,
   return (
     <nav
       className="flex flex-wrap items-center justify-center gap-2 py-6 mt-4 border-t border-slate-800/50"
-      aria-label="Library pages"
+      aria-label={ariaLabel}
     >
       <Button 
         variant="secondary" 

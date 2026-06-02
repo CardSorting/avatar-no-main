@@ -12,7 +12,8 @@ import {
   updateDoc,
   arrayUnion,
   arrayRemove,
-  increment
+  increment,
+  limit as limitDocs
 } from 'firebase/firestore';
 
 function requireSignedInUser() {
@@ -52,8 +53,16 @@ export interface CommunityPost {
   isUserPost?: boolean;
   hasSaved?: boolean;
   likedBy?: string[];
+  commentsCount?: number;
 }
 
+interface CommunityPostLoadOptions {
+  maxPosts?: number;
+  maxCommentsPerPost?: number;
+}
+
+const DEFAULT_COMMUNITY_POST_LIMIT = 150;
+const DEFAULT_COMMUNITY_COMMENT_PREVIEW_LIMIT = 20;
 
 const SEED_AVATAR_PREFIX = 'seed-avatar-';
 const SEED_FLAG_KEY = 'galx_example_avatars_seeded';
@@ -389,6 +398,19 @@ const createSeedCommunityPosts = (): CommunityPost[] => {
   ];
 };
 
+const compactCommunityPost = (
+  post: CommunityPost,
+  maxCommentsPerPost: number
+): CommunityPost => {
+  const comments = post.comments ?? [];
+
+  return {
+    ...post,
+    comments: comments.slice(-maxCommentsPerPost),
+    commentsCount: post.commentsCount ?? comments.length,
+  };
+};
+
 class AvatarStorageService {
   private hasSeededExampleAvatars(): boolean {
     try {
@@ -483,15 +505,20 @@ class AvatarStorageService {
   /**
    * Loads all community explore posts from the store.
    */
-  async getAllCommunityPosts(): Promise<CommunityPost[]> {
+  async getAllCommunityPosts(options: CommunityPostLoadOptions = {}): Promise<CommunityPost[]> {
+    const maxPosts = options.maxPosts ?? DEFAULT_COMMUNITY_POST_LIMIT;
+    const maxCommentsPerPost = options.maxCommentsPerPost ?? DEFAULT_COMMUNITY_COMMENT_PREVIEW_LIMIT;
+
     try {
       const postsRef = collection(db, 'community_posts');
-      const q = query(postsRef, orderBy('createdAt', 'desc'));
+      const q = query(postsRef, orderBy('createdAt', 'desc'), limitDocs(maxPosts));
       const snapshot = await getDocs(q);
-      let items = snapshot.docs.map(docSnap => docSnap.data() as CommunityPost);
+      let items = snapshot.docs.map(docSnap => compactCommunityPost(docSnap.data() as CommunityPost, maxCommentsPerPost));
 
       if (items.length === 0 && !this.hasSeededCommunityPosts()) {
-        items = createSeedCommunityPosts();
+        items = createSeedCommunityPosts()
+          .slice(0, maxPosts)
+          .map((post) => compactCommunityPost(post, maxCommentsPerPost));
         this.markCommunityPostsSeeded();
       }
 
@@ -514,7 +541,9 @@ class AvatarStorageService {
       if (!isFirestorePermissionError(error)) {
         console.warn('Failed to load community posts from Firestore; falling back to local seeds:', error);
       }
-      return createSeedCommunityPosts();
+      return createSeedCommunityPosts()
+        .slice(0, maxPosts)
+        .map((post) => compactCommunityPost(post, maxCommentsPerPost));
     }
   }
 
@@ -537,6 +566,7 @@ class AvatarStorageService {
       likesCount: post.likesCount ?? 0,
       hasLiked: post.hasLiked ?? false,
       comments: post.comments ?? [],
+      commentsCount: post.commentsCount ?? (post.comments ?? []).length,
     };
 
     await setDoc(ref, safePost);
@@ -569,6 +599,7 @@ class AvatarStorageService {
     const docRef = doc(db, 'community_posts', postId);
     await updateDoc(docRef, {
       comments: arrayUnion(comment),
+      commentsCount: increment(1),
     });
   }
 
