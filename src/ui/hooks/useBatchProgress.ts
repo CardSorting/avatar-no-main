@@ -25,8 +25,17 @@ export interface BatchProgressState {
 }
 
 const TERMINAL = new Set(['completed', 'failed', 'cancelled']);
+export const DEFAULT_BATCH_IMAGE_PREVIEW_LIMIT = 48;
 
-export function useBatchProgress(batchId: string | null): BatchProgressState {
+const trimImages = (images: BatchImage[], maxImages: number) => {
+  if (maxImages <= 0) return [];
+  return images.length > maxImages ? images.slice(-maxImages) : images;
+};
+
+export function useBatchProgress(
+  batchId: string | null,
+  maxImages = DEFAULT_BATCH_IMAGE_PREVIEW_LIMIT
+): BatchProgressState {
   const [state, setState] = useState<BatchProgressState>({
     batch: null,
     images: [],
@@ -36,23 +45,39 @@ export function useBatchProgress(batchId: string | null): BatchProgressState {
 
   useEffect(() => {
     if (!batchId) {
+      setState((prev) =>
+        prev.batch || prev.images.length || prev.loading || prev.error
+          ? { batch: null, images: [], loading: false, error: null }
+          : prev
+      );
       return;
     }
 
     let active = true;
     let leave = () => {};
 
-    const mergeBatch = (payload: unknown) =>
+    setState({ batch: null, images: [], loading: true, error: null });
+
+    const mergeBatch = (payload: unknown) => {
+      if (!active) return;
       setState((prev) => ({ ...prev, batch: { ...(prev.batch ?? {}), ...(payload as BatchState) } }));
+    };
 
     const addImage = (payload: unknown) => {
+      if (!active) return;
       const job = payload as { id?: string; jobId?: string; imageUrl?: string; prompt?: string };
       const jobId = job.id ?? job.jobId;
       if (!jobId || !job.imageUrl) return;
       setState((prev) =>
         prev.images.some((image) => image.jobId === jobId)
           ? prev
-          : { ...prev, images: [...prev.images, { jobId, imageUrl: job.imageUrl!, prompt: job.prompt }] }
+          : {
+              ...prev,
+              images: trimImages(
+                [...prev.images, { jobId, imageUrl: job.imageUrl!, prompt: job.prompt }],
+                maxImages
+              ),
+            }
       );
     };
 
@@ -62,7 +87,7 @@ export function useBatchProgress(batchId: string | null): BatchProgressState {
         const images: BatchImage[] = (batch.jobs ?? [])
           .filter((job) => job.status === 'completed' && job.imageUrl)
           .map((job) => ({ jobId: job.id, imageUrl: job.imageUrl as string, prompt: job.prompt }));
-        setState({ batch, images, loading: false, error: null });
+        setState({ batch, images: trimImages(images, maxImages), loading: false, error: null });
       })
       .catch((error: Error) => {
         if (active) setState((prev) => ({ ...prev, loading: false, error: error.message }));
@@ -86,7 +111,7 @@ export function useBatchProgress(batchId: string | null): BatchProgressState {
       active = false;
       leave();
     };
-  }, [batchId]);
+  }, [batchId, maxImages]);
 
   // Once the batch reaches a terminal state, surface it as not-loading.
   useEffect(() => {

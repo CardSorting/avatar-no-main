@@ -19,6 +19,7 @@ function apiBase(): string {
 export interface AvatarJobSpec {
   prompt: string;
   model?: string;
+  referenceImage?: string;
 }
 
 export interface BatchState {
@@ -58,14 +59,17 @@ async function parseError(response: Response): Promise<string> {
 }
 
 /** Creates a batch of avatar jobs. Returns the initial batch state (202 Accepted). */
-export async function createBatch(jobs: AvatarJobSpec[]): Promise<BatchState> {
+export async function createBatch(
+  jobs: AvatarJobSpec[],
+  options: { referenceImage?: string } = {}
+): Promise<BatchState> {
   const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
 
   const response = await fetch(`${apiBase()}/batches`, {
     method: 'POST',
     credentials: 'omit',
     headers,
-    body: JSON.stringify({ jobs }),
+    body: JSON.stringify({ jobs, ...(options.referenceImage ? { referenceImage: options.referenceImage } : {}) }),
   });
 
   if (!response.ok) {

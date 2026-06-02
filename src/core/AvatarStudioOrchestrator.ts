@@ -19,7 +19,11 @@ import { IStorageService } from '../infrastructure/contracts/IStorageService';
 import { auth, db } from '../infrastructure/firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { hasCompletedOnboarding } from '../infrastructure/userProfile';
+import { createBatch, type BatchState } from '../infrastructure/batchApi';
 
+const MAX_PROMPT_LENGTH = 4000;
+const MAX_TRANSACTION_HISTORY = 500;
+const MAX_INVOICE_HISTORY = 200;
 
 export type LoadingState = 'idle' | 'generating' | 'editing' | 'batching' | 'error';
 
@@ -35,6 +39,8 @@ export interface AvatarStudioState {
   error: string | null;
   queue: QueueItem[];
   batchProgress: BatchProgress | null;
+  activeBatchId: string | null;
+  activeBatchParentId: string | null;
   creditsRemaining: number;
   creditsLimit: number;
   tier: SubscriptionTier;
@@ -52,6 +58,8 @@ export function createInitialState(): AvatarStudioState {
     error: null,
     queue: [],
     batchProgress: null,
+    activeBatchId: null,
+    activeBatchParentId: null,
     creditsRemaining: 0,
     creditsLimit: 0,
     tier: 'free',
@@ -94,6 +102,34 @@ export class AvatarStudioOrchestrator {
     this.notify();
   }
 
+  private compactPrompt(value: unknown): string {
+    return typeof value === 'string' ? value.trim().slice(0, MAX_PROMPT_LENGTH) : '';
+  }
+
+  private compactQueueItems(items: QueueItem[]): QueueItem[] {
+    const maxBatch = this.maxBatchSize;
+    return items
+      .slice(0, maxBatch)
+      .map((item) => {
+        const prompt = this.compactPrompt(item.prompt);
+        const label = this.compactPrompt(item.label).slice(0, 240) || prompt.slice(0, 80);
+        return {
+          ...item,
+          prompt,
+          label,
+        };
+      })
+      .filter((item) => item.prompt.length > 0);
+  }
+
+  private compactTransactions(transactions: CreditTxLog[]): CreditTxLog[] {
+    return transactions.slice(0, MAX_TRANSACTION_HISTORY);
+  }
+
+  private compactInvoices(invoices: InvoiceItem[]): InvoiceItem[] {
+    return invoices.slice(0, MAX_INVOICE_HISTORY);
+  }
+
   get selectedAvatar(): Avatar | undefined {
     return this._state.avatars.find(
       (a) => a.id === this._state.selectedAvatarId
@@ -115,8 +151,8 @@ export class AvatarStudioOrchestrator {
     if (!user) return;
 
     const persistedData = {
-      transactions: this._state.transactions.slice(0, 500),
-      invoices: this._state.invoices.slice(0, 200),
+      transactions: this.compactTransactions(this._state.transactions),
+      invoices: this.compactInvoices(this._state.invoices),
       selectedModel: this._state.selectedModel,
     };
 
@@ -377,7 +413,8 @@ export class AvatarStudioOrchestrator {
   }
 
   async generate(prompt: string, referenceImage?: string): Promise<void> {
-    if (!prompt.trim()) return;
+    const normalizedPrompt = this.compactPrompt(prompt);
+    if (!normalizedPrompt) return;
     if (!(await this.requireOnboarded())) return;
 
     const { tier, selectedModel: model, creditsRemaining, avatars } = this._state;
@@ -414,11 +451,11 @@ export class AvatarStudioOrchestrator {
     this.setState({ loadingState: 'generating', error: null });
 
     try {
-      const result = await this.aiService.generateAvatar(prompt, referenceImage, model);
+      const result = await this.aiService.generateAvatar(normalizedPrompt, referenceImage, model);
       const newAvatar = createAvatar({
         id: crypto.randomUUID(),
         imageData: result.imageUrl,
-        prompt,
+        prompt: normalizedPrompt,
         category: 'Drafts',
       });
 
@@ -427,7 +464,7 @@ export class AvatarStudioOrchestrator {
         id: txId,
         type: 'generation',
         creditsDeducted: result.creditCost || creditCost,
-        details: `Generated: "${prompt.slice(0, 36)}..." using ${model}`,
+        details: `Generated: "${normalizedPrompt.slice(0, 36)}..." using ${model}`,
       });
 
       this.setState({
@@ -435,7 +472,7 @@ export class AvatarStudioOrchestrator {
         avatars: [newAvatar, ...this._state.avatars],
         selectedAvatarId: newAvatar.id,
         creditsRemaining: result.creditsRemaining,
-        transactions: [tx, ...this._state.transactions],
+        transactions: this.compactTransactions([tx, ...this._state.transactions]),
       });
       this.saveGeneratedAvatarAutomatically(newAvatar.id);
       this.saveSaaSToStorage();
@@ -448,8 +485,9 @@ export class AvatarStudioOrchestrator {
   }
 
   async edit(instruction: string): Promise<void> {
+    const normalizedInstruction = this.compactPrompt(instruction);
     const { selectedAvatar } = this;
-    if (!selectedAvatar || !instruction.trim()) return;
+    if (!selectedAvatar || !normalizedInstruction) return;
     if (!(await this.requireOnboarded())) return;
 
     const { creditsRemaining, avatars, tier } = this._state;
@@ -477,14 +515,14 @@ export class AvatarStudioOrchestrator {
     try {
       const result = await this.aiService.editAvatar(
         selectedAvatar.imageData,
-        instruction,
+        normalizedInstruction,
         this._state.selectedModel
       );
 
       const newAvatar = createAvatar({
         id: crypto.randomUUID(),
         imageData: result.imageUrl,
-        prompt: instruction,
+        prompt: normalizedInstruction,
         parentId: selectedAvatar.id,
         category: 'Drafts',
       });
@@ -494,7 +532,7 @@ export class AvatarStudioOrchestrator {
         id: txId,
         type: 'edit',
         creditsDeducted: result.creditCost || editCost,
-        details: `Variation Applied: "${instruction.slice(0, 36)}..."`,
+        details: `Variation Applied: "${normalizedInstruction.slice(0, 36)}..."`,
       });
 
       this.setState({
@@ -502,7 +540,7 @@ export class AvatarStudioOrchestrator {
         avatars: [newAvatar, ...this._state.avatars],
         selectedAvatarId: newAvatar.id,
         creditsRemaining: result.creditsRemaining,
-        transactions: [tx, ...this._state.transactions],
+        transactions: this.compactTransactions([tx, ...this._state.transactions]),
       });
       this.saveGeneratedAvatarAutomatically(newAvatar.id);
       this.saveSaaSToStorage();
@@ -515,7 +553,13 @@ export class AvatarStudioOrchestrator {
   }
 
   async generateBatch(items: { prompt: string; referenceImage?: string }[]): Promise<void> {
-    if (!items || items.length === 0) return;
+    const batchItems = (items || [])
+      .map((item) => ({
+        prompt: this.compactPrompt(item.prompt),
+        referenceImage: item.referenceImage,
+      }))
+      .filter((item) => item.prompt.length > 0);
+    if (batchItems.length === 0) return;
     if (!(await this.requireOnboarded())) return;
 
     const { tier, selectedModel: model, creditsRemaining, avatars } = this._state;
@@ -529,7 +573,7 @@ export class AvatarStudioOrchestrator {
     }
 
     const storageLimit = this.storageLimit;
-    if (avatars.length + items.length > storageLimit) {
+    if (avatars.length + batchItems.length > storageLimit) {
       this.setState({
         loadingState: 'error',
         error: `Batch size exceeds storage capacity. Available slots: ${storageLimit - avatars.length}.`,
@@ -538,16 +582,16 @@ export class AvatarStudioOrchestrator {
     }
 
     const maxBatch = this.maxBatchSize;
-    if (items.length > maxBatch) {
+    if (batchItems.length > maxBatch) {
       this.setState({
         loadingState: 'error',
-        error: `Batch size of ${items.length} exceeds the max batch cap of ${maxBatch} for your tier.`,
+        error: `Batch size of ${batchItems.length} exceeds the max batch cap of ${maxBatch} for your tier.`,
       });
       return;
     }
 
     const costPerItem = this.getCreditCost('generation');
-    const totalCost = items.length * costPerItem;
+    const totalCost = batchItems.length * costPerItem;
     if (creditsRemaining < totalCost) {
       this.setState({
         loadingState: 'error',
@@ -559,73 +603,35 @@ export class AvatarStudioOrchestrator {
     this.setState({
       loadingState: 'batching',
       error: null,
-      batchProgress: { current: 0, total: items.length },
+      batchProgress: { current: 0, total: batchItems.length },
     });
 
     try {
-      let successes = 0;
-      let latestCredits = this._state.creditsRemaining;
-
-      for (let i = 0; i < items.length; i++) {
-        const item = items[i];
-        if (!item.prompt) continue;
-
-        this.setState({
-          batchProgress: { current: i + 1, total: items.length },
-        });
-
-        if (i > 0) await new Promise((r) => setTimeout(r, 6000));
-
-        const result = await this.aiService.generateAvatar(
-          item.prompt,
-          item.referenceImage,
-          model
-        );
-
-        latestCredits = result.creditsRemaining;
-
-        const newAvatar = createAvatar({
-          id: crypto.randomUUID(),
-          imageData: result.imageUrl,
+      const batch = await createBatch(
+        batchItems.map((item) => ({
           prompt: item.prompt,
-          category: 'Drafts',
-        });
-
-        this.setState({
-          avatars: [newAvatar, ...this._state.avatars],
-          selectedAvatarId: newAvatar.id,
-        });
-        this.saveGeneratedAvatarAutomatically(newAvatar.id);
-        successes++;
-      }
-
-      const deductedCost = successes * costPerItem;
-      const txId = `tx-batch-${Math.random().toString(36).slice(2, 9)}`;
-      const tx = createCreditTx({
-        id: txId,
-        type: 'batch',
-        creditsDeducted: deductedCost,
-        details: `Batch completed: Generated ${successes} avatars using ${model}`,
-      });
-
+          model,
+          ...(item.referenceImage ? { referenceImage: item.referenceImage } : {}),
+        }))
+      );
       this.setState({
-        loadingState: 'idle',
-        batchProgress: null,
-        queue: [],
-        creditsRemaining: latestCredits,
-        transactions: [tx, ...this._state.transactions],
+        activeBatchId: batch.id,
+        activeBatchParentId: null,
+        batchProgress: { current: batch.completedJobs + batch.failedJobs + batch.cancelledJobs, total: batch.totalJobs },
       });
-      this.saveSaaSToStorage();
     } catch (error: any) {
       this.setState({
         loadingState: 'error',
         error: error.message || 'Batch generation failed',
+        batchProgress: null,
+        activeBatchId: null,
+        activeBatchParentId: null,
       });
     }
   }
 
   async runBatch(): Promise<void> {
-    const { queue } = this._state;
+    const queue = this.compactQueueItems(this._state.queue);
     const selectedAvatar = this.selectedAvatar;
     if (queue.length === 0 || !selectedAvatar) return;
     if (!(await this.requireOnboarded())) return;
@@ -653,6 +659,7 @@ export class AvatarStudioOrchestrator {
 
     this.setState({
       loadingState: 'batching',
+      queue: [],
       batchProgress: { current: 0, total: queue.length },
     });
 
@@ -660,64 +667,73 @@ export class AvatarStudioOrchestrator {
     const parentId = selectedAvatar.id;
 
     try {
-      let successes = 0;
-      let latestCredits = this._state.creditsRemaining;
-
-      for (let i = 0; i < queue.length; i++) {
-        const item = queue[i];
-        this.setState({
-          batchProgress: { current: i + 1, total: queue.length },
-        });
-
-        if (i > 0) await new Promise((r) => setTimeout(r, 6000));
-
-        const result = await this.aiService.editAvatar(
-          sourceImageData,
-          item.prompt,
-          model
-        );
-
-        latestCredits = result.creditsRemaining;
-
-        const newAvatar = createAvatar({
-          id: crypto.randomUUID(),
-          imageData: result.imageUrl,
+      const batch = await createBatch(
+        queue.map((item) => ({
           prompt: item.prompt,
-          parentId,
-          category: 'Drafts',
-        });
-
-        this.setState({
-          avatars: [newAvatar, ...this._state.avatars],
-          selectedAvatarId: newAvatar.id,
-        });
-        this.saveGeneratedAvatarAutomatically(newAvatar.id);
-        successes++;
-      }
-
-      const finalCost = successes * costPerItem;
-      const txId = `tx-seq-${Math.random().toString(36).slice(2, 9)}`;
-      const tx = createCreditTx({
-        id: txId,
-        type: 'batch',
-        creditsDeducted: finalCost,
-        details: `Processed sequencer queue: ${successes} variations loaded using ${model}`,
-      });
-
+          model,
+        })),
+        { referenceImage: sourceImageData }
+      );
       this.setState({
-        loadingState: 'idle',
-        batchProgress: null,
-        queue: [],
-        creditsRemaining: latestCredits,
-        transactions: [tx, ...this._state.transactions],
+        activeBatchId: batch.id,
+        activeBatchParentId: parentId,
+        batchProgress: { current: batch.completedJobs + batch.failedJobs + batch.cancelledJobs, total: batch.totalJobs },
       });
-      this.saveSaaSToStorage();
     } catch (error: any) {
       this.setState({
         loadingState: 'error',
         error: error.message || 'Batch sequence failed',
+        batchProgress: null,
+        activeBatchId: null,
+        activeBatchParentId: null,
       });
     }
+  }
+
+  acceptBatchAvatar(job: { jobId: string; imageUrl: string; prompt?: string }): void {
+    if (!job.jobId || !job.imageUrl) return;
+    if (this._state.avatars.some((avatar) => avatar.id === job.jobId)) {
+      return;
+    }
+
+    const newAvatar = createAvatar({
+      id: job.jobId,
+      imageData: job.imageUrl,
+      prompt: this.compactPrompt(job.prompt) || 'Queued avatar result',
+      ...(this._state.activeBatchParentId ? { parentId: this._state.activeBatchParentId } : {}),
+      category: 'Drafts',
+    });
+
+    this.setState({
+      avatars: [newAvatar, ...this._state.avatars],
+      selectedAvatarId: newAvatar.id,
+    });
+    this.saveGeneratedAvatarAutomatically(newAvatar.id);
+  }
+
+  finishActiveBatch(batch?: BatchState): void {
+    if (batch && batch.id !== this._state.activeBatchId) return;
+
+    const completed = batch?.completedJobs ?? 0;
+    const costPerItem = this.getCreditCost(this._state.activeBatchParentId ? 'edit' : 'generation');
+    const tx =
+      completed > 0
+        ? createCreditTx({
+            id: `tx-batch-${Math.random().toString(36).slice(2, 9)}`,
+            type: 'batch',
+            creditsDeducted: completed * costPerItem,
+            details: `Backend queue completed: ${completed} avatar${completed === 1 ? '' : 's'} processed`,
+          })
+        : null;
+
+    this.setState({
+      loadingState: 'idle',
+      batchProgress: null,
+      activeBatchId: null,
+      activeBatchParentId: null,
+      ...(tx ? { transactions: this.compactTransactions([tx, ...this._state.transactions]) } : {}),
+    });
+    this.saveSaaSToStorage();
   }
 
   // --- State Helpers ---
@@ -793,15 +809,17 @@ export class AvatarStudioOrchestrator {
   }
 
   addTraitToQueue(item: QueueItem): void {
-    this.setState({ queue: [...this._state.queue, item] });
+    this.setState({ queue: this.compactQueueItems([...this._state.queue, item]) });
   }
 
   addTextToQueue(text: string): void {
+    const prompt = this.compactPrompt(text);
+    if (!prompt) return;
     this.setState({
-      queue: [
+      queue: this.compactQueueItems([
         ...this._state.queue,
-        { id: crypto.randomUUID(), type: 'text', label: text, prompt: text, icon: '✏️' },
-      ],
+        { id: crypto.randomUUID(), type: 'text', label: prompt, prompt, icon: '✏️' },
+      ]),
     });
   }
 
@@ -812,7 +830,7 @@ export class AvatarStudioOrchestrator {
   }
 
   setQueue(items: QueueItem[]): void {
-    this.setState({ queue: items });
+    this.setState({ queue: this.compactQueueItems(items) });
   }
 
   clearQueue(): void {

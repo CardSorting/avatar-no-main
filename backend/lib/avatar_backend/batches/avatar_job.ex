@@ -10,6 +10,7 @@ defmodule AvatarBackend.Batches.AvatarJob do
           status: status(),
           prompt: String.t(),
           model: String.t() | nil,
+          reference_image: String.t() | nil,
           image_url: String.t() | nil,
           error: String.t() | nil,
           task_name: String.t() | nil,
@@ -25,6 +26,7 @@ defmodule AvatarBackend.Batches.AvatarJob do
             status: :pending,
             prompt: nil,
             model: nil,
+            reference_image: nil,
             image_url: nil,
             error: nil,
             task_name: nil,
@@ -48,6 +50,7 @@ defmodule AvatarBackend.Batches.AvatarJob do
       "status" => Atom.to_string(job.status),
       "prompt" => job.prompt,
       "model" => job.model,
+      "referenceImage" => nil,
       "imageUrl" => job.image_url,
       "error" => job.error,
       "attempts" => job.attempts

@@ -5,6 +5,8 @@ import { createIdempotencyKey, getFreshIdToken } from './authToken';
 import { getAppCheckHeaderToken } from './appCheck';
 
 const DEFAULT_TIMEOUT_MS = 120_000;
+const MAX_TEXT_PAYLOAD_CHARS = 4000;
+const MAX_IMAGE_PAYLOAD_CHARS = 25_000_000;
 
 export const AVATAR_API_URL =
   process.env.NEXT_PUBLIC_AVATAR_API_URL || 'http://localhost:4000/api/avatar';
@@ -69,6 +71,19 @@ export type AvatarApiPayload =
       model?: string;
     };
 
+function assertPayloadWithinMemoryBudget(payload: AvatarApiPayload): void {
+  const prompt = payload.action === 'generate' ? payload.prompt : payload.instruction;
+  if (prompt.length > MAX_TEXT_PAYLOAD_CHARS) {
+    throw new Error(`Prompt is too large. Keep it under ${MAX_TEXT_PAYLOAD_CHARS.toLocaleString()} characters.`);
+  }
+
+  const imagePayload =
+    payload.action === 'generate' ? payload.referenceImage : payload.base64Image;
+  if (imagePayload && imagePayload.length > MAX_IMAGE_PAYLOAD_CHARS) {
+    throw new Error('Image payload is too large. Use a smaller source image before generating.');
+  }
+}
+
 export async function parseAvatarApiError(response: Response): Promise<string> {
   const data = await response.json().catch(() => ({}));
   if (typeof data.error === 'string' && data.error.length > 0) {
@@ -82,9 +97,11 @@ export async function postAvatarRequest(
   options: { forceRefresh?: boolean; idempotencyKey?: string; requestId?: string } = {}
 ): Promise<Response> {
   assertAllowedApiUrl(AVATAR_API_URL);
+  assertPayloadWithinMemoryBudget(payload);
 
   const idempotencyKey = options.idempotencyKey ?? createIdempotencyKey();
   const requestId = options.requestId ?? createRequestId();
+  const body = JSON.stringify(payload);
 
   const buildHeaders = async (forceRefresh: boolean) => {
     const headers: Record<string, string> = {
@@ -106,7 +123,7 @@ export async function postAvatarRequest(
     method: 'POST',
     credentials: 'omit',
     headers: await buildHeaders(options.forceRefresh ?? false),
-    body: JSON.stringify(payload),
+    body,
   });
 
   if (response.status === 401) {
@@ -114,7 +131,7 @@ export async function postAvatarRequest(
       method: 'POST',
       credentials: 'omit',
       headers: await buildHeaders(true),
-      body: JSON.stringify(payload),
+      body,
     });
   }
 

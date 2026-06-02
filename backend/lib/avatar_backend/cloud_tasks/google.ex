@@ -64,10 +64,18 @@ defmodule AvatarBackend.CloudTasks.Google do
       "batchId" => job.batch_id,
       "prompt" => job.prompt,
       "model" => job.model,
+      "referenceImage" => job.reference_image || batch_reference_image(job.batch_id),
       # The worker reports terminal status back here; secret kept server-side
       # on the worker and verified by Phoenix's WorkerAuth plug.
       "callbackBaseUrl" => "#{config(:callback_base_url)}/api/internal/jobs/#{job.id}"
     }
+  end
+
+  defp batch_reference_image(batch_id) do
+    case AvatarBackend.Batches.store_impl().get_batch(batch_id) do
+      {:ok, %{reference_image: reference_image}} -> reference_image
+      _ -> nil
+    end
   end
 
   defp task_name(resp, job) do

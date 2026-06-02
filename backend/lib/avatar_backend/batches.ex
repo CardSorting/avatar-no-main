@@ -25,16 +25,18 @@ defmodule AvatarBackend.Batches do
   Creates a batch and its jobs from a list of specs (`%{"prompt" => ..., "model" => ...}`),
   persists them, and starts the orchestrator. Returns `{:ok, batch}`.
   """
-  def create_batch(uid, job_specs) when is_binary(uid) and is_list(job_specs) do
+  def create_batch(uid, job_specs, attrs \\ %{}) when is_binary(uid) and is_list(job_specs) do
     with :ok <- validate_count(job_specs) do
       now = DateTime.utc_now()
       batch_id = generate_id("batch")
+      reference_image = Map.get(attrs, "referenceImage") || Map.get(attrs, :reference_image)
 
       batch = %Batch{
         id: batch_id,
         user_id: uid,
         status: :pending,
         total_jobs: length(job_specs),
+        reference_image: reference_image,
         created_at: now,
         updated_at: now
       }
@@ -48,6 +50,7 @@ defmodule AvatarBackend.Batches do
             status: :pending,
             prompt: to_string(Map.get(spec, "prompt") || Map.get(spec, :prompt) || ""),
             model: Map.get(spec, "model") || Map.get(spec, :model),
+            reference_image: Map.get(spec, "referenceImage") || Map.get(spec, :reference_image),
             created_at: now,
             updated_at: now
           }

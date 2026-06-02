@@ -5,6 +5,7 @@ import { Button } from '../Button';
 import { TraitSelector } from '../TraitSelector';
 import { Modal } from '../Modal';
 import { TRAITS } from '../../constants';
+import { ManagedImage } from '../ManagedImage';
 
 const EDIT_JSON_TEMPLATE = `[
   {
@@ -41,6 +42,10 @@ const EDIT_JSON_TEMPLATE = `[
     }
   }
 ]`;
+
+const MAX_BULK_JSON_CHARS = 60000;
+const MAX_BATCH_IMPORT_ITEMS = 30;
+const MAX_INSTRUCTION_CHARS = 4000;
 
 // Helper to convert complex JSON objects into a natural language prompt
 const convertJsonToInstruction = (item: any): string => {
@@ -103,52 +108,17 @@ const convertJsonToInstruction = (item: any): string => {
   return parts.join('. ');
 };
 
-// Internal component for optimized image rendering with double-buffering
+// Internal component for optimized image rendering without retaining previous full-size sources.
 const ImagePreview: React.FC<{ src: string; alt: string; isLoading: boolean; loadingMessage?: string }> = ({ src, alt, isLoading, loadingMessage }) => {
-  const [displaySrc, setDisplaySrc] = useState(src);
-  const [previousSrc, setPreviousSrc] = useState<string | null>(null);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    // If the incoming source is different from what we are displaying
-    if (src !== displaySrc) {
-      setPreviousSrc(displaySrc); // Capture current state as previous
-      setIsTransitioning(true);   // Start transition state (hides foreground)
-      
-      // Create a loader to ensure data is ready before flipping switch
-      const loader = new Image();
-      loader.src = src;
-      loader.onload = () => {
-        setDisplaySrc(src);
-        // Short delay to ensure DOM update, then reveal
-        requestAnimationFrame(() => {
-            setIsTransitioning(false);
-        });
-      };
-    }
-  }, [src, displaySrc]);
-
   return (
     <div className="relative w-full h-full bg-slate-900">
-      {/* Background Layer (Previous Image) - Keeps view stable during transition */}
-      {previousSrc && (isTransitioning || isLoading) && (
-        <img 
-            src={previousSrc} 
-            alt="Previous State" 
-            className="absolute inset-0 w-full h-full object-contain opacity-50 blur-[2px] scale-105 transition-all duration-700" 
-        />
-      )}
-      
-      {/* Foreground Layer (Active Image) */}
-      <img 
-        ref={imgRef}
-        src={displaySrc} 
+      <ManagedImage
+        src={src}
         alt={alt} 
+        loading="eager"
         decoding="async"
-        className={`w-full h-full object-contain relative z-10 transition-all duration-500 ease-out transform
-          ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}
-        `}
+        unloadWhenHidden={false}
+        className="w-full h-full object-contain relative z-10 transition-all duration-500 ease-out"
       />
 
       {/* Loading Overlay */}
@@ -196,11 +166,12 @@ const BatchFilmstrip: React.FC<{
                 : 'border-slate-700 opacity-60 hover:opacity-100 hover:border-slate-500 hover:scale-105'}
             `}
           >
-            <img 
+            <ManagedImage
               src={avatar.imageData} 
               alt={avatar.prompt} 
               className="w-full h-full object-cover" 
               loading="lazy"
+              rootMargin="256px"
             />
             {/* Active Indicator */}
             {avatar.id === selectedId && (
@@ -247,8 +218,18 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions, 
   // Ref for auto-scrolling the queue
   const queueEndRef = useRef<HTMLDivElement>(null);
 
-  // Buffer state: Recent 20 avatars for filmstrip
-  const bufferAvatars = state.avatars.slice(0, 20);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Buffer state: keep the generator filmstrip light even during large batches.
+  const bufferAvatars = state.avatars.slice(0, 12);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   // Switch mode automatically if batch is running
   useEffect(() => {
@@ -291,7 +272,13 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions, 
   const handleCopyTemplate = () => {
     navigator.clipboard.writeText(EDIT_JSON_TEMPLATE);
     setCopyButtonText("Copied! ✓");
-    setTimeout(() => setCopyButtonText("Copy Template"), 2000);
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = setTimeout(() => {
+      setCopyButtonText("Copy Template");
+      copyTimerRef.current = null;
+    }, 2000);
     if (!jsonInput.trim()) {
         setJsonInput(EDIT_JSON_TEMPLATE);
     }
@@ -300,15 +287,23 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions, 
   const handleBatchJsonSubmit = () => {
     setJsonError(null);
     try {
+        if (jsonInput.length > MAX_BULK_JSON_CHARS) {
+            throw new Error(`JSON import is too large. Keep it under ${MAX_BULK_JSON_CHARS.toLocaleString()} characters.`);
+        }
+
         const parsed = JSON.parse(jsonInput);
         if (!Array.isArray(parsed)) {
             throw new Error("Input must be a JSON array (start with [ and end with ])");
+        }
+
+        if (parsed.length > MAX_BATCH_IMPORT_ITEMS) {
+            throw new Error(`Import up to ${MAX_BATCH_IMPORT_ITEMS} variations at a time.`);
         }
         
         const validItems: QueueItem[] = parsed
             .map((item: any): QueueItem | null => {
                 // Use smart helper to convert object to string
-                const instruction = convertJsonToInstruction(item);
+                const instruction = convertJsonToInstruction(item).trim().slice(0, MAX_INSTRUCTION_CHARS);
                 if (!instruction) return null;
 
                 return {
@@ -784,7 +779,7 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions, 
             <div className="relative">
                 <textarea
                     value={jsonInput}
-                    onChange={(e) => setJsonInput(e.target.value)}
+                    onChange={(e) => setJsonInput(e.target.value.slice(0, MAX_BULK_JSON_CHARS))}
                     placeholder={EDIT_JSON_TEMPLATE}
                     className="w-full h-64 bg-slate-950 border border-slate-700 rounded-lg p-4 font-mono text-xs text-slate-300 focus:ring-2 focus:ring-[#00e59b] outline-none resize-none custom-scrollbar"
                 />
@@ -794,6 +789,9 @@ export const EditorStep: React.FC<EditorStepProps> = ({ avatar, state, actions, 
                 >
                     {copyButtonText}
                 </button>
+                <div className="absolute bottom-2 right-2 text-[10px] font-mono text-slate-500 bg-slate-900/90 px-2 py-1 rounded border border-slate-800">
+                    {jsonInput.length.toLocaleString()} / {MAX_BULK_JSON_CHARS.toLocaleString()}
+                </div>
             </div>
 
             {jsonError && (

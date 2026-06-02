@@ -3,7 +3,7 @@
  */
 'use client';
 
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { OpenRouterAdapter } from '../src/infrastructure/OpenRouterAdapter';
 import { StorageAdapter } from '../src/infrastructure/StorageAdapter';
@@ -109,8 +109,6 @@ export function AvatarApp({
     }
   );
 
-  const prevAvatarIdRef = useRef<string | null>(null);
-
   useEffect(() => {
     setRoute(initialRoute);
     setDashboardTab(initialDashboardTab);
@@ -161,16 +159,6 @@ export function AvatarApp({
     setRoute('dashboard');
     router.push(dashboardPath(onboardingTargetTab));
   }, [authReady, route, profile, router, onboardingTargetTab]);
-
-  useEffect(() => {
-    if (state.selectedAvatarId && state.selectedAvatarId !== prevAvatarIdRef.current) {
-      if (dashboardTab === 'forge' || dashboardTab === 'overview') {
-        setDashboardTab('library');
-        router.push(dashboardPath('library'));
-      }
-    }
-    prevAvatarIdRef.current = state.selectedAvatarId;
-  }, [state.selectedAvatarId, dashboardTab, router]);
 
   const handleStartOnboarding = (
     selectedTier: SubscriptionTier,
@@ -308,6 +296,11 @@ export function AvatarApp({
                 onGenerate={(prompt) => actions.generate(prompt)}
                 onBatchGenerate={(items) => actions.generateBatch(items)}
                 isGenerating={state.loadingState === 'generating' || state.loadingState === 'batching'}
+                latestAvatar={selectedAvatar}
+                onOpenGallery={() => handleTabChange('library')}
+                activeBatchId={state.activeBatchId}
+                onBatchImageCompleted={actions.acceptBatchAvatar}
+                onBatchTerminal={actions.finishActiveBatch}
               />
             )}
             {dashboardTab === 'library' && (

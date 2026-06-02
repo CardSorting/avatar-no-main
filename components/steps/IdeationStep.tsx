@@ -1,13 +1,23 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Button } from '../Button';
 import { Modal } from '../Modal';
 import { DEFAULT_AVATAR_PROMPT } from '../../constants';
+import { Avatar } from '../../types';
+import { ManagedImage } from '../ManagedImage';
+import { BatchProgress } from '../realtime/BatchProgress';
+import type { BatchImage } from '../../src/ui/hooks/useBatchProgress';
+import type { BatchState } from '../../src/infrastructure/batchApi';
 
 interface IdeationStepProps {
   onGenerate: (prompt: string, referenceImage?: string) => void;
   onBatchGenerate: (items: { prompt: string; referenceImage?: string }[]) => void;
   isGenerating: boolean;
+  latestAvatar?: Avatar;
+  onOpenGallery?: () => void;
+  activeBatchId?: string | null;
+  onBatchImageCompleted?: (image: BatchImage) => void;
+  onBatchTerminal?: (batch: BatchState) => void;
 }
 
 const JSON_TEMPLATE = `[
@@ -22,7 +32,20 @@ const JSON_TEMPLATE = `[
   }
 ]`;
 
-export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchGenerate, isGenerating }) => {
+const MAX_BULK_JSON_CHARS = 60000;
+const MAX_BULK_PROMPTS = 30;
+const MAX_PROMPT_CHARS = 4000;
+
+export const IdeationStep: React.FC<IdeationStepProps> = ({
+  onGenerate,
+  onBatchGenerate,
+  isGenerating,
+  latestAvatar,
+  onOpenGallery,
+  activeBatchId,
+  onBatchImageCompleted,
+  onBatchTerminal,
+}) => {
   const [prompt, setPrompt] = useState(DEFAULT_AVATAR_PROMPT);
 
   useEffect(() => {
@@ -64,11 +87,26 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
   const [jsonInput, setJsonInput] = useState('');
   const [jsonError, setJsonError] = useState<string | null>(null);
   const [copyButtonText, setCopyButtonText] = useState('Copy Template');
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopyTemplate = () => {
     navigator.clipboard.writeText(JSON_TEMPLATE);
     setCopyButtonText("Copied! ✓");
-    setTimeout(() => setCopyButtonText("Copy Template"), 2000);
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = setTimeout(() => {
+      setCopyButtonText("Copy Template");
+      copyTimerRef.current = null;
+    }, 2000);
     if (!jsonInput.trim()) {
         setJsonInput(JSON_TEMPLATE);
     }
@@ -77,15 +115,27 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
   const handleBatchSubmit = () => {
     setJsonError(null);
     try {
+        if (jsonInput.length > MAX_BULK_JSON_CHARS) {
+            throw new Error(`Bulk JSON is too large. Keep it under ${MAX_BULK_JSON_CHARS.toLocaleString()} characters.`);
+        }
+
         const parsed = JSON.parse(jsonInput);
         if (!Array.isArray(parsed)) {
             throw new Error("Input must be a JSON array (start with [ and end with ])");
         }
         
-        const validItems = parsed.filter(item => item && typeof item.prompt === 'string' && item.prompt.trim().length > 0);
+        const validItems = parsed
+            .filter(item => item && typeof item.prompt === 'string' && item.prompt.trim().length > 0)
+            .map(item => ({
+                prompt: item.prompt.trim().slice(0, MAX_PROMPT_CHARS),
+            }));
         
         if (validItems.length === 0) {
             throw new Error("No valid items found. Each item must have a 'prompt' string property.");
+        }
+
+        if (validItems.length > MAX_BULK_PROMPTS) {
+            throw new Error(`Bulk creator supports up to ${MAX_BULK_PROMPTS} prompts at a time.`);
         }
 
         onBatchGenerate(validItems);
@@ -121,10 +171,10 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
             </button>
         </div>
 
-        <div className="flex flex-col md:flex-row gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6">
           
           {/* Left: Input Controls */}
-          <div className="flex-1 space-y-6">
+          <div className="space-y-6">
             
             {/* Prompt Area */}
             <div className="space-y-3">
@@ -132,7 +182,7 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
               <div className="relative group">
                 <textarea
                   value={prompt}
-                  onChange={(e) => setPrompt(e.target.value)}
+                  onChange={(e) => setPrompt(e.target.value.slice(0, MAX_PROMPT_CHARS))}
                   disabled={isGenerating}
                   placeholder="E.g., A cyberpunk samurai with neon armor..."
                   className="w-full bg-slate-900 border border-slate-700 rounded-xl p-5 text-base focus:ring-2 focus:ring-[#00e59b] focus:border-transparent outline-none resize-none h-40 text-slate-200 placeholder-slate-600 transition-all shadow-inner disabled:opacity-50 disabled:cursor-not-allowed"
@@ -217,6 +267,63 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
               </button>
             </div>
           </div>
+
+          <aside className="rounded-2xl border border-slate-800 bg-slate-950/55 p-4 flex flex-col gap-4 min-h-[320px]">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h3 className="text-xs font-bold text-white uppercase tracking-wider">Latest Result</h3>
+                <p className="text-[11px] text-slate-500 mt-1">New images appear here first.</p>
+              </div>
+              {latestAvatar && onOpenGallery && (
+                <button
+                  type="button"
+                  onClick={onOpenGallery}
+                  className="text-[11px] font-semibold text-[#00e59b] hover:text-emerald-300 underline"
+                >
+                  Open Gallery
+                </button>
+              )}
+            </div>
+
+            <div className="relative aspect-square overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+              {latestAvatar ? (
+                <ManagedImage
+                  src={latestAvatar.imageData}
+                  alt={latestAvatar.prompt}
+                  loading="eager"
+                  unloadWhenHidden={false}
+                  className="h-full w-full object-contain"
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <div className="h-full w-full flex items-center justify-center p-6 text-center">
+                  <div>
+                    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-950 text-[#00e59b]">
+                      AI
+                    </div>
+                    <p className="text-xs font-semibold text-slate-300">No generated image yet</p>
+                    <p className="text-[11px] text-slate-500 mt-1">Run a prompt to preview the newest result without leaving Forge.</p>
+                  </div>
+                </div>
+              )}
+
+              {isGenerating && (
+                <div className="absolute inset-0 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm">
+                  <div className="rounded-xl border border-[#00e59b]/30 bg-slate-950/90 px-4 py-3 text-center shadow-xl">
+                    <svg className="mx-auto mb-2 h-6 w-6 animate-spin text-[#00e59b]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                    </svg>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#00e59b]">Generating</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {latestAvatar && (
+              <p className="line-clamp-3 text-xs leading-relaxed text-slate-400">{latestAvatar.prompt}</p>
+            )}
+          </aside>
         </div>
 
         <div className="flex items-center justify-center gap-2 text-xs text-slate-500 mt-6">
@@ -225,17 +332,27 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
         </div>
       </div>
 
+      {activeBatchId && (
+        <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/45 p-4">
+          <BatchProgress
+            batchId={activeBatchId}
+            onImageCompleted={onBatchImageCompleted}
+            onTerminal={onBatchTerminal}
+          />
+        </div>
+      )}
+
       {/* Bulk Prompter Modal */}
       <Modal isOpen={isJsonModalOpen} onClose={() => setIsJsonModalOpen(false)} title="Bulk Prompt Creator Hub">
          <div className="p-6 space-y-4">
             <p className="text-sm text-slate-300">
-                Generate multiple custom characters at once! Simply input a list of prompts. Follow our template format below to queue up multiple rendering tasks automatically.
+                Generate multiple custom characters at once. Add up to {MAX_BULK_PROMPTS} prompts; each prompt is capped at {MAX_PROMPT_CHARS.toLocaleString()} characters.
             </p>
 
             <div className="relative">
                 <textarea
                     value={jsonInput}
-                    onChange={(e) => setJsonInput(e.target.value)}
+                    onChange={(e) => setJsonInput(e.target.value.slice(0, MAX_BULK_JSON_CHARS))}
                     placeholder={JSON_TEMPLATE}
                     className="w-full h-64 bg-slate-950 border border-slate-700 rounded-lg p-4 font-mono text-xs text-slate-300 focus:ring-2 focus:ring-[#00e59b] outline-none resize-none custom-scrollbar"
                 />
@@ -245,6 +362,9 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({ onGenerate, onBatchG
                 >
                     {copyButtonText}
                 </button>
+                <div className="absolute bottom-2 right-2 text-[10px] font-mono text-slate-500 bg-slate-900/90 px-2 py-1 rounded border border-slate-800">
+                    {jsonInput.length.toLocaleString()} / {MAX_BULK_JSON_CHARS.toLocaleString()}
+                </div>
             </div>
 
             {jsonError && (

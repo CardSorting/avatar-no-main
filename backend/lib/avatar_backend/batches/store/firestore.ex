@@ -164,6 +164,7 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       completed_jobs: b.completed_jobs,
       failed_jobs: b.failed_jobs,
       cancelled_jobs: b.cancelled_jobs,
+      reference_image: b.reference_image,
       created_at: b.created_at,
       updated_at: b.updated_at
     })
@@ -176,6 +177,7 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       status: j.status,
       prompt: j.prompt,
       model: j.model,
+      reference_image: j.reference_image,
       image_url: j.image_url,
       error: j.error,
       task_name: j.task_name,
@@ -204,6 +206,7 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       completed_jobs: int(fields, "completed_jobs"),
       failed_jobs: int(fields, "failed_jobs"),
       cancelled_jobs: int(fields, "cancelled_jobs"),
+      reference_image: str(fields, "reference_image"),
       created_at: ts(fields, "created_at"),
       updated_at: ts(fields, "updated_at")
     }
@@ -217,6 +220,7 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       prompt: str(fields, "prompt"),
       status: status(fields, "status"),
       model: str(fields, "model"),
+      reference_image: str(fields, "reference_image"),
       image_url: str(fields, "image_url"),
       error: str(fields, "error"),
       task_name: str(fields, "task_name"),

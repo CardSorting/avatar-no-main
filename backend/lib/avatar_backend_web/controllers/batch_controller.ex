@@ -12,7 +12,7 @@ defmodule AvatarBackendWeb.BatchController do
   def create(conn, params) do
     uid = conn.assigns.firebase_uid
 
-    case Batches.create_batch(uid, job_specs(params)) do
+    case Batches.create_batch(uid, job_specs(params), batch_attrs(params)) do
       {:ok, %Batch{} = batch} ->
         conn |> put_status(:accepted) |> json(Batch.to_map(batch))
 
@@ -64,6 +64,12 @@ defmodule AvatarBackendWeb.BatchController do
   end
 
   defp job_specs(_params), do: []
+
+  defp batch_attrs(%{"referenceImage" => reference_image}) when is_binary(reference_image) do
+    %{reference_image: reference_image}
+  end
+
+  defp batch_attrs(_params), do: %{}
 
   defp error(conn, status, message) do
     conn |> put_status(status) |> json(%{"error" => message})

@@ -11,6 +11,7 @@ defmodule AvatarBackend.Batches.Batch do
           completed_jobs: non_neg_integer(),
           failed_jobs: non_neg_integer(),
           cancelled_jobs: non_neg_integer(),
+          reference_image: String.t() | nil,
           created_at: DateTime.t(),
           updated_at: DateTime.t()
         }
@@ -23,6 +24,7 @@ defmodule AvatarBackend.Batches.Batch do
             completed_jobs: 0,
             failed_jobs: 0,
             cancelled_jobs: 0,
+            reference_image: nil,
             created_at: nil,
             updated_at: nil
 
@@ -49,6 +51,7 @@ defmodule AvatarBackend.Batches.Batch do
       "completedJobs" => batch.completed_jobs,
       "failedJobs" => batch.failed_jobs,
       "cancelledJobs" => batch.cancelled_jobs,
+      "referenceImage" => nil,
       "progress" => progress(batch),
       "createdAt" => to_iso8601(batch.created_at),
       "updatedAt" => to_iso8601(batch.updated_at)

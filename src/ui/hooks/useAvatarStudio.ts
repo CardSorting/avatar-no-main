@@ -15,6 +15,7 @@ import { IStorageService as IAvatarStorage } from '../../infrastructure/contract
 import { Avatar } from '../../domain/models/Avatar';
 import { auth } from '../../infrastructure/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
+import { BatchState } from '../../infrastructure/batchApi';
 
 
 export interface UseAvatarStudioResult {
@@ -41,6 +42,8 @@ export interface UseAvatarStudioResult {
     topUpCredits: (amount: number, costDollars: number) => Promise<void>;
     syncFromFirestore: () => Promise<void>;
     resetToDefaults: () => void;
+    acceptBatchAvatar: (job: { jobId: string; imageUrl: string; prompt?: string }) => void;
+    finishActiveBatch: (batch?: BatchState) => void;
   };
   evolutionState: EvolutionState;
   getTraitsByCategory: (category: string) => Trait[];
@@ -204,6 +207,15 @@ export function useAvatarStudio(
       ),
       resetToDefaults: useCallback(
         () => orchestrator.resetToDefaults(),
+        [orchestrator]
+      ),
+      acceptBatchAvatar: useCallback(
+        (job: { jobId: string; imageUrl: string; prompt?: string }) =>
+          orchestrator.acceptBatchAvatar(job),
+        [orchestrator]
+      ),
+      finishActiveBatch: useCallback(
+        (batch?: BatchState) => orchestrator.finishActiveBatch(batch),
         [orchestrator]
       ),
     },

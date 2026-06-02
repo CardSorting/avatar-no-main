@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { 
+import {
   Compass, 
   Layers, 
   Cpu, 
@@ -13,6 +13,7 @@ import {
   PlusCircle
 } from 'lucide-react';
 import { Avatar, SaasSubscription } from '../../types';
+import { ManagedImage } from '../ManagedImage';
 
 interface OverviewPageProps {
   workspaceName: string;
@@ -283,11 +284,12 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                     }}
                     className="group rounded-xl overflow-hidden border border-slate-800/60 cursor-pointer relative aspect-square bg-slate-950 transition-all hover:scale-103 hover:border-slate-700"
                   >
-                    <img 
+                    <ManagedImage
                       src={avatar.imageData} 
                       alt={avatar.prompt} 
                       className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
                       referrerPolicy="no-referrer"
+                      rootMargin="320px"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-2 flex items-end">
                       <p className="text-[8px] font-mono text-slate-200 truncate w-full">{avatar.prompt}</p>
