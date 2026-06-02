@@ -1,5 +1,6 @@
 import React from 'react';
 import { Avatar } from '../types';
+import { ManagedImage } from './ManagedImage';
 
 interface AvatarCardProps {
   avatar: Avatar;
@@ -44,11 +45,10 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({
           </div>
         </div>
       )}
-      <img 
+      <ManagedImage
         src={avatar.imageData} 
         alt={avatar.prompt} 
         className={`w-full h-full object-cover transition-transform duration-700 ${isSelected ? 'scale-105' : 'group-hover:scale-110'}`}
-        loading="lazy"
       />
       
       {/* Gradient Overlay */}
@@ -88,3 +88,5 @@ export const AvatarCard: React.FC<AvatarCardProps> = ({
     </div>
   );
 };
+
+export const MemoizedAvatarCard = React.memo(AvatarCard);

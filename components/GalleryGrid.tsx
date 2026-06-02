@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Avatar } from '../types';
-import { AvatarCard } from './AvatarCard';
+import { MemoizedAvatarCard } from './AvatarCard';
 
 interface GalleryGridProps {
   avatars: Avatar[];
@@ -15,6 +15,8 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({
   isMultiSelectMode, 
   onToggleSelect 
 }) => {
+  const selectedIdSet = useMemo(() => new Set(selectedIds), [selectedIds]);
+
   if (avatars.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center border-2 border-dashed border-slate-800 rounded-3xl bg-slate-900/50">
@@ -30,14 +32,41 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-5">
       {avatars.map((avatar) => (
-        <AvatarCard
+        <GalleryGridItem
           key={avatar.id}
           avatar={avatar}
-          isSelected={selectedIds.includes(avatar.id)}
+          isSelected={selectedIdSet.has(avatar.id)}
           isMultiSelectMode={isMultiSelectMode}
-          onClick={() => onToggleSelect(avatar.id)}
+          onToggleSelect={onToggleSelect}
         />
       ))}
     </div>
   );
 };
+
+interface GalleryGridItemProps {
+  avatar: Avatar;
+  isSelected: boolean;
+  isMultiSelectMode: boolean;
+  onToggleSelect: (id: string) => void;
+}
+
+const GalleryGridItem: React.FC<GalleryGridItemProps> = React.memo(({
+  avatar,
+  isSelected,
+  isMultiSelectMode,
+  onToggleSelect,
+}) => {
+  const handleClick = React.useCallback(() => {
+    onToggleSelect(avatar.id);
+  }, [avatar.id, onToggleSelect]);
+
+  return (
+    <MemoizedAvatarCard
+      avatar={avatar}
+      isSelected={isSelected}
+      isMultiSelectMode={isMultiSelectMode}
+      onClick={handleClick}
+    />
+  );
+});

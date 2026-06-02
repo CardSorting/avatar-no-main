@@ -2,6 +2,7 @@ import React from 'react';
 import { Modal } from './Modal';
 import { Avatar } from '../types';
 import { Button } from './Button';
+import { ManagedImage } from './ManagedImage';
 
 interface AvatarDetailsModalProps {
   isOpen: boolean;
@@ -33,10 +34,11 @@ export const AvatarDetailsModal: React.FC<AvatarDetailsModalProps> = ({ isOpen, 
       <div className="flex flex-col md:flex-row h-full">
         {/* Image Section */}
         <div className="md:w-1/2 bg-black/50 flex items-center justify-center p-6 border-b md:border-b-0 md:border-r border-slate-800">
-          <img 
+          <ManagedImage
             src={avatar.imageData} 
             alt={avatar.prompt} 
             className="max-w-full max-h-[60vh] object-contain rounded-lg shadow-2xl border border-slate-800"
+            loading="eager"
           />
         </div>
 
