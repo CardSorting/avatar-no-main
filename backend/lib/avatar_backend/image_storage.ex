@@ -14,6 +14,7 @@ defmodule AvatarBackend.ImageStorage do
   @empty_payload_hash :crypto.hash(:sha256, "") |> Base.encode16(case: :lower)
   @retryable_statuses [408, 429, 500, 502, 503, 504]
   @default_cache_control "public, max-age=31536000, immutable"
+  @default_max_image_bytes 20 * 1024 * 1024
 
   @required_keys [
     :b2_endpoint,
@@ -82,7 +83,7 @@ defmodule AvatarBackend.ImageStorage do
     with [metadata, encoded] <- String.split(rest, ",", parts: 2),
          [content_type | _] <- String.split(metadata, ";", parts: 2),
          {:ok, body} <- Base.decode64(encoded, ignore: :whitespace) do
-      {:ok, %{body: body, content_type: normalize_content_type(content_type)}}
+      normalize_loaded_image(body, content_type)
     else
       _ -> {:error, :invalid_image_data}
     end
@@ -93,7 +94,7 @@ defmodule AvatarBackend.ImageStorage do
 
   defp load_image(encoded) when is_binary(encoded) do
     case Base.decode64(encoded, ignore: :whitespace) do
-      {:ok, body} -> {:ok, %{body: body, content_type: "image/png"}}
+      {:ok, body} -> normalize_loaded_image(body, nil)
       :error -> {:error, :invalid_image_data}
     end
   end
@@ -101,13 +102,58 @@ defmodule AvatarBackend.ImageStorage do
   defp download_image(url) do
     case retry(fn -> http_client().request(:get, url, [], nil, timeout: @upload_timeout_ms) end) do
       {:ok, {{_, status, _}, headers, body}} when status in 200..299 ->
-        {:ok, %{body: body, content_type: response_content_type(headers)}}
+        normalize_loaded_image(body, response_content_type(headers))
 
       {:ok, {{_, status, _}, _headers, _body}} ->
         {:error, {:image_download_failed, status}}
 
       {:error, reason} ->
         {:error, {:image_download_unavailable, reason}}
+    end
+  end
+
+  defp normalize_loaded_image(body, declared_content_type) when is_binary(body) do
+    with :ok <- validate_image_size(body),
+         {:ok, detected_content_type} <- detect_image_content_type(body) do
+      maybe_warn_on_content_type_mismatch(declared_content_type, detected_content_type)
+      {:ok, %{body: body, content_type: detected_content_type}}
+    end
+  end
+
+  defp validate_image_size(<<>>), do: {:error, :empty_image_data}
+
+  defp validate_image_size(body) do
+    size = byte_size(body)
+    limit = max_image_bytes()
+
+    if size <= limit do
+      :ok
+    else
+      {:error, {:image_too_large, size, limit}}
+    end
+  end
+
+  defp detect_image_content_type(<<0x89, "PNG", 0x0D, 0x0A, 0x1A, 0x0A, _::binary>>),
+    do: {:ok, "image/png"}
+
+  defp detect_image_content_type(<<0xFF, 0xD8, 0xFF, _::binary>>), do: {:ok, "image/jpeg"}
+  defp detect_image_content_type(<<"GIF87a", _::binary>>), do: {:ok, "image/gif"}
+  defp detect_image_content_type(<<"GIF89a", _::binary>>), do: {:ok, "image/gif"}
+
+  defp detect_image_content_type(<<"RIFF", _::binary-size(4), "WEBP", _::binary>>),
+    do: {:ok, "image/webp"}
+
+  defp detect_image_content_type(_body), do: {:error, :unsupported_image_type}
+
+  defp maybe_warn_on_content_type_mismatch(nil, _detected_content_type), do: :ok
+
+  defp maybe_warn_on_content_type_mismatch(declared_content_type, detected_content_type) do
+    normalized = normalize_content_type(declared_content_type)
+
+    if normalized != detected_content_type do
+      Logger.warning(
+        "Avatar image content type mismatch declared=#{normalized} detected=#{detected_content_type}; using detected type"
+      )
     end
   end
 
@@ -482,6 +528,10 @@ defmodule AvatarBackend.ImageStorage do
 
   defp b2_cache_control do
     Application.get_env(:avatar_backend, :b2_cache_control, @default_cache_control)
+  end
+
+  defp max_image_bytes do
+    Application.get_env(:avatar_backend, :b2_max_image_bytes, @default_max_image_bytes)
   end
 
   defp retry(fun), do: retry(fun, upload_attempts(), 1)
