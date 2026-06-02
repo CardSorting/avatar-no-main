@@ -5,8 +5,6 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { AvatarStudioOrchestrator, AvatarStudioState } from '../../core/AvatarStudioOrchestrator';
-import { IAiService } from '../../infrastructure/contracts/IAiService';
-import { IStorageService } from '../../infrastructure/contracts/IStorageService';
 import { Trait, QueueItem } from '../../domain/models/Trait';
 import { SubscriptionTier } from '../../domain/models/UserProfile';
 import { EvolutionStage, EvolutionState } from '../../domain/state-machines/EvolutionMachine';
@@ -50,13 +48,12 @@ export interface UseAvatarStudioResult {
 }
 
 export function useAvatarStudio(
-  aiService: IAiService,
   storageService: IAvatarStorage
 ): UseAvatarStudioResult {
   const orchestratorRef = useRef<AvatarStudioOrchestrator | null>(null);
 
   if (!orchestratorRef.current) {
-    orchestratorRef.current = new AvatarStudioOrchestrator(aiService, storageService);
+    orchestratorRef.current = new AvatarStudioOrchestrator(storageService);
   }
 
   const orchestrator = orchestratorRef.current;

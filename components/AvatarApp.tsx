@@ -5,7 +5,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
-import { OpenRouterAdapter } from '../src/infrastructure/OpenRouterAdapter';
 import { StorageAdapter } from '../src/infrastructure/StorageAdapter';
 import { useAvatarStudio } from '../src/ui/hooks/useAvatarStudio';
 import { useCommunityFeedActions } from '../src/ui/hooks/useCommunityFeedActions';
@@ -26,7 +25,6 @@ import { DashboardSidebar } from './DashboardSidebar';
 
 import { ShieldAlert } from 'lucide-react';
 
-const aiService = new OpenRouterAdapter();
 const storageService = new StorageAdapter();
 
 export type AppRoute = 'landing' | 'onboarding' | 'dashboard';
@@ -53,7 +51,7 @@ export function AvatarApp({
 }: AvatarAppProps) {
   const router = useRouter();
   const { state, selectedAvatar, traits, actions, evolutionState, getTraitsByCategory } =
-    useAvatarStudio(aiService, storageService);
+    useAvatarStudio(storageService);
 
   const { authReady, user, profile, isAuthenticated, requiresOnboarding } = useFirebaseSession();
 

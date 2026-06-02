@@ -11,10 +11,8 @@ import {
   EvolutionStage,
   EvolutionState,
   createEvolutionState,
-  transitionEvolution,
 } from '../domain/state-machines/EvolutionMachine';
 import { validateAvatar } from '../domain/rules/AvatarValidation';
-import { IAiService } from '../infrastructure/contracts/IAiService';
 import { IStorageService } from '../infrastructure/contracts/IStorageService';
 import { auth, db } from '../infrastructure/firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
@@ -72,7 +70,6 @@ export function createInitialState(): AvatarStudioState {
 
 export class AvatarStudioOrchestrator {
   constructor(
-    private aiService: IAiService,
     private storageService: IStorageService
   ) {}
 
@@ -451,31 +448,21 @@ export class AvatarStudioOrchestrator {
     this.setState({ loadingState: 'generating', error: null });
 
     try {
-      const result = await this.aiService.generateAvatar(normalizedPrompt, referenceImage, model);
-      const newAvatar = createAvatar({
-        id: crypto.randomUUID(),
-        imageData: result.imageUrl,
-        prompt: normalizedPrompt,
-        category: 'Drafts',
-      });
-
-      const txId = `tx-gen-${Math.random().toString(36).slice(2, 9)}`;
-      const tx = createCreditTx({
-        id: txId,
-        type: 'generation',
-        creditsDeducted: result.creditCost || creditCost,
-        details: `Generated: "${normalizedPrompt.slice(0, 36)}..." using ${model}`,
-      });
-
+      const batch = await createBatch(
+        [
+          {
+            prompt: normalizedPrompt,
+            model,
+          },
+        ],
+        referenceImage ? { referenceImage } : {}
+      );
       this.setState({
-        loadingState: 'idle',
-        avatars: [newAvatar, ...this._state.avatars],
-        selectedAvatarId: newAvatar.id,
-        creditsRemaining: result.creditsRemaining,
-        transactions: this.compactTransactions([tx, ...this._state.transactions]),
+        loadingState: 'batching',
+        activeBatchId: batch.id,
+        activeBatchParentId: null,
+        batchProgress: { current: batch.completedJobs + batch.failedJobs + batch.cancelledJobs, total: batch.totalJobs },
       });
-      this.saveGeneratedAvatarAutomatically(newAvatar.id);
-      this.saveSaaSToStorage();
     } catch (error: any) {
       this.setState({
         loadingState: 'error',
@@ -490,7 +477,7 @@ export class AvatarStudioOrchestrator {
     if (!selectedAvatar || !normalizedInstruction) return;
     if (!(await this.requireOnboarded())) return;
 
-    const { creditsRemaining, avatars, tier } = this._state;
+    const { creditsRemaining, avatars } = this._state;
     const storageLimit = this.storageLimit;
 
     if (avatars.length >= storageLimit) {
@@ -513,37 +500,21 @@ export class AvatarStudioOrchestrator {
     this.setState({ loadingState: 'editing', error: null });
 
     try {
-      const result = await this.aiService.editAvatar(
-        selectedAvatar.imageData,
-        normalizedInstruction,
-        this._state.selectedModel
+      const batch = await createBatch(
+        [
+          {
+            prompt: normalizedInstruction,
+            model: this._state.selectedModel,
+          },
+        ],
+        { referenceImage: selectedAvatar.imageData }
       );
-
-      const newAvatar = createAvatar({
-        id: crypto.randomUUID(),
-        imageData: result.imageUrl,
-        prompt: normalizedInstruction,
-        parentId: selectedAvatar.id,
-        category: 'Drafts',
-      });
-
-      const txId = `tx-edit-${Math.random().toString(36).slice(2, 9)}`;
-      const tx = createCreditTx({
-        id: txId,
-        type: 'edit',
-        creditsDeducted: result.creditCost || editCost,
-        details: `Variation Applied: "${normalizedInstruction.slice(0, 36)}..."`,
-      });
-
       this.setState({
-        loadingState: 'idle',
-        avatars: [newAvatar, ...this._state.avatars],
-        selectedAvatarId: newAvatar.id,
-        creditsRemaining: result.creditsRemaining,
-        transactions: this.compactTransactions([tx, ...this._state.transactions]),
+        loadingState: 'batching',
+        activeBatchId: batch.id,
+        activeBatchParentId: selectedAvatar.id,
+        batchProgress: { current: batch.completedJobs + batch.failedJobs + batch.cancelledJobs, total: batch.totalJobs },
       });
-      this.saveGeneratedAvatarAutomatically(newAvatar.id);
-      this.saveSaaSToStorage();
     } catch (error: any) {
       this.setState({
         loadingState: 'error',

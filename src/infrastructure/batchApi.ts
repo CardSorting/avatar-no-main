@@ -6,17 +6,27 @@
  */
 import { getFreshIdToken } from './authToken';
 import { getAppCheckHeaderToken } from './appCheck';
-import { AVATAR_API_URL } from './avatarApi';
 
 const MAX_BATCH_JOBS = 100;
 const MAX_BATCH_PROMPT_CHARS = 4000;
 const MAX_BATCH_REFERENCE_IMAGE_CHARS = 12_000_000;
+const DEFAULT_BATCH_API_BASE = 'http://localhost:4000/api';
+
+const AVATAR_BACKEND_URL =
+  process.env.NEXT_PUBLIC_AVATAR_API_URL || DEFAULT_BATCH_API_BASE;
 
 function apiBase(): string {
   try {
-    return `${new URL(AVATAR_API_URL).origin}/api`;
+    const parsed = new URL(AVATAR_BACKEND_URL);
+    if (parsed.pathname.endsWith('/api/avatar')) {
+      return `${parsed.origin}/api`;
+    }
+    if (parsed.pathname.endsWith('/api')) {
+      return `${parsed.origin}${parsed.pathname}`;
+    }
+    return `${parsed.origin}/api`;
   } catch {
-    return 'http://localhost:4000/api';
+    return DEFAULT_BATCH_API_BASE;
   }
 }
 
