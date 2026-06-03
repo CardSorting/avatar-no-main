@@ -23,6 +23,7 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   @default_max_prompt_chars 4_000
   @default_max_variables 20
   @default_max_values_per_variable 100
+  @default_max_matrix_rows 100
   @placeholder ~r/\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/
 
   @type recipe :: map()
@@ -132,13 +133,18 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
   defp expand_one(recipe, opts) when is_map(recipe) do
     with {:ok, template} <- normalize_template(recipe, opts),
-         {:ok, variables} <- normalize_variables(map_get(recipe, "variables", :variables)),
+         {:ok, variables} <- normalize_variables(variable_source(recipe)),
          {:ok, variants} <- normalize_variants(variant_count(recipe)),
          {:ok, strategy} <- normalize_matrix_strategy(recipe),
+         {:ok, include_rows} <- normalize_matrix_rows(matrix_rows(recipe, "include", :include)),
+         {:ok, exclude_rows} <- normalize_matrix_rows(matrix_rows(recipe, "exclude", :exclude)),
          :ok <- validate_dimensions(variables, opts),
-         :ok <- validate_template_variables(template, variables),
-         :ok <- validate_expanded_count(variables, variants, strategy, opts) do
-      build_jobs(template, variables, variants, strategy, recipe, opts)
+         :ok <- validate_matrix_rows(include_rows, exclude_rows, opts),
+         :ok <- validate_template_variables(template, variables, include_rows),
+         {:ok, combinations} <- variable_combinations(variables, strategy),
+         combinations <- apply_matrix_rows(combinations, include_rows, exclude_rows),
+         :ok <- validate_expanded_count(combinations, variants, opts) do
+      build_jobs(template, combinations, variants, recipe, opts)
     end
   end
 
@@ -299,6 +305,23 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
   defp normalize_variables(_variables), do: {:error, :invalid_variables}
 
+  defp variable_source(recipe) do
+    case map_get(recipe, "variables", :variables) do
+      nil -> matrix_variables(recipe)
+      variables -> variables
+    end
+  end
+
+  defp matrix_variables(recipe) do
+    case map_get(recipe, "matrix", :matrix) do
+      matrix when is_map(matrix) ->
+        Map.drop(matrix, ["include", :include, "exclude", :exclude, "strategy", :strategy])
+
+      _ ->
+        nil
+    end
+  end
+
   defp variable_entry(variable) when is_map(variable) do
     name = map_get(variable, "name", :name)
     values = map_get(variable, "values", :values)
@@ -391,7 +414,8 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   defp normalize_matrix_strategy(recipe) do
     case map_get(recipe, "matrixStrategy", :matrix_strategy) ||
            map_get(recipe, "strategy", :strategy) ||
-           map_get(recipe, "expansion", :expansion) do
+           map_get(recipe, "expansion", :expansion) ||
+           matrix_strategy(recipe) do
       nil -> {:ok, :cartesian}
       "cartesian" -> {:ok, :cartesian}
       "matrix" -> {:ok, :cartesian}
@@ -399,6 +423,13 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
       "paired" -> {:ok, :zip}
       value when is_atom(value) and value in [:cartesian, :zip] -> {:ok, value}
       _ -> {:error, :invalid_matrix_strategy}
+    end
+  end
+
+  defp matrix_strategy(recipe) do
+    case map_get(recipe, "matrix", :matrix) do
+      matrix when is_map(matrix) -> map_get(matrix, "strategy", :strategy)
+      _ -> nil
     end
   end
 
@@ -428,14 +459,68 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     end
   end
 
-  defp validate_expanded_count(variables, variants, strategy, opts) do
-    with {:ok, count} <- combination_count(variables, strategy) do
-      validate_count(count, variants, opts)
+  defp normalize_matrix_rows(nil), do: {:ok, []}
+
+  defp normalize_matrix_rows(rows) when is_list(rows) do
+    rows
+    |> Enum.reduce_while({:ok, []}, fn row, {:ok, acc} ->
+      case normalize_matrix_row(row) do
+        {:ok, normalized} -> {:cont, {:ok, [normalized | acc]}}
+        {:error, reason} -> {:halt, {:error, reason}}
+      end
+    end)
+    |> case do
+      {:ok, rows} -> {:ok, Enum.reverse(rows)}
+      error -> error
     end
   end
 
-  defp validate_count(count, variants, opts) do
-    count = max(1, count) * variants
+  defp normalize_matrix_rows(_rows), do: {:error, :invalid_matrix_rows}
+
+  defp normalize_matrix_row(row) when is_map(row) do
+    row
+    |> Enum.reduce_while({:ok, []}, fn {name, value}, {:ok, acc} ->
+      with {:ok, name} <- normalize_variable_name(name),
+           {:ok, value} <- normalize_variable_value(value) do
+        {:cont, {:ok, [{name, value} | acc]}}
+      else
+        {:error, _reason} -> {:halt, {:error, :invalid_matrix_rows}}
+      end
+    end)
+    |> case do
+      {:ok, []} -> {:error, :invalid_matrix_rows}
+      {:ok, pairs} -> {:ok, Map.new(pairs)}
+      error -> error
+    end
+  end
+
+  defp normalize_matrix_row(_row), do: {:error, :invalid_matrix_rows}
+
+  defp validate_matrix_rows(include_rows, exclude_rows, opts) do
+    max_rows = Keyword.get(opts, :max_matrix_rows, @default_max_matrix_rows)
+    max_variables = Keyword.get(opts, :max_variables, @default_max_variables)
+    max_prompt_chars = Keyword.get(opts, :max_prompt_chars, @default_max_prompt_chars)
+    rows = include_rows ++ exclude_rows
+
+    cond do
+      length(include_rows) > max_rows or length(exclude_rows) > max_rows ->
+        {:error, :too_many_matrix_rows}
+
+      Enum.any?(rows, &(map_size(&1) > max_variables)) ->
+        {:error, :too_many_variables}
+
+      Enum.any?(rows, fn row ->
+        Enum.any?(Map.values(row), &(byte_size(&1) > max_prompt_chars))
+      end) ->
+        {:error, :payload_too_large}
+
+      true ->
+        :ok
+    end
+  end
+
+  defp validate_expanded_count(combinations, variants, opts) do
+    count = length(combinations) * variants
     max_jobs = Keyword.get(opts, :max_jobs, 100)
 
     cond do
@@ -445,11 +530,17 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     end
   end
 
-  defp validate_template_variables(template, variables) do
+  defp validate_template_variables(template, variables, include_rows) do
+    include_names =
+      include_rows
+      |> Enum.flat_map(&Map.keys/1)
+      |> MapSet.new()
+
     allowed =
       variables
       |> Enum.map(fn {name, _values} -> name end)
       |> MapSet.new()
+      |> MapSet.union(include_names)
       |> MapSet.put("variant")
       |> MapSet.put("index")
 
@@ -476,37 +567,35 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
   defp limit_total(error, _opts), do: error
 
-  defp build_jobs(template, variables, variants, strategy, recipe, opts) do
+  defp build_jobs(template, combinations, variants, recipe, opts) do
     model = map_get(recipe, "model", :model)
     reference_image = map_get(recipe, "referenceImage", :reference_image)
     max_prompt_chars = Keyword.get(opts, :max_prompt_chars, @default_max_prompt_chars)
 
-    with {:ok, combinations} <- variable_combinations(variables, strategy) do
-      combinations
-      |> Enum.flat_map(fn combination ->
-        Enum.map(1..variants, fn variant ->
-          {combination, variant}
-        end)
+    combinations
+    |> Enum.flat_map(fn combination ->
+      Enum.map(1..variants, fn variant ->
+        {combination, variant}
       end)
-      |> Enum.with_index(1)
-      |> Enum.reduce_while({:ok, []}, fn {{combination, variant}, index}, {:ok, acc} ->
-        case build_job(
-               template,
-               combination,
-               variant,
-               index,
-               model,
-               reference_image,
-               max_prompt_chars
-             ) do
-          {:ok, job} -> {:cont, {:ok, [job | acc]}}
-          {:error, reason} -> {:halt, {:error, reason}}
-        end
-      end)
-      |> case do
-        {:ok, jobs} -> {:ok, Enum.reverse(jobs)}
-        error -> error
+    end)
+    |> Enum.with_index(1)
+    |> Enum.reduce_while({:ok, []}, fn {{combination, variant}, index}, {:ok, acc} ->
+      case build_job(
+             template,
+             combination,
+             variant,
+             index,
+             model,
+             reference_image,
+             max_prompt_chars
+           ) do
+        {:ok, job} -> {:cont, {:ok, [job | acc]}}
+        {:error, reason} -> {:halt, {:error, reason}}
       end
+    end)
+    |> case do
+      {:ok, jobs} -> {:ok, Enum.reverse(jobs)}
+      error -> error
     end
   end
 
@@ -518,10 +607,15 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
     prompt = render_template(template, generated)
 
-    if byte_size(prompt) > max_prompt_chars do
-      {:error, :payload_too_large}
-    else
-      {:ok, %{prompt: prompt, model: model, reference_image: reference_image}}
+    cond do
+      Regex.match?(@placeholder, prompt) ->
+        {:error, :unresolved_template_variables}
+
+      byte_size(prompt) > max_prompt_chars ->
+        {:error, :payload_too_large}
+
+      true ->
+        {:ok, %{prompt: prompt, model: model, reference_image: reference_image}}
     end
   end
 
@@ -542,6 +636,23 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     end
   end
 
+  defp apply_matrix_rows(combinations, include_rows, exclude_rows) do
+    combinations
+    |> Enum.reject(fn combination -> Enum.any?(exclude_rows, &row_matches?(&1, combination)) end)
+    |> drop_empty_base_for_include(include_rows)
+    |> Kernel.++(include_rows)
+  end
+
+  defp drop_empty_base_for_include([empty], include_rows)
+       when map_size(empty) == 0 and include_rows != [],
+       do: []
+
+  defp drop_empty_base_for_include(combinations, _include_rows), do: combinations
+
+  defp row_matches?(row, combination) do
+    Enum.all?(row, fn {key, value} -> Map.get(combination, key) == value end)
+  end
+
   defp cartesian_combinations([]), do: [%{}]
 
   defp cartesian_combinations([{name, values} | rest]) do
@@ -551,20 +662,24 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     end
   end
 
-  defp combination_count([], _strategy), do: {:ok, 1}
-
-  defp combination_count(variables, :cartesian) do
-    {:ok, Enum.reduce(variables, 1, fn {_name, values}, acc -> acc * length(values) end)}
-  end
-
-  defp combination_count(variables, :zip), do: zip_count(variables)
-
   defp zip_count(variables) do
     counts = Enum.map(variables, fn {_name, values} -> length(values) end)
 
     case Enum.uniq(counts) do
       [count] -> {:ok, count}
       _ -> {:error, :invalid_zip_variables}
+    end
+  end
+
+  defp matrix_rows(recipe, string_key, atom_key) do
+    first_present(recipe, [{string_key, atom_key}]) ||
+      matrix_rows_from_matrix(recipe, string_key, atom_key)
+  end
+
+  defp matrix_rows_from_matrix(recipe, string_key, atom_key) do
+    case map_get(recipe, "matrix", :matrix) do
+      matrix when is_map(matrix) -> map_get(matrix, string_key, atom_key)
+      _ -> nil
     end
   end
 

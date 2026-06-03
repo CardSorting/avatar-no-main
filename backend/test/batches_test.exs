@@ -401,10 +401,11 @@ defmodule AvatarBackend.BatchesTest do
     assert {:ok, %Batch{} = batch} = Batches.create_programmatic_batch(u, recipe_set)
     prompts = batch.id |> Batches.list_jobs() |> Enum.map(& &1.prompt)
 
-    assert Enum.sort(prompts) == Enum.sort([
-             "Studio portrait founder, ultra detailed, warm rim light",
-             "Studio portrait designer, ultra detailed, warm rim light"
-           ])
+    assert Enum.sort(prompts) ==
+             Enum.sort([
+               "Studio portrait founder, ultra detailed, warm rim light",
+               "Studio portrait designer, ultra detailed, warm rim light"
+             ])
   end
 
   test "zip matrix strategy pairs variable rows instead of cartesian expansion" do
@@ -426,12 +427,92 @@ defmodule AvatarBackend.BatchesTest do
 
     assert batch.total_jobs == 4
 
-    assert Enum.sort(prompts) == Enum.sort([
-             "founder avatar in cinematic style with rim light",
-             "founder avatar in cinematic style with rim light",
-             "designer avatar in editorial style with softbox",
-             "designer avatar in editorial style with softbox"
-           ])
+    assert Enum.sort(prompts) ==
+             Enum.sort([
+               "founder avatar in cinematic style with rim light",
+               "founder avatar in cinematic style with rim light",
+               "designer avatar in editorial style with softbox",
+               "designer avatar in editorial style with softbox"
+             ])
+  end
+
+  test "matrix include and exclude rows prune and add curated combinations" do
+    u = uid()
+
+    recipe = %{
+      "promptTemplate" => "{{subject}} avatar in {{style}} style with {{lighting}}",
+      "variables" => %{
+        "subject" => ["founder", "designer"],
+        "style" => ["cinematic", "editorial"],
+        "lighting" => ["rim light"]
+      },
+      "exclude" => [
+        %{"subject" => "designer", "style" => "cinematic"}
+      ],
+      "include" => [
+        %{"subject" => "artist", "style" => "painterly", "lighting" => "north light"}
+      ]
+    }
+
+    assert {:ok, %Batch{} = batch} = Batches.create_programmatic_batch(u, recipe)
+    prompts = batch.id |> Batches.list_jobs() |> Enum.map(& &1.prompt)
+
+    assert batch.total_jobs == 4
+
+    assert Enum.sort(prompts) ==
+             Enum.sort([
+               "founder avatar in cinematic style with rim light",
+               "founder avatar in editorial style with rim light",
+               "designer avatar in editorial style with rim light",
+               "artist avatar in painterly style with north light"
+             ])
+  end
+
+  test "matrix object aliases variables and row controls" do
+    u = uid()
+
+    recipe = %{
+      "promptTemplate" => "{{subject}} {{style}} avatar",
+      "matrix" => %{
+        "subject" => ["founder", "designer"],
+        "style" => ["cinematic", "editorial"],
+        "exclude" => [%{"subject" => "designer", "style" => "cinematic"}],
+        "include" => [%{"subject" => "operator", "style" => "documentary"}]
+      }
+    }
+
+    assert {:ok, %Batch{} = batch} = Batches.create_programmatic_batch(u, recipe)
+    prompts = batch.id |> Batches.list_jobs() |> Enum.map(& &1.prompt)
+
+    assert batch.total_jobs == 4
+
+    assert Enum.sort(prompts) ==
+             Enum.sort([
+               "founder cinematic avatar",
+               "founder editorial avatar",
+               "designer editorial avatar",
+               "operator documentary avatar"
+             ])
+  end
+
+  test "include-only matrix recipes generate curated rows without an empty base row" do
+    u = uid()
+
+    recipe = %{
+      "promptTemplate" => "{{subject}} {{style}} avatar",
+      "include" => [
+        %{"subject" => "founder", "style" => "cinematic"},
+        %{"subject" => "designer", "style" => "editorial"}
+      ]
+    }
+
+    assert {:ok, %Batch{} = batch} = Batches.create_programmatic_batch(u, recipe)
+    prompts = batch.id |> Batches.list_jobs() |> Enum.map(& &1.prompt)
+
+    assert batch.total_jobs == 2
+
+    assert Enum.sort(prompts) ==
+             Enum.sort(["founder cinematic avatar", "designer editorial avatar"])
   end
 
   test "previews a programmatic batch without dispatching jobs" do
@@ -513,6 +594,13 @@ defmodule AvatarBackend.BatchesTest do
                  "subject" => ["founder", "designer"],
                  "style" => ["cinematic"]
                }
+             })
+
+    assert {:error, :invalid_matrix_rows} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "{{subject}} avatar",
+               "variables" => %{"subject" => ["founder"]},
+               "include" => [%{"subject" => ["not", "scalar"]}]
              })
   end
 

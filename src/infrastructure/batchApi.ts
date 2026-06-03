@@ -12,6 +12,7 @@ const MAX_BATCH_PROMPT_CHARS = 4000;
 const MAX_BATCH_REFERENCE_IMAGE_CHARS = 12_000_000;
 const MAX_PROGRAMMATIC_VARIABLES = 20;
 const MAX_PROGRAMMATIC_VALUES_PER_VARIABLE = 100;
+const MAX_PROGRAMMATIC_MATRIX_ROWS = 100;
 const DEFAULT_BATCH_API_BASE = 'http://localhost:4000/api';
 
 const AVATAR_BACKEND_URL =
@@ -45,6 +46,18 @@ export type ProgrammaticVariables =
 
 export type ProgrammaticPromptPart = string | { text: string };
 export type ProgrammaticMatrixStrategy = 'cartesian' | 'matrix' | 'zip' | 'paired';
+export type ProgrammaticMatrixRow = Record<string, ProgrammaticVariableValue>;
+export interface ProgrammaticMatrix {
+  [key: string]:
+    | ProgrammaticVariableValue
+    | ProgrammaticVariableValue[]
+    | ProgrammaticMatrixRow[]
+    | ProgrammaticMatrixStrategy
+    | undefined;
+  include?: ProgrammaticMatrixRow[];
+  exclude?: ProgrammaticMatrixRow[];
+  strategy?: ProgrammaticMatrixStrategy;
+}
 
 export interface ProgrammaticBatchRecipe {
   promptTemplate?: string;
@@ -59,6 +72,9 @@ export interface ProgrammaticBatchRecipe {
   strategy?: ProgrammaticMatrixStrategy;
   expansion?: ProgrammaticMatrixStrategy;
   variables?: ProgrammaticVariables;
+  matrix?: ProgrammaticMatrix;
+  include?: ProgrammaticMatrixRow[];
+  exclude?: ProgrammaticMatrixRow[];
   variants?: number;
   repeat?: number;
   repeats?: number;
@@ -149,14 +165,15 @@ function assertBatchWithinMemoryBudget(jobs: AvatarJobSpec[], options: { referen
 }
 
 function expandedProgrammaticJobCount(recipe: ProgrammaticBatchRecipe): number {
-  const variables = variableEntries(recipe.variables);
+  const variables = variableEntries(variableSource(recipe));
   const strategy = matrixStrategy(recipe);
-  const combinations =
+  const baseCombinations =
     strategy === 'zip'
-      ? zipCombinationCount(variables)
-      : variables.reduce<number>((total, variable) => total * variable.values.length, 1);
+      ? zipCombinations(variables)
+      : cartesianCombinations(variables);
+  const combinations = applyMatrixRows(baseCombinations, includeRows(recipe), excludeRows(recipe));
 
-  return combinations * variantCount(recipe);
+  return combinations.length * variantCount(recipe);
 }
 
 function programmaticRecipes(input: ProgrammaticBatchInput): ProgrammaticBatchRecipe[] {
@@ -206,12 +223,25 @@ function variableEntries(variables: ProgrammaticVariables | undefined): Array<{ 
   }));
 }
 
+function variableSource(recipe: ProgrammaticBatchRecipe): ProgrammaticVariables | undefined {
+  if (recipe.variables) {
+    return recipe.variables;
+  }
+
+  if (!recipe.matrix) {
+    return undefined;
+  }
+
+  const { include: _include, exclude: _exclude, strategy: _strategy, ...axes } = recipe.matrix;
+  return axes as Record<string, ProgrammaticVariableValue | ProgrammaticVariableValue[]>;
+}
+
 function variantCount(recipe: ProgrammaticBatchRecipe): number {
   return recipe.variants ?? recipe.repeat ?? recipe.repeats ?? recipe.count ?? 1;
 }
 
 function matrixStrategy(recipe: ProgrammaticBatchRecipe): 'cartesian' | 'zip' | 'invalid' {
-  const strategy = recipe.matrixStrategy ?? recipe.strategy ?? recipe.expansion ?? 'cartesian';
+  const strategy = recipe.matrixStrategy ?? recipe.strategy ?? recipe.expansion ?? recipe.matrix?.strategy ?? 'cartesian';
 
   if (strategy === 'matrix') return 'cartesian';
   if (strategy === 'paired') return 'zip';
@@ -219,12 +249,28 @@ function matrixStrategy(recipe: ProgrammaticBatchRecipe): 'cartesian' | 'zip' | 
   return 'invalid';
 }
 
-function zipCombinationCount(variables: Array<{ name: string; values: ProgrammaticVariableValue[] }>): number {
+function cartesianCombinations(variables: Array<{ name: string; values: ProgrammaticVariableValue[] }>): ProgrammaticMatrixRow[] {
+  return variables.reduce<ProgrammaticMatrixRow[]>(
+    (rows, variable) =>
+      rows.flatMap((row) =>
+        variable.values.map((value) => ({
+          ...row,
+          [variable.name]: value,
+        }))
+      ),
+    [{}]
+  );
+}
+
+function zipCombinations(variables: Array<{ name: string; values: ProgrammaticVariableValue[] }>): ProgrammaticMatrixRow[] {
   if (variables.length === 0) {
-    return 1;
+    return [{}];
   }
   assertZipVariables(variables);
-  return variables[0]?.values.length ?? 1;
+  const count = variables[0]?.values.length ?? 1;
+  return Array.from({ length: count }, (_, index) =>
+    Object.fromEntries(variables.map((variable) => [variable.name, variable.values[index]]))
+  );
 }
 
 function assertZipVariables(variables: Array<{ name: string; values: ProgrammaticVariableValue[] }>): void {
@@ -235,6 +281,30 @@ function assertZipVariables(variables: Array<{ name: string; values: Programmati
   if (variables.some((variable) => variable.values.length !== expected)) {
     throw new Error('Programmatic generation zip variables must have the same number of values.');
   }
+}
+
+function includeRows(recipe: ProgrammaticBatchRecipe): ProgrammaticMatrixRow[] {
+  return recipe.include ?? recipe.matrix?.include ?? [];
+}
+
+function excludeRows(recipe: ProgrammaticBatchRecipe): ProgrammaticMatrixRow[] {
+  return recipe.exclude ?? recipe.matrix?.exclude ?? [];
+}
+
+function applyMatrixRows(
+  combinations: ProgrammaticMatrixRow[],
+  include: ProgrammaticMatrixRow[],
+  exclude: ProgrammaticMatrixRow[]
+): ProgrammaticMatrixRow[] {
+  const base = combinations
+    .filter((combination) => !exclude.some((row) => rowMatches(row, combination)))
+    .filter((combination) => !(include.length > 0 && Object.keys(combination).length === 0));
+
+  return base.concat(include);
+}
+
+function rowMatches(row: ProgrammaticMatrixRow, combination: ProgrammaticMatrixRow): boolean {
+  return Object.entries(row).every(([key, value]) => combination[key] === value);
 }
 
 function assertProgrammaticWithinMemoryBudget(
@@ -253,7 +323,9 @@ function assertProgrammaticWithinMemoryBudget(
   }
 
   for (const recipe of recipes) {
-    const variables = variableEntries(recipe.variables);
+    const variables = variableEntries(variableSource(recipe));
+    const include = includeRows(recipe);
+    const exclude = excludeRows(recipe);
 
     if (!hasPromptSource(recipe)) {
       throw new Error('Programmatic generation must include a prompt template.');
@@ -272,6 +344,8 @@ function assertProgrammaticWithinMemoryBudget(
     if (strategy === 'zip') {
       assertZipVariables(variables);
     }
+    assertMatrixRows(include, 'include');
+    assertMatrixRows(exclude, 'exclude');
     if (variables.length > MAX_PROGRAMMATIC_VARIABLES) {
       throw new Error('Programmatic generation has too many variables.');
     }
@@ -301,6 +375,30 @@ function assertProgrammaticWithinMemoryBudget(
 
   if (options.referenceImage && options.referenceImage.length > MAX_BATCH_REFERENCE_IMAGE_CHARS) {
     throw new Error('Reference image is too large for queued processing.');
+  }
+}
+
+function assertMatrixRows(rows: ProgrammaticMatrixRow[], label: string): void {
+  if (rows.length > MAX_PROGRAMMATIC_MATRIX_ROWS) {
+    throw new Error(`Programmatic generation has too many ${label} rows.`);
+  }
+
+  for (const row of rows) {
+    const entries = Object.entries(row);
+    if (entries.length === 0) {
+      throw new Error(`Programmatic generation ${label} rows must not be empty.`);
+    }
+    for (const [name, value] of entries) {
+      if (!/^[a-zA-Z0-9_.-]{1,64}$/.test(name)) {
+        throw new Error('Programmatic generation variable names may only contain letters, numbers, dot, underscore, and dash.');
+      }
+      if (!['string', 'number', 'boolean'].includes(typeof value) || String(value).trim().length === 0) {
+        throw new Error(`Programmatic generation ${label} rows must contain scalar values.`);
+      }
+      if (String(value).length > MAX_BATCH_PROMPT_CHARS) {
+        throw new Error(`Programmatic generation ${label} row values must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
+      }
+    }
   }
 }
 

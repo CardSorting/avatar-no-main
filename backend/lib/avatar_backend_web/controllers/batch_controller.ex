@@ -197,6 +197,17 @@ defmodule AvatarBackendWeb.BatchController do
         "Programmatic generation zip variables must have the same number of values"
       )
 
+  defp render_batch_error(conn, :invalid_matrix_rows, _fallback),
+    do:
+      error(
+        conn,
+        400,
+        "Programmatic generation include/exclude rows must be objects with scalar values"
+      )
+
+  defp render_batch_error(conn, :too_many_matrix_rows, _fallback),
+    do: error(conn, 400, "Programmatic generation has too many include/exclude rows")
+
   defp render_batch_error(conn, :too_many_variables, _fallback),
     do: error(conn, 400, "Programmatic generation has too many variables")
 

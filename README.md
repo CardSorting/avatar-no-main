@@ -189,6 +189,8 @@ Broadcast on both `batch:{batch_id}` and `user:{uid}`:
           "style": ["cinematic", "editorial"],
           "subject": ["founder", "designer"]
         },
+        "exclude": [{ "style": "editorial", "subject": "founder" }],
+        "include": [{ "style": "documentary", "subject": "operator" }],
         "variants": 2
       }
     ]
@@ -198,7 +200,7 @@ Broadcast on both `batch:{batch_id}` and `user:{uid}`:
 
 The backend expands variable matrices into concrete `AvatarJob`s, then uses the same durable batch queue, concurrency limits, realtime progress, and cancellation flow. `{{variant}}` and `{{index}}` are generated placeholders. Variable matrices can be passed as objects for compact payloads or ordered `{ "name": "...", "values": [...] }` arrays for deterministic automation scripts.
 
-Recipe defaults are inherited by each recipe, including `model`, `referenceImage`, prompt prefix/suffix, and shared variables. Variables normally expand as a Cartesian matrix; set `"matrixStrategy": "zip"` to pair rows across variables for campaign-style prompt rows.
+Recipe defaults are inherited by each recipe, including `model`, `referenceImage`, prompt prefix/suffix, and shared variables. Variables normally expand as a Cartesian matrix; set `"matrixStrategy": "zip"` to pair rows across variables for campaign-style prompt rows. Use `exclude` to remove generated combinations and `include` to add curated rows; `matrix: { ...axes, include, exclude }` is also accepted.
 
 Automation clients should send an `Idempotency-Key` header on `POST /api/batches`. Retries with the same key and same payload return the original batch response with `idempotentReplay: true`; reusing a key with a different payload returns `409`.
 
