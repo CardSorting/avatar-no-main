@@ -26,9 +26,9 @@ const SORT_LABELS: Record<FloorSortMode, string> = {
 };
 
 const FILTER_CHIPS: { id: FloorItemFilter; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'base', label: 'Base' },
-  { id: 'variant', label: 'Variants' },
+  { id: 'all', label: 'All characters' },
+  { id: 'base', label: 'Main only' },
+  { id: 'variant', label: 'Variants only' },
 ];
 
 export const PublicCollectionFloorToolbar: React.FC<PublicCollectionFloorToolbarProps> = ({
@@ -44,19 +44,16 @@ export const PublicCollectionFloorToolbar: React.FC<PublicCollectionFloorToolbar
 }) => {
   return (
     <div className="collection-toolbar">
-      <nav className="collection-toolbar__tabs" aria-label="Collection sections">
+      <nav className="collection-toolbar__tabs" aria-label="Banner sections">
         <button type="button" className="collection-tab collection-tab--active" aria-current="page">
-          Gallery
+          Characters
           <span className="collection-tab__count">{itemCount}</span>
         </button>
-        <span className="collection-tab collection-tab--disabled" title="Not available">
-          Holders
+        <span className="collection-tab collection-tab--disabled" title="Coming soon">
+          Rates
         </span>
-        <span className="collection-tab collection-tab--disabled" title="Not available">
-          Activity
-        </span>
-        <span className="collection-tab collection-tab--disabled" title="Not available">
-          Insights
+        <span className="collection-tab collection-tab--disabled" title="Coming soon">
+          Saved
         </span>
       </nav>
 
@@ -64,7 +61,7 @@ export const PublicCollectionFloorToolbar: React.FC<PublicCollectionFloorToolbar
         <div className="collection-toolbar__chips">
           <span className="collection-toolbar__status-label">
             <SlidersHorizontal className="collection-icon collection-icon--sm" aria-hidden />
-            Status
+            Show
           </span>
           {FILTER_CHIPS.map((chip) => {
             const active = itemFilter === chip.id;
@@ -105,7 +102,7 @@ export const PublicCollectionFloorToolbar: React.FC<PublicCollectionFloorToolbar
               type="search"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search by name or trait"
+              placeholder="Search by name or number"
               className="collection-input"
               aria-label="Search items"
             />

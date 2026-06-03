@@ -5,6 +5,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { getPublicCollectionPath } from '../src/ui/publicCollections';
 import './PublicCollection.css';
+import './PublicCollectionGacha.css';
+import { PublicCollectionGachaBanner } from './PublicCollectionGachaBanner';
+import { PublicCollectionBreadcrumb } from './PublicCollectionBreadcrumb';
+import { PublicCollectionLocalNav } from './PublicCollectionLocalNav';
+import { PublicCollectionGalleryHeader } from './PublicCollectionGalleryHeader';
 import { PublicCollectionDetailsSection } from './PublicCollectionDetailsSection';
 import { PublicCollectionFloorMeta } from './PublicCollectionFloorMeta';
 import { PublicCollectionFloorPagination } from './PublicCollectionFloorPagination';
@@ -199,13 +204,6 @@ export const PublicCollectionDetailPage: React.FC<PublicCollectionDetailPageProp
     }
   }, [collection]);
 
-  const handleRemix = (prompt: string) => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('galx_remix_seed_prompt', prompt);
-    }
-    router.push('/onboarding/free/forge');
-  };
-
   const aboutText = collection
     ? `${collection.subtitle}. A variant avatar set with one base portrait and linked style edits, published from galx.ai Collections.`
     : '';
@@ -231,6 +229,11 @@ export const PublicCollectionDetailPage: React.FC<PublicCollectionDetailPageProp
         </main>
       ) : (
         <>
+          <div className="collection-container collection-page-head">
+            <PublicCollectionBreadcrumb collectionTitle={collection.title} />
+            <PublicCollectionLocalNav active="about" />
+          </div>
+
           <PublicCollectionProfileHero
             title={collection.title}
             subtitle={collection.subtitle}
@@ -239,9 +242,9 @@ export const PublicCollectionDetailPage: React.FC<PublicCollectionDetailPageProp
             creatorAvatar={collection.creatorAvatar || DEFAULT_AVATAR}
             previewMembers={collection.members}
             stats={[
-              { label: 'Items', value: String(collection.memberCount) },
+              { label: 'Characters', value: String(collection.memberCount) },
               { label: 'Variants', value: String(variantCount) },
-              { label: 'Favorited', value: String(collection.likesCount) },
+              { label: 'Saved', value: String(collection.likesCount) },
             ]}
             hasLiked={collection.hasLiked}
             shareLabel={copyState === 'copied' ? 'Copied' : 'Share'}
@@ -250,15 +253,31 @@ export const PublicCollectionDetailPage: React.FC<PublicCollectionDetailPageProp
           />
 
           <main className="collection-main collection-container">
-            <PublicCollectionDetailsSection
-              title={collection.title}
-              description={aboutText}
-              tags={collection.tags}
-            />
+            <div id="collection-about">
+              <PublicCollectionDetailsSection
+                title={collection.title}
+                description={aboutText}
+                tags={collection.tags}
+              />
+            </div>
 
             <hr className="collection-rule" />
 
-            <section className="collection-gallery">
+            <div className="collection-sticky-subnav">
+              <PublicCollectionLocalNav active="characters" />
+            </div>
+
+            <section className="collection-gallery" id="collection-characters">
+              <PublicCollectionGachaBanner
+                title={collection.title}
+                memberCount={collection.memberCount}
+              />
+
+              <PublicCollectionGalleryHeader
+                total={filteredMembers.length}
+                showing={paginatedMembers.length}
+              />
+
               <PublicCollectionFloorToolbar
                 itemCount={filteredMembers.length}
                 search={itemSearch}
@@ -280,7 +299,7 @@ export const PublicCollectionDetailPage: React.FC<PublicCollectionDetailPageProp
                 />
               )}
               {filteredMembers.length === 0 ? (
-                <p className="collection-gallery__empty">No items match this filter.</p>
+                <p className="collection-gallery__empty">No characters match your search or filter.</p>
               ) : (
                 <div className={gridClass}>
                   {paginatedMembers.map((member) => {
@@ -291,6 +310,9 @@ export const PublicCollectionDetailPage: React.FC<PublicCollectionDetailPageProp
                         member={member}
                         index={globalIndex}
                         displayName={itemDisplayName(collection.title, member, globalIndex)}
+                        memberCount={collection.memberCount}
+                        variantCount={variantCount}
+                        allMembers={members}
                         onSelect={openMember}
                       />
                     );
@@ -313,16 +335,17 @@ export const PublicCollectionDetailPage: React.FC<PublicCollectionDetailPageProp
           member={focusedMember}
           index={focusedIndex}
           collectionTitle={collection.title}
-          collectionId={collection.id}
+          members={members}
           memberCount={collection.memberCount}
           variantCount={variantCount}
-          hasLiked={collection.hasLiked}
           likesCount={collection.likesCount}
+          hasLiked={collection.hasLiked}
+          shareLabel={copyState === 'copied' ? 'Link copied' : 'Share with friends'}
           itemPosition={focusedListIndex >= 0 ? focusedListIndex + 1 : undefined}
           itemTotal={filteredMembers.length}
           onClose={() => setFocusedMember(null)}
-          onToggleLike={() => void toggleLike()}
-          onRemix={handleRemix}
+          onToggleFavorite={() => void toggleLike()}
+          onShare={() => void handleCopyPublicLink()}
           onPrevious={
             focusedListIndex > 0 ? () => navigateFocused(-1) : undefined
           }

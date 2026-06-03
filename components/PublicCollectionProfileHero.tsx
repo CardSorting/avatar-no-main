@@ -61,7 +61,7 @@ export const PublicCollectionProfileHero: React.FC<PublicCollectionProfileHeroPr
         <div className="collection-profile__cover-shade-b" aria-hidden />
 
         <div className="collection-profile__cover-bar">
-          <Link href={backHref} className="collection-profile__back" aria-label="Back to collections">
+          <Link href={backHref} className="collection-profile__back" aria-label="Back to Discover">
             <ArrowLeft className="collection-icon collection-icon--lg" />
           </Link>
         </div>
@@ -114,7 +114,7 @@ export const PublicCollectionProfileHero: React.FC<PublicCollectionProfileHeroPr
                     : 'collection-icon'
                 }
               />
-              {hasLiked ? 'Favorited' : 'Favorite'}
+              {hasLiked ? 'Saved' : 'Save banner'}
             </button>
             <button
               type="button"
@@ -132,6 +132,10 @@ export const PublicCollectionProfileHero: React.FC<PublicCollectionProfileHeroPr
               Published by <strong>{creatorName}</strong> on galx.ai
             </span>
           </p>
+
+          <a href="#collection-characters" className="collection-profile__scroll-cta">
+            View all characters below
+          </a>
         </div>
       </div>
 

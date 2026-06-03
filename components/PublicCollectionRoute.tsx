@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { Compass } from 'lucide-react';
 import { resolvePublicCollectionId } from '../src/ui/publicCollections';
 import { PublicCollectionDetailPage } from './PublicCollectionDetailPage';
+import './PublicCollectionGacha.css';
 
 interface PublicCollectionRouteProps {
   /** When set (legacy `/discovery/collections/:id` SSG), skip URL parsing. */
@@ -21,16 +22,13 @@ function PublicCollectionRouteInner({ collectionId: collectionIdProp }: PublicCo
 
   if (!collectionId) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center px-6 text-center">
-        <Compass className="h-10 w-10 text-[#00e59b] mb-4" />
-        <h1 className="text-xl font-bold text-white">Choose a collection</h1>
-        <p className="text-sm text-slate-400 mt-2 max-w-md">
-          Open a public collection from Discover, or publish one from Collections.
+      <div className="collection-route-empty">
+        <Compass className="collection-route-empty__icon" aria-hidden />
+        <h1 className="collection-route-empty__title">Pick a collection</h1>
+        <p className="collection-route-empty__text">
+          Open a character banner from Discover, or publish your own from Collections in the studio.
         </p>
-        <Link
-          href="/discovery"
-          className="mt-6 text-sm font-semibold text-[#00e59b] hover:underline"
-        >
+        <Link href="/discovery" className="collection-route-empty__link">
           Back to Discover
         </Link>
       </div>
@@ -43,10 +41,8 @@ function PublicCollectionRouteInner({ collectionId: collectionIdProp }: PublicCo
 export const PublicCollectionRoute: React.FC<PublicCollectionRouteProps> = (props) => (
   <Suspense
     fallback={
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center">
-        <span className="text-xs font-mono text-slate-500 uppercase tracking-widest animate-pulse">
-          Loading collection…
-        </span>
+      <div className="collection-route-loading" role="status" aria-live="polite">
+        <span className="collection-route-loading__text">Loading banner…</span>
       </div>
     }
   >

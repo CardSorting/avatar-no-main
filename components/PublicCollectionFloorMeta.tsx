@@ -25,7 +25,7 @@ export const PublicCollectionFloorMeta: React.FC<PublicCollectionFloorMetaProps>
             of <strong>{total}</strong>
           </>
         ) : null}{' '}
-        {total === 1 ? 'item' : 'items'}
+        {total === 1 ? 'character' : 'characters'}
       </span>
       {page != null && totalPages != null && totalPages > 1 && (
         <>
