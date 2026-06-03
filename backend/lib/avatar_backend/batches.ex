@@ -312,12 +312,22 @@ defmodule AvatarBackend.Batches do
       end
     end)
     |> case do
-      {:ok, edits} -> {:ok, Enum.reverse(edits)}
+      {:ok, edits} -> validate_unique_style_edit_ids(Enum.reverse(edits))
       error -> error
     end
   end
 
   defp normalize_style_edits(_edits), do: {:error, :invalid_style_edits}
+
+  defp validate_unique_style_edit_ids(edits) do
+    ids = Enum.map(edits, & &1.id)
+
+    if length(ids) == length(Enum.uniq(ids)) do
+      {:ok, edits}
+    else
+      {:error, :invalid_style_edits}
+    end
+  end
 
   defp normalize_style_edit(edit) when is_map(edit) do
     id = Map.get(edit, "id") || Map.get(edit, :id)

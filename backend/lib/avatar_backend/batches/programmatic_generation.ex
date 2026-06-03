@@ -170,17 +170,34 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
          {:ok, prompts} <- normalize_procedural_prompts(prompts, count, max_prompt_chars) do
       model = map_get(recipe, "model", :model)
       reference_image = map_get(recipe, "referenceImage", :reference_image)
-      style_edits = style_edits(recipe)
 
-      {:ok,
-       Enum.map(prompts, fn prompt ->
-         %{
-           prompt: prompt,
-           model: model,
-           reference_image: reference_image,
-           style_edits: style_edits
-         }
-       end)}
+      prompts
+      |> Enum.with_index(1)
+      |> Enum.reduce_while({:ok, []}, fn {prompt, index}, {:ok, acc} ->
+        context = procedural_context(prompt, index)
+
+        case expand_style_edits(recipe, context, opts) do
+          {:ok, style_edits} ->
+            {:cont,
+             {:ok,
+              [
+                %{
+                  prompt: prompt,
+                  model: model,
+                  reference_image: reference_image,
+                  style_edits: style_edits
+                }
+                | acc
+              ]}}
+
+          {:error, reason} ->
+            {:halt, {:error, reason}}
+        end
+      end)
+      |> case do
+        {:ok, jobs} -> {:ok, Enum.reverse(jobs)}
+        error -> error
+      end
     end
   end
 
@@ -670,7 +687,10 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     end
   end
 
-  defp validate_template_variables(template, variables, include_rows) do
+  defp validate_template_variables(template, variables, include_rows),
+    do: validate_template_variables(template, variables, include_rows, %{})
+
+  defp validate_template_variables(template, variables, include_rows, context) do
     include_names =
       include_rows
       |> Enum.flat_map(&Map.keys/1)
@@ -683,6 +703,10 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
       |> MapSet.union(include_names)
       |> MapSet.put("variant")
       |> MapSet.put("index")
+      |> MapSet.put("styleVariant")
+      |> MapSet.put("styleIndex")
+      |> MapSet.put("sourceIndex")
+      |> MapSet.union(MapSet.new(Map.keys(context)))
 
     unresolved =
       @placeholder
@@ -698,19 +722,24 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   end
 
   defp limit_total({:ok, jobs}, opts) do
+    total_jobs = expanded_job_count(jobs)
+
     cond do
       jobs == [] -> {:error, :empty_batch}
-      length(jobs) > Keyword.get(opts, :max_jobs, 100) -> {:error, :too_many_jobs}
+      total_jobs > Keyword.get(opts, :max_jobs, 100) -> {:error, :too_many_jobs}
       true -> {:ok, jobs}
     end
   end
 
   defp limit_total(error, _opts), do: error
 
+  defp expanded_job_count(jobs) do
+    Enum.reduce(jobs, 0, fn job, count -> count + 1 + length(Map.get(job, :style_edits, [])) end)
+  end
+
   defp build_jobs(template, combinations, variants, recipe, opts) do
     model = map_get(recipe, "model", :model)
     reference_image = map_get(recipe, "referenceImage", :reference_image)
-    style_edits = style_edits(recipe)
     max_prompt_chars = Keyword.get(opts, :max_prompt_chars, @default_max_prompt_chars)
 
     combinations
@@ -728,7 +757,8 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
              index,
              model,
              reference_image,
-             style_edits,
+             recipe,
+             opts,
              max_prompt_chars
            ) do
         {:ok, job} -> {:cont, {:ok, [job | acc]}}
@@ -748,7 +778,8 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
          index,
          model,
          reference_image,
-         style_edits,
+         recipe,
+         opts,
          max_prompt_chars
        ) do
     generated =
@@ -766,13 +797,20 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
         {:error, :payload_too_large}
 
       true ->
-        {:ok,
-         %{
-           prompt: prompt,
-           model: model,
-           reference_image: reference_image,
-           style_edits: style_edits
-         }}
+        context =
+          generated
+          |> Map.put("basePrompt", prompt)
+          |> Map.put("prompt", prompt)
+
+        with {:ok, style_edits} <- expand_style_edits(recipe, context, opts) do
+          {:ok,
+           %{
+             prompt: prompt,
+             model: model,
+             reference_image: reference_image,
+             style_edits: style_edits
+           }}
+        end
     end
   end
 
@@ -840,27 +878,396 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     end
   end
 
-  defp style_edits(recipe) do
-    map_get(recipe, "styleEdits", :style_edits) ||
-      map_get(recipe, "edits", :edits) ||
-      procedural_style_edits(recipe) ||
-      []
+  defp expand_style_edits(recipe, context, opts) do
+    recipe
+    |> style_edit_sources()
+    |> Enum.with_index(1)
+    |> Enum.reduce_while({:ok, []}, fn {source, source_index}, {:ok, acc} ->
+      case expand_style_edit_source(source, source_index, context, recipe, opts) do
+        {:ok, edits} -> {:cont, {:ok, acc ++ edits}}
+        {:error, reason} -> {:halt, {:error, reason}}
+      end
+    end)
+    |> case do
+      {:ok, edits} -> validate_style_edit_ids(edits)
+      error -> error
+    end
   end
 
-  defp procedural_style_edits(recipe) do
-    procedural = map_get(recipe, "procedural", :procedural)
-    generator = map_get(recipe, "promptGenerator", :prompt_generator)
+  defp style_edit_sources(recipe) do
+    direct_style_edit_sources(recipe) ++
+      nested_style_edit_sources(recipe) ++
+      style_edit_recipe_sources(recipe) ++
+      nested_style_edit_recipe_sources(recipe) ++
+      procedural_style_edit_sources(recipe) ++
+      nested_procedural_style_edit_sources(recipe)
+  end
+
+  defp direct_style_edit_sources(recipe) do
+    [
+      static_source(map_get(recipe, "styleEdits", :style_edits)),
+      static_source(map_get(recipe, "edits", :edits))
+    ]
+    |> Enum.reject(&is_nil/1)
+  end
+
+  defp nested_style_edit_sources(recipe) do
+    recipe
+    |> nested_generation_maps()
+    |> Enum.flat_map(&direct_style_edit_sources/1)
+  end
+
+  defp static_source(nil), do: nil
+  defp static_source(edits), do: {:static, edits}
+
+  defp style_edit_recipe_sources(recipe) do
+    single_sources(recipe, [
+      {"styleEditRecipe", :style_edit_recipe},
+      {"editRecipe", :edit_recipe}
+    ]) ++
+      list_sources(recipe, [
+        {"styleEditRecipes", :style_edit_recipes},
+        {"editRecipes", :edit_recipes}
+      ]) ++
+      set_sources(recipe, [
+        {"styleEditSet", :style_edit_set},
+        {"editSet", :edit_set}
+      ])
+  end
+
+  defp nested_style_edit_recipe_sources(recipe) do
+    recipe
+    |> nested_generation_maps()
+    |> Enum.flat_map(&style_edit_recipe_sources/1)
+  end
+
+  defp procedural_style_edit_sources(recipe) do
+    [
+      procedural_source(
+        first_present(recipe, [{"proceduralStyleEdits", :procedural_style_edits}])
+      ),
+      procedural_source(first_present(recipe, [{"proceduralEdits", :procedural_edits}])),
+      procedural_source(first_present(recipe, [{"styleEditGenerator", :style_edit_generator}])),
+      procedural_source(first_present(recipe, [{"editGenerator", :edit_generator}]))
+    ]
+    |> Enum.reject(&is_nil/1)
+  end
+
+  defp nested_procedural_style_edit_sources(recipe) do
+    recipe
+    |> nested_generation_maps()
+    |> Enum.flat_map(&procedural_style_edit_sources/1)
+  end
+
+  defp procedural_source(nil), do: nil
+  defp procedural_source(plan), do: {:procedural, plan}
+
+  defp single_sources(recipe, keys) do
+    case first_present(recipe, keys) do
+      nil -> []
+      source -> [{:recipe, source}]
+    end
+  end
+
+  defp list_sources(recipe, keys) do
+    case first_present(recipe, keys) do
+      nil -> []
+      sources when is_list(sources) -> Enum.map(sources, &{:recipe, &1})
+      _other -> [{:recipe, :invalid}]
+    end
+  end
+
+  defp set_sources(recipe, keys) do
+    case first_present(recipe, keys) do
+      nil -> []
+      set -> [{:set, set}]
+    end
+  end
+
+  defp nested_generation_maps(recipe) do
+    [
+      map_get(recipe, "procedural", :procedural),
+      map_get(recipe, "promptGenerator", :prompt_generator)
+    ]
+    |> Enum.filter(&is_map/1)
+  end
+
+  defp expand_style_edit_source({:static, edits}, _source_index, context, _parent, opts) do
+    expand_static_style_edits(edits, context, opts)
+  end
+
+  defp expand_style_edit_source({:recipe, recipe}, source_index, context, _parent, opts) do
+    expand_style_edit_recipe(recipe, %{}, source_index, context, opts)
+  end
+
+  defp expand_style_edit_source({:set, set}, source_index, context, _parent, opts) do
+    expand_style_edit_set(set, source_index, context, opts)
+  end
+
+  defp expand_style_edit_source({:procedural, plan}, source_index, context, parent, opts) do
+    expand_procedural_style_edits(plan, source_index, context, parent, opts)
+  end
+
+  defp expand_static_style_edits(edits, context, opts) when is_list(edits) do
+    edits
+    |> Enum.with_index(1)
+    |> Enum.reduce_while({:ok, []}, fn {edit, index}, {:ok, acc} ->
+      values = Map.put(context, "styleIndex", Integer.to_string(index))
+
+      case build_static_style_edit(edit, values, opts) do
+        {:ok, edit} -> {:cont, {:ok, [edit | acc]}}
+        {:error, reason} -> {:halt, {:error, reason}}
+      end
+    end)
+    |> case do
+      {:ok, edits} -> {:ok, Enum.reverse(edits)}
+      error -> error
+    end
+  end
+
+  defp expand_static_style_edits(_edits, _context, _opts), do: {:error, :invalid_style_edits}
+
+  defp build_static_style_edit(edit, values, opts) when is_map(edit) do
+    id = map_get(edit, "id", :id)
+    model = map_get(edit, "model", :model)
+
+    with {:ok, id} <- render_style_edit_id(id, values),
+         {:ok, template} <- normalize_template(edit, opts),
+         :ok <- validate_template_variables(template, [], [], values),
+         {:ok, prompt} <- render_style_edit_prompt(template, values, opts) do
+      {:ok, %{id: id, prompt: prompt, model: model}}
+    else
+      {:error, :missing_prompt_template} -> {:error, :invalid_style_edits}
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  defp build_static_style_edit(_edit, _values, _opts), do: {:error, :invalid_style_edits}
+
+  defp expand_style_edit_set(set, source_index, context, opts) when is_map(set) do
+    defaults =
+      first_present(set, [{"defaults", :defaults}, {"editDefaults", :edit_defaults}]) || %{}
+
+    recipes = map_get(set, "recipes", :recipes)
 
     cond do
-      is_map(procedural) ->
-        map_get(procedural, "styleEdits", :style_edits) || map_get(procedural, "edits", :edits)
+      !is_map(defaults) ->
+        {:error, :invalid_generation_program}
 
-      is_map(generator) ->
-        map_get(generator, "styleEdits", :style_edits) || map_get(generator, "edits", :edits)
+      !is_list(recipes) ->
+        {:error, :invalid_generation_program}
 
       true ->
-        nil
+        recipes
+        |> Enum.with_index(1)
+        |> Enum.reduce_while({:ok, []}, fn {recipe, index}, {:ok, acc} ->
+          with {:ok, edits} <-
+                 expand_style_edit_recipe(
+                   recipe,
+                   defaults,
+                   source_index + index - 1,
+                   context,
+                   opts
+                 ) do
+            {:cont, {:ok, acc ++ edits}}
+          else
+            {:error, reason} -> {:halt, {:error, reason}}
+          end
+        end)
     end
+  end
+
+  defp expand_style_edit_set(_set, _source_index, _context, _opts),
+    do: {:error, :invalid_generation_program}
+
+  defp expand_style_edit_recipe(recipe, defaults, source_index, context, opts)
+       when is_map(recipe) do
+    with {:ok, recipe} <- apply_defaults(recipe, defaults),
+         {:ok, template} <- normalize_template(recipe, opts),
+         {:ok, id_template} <- normalize_style_edit_id_template(recipe, source_index),
+         {:ok, variables} <- normalize_variables(variable_source(recipe)),
+         {:ok, variants} <- normalize_variants(variant_count(recipe)),
+         {:ok, strategy} <- normalize_matrix_strategy(recipe),
+         {:ok, include_rows} <- normalize_matrix_rows(matrix_rows(recipe, "include", :include)),
+         {:ok, exclude_rows} <- normalize_matrix_rows(matrix_rows(recipe, "exclude", :exclude)),
+         :ok <- validate_dimensions(variables, opts),
+         :ok <- validate_matrix_rows(include_rows, exclude_rows, opts),
+         :ok <- validate_template_variables(template, variables, include_rows, context),
+         :ok <- validate_template_variables(id_template, variables, include_rows, context),
+         {:ok, combinations} <- variable_combinations(variables, strategy),
+         combinations <- apply_matrix_rows(combinations, include_rows, exclude_rows),
+         :ok <- validate_expanded_count(combinations, variants, opts) do
+      build_style_edit_jobs(
+        template,
+        id_template,
+        combinations,
+        variants,
+        recipe,
+        source_index,
+        context,
+        opts
+      )
+    else
+      {:error, :missing_prompt_template} -> {:error, :invalid_style_edits}
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  defp expand_style_edit_recipe(_recipe, _defaults, _source_index, _context, _opts),
+    do: {:error, :invalid_generation_program}
+
+  defp build_style_edit_jobs(
+         template,
+         id_template,
+         combinations,
+         variants,
+         recipe,
+         source_index,
+         context,
+         opts
+       ) do
+    model = map_get(recipe, "model", :model)
+
+    combinations
+    |> Enum.flat_map(fn combination ->
+      Enum.map(1..variants, fn variant -> {combination, variant} end)
+    end)
+    |> Enum.with_index(1)
+    |> Enum.reduce_while({:ok, []}, fn {{combination, variant}, index}, {:ok, acc} ->
+      values =
+        context
+        |> Map.merge(combination)
+        |> Map.put("sourceIndex", Integer.to_string(source_index))
+        |> Map.put("styleVariant", Integer.to_string(variant))
+        |> Map.put("styleIndex", Integer.to_string(index))
+
+      with {:ok, id} <- render_style_edit_id(id_template, values),
+           {:ok, prompt} <- render_style_edit_prompt(template, values, opts) do
+        {:cont, {:ok, [%{id: id, prompt: prompt, model: model} | acc]}}
+      else
+        {:error, reason} -> {:halt, {:error, reason}}
+      end
+    end)
+    |> case do
+      {:ok, edits} -> {:ok, Enum.reverse(edits)}
+      error -> error
+    end
+  end
+
+  defp normalize_style_edit_id_template(recipe, source_index) do
+    template =
+      map_get(recipe, "idTemplate", :id_template) ||
+        map_get(recipe, "styleIdTemplate", :style_id_template) ||
+        map_get(recipe, "id", :id) ||
+        map_get(recipe, "styleId", :style_id) ||
+        "style_#{source_index}_{{styleIndex}}"
+
+    if is_binary(template) and String.trim(template) != "" do
+      {:ok, String.trim(template)}
+    else
+      {:error, :invalid_style_edits}
+    end
+  end
+
+  defp expand_procedural_style_edits(plan, source_index, context, parent, opts) do
+    plan = procedural_style_plan(plan)
+    max_prompt_chars = Keyword.get(opts, :max_prompt_chars, @default_max_prompt_chars)
+
+    with {:ok, count} <- normalize_procedural_style_count(plan),
+         {:ok, prompts} <-
+           AvatarBackend.PromptPlanner.generate(%{
+             count: count,
+             recipe: procedural_style_payload(plan, source_index, context, parent),
+             max_prompt_chars: max_prompt_chars
+           }),
+         {:ok, prompts} <- normalize_procedural_prompts(prompts, count, max_prompt_chars) do
+      model = map_get(plan, "model", :model)
+      id_prefix = map_get(plan, "idPrefix", :id_prefix) || "procedural_style"
+
+      {:ok,
+       prompts
+       |> Enum.with_index(1)
+       |> Enum.map(fn {prompt, index} ->
+         %{
+           id: "#{id_prefix}_#{source_index}_#{index}",
+           prompt: prompt,
+           model: model
+         }
+       end)}
+    end
+  end
+
+  defp procedural_style_plan(plan) when is_map(plan), do: plan
+  defp procedural_style_plan(true), do: %{}
+  defp procedural_style_plan(_plan), do: :invalid
+
+  defp normalize_procedural_style_count(plan) when is_map(plan) do
+    source =
+      first_present(plan, [
+        {"count", :count},
+        {"variants", :variants},
+        {"edits", :edits},
+        {"styles", :styles}
+      ])
+
+    normalize_variants(source || 3)
+  end
+
+  defp normalize_procedural_style_count(_plan), do: {:error, :invalid_style_edits}
+
+  defp procedural_style_payload(plan, source_index, context, parent) do
+    plan
+    |> Map.merge(%{
+      "task" =>
+        "Generate unique image edit prompts for one completed base avatar. Preserve identity, face, pose anchors, and composition unless the edit explicitly changes styling.",
+      "sourceIndex" => source_index,
+      "basePrompt" => Map.get(context, "basePrompt"),
+      "baseContext" => context,
+      "parentRecipe" => Map.drop(parent, ["referenceImage", :reference_image])
+    })
+  end
+
+  defp render_style_edit_id(id, values) when is_binary(id) do
+    rendered = render_template(String.trim(id), values)
+
+    cond do
+      Regex.match?(@placeholder, rendered) -> {:error, :unresolved_template_variables}
+      Regex.match?(~r/^[a-zA-Z0-9_.-]{1,80}$/, rendered) -> {:ok, rendered}
+      true -> {:error, :invalid_style_edits}
+    end
+  end
+
+  defp render_style_edit_id(_id, _values), do: {:error, :invalid_style_edits}
+
+  defp render_style_edit_prompt(template, values, opts) do
+    prompt = render_template(template, values)
+    max_prompt_chars = Keyword.get(opts, :max_prompt_chars, @default_max_prompt_chars)
+
+    cond do
+      Regex.match?(@placeholder, prompt) -> {:error, :unresolved_template_variables}
+      byte_size(prompt) > max_prompt_chars -> {:error, :payload_too_large}
+      String.trim(prompt) == "" -> {:error, :invalid_style_edits}
+      true -> {:ok, prompt}
+    end
+  end
+
+  defp validate_style_edit_ids(edits) do
+    ids = Enum.map(edits, & &1.id)
+
+    if length(ids) == length(Enum.uniq(ids)) do
+      {:ok, edits}
+    else
+      {:error, :invalid_style_edits}
+    end
+  end
+
+  defp procedural_context(prompt, index) do
+    %{
+      "basePrompt" => prompt,
+      "prompt" => prompt,
+      "index" => Integer.to_string(index),
+      "variant" => Integer.to_string(index)
+    }
   end
 
   defp render_template(template, values) do

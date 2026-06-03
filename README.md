@@ -239,6 +239,34 @@ To create one base variant per avatar plus edited styling collections, attach `s
 }
 ```
 
+Collections can also expand procedurally. Use `styleEditRecipes` for deterministic edit matrices and `proceduralStyleEdits` when Gemini should invent unique styling instructions for every base avatar:
+
+```json
+{
+  "programmatic": {
+    "generatePrompts": true,
+    "count": 3,
+    "brief": "distinct creator avatars for a neon editorial campaign",
+    "styleEditRecipes": [
+      {
+        "idTemplate": "{{finish}}_{{styleVariant}}",
+        "promptTemplate": "Apply {{finish}} styling while preserving identity, face, pose, and the base composition from {{basePrompt}}",
+        "variables": {
+          "finish": ["chrome glow", "soft monochrome", "retro visor"]
+        },
+        "variants": 1
+      }
+    ],
+    "proceduralStyleEdits": {
+      "count": 2,
+      "brief": "invent precise avatar styling edits with distinct wardrobe, hair, lighting, and accessory direction",
+      "idPrefix": "gemini_style"
+    },
+    "model": "google/gemini-2.5-flash-image"
+  }
+}
+```
+
 ### Frontend
 
 - `src/infrastructure/batchApi.ts` — `createBatch/createProgrammaticBatch/previewProgrammaticBatch/getBatch/cancelBatch`.

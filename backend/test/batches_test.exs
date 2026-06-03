@@ -619,6 +619,92 @@ defmodule AvatarBackend.BatchesTest do
     end)
   end
 
+  test "style edit recipes expand unique collection edits per avatar" do
+    u = uid()
+
+    recipe = %{
+      "promptTemplate" => "{{subject}} avatar {{variant}}",
+      "variables" => %{"subject" => ["founder"]},
+      "styleEditRecipes" => [
+        %{
+          "idTemplate" => "{{finish}}_{{styleVariant}}",
+          "promptTemplate" =>
+            "Apply {{finish}} finish to the generated avatar while preserving identity from {{basePrompt}}",
+          "variables" => %{"finish" => ["neon", "monochrome"]},
+          "variants" => 2
+        }
+      ]
+    }
+
+    assert {:ok, batch} = Batches.create_programmatic_batch(u, recipe)
+    assert batch.total_jobs == 5
+
+    [base] = receive_enqueued(u, 1)
+    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+
+    edits =
+      batch.id
+      |> Batches.list_jobs()
+      |> Enum.filter(&(&1.kind == :edit))
+
+    assert length(edits) == 4
+
+    assert Enum.sort(Enum.map(edits, & &1.style_id)) == [
+             "monochrome_1",
+             "monochrome_2",
+             "neon_1",
+             "neon_2"
+           ]
+
+    assert Enum.all?(edits, &(&1.parent_job_id == base.id))
+    assert Enum.all?(edits, &String.contains?(&1.prompt, "founder avatar 1"))
+    assert Enum.uniq(Enum.map([base | edits], & &1.collection_id)) == [base.collection_id]
+  end
+
+  test "procedural style edits generate automatic edit prompts per avatar" do
+    use_prompt_planner(AvatarBackend.Test.ProceduralPromptPlanner)
+    u = uid()
+
+    recipe = %{
+      "generatePrompts" => true,
+      "count" => 2,
+      "brief" => "creator avatar",
+      "proceduralStyleEdits" => %{
+        "count" => 2,
+        "brief" => "style edit collection",
+        "idPrefix" => "auto_style"
+      }
+    }
+
+    assert {:ok, batch} = Batches.create_programmatic_batch(u, recipe)
+    assert batch.total_jobs == 6
+
+    receive_enqueued(u, 2)
+    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+
+    edits =
+      batch.id
+      |> Batches.list_jobs()
+      |> Enum.filter(&(&1.kind == :edit))
+
+    assert length(edits) == 4
+
+    edits
+    |> Enum.group_by(& &1.parent_job_id)
+    |> Map.values()
+    |> Enum.each(fn collection_edits ->
+      assert Enum.sort(Enum.map(collection_edits, & &1.style_id)) == [
+               "auto_style_1_1",
+               "auto_style_1_2"
+             ]
+
+      assert Enum.all?(
+               collection_edits,
+               &String.contains?(&1.prompt, "style edit collection procedural prompt")
+             )
+    end)
+  end
+
   test "failed base avatars fail waiting style edits" do
     u = uid()
 
