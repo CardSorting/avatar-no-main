@@ -45,6 +45,49 @@ defmodule AvatarBackendWeb.BatchControllerTest do
     assert body["status"] in ["pending", "running"]
   end
 
+  test "replays idempotent batch creation without creating another batch", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+    idempotency_key = "batch-test-#{System.unique_integer([:positive])}"
+    payload = %{"jobs" => [%{"prompt" => "a"}]}
+
+    first_conn =
+      conn
+      |> auth(uid)
+      |> put_req_header("idempotency-key", idempotency_key)
+      |> post("/api/batches", Jason.encode!(payload))
+
+    first = json_response(first_conn, 202)
+
+    second_conn =
+      Phoenix.ConnTest.build_conn()
+      |> auth(uid)
+      |> put_req_header("idempotency-key", idempotency_key)
+      |> post("/api/batches", Jason.encode!(payload))
+
+    second = json_response(second_conn, 202)
+    assert second["id"] == first["id"]
+    assert second["idempotentReplay"] == true
+  end
+
+  test "rejects idempotency key reuse with a different batch payload", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+    idempotency_key = "batch-test-#{System.unique_integer([:positive])}"
+
+    conn
+    |> auth(uid)
+    |> put_req_header("idempotency-key", idempotency_key)
+    |> post("/api/batches", Jason.encode!(%{"jobs" => [%{"prompt" => "a"}]}))
+    |> json_response(202)
+
+    second_conn =
+      Phoenix.ConnTest.build_conn()
+      |> auth(uid)
+      |> put_req_header("idempotency-key", idempotency_key)
+      |> post("/api/batches", Jason.encode!(%{"jobs" => [%{"prompt" => "b"}]}))
+
+    assert json_response(second_conn, 409)["error"] =~ "different batch request"
+  end
+
   test "rejects unauthenticated batch creation", %{conn: conn} do
     conn =
       conn
@@ -178,6 +221,37 @@ defmodule AvatarBackendWeb.BatchControllerTest do
       )
 
     assert json_response(conn, 400)["error"] =~ "variables"
+  end
+
+  test "previews a programmatic generation batch without creating it", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn =
+      conn
+      |> auth(uid)
+      |> post(
+        "/api/batches/preview",
+        Jason.encode!(%{
+          "sampleLimit" => 2,
+          "programmatic" => %{
+            "defaults" => %{"model" => "google/gemini-2.5-flash-image"},
+            "recipes" => [
+              %{
+                "promptTemplate" => "{{style}} avatar {{variant}}",
+                "variables" => [%{"name" => "style", "values" => ["cinematic", "editorial"]}],
+                "variants" => 2
+              }
+            ]
+          }
+        })
+      )
+
+    body = json_response(conn, 200)
+    assert body["totalJobs"] == 4
+    assert length(body["sampleJobs"]) == 2
+    assert hd(body["sampleJobs"])["prompt"] == "cinematic avatar 1"
+    assert hd(body["sampleJobs"])["model"] == "google/gemini-2.5-flash-image"
+    assert hd(body["sampleJobs"])["referenceImage"] == nil
   end
 
   test "shows a batch the user owns and 404s otherwise", %{conn: conn} do

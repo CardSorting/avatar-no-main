@@ -357,6 +357,50 @@ defmodule AvatarBackend.BatchesTest do
     assert Enum.all?(jobs, &(&1.model == "google/gemini-2.5-flash-image"))
   end
 
+  test "creates a programmatic batch from recipe sets with defaults" do
+    u = uid()
+
+    recipe_set = %{
+      "defaults" => %{"model" => "google/gemini-2.5-flash-image"},
+      "recipes" => [
+        %{
+          "promptTemplate" => "{{role}} avatar",
+          "variables" => [%{"name" => "role", "values" => ["founder", "designer"]}]
+        },
+        %{
+          "promptTemplate" => "solo avatar variant {{variant}}",
+          "variants" => 2
+        }
+      ]
+    }
+
+    assert {:ok, %Batch{} = batch} = Batches.create_programmatic_batch(u, recipe_set)
+    assert batch.total_jobs == 4
+
+    assert Batches.list_jobs(batch.id)
+           |> Enum.all?(&(&1.model == "google/gemini-2.5-flash-image"))
+  end
+
+  test "previews a programmatic batch without dispatching jobs" do
+    recipe = %{
+      "promptTemplate" => "{{style}} avatar {{variant}}",
+      "variables" => %{"style" => ["cinematic", "editorial"]},
+      "variants" => 2
+    }
+
+    assert {:ok, preview} = Batches.preview_programmatic_batch(recipe, %{}, 3)
+    assert preview.total_jobs == 4
+    assert length(preview.sample_jobs) == 3
+
+    assert Enum.map(preview.sample_jobs, & &1.prompt) == [
+             "cinematic avatar 1",
+             "cinematic avatar 2",
+             "editorial avatar 1"
+           ]
+
+    refute_receive {:cloud_task_enqueued, _job}, 200
+  end
+
   test "programmatic generation rejects invalid recipes" do
     u = uid()
 
@@ -378,6 +422,21 @@ defmodule AvatarBackend.BatchesTest do
     assert {:error, :unresolved_template_variables} =
              Batches.create_programmatic_batch(u, %{
                "promptTemplate" => "A {{missing}} avatar",
+               "variables" => %{"style" => ["cinematic"]}
+             })
+
+    assert {:error, :invalid_variables} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "A {{style}} avatar",
+               "variables" => [
+                 %{"name" => "style", "values" => ["cinematic"]},
+                 %{"name" => "style", "values" => ["editorial"]}
+               ]
+             })
+
+    assert {:error, :payload_too_large} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "#{String.duplicate("a", 4_000)} {{style}}",
                "variables" => %{"style" => ["cinematic"]}
              })
   end

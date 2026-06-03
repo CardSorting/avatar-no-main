@@ -79,8 +79,31 @@ defmodule AvatarBackend.Batches do
   """
   def create_programmatic_batch(uid, recipe_or_recipes, attrs \\ %{}) when is_binary(uid) do
     with {:ok, job_specs} <-
-           ProgrammaticGeneration.expand(recipe_or_recipes, max_jobs: max_jobs_per_batch()) do
+           ProgrammaticGeneration.expand(recipe_or_recipes,
+             max_jobs: max_jobs_per_batch(),
+             max_prompt_chars: @max_prompt_chars
+           ) do
       create_batch(uid, job_specs, attrs)
+    end
+  end
+
+  @doc """
+  Expands and validates a programmatic generation request without creating a
+  persisted batch or dispatching work. Intended for automation dry-runs.
+  """
+  def preview_programmatic_batch(recipe_or_recipes, attrs \\ %{}, sample_limit \\ 10) do
+    with {:ok, job_specs} <-
+           ProgrammaticGeneration.expand(recipe_or_recipes,
+             max_jobs: max_jobs_per_batch(),
+             max_prompt_chars: @max_prompt_chars
+           ),
+         {:ok, normalized_specs} <- normalize_job_specs(job_specs),
+         :ok <- validate_batch_reference(attrs) do
+      {:ok,
+       %{
+         total_jobs: length(normalized_specs),
+         sample_jobs: Enum.take(normalized_specs, max(sample_limit, 0))
+       }}
     end
   end
 
@@ -325,6 +348,15 @@ defmodule AvatarBackend.Batches do
             {:error, reason} -> {:error, {:reference_image_storage_failed, reason}}
           end
       end
+    end
+  end
+
+  defp validate_batch_reference(attrs) do
+    attrs = attrs_map(attrs)
+    reference_image = Map.get(attrs, "referenceImage") || Map.get(attrs, :reference_image)
+
+    with {:ok, _reference_image} <- normalize_reference_string(reference_image) do
+      :ok
     end
   end
 

@@ -10,6 +10,8 @@ import { getAppCheckHeaderToken } from './appCheck';
 const MAX_BATCH_JOBS = 100;
 const MAX_BATCH_PROMPT_CHARS = 4000;
 const MAX_BATCH_REFERENCE_IMAGE_CHARS = 12_000_000;
+const MAX_PROGRAMMATIC_VARIABLES = 20;
+const MAX_PROGRAMMATIC_VALUES_PER_VARIABLE = 100;
 const DEFAULT_BATCH_API_BASE = 'http://localhost:4000/api';
 
 const AVATAR_BACKEND_URL =
@@ -38,10 +40,34 @@ export interface AvatarJobSpec {
 
 export interface ProgrammaticBatchRecipe {
   promptTemplate: string;
-  variables?: Record<string, string | number | boolean | Array<string | number | boolean>>;
+  variables?: ProgrammaticVariables;
   variants?: number;
   model?: string;
   referenceImage?: string;
+}
+
+export type ProgrammaticVariableValue = string | number | boolean;
+export type ProgrammaticVariables =
+  | Record<string, ProgrammaticVariableValue | ProgrammaticVariableValue[]>
+  | Array<{ name: string; values: ProgrammaticVariableValue | ProgrammaticVariableValue[] }>;
+
+export interface ProgrammaticBatchRecipeSet {
+  defaults?: Pick<ProgrammaticBatchRecipe, 'model' | 'referenceImage'>;
+  recipes: ProgrammaticBatchRecipe[];
+}
+
+export type ProgrammaticBatchInput =
+  | ProgrammaticBatchRecipe
+  | ProgrammaticBatchRecipe[]
+  | ProgrammaticBatchRecipeSet;
+
+export interface ProgrammaticBatchPreview {
+  totalJobs: number;
+  sampleJobs: Array<{
+    prompt: string;
+    model?: string;
+    referenceImage: null;
+  }>;
 }
 
 export interface BatchState {
@@ -107,19 +133,44 @@ function assertBatchWithinMemoryBudget(jobs: AvatarJobSpec[], options: { referen
 }
 
 function expandedProgrammaticJobCount(recipe: ProgrammaticBatchRecipe): number {
-  const variables = recipe.variables ?? {};
-  const combinations = Object.values(variables).reduce<number>((total, value) => {
-    return total * (Array.isArray(value) ? value.length : 1);
+  const variables = variableEntries(recipe.variables);
+  const combinations = variables.reduce<number>((total, variable) => {
+    return total * variable.values.length;
   }, 1);
 
   return combinations * (recipe.variants ?? 1);
 }
 
+function programmaticRecipes(input: ProgrammaticBatchInput): ProgrammaticBatchRecipe[] {
+  if (Array.isArray(input)) {
+    return input;
+  }
+  if ('recipes' in input) {
+    return input.recipes.map((recipe) => ({ ...(input.defaults ?? {}), ...recipe }));
+  }
+  return [input];
+}
+
+function variableEntries(variables: ProgrammaticVariables | undefined): Array<{ name: string; values: ProgrammaticVariableValue[] }> {
+  if (!variables) {
+    return [];
+  }
+
+  const entries = Array.isArray(variables)
+    ? variables
+    : Object.entries(variables).map(([name, values]) => ({ name, values }));
+
+  return entries.map(({ name, values }) => ({
+    name,
+    values: Array.isArray(values) ? values : [values],
+  }));
+}
+
 function assertProgrammaticWithinMemoryBudget(
-  recipeOrRecipes: ProgrammaticBatchRecipe | ProgrammaticBatchRecipe[],
+  input: ProgrammaticBatchInput,
   options: { referenceImage?: string }
 ): void {
-  const recipes = Array.isArray(recipeOrRecipes) ? recipeOrRecipes : [recipeOrRecipes];
+  const recipes = programmaticRecipes(input);
   const totalJobs = recipes.reduce((total, recipe) => total + expandedProgrammaticJobCount(recipe), 0);
 
   if (totalJobs === 0) {
@@ -131,6 +182,8 @@ function assertProgrammaticWithinMemoryBudget(
   }
 
   for (const recipe of recipes) {
+    const variables = variableEntries(recipe.variables);
+
     if (!recipe.promptTemplate?.trim()) {
       throw new Error('Programmatic generation must include a prompt template.');
     }
@@ -139,6 +192,25 @@ function assertProgrammaticWithinMemoryBudget(
     }
     if (recipe.variants !== undefined && (!Number.isInteger(recipe.variants) || recipe.variants < 1)) {
       throw new Error('Programmatic generation variants must be a positive integer.');
+    }
+    if (variables.length > MAX_PROGRAMMATIC_VARIABLES) {
+      throw new Error('Programmatic generation has too many variables.');
+    }
+    for (const variable of variables) {
+      if (!/^[a-zA-Z0-9_.-]{1,64}$/.test(variable.name)) {
+        throw new Error('Programmatic generation variable names may only contain letters, numbers, dot, underscore, and dash.');
+      }
+      if (variable.values.length === 0 || variable.values.length > MAX_PROGRAMMATIC_VALUES_PER_VARIABLE) {
+        throw new Error('Programmatic generation has too many values for a variable.');
+      }
+      for (const value of variable.values) {
+        if (String(value).trim().length === 0) {
+          throw new Error('Programmatic generation variables must not be blank.');
+        }
+        if (String(value).length > MAX_BATCH_PROMPT_CHARS) {
+          throw new Error(`Programmatic generation variable values must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
+        }
+      }
     }
     if (recipe.referenceImage && recipe.referenceImage.length > MAX_BATCH_REFERENCE_IMAGE_CHARS) {
       throw new Error('Reference image is too large for queued processing.');
@@ -151,12 +223,27 @@ function assertProgrammaticWithinMemoryBudget(
 }
 
 /** Creates a batch of avatar jobs. Returns the initial batch state (202 Accepted). */
+export interface BatchCreateOptions {
+  referenceImage?: string;
+  idempotencyKey?: string;
+}
+
+export interface ProgrammaticBatchCreateOptions extends BatchCreateOptions {}
+
+export interface ProgrammaticBatchPreviewOptions {
+  referenceImage?: string;
+  sampleLimit?: number;
+}
+
 export async function createBatch(
   jobs: AvatarJobSpec[],
-  options: { referenceImage?: string } = {}
+  options: BatchCreateOptions = {}
 ): Promise<BatchState> {
   assertBatchWithinMemoryBudget(jobs, options);
-  const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', ...(await authHeaders()) };
+  if (options.idempotencyKey?.trim()) {
+    headers['Idempotency-Key'] = options.idempotencyKey.trim();
+  }
   const body = JSON.stringify({
     jobs,
     ...(options.referenceImage ? { referenceImage: options.referenceImage } : {}),
@@ -178,17 +265,47 @@ export async function createBatch(
 
 /** Creates a batch by expanding prompt templates and variable matrices on the backend. */
 export async function createProgrammaticBatch(
-  recipeOrRecipes: ProgrammaticBatchRecipe | ProgrammaticBatchRecipe[],
-  options: { referenceImage?: string } = {}
+  input: ProgrammaticBatchInput,
+  options: ProgrammaticBatchCreateOptions = {}
 ): Promise<BatchState> {
-  assertProgrammaticWithinMemoryBudget(recipeOrRecipes, options);
-  const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
+  assertProgrammaticWithinMemoryBudget(input, options);
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', ...(await authHeaders()) };
+  if (options.idempotencyKey?.trim()) {
+    headers['Idempotency-Key'] = options.idempotencyKey.trim();
+  }
   const body = JSON.stringify({
-    programmatic: recipeOrRecipes,
+    programmatic: input,
     ...(options.referenceImage ? { referenceImage: options.referenceImage } : {}),
   });
 
   const response = await fetch(`${apiBase()}/batches`, {
+    method: 'POST',
+    credentials: 'omit',
+    headers,
+    body,
+  });
+
+  if (!response.ok) {
+    throw new Error(await parseError(response));
+  }
+
+  return response.json();
+}
+
+/** Expands and validates a programmatic batch without creating or dispatching jobs. */
+export async function previewProgrammaticBatch(
+  input: ProgrammaticBatchInput,
+  options: ProgrammaticBatchPreviewOptions = {}
+): Promise<ProgrammaticBatchPreview> {
+  assertProgrammaticWithinMemoryBudget(input, options);
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', ...(await authHeaders()) };
+  const body = JSON.stringify({
+    programmatic: input,
+    ...(options.referenceImage ? { referenceImage: options.referenceImage } : {}),
+    ...(options.sampleLimit !== undefined ? { sampleLimit: options.sampleLimit } : {}),
+  });
+
+  const response = await fetch(`${apiBase()}/batches/preview`, {
     method: 'POST',
     credentials: 'omit',
     headers,

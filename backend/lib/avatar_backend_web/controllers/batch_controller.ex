@@ -4,7 +4,9 @@ defmodule AvatarBackendWeb.BatchController do
   are handled by plugs; this controller only shapes input/output.
   """
   use Phoenix.Controller, formats: [:json]
+  import Plug.Conn
 
+  alias AvatarBackend.Idempotency
   alias AvatarBackend.Batches
   alias AvatarBackend.Batches.{AvatarJob, Batch}
 
@@ -12,62 +14,49 @@ defmodule AvatarBackendWeb.BatchController do
   def create(conn, params) do
     uid = conn.assigns.firebase_uid
 
+    idempotency_key = idempotency_key(conn)
+    fingerprint = request_fingerprint(params)
+
+    case begin_idempotent_batch(uid, idempotency_key, fingerprint) do
+      {:ok, :new} ->
+        complete_create(conn, uid, params, idempotency_key)
+
+      {:ok, {:cached, response}} ->
+        conn |> put_status(:accepted) |> json(Map.put(response, "idempotentReplay", true))
+
+      {:error, :in_flight} ->
+        error(conn, 409, "Duplicate batch request")
+
+      {:error, :key_reused_with_different_request} ->
+        error(conn, 409, "Idempotency-Key was already used with a different batch request")
+    end
+  end
+
+  defp complete_create(conn, uid, params, idempotency_key) do
     case create_batch(uid, params) do
       {:ok, %Batch{} = batch} ->
-        conn |> put_status(:accepted) |> json(Batch.to_map(batch))
+        response = Batch.to_map(batch)
+        complete_idempotent_batch(uid, idempotency_key, response)
+        conn |> put_status(:accepted) |> json(response)
 
-      {:error, :empty_batch} ->
-        error(conn, 400, "A batch must contain at least one job")
+      {:error, reason} ->
+        release_idempotent_batch(uid, idempotency_key)
+        render_batch_error(conn, reason, "Could not create batch")
+    end
+  end
 
-      {:error, :too_many_jobs} ->
-        error(conn, 400, "Batch exceeds the maximum of #{Batches.max_jobs_per_batch()} jobs")
+  @doc "POST /api/batches/preview — expand and validate a programmatic batch without scheduling."
+  def preview(conn, params) do
+    case Batches.preview_programmatic_batch(
+           preview_spec(params),
+           batch_attrs(params),
+           sample_limit(params)
+         ) do
+      {:ok, preview} ->
+        json(conn, preview_payload(preview))
 
-      {:error, :missing_prompt} ->
-        error(conn, 400, "Every batch job must include a prompt")
-
-      {:error, :invalid_model} ->
-        error(conn, 400, "Unsupported model")
-
-      {:error, :invalid_job} ->
-        error(conn, 400, "Batch jobs must be objects with a prompt")
-
-      {:error, :invalid_generation_program} ->
-        error(conn, 400, "Programmatic generation must be an object or list of objects")
-
-      {:error, :missing_prompt_template} ->
-        error(conn, 400, "Programmatic generation must include a promptTemplate")
-
-      {:error, :invalid_variables} ->
-        error(
-          conn,
-          400,
-          "Programmatic generation variables must be strings, numbers, booleans, or non-empty lists of those values"
-        )
-
-      {:error, :invalid_variant_count} ->
-        error(conn, 400, "Programmatic generation variants must be a positive integer")
-
-      {:error, :unresolved_template_variables} ->
-        error(
-          conn,
-          400,
-          "Programmatic generation promptTemplate contains variables that were not provided"
-        )
-
-      {:error, :invalid_reference_image} ->
-        error(conn, 400, "Reference image must be a string")
-
-      {:error, :payload_too_large} ->
-        error(conn, 413, "Batch prompt is too large")
-
-      {:error, :reference_image_too_large} ->
-        error(conn, 413, "Reference image is too large for queued processing")
-
-      {:error, {:reference_image_storage_failed, _reason}} ->
-        error(conn, 502, "Reference image storage failed")
-
-      {:error, _reason} ->
-        error(conn, 500, "Could not create batch")
+      {:error, reason} ->
+        render_batch_error(conn, reason, "Could not preview batch")
     end
   end
 
@@ -123,6 +112,34 @@ defmodule AvatarBackendWeb.BatchController do
       Map.get(params, "generations")
   end
 
+  defp preview_spec(params), do: programmatic_spec(params) || params
+
+  defp sample_limit(%{"sampleLimit" => value}) when is_integer(value), do: min(max(value, 0), 25)
+
+  defp sample_limit(%{"sampleLimit" => value}) when is_binary(value) do
+    case Integer.parse(String.trim(value)) do
+      {parsed, ""} -> min(max(parsed, 0), 25)
+      _ -> 10
+    end
+  end
+
+  defp sample_limit(_params), do: 10
+
+  defp preview_payload(%{total_jobs: total_jobs, sample_jobs: sample_jobs}) do
+    %{
+      "totalJobs" => total_jobs,
+      "sampleJobs" => Enum.map(sample_jobs, &preview_job_payload/1)
+    }
+  end
+
+  defp preview_job_payload(spec) do
+    %{
+      "prompt" => spec.prompt,
+      "model" => spec.model,
+      "referenceImage" => nil
+    }
+  end
+
   defp batch_attrs(%{"referenceImage" => reference_image}) when is_binary(reference_image) do
     %{reference_image: reference_image}
   end
@@ -132,4 +149,104 @@ defmodule AvatarBackendWeb.BatchController do
   defp error(conn, status, message) do
     conn |> put_status(status) |> json(%{"error" => message})
   end
+
+  defp render_batch_error(conn, :empty_batch, _fallback),
+    do: error(conn, 400, "A batch must contain at least one job")
+
+  defp render_batch_error(conn, :too_many_jobs, _fallback),
+    do: error(conn, 400, "Batch exceeds the maximum of #{Batches.max_jobs_per_batch()} jobs")
+
+  defp render_batch_error(conn, :missing_prompt, _fallback),
+    do: error(conn, 400, "Every batch job must include a prompt")
+
+  defp render_batch_error(conn, :invalid_model, _fallback),
+    do: error(conn, 400, "Unsupported model")
+
+  defp render_batch_error(conn, :invalid_job, _fallback),
+    do: error(conn, 400, "Batch jobs must be objects with a prompt")
+
+  defp render_batch_error(conn, :invalid_generation_program, _fallback),
+    do: error(conn, 400, "Programmatic generation must be an object or list of objects")
+
+  defp render_batch_error(conn, :missing_prompt_template, _fallback),
+    do: error(conn, 400, "Programmatic generation must include a promptTemplate")
+
+  defp render_batch_error(conn, :invalid_variables, _fallback) do
+    error(
+      conn,
+      400,
+      "Programmatic generation variables must be strings, numbers, booleans, or non-empty lists of those values"
+    )
+  end
+
+  defp render_batch_error(conn, :invalid_variant_count, _fallback),
+    do: error(conn, 400, "Programmatic generation variants must be a positive integer")
+
+  defp render_batch_error(conn, :too_many_variables, _fallback),
+    do: error(conn, 400, "Programmatic generation has too many variables")
+
+  defp render_batch_error(conn, :too_many_variable_values, _fallback),
+    do: error(conn, 400, "Programmatic generation has too many values for a variable")
+
+  defp render_batch_error(conn, :unresolved_template_variables, _fallback) do
+    error(
+      conn,
+      400,
+      "Programmatic generation promptTemplate contains variables that were not provided"
+    )
+  end
+
+  defp render_batch_error(conn, :invalid_reference_image, _fallback),
+    do: error(conn, 400, "Reference image must be a string")
+
+  defp render_batch_error(conn, :payload_too_large, _fallback),
+    do: error(conn, 413, "Batch prompt is too large")
+
+  defp render_batch_error(conn, :reference_image_too_large, _fallback),
+    do: error(conn, 413, "Reference image is too large for queued processing")
+
+  defp render_batch_error(conn, {:reference_image_storage_failed, _reason}, _fallback),
+    do: error(conn, 502, "Reference image storage failed")
+
+  defp render_batch_error(conn, _reason, fallback), do: error(conn, 500, fallback)
+
+  defp idempotency_key(conn) do
+    conn
+    |> get_req_header("idempotency-key")
+    |> List.first()
+    |> normalize_idempotency_key()
+  end
+
+  defp normalize_idempotency_key(key) when is_binary(key) do
+    case String.trim(key) do
+      "" -> nil
+      trimmed -> "batch:" <> String.slice(trimmed, 0, 192)
+    end
+  end
+
+  defp normalize_idempotency_key(_key), do: nil
+
+  defp begin_idempotent_batch(_uid, nil, _fingerprint), do: {:ok, :new}
+  defp begin_idempotent_batch(uid, key, fingerprint), do: Idempotency.begin(uid, key, fingerprint)
+
+  defp complete_idempotent_batch(_uid, nil, _response), do: :ok
+  defp complete_idempotent_batch(uid, key, response), do: Idempotency.complete(uid, key, response)
+
+  defp release_idempotent_batch(_uid, nil), do: :ok
+  defp release_idempotent_batch(uid, key), do: Idempotency.release(uid, key)
+
+  defp request_fingerprint(params) do
+    :sha256
+    |> :crypto.hash(:erlang.term_to_binary(canonicalize(params)))
+    |> Base.encode16(case: :lower)
+  end
+
+  defp canonicalize(map) when is_map(map) do
+    map
+    |> Enum.map(fn {key, value} -> {to_string(key), canonicalize(value)} end)
+    |> Enum.sort_by(fn {key, _value} -> key end)
+  end
+
+  defp canonicalize(list) when is_list(list), do: Enum.map(list, &canonicalize/1)
+  defp canonicalize(value), do: value
 end

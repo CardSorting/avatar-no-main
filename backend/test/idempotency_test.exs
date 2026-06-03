@@ -20,4 +20,11 @@ defmodule AvatarBackend.IdempotencyTest do
     assert :ok = AvatarBackend.Idempotency.complete("user-a", "req-3", response)
     assert {:ok, {:cached, ^response}} = AvatarBackend.Idempotency.begin("user-a", "req-3")
   end
+
+  test "fingerprints prevent reusing a key with a different request" do
+    assert {:ok, :new} = AvatarBackend.Idempotency.begin("user-a", "req-4", "fingerprint-a")
+
+    assert {:error, :key_reused_with_different_request} =
+             AvatarBackend.Idempotency.begin("user-a", "req-4", "fingerprint-b")
+  end
 end

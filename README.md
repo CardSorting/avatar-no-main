@@ -173,27 +173,35 @@ Broadcast on both `batch:{batch_id}` and `user:{uid}`:
 - `GET /api/batches/:id` / `DELETE /api/batches/:id` → read / cancel (Firebase-authed, ownership-checked).
 - `POST /api/internal/jobs/:id/{started,completed,failed}` → worker callbacks, authenticated by a shared secret (`WORKER_CALLBACK_SECRET`) via the `WorkerAuth` plug — **not** a user-auth system; workers only report status.
 
-`POST /api/batches` accepts explicit jobs (`jobs` or `prompts`) and programmatic recipes under `programmatic`, `automation`, `generation`, or `generations`:
+`POST /api/batches` accepts explicit jobs (`jobs` or `prompts`) and programmatic recipes under `programmatic`, `automation`, `generation`, or `generations`. `POST /api/batches/preview` accepts the same programmatic payload and returns generated samples without creating a batch or dispatching work.
 
 ```json
 {
   "programmatic": {
-    "promptTemplate": "A {{style}} avatar of {{subject}} variant {{variant}}",
-    "variables": {
-      "style": ["cinematic", "editorial"],
-      "subject": ["founder", "designer"]
+    "defaults": {
+      "model": "google/gemini-2.5-flash-image"
     },
-    "variants": 2,
-    "model": "google/gemini-2.5-flash-image"
+    "recipes": [
+      {
+        "promptTemplate": "A {{style}} avatar of {{subject}} variant {{variant}}",
+        "variables": {
+          "style": ["cinematic", "editorial"],
+          "subject": ["founder", "designer"]
+        },
+        "variants": 2
+      }
+    ]
   }
 }
 ```
 
-The backend expands variable matrices into concrete `AvatarJob`s, then uses the same durable batch queue, concurrency limits, realtime progress, and cancellation flow. `{{variant}}` and `{{index}}` are generated placeholders.
+The backend expands variable matrices into concrete `AvatarJob`s, then uses the same durable batch queue, concurrency limits, realtime progress, and cancellation flow. `{{variant}}` and `{{index}}` are generated placeholders. Variable matrices can be passed as objects for compact payloads or ordered `{ "name": "...", "values": [...] }` arrays for deterministic automation scripts.
+
+Automation clients should send an `Idempotency-Key` header on `POST /api/batches`. Retries with the same key and same payload return the original batch response with `idempotentReplay: true`; reusing a key with a different payload returns `409`.
 
 ### Frontend
 
-- `src/infrastructure/batchApi.ts` — `createBatch/createProgrammaticBatch/getBatch/cancelBatch`.
+- `src/infrastructure/batchApi.ts` — `createBatch/createProgrammaticBatch/previewProgrammaticBatch/getBatch/cancelBatch`.
 - `src/ui/hooks/useBatchProgress.ts` — backfills via REST, then mirrors realtime `batch:{id}` events.
 - `components/realtime/BatchProgress.tsx` — progress bar, completed/failed counts, live image grid, cancel button.
 

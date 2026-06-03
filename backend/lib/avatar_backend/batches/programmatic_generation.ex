@@ -20,6 +20,9 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   """
 
   @max_variable_name_chars 64
+  @default_max_prompt_chars 4_000
+  @default_max_variables 20
+  @default_max_values_per_variable 100
   @placeholder ~r/\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/
 
   @type recipe :: map()
@@ -33,36 +36,73 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   def expand(recipe_or_recipes, opts \\ [])
 
   def expand(recipes, opts) when is_list(recipes) do
-    Enum.reduce_while(recipes, {:ok, []}, fn recipe, {:ok, acc} ->
-      case expand_one(recipe, opts) do
-        {:ok, jobs} -> {:cont, {:ok, acc ++ jobs}}
-        {:error, reason} -> {:halt, {:error, reason}}
-      end
-    end)
-    |> limit_total(opts)
+    expand_recipes(recipes, %{}, opts)
   end
 
-  def expand(recipe, opts) when is_map(recipe) do
-    with {:ok, jobs} <- expand_one(recipe, opts) do
-      limit_total({:ok, jobs}, opts)
+  def expand(recipe_set, opts) when is_map(recipe_set) do
+    case map_get(recipe_set, "recipes", :recipes) do
+      nil ->
+        with {:ok, jobs} <- expand_one(recipe_set, opts) do
+          limit_total({:ok, jobs}, opts)
+        end
+
+      recipes when is_list(recipes) ->
+        with {:ok, defaults} <- normalize_defaults(recipe_set) do
+          expand_recipes(recipes, defaults, opts)
+        end
+
+      _other ->
+        {:error, :invalid_generation_program}
     end
   end
 
   def expand(_recipe, _opts), do: {:error, :invalid_generation_program}
 
+  defp expand_recipes(recipes, defaults, opts) do
+    recipes
+    |> Enum.reduce_while({:ok, []}, fn recipe, {:ok, acc} ->
+      recipe = apply_defaults(recipe, defaults)
+
+      case expand_one(recipe, opts) do
+        {:ok, jobs} -> {:cont, {:ok, [jobs | acc]}}
+        {:error, reason} -> {:halt, {:error, reason}}
+      end
+    end)
+    |> flatten_jobs()
+    |> limit_total(opts)
+  end
+
+  defp flatten_jobs({:ok, chunks}), do: {:ok, chunks |> Enum.reverse() |> List.flatten()}
+  defp flatten_jobs(error), do: error
+
+  defp normalize_defaults(recipe_set) do
+    defaults =
+      first_present(recipe_set, [{"defaults", :defaults}, {"jobDefaults", :job_defaults}])
+
+    cond do
+      is_nil(defaults) -> {:ok, %{}}
+      is_map(defaults) -> {:ok, defaults}
+      true -> {:error, :invalid_generation_program}
+    end
+  end
+
+  defp apply_defaults(recipe, defaults) when is_map(recipe), do: Map.merge(defaults, recipe)
+  defp apply_defaults(recipe, _defaults), do: recipe
+
   defp expand_one(recipe, opts) when is_map(recipe) do
-    with {:ok, template} <- normalize_template(recipe),
+    with {:ok, template} <- normalize_template(recipe, opts),
          {:ok, variables} <- normalize_variables(map_get(recipe, "variables", :variables)),
          {:ok, variants} <- normalize_variants(map_get(recipe, "variants", :variants)),
+         :ok <- validate_dimensions(variables, opts),
          :ok <- validate_template_variables(template, variables),
          :ok <- validate_expanded_count(variables, variants, opts) do
-      {:ok, build_jobs(template, variables, variants, recipe)}
+      build_jobs(template, variables, variants, recipe, opts)
     end
   end
 
   defp expand_one(_recipe, _opts), do: {:error, :invalid_generation_program}
 
-  defp normalize_template(recipe) do
+  defp normalize_template(recipe, opts) do
     template =
       map_get(recipe, "promptTemplate", :prompt_template) ||
         map_get(recipe, "template", :template) ||
@@ -71,11 +111,12 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     case template do
       value when is_binary(value) ->
         trimmed = String.trim(value)
+        max_prompt_chars = Keyword.get(opts, :max_prompt_chars, @default_max_prompt_chars)
 
-        if trimmed == "" do
-          {:error, :missing_prompt_template}
-        else
-          {:ok, trimmed}
+        cond do
+          trimmed == "" -> {:error, :missing_prompt_template}
+          byte_size(trimmed) > max_prompt_chars -> {:error, :payload_too_large}
+          true -> {:ok, trimmed}
         end
 
       _ ->
@@ -96,12 +137,42 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
       end
     end)
     |> case do
+      {:ok, pairs} -> {:ok, Enum.sort_by(pairs, fn {name, _values} -> name end)}
+      error -> error
+    end
+  end
+
+  defp normalize_variables(variables) when is_list(variables) do
+    variables
+    |> Enum.reduce_while({:ok, []}, fn variable, {:ok, acc} ->
+      with {:ok, name, raw_values} <- variable_entry(variable),
+           {:ok, name} <- normalize_variable_name(name),
+           {:ok, values} <- normalize_variable_values(raw_values) do
+        {:cont, {:ok, [{name, values} | acc]}}
+      else
+        {:error, reason} -> {:halt, {:error, reason}}
+      end
+    end)
+    |> case do
       {:ok, pairs} -> {:ok, Enum.reverse(pairs)}
       error -> error
     end
   end
 
   defp normalize_variables(_variables), do: {:error, :invalid_variables}
+
+  defp variable_entry(variable) when is_map(variable) do
+    name = map_get(variable, "name", :name)
+    values = map_get(variable, "values", :values)
+
+    if is_nil(name) or is_nil(values) do
+      {:error, :invalid_variables}
+    else
+      {:ok, name, values}
+    end
+  end
+
+  defp variable_entry(_variable), do: {:error, :invalid_variables}
 
   defp normalize_variable_name(name) when is_binary(name) do
     trimmed = String.trim(name)
@@ -170,6 +241,32 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
   defp normalize_variants(_value), do: {:error, :invalid_variant_count}
 
+  defp validate_dimensions(variables, opts) do
+    max_variables = Keyword.get(opts, :max_variables, @default_max_variables)
+    max_values = Keyword.get(opts, :max_values_per_variable, @default_max_values_per_variable)
+    max_prompt_chars = Keyword.get(opts, :max_prompt_chars, @default_max_prompt_chars)
+    names = Enum.map(variables, fn {name, _values} -> name end)
+
+    cond do
+      length(variables) > max_variables ->
+        {:error, :too_many_variables}
+
+      length(names) != length(Enum.uniq(names)) ->
+        {:error, :invalid_variables}
+
+      Enum.any?(variables, fn {_name, values} -> length(values) > max_values end) ->
+        {:error, :too_many_variable_values}
+
+      Enum.any?(variables, fn {_name, values} ->
+        Enum.any?(values, &(byte_size(&1) > max_prompt_chars))
+      end) ->
+        {:error, :payload_too_large}
+
+      true ->
+        :ok
+    end
+  end
+
   defp validate_expanded_count(variables, variants, opts) do
     count = max(1, combination_count(variables)) * variants
     max_jobs = Keyword.get(opts, :max_jobs, 100)
@@ -212,10 +309,11 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
   defp limit_total(error, _opts), do: error
 
-  defp build_jobs(template, variables, variants, recipe) do
+  defp build_jobs(template, variables, variants, recipe, opts) do
     combinations = variable_combinations(variables)
     model = map_get(recipe, "model", :model)
     reference_image = map_get(recipe, "referenceImage", :reference_image)
+    max_prompt_chars = Keyword.get(opts, :max_prompt_chars, @default_max_prompt_chars)
 
     combinations
     |> Enum.flat_map(fn combination ->
@@ -224,18 +322,39 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
       end)
     end)
     |> Enum.with_index(1)
-    |> Enum.map(fn {{combination, variant}, index} ->
-      generated =
-        combination
-        |> Map.put("variant", Integer.to_string(variant))
-        |> Map.put("index", Integer.to_string(index))
-
-      %{
-        prompt: render_template(template, generated),
-        model: model,
-        reference_image: reference_image
-      }
+    |> Enum.reduce_while({:ok, []}, fn {{combination, variant}, index}, {:ok, acc} ->
+      case build_job(
+             template,
+             combination,
+             variant,
+             index,
+             model,
+             reference_image,
+             max_prompt_chars
+           ) do
+        {:ok, job} -> {:cont, {:ok, [job | acc]}}
+        {:error, reason} -> {:halt, {:error, reason}}
+      end
     end)
+    |> case do
+      {:ok, jobs} -> {:ok, Enum.reverse(jobs)}
+      error -> error
+    end
+  end
+
+  defp build_job(template, combination, variant, index, model, reference_image, max_prompt_chars) do
+    generated =
+      combination
+      |> Map.put("variant", Integer.to_string(variant))
+      |> Map.put("index", Integer.to_string(index))
+
+    prompt = render_template(template, generated)
+
+    if byte_size(prompt) > max_prompt_chars do
+      {:error, :payload_too_large}
+    else
+      {:ok, %{prompt: prompt, model: model, reference_image: reference_image}}
+    end
   end
 
   defp variable_combinations([]), do: [%{}]
@@ -260,6 +379,24 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   end
 
   defp map_get(map, string_key, atom_key) do
-    Map.get(map, string_key) || Map.get(map, atom_key)
+    case Map.fetch(map, string_key) do
+      {:ok, value} -> value
+      :error -> Map.get(map, atom_key)
+    end
+  end
+
+  defp first_present(map, keys) do
+    Enum.reduce_while(keys, nil, fn {string_key, atom_key}, _acc ->
+      case Map.fetch(map, string_key) do
+        {:ok, value} ->
+          {:halt, value}
+
+        :error ->
+          case Map.fetch(map, atom_key) do
+            {:ok, value} -> {:halt, value}
+            :error -> {:cont, nil}
+          end
+      end
+    end)
   end
 end

@@ -29,6 +29,7 @@ defmodule AvatarBackendWeb.Router do
 
     post "/avatar", AvatarController, :create
     post "/billing/checkout", BillingController, :checkout
+    post "/batches/preview", BatchController, :preview
     post "/batches", BatchController, :create
   end
 

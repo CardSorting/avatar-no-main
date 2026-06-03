@@ -20,10 +20,23 @@ defmodule AvatarBackend.Idempotency do
   - `{:error, :in_flight}` when the same key is still processing
   """
   def begin(uid, key) when is_binary(uid) and is_binary(key) do
-    GenServer.call(__MODULE__, {:begin, uid, key})
+    begin(uid, key, nil)
   end
 
   def begin(_uid, _key), do: {:ok, :new}
+
+  @doc """
+  Starts or resumes an idempotent request, binding the key to a request
+  fingerprint when one is supplied.
+
+  Reusing a key with a different fingerprint returns
+  `{:error, :key_reused_with_different_request}`.
+  """
+  def begin(uid, key, fingerprint) when is_binary(uid) and is_binary(key) do
+    GenServer.call(__MODULE__, {:begin, uid, key, fingerprint})
+  end
+
+  def begin(_uid, _key, _fingerprint), do: {:ok, :new}
 
   @doc """
   Stores a successful response for later replays.
@@ -47,12 +60,19 @@ defmodule AvatarBackend.Idempotency do
   def init(state), do: {:ok, state}
 
   @impl true
-  def handle_call({:begin, uid, key}, _from, state) do
+  def handle_call({:begin, uid, key}, from, state) do
+    handle_call({:begin, uid, key, nil}, from, state)
+  end
+
+  def handle_call({:begin, uid, key, fingerprint}, _from, state) do
     now = System.monotonic_time(:millisecond)
     cleaned = prune(state, now)
     composite = composite_key(uid, key)
 
     case Map.get(cleaned, composite) do
+      %{fingerprint: existing} when existing != fingerprint ->
+        {:reply, {:error, :key_reused_with_different_request}, cleaned}
+
       %{status: :completed, response: response} ->
         {:reply, {:ok, {:cached, response}}, cleaned}
 
@@ -60,7 +80,7 @@ defmodule AvatarBackend.Idempotency do
         {:reply, {:error, :in_flight}, cleaned}
 
       _ ->
-        entry = %{status: :in_flight, expires_at: now + @ttl_ms}
+        entry = %{status: :in_flight, fingerprint: fingerprint, expires_at: now + @ttl_ms}
         {:reply, {:ok, :new}, Map.put(cleaned, composite, entry)}
     end
   end
@@ -71,11 +91,19 @@ defmodule AvatarBackend.Idempotency do
     cleaned = prune(state, now)
     composite = composite_key(uid, key)
 
-    entry = %{
-      status: :completed,
-      response: response,
-      expires_at: now + @ttl_ms
-    }
+    entry =
+      case Map.get(cleaned, composite) do
+        %{fingerprint: fingerprint} ->
+          %{
+            status: :completed,
+            response: response,
+            fingerprint: fingerprint,
+            expires_at: now + @ttl_ms
+          }
+
+        _ ->
+          %{status: :completed, response: response, fingerprint: nil, expires_at: now + @ttl_ms}
+      end
 
     {:reply, :ok, Map.put(cleaned, composite, entry)}
   end
