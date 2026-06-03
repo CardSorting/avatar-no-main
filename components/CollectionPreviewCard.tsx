@@ -1,11 +1,12 @@
 import React, { useMemo } from 'react';
-import { ArrowRight, FolderOpen, Layers } from 'lucide-react';
+import { ArrowRight, Compass, FolderOpen, Layers } from 'lucide-react';
 import { ManagedImage } from './ManagedImage';
 import type { CollectionPreview } from '../src/ui/collectionPreviews';
 
 interface CollectionPreviewCardProps {
   preview: CollectionPreview;
   onOpen: (collectionId: string) => void;
+  isOnDiscover?: boolean;
 }
 
 const formatRelativeTime = (timestamp: number | null): string => {
@@ -73,6 +74,7 @@ const PreviewMosaic: React.FC<{ preview: CollectionPreview }> = ({ preview }) =>
 export const CollectionPreviewCard: React.FC<CollectionPreviewCardProps> = ({
   preview,
   onOpen,
+  isOnDiscover = false,
 }) => {
   const isEmpty = preview.avatars.length === 0;
   const isMultiVariant = preview.isMultiVariant && preview.variantCount > 1;
@@ -93,9 +95,17 @@ export const CollectionPreviewCard: React.FC<CollectionPreviewCardProps> = ({
         <PreviewMosaic preview={preview} />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent pointer-events-none" />
         {isMultiVariant && (
-          <div className="absolute top-3 right-3 z-10 flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-wider text-slate-200 bg-slate-950/85 border border-slate-700 px-2 py-1 rounded-lg">
-            <Layers className="w-3 h-3 text-[#00e59b]" />
-            Collection
+          <div className="absolute top-3 right-3 z-10 flex flex-col items-end gap-1">
+            <div className="flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-wider text-slate-200 bg-slate-950/85 border border-slate-700 px-2 py-1 rounded-lg">
+              <Layers className="w-3 h-3 text-[#00e59b]" />
+              Collection
+            </div>
+            {isOnDiscover && (
+              <div className="flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-wider text-[#00e59b] bg-emerald-950/90 border border-[#00e59b]/30 px-2 py-1 rounded-lg">
+                <Compass className="w-3 h-3" />
+                On Discover
+              </div>
+            )}
           </div>
         )}
         {!isEmpty && (

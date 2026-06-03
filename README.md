@@ -221,6 +221,18 @@ For no-prompt workflows, set `procedural` (or `generatePrompts: true`) and provi
 }
 ```
 
+To trigger a collection from the backend locally:
+
+```bash
+# Direct Elixir (no HTTP server required)
+npm run trigger:collection:backend
+
+# HTTP (backend must be running on :4000; use local API, not galx.ai)
+BATCH_API_URL=http://localhost:4000/api VERIFY_FIREBASE_SIGNATURE=false npm run trigger:collection
+```
+
+Each batch base job gets `collection_<baseJobId>`; style edits share that id and set `parentJobId` to the base job.
+
 To create one base variant per avatar plus edited styling collections, attach `styleEdits`. Each base avatar is generated first; edit jobs wait until that base image completes, then use it as their reference image and share a `collectionId` with the base result:
 
 ```json
@@ -400,6 +412,7 @@ The avatar API uses a layered trust boundary between the Next.js frontend, Elixi
 - **Stripe billing**: Plan upgrades and credit top-ups go through Stripe Checkout. The backend webhook updates Firestore subscription/credits via the service account — the frontend never writes tier or credit increases.
 - **Legacy removed**: Deprecated reducer hook, `SaasOrchestrator`, and client-side subscription storage adapters were deleted.
 - **Studio collections (parent-anchored)**: Saved avatars group by batch base + style variants using `parentId` and `collectionId` on each Firestore avatar document. The Collections dashboard (`/dashboard/collections`) builds previews from lineage rules in `src/domain/rules/CollectionLineage.ts` (`repairCollectionLineage` backfills missing ids and aligns `col-*` vs `collection_*` ids per tree), syncs members live via `collectionId` / `parentId` indexes, and supports deep links (`?collection=<rootAvatarId>`, `?focus=<avatarId>`). Forge queues deduped style edits on a selected base (`ForgeBasePicker` + `styleEdits` batch); tier caps use `getMaxStyleEditsPerBatch(maxBatchSize)`. Lineage repair batch-writes via `saveAvatars`. Run `firebase deploy --only firestore` after changing rules or indexes.
+- **Discover: public collections vs community feed**: Studio trees stay private until you **Publish to Discover** from a variant collection (base + ≥1 variant). That writes a multi-avatar document to Firestore `public_collections` and surfaces it on `/discovery` at `/discovery/collection?id=<rootAvatarId>`. Legacy links `/discovery/collections/<rootAvatarId>` still work (pre-rendered demo seeds + Firebase Hosting rewrite to the collection page). Re-publishing the same tree updates the public document (members, cover, subtitle). **Publish Generated Avatar** in the inspector still posts a single image to `community_posts` only. Domain helpers live in `src/domain/rules/PublicCollection.ts`; publish state in the dashboard uses `usePublishedCollectionRoots`. Batch API / Forge runs do not auto-publish—publish explicitly from Collections.
 - **Production hardening**: Set `FRONTEND_ORIGIN` to your exact frontend origin, keep `VERIFY_FIREBASE_SIGNATURE=true`, configure a Firebase service account, and deploy Firestore config with `firebase deploy --only firestore` (rules + indexes for avatar `parentId` / `collectionId` lineage).
 - **Realtime / socket security**: The Phoenix endpoint validates the WebSocket `Origin` via `check_origin` (locked to `FRONTEND_ORIGIN` in production). Every socket connection re-verifies a fresh Firebase ID token, and every channel join is authorized per-topic (uid match or Firestore read), so clients cannot subscribe to data they do not own.
 

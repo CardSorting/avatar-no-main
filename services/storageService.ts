@@ -1,5 +1,11 @@
 import { Avatar } from '../types';
 import { normalizeAvatarLineage, toStoredAvatar } from '../src/domain/rules/CollectionLineage';
+import {
+  buildPublicCollectionFromAvatars,
+  PUBLIC_COLLECTION_SEED_ROOT_IDS,
+  toFirestorePublicCollection,
+  type PublicCollection,
+} from '../src/domain/rules/PublicCollection';
 import { auth, db } from '../src/infrastructure/firebase';
 import { 
   collection, 
@@ -72,6 +78,9 @@ const DEFAULT_COMMUNITY_COMMENT_PREVIEW_LIMIT = 20;
 const SEED_AVATAR_PREFIX = 'seed-avatar-';
 const SEED_FLAG_KEY = 'galx_example_avatars_seeded';
 const SEED_COMMUNITY_FLAG_KEY = 'galx_community_posts_seeded';
+const SEED_PUBLIC_COLLECTIONS_FLAG_KEY = 'galx_public_collections_seeded';
+
+export type { PublicCollection } from '../src/domain/rules/PublicCollection';
 
 const createSeedAvatars = (): Avatar[] => {
   const now = Date.now();
@@ -472,6 +481,46 @@ class AvatarStorageService {
   }
 
   /**
+   * Writes demo posts to Firestore (empty comments on create per security rules).
+   * Called once per browser when the feed is empty and a signed-in user loads it.
+   */
+  private async persistCommunitySeedPosts(
+    posts: CommunityPost[],
+    creatorId: string
+  ): Promise<number> {
+    let written = 0;
+
+    for (const post of posts) {
+      const ref = doc(db, 'community_posts', post.id);
+      const existing = await getDoc(ref);
+      if (existing.exists()) continue;
+
+      const seedDoc: CommunityPost = {
+        id: post.id,
+        title: post.title,
+        creatorName: post.creatorName,
+        creatorAvatar: post.creatorAvatar,
+        creatorTier: post.creatorTier,
+        imageUrl: post.imageUrl,
+        prompt: post.prompt,
+        likesCount: post.likesCount,
+        hasLiked: false,
+        comments: [],
+        tags: post.tags ?? [],
+        collection: post.collection,
+        createdAt: post.createdAt,
+        creatorId,
+        likedBy: [],
+      };
+
+      await setDoc(ref, seedDoc);
+      written += 1;
+    }
+
+    return written;
+  }
+
+  /**
    * Loads all avatars from Firestore for the signed-in user.
    */
   async getAllAvatars(): Promise<Avatar[]> {
@@ -715,25 +764,44 @@ class AvatarStorageService {
       const postsRef = collection(db, 'community_posts');
       const q = query(postsRef, orderBy('createdAt', 'desc'), limitDocs(maxPosts));
       const snapshot = await getDocs(q);
-      let items = snapshot.docs.map(docSnap => compactCommunityPost(docSnap.data() as CommunityPost, maxCommentsPerPost));
+      let items = snapshot.docs.map((docSnap) =>
+        compactCommunityPost(docSnap.data() as CommunityPost, maxCommentsPerPost)
+      );
 
-      if (items.length === 0 && !this.hasSeededCommunityPosts()) {
-        items = createSeedCommunityPosts()
-          .slice(0, maxPosts)
-          .map((post) => compactCommunityPost(post, maxCommentsPerPost));
-        this.markCommunityPostsSeeded();
+      const user = auth.currentUser;
+      const seeds = createSeedCommunityPosts()
+        .slice(0, maxPosts)
+        .map((post) => compactCommunityPost(post, maxCommentsPerPost));
+
+      if (items.length === 0 && user && !user.isAnonymous && !this.hasSeededCommunityPosts()) {
+        try {
+          await this.persistCommunitySeedPosts(seeds, user.uid);
+          this.markCommunityPostsSeeded();
+          const retry = await getDocs(q);
+          items = retry.docs.map((docSnap) =>
+            compactCommunityPost(docSnap.data() as CommunityPost, maxCommentsPerPost)
+          );
+        } catch (seedError) {
+          if (!isFirestorePermissionError(seedError)) {
+            console.warn('Failed to persist community seed posts to Firestore:', seedError);
+          }
+        }
       }
 
-      // Identify posts created by the current user and update liked status
-      const user = auth.currentUser;
+      if (items.length === 0) {
+        items = seeds;
+      }
+
       if (user) {
         const creatorName = `@${(user.displayName || user.email?.split('@')[0] || 'creator').toLowerCase()}`;
-        items = items.map(item => {
+        items = items.map((item) => {
           const likedBy = item.likedBy || [];
           return {
             ...item,
             hasLiked: likedBy.includes(user.uid),
-            isUserPost: item.creatorName.toLowerCase() === creatorName
+            isUserPost:
+              item.creatorId === user.uid ||
+              item.creatorName.toLowerCase() === creatorName,
           };
         });
       }
@@ -811,6 +879,236 @@ class AvatarStorageService {
   async deleteCommunityPost(id: string): Promise<void> {
     requireSignedInUser();
     await deleteDoc(doc(db, 'community_posts', id));
+  }
+
+  /* =========================================================================
+     Public collections (multi-avatar trees on Discover)
+     ========================================================================= */
+
+  private createSeedPublicCollections(): PublicCollection[] {
+    const avatars = createSeedAvatars();
+    const collections: PublicCollection[] = [];
+
+    for (const rootId of PUBLIC_COLLECTION_SEED_ROOT_IDS) {
+      const built = buildPublicCollectionFromAvatars(rootId, avatars, {
+        creatorId: 'galx-seed',
+        creatorName: '@galx_studio',
+        creatorAvatar:
+          'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&h=150&fit=crop',
+        creatorTier: 'STUDIO PRO',
+        tags: ['variant_collection', 'showcase'],
+      });
+      if (built) {
+        collections.push({
+          ...built,
+          likesCount: built.memberCount * 40,
+          likedBy: [],
+          hasLiked: false,
+        });
+      }
+    }
+
+    return collections;
+  }
+
+  private hasSeededPublicCollections(): boolean {
+    try {
+      return localStorage.getItem(SEED_PUBLIC_COLLECTIONS_FLAG_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  }
+
+  private markPublicCollectionsSeeded(): void {
+    try {
+      localStorage.setItem(SEED_PUBLIC_COLLECTIONS_FLAG_KEY, 'true');
+    } catch {
+      // Ignore
+    }
+  }
+
+  private async persistPublicCollectionSeeds(
+    collections: PublicCollection[],
+    creatorId: string
+  ): Promise<number> {
+    let written = 0;
+
+    for (const collection of collections) {
+      const ref = doc(db, 'public_collections', collection.id);
+      const existing = await getDoc(ref);
+      if (existing.exists()) continue;
+
+      await setDoc(ref, {
+        ...toFirestorePublicCollection(collection),
+        creatorId,
+        likedBy: [],
+        likesCount: collection.likesCount,
+      });
+      written += 1;
+    }
+
+    return written;
+  }
+
+  async getAllPublicCollections(maxItems = 80): Promise<PublicCollection[]> {
+    try {
+      const ref = collection(db, 'public_collections');
+      const q = query(ref, orderBy('updatedAt', 'desc'), limitDocs(maxItems));
+      const snapshot = await getDocs(q);
+      let items = snapshot.docs.map(
+        (docSnap) => docSnap.data() as PublicCollection
+      );
+
+      const seeds = this.createSeedPublicCollections();
+      const user = auth.currentUser;
+
+      if (items.length === 0 && user && !user.isAnonymous && !this.hasSeededPublicCollections()) {
+        try {
+          await this.persistPublicCollectionSeeds(seeds, user.uid);
+          this.markPublicCollectionsSeeded();
+          const retry = await getDocs(q);
+          items = retry.docs.map((docSnap) => docSnap.data() as PublicCollection);
+        } catch (seedError) {
+          if (!isFirestorePermissionError(seedError)) {
+            console.warn('Failed to persist public collection seeds:', seedError);
+          }
+        }
+      }
+
+      if (items.length === 0) {
+        items = seeds;
+      }
+
+      if (user) {
+        items = items.map((item) => ({
+          ...item,
+          hasLiked: (item.likedBy ?? []).includes(user.uid),
+        }));
+      }
+
+      return items;
+    } catch (error) {
+      if (!isFirestorePermissionError(error)) {
+        console.warn('Failed to load public collections; using local seeds:', error);
+      }
+      return this.createSeedPublicCollections();
+    }
+  }
+
+  async getPublicCollectionById(collectionId: string): Promise<PublicCollection | null> {
+    try {
+      const ref = doc(db, 'public_collections', collectionId);
+      const snapshot = await getDoc(ref);
+      if (!snapshot.exists()) {
+        const fallback = this.createSeedPublicCollections().find(
+          (entry) => entry.id === collectionId
+        );
+        return fallback ?? null;
+      }
+
+      const item = snapshot.data() as PublicCollection;
+      const user = auth.currentUser;
+      if (!user) return item;
+
+      return {
+        ...item,
+        hasLiked: (item.likedBy ?? []).includes(user.uid),
+      };
+    } catch (error) {
+      if (!isFirestorePermissionError(error)) {
+        console.warn('Failed to load public collection:', error);
+      }
+      return (
+        this.createSeedPublicCollections().find((entry) => entry.id === collectionId) ??
+        null
+      );
+    }
+  }
+
+  async getPublishedCollectionRootIdsForUser(userId: string): Promise<string[]> {
+    try {
+      const ref = collection(db, 'public_collections');
+      const q = query(
+        ref,
+        where('creatorId', '==', userId),
+        orderBy('updatedAt', 'desc'),
+        limitDocs(100)
+      );
+      const snapshot = await getDocs(q);
+      return snapshot.docs.map((docSnap) => {
+        const data = docSnap.data() as PublicCollection;
+        return data.rootId || data.id;
+      });
+    } catch (error) {
+      if (!isFirestorePermissionError(error)) {
+        console.warn('Failed to load published collection ids:', error);
+      }
+      return [];
+    }
+  }
+
+  async savePublicCollection(
+    collection: PublicCollection
+  ): Promise<'created' | 'updated'> {
+    const user = requireSignedInUser();
+    const ref = doc(db, 'public_collections', collection.id);
+    const existing = await getDoc(ref);
+    const payload = toFirestorePublicCollection(collection);
+    const now = Date.now();
+
+    if (existing.exists()) {
+      const existingData = existing.data() as PublicCollection;
+      if (existingData.creatorId !== user.uid) {
+        throw new Error('Only the original publisher can update this public collection.');
+      }
+
+      await updateDoc(ref, {
+        title: payload.title,
+        subtitle: payload.subtitle,
+        coverImageUrl: payload.coverImageUrl,
+        members: payload.members,
+        memberCount: payload.memberCount,
+        variantCount: payload.variantCount,
+        tags: payload.tags,
+        creatorName: payload.creatorName,
+        creatorAvatar: payload.creatorAvatar,
+        creatorTier: payload.creatorTier,
+        updatedAt: now,
+        ...(payload.studioCollectionId
+          ? { studioCollectionId: payload.studioCollectionId }
+          : {}),
+      });
+      return 'updated';
+    }
+
+    await setDoc(ref, {
+      ...payload,
+      creatorId: user.uid,
+      likedBy: [user.uid],
+      likesCount: payload.likesCount ?? 1,
+      createdAt: payload.createdAt ?? now,
+      updatedAt: now,
+    });
+    return 'created';
+  }
+
+  async likePublicCollection(
+    collectionId: string,
+    userId: string,
+    hasLiked: boolean
+  ): Promise<void> {
+    const user = requireSignedInUser();
+    if (user.uid !== userId) {
+      throw new Error('Cannot like collections on behalf of another user.');
+    }
+
+    const docRef = doc(db, 'public_collections', collectionId);
+    const incrementVal = hasLiked ? 1 : -1;
+    await updateDoc(docRef, {
+      likesCount: increment(incrementVal),
+      likedBy: hasLiked ? arrayUnion(userId) : arrayRemove(userId),
+      updatedAt: Date.now(),
+    });
   }
 }
 

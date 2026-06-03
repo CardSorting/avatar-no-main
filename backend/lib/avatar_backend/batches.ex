@@ -35,7 +35,7 @@ defmodule AvatarBackend.Batches do
   @doc "Returns effective limits for a user, including subscription tier overrides."
   def batch_limits_for_user(uid, token \\ nil) when is_binary(uid), do: Limits.for_user(uid, token)
 
-  defp programmatic_expand_opts(limits \\ nil) do
+  defp programmatic_expand_opts(limits) do
     Limits.expand_opts(limits || batch_limits())
   end
 
@@ -424,7 +424,7 @@ defmodule AvatarBackend.Batches do
     }
   end
 
-  defp normalize_job_specs(job_specs, limits \\ nil) do
+  defp normalize_job_specs(job_specs, limits) do
     normalized =
       Enum.reduce_while(job_specs, {:ok, []}, fn spec, {:ok, acc} ->
         case normalize_job_spec(spec) do
@@ -848,7 +848,7 @@ defmodule AvatarBackend.Batches do
   defp remote_image?("https://" <> _), do: true
   defp remote_image?(_), do: false
 
-  defp validate_count(job_specs, limits \\ nil) do
+  defp validate_count(job_specs, limits) do
     count = length(job_specs)
     max_jobs = (limits || batch_limits()).max_jobs_per_batch
 

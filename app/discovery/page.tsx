@@ -17,17 +17,29 @@ import { Footer } from '../../components/Footer';
 import { GalxLogo } from '../../components/GalxLogo';
 import { ManagedImage } from '../../components/ManagedImage';
 import { Pagination } from '../../components/Pagination';
-import { avatarStorage, CommunityPost } from '../../services/storageService';
+import { PublicCollectionCard } from '../../components/PublicCollectionCard';
+import { PublicCollectionFloorPagination } from '../../components/PublicCollectionFloorPagination';
+import { avatarStorage, CommunityPost, PublicCollection } from '../../services/storageService';
 import { auth } from '../../src/infrastructure/firebase';
+import {
+  filterPublicCollectionsByQuery,
+  sortPublicCollections,
+  type PublicCollectionSortMode,
+} from '../../src/ui/publicCollections';
 
 const DEFAULT_DISCOVERY_PAGE_SIZE = 9;
+const DEFAULT_COLLECTIONS_PAGE_SIZE = 6;
 const getPostCommentsCount = (post: CommunityPost) => post.commentsCount ?? post.comments.length;
 
 export default function DiscoveryPage() {
   const router = useRouter();
   const [posts, setPosts] = useState<CommunityPost[]>([]);
+  const [publicCollections, setPublicCollections] = useState<PublicCollection[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
+  const [collectionsPage, setCollectionsPage] = useState(1);
+  const [collectionsSearch, setCollectionsSearch] = useState('');
+  const [collectionsSort, setCollectionsSort] = useState<PublicCollectionSortMode>('newest');
   const [activeCommentsPostId, setActiveCommentsPostId] = useState<string | null>(null);
   const [commentDraft, setCommentDraft] = useState('');
 
@@ -39,23 +51,27 @@ export default function DiscoveryPage() {
   useEffect(() => {
     let cancelled = false;
 
-    const fetchPosts = async () => {
+    const fetchDiscover = async () => {
       try {
-        const items = await avatarStorage.getAllCommunityPosts({
-          maxPosts: 150,
-          maxCommentsPerPost: 20,
-        });
+        const [feedItems, collectionItems] = await Promise.all([
+          avatarStorage.getAllCommunityPosts({
+            maxPosts: 150,
+            maxCommentsPerPost: 20,
+          }),
+          avatarStorage.getAllPublicCollections(80),
+        ]);
         if (cancelled) return;
-        setPosts(items);
+        setPosts(feedItems);
+        setPublicCollections(collectionItems);
       } catch (err) {
-        console.error("Failed to load community explore feed:", err);
+        console.error('Failed to load Discover:', err);
       } finally {
         if (!cancelled) {
           setLoading(false);
         }
       }
     };
-    fetchPosts();
+    void fetchDiscover();
 
     return () => {
       cancelled = true;
@@ -63,8 +79,25 @@ export default function DiscoveryPage() {
   }, []);
 
   const postById = useMemo(() => new Map(posts.map((post) => [post.id, post])), [posts]);
+  const collectionById = useMemo(
+    () => new Map(publicCollections.map((entry) => [entry.id, entry])),
+    [publicCollections]
+  );
 
   const totalPages = Math.ceil(posts.length / DEFAULT_DISCOVERY_PAGE_SIZE);
+  const filteredCollections = useMemo(() => {
+    const filtered = filterPublicCollectionsByQuery(publicCollections, collectionsSearch);
+    return sortPublicCollections(filtered, collectionsSort);
+  }, [collectionsSearch, collectionsSort, publicCollections]);
+
+  const collectionsTotalPages = Math.max(
+    1,
+    Math.ceil(filteredCollections.length / DEFAULT_COLLECTIONS_PAGE_SIZE)
+  );
+  const visibleCollections = useMemo(() => {
+    const start = (collectionsPage - 1) * DEFAULT_COLLECTIONS_PAGE_SIZE;
+    return filteredCollections.slice(start, start + DEFAULT_COLLECTIONS_PAGE_SIZE);
+  }, [collectionsPage, filteredCollections]);
   const visibleWorks = useMemo(() => {
     const start = (currentPage - 1) * DEFAULT_DISCOVERY_PAGE_SIZE;
     return posts.slice(start, start + DEFAULT_DISCOVERY_PAGE_SIZE);
@@ -75,6 +108,14 @@ export default function DiscoveryPage() {
     setActiveCommentsPostId(null);
     setCommentDraft('');
   }, [posts]);
+
+  useEffect(() => {
+    setCollectionsPage(1);
+  }, [publicCollections, collectionsSearch, collectionsSort]);
+
+  useEffect(() => {
+    setCollectionsPage((page) => Math.min(page, collectionsTotalPages));
+  }, [collectionsTotalPages]);
 
   useEffect(() => {
     setCurrentPage((page) => Math.min(page, Math.max(1, totalPages)));
@@ -116,6 +157,38 @@ export default function DiscoveryPage() {
     } catch (error) {
       console.error('Failed to like community post:', error);
       setPosts((currentPosts) => currentPosts.map((item) => (item.id === id ? previousPost : item)));
+    }
+  };
+
+  const toggleCollectionLike = async (id: string) => {
+    if (!requireSignedIn()) return;
+
+    const user = auth.currentUser!;
+    const entry = collectionById.get(id);
+    if (!entry) return;
+
+    const toggled = !entry.hasLiked;
+    const previous = entry;
+
+    setPublicCollections((current) =>
+      current.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              hasLiked: toggled,
+              likesCount: toggled ? item.likesCount + 1 : Math.max(0, item.likesCount - 1),
+            }
+          : item
+      )
+    );
+
+    try {
+      await avatarStorage.likePublicCollection(id, user.uid, toggled);
+    } catch (error) {
+      console.error('Failed to like public collection:', error);
+      setPublicCollections((current) =>
+        current.map((item) => (item.id === id ? previous : item))
+      );
     }
   };
 
@@ -302,7 +375,87 @@ export default function DiscoveryPage() {
           <span className="text-slate-300">Discover</span>
         </nav>
 
-        {/* Grid */}
+        <div className="mb-10">
+          <h1 className="text-3xl font-extrabold tracking-tight text-white">Discover</h1>
+          <p className="mt-2 max-w-2xl text-sm text-slate-400 leading-relaxed">
+            Browse public variant collections (base avatar + linked style edits) and single-avatar
+            posts from the community feed.
+          </p>
+        </div>
+
+        {publicCollections.length > 0 && (
+          <section
+            className="os-floor mb-14 rounded-[20px] border border-[#263947] bg-[#04111d] p-5 sm:p-7 shadow-[0_8px_40px_rgba(0,0,0,0.25)]"
+            aria-labelledby="public-collections-heading"
+          >
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2
+                  id="public-collections-heading"
+                  className="text-xl font-semibold text-white tracking-[-0.02em]"
+                >
+                  Collections
+                </h2>
+                <p className="text-sm text-[#8a939b] mt-1.5 max-w-lg">
+                  Variant sets with a base portrait and linked edits — each has an items gallery.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <input
+                  type="search"
+                  value={collectionsSearch}
+                  onChange={(e) => setCollectionsSearch(e.target.value)}
+                  placeholder="Search collections"
+                  className="os-input flex-1 sm:w-52 min-w-[10rem] h-10 px-3 text-sm placeholder:text-[#6d7680]"
+                  aria-label="Search public collections"
+                />
+                <select
+                  value={collectionsSort}
+                  onChange={(e) => setCollectionsSort(e.target.value as PublicCollectionSortMode)}
+                  className="os-input h-10 px-3 text-sm"
+                  aria-label="Sort public collections"
+                >
+                  <option value="newest">Newest</option>
+                  <option value="popular">Most favorited</option>
+                </select>
+              </div>
+            </div>
+            {filteredCollections.length === 0 ? (
+              <p className="text-sm text-[#8a939b] rounded-xl border border-[#263947] bg-[#0d1b2a] px-4 py-8 text-center">
+                No collections match your search.
+              </p>
+            ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6">
+              {visibleCollections.map((entry) => (
+                <PublicCollectionCard
+                  key={entry.id}
+                  collection={entry}
+                  onToggleLike={toggleCollectionLike}
+                />
+              ))}
+            </div>
+            )}
+            {collectionsTotalPages > 1 && filteredCollections.length > 0 && (
+              <PublicCollectionFloorPagination
+                currentPage={collectionsPage}
+                totalPages={collectionsTotalPages}
+                onPageChange={setCollectionsPage}
+                ariaLabel="Public collections pages"
+              />
+            )}
+          </section>
+        )}
+
+        <section aria-labelledby="community-feed-heading">
+          <div className="mb-6">
+            <h2 id="community-feed-heading" className="text-lg font-bold text-white">
+              Community feed
+            </h2>
+            <p className="text-xs text-slate-500 mt-1">
+              Single avatars shared via Publish Generated Avatar in Collections.
+            </p>
+          </div>
+
         {posts.length === 0 ? (
           <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/55 px-6 py-12 text-center">
             <div
@@ -329,21 +482,44 @@ export default function DiscoveryPage() {
               <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#00e59b]/25 bg-[#00e59b]/10 text-[#00e59b]">
                 <Compass className="h-5 w-5" />
               </div>
-              <h3 className="text-xl font-extrabold tracking-tight text-white">Community feed is empty</h3>
+              <h3 className="text-xl font-extrabold tracking-tight text-white">
+                {publicCollections.length > 0
+                  ? 'Community feed is empty'
+                  : 'Nothing on Discover yet'}
+              </h3>
               <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
-                Published artwork will appear here as soon as creators share new pieces.
+                {publicCollections.length > 0 ? (
+                  <>
+                    Public collections are live above. Share a single avatar with{' '}
+                    <strong className="text-slate-300 font-semibold">Publish Generated Avatar</strong>{' '}
+                    in Collections to fill this feed.
+                  </>
+                ) : (
+                  <>
+                    Publish a whole variant collection with{' '}
+                    <strong className="text-slate-300 font-semibold">Publish to Discover</strong>, or
+                    share one avatar with{' '}
+                    <strong className="text-slate-300 font-semibold">Publish Generated Avatar</strong>.
+                  </>
+                )}
               </p>
               <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Link
-                  href="/onboarding/free/forge"
+                  href="/dashboard/collections"
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#05cc47] px-5 text-sm font-bold text-black transition hover:bg-[#00e59b]"
                 >
                   <Layers className="h-4 w-4" />
+                  Publish from Collections
+                </Link>
+                <Link
+                  href="/onboarding/free/forge"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-800 bg-slate-950 px-5 text-sm font-semibold text-slate-300 transition hover:border-slate-700 hover:text-white"
+                >
                   Create artwork
                 </Link>
                 <Link
                   href="/"
-                  className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-800 bg-slate-950 px-5 text-sm font-semibold text-slate-300 transition hover:border-slate-700 hover:text-white"
+                  className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-800 bg-slate-950 px-5 text-sm font-semibold text-slate-300 transition hover:border-slate-700 hover:text-white sm:ml-0"
                 >
                   Back home
                 </Link>
@@ -476,6 +652,7 @@ export default function DiscoveryPage() {
             />
           </>
         )}
+        </section>
       </section>
 
       {/* Footer */}

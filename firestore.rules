@@ -267,6 +267,94 @@ service cloud.firestore {
         && validComment(request.resource.data.comments[request.resource.data.comments.size() - 1]);
     }
 
+    function validPublicCollectionLikeUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return changed.hasOnly(['likesCount', 'likedBy', 'updatedAt'])
+        && request.resource.data.likesCount is int
+        && request.resource.data.likesCount >= 0
+        && request.resource.data.likesCount <= 1000000
+        && request.resource.data.likedBy is list
+        && (!('likedBy' in resource.data) || resource.data.likedBy is list)
+        && request.resource.data.likedBy.size() <= 1000000
+        && validTimestampNumber(request.resource.data.updatedAt)
+        && (
+          (
+            request.resource.data.likesCount == resource.data.likesCount + 1
+            && request.auth.uid in request.resource.data.likedBy
+            && (!('likedBy' in resource.data) || !(request.auth.uid in resource.data.likedBy))
+            && request.resource.data.likedBy.size() == (('likedBy' in resource.data) ? resource.data.likedBy.size() : 0) + 1
+          ) ||
+          (
+            request.resource.data.likesCount == resource.data.likesCount - 1
+            && !(request.auth.uid in request.resource.data.likedBy)
+            && ('likedBy' in resource.data)
+            && request.auth.uid in resource.data.likedBy
+            && request.resource.data.likedBy.size() == resource.data.likedBy.size() - 1
+          )
+        );
+    }
+
+    function validPublicCollectionCreate(collectionId) {
+      return request.resource.data.keys().hasAll([
+          'id', 'rootId', 'creatorId', 'creatorName', 'creatorAvatar',
+          'creatorTier', 'title', 'subtitle', 'coverImageUrl', 'members',
+          'memberCount', 'variantCount', 'tags', 'likesCount', 'likedBy',
+          'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.id == collectionId
+        && request.resource.data.rootId == collectionId
+        && request.resource.data.creatorId == request.auth.uid
+        && validString(request.resource.data.title, 200)
+        && validString(request.resource.data.subtitle, 200)
+        && validString(request.resource.data.creatorName, 80)
+        && validOptionalString(request.resource.data.creatorAvatar, 2048)
+        && validString(request.resource.data.creatorTier, 80)
+        && validString(request.resource.data.coverImageUrl, 12000000)
+        && request.resource.data.members is list
+        && request.resource.data.members.size() >= 2
+        && request.resource.data.members.size() <= 24
+        && request.resource.data.memberCount is int
+        && request.resource.data.memberCount >= 2
+        && request.resource.data.memberCount <= 24
+        && request.resource.data.variantCount is int
+        && request.resource.data.variantCount >= 1
+        && request.resource.data.tags is list
+        && request.resource.data.tags.size() <= 12
+        && request.resource.data.likesCount is int
+        && request.resource.data.likesCount >= 0
+        && request.resource.data.likesCount <= 1000000
+        && validTimestampNumber(request.resource.data.createdAt)
+        && validTimestampNumber(request.resource.data.updatedAt)
+        && request.resource.data.likedBy is list
+        && request.resource.data.likedBy.hasOnly([request.auth.uid]);
+    }
+
+    function validPublicCollectionOwnerUpdate() {
+      return resource.data.creatorId == request.auth.uid
+        && request.resource.data.creatorId == resource.data.creatorId
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.rootId == resource.data.rootId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'title', 'subtitle', 'coverImageUrl', 'members', 'memberCount',
+          'variantCount', 'tags', 'updatedAt', 'studioCollectionId',
+          'creatorName', 'creatorAvatar', 'creatorTier'
+        ])
+        && validString(request.resource.data.title, 200)
+        && validString(request.resource.data.subtitle, 200)
+        && validString(request.resource.data.creatorName, 80)
+        && validOptionalString(request.resource.data.creatorAvatar, 2048)
+        && validString(request.resource.data.creatorTier, 80)
+        && validString(request.resource.data.coverImageUrl, 12000000)
+        && request.resource.data.members is list
+        && request.resource.data.members.size() >= 2
+        && request.resource.data.members.size() <= 24
+        && request.resource.data.memberCount is int
+        && request.resource.data.variantCount is int
+        && request.resource.data.tags is list
+        && request.resource.data.tags.size() <= 12
+        && validTimestampNumber(request.resource.data.updatedAt);
+    }
+
     match /users/{userId} {
       allow read: if isOwner(userId);
       allow create: if isOwner(userId) && validProfileCreate(userId);
@@ -284,6 +372,18 @@ service cloud.firestore {
       allow read: if true;
       allow create: if isSignedIn() && validCommunityPostCreate(postId);
       allow update: if isSignedIn() && (validLikeUpdate() || validCommentUpdate());
+      allow delete: if isSignedIn() && (
+        resource.data.creatorId == request.auth.uid ||
+        request.auth.token.admin == true
+      );
+    }
+
+    match /public_collections/{collectionId} {
+      allow read: if true;
+      allow create: if isSignedIn() && validPublicCollectionCreate(collectionId);
+      allow update: if isSignedIn() && (
+        validPublicCollectionLikeUpdate() || validPublicCollectionOwnerUpdate()
+      );
       allow delete: if isSignedIn() && (
         resource.data.creatorId == request.auth.uid ||
         request.auth.token.admin == true

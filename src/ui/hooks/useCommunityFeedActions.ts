@@ -3,11 +3,12 @@ import { Avatar } from '../../domain/models/Avatar';
 import { avatarStorage, CommunityPost } from '../../../services/storageService';
 import { auth } from '../../infrastructure/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
+import { buildPublicCollectionFromAvatars } from '../../domain/rules/PublicCollection';
 
 export const useCommunityFeedActions = (
   workspaceName: string,
   planName: string,
-  onPostSharedSuccess?: () => void,
+  onPostSharedSuccess?: (message: string) => void,
   onTriggerError?: (msg: string) => void
 ) => {
   const [communityPosts, setCommunityPosts] = useState<CommunityPost[]>([]);
@@ -148,10 +149,52 @@ export const useCommunityFeedActions = (
     try {
       await avatarStorage.saveCommunityPost(brandNewPost);
       setCommunityPosts((prev) => [brandNewPost, ...prev]);
-      onPostSharedSuccess?.();
+      onPostSharedSuccess?.('Avatar published to the community feed.');
     } catch (error) {
       console.error('Failed to share avatar to community feed:', error);
       onTriggerError?.('Unable to share avatar. Please try again.');
+    }
+  };
+
+  const shareCollectionToDiscover = async (rootId: string, avatars: Avatar[]) => {
+    if (!requireAuth()) return;
+
+    const user = auth.currentUser!;
+    const built = buildPublicCollectionFromAvatars(rootId, avatars, {
+      creatorId: user.uid,
+      creatorName: `@${workspaceName.toLowerCase().replace(/\s+/g, '_')}`,
+      creatorAvatar:
+        'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&h=150&fit=crop',
+      creatorTier: planName.toUpperCase(),
+      tags: ['variant_collection', 'avatar_studio'],
+    });
+
+    if (!built) {
+      onTriggerError?.(
+        'Publish a variant collection with at least a base avatar and one style variant.'
+      );
+      return;
+    }
+
+    try {
+      const outcome = await avatarStorage.savePublicCollection({
+        ...built,
+        likesCount: 1,
+        likedBy: [user.uid],
+        hasLiked: true,
+      });
+      onPostSharedSuccess?.(
+        outcome === 'updated'
+          ? 'Collection updated on Discover.'
+          : 'Collection published on Discover.'
+      );
+    } catch (error) {
+      console.error('Failed to publish public collection:', error);
+      const message =
+        error instanceof Error && error.message.includes('original publisher')
+          ? error.message
+          : 'Unable to publish collection to Discover. Please try again.';
+      onTriggerError?.(message);
     }
   };
 
@@ -161,5 +204,6 @@ export const useCommunityFeedActions = (
     likePost,
     addComment,
     shareToFeed,
+    shareCollectionToDiscover,
   };
 };

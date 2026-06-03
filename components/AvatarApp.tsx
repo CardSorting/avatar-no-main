@@ -145,11 +145,11 @@ export function AvatarApp({
   const activeWorkspaceName = profile?.workspaceName || 'Creator';
   const activeEmail = profile?.email || '';
 
-  const { shareToFeed } = useCommunityFeedActions(
+  const { shareToFeed, shareCollectionToDiscover } = useCommunityFeedActions(
     activeWorkspaceName,
     saasDisplayState.subscription.planName,
-    () => {
-      alert('✨ Avatar design shared successfully to the Community Explore Feed!');
+    (message) => {
+      alert(`✨ ${message}`);
     },
     (errorMsg) => {
       alert(`⚠️ ${errorMsg}`);
@@ -434,6 +434,7 @@ export function AvatarApp({
                 onDeleteAll={actions.deleteAll}
                 onDeleteAvatar={actions.deleteAvatar}
                 onShareToFeed={shareToFeed}
+                onPublishCollection={shareCollectionToDiscover}
                 onMergeRemoteAvatars={actions.mergeRemoteAvatars}
                 onAddVariantsInForge={handleAddVariantsInForge}
                 onRefreshLibrary={actions.repairAndSyncLibrary}

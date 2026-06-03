@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect, useMemo, useCallback, useRef, useDeferredValue } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { ArrowLeft, Download, LayoutGrid, Link2, Sparkles, Trash2 } from 'lucide-react';
+import { ArrowLeft, Compass, Download, LayoutGrid, Link2, Sparkles, Trash2 } from 'lucide-react';
+import { getPublicCollectionPath, isPublicCollectionPublishable } from '../../src/ui/publicCollections';
+import { usePublishedCollectionRoots } from '../../src/ui/hooks/usePublishedCollectionRoots';
 import { Avatar } from '../../types';
 import { Button } from '../Button';
 import { AvatarDetailsModal } from '../AvatarDetailsModal';
@@ -40,6 +42,7 @@ interface CollectionStepProps {
   onDeleteAll: () => void;
   onDeleteAvatar?: (id: string) => void;
   onShareToFeed?: (avatar: Avatar) => void;
+  onPublishCollection?: (rootId: string, avatars: Avatar[]) => void;
   onMergeRemoteAvatars?: (avatars: Avatar[]) => void;
   onAddVariantsInForge?: (baseAvatarId: string) => void;
   onRefreshLibrary?: () => Promise<void | number>;
@@ -58,6 +61,7 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
   onDeleteAll,
   onDeleteAvatar,
   onShareToFeed,
+  onPublishCollection,
   onMergeRemoteAvatars,
   onAddVariantsInForge,
   onRefreshLibrary,
@@ -75,12 +79,16 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
   const [sortMode, setSortMode] = useState<SortMode>('newest');
   const [itemsPerPage, setItemsPerPage] = useState(DEFAULT_ITEMS_PER_PAGE);
   const [collectionView, setCollectionView] = useState<'overview' | 'detail'>('overview');
-  const [copyLinkState, setCopyLinkState] = useState<'idle' | 'copied'>('idle');
+  const [studioCopyState, setStudioCopyState] = useState<'idle' | 'copied'>('idle');
+  const [discoverCopyState, setDiscoverCopyState] = useState<'idle' | 'copied'>('idle');
+  const [publishState, setPublishState] = useState<'idle' | 'working' | 'done'>('idle');
   const [repairState, setRepairState] = useState<'idle' | 'working' | 'done'>('idle');
   const downloadQueueRef = useRef<string[]>([]);
   const downloadTimerRef = useRef<number | null>(null);
   const mergedRemoteIdsRef = useRef<Set<string>>(new Set());
   const deferredSearchQuery = useDeferredValue(searchQuery);
+  const { isPublished, markPublished, refresh: refreshPublishedRoots } =
+    usePublishedCollectionRoots();
 
   const avatarById = useMemo(() => {
     return new Map(normalizedAvatars.map((avatar) => [avatar.id, avatar]));
@@ -354,10 +362,56 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
 
     try {
       await navigator.clipboard.writeText(url);
-      setCopyLinkState('copied');
-      window.setTimeout(() => setCopyLinkState('idle'), 2000);
+      setStudioCopyState('copied');
+      window.setTimeout(() => setStudioCopyState('idle'), 2000);
     } catch {
       window.prompt('Copy collection link:', url);
+    }
+  }, [activeCollectionId, isVariantCollection]);
+
+  const publishableCollectionAvatars = useMemo(
+    () => [...effectiveAvatarById.values()],
+    [effectiveAvatarById]
+  );
+
+  const isOnDiscover = isVariantCollection && isPublished(activeCollectionId);
+
+  const canPublishCollection =
+    isVariantCollection &&
+    isPublicCollectionPublishable(publishableCollectionAvatars.length) &&
+    Boolean(onPublishCollection);
+
+  const handlePublishCollection = useCallback(async () => {
+    if (!onPublishCollection || !isVariantCollection) return;
+
+    setPublishState('working');
+    try {
+      await onPublishCollection(activeCollectionId, publishableCollectionAvatars);
+      markPublished(activeCollectionId);
+      void refreshPublishedRoots();
+      setPublishState('done');
+      window.setTimeout(() => setPublishState('idle'), 2500);
+    } catch {
+      setPublishState('idle');
+    }
+  }, [
+    activeCollectionId,
+    isVariantCollection,
+    markPublished,
+    onPublishCollection,
+    publishableCollectionAvatars,
+    refreshPublishedRoots,
+  ]);
+
+  const handleCopyDiscoverLink = useCallback(async () => {
+    if (typeof window === 'undefined' || !isVariantCollection) return;
+    const url = `${window.location.origin}${getPublicCollectionPath(activeCollectionId)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setDiscoverCopyState('copied');
+      window.setTimeout(() => setDiscoverCopyState('idle'), 2000);
+    } catch {
+      window.prompt('Copy public Discover link:', url);
     }
   }, [activeCollectionId, isVariantCollection]);
 
@@ -636,13 +690,50 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
               )}
               {!isOverview && isVariantCollection && (
                 <>
+                  {canPublishCollection && (
+                    <Button
+                      variant="secondary"
+                      onClick={() => void handlePublishCollection()}
+                      disabled={publishState === 'working'}
+                      className="text-xs px-3 py-1.5 inline-flex items-center gap-1"
+                    >
+                      <Compass className="w-3.5 h-3.5" />
+                      {publishState === 'working'
+                        ? 'Publishing…'
+                        : publishState === 'done'
+                          ? 'Saved'
+                          : isOnDiscover
+                            ? 'Update on Discover'
+                            : 'Publish to Discover'}
+                    </Button>
+                  )}
+                  {isOnDiscover && (
+                    <>
+                      <a
+                        href={getPublicCollectionPath(activeCollectionId)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-semibold text-[#00e59b] hover:underline inline-flex items-center gap-1 px-2"
+                      >
+                        View on Discover
+                      </a>
+                      <Button
+                        variant="ghost"
+                        onClick={() => void handleCopyDiscoverLink()}
+                        className="text-xs px-3 py-1.5 inline-flex items-center gap-1"
+                      >
+                        <Link2 className="w-3.5 h-3.5" />
+                        {discoverCopyState === 'copied' ? 'Public link copied' : 'Copy public link'}
+                      </Button>
+                    </>
+                  )}
                   <Button
                     variant="ghost"
                     onClick={handleCopyCollectionLink}
                     className="text-xs px-3 py-1.5 inline-flex items-center gap-1"
                   >
                     <Link2 className="w-3.5 h-3.5" />
-                    {copyLinkState === 'copied' ? 'Link copied' : 'Copy link'}
+                    {studioCopyState === 'copied' ? 'Link copied' : 'Copy studio link'}
                   </Button>
                   <Button
                     variant="ghost"
@@ -824,6 +915,7 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
                           key={preview.id}
                           preview={preview}
                           onOpen={handleOpenCollection}
+                          isOnDiscover={isPublished(preview.id)}
                         />
                       ))}
                     </div>
@@ -942,6 +1034,9 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
               setIsDetailsOpen(true);
             }}
             onShareToFeed={onShareToFeed}
+            onPublishCollection={
+              canPublishCollection ? () => void handlePublishCollection() : undefined
+            }
             onViewCollectionBase={(baseId) => {
               onSelect(baseId);
               setSelectedIds([baseId]);

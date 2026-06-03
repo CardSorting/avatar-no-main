@@ -12,6 +12,12 @@
       "backend/**"
     ],
     "cleanUrls": true,
+    "rewrites": [
+      {
+        "source": "/discovery/collections/**",
+        "destination": "/discovery/collection"
+      }
+    ],
     "headers": [
       {
         "source": "**",

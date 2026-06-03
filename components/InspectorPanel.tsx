@@ -19,6 +19,7 @@ interface InspectorPanelProps {
   onDownload: (ids: string[]) => void;
   onViewDetails: (id: string) => void;
   onShareToFeed?: (avatar: Avatar) => void;
+  onPublishCollection?: () => void;
   onViewCollectionBase?: (baseId: string) => void;
   onAddVariantsInForge?: () => void;
   collectionRootId?: string;
@@ -32,6 +33,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   onDownload,
   onViewDetails,
   onShareToFeed,
+  onPublishCollection,
   onViewCollectionBase,
   onAddVariantsInForge,
   collectionRootId,
@@ -246,6 +248,15 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
         )}
 
         <div className="flex flex-col gap-3 pt-4">
+          {onPublishCollection && (
+            <Button
+              onClick={onPublishCollection}
+              variant="secondary"
+              className="w-full justify-center text-xs border border-emerald-500/30 text-emerald-300 hover:bg-emerald-950/30 flex items-center justify-center gap-1.5 py-2.5"
+            >
+              <span>Publish collection to Discover</span>
+            </Button>
+          )}
           {onShareToFeed && (
             <Button
               onClick={() => onShareToFeed(primaryAvatar)}

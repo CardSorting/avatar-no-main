@@ -10,7 +10,9 @@
     "build:frontend": "next build",
     "build:backend": "cd backend && mix compile",
     "start": "next start",
-    "clean": "node scripts/clean.mjs"
+    "clean": "node scripts/clean.mjs",
+    "trigger:collection": "node scripts/trigger-collection-batch.mjs",
+    "trigger:collection:backend": "cd backend && mix run ../scripts/trigger-collection-batch.exs"
   },
   "dependencies": {
     "@google/genai": "^1.30.0",
