@@ -20,7 +20,7 @@ interface OverviewPageProps {
   email: string;
   subscription: SaasSubscription;
   avatars: Avatar[];
-  onNavigateTab: (tab: 'forge' | 'library' | 'billing') => void;
+  onNavigateTab: (tab: 'forge' | 'collections' | 'billing') => void;
   onQuickGenerate: (prompt: string) => void;
   selectedModel: string;
   onSelectModel: (model: string) => void;
@@ -150,10 +150,10 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
 
           <div className="pt-6 border-t border-slate-800/80 mt-4">
             <button 
-              onClick={() => onNavigateTab('library')}
+              onClick={() => onNavigateTab('collections')}
               className="text-xs font-bold font-mono text-[#00e59b] hover:text-[#05cc47] transition-colors flex items-center gap-1"
             >
-              Browse Asset Library <ArrowRight className="w-3.5 h-3.5" />
+              Open Collections <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -258,7 +258,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 <Clock className="w-4 h-4 text-slate-400" /> Recent Creations In Library
               </h3>
               <button 
-                onClick={() => onNavigateTab('library')}
+                onClick={() => onNavigateTab('collections')}
                 className="text-xs font-sans text-[#00e59b] hover:text-emerald-300 transition underline"
               >
                 View Gallery
@@ -280,7 +280,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                   <div 
                     key={avatar.id}
                     onClick={() => {
-                      onNavigateTab('library');
+                      onNavigateTab('collections');
                     }}
                     className="group rounded-xl overflow-hidden border border-slate-800/60 cursor-pointer relative aspect-square bg-slate-950 transition-all hover:scale-103 hover:border-slate-700"
                   >

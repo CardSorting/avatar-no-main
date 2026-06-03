@@ -4,13 +4,17 @@
 // [DOMAIN LAYER] Pure business rules — no I/O, no React, no external dependencies
 
 import { Avatar } from '../models/Avatar';
+import { validateAvatarLineage } from './CollectionLineage';
 
 export interface ValidationResult {
   valid: boolean;
   errors: string[];
 }
 
-export function validateAvatar(avatar: Avatar): ValidationResult {
+export function validateAvatar(
+  avatar: Avatar,
+  knownAvatars: Avatar[] = []
+): ValidationResult {
   const errors: string[] = [];
 
   if (!avatar.id || avatar.id.trim().length === 0) {
@@ -28,6 +32,21 @@ export function validateAvatar(avatar: Avatar): ValidationResult {
   if (avatar.createdAt <= 0) {
     errors.push('Avatar must have a valid creation timestamp');
   }
+
+  if (avatar.parentId && avatar.parentId.length > 160) {
+    errors.push('Parent reference is too long.');
+  }
+
+  if (avatar.collectionId && avatar.collectionId.length > 160) {
+    errors.push('Collection reference is too long.');
+  }
+
+  const avatarById = new Map(knownAvatars.map((entry) => [entry.id, entry]));
+  if (!avatarById.has(avatar.id)) {
+    avatarById.set(avatar.id, avatar);
+  }
+
+  errors.push(...validateAvatarLineage(avatar, avatarById));
 
   return {
     valid: errors.length === 0,

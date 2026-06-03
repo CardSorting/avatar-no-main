@@ -17,6 +17,7 @@ export interface BatchImage {
   prompt?: string;
   styleId?: string | null;
   styleTier?: number | null;
+  parentJobId?: string | null;
   collectionId?: string | null;
 }
 
@@ -50,6 +51,21 @@ const trimImages = (images: BatchImage[], maxImages: number) => {
 
 function jobEventId(job: BatchJobEvent): string | undefined {
   return job.id ?? job.jobId;
+}
+
+function inferParentJobId(job: BatchJobEvent, batch: BatchState | null): string | null {
+  if (job.parentJobId) return job.parentJobId;
+  if (job.kind !== 'edit' || !batch?.jobs?.length) return null;
+
+  const jobId = jobEventId(job);
+  const peer = batch.jobs.find(
+    (entry) =>
+      entry.id !== jobId &&
+      entry.collectionId &&
+      entry.collectionId === job.collectionId &&
+      !entry.parentJobId
+  );
+  return peer?.id ?? null;
 }
 
 function mergeJobIntoBatch(batch: BatchState | null, job: BatchJobEvent): BatchState | null {
@@ -118,28 +134,26 @@ export function useBatchProgress(
       if (!active) return;
       const job = payload as BatchJobEvent;
       const jobId = jobEventId(job);
-      if (!jobId || !job.imageUrl) return;
+      const imageUrl = job.imageUrl;
+      if (!jobId || !imageUrl) return;
       setState((prev) => {
         const batch = mergeJobIntoBatch(prev.batch, job);
+        const parentJobId = inferParentJobId(job, batch);
+        const completedImage: BatchImage = {
+          jobId,
+          imageUrl,
+          prompt: job.prompt,
+          styleId: job.styleId ?? null,
+          styleTier: job.styleTier ?? null,
+          parentJobId,
+          collectionId: job.collectionId ?? null,
+        };
         return {
           ...prev,
           batch,
           images: prev.images.some((image) => image.jobId === jobId)
             ? prev.images
-            : trimImages(
-                [
-                  ...prev.images,
-                  {
-                    jobId,
-                    imageUrl: job.imageUrl,
-                    prompt: job.prompt,
-                    styleId: job.styleId ?? null,
-                    styleTier: job.styleTier ?? null,
-                    collectionId: job.collectionId ?? null,
-                  },
-                ],
-                maxImages
-              ),
+            : trimImages([...prev.images, completedImage], maxImages),
         };
       });
     };
@@ -155,6 +169,7 @@ export function useBatchProgress(
             prompt: job.prompt,
             styleId: job.styleId ?? null,
             styleTier: job.styleTier ?? null,
+            parentJobId: inferParentJobId(job, batch),
             collectionId: job.collectionId ?? null,
           }));
         setState({ batch, images: trimImages(images, maxImages), loading: false, error: null });

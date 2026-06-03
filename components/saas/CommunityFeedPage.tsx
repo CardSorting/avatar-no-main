@@ -47,7 +47,7 @@ interface CommunityFeedPageProps {
   onLikePost: (postId: string) => void;
   onAddComment: (postId: string, commentText: string) => void;
   onRemixPrompt: (prompt: string) => void;
-  onNavigateTab?: (tabId: 'overview' | 'forge' | 'library' | 'billing') => void;
+  onNavigateTab?: (tabId: 'overview' | 'forge' | 'collections' | 'billing') => void;
 }
 
 type FeedFilter = 'all' | 'trending' | 'recent' | 'watched' | 'saved' | 'user';
@@ -902,7 +902,7 @@ export const CommunityFeedPage: React.FC<CommunityFeedPageProps> = ({
         </div>
         {onNavigateTab && (
           <button
-            onClick={() => onNavigateTab('library')}
+            onClick={() => onNavigateTab('collections')}
             className="w-full sm:w-auto text-xs bg-slate-950 hover:bg-slate-850 text-[#00e59b] font-mono font-bold uppercase tracking-wider py-2.5 px-5 rounded-xl border border-slate-800 transition cursor-pointer"
           >
             Open Portfolio

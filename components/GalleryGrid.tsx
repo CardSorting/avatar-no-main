@@ -7,13 +7,15 @@ interface GalleryGridProps {
   selectedIds: string[];
   isMultiSelectMode: boolean;
   onToggleSelect: (id: string) => void;
+  rootAvatarId?: string | null;
 }
 
-export const GalleryGrid: React.FC<GalleryGridProps> = ({ 
-  avatars, 
-  selectedIds, 
-  isMultiSelectMode, 
-  onToggleSelect 
+export const GalleryGrid: React.FC<GalleryGridProps> = ({
+  avatars,
+  selectedIds,
+  isMultiSelectMode,
+  onToggleSelect,
+  rootAvatarId = null,
 }) => {
   const selectedIdSet = useMemo(() => new Set(selectedIds), [selectedIds]);
 
@@ -21,10 +23,12 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center border-2 border-dashed border-slate-800 rounded-3xl bg-slate-900/50">
         <div className="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center mb-4 shadow-xl">
-            <span className="text-3xl grayscale opacity-40">🖼️</span>
+          <span className="text-3xl grayscale opacity-40">🖼️</span>
         </div>
         <h3 className="text-lg font-bold text-slate-300 mb-2">Collection Empty</h3>
-        <p className="text-slate-500 text-sm max-w-xs mx-auto">Generate avatar work in Forge to build your portfolio.</p>
+        <p className="text-slate-500 text-sm max-w-xs mx-auto">
+          Generate a base avatar in Forge, then add style variants to fill this collection.
+        </p>
       </div>
     );
   }
@@ -38,6 +42,7 @@ export const GalleryGrid: React.FC<GalleryGridProps> = ({
           isSelected={selectedIdSet.has(avatar.id)}
           isMultiSelectMode={isMultiSelectMode}
           onToggleSelect={onToggleSelect}
+          rootAvatarId={rootAvatarId}
         />
       ))}
     </div>
@@ -49,6 +54,7 @@ interface GalleryGridItemProps {
   isSelected: boolean;
   isMultiSelectMode: boolean;
   onToggleSelect: (id: string) => void;
+  rootAvatarId?: string | null;
 }
 
 const GalleryGridItem: React.FC<GalleryGridItemProps> = React.memo(({
@@ -56,6 +62,7 @@ const GalleryGridItem: React.FC<GalleryGridItemProps> = React.memo(({
   isSelected,
   isMultiSelectMode,
   onToggleSelect,
+  rootAvatarId,
 }) => {
   const handleClick = React.useCallback(() => {
     onToggleSelect(avatar.id);
@@ -67,6 +74,7 @@ const GalleryGridItem: React.FC<GalleryGridItemProps> = React.memo(({
       isSelected={isSelected}
       isMultiSelectMode={isMultiSelectMode}
       onClick={handleClick}
+      rootAvatarId={rootAvatarId}
     />
   );
 });

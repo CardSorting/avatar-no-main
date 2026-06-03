@@ -4,8 +4,10 @@ export interface Avatar {
   imageData: string;
   prompt: string;
   createdAt: number;
-  parentId?: string; // For tracking lineage
-  category?: 'Favorites' | 'Remixes' | 'Drafts' | string;
+  /** Parent base avatar when this image is a collection style variant */
+  parentId?: string;
+  /** Shared batch collection id from multi-variant generation */
+  collectionId?: string;
 }
 
 export interface Trait {

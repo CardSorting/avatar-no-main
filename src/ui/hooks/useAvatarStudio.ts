@@ -40,7 +40,13 @@ export interface UseAvatarStudioResult {
     topUpCredits: (amount: number, costDollars: number) => Promise<void>;
     syncFromFirestore: () => Promise<void>;
     resetToDefaults: () => void;
-    acceptBatchAvatar: (job: { jobId: string; imageUrl: string; prompt?: string }) => void;
+    acceptBatchAvatar: (job: {
+      jobId: string;
+      imageUrl: string;
+      prompt?: string;
+      parentJobId?: string | null;
+      collectionId?: string | null;
+    }) => void;
     finishActiveBatch: (batch?: BatchState) => void;
   };
   evolutionState: EvolutionState;

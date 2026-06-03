@@ -112,13 +112,14 @@ service cloud.firestore {
 
     function validAvatar(avatarId) {
       return request.resource.data.keys().hasOnly([
-          'id', 'imageData', 'prompt', 'createdAt', 'parentId', 'category'
+          'id', 'imageData', 'prompt', 'createdAt', 'parentId', 'collectionId', 'category'
         ])
         && request.resource.data.id == avatarId
         && validString(request.resource.data.imageData, 12000000)
         && validString(request.resource.data.prompt, 4000)
         && validTimestampNumber(request.resource.data.createdAt)
         && (!('parentId' in request.resource.data) || validOptionalString(request.resource.data.parentId, 160))
+        && (!('collectionId' in request.resource.data) || validOptionalString(request.resource.data.collectionId, 160))
         && (!('category' in request.resource.data) || validOptionalString(request.resource.data.category, 80));
     }
 

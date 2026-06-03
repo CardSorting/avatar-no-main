@@ -63,11 +63,25 @@ export const AvatarDetailsModal: React.FC<AvatarDetailsModalProps> = ({ isOpen, 
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">ID</h3>
               <p className="text-white font-mono text-xs truncate" title={avatar.id}>{avatar.id}</p>
             </div>
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Role</h3>
+              <p className="text-white font-mono text-sm">
+                {avatar.parentId ? 'Style variant' : 'Collection base'}
+              </p>
+            </div>
             {avatar.parentId && (
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Parent ID</h3>
+                <p className="text-[#00e59b] font-mono text-xs truncate" title={avatar.parentId}>
+                  {avatar.parentId}
+                </p>
+              </div>
+            )}
+            {avatar.collectionId && (
               <div className="col-span-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Lineage</h3>
-                <p className="text-[#00e59b] text-sm flex items-center gap-1">
-                  <span className="text-lg">↳</span> Derived from previous iteration
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Collection</h3>
+                <p className="text-white font-mono text-xs truncate" title={avatar.collectionId}>
+                  {avatar.collectionId}
                 </p>
               </div>
             )}

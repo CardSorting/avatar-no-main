@@ -12,3 +12,4 @@ export * from './value-objects/Step';
 export * from './state-machines/EvolutionMachine';
 export * from './rules/TraitCompatibility';
 export * from './rules/AvatarValidation';
+export * from './rules/CollectionLineage';

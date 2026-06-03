@@ -70,6 +70,8 @@ const SEED_COMMUNITY_FLAG_KEY = 'galx_community_posts_seeded';
 
 const createSeedAvatars = (): Avatar[] => {
   const now = Date.now();
+  const neonCollectionId = 'collection_seed_neon_pilot';
+  const vinylCollectionId = 'collection_seed_vinyl_mechanic';
 
   return [
     {
@@ -77,42 +79,62 @@ const createSeedAvatars = (): Avatar[] => {
       imageData: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&h=720&fit=crop',
       prompt: 'Vivid cyberpunk pilot profile avatar with neon hair, holographic glow, and cinematic rim lighting',
       createdAt: now - 1000 * 60 * 60 * 2,
-      category: 'Showcase',
+      collectionId: neonCollectionId,
+    },
+    {
+      id: `${SEED_AVATAR_PREFIX}neon-pilot-neon-noir`,
+      imageData: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&h=720&fit=crop',
+      prompt: 'Neon noir style edit of cyberpunk pilot avatar with deeper shadows and magenta rim light',
+      createdAt: now - 1000 * 60 * 60 * 3,
+      parentId: `${SEED_AVATAR_PREFIX}neon-pilot`,
+      collectionId: neonCollectionId,
+    },
+    {
+      id: `${SEED_AVATAR_PREFIX}neon-pilot-holo-scan`,
+      imageData: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=600&h=720&fit=crop',
+      prompt: 'Holographic scanline style edit of cyberpunk pilot avatar with cyan glitch accents',
+      createdAt: now - 1000 * 60 * 60 * 4,
+      parentId: `${SEED_AVATAR_PREFIX}neon-pilot`,
+      collectionId: neonCollectionId,
     },
     {
       id: `${SEED_AVATAR_PREFIX}vinyl-mechanic`,
       imageData: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=600&h=600&fit=crop',
       prompt: 'Cute 3D vinyl toy mechanic avatar with oversized goggles, soft studio light, and collectible character styling',
       createdAt: now - 1000 * 60 * 60 * 8,
-      category: 'Favorites',
+      collectionId: vinylCollectionId,
+    },
+    {
+      id: `${SEED_AVATAR_PREFIX}vinyl-mechanic-pastel`,
+      imageData: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600&h=600&fit=crop',
+      prompt: 'Pastel matte vinyl toy restyle of mechanic avatar with softer palette and clay highlights',
+      createdAt: now - 1000 * 60 * 60 * 9,
+      parentId: `${SEED_AVATAR_PREFIX}vinyl-mechanic`,
+      collectionId: vinylCollectionId,
     },
     {
       id: `${SEED_AVATAR_PREFIX}retro-ranger`,
       imageData: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=600&h=760&fit=crop',
       prompt: 'Retro anime ranger profile portrait with bold visor silhouette, dithered shading, and vintage sci-fi color palette',
       createdAt: now - 1000 * 60 * 60 * 24,
-      category: 'Challenge Builds',
     },
     {
       id: `${SEED_AVATAR_PREFIX}forest-crystal`,
       imageData: 'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?q=80&w=600&h=520&fit=crop',
       prompt: 'Whimsical forest crystal guardian avatar with watercolor texture, soft bloom, and fantasy guild icon composition',
       createdAt: now - 1000 * 60 * 60 * 36,
-      category: 'Remixes',
     },
     {
       id: `${SEED_AVATAR_PREFIX}gold-paladin`,
       imageData: 'https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=600&h=720&fit=crop',
       prompt: 'Golden paladin profile artwork with glowing white armor, rune details, volumetric smoke, and heroic lighting',
       createdAt: now - 1000 * 60 * 60 * 48,
-      category: 'Showcase',
     },
     {
       id: `${SEED_AVATAR_PREFIX}astral-scholar`,
       imageData: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=600&h=620&fit=crop',
       prompt: 'Astral scholar avatar with surreal painted textures, luminous symbols, and editorial character portrait framing',
       createdAt: now - 1000 * 60 * 60 * 72,
-      category: 'Drafts',
     },
   ];
 };

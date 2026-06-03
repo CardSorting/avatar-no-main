@@ -140,7 +140,6 @@ export default function DiscoveryPage() {
         imageData: post.imageUrl,
         prompt: post.prompt,
         createdAt: Date.now(),
-        category: 'Saved Gallery',
       });
     } catch (error) {
       console.error('Failed to save avatar from discovery feed:', error);

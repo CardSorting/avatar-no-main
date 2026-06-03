@@ -280,7 +280,7 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({
                   onClick={onOpenGallery}
                   className="text-[11px] font-semibold text-[#00e59b] hover:text-emerald-300 underline"
                 >
-                  Open Gallery
+                  Open Collections
                 </button>
               )}
             </div>

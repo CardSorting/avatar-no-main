@@ -9,7 +9,7 @@ export interface Avatar {
   prompt: string;
   createdAt: number;
   parentId?: string;
-  category?: 'Favorites' | 'Remixes' | 'Drafts' | string;
+  collectionId?: string;
 }
 
 export function createAvatar(params: {
@@ -17,7 +17,7 @@ export function createAvatar(params: {
   imageData: string;
   prompt: string;
   parentId?: string;
-  category?: string;
+  collectionId?: string;
 }): Avatar {
   return {
     id: params.id,
@@ -25,7 +25,7 @@ export function createAvatar(params: {
     prompt: params.prompt,
     createdAt: Date.now(),
     ...(params.parentId ? { parentId: params.parentId } : {}),
-    ...(params.category ? { category: params.category } : {}),
+    ...(params.collectionId ? { collectionId: params.collectionId } : {}),
   };
 }
 

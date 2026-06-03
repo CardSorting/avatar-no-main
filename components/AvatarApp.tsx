@@ -28,7 +28,7 @@ import { ShieldAlert } from 'lucide-react';
 const storageService = new StorageAdapter();
 
 export type AppRoute = 'landing' | 'onboarding' | 'dashboard';
-export type DashboardTab = 'overview' | 'forge' | 'library' | 'billing';
+export type DashboardTab = 'overview' | 'forge' | 'collections' | 'billing';
 export type OnboardingTargetTab = 'overview' | 'forge';
 
 const dashboardPath = (tab: DashboardTab): string =>
@@ -58,6 +58,7 @@ export function AvatarApp({
   const [route, setRoute] = useState<AppRoute>(initialRoute);
   const [dashboardTab, setDashboardTab] = useState<DashboardTab>(initialDashboardTab);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [collectionFocusAvatarId, setCollectionFocusAvatarId] = useState<string | null>(null);
   const [onboardingTargetTab, setOnboardingTargetTab] =
     useState<OnboardingTargetTab>(initialOnboardingTargetTab);
   const [onboardingLogin, setOnboardingLogin] = useState(initialOnboardingLogin);
@@ -205,10 +206,23 @@ export function AvatarApp({
     actions.generate(promptText);
   };
 
-  const handleTabChange = (tabId: DashboardTab) => {
+  const handleTabChange = (
+    tabId: DashboardTab,
+    options?: { preserveCollectionFocus?: boolean }
+  ) => {
+    if (tabId !== 'collections' || !options?.preserveCollectionFocus) {
+      setCollectionFocusAvatarId(null);
+    }
     setDashboardTab(tabId);
     setIsMobileMenuOpen(false);
     router.push(dashboardPath(tabId));
+  };
+
+  const handleOpenCollectionsFromForge = () => {
+    if (state.selectedAvatarId) {
+      setCollectionFocusAvatarId(state.selectedAvatarId);
+    }
+    handleTabChange('collections', { preserveCollectionFocus: true });
   };
 
   const handleGoHome = () => {
@@ -294,20 +308,21 @@ export function AvatarApp({
                 onBatchGenerate={(items) => actions.generateBatch(items)}
                 isGenerating={state.loadingState === 'generating' || state.loadingState === 'batching'}
                 latestAvatar={selectedAvatar}
-                onOpenGallery={() => handleTabChange('library')}
+                onOpenGallery={handleOpenCollectionsFromForge}
                 activeBatchId={state.activeBatchId}
                 onBatchImageCompleted={actions.acceptBatchAvatar}
                 onBatchTerminal={actions.finishActiveBatch}
               />
             )}
-            {dashboardTab === 'library' && (
+            {dashboardTab === 'collections' && (
               <CollectionStep
                 avatars={state.avatars}
                 selectedAvatarId={state.selectedAvatarId}
+                focusAvatarId={collectionFocusAvatarId}
+                onFocusConsumed={() => setCollectionFocusAvatarId(null)}
                 onSelect={handleCollectionSelect}
                 onDeleteAll={actions.deleteAll}
                 onDeleteAvatar={actions.deleteAvatar}
-                onUpdateAvatar={actions.updateAvatar}
                 onShareToFeed={shareToFeed}
               />
             )}

@@ -15,8 +15,8 @@ interface DashboardSidebarProps {
   workspaceName: string;
   email: string;
   planName: string;
-  dashboardTab: 'overview' | 'forge' | 'library' | 'billing';
-  onTabChange: (tabId: 'overview' | 'forge' | 'library' | 'billing') => void;
+  dashboardTab: 'overview' | 'forge' | 'collections' | 'billing';
+  onTabChange: (tabId: 'overview' | 'forge' | 'collections' | 'billing') => void;
   onLogout: () => void;
   isMobileMenuOpen: boolean;
   setIsMobileMenuOpen: (isOpen: boolean) => void;
@@ -25,7 +25,7 @@ interface DashboardSidebarProps {
 const NAVIGATION_ITEMS = [
   { id: 'overview', name: 'Home', icon: LayoutDashboard },
   { id: 'forge', name: 'Create Avatar', icon: Sparkles },
-  { id: 'library', name: 'My Gallery', icon: ImageIcon },
+  { id: 'collections', name: 'Collections', icon: ImageIcon },
   { id: 'billing', name: 'Plans', icon: CreditCard }
 ] as const;
 
