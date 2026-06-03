@@ -28,6 +28,23 @@ export interface BatchProgressState {
   error: string | null;
 }
 
+export type BatchLineageDefaults = {
+  parentJobId?: string | null;
+  collectionId?: string | null;
+};
+
+function applyBatchLineageDefaults(
+  image: BatchImage,
+  defaults?: BatchLineageDefaults
+): BatchImage {
+  if (!defaults) return image;
+  return {
+    ...image,
+    parentJobId: image.parentJobId ?? defaults.parentJobId ?? null,
+    collectionId: image.collectionId ?? defaults.collectionId ?? null,
+  };
+}
+
 const TERMINAL = new Set(['completed', 'failed', 'cancelled']);
 export const DEFAULT_BATCH_IMAGE_PREVIEW_LIMIT = 48;
 
@@ -95,7 +112,8 @@ function mergeJobIntoBatch(batch: BatchState | null, job: BatchJobEvent): BatchS
 
 export function useBatchProgress(
   batchId: string | null,
-  maxImages = DEFAULT_BATCH_IMAGE_PREVIEW_LIMIT
+  maxImages = DEFAULT_BATCH_IMAGE_PREVIEW_LIMIT,
+  lineageDefaults?: BatchLineageDefaults
 ): BatchProgressState {
   const [state, setState] = useState<BatchProgressState>({
     batch: null,
@@ -139,15 +157,18 @@ export function useBatchProgress(
       setState((prev) => {
         const batch = mergeJobIntoBatch(prev.batch, job);
         const parentJobId = inferParentJobId(job, batch);
-        const completedImage: BatchImage = {
-          jobId,
-          imageUrl,
-          prompt: job.prompt,
-          styleId: job.styleId ?? null,
-          styleTier: job.styleTier ?? null,
-          parentJobId,
-          collectionId: job.collectionId ?? null,
-        };
+        const completedImage = applyBatchLineageDefaults(
+          {
+            jobId,
+            imageUrl,
+            prompt: job.prompt,
+            styleId: job.styleId ?? null,
+            styleTier: job.styleTier ?? null,
+            parentJobId,
+            collectionId: job.collectionId ?? null,
+          },
+          lineageDefaults
+        );
         return {
           ...prev,
           batch,
@@ -163,15 +184,20 @@ export function useBatchProgress(
         if (!active) return;
         const images: BatchImage[] = (batch.jobs ?? [])
           .filter((job) => job.status === 'completed' && job.imageUrl)
-          .map((job) => ({
-            jobId: job.id,
-            imageUrl: job.imageUrl as string,
-            prompt: job.prompt,
-            styleId: job.styleId ?? null,
-            styleTier: job.styleTier ?? null,
-            parentJobId: inferParentJobId(job, batch),
-            collectionId: job.collectionId ?? null,
-          }));
+          .map((job) =>
+            applyBatchLineageDefaults(
+              {
+                jobId: job.id,
+                imageUrl: job.imageUrl as string,
+                prompt: job.prompt,
+                styleId: job.styleId ?? null,
+                styleTier: job.styleTier ?? null,
+                parentJobId: inferParentJobId(job, batch),
+                collectionId: job.collectionId ?? null,
+              },
+              lineageDefaults
+            )
+          );
         setState({ batch, images: trimImages(images, maxImages), loading: false, error: null });
       })
       .catch((error: Error) => {
@@ -199,7 +225,7 @@ export function useBatchProgress(
       active = false;
       leave();
     };
-  }, [batchId, maxImages]);
+  }, [batchId, maxImages, lineageDefaults?.collectionId, lineageDefaults?.parentJobId]);
 
   // Once the batch reaches a terminal state, surface it as not-loading.
   useEffect(() => {

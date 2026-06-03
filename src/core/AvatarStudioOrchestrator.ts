@@ -14,8 +14,14 @@ import {
 } from '../domain/state-machines/EvolutionMachine';
 import { validateAvatar } from '../domain/rules/AvatarValidation';
 import {
+  avatarsNeedLineageRepair,
+  deriveCollectionId,
   getAvatarDeletionIds,
+  mergeAvatarsById,
   normalizeAvatarLineage,
+  repairCollectionLineage,
+  resolveVariantBatchParentId,
+  toStoredAvatar,
 } from '../domain/rules/CollectionLineage';
 import { IStorageService } from '../infrastructure/contracts/IStorageService';
 import { auth, db } from '../infrastructure/firebase';
@@ -110,19 +116,24 @@ export class AvatarStudioOrchestrator {
   }
 
   private compactQueueItems(items: QueueItem[]): QueueItem[] {
-    const maxBatch = this.maxBatchSize;
-    return items
-      .slice(0, maxBatch)
-      .map((item) => {
-        const prompt = this.compactPrompt(item.prompt);
-        const label = this.compactPrompt(item.label).slice(0, 240) || prompt.slice(0, 80);
-        return {
-          ...item,
-          prompt,
-          label,
-        };
-      })
-      .filter((item) => item.prompt.length > 0);
+    const maxStyleEdits = Math.max(0, this.maxBatchSize - 1);
+    const seenPrompts = new Set<string>();
+    const deduped: QueueItem[] = [];
+
+    for (const item of items) {
+      const prompt = this.compactPrompt(item.prompt);
+      if (!prompt) continue;
+
+      const key = prompt.toLowerCase();
+      if (seenPrompts.has(key)) continue;
+      seenPrompts.add(key);
+
+      const label = this.compactPrompt(item.label).slice(0, 240) || prompt.slice(0, 80);
+      deduped.push({ ...item, prompt, label });
+      if (deduped.length >= maxStyleEdits) break;
+    }
+
+    return deduped;
   }
 
   private compactTransactions(transactions: CreditTxLog[]): CreditTxLog[] {
@@ -272,6 +283,14 @@ export class AvatarStudioOrchestrator {
     return type === 'edit' ? 2 : this._state.selectedModel === 'google/nano-banana-2-hd' ? 20 : 10;
   }
 
+  getCreditsPerEdit(): number {
+    return this.getCreditCost('edit');
+  }
+
+  getCreditsPerGeneration(): number {
+    return this.getCreditCost('generation');
+  }
+
   private async wait(ms: number): Promise<void> {
     await new Promise((resolve) => setTimeout(resolve, ms));
   }
@@ -288,28 +307,50 @@ export class AvatarStudioOrchestrator {
     collectionId?: string | null;
   }): { parentId?: string; collectionId?: string } {
     const avatarById = new Map(this._state.avatars.map((avatar) => [avatar.id, avatar]));
+    const knownIds = new Set(avatarById.keys());
+    const parentId = resolveVariantBatchParentId(
+      job.parentJobId,
+      this._state.activeBatchParentId,
+      knownIds
+    );
+    const attachingToSavedParent = Boolean(parentId);
+    let collectionId: string | undefined;
 
-    let parentId = job.parentJobId ?? this._state.activeBatchParentId ?? undefined;
-    let collectionId =
-      job.collectionId ?? this._state.activeBatchCollectionId ?? undefined;
+    if (attachingToSavedParent) {
 
-    if (parentId) {
-      const parent = avatarById.get(parentId);
-      if (parent) {
-        collectionId = collectionId ?? parent.collectionId;
-      }
-    } else if (this._state.activeBatchParentId) {
-      const parent = avatarById.get(this._state.activeBatchParentId);
-      if (parent) {
-        parentId = this._state.activeBatchParentId;
-        collectionId = collectionId ?? parent.collectionId;
-      }
+      const parent = parentId ? avatarById.get(parentId) : undefined;
+      collectionId = deriveCollectionId({
+        existingCollectionId:
+          parent?.collectionId ?? this._state.activeBatchCollectionId,
+        baseAvatarId: parentId,
+        batchId: this._state.activeBatchId,
+      });
+    } else {
+      collectionId = deriveCollectionId({
+        apiCollectionId: job.collectionId,
+        existingCollectionId: this._state.activeBatchCollectionId,
+        batchId: this._state.activeBatchId,
+        baseAvatarId: parentId,
+      });
     }
 
     return {
       ...(parentId ? { parentId } : {}),
       ...(collectionId ? { collectionId } : {}),
     };
+  }
+
+  private ensureParentCollectionId(parentId: string, collectionId: string): void {
+    const parent = this._state.avatars.find((avatar) => avatar.id === parentId);
+    if (!parent || parent.collectionId === collectionId) return;
+
+    const avatars = normalizeAvatarLineage(
+      this._state.avatars.map((avatar) =>
+        avatar.id === parentId ? { ...avatar, collectionId } : avatar
+      )
+    );
+    this.setState({ avatars });
+    this.saveAvatarAutomatically(parentId);
   }
 
   private patchParentCollectionId(
@@ -329,8 +370,15 @@ export class AvatarStudioOrchestrator {
   }
 
   private async persistAvatar(avatar: Avatar): Promise<void> {
-    this.assertValidAvatar(avatar);
-    await this.storageService.saveAvatar(avatar);
+    const stored = toStoredAvatar(avatar);
+    this.assertValidAvatar(stored);
+    await this.storageService.saveAvatar(stored);
+  }
+
+  private applyLineageRepairs(before: Avatar[], normalized: Avatar[]): void {
+    for (const avatar of avatarsNeedLineageRepair(before, normalized)) {
+      this.saveAvatarAutomatically(avatar.id);
+    }
   }
 
   private saveGeneratedAvatarAutomatically(avatarId: string): void {
@@ -561,11 +609,21 @@ export class AvatarStudioOrchestrator {
         ],
         { referenceImage: selectedAvatar.imageData }
       );
+      const parentId = selectedAvatar.id;
+      const collectionId =
+        deriveCollectionId({
+          existingCollectionId: selectedAvatar.collectionId,
+          baseAvatarId: parentId,
+          batchId: batch.id,
+        }) ?? null;
+      if (collectionId) {
+        this.ensureParentCollectionId(parentId, collectionId);
+      }
       this.setState({
         loadingState: 'batching',
         activeBatchId: batch.id,
-        activeBatchParentId: selectedAvatar.id,
-        activeBatchCollectionId: selectedAvatar.collectionId ?? null,
+        activeBatchParentId: parentId,
+        activeBatchCollectionId: collectionId,
         batchProgress: { current: batch.completedJobs + batch.failedJobs + batch.cancelledJobs, total: batch.totalJobs },
       });
     } catch (error: any) {
@@ -673,8 +731,19 @@ export class AvatarStudioOrchestrator {
       return;
     }
 
+    const maxBatch = this.maxBatchSize;
+    const maxStyleEdits = Math.max(0, maxBatch - 1);
+    if (queue.length > maxStyleEdits) {
+      this.setState({
+        loadingState: 'error',
+        error: `Variant queue of ${queue.length} exceeds the max of ${maxStyleEdits} style edit${maxStyleEdits === 1 ? '' : 's'} per batch for your tier.`,
+      });
+      return;
+    }
+
     const costPerItem = this.getCreditCost('edit');
-    const totalCost = queue.length * costPerItem;
+    const estimatedJobs = queue.length + 1;
+    const totalCost = estimatedJobs * costPerItem;
     if (creditsRemaining < totalCost) {
       this.setState({
         loadingState: 'error',
@@ -683,28 +752,46 @@ export class AvatarStudioOrchestrator {
       return;
     }
 
-    this.setState({
-      loadingState: 'batching',
-      queue: [],
-      batchProgress: { current: 0, total: queue.length },
-    });
-
     const sourceImageData = selectedAvatar.imageData;
     const parentId = selectedAvatar.id;
+    const collectionId =
+      deriveCollectionId({
+        existingCollectionId: selectedAvatar.collectionId,
+        baseAvatarId: parentId,
+      }) ?? null;
+
+    if (collectionId) {
+      this.ensureParentCollectionId(parentId, collectionId);
+    }
+
+    this.setState({
+      loadingState: 'batching',
+      batchProgress: { current: 0, total: estimatedJobs },
+      activeBatchParentId: parentId,
+      activeBatchCollectionId: collectionId,
+    });
 
     try {
       const batch = await createBatch(
-        queue.map((item) => ({
-          prompt: item.prompt,
-          model,
-        })),
-        { referenceImage: sourceImageData }
+        [
+          {
+            prompt: this.compactPrompt(selectedAvatar.prompt) || 'Collection base',
+            model,
+            referenceImage: sourceImageData,
+            styleEdits: queue.map((item, index) => ({
+              id: item.id || `style-${index + 1}`,
+              prompt: item.prompt,
+            })),
+          },
+        ]
       );
       this.setState({
+        queue: [],
         activeBatchId: batch.id,
-        activeBatchParentId: parentId,
-        activeBatchCollectionId: selectedAvatar.collectionId ?? null,
-        batchProgress: { current: batch.completedJobs + batch.failedJobs + batch.cancelledJobs, total: batch.totalJobs },
+        batchProgress: {
+          current: batch.completedJobs + batch.failedJobs + batch.cancelledJobs,
+          total: batch.totalJobs,
+        },
       });
     } catch (error: any) {
       this.setState({
@@ -730,7 +817,14 @@ export class AvatarStudioOrchestrator {
       return;
     }
 
+    if (this._state.activeBatchParentId && !job.parentJobId) {
+      return;
+    }
+
     const lineage = this.resolveBatchAvatarLineage(job);
+    if (lineage.parentId && lineage.collectionId) {
+      this.ensureParentCollectionId(lineage.parentId, lineage.collectionId);
+    }
     const newAvatar = createAvatar({
       id: job.jobId,
       imageData: job.imageUrl,
@@ -744,24 +838,45 @@ export class AvatarStudioOrchestrator {
     }
 
     const nextCollectionId = lineage.collectionId ?? this._state.activeBatchCollectionId;
+    const normalized = normalizeAvatarLineage(avatars);
+
+    const keepParentSelected = Boolean(
+      this._state.activeBatchParentId && lineage.parentId === this._state.activeBatchParentId
+    );
 
     this.setState({
-      avatars: normalizeAvatarLineage(avatars),
-      selectedAvatarId: newAvatar.id,
-      activeBatchCollectionId: nextCollectionId ?? null,
+      avatars: normalized,
+      selectedAvatarId: keepParentSelected
+        ? this._state.activeBatchParentId
+        : newAvatar.id,
+      activeBatchCollectionId:
+        nextCollectionId ?? lineage.collectionId ?? this._state.activeBatchCollectionId,
     });
 
+    this.applyLineageRepairs(avatars, normalized);
     this.saveGeneratedAvatarAutomatically(newAvatar.id);
     if (lineage.parentId && lineage.collectionId) {
       this.saveAvatarAutomatically(lineage.parentId);
     }
+    if (nextCollectionId) {
+      normalized
+        .filter((avatar) => avatar.collectionId === nextCollectionId)
+        .forEach((avatar) => {
+          if (this.hasPendingAvatarSave(avatar.id)) return;
+          this.saveAvatarAutomatically(avatar.id);
+        });
+    }
   }
 
-  finishActiveBatch(batch?: BatchState): void {
-    if (batch && batch.id !== this._state.activeBatchId) return;
+  finishActiveBatch(batch?: BatchState): { variantParentId: string | null } {
+    const variantParentId = this._state.activeBatchParentId;
+
+    if (batch && batch.id !== this._state.activeBatchId) {
+      return { variantParentId };
+    }
 
     const completed = batch?.completedJobs ?? 0;
-    const costPerItem = this.getCreditCost(this._state.activeBatchParentId ? 'edit' : 'generation');
+    const costPerItem = this.getCreditCost(variantParentId ? 'edit' : 'generation');
     const tx =
       completed > 0
         ? createCreditTx({
@@ -781,6 +896,7 @@ export class AvatarStudioOrchestrator {
       ...(tx ? { transactions: this.compactTransactions([tx, ...this._state.transactions]) } : {}),
     });
     this.saveSaaSToStorage();
+    return { variantParentId };
   }
 
   // --- State Helpers ---
@@ -811,7 +927,7 @@ export class AvatarStudioOrchestrator {
 
     try {
       await this.waitForAvatarSavesToFinish(idsToDelete);
-      await Promise.all(idsToDelete.map((avatarId) => this.storageService.deleteAvatar(avatarId)));
+      await this.storageService.deleteAvatars(idsToDelete);
     } catch (error) {
       this.setState({
         avatars: previousAvatars,
@@ -897,7 +1013,45 @@ export class AvatarStudioOrchestrator {
   }
 
   async hydrate(savedAvatars: Avatar[]): Promise<void> {
-    this.setState({ avatars: this.mergeSavedAvatarsWithPending(savedAvatars) });
+    const merged = this.mergeSavedAvatarsWithPending(savedAvatars);
+    const normalized = repairCollectionLineage(merged);
+    this.setState({ avatars: normalized });
+    this.applyLineageRepairs(merged, normalized);
+  }
+
+  /** Backfill missing collection ids on multi-avatar trees and persist repairs. */
+  repairLibraryLineage(): number {
+    const before = this._state.avatars;
+    const normalized = repairCollectionLineage(before);
+    const changed = avatarsNeedLineageRepair(before, normalized);
+
+    this.setState({ avatars: normalized });
+    if (changed.length > 0) {
+      void this.storageService.saveAvatars(changed).catch((error) => {
+        console.warn('Failed to batch-persist lineage repairs:', error);
+        changed.forEach((avatar) => this.saveAvatarAutomatically(avatar.id));
+      });
+    }
+    return changed.length;
+  }
+
+  async repairAndSyncLibrary(): Promise<number> {
+    const repairedCount = this.repairLibraryLineage();
+    await this.flushPendingAvatarSaves();
+    const savedAvatars = await this.storageService.getAllAvatars();
+    await this.hydrate(savedAvatars);
+    return repairedCount;
+  }
+
+  /** Merge avatars discovered via collection Firestore sync into local library state. */
+  mergeRemoteAvatars(incoming: Avatar[]): void {
+    if (incoming.length === 0) return;
+
+    const before = this._state.avatars;
+    const normalized = repairCollectionLineage(mergeAvatarsById(before, incoming));
+
+    this.setState({ avatars: normalized });
+    this.applyLineageRepairs(before, normalized);
   }
 
   setCredits(remaining: number, limit: number, tier: SubscriptionTier): void {

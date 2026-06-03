@@ -19,6 +19,7 @@ import { BatchState } from '../../infrastructure/batchApi';
 export interface UseAvatarStudioResult {
   state: AvatarStudioState;
   selectedAvatar: Avatar | undefined;
+  creditsPerEdit: number;
   traits: Trait[];
   actions: {
     generate: (prompt: string, referenceImage?: string) => Promise<void>;
@@ -47,7 +48,10 @@ export interface UseAvatarStudioResult {
       parentJobId?: string | null;
       collectionId?: string | null;
     }) => void;
-    finishActiveBatch: (batch?: BatchState) => void;
+    finishActiveBatch: (batch?: BatchState) => { variantParentId: string | null };
+    mergeRemoteAvatars: (avatars: Avatar[]) => void;
+    refreshLibrary: () => Promise<void>;
+    repairAndSyncLibrary: () => Promise<number>;
   };
   evolutionState: EvolutionState;
   getTraitsByCategory: (category: string) => Trait[];
@@ -133,6 +137,7 @@ export function useAvatarStudio(
 
   return {
     state,
+    creditsPerEdit: orchestrator.getCreditsPerEdit(),
     selectedAvatar,
     traits: getAllTraits(),
     actions: {
@@ -213,12 +218,30 @@ export function useAvatarStudio(
         [orchestrator]
       ),
       acceptBatchAvatar: useCallback(
-        (job: { jobId: string; imageUrl: string; prompt?: string }) =>
-          orchestrator.acceptBatchAvatar(job),
+        (job: {
+          jobId: string;
+          imageUrl: string;
+          prompt?: string;
+          parentJobId?: string | null;
+          collectionId?: string | null;
+        }) => orchestrator.acceptBatchAvatar(job),
         [orchestrator]
       ),
       finishActiveBatch: useCallback(
         (batch?: BatchState) => orchestrator.finishActiveBatch(batch),
+        [orchestrator]
+      ),
+      mergeRemoteAvatars: useCallback(
+        (avatars: Avatar[]) => orchestrator.mergeRemoteAvatars(avatars),
+        [orchestrator]
+      ),
+      refreshLibrary: useCallback(async () => {
+        await orchestrator.flushPendingAvatarSaves();
+        const savedAvatars = await storageService.getAllAvatars();
+        await orchestrator.hydrate(savedAvatars);
+      }, [orchestrator, storageService]),
+      repairAndSyncLibrary: useCallback(
+        () => orchestrator.repairAndSyncLibrary(),
         [orchestrator]
       ),
     },

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Compass, 
   Layers, 
@@ -14,6 +14,15 @@ import {
 } from 'lucide-react';
 import { Avatar, SaasSubscription } from '../../types';
 import { ManagedImage } from '../ManagedImage';
+import { CollectionPreviewCard } from '../CollectionPreviewCard';
+import {
+  buildCollectionPreviews,
+  getCollectionContext,
+  normalizeAvatarLineage,
+  partitionCollectionPreviews,
+  resolveCollectionRootId,
+  summarizeLibraryCollections,
+} from '../../src/ui/collectionPreviews';
 
 interface OverviewPageProps {
   workspaceName: string;
@@ -21,6 +30,7 @@ interface OverviewPageProps {
   subscription: SaasSubscription;
   avatars: Avatar[];
   onNavigateTab: (tab: 'forge' | 'collections' | 'billing') => void;
+  onOpenCollection?: (collectionRootId: string, focusAvatarId?: string) => void;
   onQuickGenerate: (prompt: string) => void;
   selectedModel: string;
   onSelectModel: (model: string) => void;
@@ -32,6 +42,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   subscription,
   avatars,
   onNavigateTab,
+  onOpenCollection,
   onQuickGenerate,
   selectedModel,
   onSelectModel
@@ -49,6 +60,20 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   const capacityPct = activeLimit === Infinity ? 0 : Math.min(100, Math.round((avatars.length / activeLimit) * 100));
 
   const recentAvatars = avatars.slice(-3).reverse();
+  const normalizedAvatars = useMemo(() => normalizeAvatarLineage(avatars), [avatars]);
+  const collectionStats = useMemo(
+    () => summarizeLibraryCollections(normalizedAvatars),
+    [normalizedAvatars]
+  );
+  const topVariantCollections = useMemo(() => {
+    const previews = buildCollectionPreviews(normalizedAvatars);
+    return partitionCollectionPreviews(previews).variantCollections.slice(0, 3);
+  }, [normalizedAvatars]);
+
+  const avatarById = useMemo(
+    () => new Map(normalizedAvatars.map((entry) => [entry.id, entry])),
+    [normalizedAvatars]
+  );
 
   return (
     <div className="w-full space-y-6 animate-fade-in pb-12">
@@ -276,14 +301,28 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               </div>
             ) : (
               <div className="grid grid-cols-3 gap-4">
-                {recentAvatars.map((avatar) => (
+                {recentAvatars.map((avatar) => {
+                  const rootId = resolveCollectionRootId(avatar, avatarById);
+                  const collectionContext = getCollectionContext(avatar, normalizedAvatars);
+                  const inTree = collectionContext.memberCount > 1;
+
+                  return (
                   <div 
                     key={avatar.id}
                     onClick={() => {
+                      if (onOpenCollection) {
+                        onOpenCollection(rootId, avatar.id);
+                        return;
+                      }
                       onNavigateTab('collections');
                     }}
                     className="group rounded-xl overflow-hidden border border-slate-800/60 cursor-pointer relative aspect-square bg-slate-950 transition-all hover:scale-103 hover:border-slate-700"
                   >
+                    {inTree && (
+                      <span className="absolute top-1.5 left-1.5 z-10 text-[7px] font-mono font-bold uppercase tracking-wider bg-slate-950/90 text-[#00e59b] border border-[#00e59b]/25 px-1 rounded">
+                        {avatar.parentId ? 'Variant' : 'Base'}
+                      </span>
+                    )}
                     <ManagedImage
                       src={avatar.imageData} 
                       alt={avatar.prompt} 
@@ -295,7 +334,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                       <p className="text-[8px] font-mono text-slate-200 truncate w-full">{avatar.prompt}</p>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
@@ -310,6 +350,48 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         </div>
 
       </div>
+
+      {topVariantCollections.length > 0 && (
+        <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                <Layers className="w-4 h-4 text-[#00e59b]" />
+                Variant collections
+              </h3>
+              <p className="text-[10.5px] text-slate-500 mt-1">
+                {collectionStats.variantCollectionCount} parent-anchored group
+                {collectionStats.variantCollectionCount === 1 ? '' : 's'} ·{' '}
+                {collectionStats.linkedVariantCount} linked variant
+                {collectionStats.linkedVariantCount === 1 ? '' : 's'} ·{' '}
+                {collectionStats.standaloneCount} standalone
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigateTab('collections')}
+              className="text-xs font-mono text-[#00e59b] hover:text-emerald-300 transition underline"
+            >
+              View all collections
+            </button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {topVariantCollections.map((preview) => (
+              <CollectionPreviewCard
+                key={preview.id}
+                preview={preview}
+                onOpen={(rootId) => {
+                  if (onOpenCollection) {
+                    onOpenCollection(rootId);
+                  } else {
+                    onNavigateTab('collections');
+                  }
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Footer / Info Banner */}
       <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6">

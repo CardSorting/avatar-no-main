@@ -1,19 +1,24 @@
 import { Avatar } from '../types';
+import { normalizeAvatarLineage, toStoredAvatar } from '../src/domain/rules/CollectionLineage';
 import { auth, db } from '../src/infrastructure/firebase';
 import { 
   collection, 
   doc, 
   getDoc, 
   getDocs, 
-  setDoc, 
-  deleteDoc, 
-  query, 
+  setDoc,
+  deleteDoc,
+  writeBatch,
+  query,
+  where,
   orderBy,
   updateDoc,
   arrayUnion,
   arrayRemove,
   increment,
-  limit as limitDocs
+  limit as limitDocs,
+  onSnapshot,
+  type Unsubscribe,
 } from 'firebase/firestore';
 
 function requireSignedInUser() {
@@ -488,7 +493,145 @@ class AvatarStorageService {
       this.markExampleAvatarsSeeded();
     }
 
-    return items;
+    return normalizeAvatarLineage(items);
+  }
+
+  /**
+   * Loads avatars that share a batch collection id (parent base + style variants).
+   * Requires composite index: collectionId + createdAt on `avatars`.
+   */
+  async getAvatarsByCollectionId(collectionId: string): Promise<Avatar[]> {
+    const user = requireSignedInUser();
+    const avatarsRef = collection(db, 'users', user.uid, 'avatars');
+    const q = query(
+      avatarsRef,
+      where('collectionId', '==', collectionId),
+      orderBy('createdAt', 'desc')
+    );
+    const snapshot = await getDocs(q);
+    return snapshot.docs.map((docSnap) => docSnap.data() as Avatar);
+  }
+
+  /**
+   * Loads style variants for a parent base avatar id.
+   * Requires composite index: parentId + createdAt on `avatars`.
+   */
+  async getVariantsByParentId(parentId: string): Promise<Avatar[]> {
+    const user = requireSignedInUser();
+    const avatarsRef = collection(db, 'users', user.uid, 'avatars');
+    const q = query(
+      avatarsRef,
+      where('parentId', '==', parentId),
+      orderBy('createdAt', 'desc')
+    );
+    const snapshot = await getDocs(q);
+    return snapshot.docs.map((docSnap) => docSnap.data() as Avatar);
+  }
+
+  /**
+   * Loads a parent-anchored collection: by shared collectionId when indexed,
+   * otherwise base document + variants query.
+   */
+  async getMembersForCollectionRoot(rootId: string): Promise<Avatar[]> {
+    const user = requireSignedInUser();
+    const rootRef = doc(db, 'users', user.uid, 'avatars', rootId);
+    const rootSnap = await getDoc(rootRef);
+    const root = rootSnap.exists() ? (rootSnap.data() as Avatar) : null;
+
+    if (root?.collectionId) {
+      const byCollectionId = await this.getAvatarsByCollectionId(root.collectionId);
+      const merged = root && !byCollectionId.some((avatar) => avatar.id === root.id)
+        ? [root, ...byCollectionId]
+        : byCollectionId;
+      return normalizeAvatarLineage(merged);
+    }
+
+    const variants = await this.getVariantsByParentId(rootId);
+    return normalizeAvatarLineage(root ? [root, ...variants] : variants);
+  }
+
+  /**
+   * Live subscription for a parent-anchored collection (collectionId query or parentId variants).
+   */
+  subscribeMembersForCollectionRoot(
+    rootId: string,
+    onUpdate: (avatars: Avatar[]) => void,
+    onError?: (error: Error) => void
+  ): Unsubscribe {
+    const user = requireSignedInUser();
+    const rootRef = doc(db, 'users', user.uid, 'avatars', rootId);
+    const avatarsRef = collection(db, 'users', user.uid, 'avatars');
+
+    let rootAvatar: Avatar | null = null;
+    let queryMembers: Avatar[] = [];
+    let collectionUnsub: Unsubscribe | null = null;
+    let variantsUnsub: Unsubscribe | null = null;
+
+    const publish = () => {
+      const merged =
+        rootAvatar && !queryMembers.some((avatar) => avatar.id === rootAvatar!.id)
+          ? [rootAvatar, ...queryMembers]
+          : queryMembers.length > 0
+            ? queryMembers
+            : rootAvatar
+              ? [rootAvatar]
+              : [];
+      onUpdate(normalizeAvatarLineage(merged));
+    };
+
+    const attachQuery = () => {
+      collectionUnsub?.();
+      variantsUnsub?.();
+      collectionUnsub = null;
+      variantsUnsub = null;
+
+      if (rootAvatar?.collectionId) {
+        const collectionQuery = query(
+          avatarsRef,
+          where('collectionId', '==', rootAvatar.collectionId),
+          orderBy('createdAt', 'desc')
+        );
+        collectionUnsub = onSnapshot(
+          collectionQuery,
+          (snapshot) => {
+            queryMembers = snapshot.docs.map((docSnap) => docSnap.data() as Avatar);
+            publish();
+          },
+          (error) => onError?.(error)
+        );
+        return;
+      }
+
+      const variantsQuery = query(
+        avatarsRef,
+        where('parentId', '==', rootId),
+        orderBy('createdAt', 'desc')
+      );
+      variantsUnsub = onSnapshot(
+        variantsQuery,
+        (snapshot) => {
+          queryMembers = snapshot.docs.map((docSnap) => docSnap.data() as Avatar);
+          publish();
+        },
+        (error) => onError?.(error)
+      );
+    };
+
+    const rootUnsub = onSnapshot(
+      rootRef,
+      (snapshot) => {
+        rootAvatar = snapshot.exists() ? (snapshot.data() as Avatar) : null;
+        attachQuery();
+        publish();
+      },
+      (error) => onError?.(error)
+    );
+
+    return () => {
+      rootUnsub();
+      collectionUnsub?.();
+      variantsUnsub?.();
+    };
   }
 
   /**
@@ -496,15 +639,52 @@ class AvatarStorageService {
    */
   async saveAvatar(avatar: Avatar): Promise<void> {
     const user = requireSignedInUser();
-    await setDoc(doc(db, 'users', user.uid, 'avatars', avatar.id), avatar, { merge: true });
+    const stored = normalizeAvatarLineage([avatar])[0];
+    await setDoc(doc(db, 'users', user.uid, 'avatars', stored.id), stored, { merge: true });
+  }
+
+  /** Batch-persist lineage repairs (Firestore limit: 500 ops per commit). */
+  async saveAvatars(avatars: Avatar[]): Promise<void> {
+    if (avatars.length === 0) return;
+
+    const user = requireSignedInUser();
+    const stored = normalizeAvatarLineage(avatars).map(toStoredAvatar);
+    const chunkSize = 400;
+
+    for (let offset = 0; offset < stored.length; offset += chunkSize) {
+      const chunk = stored.slice(offset, offset + chunkSize);
+      const batch = writeBatch(db);
+
+      for (const avatar of chunk) {
+        batch.set(doc(db, 'users', user.uid, 'avatars', avatar.id), avatar, { merge: true });
+      }
+
+      await batch.commit();
+    }
   }
 
   /**
    * Deletes a single avatar by ID from Firestore.
    */
   async deleteAvatar(id: string): Promise<void> {
+    await this.deleteAvatars([id]);
+  }
+
+  /**
+   * Deletes multiple avatars in one batch commit (collection cascade deletes).
+   */
+  async deleteAvatars(ids: string[]): Promise<void> {
+    if (ids.length === 0) return;
+
     const user = requireSignedInUser();
-    await deleteDoc(doc(db, 'users', user.uid, 'avatars', id));
+    const uniqueIds = [...new Set(ids)];
+    const batch = writeBatch(db);
+
+    for (const id of uniqueIds) {
+      batch.delete(doc(db, 'users', user.uid, 'avatars', id));
+    }
+
+    await batch.commit();
   }
 
   /**

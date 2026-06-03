@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState, useEffect, useMemo, useCallback, useRef, useDeferredValue } from 'react';
-import { ArrowLeft, LayoutGrid } from 'lucide-react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { ArrowLeft, Download, LayoutGrid, Link2, Sparkles, Trash2 } from 'lucide-react';
 import { Avatar } from '../../types';
 import { Button } from '../Button';
 import { AvatarDetailsModal } from '../AvatarDetailsModal';
@@ -7,17 +10,25 @@ import { Pagination } from '../Pagination';
 import { GalleryGrid } from '../GalleryGrid';
 import { InspectorPanel } from '../InspectorPanel';
 import { CollectionPreviewCard } from '../CollectionPreviewCard';
+import { ManagedImage } from '../ManagedImage';
 import {
   ALL_COLLECTION_ID,
   buildCollectionPreviews,
   collectionMatchesSearch,
-  getAvatarsInCollection,
   getAvatarDeletionIds,
+  getCollectionDetailPath,
+  getCollectionMemberIds,
   getCollectionPreviewLabel,
+  countLineageRepairTargets,
+  getLineageHealthIssues,
   normalizeAvatarLineage,
+  partitionCollectionPreviews,
   resolveCollectionRootId,
+  sortCollectionMembersBaseFirst,
   STANDALONE_COLLECTION_ID,
 } from '../../src/ui/collectionPreviews';
+import { useCollectionMembers } from '../../src/ui/hooks/useCollectionMembers';
+import { CollectionMemberStrip } from '../CollectionMemberStrip';
 
 interface CollectionStepProps {
   avatars: Avatar[];
@@ -29,11 +40,14 @@ interface CollectionStepProps {
   onDeleteAll: () => void;
   onDeleteAvatar?: (id: string) => void;
   onShareToFeed?: (avatar: Avatar) => void;
+  onMergeRemoteAvatars?: (avatars: Avatar[]) => void;
+  onAddVariantsInForge?: (baseAvatarId: string) => void;
+  onRefreshLibrary?: () => Promise<void | number>;
 }
 
 const DEFAULT_ITEMS_PER_PAGE = 12;
 const PAGE_SIZE_OPTIONS = [12, 24, 48] as const;
-type SortMode = 'newest' | 'oldest';
+type SortMode = 'base-first' | 'newest' | 'oldest';
 
 export const CollectionStep: React.FC<CollectionStepProps> = ({
   avatars,
@@ -44,7 +58,13 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
   onDeleteAll,
   onDeleteAvatar,
   onShareToFeed,
+  onMergeRemoteAvatars,
+  onAddVariantsInForge,
+  onRefreshLibrary,
 }) => {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const normalizedAvatars = useMemo(() => normalizeAvatarLineage(avatars), [avatars]);
   const [currentPage, setCurrentPage] = useState(1);
   const [isMultiSelectMode, setIsMultiSelectMode] = useState(false);
@@ -55,26 +75,78 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
   const [sortMode, setSortMode] = useState<SortMode>('newest');
   const [itemsPerPage, setItemsPerPage] = useState(DEFAULT_ITEMS_PER_PAGE);
   const [collectionView, setCollectionView] = useState<'overview' | 'detail'>('overview');
+  const [copyLinkState, setCopyLinkState] = useState<'idle' | 'copied'>('idle');
+  const [repairState, setRepairState] = useState<'idle' | 'working' | 'done'>('idle');
   const downloadQueueRef = useRef<string[]>([]);
   const downloadTimerRef = useRef<number | null>(null);
+  const mergedRemoteIdsRef = useRef<Set<string>>(new Set());
   const deferredSearchQuery = useDeferredValue(searchQuery);
 
   const avatarById = useMemo(() => {
     return new Map(normalizedAvatars.map((avatar) => [avatar.id, avatar]));
   }, [normalizedAvatars]);
-  const avatarByIdRef = useRef(avatarById);
+
+  const isOverview = collectionView === 'overview';
+  const isVariantCollection =
+    activeCollectionId !== ALL_COLLECTION_ID &&
+    activeCollectionId !== STANDALONE_COLLECTION_ID;
+
+  const {
+    members: collectionMembers,
+    remoteMembers,
+    loading: collectionLoading,
+    error: collectionSyncError,
+    syncedFromFirestore,
+    isLive,
+    retry: retryCollectionSync,
+  } = useCollectionMembers(activeCollectionId, normalizedAvatars, !isOverview);
+
+  const syncCollectionUrl = useCallback(
+    (rootId: string | null, view: 'overview' | 'detail') => {
+      const params = new URLSearchParams(searchParams.toString());
+      params.delete('focus');
+      if (view === 'overview' || !rootId || rootId === ALL_COLLECTION_ID) {
+        params.delete('collection');
+      } else {
+        params.set('collection', rootId);
+      }
+      const query = params.toString();
+      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    },
+    [pathname, router, searchParams]
+  );
+
+  const collectionBaseAvatar = useMemo(() => {
+    if (!isVariantCollection) return null;
+    return (
+      collectionMembers.find((avatar) => avatar.id === activeCollectionId) ??
+      collectionMembers[0] ??
+      null
+    );
+  }, [activeCollectionId, collectionMembers, isVariantCollection]);
+
+  const effectiveAvatarById = useMemo(() => {
+    if (isOverview) return avatarById;
+    const merged = normalizeAvatarLineage([
+      ...normalizedAvatars,
+      ...collectionMembers,
+    ]);
+    return new Map(merged.map((avatar) => [avatar.id, avatar]));
+  }, [avatarById, collectionMembers, isOverview, normalizedAvatars]);
+
+  const avatarByIdRef = useRef(effectiveAvatarById);
 
   useEffect(() => {
-    avatarByIdRef.current = avatarById;
-  }, [avatarById]);
+    avatarByIdRef.current = effectiveAvatarById;
+  }, [effectiveAvatarById]);
 
   useEffect(() => {
     setCurrentPage(1);
   }, [activeCollectionId, deferredSearchQuery, sortMode, itemsPerPage]);
 
   useEffect(() => {
-    setSelectedIds((currentIds) => currentIds.filter((id) => avatarById.has(id)));
-  }, [avatarById]);
+    setSelectedIds((currentIds) => currentIds.filter((id) => effectiveAvatarById.has(id)));
+  }, [effectiveAvatarById]);
 
   useEffect(() => {
     return () => {
@@ -95,6 +167,48 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
   }, [selectedAvatarId, isMultiSelectMode]);
 
   useEffect(() => {
+    if (focusAvatarId) return;
+
+    const focusParam = searchParams.get('focus');
+    const collectionParam = searchParams.get('collection');
+
+    if (focusParam) {
+      const avatar = avatarById.get(focusParam);
+      if (!avatar) return;
+      const rootId = resolveCollectionRootId(avatar, avatarById);
+      if (activeCollectionId === rootId && collectionView === 'detail') return;
+      setActiveCollectionId(rootId);
+      setCollectionView('detail');
+      setCurrentPage(1);
+      setSortMode(
+        rootId !== ALL_COLLECTION_ID && rootId !== STANDALONE_COLLECTION_ID
+          ? 'base-first'
+          : 'newest'
+      );
+      return;
+    }
+
+    if (collectionParam) {
+      if (activeCollectionId === collectionParam && collectionView === 'detail') return;
+      setActiveCollectionId(collectionParam);
+      setCollectionView('detail');
+      setCurrentPage(1);
+      if (
+        collectionParam !== ALL_COLLECTION_ID &&
+        collectionParam !== STANDALONE_COLLECTION_ID
+      ) {
+        setSortMode('base-first');
+      }
+      return;
+    }
+
+    if (collectionView === 'detail' && !collectionParam && !focusParam) {
+      setCollectionView('overview');
+      setActiveCollectionId(ALL_COLLECTION_ID);
+    }
+  }, [searchParams, focusAvatarId, avatarById, activeCollectionId, collectionView]);
+
+  useEffect(() => {
     if (!focusAvatarId) return;
     const avatar = avatarById.get(focusAvatarId);
     if (!avatar) return;
@@ -103,8 +217,30 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
     setActiveCollectionId(rootId);
     setCollectionView('detail');
     setCurrentPage(1);
+    setSortMode(
+      rootId !== ALL_COLLECTION_ID && rootId !== STANDALONE_COLLECTION_ID
+        ? 'base-first'
+        : 'newest'
+    );
+    syncCollectionUrl(rootId, 'detail');
     onFocusConsumed?.();
-  }, [focusAvatarId, avatarById, onFocusConsumed]);
+  }, [focusAvatarId, avatarById, onFocusConsumed, syncCollectionUrl]);
+
+  useEffect(() => {
+    if (!onMergeRemoteAvatars || isOverview || !remoteMembers?.length) return;
+
+    const newlyDiscovered = remoteMembers.filter(
+      (avatar) => !mergedRemoteIdsRef.current.has(avatar.id)
+    );
+    if (newlyDiscovered.length === 0) return;
+
+    newlyDiscovered.forEach((avatar) => mergedRemoteIdsRef.current.add(avatar.id));
+    onMergeRemoteAvatars(newlyDiscovered);
+  }, [remoteMembers, onMergeRemoteAvatars, isOverview]);
+
+  useEffect(() => {
+    mergedRemoteIdsRef.current = new Set(normalizedAvatars.map((avatar) => avatar.id));
+  }, [activeCollectionId]);
 
   const collectionPreviews = useMemo(
     () => buildCollectionPreviews(normalizedAvatars),
@@ -118,24 +254,40 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
     [collectionPreviews, normalizedSearch]
   );
 
+  const { all: allPreview, variantCollections, standalone: standalonePreview } = useMemo(
+    () => partitionCollectionPreviews(visibleCollectionPreviews),
+    [visibleCollectionPreviews]
+  );
+
   const activeCollectionLabel = useMemo(
     () => getCollectionPreviewLabel(activeCollectionId, normalizedAvatars),
     [activeCollectionId, normalizedAvatars]
   );
 
   const filteredAvatars = useMemo(() => {
-    const inCollection = getAvatarsInCollection(normalizedAvatars, activeCollectionId);
     const normalizedSearchValue = deferredSearchQuery.trim().toLowerCase();
 
     const filtered = !normalizedSearchValue
-      ? inCollection
-      : inCollection.filter((avatar) => avatar.prompt.toLowerCase().includes(normalizedSearchValue));
+      ? collectionMembers
+      : collectionMembers.filter((avatar) =>
+          avatar.prompt.toLowerCase().includes(normalizedSearchValue)
+        );
+
+    if (sortMode === 'base-first' && isVariantCollection) {
+      return sortCollectionMembersBaseFirst(filtered, activeCollectionId);
+    }
 
     return [...filtered].sort((a, b) => {
       if (sortMode === 'oldest') return a.createdAt - b.createdAt;
       return b.createdAt - a.createdAt;
     });
-  }, [activeCollectionId, normalizedAvatars, deferredSearchQuery, sortMode]);
+  }, [
+    activeCollectionId,
+    collectionMembers,
+    deferredSearchQuery,
+    isVariantCollection,
+    sortMode,
+  ]);
 
   const totalPages = Math.ceil(filteredAvatars.length / itemsPerPage);
   const paginatedAvatars = useMemo(() => {
@@ -152,19 +304,94 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
     setCurrentPage((page) => Math.min(page, Math.max(1, totalPages)));
   }, [totalPages]);
 
+  const syncFocusToUrl = useCallback(
+    (avatarId: string | null) => {
+      if (!isVariantCollection || isOverview) return;
+
+      const params = new URLSearchParams(searchParams.toString());
+      params.set('collection', activeCollectionId);
+      if (avatarId) {
+        params.set('focus', avatarId);
+      } else {
+        params.delete('focus');
+      }
+      const query = params.toString();
+      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    },
+    [activeCollectionId, isOverview, isVariantCollection, pathname, router, searchParams]
+  );
+
   const handleOpenCollection = useCallback((collectionId: string) => {
     setActiveCollectionId(collectionId);
     setCollectionView('detail');
     setCurrentPage(1);
     setSelectedIds([]);
+    setSortMode(
+      collectionId !== ALL_COLLECTION_ID && collectionId !== STANDALONE_COLLECTION_ID
+        ? 'base-first'
+        : 'newest'
+    );
+    syncCollectionUrl(collectionId, 'detail');
     onSelect('');
-  }, [onSelect]);
+  }, [onSelect, syncCollectionUrl]);
 
   const handleBackToOverview = useCallback(() => {
     setCollectionView('overview');
     setActiveCollectionId(ALL_COLLECTION_ID);
     setCurrentPage(1);
-  }, []);
+    syncCollectionUrl(null, 'overview');
+  }, [syncCollectionUrl]);
+
+  const handleCopyCollectionLink = useCallback(async () => {
+    if (typeof window === 'undefined') return;
+
+    const path =
+      isVariantCollection && activeCollectionId
+        ? getCollectionDetailPath(activeCollectionId)
+        : '/dashboard/collections';
+
+    const url = `${window.location.origin}${path}`;
+
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopyLinkState('copied');
+      window.setTimeout(() => setCopyLinkState('idle'), 2000);
+    } catch {
+      window.prompt('Copy collection link:', url);
+    }
+  }, [activeCollectionId, isVariantCollection]);
+
+  const handleDeleteEntireCollection = useCallback(() => {
+    if (!onDeleteAvatar || !isVariantCollection) return;
+
+    const memberIds = getCollectionMemberIds(
+      [...effectiveAvatarById.values()],
+      activeCollectionId
+    );
+    if (memberIds.length === 0) return;
+
+    const confirmed = window.confirm(
+      `Delete this entire collection (${memberIds.length} avatar${memberIds.length === 1 ? '' : 's'})? This cannot be undone.`
+    );
+    if (!confirmed) return;
+
+    const deleteScope = new Set<string>();
+    const avatarsForDelete = [...effectiveAvatarById.values()];
+    memberIds.forEach((id) => {
+      getAvatarDeletionIds(avatarsForDelete, id).forEach((avatarId) => deleteScope.add(avatarId));
+    });
+    deleteScope.forEach((id) => onDeleteAvatar(id));
+    setSelectedIds([]);
+    onSelect('');
+    handleBackToOverview();
+  }, [
+    activeCollectionId,
+    effectiveAvatarById,
+    handleBackToOverview,
+    isVariantCollection,
+    onDeleteAvatar,
+    onSelect,
+  ]);
 
   const handleToggleSelect = useCallback((id: string) => {
     if (isMultiSelectMode) {
@@ -173,7 +400,10 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
         if (nextSelected.has(id)) {
           nextSelected.delete(id);
           const updated = Array.from(nextSelected);
-          if (updated.length === 0) onSelect('');
+          if (updated.length === 0) {
+            onSelect('');
+            syncFocusToUrl(null);
+          }
           return updated;
         }
         nextSelected.add(id);
@@ -181,8 +411,9 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
       });
     } else {
       onSelect(id);
+      syncFocusToUrl(id);
     }
-  }, [isMultiSelectMode, onSelect]);
+  }, [isMultiSelectMode, onSelect, syncFocusToUrl]);
 
   const handleModeToggle = useCallback(() => {
     const newMode = !isMultiSelectMode;
@@ -240,36 +471,110 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
     runNextDownload();
   }, [runNextDownload]);
 
+  const handleDownloadEntireCollection = useCallback(() => {
+    if (collectionMembers.length === 0) return;
+    handleBatchDownload(collectionMembers.map((avatar) => avatar.id));
+  }, [collectionMembers, handleBatchDownload]);
+
   const handleBatchDelete = useCallback((ids: string[]) => {
-    if (ids.length === normalizedAvatars.length) {
+    const deleteScope = new Set<string>();
+    const avatarsForDelete = [...effectiveAvatarById.values()];
+    ids.forEach((id) => {
+      getAvatarDeletionIds(avatarsForDelete, id).forEach((avatarId) => deleteScope.add(avatarId));
+    });
+
+    const libraryIds = new Set(normalizedAvatars.map((avatar) => avatar.id));
+    if (
+      deleteScope.size > 0 &&
+      deleteScope.size === libraryIds.size &&
+      [...deleteScope].every((id) => libraryIds.has(id))
+    ) {
       onDeleteAll();
       setSelectedIds([]);
       return;
     }
 
     if (onDeleteAvatar) {
-      const deleteScope = new Set<string>();
-      ids.forEach((id) => {
-        getAvatarDeletionIds(normalizedAvatars, id).forEach((avatarId) => deleteScope.add(avatarId));
-      });
       deleteScope.forEach((id) => onDeleteAvatar(id));
     }
     setSelectedIds([]);
     onSelect('');
-  }, [normalizedAvatars.length, onDeleteAll, onDeleteAvatar, onSelect]);
+  }, [effectiveAvatarById, normalizedAvatars, onDeleteAll, onDeleteAvatar, onSelect]);
 
-  const activeAvatarForModal = selectedIds.length === 1 ? avatarById.get(selectedIds[0]) || null : null;
-  const isOverview = collectionView === 'overview';
-  const multiVariantCollectionCount = visibleCollectionPreviews.filter(
-    (preview) => preview.isMultiVariant && preview.id !== ALL_COLLECTION_ID
-  ).length;
-  const hasStandaloneBucket = visibleCollectionPreviews.some(
-    (preview) => preview.id === STANDALONE_COLLECTION_ID && preview.avatars.length > 0
+  const activeAvatarForModal =
+    selectedIds.length === 1 ? effectiveAvatarById.get(selectedIds[0]) || null : null;
+  const multiVariantCollectionCount = variantCollections.length;
+  const hasStandaloneBucket = Boolean(standalonePreview?.avatars.length);
+  const lineageHealthIssues = useMemo(
+    () => getLineageHealthIssues(normalizedAvatars),
+    [normalizedAvatars]
   );
+  const lineageRepairTargets = useMemo(
+    () => countLineageRepairTargets(normalizedAvatars),
+    [normalizedAvatars]
+  );
+
+  const handleRepairLibrary = useCallback(async () => {
+    if (!onRefreshLibrary) return;
+    setRepairState('working');
+    try {
+      await onRefreshLibrary();
+      setRepairState('done');
+      window.setTimeout(() => setRepairState('idle'), 2500);
+    } catch {
+      setRepairState('idle');
+    }
+  }, [onRefreshLibrary]);
+
+  const variantForgeBaseId = useMemo(() => {
+    if (isVariantCollection && collectionBaseAvatar) {
+      return collectionBaseAvatar.id;
+    }
+    if (
+      activeCollectionId === STANDALONE_COLLECTION_ID &&
+      collectionMembers.length === 1
+    ) {
+      return collectionMembers[0].id;
+    }
+    return null;
+  }, [
+    activeCollectionId,
+    collectionBaseAvatar,
+    collectionMembers,
+    isVariantCollection,
+  ]);
 
   return (
     <div className="flex flex-col-reverse lg:flex-row gap-8 items-start animate-fade-in pb-12 w-full">
       <div className="flex-1 w-full flex flex-col">
+        {(lineageHealthIssues.length > 0 || lineageRepairTargets > 0) && (
+          <div className="mb-4 rounded-xl border border-amber-500/25 bg-amber-950/20 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-amber-200/90">
+              {lineageHealthIssues.length > 0
+                ? `Lineage sync: ${lineageHealthIssues.join(' · ')}. `
+                : ''}
+              {lineageRepairTargets > 0
+                ? `${lineageRepairTargets} avatar${lineageRepairTargets === 1 ? '' : 's'} need lineage alignment (shared collection id). `
+                : ''}
+              Repair backfills, unifies collection ids per tree, and syncs to Firestore.
+            </p>
+            {onRefreshLibrary && (
+              <Button
+                variant="secondary"
+                onClick={() => void handleRepairLibrary()}
+                disabled={repairState === 'working'}
+                className="text-xs px-3 py-1.5"
+              >
+                {repairState === 'working'
+                  ? 'Repairing…'
+                  : repairState === 'done'
+                    ? 'Repaired'
+                    : 'Repair library'}
+              </Button>
+            )}
+          </div>
+        )}
+
         <div className="flex flex-col gap-3 mb-6 bg-slate-900/50 p-3 rounded-xl border border-slate-800/50">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 pl-2 min-w-0">
@@ -290,7 +595,15 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
                 <span className="text-xs font-mono text-slate-500">
                   {isOverview
                     ? `${multiVariantCollectionCount} variant collection${multiVariantCollectionCount === 1 ? '' : 's'}${hasStandaloneBucket ? ' · standalone bucket' : ''} · ${normalizedAvatars.length} avatars`
-                    : `${filteredAvatars.length} in this collection`}
+                    : `${filteredAvatars.length} in this collection${
+                        collectionLoading
+                          ? ' · syncing…'
+                          : isLive
+                            ? ' · live'
+                            : syncedFromFirestore
+                              ? ' · synced'
+                              : ''
+                      }`}
                 </span>
               </div>
             </div>
@@ -311,6 +624,46 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
                   All collections
                 </Button>
               )}
+              {!isOverview && onAddVariantsInForge && variantForgeBaseId && (
+                <Button
+                  variant="primary"
+                  onClick={() => onAddVariantsInForge(variantForgeBaseId)}
+                  className="text-xs px-3 py-1.5 inline-flex items-center gap-1"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Add variants in Forge
+                </Button>
+              )}
+              {!isOverview && isVariantCollection && (
+                <>
+                  <Button
+                    variant="ghost"
+                    onClick={handleCopyCollectionLink}
+                    className="text-xs px-3 py-1.5 inline-flex items-center gap-1"
+                  >
+                    <Link2 className="w-3.5 h-3.5" />
+                    {copyLinkState === 'copied' ? 'Link copied' : 'Copy link'}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    onClick={handleDownloadEntireCollection}
+                    className="text-xs px-3 py-1.5 inline-flex items-center gap-1"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Download all
+                  </Button>
+                  {onDeleteAvatar && (
+                    <Button
+                      variant="danger"
+                      onClick={handleDeleteEntireCollection}
+                      className="text-xs px-3 py-1.5 hidden sm:inline-flex items-center gap-1"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      Delete collection
+                    </Button>
+                  )}
+                </>
+              )}
               {!isOverview && (
                 <Button
                   variant={isMultiSelectMode ? 'primary' : 'secondary'}
@@ -322,6 +675,41 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
               )}
             </div>
           </div>
+
+          {!isOverview && isVariantCollection && collectionMembers.length > 1 && (
+            <CollectionMemberStrip
+              members={collectionMembers}
+              rootId={activeCollectionId}
+              selectedId={selectedIds[0] ?? selectedAvatarId}
+              onSelect={(id) => {
+                onSelect(id);
+                if (!isMultiSelectMode) setSelectedIds([id]);
+              }}
+            />
+          )}
+
+          {!isOverview && isVariantCollection && collectionBaseAvatar && (
+            <div className="flex gap-3 items-center rounded-xl border border-slate-800/80 bg-slate-950/60 p-3">
+              <ManagedImage
+                src={collectionBaseAvatar.imageData}
+                alt={collectionBaseAvatar.prompt}
+                className="w-16 h-16 rounded-lg object-cover border border-slate-700 shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#00e59b] mb-1">
+                  Collection base
+                </p>
+                <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed">
+                  {collectionBaseAvatar.prompt}
+                </p>
+                <p className="text-[10px] text-slate-500 font-mono mt-1">
+                  {collectionMembers.length} avatars ·{' '}
+                  {Math.max(0, collectionMembers.length - 1)} style variant
+                  {collectionMembers.length - 1 === 1 ? '' : 's'}
+                </p>
+              </div>
+            </div>
+          )}
 
           <div
             className={
@@ -361,6 +749,9 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
                     onChange={(event) => setSortMode(event.target.value as SortMode)}
                     className="h-10 w-full rounded-lg border border-slate-800 bg-slate-950 px-3 text-sm text-slate-200 outline-none focus:border-[#00e59b] focus:ring-2 focus:ring-[#00e59b]/20"
                   >
+                    {isVariantCollection && (
+                      <option value="base-first">Base first, then oldest</option>
+                    )}
                     <option value="newest">Newest first</option>
                     <option value="oldest">Oldest first</option>
                   </select>
@@ -406,19 +797,77 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
                 </Button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
-                {visibleCollectionPreviews.map((preview) => (
-                  <CollectionPreviewCard
-                    key={preview.id}
-                    preview={preview}
-                    onOpen={handleOpenCollection}
-                  />
-                ))}
+              <div className="space-y-8">
+                {allPreview && (
+                  <section>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 px-1">
+                      Library
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+                      <CollectionPreviewCard
+                        key={allPreview.id}
+                        preview={allPreview}
+                        onOpen={handleOpenCollection}
+                      />
+                    </div>
+                  </section>
+                )}
+
+                {variantCollections.length > 0 && (
+                  <section>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 px-1">
+                      Variant collections ({variantCollections.length})
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+                      {variantCollections.map((preview) => (
+                        <CollectionPreviewCard
+                          key={preview.id}
+                          preview={preview}
+                          onOpen={handleOpenCollection}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {standalonePreview && standalonePreview.avatars.length > 0 && (
+                  <section>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 px-1">
+                      Standalone
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+                      <CollectionPreviewCard
+                        key={standalonePreview.id}
+                        preview={standalonePreview}
+                        onOpen={handleOpenCollection}
+                      />
+                    </div>
+                  </section>
+                )}
               </div>
             )}
           </>
         ) : (
           <>
+            {collectionSyncError && (
+              <div className="mb-3 text-xs text-amber-400/90 border border-amber-500/20 bg-amber-950/20 rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+                <p>
+                  Could not refresh from the server — showing local copies. {collectionSyncError}
+                </p>
+                <Button
+                  variant="secondary"
+                  onClick={retryCollectionSync}
+                  className="text-xs px-3 py-1 shrink-0"
+                >
+                  Retry sync
+                </Button>
+              </div>
+            )}
+            {collectionLoading && (
+              <p className="mb-3 text-xs text-slate-500 font-mono animate-pulse">
+                Syncing collection from cloud…
+              </p>
+            )}
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
               <span>
                 Showing <span className="text-slate-300">{resultStart}-{resultEnd}</span> of{' '}
@@ -484,7 +933,7 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
         <div className="w-full lg:w-[380px] lg:sticky lg:top-8 shrink-0 flex flex-col gap-4">
           <InspectorPanel
             selectedIds={selectedIds}
-            avatarById={avatarById}
+            avatarById={effectiveAvatarById}
             onClose={handleClearSelection}
             onDelete={handleBatchDelete}
             onDownload={handleBatchDownload}
@@ -493,6 +942,16 @@ export const CollectionStep: React.FC<CollectionStepProps> = ({
               setIsDetailsOpen(true);
             }}
             onShareToFeed={onShareToFeed}
+            onViewCollectionBase={(baseId) => {
+              onSelect(baseId);
+              setSelectedIds([baseId]);
+            }}
+            onAddVariantsInForge={
+              onAddVariantsInForge && isVariantCollection && variantForgeBaseId
+                ? () => onAddVariantsInForge(variantForgeBaseId)
+                : undefined
+            }
+            collectionRootId={isVariantCollection ? activeCollectionId : undefined}
           />
         </div>
       )}

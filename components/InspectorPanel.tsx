@@ -4,9 +4,10 @@ import { Button } from './Button';
 import { ManagedImage } from './ManagedImage';
 import {
   getAvatarDeletionIds,
-  getCollectionMemberCount,
   isCollectionBase,
   normalizeAvatarLineage,
+  getCollectionContext,
+  getCollectionDetailPath,
   resolveCollectionRootId,
 } from '../src/ui/collectionPreviews';
 
@@ -18,6 +19,9 @@ interface InspectorPanelProps {
   onDownload: (ids: string[]) => void;
   onViewDetails: (id: string) => void;
   onShareToFeed?: (avatar: Avatar) => void;
+  onViewCollectionBase?: (baseId: string) => void;
+  onAddVariantsInForge?: () => void;
+  collectionRootId?: string;
 }
 
 export const InspectorPanel: React.FC<InspectorPanelProps> = ({
@@ -28,6 +32,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   onDownload,
   onViewDetails,
   onShareToFeed,
+  onViewCollectionBase,
+  onAddVariantsInForge,
+  collectionRootId,
 }) => {
   const normalizedById = useMemo(() => {
     const avatars = normalizeAvatarLineage([...avatarById.values()]);
@@ -72,8 +79,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   }
 
   const allAvatars = [...normalizedById.values()];
-  const rootId = resolveCollectionRootId(primaryAvatar, normalizedById);
-  const collectionSize = getCollectionMemberCount(allAvatars, rootId);
+  const collectionContext = getCollectionContext(primaryAvatar, allAvatars);
+  const rootId = collectionContext.rootId;
+  const collectionSize = collectionContext.memberCount;
   const isBase = isCollectionBase(primaryAvatar, normalizedById);
   const deleteIds = getAvatarDeletionIds(allAvatars, primaryAvatar.id);
   const cascadeDelete = deleteIds.length > 1;
@@ -164,6 +172,32 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
           <p className="text-[10px] text-slate-500">
             {isBase ? 'This is the base avatar for the collection.' : 'Style variant linked to the base avatar.'}
           </p>
+          <div className="flex flex-wrap gap-3 pt-0.5">
+            {collectionContext.variantCount > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (typeof window === 'undefined') return;
+                  const url = `${window.location.origin}${getCollectionDetailPath(rootId, {
+                    focusAvatarId: primaryAvatar.id,
+                  })}`;
+                  void navigator.clipboard.writeText(url);
+                }}
+                className="text-[10px] text-[#00e59b] hover:text-emerald-300 underline underline-offset-2"
+              >
+                Copy collection link
+              </button>
+            )}
+            {onAddVariantsInForge && collectionRootId && (
+              <button
+                type="button"
+                onClick={onAddVariantsInForge}
+                className="text-[10px] text-[#00e59b] hover:text-emerald-300 underline underline-offset-2"
+              >
+                Add variants in Forge
+              </button>
+            )}
+          </div>
         </div>
 
         {parentAvatar && (
@@ -179,6 +213,15 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
               />
               <p className="text-[10px] text-slate-400 leading-relaxed line-clamp-3">{parentAvatar.prompt}</p>
             </div>
+            {onViewCollectionBase && rootId !== primaryAvatar.id && (
+              <Button
+                variant="ghost"
+                onClick={() => onViewCollectionBase(rootId)}
+                className="w-full justify-center text-xs text-slate-400 hover:text-white"
+              >
+                View collection base
+              </Button>
+            )}
           </div>
         )}
 

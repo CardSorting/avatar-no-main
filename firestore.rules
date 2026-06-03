@@ -110,17 +110,83 @@ service cloud.firestore {
         && request.resource.data.subscription.status == resource.data.subscription.status;
     }
 
-    function validAvatar(avatarId) {
-      return request.resource.data.keys().hasOnly([
-          'id', 'imageData', 'prompt', 'createdAt', 'parentId', 'collectionId', 'category'
-        ])
+    // --- Avatar collection lineage (parent base + style variants) ---
+
+    function avatarAllowedKeys() {
+      return [
+        'id', 'imageData', 'prompt', 'createdAt',
+        'parentId', 'collectionId', 'category'
+      ];
+    }
+
+    function avatarHasAllowedKeysOnly() {
+      return request.resource.data.keys().hasOnly(avatarAllowedKeys());
+    }
+
+    function validAvatarReferenceId(value) {
+      return value is string
+        && value.size() > 0
+        && value.size() <= 160;
+    }
+
+    function validAvatarCore(avatarId) {
+      return avatarHasAllowedKeysOnly()
         && request.resource.data.id == avatarId
         && validString(request.resource.data.imageData, 12000000)
         && validString(request.resource.data.prompt, 4000)
         && validTimestampNumber(request.resource.data.createdAt)
-        && (!('parentId' in request.resource.data) || validOptionalString(request.resource.data.parentId, 160))
-        && (!('collectionId' in request.resource.data) || validOptionalString(request.resource.data.collectionId, 160))
-        && (!('category' in request.resource.data) || validOptionalString(request.resource.data.category, 80));
+        && (!('parentId' in request.resource.data)
+          || validAvatarReferenceId(request.resource.data.parentId))
+        && (!('collectionId' in request.resource.data)
+          || validAvatarReferenceId(request.resource.data.collectionId))
+        && (!('category' in request.resource.data)
+          || validOptionalString(request.resource.data.category, 80));
+    }
+
+    // Variants reference a parent job id; base avatars must not self-reference.
+    function validAvatarLineage(avatarId) {
+      return (!('parentId' in request.resource.data)
+        || request.resource.data.parentId != avatarId);
+    }
+
+    function validAvatarImmutableFields() {
+      return request.resource.data.id == resource.data.id
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    // Lineage fields may be backfilled (e.g. variant saved before base) but not reparented.
+    function validAvatarLineageMutation() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+
+      return (!changed.hasAny(['parentId'])
+        || (
+          (!('parentId' in resource.data)
+            && (!('parentId' in request.resource.data)
+              || validAvatarReferenceId(request.resource.data.parentId)))
+          || (('parentId' in resource.data)
+            && ('parentId' in request.resource.data)
+            && request.resource.data.parentId == resource.data.parentId)
+        ))
+        && (!changed.hasAny(['collectionId'])
+        || (
+          (!('collectionId' in resource.data)
+            && (!('collectionId' in request.resource.data)
+              || validAvatarReferenceId(request.resource.data.collectionId)))
+          || (('collectionId' in resource.data)
+            && ('collectionId' in request.resource.data)
+            && request.resource.data.collectionId == resource.data.collectionId)
+        ));
+    }
+
+    function validAvatarCreate(avatarId) {
+      return validAvatarCore(avatarId) && validAvatarLineage(avatarId);
+    }
+
+    function validAvatarUpdate(avatarId) {
+      return validAvatarCore(avatarId)
+        && validAvatarLineage(avatarId)
+        && validAvatarImmutableFields()
+        && validAvatarLineageMutation();
     }
 
     function validComment(comment) {
@@ -209,7 +275,8 @@ service cloud.firestore {
 
       match /avatars/{avatarId} {
         allow read, delete: if isOwner(userId);
-        allow create, update: if isOwner(userId) && validAvatar(avatarId);
+        allow create: if isOwner(userId) && validAvatarCreate(avatarId);
+        allow update: if isOwner(userId) && validAvatarUpdate(avatarId);
       }
     }
 

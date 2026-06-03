@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../Button';
 import { Modal } from '../Modal';
 import { DEFAULT_AVATAR_PROMPT } from '../../constants';
@@ -8,6 +8,10 @@ import { ManagedImage } from '../ManagedImage';
 import { BatchProgress } from '../realtime/BatchProgress';
 import type { BatchImage } from '../../src/ui/hooks/useBatchProgress';
 import type { BatchState } from '../../src/infrastructure/batchApi';
+import type { QueueItem } from '../../src/domain/models/Trait';
+import { ForgeVariantQueue } from '../ForgeVariantQueue';
+import { ForgeBasePicker } from '../ForgeBasePicker';
+import { getCollectionContext } from '../../src/ui/collectionPreviews';
 
 interface IdeationStepProps {
   onGenerate: (prompt: string, referenceImage?: string) => void;
@@ -16,6 +20,22 @@ interface IdeationStepProps {
   latestAvatar?: Avatar;
   onOpenGallery?: () => void;
   activeBatchId?: string | null;
+  activeBatchParentId?: string | null;
+  activeBatchCollectionId?: string | null;
+  variantQueue?: QueueItem[];
+  batchProgress?: { current: number; total: number } | null;
+  libraryAvatars?: Avatar[];
+  onSelectBaseAvatar?: (id: string) => void;
+  onAddVariantPrompt?: (text: string) => void;
+  onRemoveVariantPrompt?: (id: string) => void;
+  onClearVariantQueue?: () => void;
+  onRunVariantBatch?: () => void;
+  maxVariantBatchSize?: number;
+  creditsPerEdit?: number;
+  creditsRemaining?: number;
+  completedVariantBatchParentId?: string | null;
+  onDismissVariantBatchComplete?: () => void;
+  onViewVariantCollection?: (parentId: string) => void;
   onBatchImageCompleted?: (image: BatchImage) => void;
   onBatchTerminal?: (batch: BatchState) => void;
 }
@@ -43,10 +63,37 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({
   latestAvatar,
   onOpenGallery,
   activeBatchId,
+  activeBatchParentId,
+  activeBatchCollectionId,
+  variantQueue = [],
+  batchProgress = null,
+  libraryAvatars = [],
+  onSelectBaseAvatar,
+  onAddVariantPrompt,
+  onRemoveVariantPrompt,
+  onClearVariantQueue,
+  onRunVariantBatch,
+  maxVariantBatchSize = 2,
+  creditsPerEdit = 2,
+  creditsRemaining,
+  completedVariantBatchParentId,
+  onDismissVariantBatchComplete,
+  onViewVariantCollection,
   onBatchImageCompleted,
   onBatchTerminal,
 }) => {
   const [prompt, setPrompt] = useState(DEFAULT_AVATAR_PROMPT);
+
+  const forgeCollectionContext = useMemo(() => {
+    if (!latestAvatar) return null;
+    return getCollectionContext(latestAvatar, libraryAvatars);
+  }, [latestAvatar, libraryAvatars]);
+
+  useEffect(() => {
+    if (latestAvatar?.id && onSelectBaseAvatar) {
+      onSelectBaseAvatar(latestAvatar.id);
+    }
+  }, [latestAvatar?.id, onSelectBaseAvatar]);
 
   useEffect(() => {
     const seed = localStorage.getItem('galx_remix_seed_prompt');
@@ -332,10 +379,113 @@ export const IdeationStep: React.FC<IdeationStepProps> = ({
         </div>
       </div>
 
+      {latestAvatar && onRunVariantBatch && onAddVariantPrompt && (
+        <div className="mt-6 space-y-3">
+          {forgeCollectionContext && forgeCollectionContext.memberCount > 1 && onOpenGallery && (
+            <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[11px] text-slate-400">
+                Selected base is in a {forgeCollectionContext.memberCount}-avatar collection (
+                {forgeCollectionContext.variantCount} variant
+                {forgeCollectionContext.variantCount === 1 ? '' : 's'}).
+              </p>
+              <button
+                type="button"
+                onClick={onOpenGallery}
+                className="text-[11px] font-semibold text-[#00e59b] hover:text-emerald-300 underline shrink-0"
+              >
+                Open collection
+              </button>
+            </div>
+          )}
+          {onSelectBaseAvatar && libraryAvatars.length > 1 && (
+            <ForgeBasePicker
+              avatars={libraryAvatars}
+              selectedId={latestAvatar.id}
+              onSelect={onSelectBaseAvatar}
+              disabled={isGenerating}
+            />
+          )}
+          <ForgeVariantQueue
+            baseAvatar={latestAvatar}
+            libraryAvatars={libraryAvatars}
+            queue={variantQueue}
+            isBatching={isGenerating}
+            batchProgress={batchProgress}
+            onAddPrompt={onAddVariantPrompt}
+            onRemoveItem={onRemoveVariantPrompt ?? (() => {})}
+            onClearQueue={onClearVariantQueue ?? (() => {})}
+            onRunBatch={onRunVariantBatch}
+            maxVariants={maxVariantBatchSize}
+            creditsPerEdit={creditsPerEdit}
+            creditsRemaining={creditsRemaining}
+          />
+        </div>
+      )}
+
+      {completedVariantBatchParentId && !activeBatchId && onViewVariantCollection && (
+        <div className="mt-6 rounded-xl border border-[#00e59b]/25 bg-[#00e59b]/5 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-slate-300">
+            Variant batch finished — new style edits were linked to your collection.
+          </p>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onViewVariantCollection(completedVariantBatchParentId)}
+              className="text-[11px] font-semibold text-[#00e59b] hover:text-emerald-300 underline"
+            >
+              View collection
+            </button>
+            {onDismissVariantBatchComplete && (
+              <button
+                type="button"
+                onClick={onDismissVariantBatchComplete}
+                className="text-[11px] text-slate-500 hover:text-slate-300"
+              >
+                Dismiss
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {activeBatchId && (
-        <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/45 p-4">
+        <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/45 p-4 space-y-3">
+          {activeBatchParentId && (
+            <div className="rounded-xl border border-[#00e59b]/20 bg-[#00e59b]/5 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-[10px] font-mono uppercase tracking-wider text-[#00e59b]">
+                  Style variant batch
+                </p>
+                <p className="text-xs text-slate-300 mt-0.5">
+                  New images link to your selected base avatar as collection variants.
+                </p>
+                {activeBatchCollectionId && (
+                  <p className="text-[10px] text-slate-500 font-mono mt-1 truncate max-w-md">
+                    Collection · {activeBatchCollectionId}
+                  </p>
+                )}
+              </div>
+              {onOpenGallery && (
+                <button
+                  type="button"
+                  onClick={onOpenGallery}
+                  className="text-[11px] font-semibold text-[#00e59b] hover:text-emerald-300 underline shrink-0"
+                >
+                  View collection
+                </button>
+              )}
+            </div>
+          )}
           <BatchProgress
             batchId={activeBatchId}
+            lineageDefaults={
+              activeBatchParentId
+                ? {
+                    parentJobId: activeBatchParentId,
+                    collectionId: activeBatchCollectionId ?? null,
+                  }
+                : undefined
+            }
             onImageCompleted={onBatchImageCompleted}
             onTerminal={onBatchTerminal}
           />

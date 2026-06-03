@@ -20,6 +20,16 @@ import { SaaSStep } from './steps/SaaSStep';
 import { LandingPage } from './saas/LandingPage';
 import { OnboardingFlow } from './saas/OnboardingFlow';
 import { OverviewPage } from './saas/OverviewPage';
+import {
+  getCollectionDetailPath,
+  getAvatarsInCollection,
+  getMaxStyleEditsPerBatch,
+  normalizeAvatarLineage,
+  resolveCollectionRootId,
+  summarizeLibraryCollections,
+} from '../src/ui/collectionPreviews';
+import { getPlanConfig } from '../src/domain/models/UserProfile';
+import type { BatchState } from '../src/infrastructure/batchApi';
 import { DashboardHeader } from './DashboardHeader';
 import { DashboardSidebar } from './DashboardSidebar';
 
@@ -50,8 +60,43 @@ export function AvatarApp({
   initialOnboardingLogin = false,
 }: AvatarAppProps) {
   const router = useRouter();
-  const { state, selectedAvatar, traits, actions, evolutionState, getTraitsByCategory } =
+
+  const { state, selectedAvatar, creditsPerEdit, traits, actions, evolutionState, getTraitsByCategory } =
     useAvatarStudio(storageService);
+
+  const collectionStats = useMemo(
+    () => summarizeLibraryCollections(normalizeAvatarLineage(state.avatars)),
+    [state.avatars]
+  );
+
+  const forgeFocusAvatar = useMemo(() => {
+    if (state.selectedAvatarId) {
+      return state.avatars.find((avatar) => avatar.id === state.selectedAvatarId);
+    }
+    return state.avatars[0];
+  }, [state.avatars, state.selectedAvatarId]);
+
+  const planConfig = useMemo(() => getPlanConfig(state.tier), [state.tier]);
+
+  const handleBatchTerminal = (batch?: BatchState) => {
+    const { variantParentId } = actions.finishActiveBatch(batch);
+    void actions.refreshLibrary();
+    if (variantParentId && batch?.status === 'completed') {
+      setCompletedVariantBatchParentId(variantParentId);
+    }
+  };
+
+  const handleRunVariantBatch = () => {
+    setCompletedVariantBatchParentId(null);
+    void actions.runBatch();
+  };
+
+  const handleViewVariantCollection = (parentId: string) => {
+    setCompletedVariantBatchParentId(null);
+    setCollectionFocusAvatarId(parentId);
+    router.push(`/dashboard/collections?collection=${encodeURIComponent(parentId)}`);
+    handleTabChange('collections', { preserveCollectionFocus: true });
+  };
 
   const { authReady, user, profile, isAuthenticated, requiresOnboarding } = useFirebaseSession();
 
@@ -59,6 +104,9 @@ export function AvatarApp({
   const [dashboardTab, setDashboardTab] = useState<DashboardTab>(initialDashboardTab);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [collectionFocusAvatarId, setCollectionFocusAvatarId] = useState<string | null>(null);
+  const [completedVariantBatchParentId, setCompletedVariantBatchParentId] = useState<
+    string | null
+  >(null);
   const [onboardingTargetTab, setOnboardingTargetTab] =
     useState<OnboardingTargetTab>(initialOnboardingTargetTab);
   const [onboardingLogin, setOnboardingLogin] = useState(initialOnboardingLogin);
@@ -219,10 +267,54 @@ export function AvatarApp({
   };
 
   const handleOpenCollectionsFromForge = () => {
-    if (state.selectedAvatarId) {
-      setCollectionFocusAvatarId(state.selectedAvatarId);
+    const selectedId = state.selectedAvatarId;
+    if (!selectedId) {
+      router.push('/dashboard/collections');
+      handleTabChange('collections', { preserveCollectionFocus: true });
+      return;
+    }
+
+    const normalized = normalizeAvatarLineage(state.avatars);
+    const avatarById = new Map(normalized.map((avatar) => [avatar.id, avatar]));
+    const selected = avatarById.get(selectedId);
+    if (!selected) {
+      router.push('/dashboard/collections');
+      handleTabChange('collections', { preserveCollectionFocus: true });
+      return;
+    }
+
+    const rootId = resolveCollectionRootId(selected, avatarById);
+    const members = getAvatarsInCollection(normalized, rootId);
+    const focusAvatarId = selectedId !== rootId ? selectedId : undefined;
+
+    if (members.length > 1) {
+      if (focusAvatarId) setCollectionFocusAvatarId(focusAvatarId);
+      router.push(getCollectionDetailPath(rootId, { focusAvatarId }));
+    } else {
+      setCollectionFocusAvatarId(selectedId);
+      router.push(getCollectionDetailPath(rootId, { focusAvatarId: selectedId }));
     }
     handleTabChange('collections', { preserveCollectionFocus: true });
+  };
+
+  const handleAddVariantsInForge = (baseAvatarId: string) => {
+    actions.selectAvatar(baseAvatarId);
+    actions.clearQueue();
+    setCollectionFocusAvatarId(null);
+    setDashboardTab('forge');
+    setIsMobileMenuOpen(false);
+    router.push('/dashboard/forge');
+  };
+
+  const handleOpenCollectionFromOverview = (collectionRootId: string, focusAvatarId?: string) => {
+    const path = focusAvatarId
+      ? `/dashboard/collections?focus=${encodeURIComponent(focusAvatarId)}`
+      : `/dashboard/collections?collection=${encodeURIComponent(collectionRootId)}`;
+    if (focusAvatarId) {
+      setCollectionFocusAvatarId(focusAvatarId);
+    }
+    router.push(path);
+    handleTabChange('collections', { preserveCollectionFocus: Boolean(focusAvatarId) });
   };
 
   const handleGoHome = () => {
@@ -282,6 +374,7 @@ export function AvatarApp({
           email={activeEmail}
           planName={saasDisplayState.subscription.planName}
           dashboardTab={dashboardTab}
+          collectionsBadgeCount={collectionStats.variantCollectionCount}
           onTabChange={handleTabChange}
           onLogout={handleLogout}
           isMobileMenuOpen={isMobileMenuOpen}
@@ -297,6 +390,7 @@ export function AvatarApp({
                 subscription={saasDisplayState.subscription}
                 avatars={state.avatars}
                 onNavigateTab={handleTabChange}
+                onOpenCollection={handleOpenCollectionFromOverview}
                 onQuickGenerate={handleQuickGenerate}
                 selectedModel={state.selectedModel}
                 onSelectModel={actions.setModel}
@@ -307,11 +401,27 @@ export function AvatarApp({
                 onGenerate={(prompt) => actions.generate(prompt)}
                 onBatchGenerate={(items) => actions.generateBatch(items)}
                 isGenerating={state.loadingState === 'generating' || state.loadingState === 'batching'}
-                latestAvatar={selectedAvatar}
+                latestAvatar={forgeFocusAvatar}
                 onOpenGallery={handleOpenCollectionsFromForge}
                 activeBatchId={state.activeBatchId}
+                activeBatchParentId={state.activeBatchParentId}
+                activeBatchCollectionId={state.activeBatchCollectionId}
+                variantQueue={state.queue}
+                batchProgress={state.batchProgress}
+                libraryAvatars={state.avatars}
+                onSelectBaseAvatar={actions.selectAvatar}
+                onAddVariantPrompt={actions.addTextToQueue}
+                onRemoveVariantPrompt={actions.removeQueueItem}
+                onClearVariantQueue={actions.clearQueue}
+                onRunVariantBatch={handleRunVariantBatch}
+                maxVariantBatchSize={getMaxStyleEditsPerBatch(planConfig.maxBatchSize)}
+                creditsPerEdit={creditsPerEdit}
+                creditsRemaining={state.creditsRemaining}
+                completedVariantBatchParentId={completedVariantBatchParentId}
+                onDismissVariantBatchComplete={() => setCompletedVariantBatchParentId(null)}
+                onViewVariantCollection={handleViewVariantCollection}
                 onBatchImageCompleted={actions.acceptBatchAvatar}
-                onBatchTerminal={actions.finishActiveBatch}
+                onBatchTerminal={handleBatchTerminal}
               />
             )}
             {dashboardTab === 'collections' && (
@@ -324,6 +434,9 @@ export function AvatarApp({
                 onDeleteAll={actions.deleteAll}
                 onDeleteAvatar={actions.deleteAvatar}
                 onShareToFeed={shareToFeed}
+                onMergeRemoteAvatars={actions.mergeRemoteAvatars}
+                onAddVariantsInForge={handleAddVariantsInForge}
+                onRefreshLibrary={actions.repairAndSyncLibrary}
               />
             )}
             {dashboardTab === 'billing' && (

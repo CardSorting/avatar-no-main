@@ -119,6 +119,11 @@ export const CollectionPreviewCard: React.FC<CollectionPreviewCardProps> = ({
           </span>
         </div>
         <p className="text-[10px] text-slate-400 leading-relaxed">{preview.subtitle}</p>
+        {preview.collectionId && isMultiVariant && (
+          <p className="text-[9px] text-slate-600 font-mono truncate" title={preview.collectionId}>
+            Batch id · {preview.collectionId.slice(0, 8)}…
+          </p>
+        )}
         <p className="text-[10px] text-slate-500 font-mono">{formatRelativeTime(preview.updatedAt)}</p>
       </div>
     </button>

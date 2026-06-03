@@ -16,6 +16,7 @@ interface DashboardSidebarProps {
   email: string;
   planName: string;
   dashboardTab: 'overview' | 'forge' | 'collections' | 'billing';
+  collectionsBadgeCount?: number;
   onTabChange: (tabId: 'overview' | 'forge' | 'collections' | 'billing') => void;
   onLogout: () => void;
   isMobileMenuOpen: boolean;
@@ -34,6 +35,7 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
   email,
   planName,
   dashboardTab,
+  collectionsBadgeCount = 0,
   onTabChange,
   onLogout,
   isMobileMenuOpen,
@@ -77,7 +79,12 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
                       : 'text-slate-400 hover:bg-slate-950 hover:text-white'}`}
                 >
                   <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#00e59b]' : 'text-slate-500'}`} />
-                  <span>{item.name}</span>
+                  <span className="flex-1 text-left">{item.name}</span>
+                  {item.id === 'collections' && collectionsBadgeCount > 0 && (
+                    <span className="text-[9px] font-mono font-bold min-w-[1.25rem] text-center px-1.5 py-0.5 rounded-full bg-[#00e59b]/15 text-[#00e59b] border border-[#00e59b]/25">
+                      {collectionsBadgeCount}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -143,7 +150,12 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
                           : 'text-slate-400 hover:bg-slate-950'}`}
                     >
                       <Icon className="w-4 h-4 text-slate-500 shrink-0" />
-                      <span>{item.name}</span>
+                      <span className="flex-1 text-left">{item.name}</span>
+                      {item.id === 'collections' && collectionsBadgeCount > 0 && (
+                        <span className="text-[9px] font-mono font-bold min-w-[1.25rem] text-center px-1.5 py-0.5 rounded-full bg-[#00e59b]/15 text-[#00e59b] border border-[#00e59b]/25">
+                          {collectionsBadgeCount}
+                        </span>
+                      )}
                     </button>
                   );
                 })}

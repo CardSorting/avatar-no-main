@@ -1,5 +1,9 @@
 /**
  * [LAYER: DOMAIN]
+ *
+ * Legacy named-collection entity. Parent-anchored avatar groups in the studio
+ * are modeled via `Avatar.parentId` / `Avatar.collectionId` and
+ * `CollectionLineage` rules — not persisted as separate Collection documents.
  */
 // [DOMAIN LAYER] Pure business entity — no I/O, no React, no external dependencies
 

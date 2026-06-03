@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   DEFAULT_BATCH_IMAGE_PREVIEW_LIMIT,
   type BatchImage,
+  type BatchLineageDefaults,
   useBatchProgress,
 } from '@/src/ui/hooks/useBatchProgress';
 import { deriveTierProgress, groupImagesByTier, tierProgressPercent } from '@/src/ui/hooks/collectionProgress';
@@ -17,6 +18,7 @@ import { ManagedImage } from '../ManagedImage';
 
 interface BatchProgressProps {
   batchId: string | null;
+  lineageDefaults?: BatchLineageDefaults;
   onCancelled?: () => void;
   onImageCompleted?: (image: BatchImage) => void;
   onTerminal?: (batch: BatchState) => void;
@@ -24,8 +26,18 @@ interface BatchProgressProps {
 
 const PREVIEW_PAGE_SIZE = 12;
 
-export function BatchProgress({ batchId, onCancelled, onImageCompleted, onTerminal }: BatchProgressProps) {
-  const { batch, images, loading, error } = useBatchProgress(batchId, DEFAULT_BATCH_IMAGE_PREVIEW_LIMIT);
+export function BatchProgress({
+  batchId,
+  lineageDefaults,
+  onCancelled,
+  onImageCompleted,
+  onTerminal,
+}: BatchProgressProps) {
+  const { batch, images, loading, error } = useBatchProgress(
+    batchId,
+    DEFAULT_BATCH_IMAGE_PREVIEW_LIMIT,
+    lineageDefaults
+  );
   const [page, setPage] = useState(1);
   const deliveredImageIdsRef = useRef(new Set<string>());
   const deliveredTerminalIdRef = useRef<string | null>(null);
