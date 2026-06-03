@@ -128,6 +128,58 @@ defmodule AvatarBackendWeb.BatchControllerTest do
     assert batch.reference_image == "https://cdn.example.test/source.png"
   end
 
+  test "creates a programmatic generation batch", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn =
+      conn
+      |> auth(uid)
+      |> post(
+        "/api/batches",
+        Jason.encode!(%{
+          "programmatic" => %{
+            "promptTemplate" => "{{style}} avatar of {{subject}} variant {{variant}}",
+            "variables" => %{
+              "style" => ["cinematic", "editorial"],
+              "subject" => ["founder", "designer"]
+            },
+            "variants" => 2,
+            "model" => "google/gemini-2.5-flash-image"
+          }
+        })
+      )
+
+    body = json_response(conn, 202)
+    assert body["totalJobs"] == 8
+
+    jobs =
+      body["id"]
+      |> AvatarBackend.Batches.list_jobs()
+      |> Enum.map(& &1.prompt)
+
+    assert "cinematic avatar of founder variant 1" in jobs
+    assert "editorial avatar of designer variant 2" in jobs
+  end
+
+  test "rejects invalid programmatic generation recipes", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn =
+      conn
+      |> auth(uid)
+      |> post(
+        "/api/batches",
+        Jason.encode!(%{
+          "programmatic" => %{
+            "promptTemplate" => "{{style}} avatar of {{missing}}",
+            "variables" => %{"style" => ["cinematic"]}
+          }
+        })
+      )
+
+    assert json_response(conn, 400)["error"] =~ "variables"
+  end
+
   test "shows a batch the user owns and 404s otherwise", %{conn: conn} do
     uid = "u-#{System.unique_integer([:positive])}"
 

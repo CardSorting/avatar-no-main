@@ -333,6 +333,55 @@ defmodule AvatarBackend.BatchesTest do
     refute_receive {:cloud_task_enqueued, _job}, 200
   end
 
+  test "creates a batch from a programmatic generation recipe" do
+    u = uid()
+
+    recipe = %{
+      "promptTemplate" => "A {{style}} avatar of {{subject}} variant {{variant}} job {{index}}",
+      "variables" => %{
+        "style" => ["cinematic", "editorial"],
+        "subject" => ["founder", "designer"]
+      },
+      "variants" => 2,
+      "model" => "google/gemini-2.5-flash-image"
+    }
+
+    assert {:ok, %Batch{} = batch} = Batches.create_programmatic_batch(u, recipe)
+    assert batch.total_jobs == 8
+
+    jobs = Batches.list_jobs(batch.id)
+    prompts = Enum.map(jobs, & &1.prompt)
+
+    assert "A cinematic avatar of founder variant 1 job 1" in prompts
+    assert "A editorial avatar of designer variant 2 job 8" in prompts
+    assert Enum.all?(jobs, &(&1.model == "google/gemini-2.5-flash-image"))
+  end
+
+  test "programmatic generation rejects invalid recipes" do
+    u = uid()
+
+    assert {:error, :missing_prompt_template} =
+             Batches.create_programmatic_batch(u, %{"variables" => %{"style" => ["a"]}})
+
+    assert {:error, :invalid_variables} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "A {{style}} avatar",
+               "variables" => %{"style" => []}
+             })
+
+    assert {:error, :invalid_variant_count} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "A portrait",
+               "variants" => 0
+             })
+
+    assert {:error, :unresolved_template_variables} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "A {{missing}} avatar",
+               "variables" => %{"style" => ["cinematic"]}
+             })
+  end
+
   test "keeps shared batch reference server-side only" do
     u = uid()
 

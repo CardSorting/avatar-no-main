@@ -6,7 +6,7 @@ defmodule AvatarBackend.Batches do
   """
   require Logger
 
-  alias AvatarBackend.Batches.{AvatarJob, Batch, Orchestrator}
+  alias AvatarBackend.Batches.{AvatarJob, Batch, Orchestrator, ProgrammaticGeneration}
   alias AvatarBackend.{CloudTasks, Events, ImageStorage, RequestLimits}
 
   @registry AvatarBackend.Batches.Registry
@@ -67,6 +67,20 @@ defmodule AvatarBackend.Batches do
           end
         end
       end
+    end
+  end
+
+  @doc """
+  Creates a batch from one or more programmatic generation recipes.
+
+  Recipes expand to the same job specs accepted by `create_batch/3`, so all
+  validation, storage, scheduling, realtime progress, and cancellation behavior
+  remains identical after expansion.
+  """
+  def create_programmatic_batch(uid, recipe_or_recipes, attrs \\ %{}) when is_binary(uid) do
+    with {:ok, job_specs} <-
+           ProgrammaticGeneration.expand(recipe_or_recipes, max_jobs: max_jobs_per_batch()) do
+      create_batch(uid, job_specs, attrs)
     end
   end
 

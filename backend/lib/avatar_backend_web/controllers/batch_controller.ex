@@ -12,7 +12,7 @@ defmodule AvatarBackendWeb.BatchController do
   def create(conn, params) do
     uid = conn.assigns.firebase_uid
 
-    case Batches.create_batch(uid, job_specs(params), batch_attrs(params)) do
+    case create_batch(uid, params) do
       {:ok, %Batch{} = batch} ->
         conn |> put_status(:accepted) |> json(Batch.to_map(batch))
 
@@ -31,6 +31,29 @@ defmodule AvatarBackendWeb.BatchController do
       {:error, :invalid_job} ->
         error(conn, 400, "Batch jobs must be objects with a prompt")
 
+      {:error, :invalid_generation_program} ->
+        error(conn, 400, "Programmatic generation must be an object or list of objects")
+
+      {:error, :missing_prompt_template} ->
+        error(conn, 400, "Programmatic generation must include a promptTemplate")
+
+      {:error, :invalid_variables} ->
+        error(
+          conn,
+          400,
+          "Programmatic generation variables must be strings, numbers, booleans, or non-empty lists of those values"
+        )
+
+      {:error, :invalid_variant_count} ->
+        error(conn, 400, "Programmatic generation variants must be a positive integer")
+
+      {:error, :unresolved_template_variables} ->
+        error(
+          conn,
+          400,
+          "Programmatic generation promptTemplate contains variables that were not provided"
+        )
+
       {:error, :invalid_reference_image} ->
         error(conn, 400, "Reference image must be a string")
 
@@ -45,6 +68,13 @@ defmodule AvatarBackendWeb.BatchController do
 
       {:error, _reason} ->
         error(conn, 500, "Could not create batch")
+    end
+  end
+
+  defp create_batch(uid, params) do
+    case programmatic_spec(params) do
+      nil -> Batches.create_batch(uid, job_specs(params), batch_attrs(params))
+      spec -> Batches.create_programmatic_batch(uid, spec, batch_attrs(params))
     end
   end
 
@@ -85,6 +115,13 @@ defmodule AvatarBackendWeb.BatchController do
   end
 
   defp job_specs(_params), do: []
+
+  defp programmatic_spec(params) do
+    Map.get(params, "programmatic") ||
+      Map.get(params, "automation") ||
+      Map.get(params, "generation") ||
+      Map.get(params, "generations")
+  end
 
   defp batch_attrs(%{"referenceImage" => reference_image}) when is_binary(reference_image) do
     %{reference_image: reference_image}

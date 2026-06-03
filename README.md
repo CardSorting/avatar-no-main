@@ -173,9 +173,27 @@ Broadcast on both `batch:{batch_id}` and `user:{uid}`:
 - `GET /api/batches/:id` / `DELETE /api/batches/:id` → read / cancel (Firebase-authed, ownership-checked).
 - `POST /api/internal/jobs/:id/{started,completed,failed}` → worker callbacks, authenticated by a shared secret (`WORKER_CALLBACK_SECRET`) via the `WorkerAuth` plug — **not** a user-auth system; workers only report status.
 
+`POST /api/batches` accepts explicit jobs (`jobs` or `prompts`) and programmatic recipes under `programmatic`, `automation`, `generation`, or `generations`:
+
+```json
+{
+  "programmatic": {
+    "promptTemplate": "A {{style}} avatar of {{subject}} variant {{variant}}",
+    "variables": {
+      "style": ["cinematic", "editorial"],
+      "subject": ["founder", "designer"]
+    },
+    "variants": 2,
+    "model": "google/gemini-2.5-flash-image"
+  }
+}
+```
+
+The backend expands variable matrices into concrete `AvatarJob`s, then uses the same durable batch queue, concurrency limits, realtime progress, and cancellation flow. `{{variant}}` and `{{index}}` are generated placeholders.
+
 ### Frontend
 
-- `src/infrastructure/batchApi.ts` — `createBatch/getBatch/cancelBatch`.
+- `src/infrastructure/batchApi.ts` — `createBatch/createProgrammaticBatch/getBatch/cancelBatch`.
 - `src/ui/hooks/useBatchProgress.ts` — backfills via REST, then mirrors realtime `batch:{id}` events.
 - `components/realtime/BatchProgress.tsx` — progress bar, completed/failed counts, live image grid, cancel button.
 

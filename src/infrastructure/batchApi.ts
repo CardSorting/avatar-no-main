@@ -36,6 +36,14 @@ export interface AvatarJobSpec {
   referenceImage?: string;
 }
 
+export interface ProgrammaticBatchRecipe {
+  promptTemplate: string;
+  variables?: Record<string, string | number | boolean | Array<string | number | boolean>>;
+  variants?: number;
+  model?: string;
+  referenceImage?: string;
+}
+
 export interface BatchState {
   id: string;
   userId: string;
@@ -98,6 +106,50 @@ function assertBatchWithinMemoryBudget(jobs: AvatarJobSpec[], options: { referen
   }
 }
 
+function expandedProgrammaticJobCount(recipe: ProgrammaticBatchRecipe): number {
+  const variables = recipe.variables ?? {};
+  const combinations = Object.values(variables).reduce<number>((total, value) => {
+    return total * (Array.isArray(value) ? value.length : 1);
+  }, 1);
+
+  return combinations * (recipe.variants ?? 1);
+}
+
+function assertProgrammaticWithinMemoryBudget(
+  recipeOrRecipes: ProgrammaticBatchRecipe | ProgrammaticBatchRecipe[],
+  options: { referenceImage?: string }
+): void {
+  const recipes = Array.isArray(recipeOrRecipes) ? recipeOrRecipes : [recipeOrRecipes];
+  const totalJobs = recipes.reduce((total, recipe) => total + expandedProgrammaticJobCount(recipe), 0);
+
+  if (totalJobs === 0) {
+    throw new Error('A batch must contain at least one job.');
+  }
+
+  if (totalJobs > MAX_BATCH_JOBS) {
+    throw new Error(`Batch exceeds the maximum of ${MAX_BATCH_JOBS} jobs.`);
+  }
+
+  for (const recipe of recipes) {
+    if (!recipe.promptTemplate?.trim()) {
+      throw new Error('Programmatic generation must include a prompt template.');
+    }
+    if (recipe.promptTemplate.length > MAX_BATCH_PROMPT_CHARS) {
+      throw new Error(`Batch prompt templates must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
+    }
+    if (recipe.variants !== undefined && (!Number.isInteger(recipe.variants) || recipe.variants < 1)) {
+      throw new Error('Programmatic generation variants must be a positive integer.');
+    }
+    if (recipe.referenceImage && recipe.referenceImage.length > MAX_BATCH_REFERENCE_IMAGE_CHARS) {
+      throw new Error('Reference image is too large for queued processing.');
+    }
+  }
+
+  if (options.referenceImage && options.referenceImage.length > MAX_BATCH_REFERENCE_IMAGE_CHARS) {
+    throw new Error('Reference image is too large for queued processing.');
+  }
+}
+
 /** Creates a batch of avatar jobs. Returns the initial batch state (202 Accepted). */
 export async function createBatch(
   jobs: AvatarJobSpec[],
@@ -107,6 +159,32 @@ export async function createBatch(
   const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
   const body = JSON.stringify({
     jobs,
+    ...(options.referenceImage ? { referenceImage: options.referenceImage } : {}),
+  });
+
+  const response = await fetch(`${apiBase()}/batches`, {
+    method: 'POST',
+    credentials: 'omit',
+    headers,
+    body,
+  });
+
+  if (!response.ok) {
+    throw new Error(await parseError(response));
+  }
+
+  return response.json();
+}
+
+/** Creates a batch by expanding prompt templates and variable matrices on the backend. */
+export async function createProgrammaticBatch(
+  recipeOrRecipes: ProgrammaticBatchRecipe | ProgrammaticBatchRecipe[],
+  options: { referenceImage?: string } = {}
+): Promise<BatchState> {
+  assertProgrammaticWithinMemoryBudget(recipeOrRecipes, options);
+  const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
+  const body = JSON.stringify({
+    programmatic: recipeOrRecipes,
     ...(options.referenceImage ? { referenceImage: options.referenceImage } : {}),
   });
 
