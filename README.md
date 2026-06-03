@@ -267,6 +267,49 @@ Collections can also expand procedurally. Use `styleEditRecipes` for determinist
 }
 ```
 
+For deeper per-avatar collections, use `collectionTiers` (aliases: `styleEditTiers`, `editTiers`) to combine wide tier-1 edits with chained tier-2+ edits that reference the previous tier’s styled image:
+
+```json
+{
+  "programmatic": {
+    "generatePrompts": true,
+    "count": 3,
+    "brief": "distinct creator avatars for a neon editorial campaign",
+    "collectionTiers": [
+      {
+        "tier": 1,
+        "styleEditRecipes": [
+          {
+            "idTemplate": "{{finish}}",
+            "promptTemplate": "Apply {{finish}} styling while preserving identity from {{basePrompt}}",
+            "variables": { "finish": ["neon", "monochrome", "chrome"] }
+          }
+        ],
+        "proceduralStyleEdits": {
+          "count": 2,
+          "brief": "invent wardrobe and accessory edits unique to this avatar",
+          "dimensions": ["wardrobe", "hair", "accessories"],
+          "idPrefix": "gemini_style"
+        }
+      },
+      {
+        "tier": 2,
+        "parentTier": 1,
+        "proceduralStyleEdits": {
+          "count": 2,
+          "brief": "lighting and color-grade variations on the tier-1 styled result",
+          "referenceParent": true,
+          "idPrefix": "gemini_lighting"
+        }
+      }
+    ],
+    "model": "google/gemini-2.5-flash-image"
+  }
+}
+```
+
+Tier 1 edits attach to the base avatar. Tier 2+ edits attach to a specific tier-1 (or prior-tier) style job and use that parent image as their reference when dispatched. Each avatar still shares one `collectionId` across the full tree. Preview responses include `parentStyleId` on chained edits.
+
 ### Frontend
 
 - `src/infrastructure/batchApi.ts` — `createBatch/createProgrammaticBatch/previewProgrammaticBatch/getBatch/cancelBatch`.

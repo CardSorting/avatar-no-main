@@ -39,10 +39,27 @@ defmodule AvatarBackend.Test.ProceduralPromptPlanner do
   @impl true
   def generate(%{count: count, recipe: recipe}) do
     brief = Map.get(recipe, "brief") || Map.get(recipe, :brief) || "avatar"
+    tier = Map.get(recipe, "tier") || Map.get(recipe, :tier)
+    parent_style_id = Map.get(recipe, "parentStyleId") || Map.get(recipe, :parent_style_id)
+
+    suffix =
+      [
+        if(tier, do: "tier #{tier}"),
+        if(parent_style_id not in [nil, ""], do: "parent #{parent_style_id}")
+      ]
+      |> Enum.reject(&is_nil/1)
+      |> Enum.join(", ")
 
     prompts =
       Enum.map(1..count, fn index ->
-        "#{brief} procedural prompt #{index}, unique composition #{index}, distinct lighting #{index}"
+        base =
+          "#{brief} procedural prompt #{index}, unique composition #{index}, distinct lighting #{index}"
+
+        if suffix == "" do
+          base
+        else
+          "#{base}, #{suffix}"
+        end
       end)
 
     {:ok, prompts}
@@ -694,8 +711,8 @@ defmodule AvatarBackend.BatchesTest do
     |> Map.values()
     |> Enum.each(fn collection_edits ->
       assert Enum.sort(Enum.map(collection_edits, & &1.style_id)) == [
-               "auto_style_1_1",
-               "auto_style_1_2"
+               "auto_style_t1_1_1",
+               "auto_style_t1_1_2"
              ]
 
       assert Enum.all?(
@@ -703,6 +720,147 @@ defmodule AvatarBackend.BatchesTest do
                &String.contains?(&1.prompt, "style edit collection procedural prompt")
              )
     end)
+  end
+
+  test "collection tiers expand wide tier-1 edits and chained tier-2 edits per avatar" do
+    use_prompt_planner(AvatarBackend.Test.ProceduralPromptPlanner)
+    u = uid()
+
+    recipe = %{
+      "generatePrompts" => true,
+      "count" => 1,
+      "brief" => "creator avatar",
+      "collectionTiers" => [
+        %{
+          "tier" => 1,
+          "styleEditRecipes" => [
+            %{
+              "idTemplate" => "{{finish}}",
+              "promptTemplate" => "Apply {{finish}} finish to {{basePrompt}}",
+              "variables" => %{"finish" => ["neon", "mono"]}
+            }
+          ]
+        },
+        %{
+          "tier" => 2,
+          "parentTier" => 1,
+          "proceduralStyleEdits" => %{
+            "count" => 1,
+            "brief" => "lighting variation",
+            "idPrefix" => "tier2"
+          }
+        }
+      ]
+    }
+
+    assert {:ok, batch} = Batches.create_programmatic_batch(u, recipe)
+    assert batch.total_jobs == 5
+
+    [base] = receive_enqueued(u, 1)
+    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+
+    jobs = Batches.list_jobs(batch.id)
+    tier1 = Enum.filter(jobs, &(&1.kind == :edit and &1.parent_job_id == base.id))
+    assert length(tier1) == 2
+    assert Enum.sort(Enum.map(tier1, & &1.style_id)) == ["mono", "neon"]
+
+    assert {:ok, _} =
+             Batches.report(base.id, :completed, %{"imageUrl" => "https://img/base.png"})
+
+    receive_enqueued(u, 2)
+
+    assert {:ok, neon_job} = Enum.find(tier1, &(&1.style_id == "neon")) |> then(&Batches.store_impl().get_job(&1.id))
+    assert {:ok, _} = Batches.report(neon_job.id, :completed, %{"imageUrl" => "https://img/neon.png"})
+
+    [tier2_job] = receive_enqueued(u, 1)
+    assert tier2_job.parent_job_id == neon_job.id
+    assert tier2_job.style_id == "tier2_t2_neon_1_1"
+    assert String.contains?(tier2_job.prompt, "tier 2")
+    assert String.contains?(tier2_job.prompt, "parent neon")
+    assert tier2_job.reference_image == "https://img/neon.png"
+    assert tier2_job.collection_id == base.collection_id
+  end
+
+  test "collection tiers reject invalid parent tier references" do
+    u = uid()
+
+    assert {:error, :invalid_collection_tiers} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "A {{subject}} avatar",
+               "variables" => %{"subject" => ["founder"]},
+               "collectionTiers" => [
+                 %{"tier" => 2, "styleEdits" => [%{"id" => "late", "prompt" => "Edit"}]}
+               ]
+             })
+  end
+
+  test "style edit set inside collection tier expands per avatar" do
+    u = uid()
+
+    recipe = %{
+      "promptTemplate" => "{{subject}} avatar",
+      "variables" => %{"subject" => ["founder"]},
+      "collectionTiers" => [
+        %{
+          "tier" => 1,
+          "styleEditSet" => %{
+            "recipes" => [
+              %{
+                "idTemplate" => "set_a",
+                "promptTemplate" => "Apply set A to {{basePrompt}}"
+              },
+              %{
+                "idTemplate" => "set_b",
+                "promptTemplate" => "Apply set B to {{basePrompt}}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+
+    assert {:ok, batch} = Batches.create_programmatic_batch(u, recipe)
+    assert batch.total_jobs == 3
+
+    [base] = receive_enqueued(u, 1)
+    edits = Enum.filter(Batches.list_jobs(batch.id), &(&1.kind == :edit))
+    assert length(edits) == 2
+    assert Enum.sort(Enum.map(edits, & &1.style_id)) == ["set_a", "set_b"]
+    assert Enum.all?(edits, &(&1.parent_job_id == base.id))
+  end
+
+  test "collection tier preview includes parentStyleId for chained edits" do
+    use_prompt_planner(AvatarBackend.Test.ProceduralPromptPlanner)
+
+    recipe = %{
+      "generatePrompts" => true,
+      "count" => 1,
+      "brief" => "creator avatar",
+      "collectionTiers" => [
+        %{
+          "tier" => 1,
+          "styleEdits" => [%{"id" => "base_style", "prompt" => "Apply chrome finish"}]
+        },
+        %{
+          "tier" => 2,
+          "parentTier" => 1,
+          "styleEdits" => [
+            %{"id" => "child_style", "prompt" => "Shift lighting on parent styled avatar"}
+          ]
+        }
+      ]
+    }
+
+    assert {:ok, preview} = Batches.preview_programmatic_batch(recipe, %{}, 10)
+    assert preview.total_jobs == 3
+
+    [sample] = preview.sample_jobs
+    assert length(sample.style_edits) == 2
+
+    child =
+      Enum.find(sample.style_edits, fn edit -> edit.id == "child_style" end)
+
+    assert child.parent_style_id == "base_style"
   end
 
   test "failed base avatars fail waiting style edits" do

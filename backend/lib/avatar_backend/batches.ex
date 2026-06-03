@@ -322,10 +322,30 @@ defmodule AvatarBackend.Batches do
   defp validate_unique_style_edit_ids(edits) do
     ids = Enum.map(edits, & &1.id)
 
-    if length(ids) == length(Enum.uniq(ids)) do
-      {:ok, edits}
-    else
+    cond do
+      length(ids) != length(Enum.uniq(ids)) ->
+        {:error, :invalid_style_edits}
+
+      true ->
+        validate_style_edit_parent_refs(edits)
+    end
+  end
+
+  defp validate_style_edit_parent_refs(edits) do
+    id_set = MapSet.new(Enum.map(edits, & &1.id))
+
+    invalid? =
+      Enum.any?(edits, fn edit ->
+        case edit.parent_style_id do
+          nil -> false
+          parent_id -> not MapSet.member?(id_set, parent_id)
+        end
+      end)
+
+    if invalid? do
       {:error, :invalid_style_edits}
+    else
+      {:ok, edits}
     end
   end
 
@@ -334,10 +354,14 @@ defmodule AvatarBackend.Batches do
     prompt = Map.get(edit, "prompt") || Map.get(edit, :prompt)
     model = Map.get(edit, "model") || Map.get(edit, :model)
 
+    parent_style_id =
+      Map.get(edit, "parentStyleId") || Map.get(edit, :parent_style_id)
+
     with {:ok, id} <- normalize_style_id(id),
          {:ok, prompt} <- normalize_prompt(prompt),
-         :ok <- validate_model(model) do
-      {:ok, %{id: id, prompt: prompt, model: model}}
+         :ok <- validate_model(model),
+         {:ok, parent_style_id} <- normalize_optional_style_id(parent_style_id) do
+      {:ok, %{id: id, prompt: prompt, model: model, parent_style_id: parent_style_id}}
     end
   end
 
@@ -355,6 +379,21 @@ defmodule AvatarBackend.Batches do
   end
 
   defp normalize_style_id(_id), do: {:error, :invalid_style_edits}
+
+  defp normalize_optional_style_id(nil), do: {:ok, nil}
+
+  defp normalize_optional_style_id(id) when is_binary(id) do
+    trimmed = String.trim(id)
+
+    cond do
+      trimmed == "" -> {:ok, nil}
+      byte_size(trimmed) > 80 -> {:error, :invalid_style_edits}
+      Regex.match?(~r/^[a-zA-Z0-9_.-]+$/, trimmed) -> {:ok, trimmed}
+      true -> {:error, :invalid_style_edits}
+    end
+  end
+
+  defp normalize_optional_style_id(_id), do: {:error, :invalid_style_edits}
 
   defp build_jobs(job_specs, batch_id, uid, now) do
     Enum.flat_map(job_specs, fn spec ->
@@ -376,25 +415,57 @@ defmodule AvatarBackend.Batches do
       }
 
       edit_jobs =
-        Enum.map(spec.style_edits || [], fn edit ->
-          %AvatarJob{
-            id: generate_id("job"),
-            batch_id: batch_id,
-            user_id: uid,
-            status: :waiting,
-            kind: :edit,
-            prompt: edit.prompt,
-            model: edit.model || spec.model,
-            parent_job_id: base_id,
-            collection_id: collection_id,
-            style_id: edit.id,
-            created_at: now,
-            updated_at: now
-          }
-        end)
+        build_edit_jobs(
+          spec.style_edits || [],
+          base_id,
+          collection_id,
+          batch_id,
+          uid,
+          now,
+          spec.model
+        )
 
       [base_job | edit_jobs]
     end)
+  end
+
+  defp build_edit_jobs(edits, base_id, collection_id, batch_id, uid, now, default_model) do
+    assigned = Enum.map(edits, fn edit -> {edit, generate_id("job")} end)
+
+    style_id_to_job_id =
+      Map.new(assigned, fn {edit, job_id} -> {edit.id, job_id} end)
+
+    Enum.map(assigned, fn {edit, job_id} ->
+      parent_job_id = resolve_parent_job_id(edit, base_id, style_id_to_job_id)
+
+      %AvatarJob{
+        id: job_id,
+        batch_id: batch_id,
+        user_id: uid,
+        status: :waiting,
+        kind: :edit,
+        prompt: edit.prompt,
+        model: edit.model || default_model,
+        parent_job_id: parent_job_id,
+        collection_id: collection_id,
+        style_id: edit.id,
+        created_at: now,
+        updated_at: now
+      }
+    end)
+  end
+
+  defp resolve_parent_job_id(edit, base_id, style_id_to_job_id) do
+    case edit.parent_style_id do
+      nil ->
+        base_id
+
+      parent_style_id ->
+        case Map.fetch(style_id_to_job_id, parent_style_id) do
+          {:ok, parent_job_id} -> parent_job_id
+          :error -> base_id
+        end
+    end
   end
 
   defp validate_model(nil), do: :ok

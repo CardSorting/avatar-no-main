@@ -30,7 +30,7 @@ defmodule AvatarBackend.PromptPlanner.OpenRouter do
         "messages" => [
           %{
             "role" => "system",
-            "content" => planner_system_prompt()
+            "content" => planner_system_prompt(recipe)
           },
           %{
             "role" => "user",
@@ -70,14 +70,32 @@ defmodule AvatarBackend.PromptPlanner.OpenRouter do
     end
   end
 
-  defp planner_system_prompt do
-    """
-    You are a procedural image-prompt planner for avatar generation.
-    Return only strict JSON with this shape: {"prompts":["..."]}.
-    Produce concrete final image prompts, not explanations.
-    Each prompt must be unique in style, composition, camera/framing, lighting, and visual flow.
-    Avoid numbering, markdown, quoted labels, repeated sentence structure, and unsafe content.
-    """
+  defp planner_system_prompt(recipe) when is_map(recipe) do
+    if style_edit_task?(recipe) do
+      """
+      You are a procedural style-edit prompt planner for avatar image collections.
+      Return only strict JSON with this shape: {"prompts":["..."]}.
+      Produce concrete image edit prompts that preserve identity, face, pose, and composition from the base avatar unless the edit explicitly changes styling.
+      Each prompt must be unique across wardrobe, hair, accessories, lighting, color grade, and background direction.
+      When parentPrompt is provided, treat it as the immediate styled reference—not the raw basePrompt.
+      Avoid numbering, markdown, quoted labels, repeated sentence structure, duplicate axes from existingEdits, and unsafe content.
+      """
+    else
+      """
+      You are a procedural image-prompt planner for avatar generation.
+      Return only strict JSON with this shape: {"prompts":["..."]}.
+      Produce concrete final image prompts, not explanations.
+      Each prompt must be unique in style, composition, camera/framing, lighting, and visual flow.
+      Avoid numbering, markdown, quoted labels, repeated sentence structure, and unsafe content.
+      """
+    end
+  end
+
+  defp style_edit_task?(recipe) do
+    case Map.get(recipe, "task") || Map.get(recipe, :task) do
+      task when is_binary(task) -> String.contains?(String.downcase(task), "edit")
+      _ -> false
+    end
   end
 
   defp planner_user_prompt(count, recipe, max_prompt_chars) do
@@ -86,11 +104,47 @@ defmodule AvatarBackend.PromptPlanner.OpenRouter do
       |> strip_large_media()
       |> Jason.encode!()
 
+    style_edit_hint =
+      if style_edit_task?(recipe) do
+        dimensions = Map.get(recipe, "dimensions") || Map.get(recipe, :dimensions)
+
+        dimension_hint =
+          case dimensions do
+            list when is_list(list) and list != [] ->
+              "\nCover distinct values across these styling dimensions: #{Jason.encode!(list)}."
+
+            _ ->
+              ""
+          end
+
+        existing = Map.get(recipe, "existingEdits") || Map.get(recipe, :existing_edits) || []
+
+        existing_hint =
+          if existing == [] do
+            ""
+          else
+            "\nDo not repeat styling axes already covered by existingEdits in the recipe payload."
+          end
+
+        parent_hint =
+          case Map.get(recipe, "parentPrompt") || Map.get(recipe, :parent_prompt) do
+            prompt when is_binary(prompt) and prompt != "" ->
+              "\nThe immediate parent styled avatar prompt is provided as parentPrompt."
+
+            _ ->
+              ""
+          end
+
+        "\nThese are style-edit prompts for one avatar collection tier, not fresh avatar concepts.#{dimension_hint}#{existing_hint}#{parent_hint}"
+      else
+        ""
+      end
+
     """
     Generate exactly #{count} unique avatar image prompts.
     Every prompt must be under #{max_prompt_chars} characters.
     Use the recipe as constraints and creative direction, not as text to copy:
-    #{safe_recipe}
+    #{safe_recipe}#{style_edit_hint}
     """
   end
 

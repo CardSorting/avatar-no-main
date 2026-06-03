@@ -174,7 +174,7 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
       prompts
       |> Enum.with_index(1)
       |> Enum.reduce_while({:ok, []}, fn {prompt, index}, {:ok, acc} ->
-        context = procedural_context(prompt, index)
+        context = procedural_context(prompt, index, recipe)
 
         case expand_style_edits(recipe, context, opts) do
           {:ok, style_edits} ->
@@ -801,6 +801,7 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
           generated
           |> Map.put("basePrompt", prompt)
           |> Map.put("prompt", prompt)
+          |> enrich_collection_context(recipe)
 
         with {:ok, style_edits} <- expand_style_edits(recipe, context, opts) do
           {:ok,
@@ -879,19 +880,269 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   end
 
   defp expand_style_edits(recipe, context, opts) do
+    enriched = enrich_collection_context(context, recipe)
+
+    case collection_tiers(recipe) do
+      tiers when is_list(tiers) ->
+        expand_collection_tiers(recipe, tiers, enriched, opts)
+
+      _ ->
+        expand_flat_style_edits(recipe, enriched, opts)
+    end
+  end
+
+  defp expand_flat_style_edits(recipe, context, opts) do
     recipe
     |> style_edit_sources()
     |> Enum.with_index(1)
     |> Enum.reduce_while({:ok, []}, fn {source, source_index}, {:ok, acc} ->
       case expand_style_edit_source(source, source_index, context, recipe, opts) do
-        {:ok, edits} -> {:cont, {:ok, acc ++ edits}}
-        {:error, reason} -> {:halt, {:error, reason}}
+        {:ok, edits} ->
+          tagged = tag_style_edits(edits, nil)
+          {:cont, {:ok, acc ++ tagged}}
+
+        {:error, reason} ->
+          {:halt, {:error, reason}}
       end
     end)
     |> case do
       {:ok, edits} -> validate_style_edit_ids(edits)
       error -> error
     end
+  end
+
+  defp collection_tiers(recipe) do
+    first_present(recipe, [
+      {"collectionTiers", :collection_tiers},
+      {"styleEditTiers", :style_edit_tiers},
+      {"editTiers", :edit_tiers}
+    ])
+  end
+
+  defp expand_collection_tiers(recipe, tiers, base_context, opts) do
+    with {:ok, tier_plans} <- normalize_collection_tiers(tiers) do
+      tier_plans
+      |> Enum.reduce_while({:ok, %{}, []}, fn tier_plan, {:ok, tier_map, all_edits} ->
+        parent_edits = tier_parent_edits(tier_plan, tier_map, base_context)
+
+        cond do
+          tier_plan.parent_tier != nil and parent_edits == [] ->
+            {:halt, {:error, :invalid_collection_tiers}}
+
+          true ->
+            case expand_tier_for_parents(recipe, tier_plan, base_context, parent_edits, opts) do
+              {:ok, edits} ->
+                {:cont, {:ok, Map.put(tier_map, tier_plan.tier, edits), all_edits ++ edits}}
+
+              {:error, reason} ->
+                {:halt, {:error, reason}}
+            end
+        end
+      end)
+      |> case do
+        {:ok, _, all_edits} -> validate_style_edit_ids(all_edits)
+        error -> error
+      end
+    end
+  end
+
+  defp tier_parent_edits(%{tier: 1, parent_tier: nil}, _tier_map, base_context) do
+    [
+      %{
+        id: nil,
+        prompt: Map.get(base_context, "basePrompt") || Map.get(base_context, "prompt"),
+        parent_style_id: nil
+      }
+    ]
+  end
+
+  defp tier_parent_edits(%{parent_tier: parent_tier}, tier_map, _base_context) do
+    Map.get(tier_map, parent_tier, [])
+  end
+
+  defp expand_tier_for_parents(recipe, tier_plan, base_context, parent_edits, opts) do
+    Enum.reduce_while(parent_edits, {:ok, []}, fn parent_edit, {:ok, acc} ->
+      parent_style_id = parent_edit.id
+      parent_prompt = parent_edit.prompt || Map.get(base_context, "basePrompt")
+
+      tier_context =
+        base_context
+        |> Map.put("parentStyleId", parent_style_id || "")
+        |> Map.put("parentPrompt", parent_prompt || "")
+        |> Map.put("tier", Integer.to_string(tier_plan.tier))
+        |> Map.put("depth", Integer.to_string(tier_plan.tier))
+
+      case expand_tier_sources(
+             tier_plan.recipe,
+             tier_context,
+             parent_style_id,
+             recipe,
+             acc,
+             opts
+           ) do
+        {:ok, edits} -> {:cont, {:ok, acc ++ edits}}
+        {:error, reason} -> {:halt, {:error, reason}}
+      end
+    end)
+  end
+
+  defp expand_tier_sources(tier_recipe, context, parent_style_id, parent_recipe, existing_edits, opts) do
+    tier_recipe
+    |> style_edit_sources()
+    |> Enum.with_index(1)
+    |> Enum.reduce_while({:ok, []}, fn {source, source_index}, {:ok, acc} ->
+      opts =
+        Keyword.put(opts, :existing_edits, existing_edits ++ acc)
+
+      case expand_style_edit_source(source, source_index, context, parent_recipe, opts) do
+        {:ok, edits} ->
+          tagged = tag_style_edits(edits, parent_style_id)
+          {:cont, {:ok, acc ++ tagged}}
+
+        {:error, reason} ->
+          {:halt, {:error, reason}}
+      end
+    end)
+  end
+
+  defp tag_style_edits(edits, parent_style_id) do
+    Enum.map(edits, fn edit ->
+      edit
+      |> Map.put(:parent_style_id, parent_style_id)
+    end)
+  end
+
+  defp normalize_collection_tiers(tiers) when is_list(tiers) do
+    tiers
+    |> Enum.reduce_while({:ok, []}, fn tier, {:ok, acc} ->
+      case normalize_collection_tier(tier) do
+        {:ok, plan} -> {:cont, {:ok, [plan | acc]}}
+        {:error, reason} -> {:halt, {:error, reason}}
+      end
+    end)
+    |> case do
+      {:ok, plans} ->
+        sorted = Enum.sort_by(Enum.reverse(plans), & &1.tier)
+        validate_tier_chain(sorted)
+
+      error ->
+        error
+    end
+  end
+
+  defp normalize_collection_tiers(_tiers), do: {:error, :invalid_collection_tiers}
+
+  defp normalize_collection_tier(tier) when is_map(tier) do
+    tier_num =
+      map_get(tier, "tier", :tier) ||
+        map_get(tier, "depth", :depth)
+
+    parent_tier =
+      map_get(tier, "parentTier", :parent_tier) ||
+        map_get(tier, "parent", :parent)
+
+    with {:ok, tier_num} <- normalize_tier_number(tier_num),
+         {:ok, parent_tier} <- normalize_optional_tier_number(parent_tier) do
+      cond do
+        tier_num == 1 and not is_nil(parent_tier) ->
+          {:error, :invalid_collection_tiers}
+
+        tier_num > 1 and (is_nil(parent_tier) or parent_tier >= tier_num) ->
+          {:error, :invalid_collection_tiers}
+
+        true ->
+          {:ok, %{tier: tier_num, parent_tier: parent_tier, recipe: tier}}
+      end
+    end
+  end
+
+  defp normalize_collection_tier(_tier), do: {:error, :invalid_collection_tiers}
+
+  defp normalize_tier_number(value) when is_integer(value) and value > 0, do: {:ok, value}
+
+  defp normalize_tier_number(value) when is_binary(value) do
+    case Integer.parse(String.trim(value)) do
+      {int, ""} when int > 0 -> {:ok, int}
+      _ -> {:error, :invalid_collection_tiers}
+    end
+  end
+
+  defp normalize_tier_number(nil), do: {:error, :invalid_collection_tiers}
+  defp normalize_tier_number(_value), do: {:error, :invalid_collection_tiers}
+
+  defp normalize_optional_tier_number(nil), do: {:ok, nil}
+
+  defp normalize_optional_tier_number(value) when is_integer(value) and value > 0,
+    do: {:ok, value}
+
+  defp normalize_optional_tier_number(value) when is_binary(value) do
+    case Integer.parse(String.trim(value)) do
+      {int, ""} when int > 0 -> {:ok, int}
+      _ -> {:error, :invalid_collection_tiers}
+    end
+  end
+
+  defp normalize_optional_tier_number(_value), do: {:error, :invalid_collection_tiers}
+
+  defp validate_tier_chain([]), do: {:ok, []}
+
+  defp validate_tier_chain(plans) do
+    tiers = Enum.map(plans, & &1.tier)
+
+    cond do
+      length(tiers) != length(Enum.uniq(tiers)) ->
+        {:error, :invalid_collection_tiers}
+
+      hd(plans).tier != 1 ->
+        {:error, :invalid_collection_tiers}
+
+      Enum.any?(plans, fn plan ->
+        plan.tier > 1 and plan.parent_tier not in tiers
+      end) ->
+        {:error, :invalid_collection_tiers}
+
+      true ->
+        {:ok, plans}
+    end
+  end
+
+  defp enrich_collection_context(context, recipe) when is_map(context) do
+    metadata =
+      [
+        {"brief", :brief},
+        {"style", :style},
+        {"composition", :composition},
+        {"flow", :flow},
+        {"mood", :mood},
+        {"objective", :objective},
+        {"subject", :subject},
+        {"audience", :audience},
+        {"constraints", :constraints}
+      ]
+      |> Enum.reduce(%{}, fn {string_key, atom_key}, acc ->
+        case map_get(recipe, string_key, atom_key) do
+          nil -> acc
+          value -> Map.put(acc, string_key, value)
+        end
+      end)
+
+    seed =
+      collection_seed(
+        Map.get(context, "basePrompt") || Map.get(context, "prompt") || "",
+        Map.get(context, "index") || "1"
+      )
+
+    context
+    |> Map.merge(metadata)
+    |> Map.put_new("collectionSeed", seed)
+  end
+
+  defp enrich_collection_context(context, _recipe), do: context
+
+  defp collection_seed(prompt, index) do
+    :crypto.hash(:sha256, "#{prompt}:#{index}")
+    |> Base.encode16(case: :lower)
+    |> String.slice(0, 12)
   end
 
   defp style_edit_sources(recipe) do
@@ -1172,24 +1423,31 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   defp expand_procedural_style_edits(plan, source_index, context, parent, opts) do
     plan = procedural_style_plan(plan)
     max_prompt_chars = Keyword.get(opts, :max_prompt_chars, @default_max_prompt_chars)
+    existing_edits = Keyword.get(opts, :existing_edits, [])
 
     with {:ok, count} <- normalize_procedural_style_count(plan),
          {:ok, prompts} <-
            AvatarBackend.PromptPlanner.generate(%{
              count: count,
-             recipe: procedural_style_payload(plan, source_index, context, parent),
+             recipe:
+               procedural_style_payload(plan, source_index, context, parent, existing_edits),
              max_prompt_chars: max_prompt_chars
            }),
          {:ok, prompts} <- normalize_procedural_prompts(prompts, count, max_prompt_chars) do
       model = map_get(plan, "model", :model)
       id_prefix = map_get(plan, "idPrefix", :id_prefix) || "procedural_style"
+      tier = Map.get(context, "tier", "1")
+      parent_id = Map.get(context, "parentStyleId", "")
+
+      parent_suffix =
+        if parent_id == "" or is_nil(parent_id), do: "", else: "_#{parent_id}"
 
       {:ok,
        prompts
        |> Enum.with_index(1)
        |> Enum.map(fn {prompt, index} ->
          %{
-           id: "#{id_prefix}_#{source_index}_#{index}",
+           id: "#{id_prefix}_t#{tier}#{parent_suffix}_#{source_index}_#{index}",
            prompt: prompt,
            model: model
          }
@@ -1215,17 +1473,32 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
   defp normalize_procedural_style_count(_plan), do: {:error, :invalid_style_edits}
 
-  defp procedural_style_payload(plan, source_index, context, parent) do
+  defp procedural_style_payload(plan, source_index, context, parent, existing_edits) do
+    dimensions = map_get(plan, "dimensions", :dimensions)
+
     plan
     |> Map.merge(%{
       "task" =>
         "Generate unique image edit prompts for one completed base avatar. Preserve identity, face, pose anchors, and composition unless the edit explicitly changes styling.",
       "sourceIndex" => source_index,
       "basePrompt" => Map.get(context, "basePrompt"),
+      "parentPrompt" => Map.get(context, "parentPrompt"),
+      "parentStyleId" => Map.get(context, "parentStyleId"),
+      "tier" => Map.get(context, "tier"),
+      "depth" => Map.get(context, "depth"),
+      "collectionSeed" => Map.get(context, "collectionSeed"),
       "baseContext" => context,
-      "parentRecipe" => Map.drop(parent, ["referenceImage", :reference_image])
+      "parentRecipe" => Map.drop(parent, ["referenceImage", :reference_image]),
+      "existingEdits" =>
+        Enum.map(existing_edits, fn edit ->
+          %{"id" => edit.id, "prompt" => edit.prompt}
+        end)
     })
+    |> maybe_put("dimensions", dimensions)
   end
+
+  defp maybe_put(map, _key, nil), do: map
+  defp maybe_put(map, key, value), do: Map.put(map, key, value)
 
   defp render_style_edit_id(id, values) when is_binary(id) do
     rendered = render_template(String.trim(id), values)
@@ -1254,20 +1527,43 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   defp validate_style_edit_ids(edits) do
     ids = Enum.map(edits, & &1.id)
 
-    if length(ids) == length(Enum.uniq(ids)) do
-      {:ok, edits}
-    else
-      {:error, :invalid_style_edits}
+    cond do
+      length(ids) != length(Enum.uniq(ids)) ->
+        {:error, :invalid_style_edits}
+
+      true ->
+        validate_style_edit_parent_refs(edits)
     end
   end
 
-  defp procedural_context(prompt, index) do
-    %{
+  defp validate_style_edit_parent_refs(edits) do
+    id_set = MapSet.new(Enum.map(edits, & &1.id))
+
+    invalid? =
+      Enum.any?(edits, fn edit ->
+        case Map.get(edit, :parent_style_id) do
+          nil -> false
+          parent_id -> not MapSet.member?(id_set, parent_id)
+        end
+      end)
+
+    if invalid? do
+      {:error, :invalid_style_edits}
+    else
+      {:ok, edits}
+    end
+  end
+
+  defp procedural_context(prompt, index, recipe) do
+    context = %{
       "basePrompt" => prompt,
       "prompt" => prompt,
       "index" => Integer.to_string(index),
-      "variant" => Integer.to_string(index)
+      "variant" => Integer.to_string(index),
+      "collectionSeed" => collection_seed(prompt, index)
     }
+
+    enrich_collection_context(context, recipe)
   end
 
   defp render_template(template, values) do

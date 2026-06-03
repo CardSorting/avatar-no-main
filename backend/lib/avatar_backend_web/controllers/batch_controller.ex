@@ -142,11 +142,16 @@ defmodule AvatarBackendWeb.BatchController do
   end
 
   defp preview_style_edit_payload(edit) do
-    %{
+    payload = %{
       "id" => edit.id,
       "prompt" => edit.prompt,
       "model" => edit.model
     }
+
+    case Map.get(edit, :parent_style_id) do
+      nil -> payload
+      parent_style_id -> Map.put(payload, "parentStyleId", parent_style_id)
+    end
   end
 
   defp batch_attrs(%{"referenceImage" => reference_image}) when is_binary(reference_image) do
@@ -176,6 +181,14 @@ defmodule AvatarBackendWeb.BatchController do
 
   defp render_batch_error(conn, :invalid_style_edits, _fallback),
     do: error(conn, 400, "Style edits must be objects with id and prompt")
+
+  defp render_batch_error(conn, :invalid_collection_tiers, _fallback),
+    do:
+      error(
+        conn,
+        400,
+        "Collection tiers must start at tier 1, use unique tier numbers, and reference valid parent tiers"
+      )
 
   defp render_batch_error(conn, :invalid_generation_program, _fallback),
     do: error(conn, 400, "Programmatic generation must be an object or list of objects")

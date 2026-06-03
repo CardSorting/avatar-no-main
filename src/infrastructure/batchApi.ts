@@ -44,6 +44,7 @@ export interface AvatarStyleEditSpec {
   id: string;
   prompt: string;
   model?: string;
+  parentStyleId?: string;
 }
 
 export interface AvatarProceduralStyleEditPlan {
@@ -57,8 +58,10 @@ export interface AvatarProceduralStyleEditPlan {
   composition?: string;
   flow?: string;
   constraints?: string | string[];
+  dimensions?: string[];
   idPrefix?: string;
   model?: string;
+  referenceParent?: boolean;
 }
 
 export type ProgrammaticVariableValue = string | number | boolean;
@@ -69,6 +72,25 @@ export type ProgrammaticVariables =
 export type ProgrammaticPromptPart = string | { text: string };
 export type ProgrammaticMatrixStrategy = 'cartesian' | 'matrix' | 'zip' | 'paired';
 export type ProgrammaticMatrixRow = Record<string, ProgrammaticVariableValue>;
+export interface CollectionTierPlan {
+  tier?: number;
+  depth?: number;
+  parentTier?: number;
+  parent?: number;
+  styleEdits?: AvatarStyleEditSpec[];
+  edits?: AvatarStyleEditSpec[];
+  styleEditRecipe?: AvatarStyleEditRecipe;
+  editRecipe?: AvatarStyleEditRecipe;
+  styleEditRecipes?: AvatarStyleEditRecipe[];
+  editRecipes?: AvatarStyleEditRecipe[];
+  styleEditSet?: AvatarStyleEditRecipeSet;
+  editSet?: AvatarStyleEditRecipeSet;
+  proceduralStyleEdits?: true | AvatarProceduralStyleEditPlan;
+  proceduralEdits?: true | AvatarProceduralStyleEditPlan;
+  styleEditGenerator?: true | AvatarProceduralStyleEditPlan;
+  editGenerator?: true | AvatarProceduralStyleEditPlan;
+}
+
 export interface ProceduralPromptPlan {
   count?: number;
   variants?: number;
@@ -93,6 +115,9 @@ export interface ProceduralPromptPlan {
   proceduralEdits?: true | AvatarProceduralStyleEditPlan;
   styleEditGenerator?: true | AvatarProceduralStyleEditPlan;
   editGenerator?: true | AvatarProceduralStyleEditPlan;
+  collectionTiers?: CollectionTierPlan[];
+  styleEditTiers?: CollectionTierPlan[];
+  editTiers?: CollectionTierPlan[];
 }
 
 export interface AvatarStyleEditRecipe {
@@ -168,6 +193,9 @@ export interface ProgrammaticBatchRecipe {
   proceduralEdits?: true | AvatarProceduralStyleEditPlan;
   styleEditGenerator?: true | AvatarProceduralStyleEditPlan;
   editGenerator?: true | AvatarProceduralStyleEditPlan;
+  collectionTiers?: CollectionTierPlan[];
+  styleEditTiers?: CollectionTierPlan[];
+  editTiers?: CollectionTierPlan[];
   procedural?: boolean | ProceduralPromptPlan;
   generatePrompts?: boolean;
   promptGenerator?: ProceduralPromptPlan;
@@ -278,6 +306,9 @@ function assertStyleEditsWithinBudget(edits: AvatarStyleEditSpec[] | undefined):
     if (!/^[a-zA-Z0-9_.-]{1,80}$/.test(edit.id)) {
       throw new Error('Style edits must include a stable id using letters, numbers, dot, underscore, or dash.');
     }
+    if (edit.parentStyleId && !/^[a-zA-Z0-9_.-]{1,80}$/.test(edit.parentStyleId)) {
+      throw new Error('Style edit parentStyleId must use letters, numbers, dot, underscore, or dash.');
+    }
     if (ids.has(edit.id)) {
       throw new Error('Style edit ids must be unique within each avatar collection.');
     }
@@ -289,6 +320,78 @@ function assertStyleEditsWithinBudget(edits: AvatarStyleEditSpec[] | undefined):
       throw new Error(`Style edit prompts must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
     }
   }
+
+  for (const edit of edits) {
+    if (edit.parentStyleId && !ids.has(edit.parentStyleId)) {
+      throw new Error('Style edit parentStyleId must reference another edit id in the same collection.');
+    }
+  }
+}
+
+function collectionTiersFrom(container: StyleEditContainer | undefined): CollectionTierPlan[] | undefined {
+  if (!container) return undefined;
+  return container.collectionTiers ?? container.styleEditTiers ?? container.editTiers;
+}
+
+function normalizeTierNumber(value: number | undefined, fallback: number): number {
+  return value ?? fallback;
+}
+
+function collectionTiersEditCount(tiers: CollectionTierPlan[]): number {
+  const sorted = [...tiers].sort(
+    (left, right) => normalizeTierNumber(left.tier ?? left.depth, 1) - normalizeTierNumber(right.tier ?? right.depth, 1)
+  );
+
+  let parentEditCount = 0;
+  let totalEdits = 0;
+
+  for (const tier of sorted) {
+    const tierNum = normalizeTierNumber(tier.tier ?? tier.depth, 1);
+    const perParent = styleEditContainerCount(tier);
+
+    if (tierNum === 1) {
+      totalEdits += perParent;
+      parentEditCount = perParent;
+      continue;
+    }
+
+    const parentTier = tier.parentTier ?? tier.parent;
+    if (!parentTier || parentTier >= tierNum) {
+      throw new Error('Collection tiers must reference a valid parent tier.');
+    }
+
+    const tierTotal = parentEditCount * perParent;
+    totalEdits += tierTotal;
+    parentEditCount = tierTotal;
+  }
+
+  return totalEdits;
+}
+
+function assertCollectionTiersWithinBudget(tiers: CollectionTierPlan[] | undefined): void {
+  if (!tiers?.length) return;
+
+  const tierNumbers = tiers.map((tier, index) => normalizeTierNumber(tier.tier ?? tier.depth, index + 1));
+  if (new Set(tierNumbers).size !== tierNumbers.length) {
+    throw new Error('Collection tier numbers must be unique.');
+  }
+  if (Math.min(...tierNumbers) !== 1) {
+    throw new Error('Collection tiers must start at tier 1.');
+  }
+
+  for (const tier of tiers) {
+    const tierNum = normalizeTierNumber(tier.tier ?? tier.depth, 1);
+    const parentTier = tier.parentTier ?? tier.parent;
+    if (tierNum === 1 && parentTier) {
+      throw new Error('Tier 1 collection expansions must not declare a parent tier.');
+    }
+    if (tierNum > 1 && (!parentTier || parentTier >= tierNum)) {
+      throw new Error('Collection tiers must reference a valid parent tier.');
+    }
+    assertStyleEditContainerWithinBudget(tier, { allowNestedTiers: false });
+  }
+
+  collectionTiersEditCount(tiers);
 }
 
 function expandedProgrammaticJobCount(recipe: ProgrammaticBatchRecipe): number {
@@ -501,11 +604,12 @@ function assertProgrammaticWithinMemoryBudget(
     const variables = variableEntries(variableSource(recipe));
     const include = includeRows(recipe);
     const exclude = excludeRows(recipe);
-    assertStyleEditContainerWithinBudget(recipe);
+    assertStyleEditContainerWithinBudget(recipe, { allowNestedTiers: true });
     if (typeof recipe.procedural === 'object') {
-      assertStyleEditContainerWithinBudget(recipe.procedural);
+      assertStyleEditContainerWithinBudget(recipe.procedural, { allowNestedTiers: true });
     }
-    assertStyleEditContainerWithinBudget(recipe.promptGenerator);
+    assertStyleEditContainerWithinBudget(recipe.promptGenerator, { allowNestedTiers: true });
+    assertCollectionTiersWithinBudget(collectionTiersFrom(recipe));
 
     if (!procedural && !hasPromptSource(recipe)) {
       throw new Error('Programmatic generation must include a prompt template.');
@@ -613,6 +717,16 @@ function isProceduralRecipe(recipe: ProgrammaticBatchRecipe): boolean {
 }
 
 function styleEditCount(recipe: ProgrammaticBatchRecipe): number {
+  const tierSources = [
+    collectionTiersFrom(recipe),
+    typeof recipe.procedural === 'object' ? collectionTiersFrom(recipe.procedural) : undefined,
+    collectionTiersFrom(recipe.promptGenerator),
+  ].filter((tiers): tiers is CollectionTierPlan[] => Boolean(tiers?.length));
+
+  if (tierSources.length > 0) {
+    return collectionTiersEditCount(tierSources[0]);
+  }
+
   return (
     styleEditContainerCount(recipe) +
     (typeof recipe.procedural === 'object' ? styleEditContainerCount(recipe.procedural) : 0) +
@@ -634,6 +748,9 @@ type StyleEditContainer = Pick<
   | 'proceduralEdits'
   | 'styleEditGenerator'
   | 'editGenerator'
+  | 'collectionTiers'
+  | 'styleEditTiers'
+  | 'editTiers'
 >;
 
 function styleEditContainerCount(container: StyleEditContainer | undefined): number {
@@ -693,8 +810,20 @@ function applyStyleEditDefaults(
   return merged;
 }
 
-function assertStyleEditContainerWithinBudget(container: StyleEditContainer | undefined): void {
+function assertStyleEditContainerWithinBudget(
+  container: StyleEditContainer | undefined,
+  options: { allowNestedTiers?: boolean } = {}
+): void {
   if (!container) return;
+
+  const tiers = collectionTiersFrom(container);
+  if (tiers?.length) {
+    if (!options.allowNestedTiers) {
+      assertCollectionTiersWithinBudget(tiers);
+    }
+    return;
+  }
+
   assertStyleEditsWithinBudget(container.styleEdits);
   assertStyleEditsWithinBudget(container.edits);
   assertStyleEditRecipeWithinBudget(container.styleEditRecipe);
