@@ -24,10 +24,10 @@ import {
 } from 'lucide-react';
 import { SubscriptionTier } from '../../types';
 import { Footer } from '../Footer';
+import { GalxLogo } from '../GalxLogo';
 
 interface LandingPageProps {
   onStartOnboarding: (selectedTier: SubscriptionTier, targetTab?: 'overview' | 'forge', isLogin?: boolean) => void;
-  onQuickAccess: () => void;
   currentCredits: number;
   currentTier: string;
 }
@@ -49,7 +49,6 @@ interface FeatureArtwork {
 
 export const LandingPage: React.FC<LandingPageProps> = ({ 
   onStartOnboarding, 
-  onQuickAccess,
   currentCredits,
   currentTier
 }) => {
@@ -60,7 +59,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const [customPrompt, setCustomPrompt] = useState('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Community-sourced DeviantArt featured grid array
+  // Community-sourced featured grid array
   const [featuredArtworks, setFeaturedArtworks] = useState<FeatureArtwork[]>([
     {
       id: 'art-cyber-1',
@@ -196,7 +195,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       art.creatorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
       art.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
     
-    // Curated content for Daily Deviations
+    // Curated content for editor picks
     if (sortBy === 'daily') {
       const isCurated = art.id === 'art-cyber-1' || art.id === 'art-anime-1' || art.id === 'art-fantasy-1';
       return matchesStyle && matchesSearch && isCurated;
@@ -218,10 +217,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   }, [filteredArt, sortBy]);
 
   const publicNavItems = [
-    { label: 'Gallery', href: '/discovery' },
     { label: 'Discover', href: '/discovery?sort=daily' },
-    { label: 'Create', href: '/onboarding/free/forge' },
-    { label: 'About', href: '#showroom-grid' }
+    { label: 'Create', href: '/onboarding/free/forge' }
   ];
 
   return (
@@ -242,12 +239,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <header className="border-b border-slate-800 bg-slate-950/95 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 border border-[#00e59b]/30 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-[#00e59b]">
-                <path d="M19.3 2.5h-5.2l-.4.4-2.8 5.3H7.3v3.6h5.8l-5.3 10v1.7h5.2l.4-.4 2.8-5.3h3.6v-3.6h-5.8l5.3-10V2.5z"/>
-              </svg>
-            </div>
-            <span className="font-bold text-xl tracking-tight text-white">galx<span className="text-[#00e59b]">/</span>art</span>
+            <GalxLogo />
           </Link>
 
           <nav className="hidden md:flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/60 p-1" aria-label="Main navigation">
@@ -312,19 +304,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           {/* Hero Left: Text copy & quick prompt box */}
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 bg-[#00e59b]/10 border border-[#00e59b]/25 px-3 py-1.5 rounded-full text-xs font-semibold font-mono text-[#00e59b]">
-              <Flame className="w-4 h-4 text-amber-500 animate-pulse" /> DEVIANTART-STYLE GENERATIVE ART CO-OP
+              <Flame className="w-4 h-4 text-amber-500 animate-pulse" /> PROMPT-TO-PERSONA CREATIVE STUDIO
             </div>
             
             <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-none">
-              Where Generative <br/>
+              Shape a visual <br/>
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#00e59b] via-[#05cc47] to-white">
-                Avatar Persona Artists
+                identity system
               </span> <br />
-              Forge Together.
+              from a single seed.
             </h1>
 
             <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl">
-              Welcome to the social frontier of visual identities. Browse stunning AI avatars generated via OpenRouter, rate community drops, instantly remix exact prompt presets, and secure your design spot as a verified creator.
+              galx turns loose character ideas into reusable persona blueprints. Draft a prompt, study how other creators build style, remix the visual DNA, then refine the result into an avatar that carries a consistent mood, material language, and narrative presence.
             </p>
 
             {/* Quick Prompt Playground input box */}
@@ -334,7 +326,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   type="text" 
                   value={customPrompt}
                   onChange={(e) => setCustomPrompt(e.target.value)}
-                  placeholder="Paste your style prompt (e.g. A retro cartoon cat wizard)..."
+                  placeholder="Describe the persona, mood, materials, and world..."
                   className="bg-slate-950 border border-transparent focus:border-[#00e59b]/35 text-xs text-slate-200 placeholder-slate-600 rounded-xl px-4 py-3 flex-1 outline-none transition"
                   required
                 />
@@ -343,17 +335,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   className="da-btn-green text-xs font-bold uppercase tracking-wide px-5 py-3 rounded-xl flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4 text-black" />
-                  <span>Synthesize Instantly</span>
+                  <span>Open the Forge</span>
                 </button>
               </div>
             </form>
 
             <div className="flex items-center gap-6 text-xs text-slate-450 font-mono text-slate-550 pt-2">
-              <span className="flex items-center gap-1.5">🟢 142 Active Renderers</span>
+              <span className="flex items-center gap-1.5">🟢 142 Live Persona Builds</span>
               <span>•</span>
-              <span>⚡ 2.4s Average Generation SLA</span>
+              <span>⚡ 2.4s Median Draft Time</span>
               <span>•</span>
-              <span>🌌 Persistent Local Ledger Safe</span>
+              <span>🌌 Prompt Seeds Saved Locally</span>
             </div>
           </div>
 
@@ -374,7 +366,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   
                   {/* Category Pin */}
                   <span className="absolute top-3 left-3 bg-[#05cc47] border border-[#00e59b]/30 text-black font-mono text-[9px] font-black uppercase px-2.5 py-1 rounded-md tracking-wider shadow flex items-center gap-1">
-                    🏆 DAILY DEVIATION
+                    🏆 FEATURED SEED
                   </span>
                 </div>
 
@@ -415,7 +407,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       className="w-full da-btn-green text-[10px] font-bold uppercase tracking-wider py-2 rounded-xl flex items-center justify-center gap-1 shadow-md transition"
                     >
                       <Layers className="w-3.5 h-3.5 text-black" />
-                      Remix Prompt Blueprint
+                      Remix Visual DNA
                     </button>
                   </div>
                 </div>
@@ -426,7 +418,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* Community discovery section (DeviantArt style) */}
+      {/* Community discovery section */}
       <section id="showroom-grid" className="py-20 border-t border-slate-900 bg-[linear-gradient(to_bottom,#06080e_0%,#020617_100%)] relative">
         <div className="absolute inset-0 bg-radial-[ellipse_60%_50%_at_50%_100%] from-emerald-950/5 to-transparent pointer-events-none" />
 
@@ -436,13 +428,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-1 text-left">
               <span className="text-xs font-bold text-[#00e59b] font-mono uppercase tracking-widest flex items-center gap-1.5">
-                <Compass className="w-4 h-4 text-[#00e59b] animate-spin-slow" /> STYLES EXPLORE STREAM
+                <Compass className="w-4 h-4 text-[#00e59b] animate-spin-slow" /> COMMUNITY PERSONA INDEX
               </span>
               <h2 className="text-2xl sm:text-3.5xl font-extrabold text-white tracking-tight">
-                Live Community Showroom
+                Remixable Persona Studies
               </h2>
               <p className="text-xs text-slate-400 max-w-xl">
-                Browse, index, and instantly clone visual styles of exquisite community personas. Customize any output within your personal creator forge.
+                Each piece is a working study in pose, palette, materials, and atmosphere. Browse the index, copy the prompt logic, and carry the strongest ideas into your own forge without starting from a blank canvas.
               </p>
             </div>
 
@@ -455,19 +447,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search prompt, artist or tag..."
+                placeholder="Search style, creator, or prompt..."
                 className="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 pl-10 pr-4 text-xs font-semibold text-slate-200 focus:border-[#00e59b] focus:ring-1 focus:ring-[#00e59b] outline-none transition"
               />
             </div>
           </div>
 
-          {/* DeviantArt Style Sort Filters */}
+          {/* Sort filters */}
           <div className="flex items-center gap-6 border-b border-slate-900 pb-1 text-xs font-mono font-bold">
             {([
-              { id: 'hot', label: 'What\'s Hot' },
-              { id: 'daily', label: 'Daily Deviations' },
-              { id: 'undiscovered', label: 'Undiscovered' },
-              { id: 'popular', label: 'Popular (24h)' }
+              { id: 'hot', label: 'Live Now' },
+              { id: 'daily', label: 'Editor Picks' },
+              { id: 'undiscovered', label: 'Fresh Seeds' },
+              { id: 'popular', label: 'Most Remixed' }
             ] as const).map(tab => (
               <button
                 key={tab.id}
@@ -486,7 +478,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             ))}
           </div>
 
-          {/* Social Filter Buttons bar (DeviantArt Category style) */}
+          {/* Style filter buttons */}
           <div className="flex flex-wrap items-center gap-2 p-1 bg-slate-950 border border-slate-900 rounded-2xl w-fit">
             {([
               { id: 'all', label: 'All Showcases 🌌', icon: Compass },
@@ -516,16 +508,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="py-24 text-center rounded-3xl bg-slate-900 border border-slate-850 space-y-4 max-w-sm mx-auto">
               <div className="text-4xl text-slate-500">🌌</div>
               <div className="space-y-1.5">
-                <h3 className="text-xs font-extrabold text-white uppercase tracking-widest">No Drops Found</h3>
+                <h3 className="text-xs font-extrabold text-white uppercase tracking-widest">No Studies Found</h3>
                 <p className="text-xs text-slate-400 max-w-xs mx-auto leading-normal">
-                  Try typing basic styles like "vaporwave" or search by artist name inside the directory filtering box!
+                  Try a material, mood, creator handle, or visual motif from the persona you want to build.
                 </p>
               </div>
               <button 
                 onClick={() => { setSelectedStyle('all'); setSortBy('hot'); setSearchQuery(''); }}
                 className="text-xs bg-slate-950 text-[#00e59b] font-mono font-bold py-2 px-4 rounded-xl border border-slate-800 transition"
               >
-                Reset Exploration Hub
+                Reset Persona Index
               </button>
             </div>
           ) : (
@@ -543,7 +535,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     referrerPolicy="no-referrer"
                   />
 
-                  {/* DeviantArt Card Overlay visible on hover */}
+                  {/* Card overlay visible on hover */}
                   <div className="da-card-overlay">
                     
                     {/* Top: Tag + Favorite count */}
@@ -594,12 +586,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                           className="flex-1 da-btn-green font-mono text-[9px] uppercase tracking-wider py-1.5 rounded flex items-center justify-center gap-1 shadow"
                         >
                           <Layers className="w-3 h-3" />
-                          Remix Code
+                          Remix DNA
                         </button>
                         
                         <button 
                           onClick={() => {
-                            showToast(`📋 Prompt blueprint successfully secured! Ready to roll!`);
+                            showToast(`📋 Prompt seed copied to your workspace.`);
                             navigator.clipboard.writeText(art.prompt);
                           }}
                           className="bg-slate-900 hover:bg-slate-800 text-slate-350 border border-slate-750 font-mono text-[9px] font-bold uppercase tracking-wide px-2.5 py-1.5 rounded transition"
@@ -620,7 +612,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Footer */}
       <Footer 
         onStartOnboarding={onStartOnboarding} 
-        onQuickAccess={onQuickAccess} 
       />
 
     </div>

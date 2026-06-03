@@ -94,13 +94,6 @@
   letter-spacing: -0.025em;
 }
 
-.galx-footer-banner-desc {
-  font-size: 0.75rem;
-  color: #9ca3af;
-  margin: 0;
-  line-height: 1.5;
-}
-
 .galx-footer-banner-actions {
   display: flex;
   flex-direction: column;
@@ -140,29 +133,6 @@
   transform: translateY(-1px);
 }
 
-.galx-footer-btn-secondary {
-  background-color: #030712;
-  color: #d1d5db;
-  border: 1px solid #1f2937;
-  font-weight: bold;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.75rem;
-  font-size: 0.75rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-align: center;
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.galx-footer-btn-secondary:hover {
-  background-color: #111827;
-  color: #ffffff;
-  border-color: #374151;
-}
-
 /* Links Columns Grid */
 .galx-footer-grid {
   display: grid;
@@ -199,29 +169,6 @@
   align-items: center;
   gap: 0.625rem;
   text-decoration: none;
-}
-
-.galx-footer-logo-box {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.5rem;
-  background-color: #0b0f19;
-  border: 1px solid rgba(0, 229, 155, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.galx-footer-brand-title {
-  font-weight: bold;
-  font-size: 1.125rem;
-  color: #ffffff;
-  letter-spacing: -0.025em;
-  margin: 0;
-}
-
-.galx-footer-brand-title span {
-  color: #00e59b;
 }
 
 .galx-footer-brand-desc {

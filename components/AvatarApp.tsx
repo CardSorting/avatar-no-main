@@ -222,7 +222,6 @@ export function AvatarApp({
     return (
       <LandingPage
         onStartOnboarding={handleStartOnboarding}
-        onQuickAccess={() => handleStartOnboarding('free', 'overview')}
         currentCredits={state.creditsRemaining}
         currentTier={saasDisplayState.subscription.planName}
       />

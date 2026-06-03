@@ -3,53 +3,37 @@
  */
 'use client';
 
-import React, { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  Search,
   Compass,
   Heart,
-  LayoutGrid,
-  LayoutList,
   MessageCircle,
   Layers,
   Bookmark
 } from 'lucide-react';
 import { Footer } from '../../components/Footer';
+import { GalxLogo } from '../../components/GalxLogo';
 import { ManagedImage } from '../../components/ManagedImage';
 import { Pagination } from '../../components/Pagination';
 import { avatarStorage, CommunityPost } from '../../services/storageService';
 import { auth } from '../../src/infrastructure/firebase';
 
 const DEFAULT_DISCOVERY_PAGE_SIZE = 9;
-const DISCOVERY_PAGE_SIZE_OPTIONS = [9, 18, 27] as const;
-type DiscoveryViewMode = 'grid' | 'list';
 const getPostCommentsCount = (post: CommunityPost) => post.commentsCount ?? post.comments.length;
 
 export default function DiscoveryPage() {
   const router = useRouter();
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const deferredSearchQuery = useDeferredValue(searchQuery);
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [viewMode, setViewMode] = useState<DiscoveryViewMode>('grid');
   const [currentPage, setCurrentPage] = useState(1);
-  const [postsPerPage, setPostsPerPage] = useState(DEFAULT_DISCOVERY_PAGE_SIZE);
   const [activeCommentsPostId, setActiveCommentsPostId] = useState<string | null>(null);
   const [commentDraft, setCommentDraft] = useState('');
 
-  const categories = ['all', 'Cyberpunk', '3D Art', 'Anime', 'Watercolor', 'Fantasy'];
-  const categoryLabels: Record<string, string> = {
-    all: 'All',
-    '3D Art': '3D'
-  };
   const publicNavItems = [
-    { label: 'Gallery', href: '/discovery' },
     { label: 'Discover', href: '/discovery?sort=daily' },
-    { label: 'Create', href: '/onboarding/free/forge' },
-    { label: 'About', href: '/#showroom-grid' }
+    { label: 'Create', href: '/onboarding/free/forge' }
   ];
 
   useEffect(() => {
@@ -80,44 +64,21 @@ export default function DiscoveryPage() {
 
   const postById = useMemo(() => new Map(posts.map((post) => [post.id, post])), [posts]);
 
-  const filtered = useMemo(() => {
-    const normalizedQuery = deferredSearchQuery.trim().toLowerCase();
-
-    return posts.filter(art => {
-      const matchSearch = normalizedQuery === '' ||
-        art.title.toLowerCase().includes(normalizedQuery) ||
-        art.creatorName.toLowerCase().includes(normalizedQuery) ||
-        art.prompt.toLowerCase().includes(normalizedQuery) ||
-        art.collection.toLowerCase().includes(normalizedQuery) ||
-        art.tags.some(t => t.toLowerCase().includes(normalizedQuery));
-      const matchCategory = activeCategory === 'all' || art.collection === activeCategory;
-      return matchSearch && matchCategory;
-    });
-  }, [activeCategory, deferredSearchQuery, posts]);
-
-  const totalPages = Math.ceil(filtered.length / postsPerPage);
+  const totalPages = Math.ceil(posts.length / DEFAULT_DISCOVERY_PAGE_SIZE);
   const visibleWorks = useMemo(() => {
-    const start = (currentPage - 1) * postsPerPage;
-    return filtered.slice(start, start + postsPerPage);
-  }, [currentPage, filtered, postsPerPage]);
-  const resultStart = filtered.length === 0 ? 0 : (currentPage - 1) * postsPerPage + 1;
-  const resultEnd = Math.min(currentPage * postsPerPage, filtered.length);
-  const hasActiveFilters = activeCategory !== 'all' || searchQuery.trim().length > 0;
+    const start = (currentPage - 1) * DEFAULT_DISCOVERY_PAGE_SIZE;
+    return posts.slice(start, start + DEFAULT_DISCOVERY_PAGE_SIZE);
+  }, [currentPage, posts]);
 
   useEffect(() => {
     setCurrentPage(1);
     setActiveCommentsPostId(null);
     setCommentDraft('');
-  }, [activeCategory, deferredSearchQuery, postsPerPage]);
+  }, [posts]);
 
   useEffect(() => {
     setCurrentPage((page) => Math.min(page, Math.max(1, totalPages)));
   }, [totalPages]);
-
-  const resetFilters = useCallback(() => {
-    setSearchQuery('');
-    setActiveCategory('all');
-  }, []);
 
   const requireSignedIn = (): boolean => {
     const user = auth.currentUser;
@@ -268,12 +229,7 @@ export default function DiscoveryPage() {
       <header className="border-b border-slate-800 bg-slate-950/95 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 border border-[#00e59b]/30 flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-[#00e59b]">
-                <path d="M19.3 2.5h-5.2l-.4.4-2.8 5.3H7.3v3.6h5.8l-5.3 10v1.7h5.2l.4-.4 2.8-5.3h3.6v-3.6h-5.8l5.3-10V2.5z"/>
-              </svg>
-            </div>
-            <span className="font-bold text-xl tracking-tight text-white">galx<span className="text-[#00e59b]">/</span>art</span>
+            <GalxLogo />
           </Link>
 
           <nav className="hidden md:flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900/60 p-1" aria-label="Main navigation">
@@ -347,216 +303,60 @@ export default function DiscoveryPage() {
           <span className="text-slate-300">Discover</span>
         </nav>
 
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8 border-b border-slate-900 pb-8">
-          <div className="space-y-2 text-left">
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Community Gallery
-            </h1>
-            <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
-              Explore the social collection of community-generated visual designs. Click "Remix" to load prompts directly into your canvas workspace.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:w-auto shrink-0">
-            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-              <div className="relative w-full sm:w-64">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={e => setSearchQuery(e.target.value)}
-                  placeholder="Search prompt, tag, creator..."
-                  className="w-full bg-slate-900 border border-slate-850 focus:border-[#00e59b] text-xs text-slate-200 placeholder-slate-600 rounded-xl py-3 pl-11 pr-4 outline-none transition"
-                />
-              </div>
-
-              <label>
-                <span className="sr-only">Artwork per page</span>
-                <select
-                  value={postsPerPage}
-                  onChange={(event) => setPostsPerPage(Number(event.target.value))}
-                  className="w-full sm:w-[130px] bg-slate-900 border border-slate-850 focus:border-[#00e59b] text-xs text-slate-200 rounded-xl py-3 px-3 outline-none transition"
-                >
-                  {DISCOVERY_PAGE_SIZE_OPTIONS.map((size) => (
-                    <option key={size} value={size}>{size} / page</option>
-                  ))}
-                </select>
-              </label>
-              <div className="grid grid-cols-2 rounded-xl border border-slate-850 bg-slate-900 p-1">
-                <button
-                  type="button"
-                  onClick={() => setViewMode('grid')}
-                  className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-[10px] font-bold uppercase ${viewMode === 'grid' ? 'bg-[#05cc47] text-black' : 'text-slate-400 hover:text-slate-200'}`}
-                  aria-pressed={viewMode === 'grid'}
-                >
-                  <LayoutGrid className="h-3.5 w-3.5" />
-                  Grid
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('list')}
-                  className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-[10px] font-bold uppercase ${viewMode === 'list' ? 'bg-[#05cc47] text-black' : 'text-slate-400 hover:text-slate-200'}`}
-                  aria-pressed={viewMode === 'list'}
-                >
-                  <LayoutList className="h-3.5 w-3.5" />
-                  List
-                </button>
-              </div>
-            </div>
-
-            <div className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-              {categories.map(cat => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`text-[11px] font-extrabold font-mono uppercase px-3.5 py-2.5 rounded-xl transition cursor-pointer whitespace-nowrap ${
-                    activeCategory === cat
-                      ? 'bg-[#05cc47] text-black shadow-md shadow-emerald-950/20 font-black'
-                      : 'bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800'
-                  }`}
-                >
-                  {categoryLabels[cat] || cat}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>
-            Showing <span className="text-slate-300">{resultStart}-{resultEnd}</span> of{' '}
-            <span className="text-slate-300">{filtered.length}</span>
-          </span>
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="text-slate-400 hover:text-slate-200 underline-offset-4 hover:underline"
-            >
-              Clear filters
-            </button>
-          )}
-        </div>
-
         {/* Grid */}
-        {filtered.length === 0 ? (
-          <div className="py-20 text-center">
-            <Compass className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-            <h3 className="text-lg font-bold text-white">No artwork found</h3>
-            <p className="text-sm text-slate-400 mt-2">Try adjusting your search or filters</p>
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="mt-5 text-xs bg-slate-900 hover:bg-slate-800 text-[#00e59b] font-mono py-2.5 px-4 rounded-xl border border-slate-800 transition"
-              >
-                Reset Filters
-              </button>
-            )}
+        {posts.length === 0 ? (
+          <div className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/55 px-6 py-12 text-center">
+            <div
+              className="absolute inset-0 bg-[linear-gradient(to_right,#1f2937_1px,transparent_1px),linear-gradient(to_bottom,#1f2937_1px,transparent_1px)] bg-[size:2.5rem_2.5rem] opacity-10"
+              aria-hidden="true"
+            />
+            <div className="relative mx-auto max-w-xl">
+              <div className="mx-auto mb-7 grid max-w-sm grid-cols-3 gap-3" aria-hidden="true">
+                {[0, 1, 2].map((item) => (
+                  <div
+                    key={item}
+                    className="aspect-[4/5] rounded-xl border border-slate-800 bg-slate-950/80 p-2 shadow-lg shadow-slate-950/30"
+                  >
+                    <div className="h-full rounded-lg border border-slate-800 bg-slate-900">
+                      <div className="h-2/3 rounded-t-lg bg-slate-800/60" />
+                      <div className="space-y-1.5 p-2">
+                        <div className="h-1.5 rounded-full bg-slate-700" />
+                        <div className="h-1.5 w-2/3 rounded-full bg-slate-800" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#00e59b]/25 bg-[#00e59b]/10 text-[#00e59b]">
+                <Compass className="h-5 w-5" />
+              </div>
+              <h3 className="text-xl font-extrabold tracking-tight text-white">Community feed is empty</h3>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">
+                Published artwork will appear here as soon as creators share new pieces.
+              </p>
+              <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <Link
+                  href="/onboarding/free/forge"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#05cc47] px-5 text-sm font-bold text-black transition hover:bg-[#00e59b]"
+                >
+                  <Layers className="h-4 w-4" />
+                  Create artwork
+                </Link>
+                <Link
+                  href="/"
+                  className="inline-flex h-11 items-center justify-center rounded-xl border border-slate-800 bg-slate-950 px-5 text-sm font-semibold text-slate-300 transition hover:border-slate-700 hover:text-white"
+                >
+                  Back home
+                </Link>
+              </div>
+            </div>
           </div>
         ) : (
           <>
-            <div
-              className={viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6' : 'flex flex-col gap-3'}
-              style={viewMode === 'grid' ? { gridAutoRows: 'auto' } : undefined}
-            >
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" style={{ gridAutoRows: 'auto' }}>
               {visibleWorks.map(art => {
                 const isLiked = art.hasLiked;
                 const isSaved = art.hasSaved;
-                if (viewMode === 'list') {
-                  return (
-                    <div key={art.id} className="rounded-2xl border border-slate-800 bg-slate-900 p-4 space-y-3 [content-visibility:auto] [contain-intrinsic-size:170px]">
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                        <div className="min-w-0 flex-1 space-y-2">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <ManagedImage
-                              src={art.creatorAvatar}
-                              alt={art.creatorName}
-                              className="h-8 w-8 rounded-full object-cover bg-slate-950 shrink-0"
-                              referrerPolicy="no-referrer"
-                            />
-                            <div className="min-w-0">
-                              <h3 className="text-sm font-bold text-white truncate">{art.title}</h3>
-                              <p className="text-[10px] text-slate-500 font-mono truncate">{art.creatorName} · {getRelativeTime(art.createdAt)}</p>
-                            </div>
-                          </div>
-                          <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">{art.prompt}</p>
-                          <div className="flex flex-wrap gap-1 overflow-hidden">
-                            <span className="text-[9px] font-mono text-[#00e59b] bg-emerald-950/40 px-1.5 py-0.5 rounded border border-[#00e59b]/20">{art.collection}</span>
-                            {art.tags.slice(0, 4).map(tag => (
-                              <span key={tag} className="text-[9px] font-mono text-slate-400 bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800">#{tag}</span>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap sm:justify-end items-center gap-2 shrink-0 text-xs text-slate-400">
-                          <button
-                            onClick={() => toggleLike(art.id)}
-                            className={`flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-2 transition ${isLiked ? 'text-red-400' : 'hover:text-white'}`}
-                            aria-label={isLiked ? `Unlike ${art.title}` : `Like ${art.title}`}
-                          >
-                            <Heart className={`w-4 h-4 ${isLiked ? 'fill-red-400' : ''}`} />
-                            <span>{art.likesCount}</span>
-                          </button>
-                          <button
-                            onClick={() => toggleCommentsPanel(art.id)}
-                            className={`flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-2 transition hover:text-white ${activeCommentsPostId === art.id ? 'text-[#00e59b]' : ''}`}
-                            aria-label="Toggle comments"
-                          >
-                            <MessageCircle className="w-4 h-4" />
-                            <span>{getPostCommentsCount(art)}</span>
-                          </button>
-                          <button
-                            onClick={() => toggleSave(art.id)}
-                            className={`p-2 rounded-lg border transition ${isSaved ? 'bg-[#00e59b] border-[#00e59b] text-black' : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'}`}
-                            aria-label={isSaved ? `Unsave ${art.title}` : `Save ${art.title}`}
-                          >
-                            <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-black' : ''}`} />
-                          </button>
-                          <button
-                            onClick={() => handleRemix(art.prompt)}
-                            className="flex items-center gap-1 rounded-lg border border-[#00e59b]/25 bg-[#00e59b]/10 px-2.5 py-2 text-[#00e59b] hover:text-[#05cc47] transition"
-                            aria-label="Remix avatar prompt"
-                          >
-                            <Layers className="w-4 h-4" />
-                            <span>Remix</span>
-                          </button>
-                        </div>
-                      </div>
-
-                      {activeCommentsPostId === art.id && (
-                        <div className="pt-3 border-t border-slate-800 space-y-2 text-left">
-                          <span className="text-[9px] font-mono font-bold text-slate-500 uppercase block">Creator Notes ({getPostCommentsCount(art)})</span>
-                          <div className="space-y-1.5 max-h-28 overflow-y-auto pr-1">
-                            {art.comments.length === 0 ? (
-                              <p className="text-[10px] text-slate-500 italic">No notes yet. Add a note below.</p>
-                            ) : (
-                              art.comments.map(comm => (
-                                <div key={comm.id} className="text-[10px] bg-slate-950 p-2 rounded border border-slate-850 flex flex-col gap-0.5">
-                                  <span className="font-bold text-white font-mono text-[8px] uppercase">{comm.author}</span>
-                                  <span className="text-slate-400">{comm.text}</span>
-                                </div>
-                              ))
-                            )}
-                          </div>
-                          <form onSubmit={(e) => handleCommentSubmit(art.id, e)} className="flex gap-2 mt-1">
-                            <input
-                              type="text"
-                              value={commentDraft}
-                              onChange={(e) => setCommentDraft(e.target.value)}
-                              placeholder="Add a creator note..."
-                              className="flex-1 bg-slate-950 border border-slate-800 rounded px-2.5 py-1 text-[11px] text-slate-350 focus:border-[#00e59b] outline-none"
-                              maxLength={100}
-                            />
-                            <button type="submit" className="bg-[#05cc47] hover:bg-[#00e59b] text-black px-2.5 py-1 rounded text-[10px] font-bold transition">
-                              Send
-                            </button>
-                          </form>
-                        </div>
-                      )}
-                    </div>
-                  );
-                }
 
                 return (
                   <div key={art.id} className="h-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden group hover:border-slate-700 transition flex flex-col justify-between [content-visibility:auto] [contain-intrinsic-size:560px]">

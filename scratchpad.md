@@ -7,7 +7,7 @@
 - **Proof**: LandingPage header: Gallery (Compass icon), Explore (Users icon —wrong!), FAQ (HelpCircle icon). Footer: 3 legal links all → `/onboarding`. Pages (`components/saas/LandingPage.tsx` lines ~147-154, ~560+)
 
 ### 2. THE CRITIC (Assumption Probe)
-- **Weak Point**: Assuming users understand "Explore" vs "Gallery" distinction. Industry standard (DeviantArt, ArtStation, Behance) uses: Browse/Gallery, Discover/Explore, Create/Submit, About/FAQ
+- **Weak Point**: Assuming users understand "Explore" vs "Gallery" distinction. Standard creative-platform patterns use: Browse/Gallery, Discover/Explore, Create/Submit, About/FAQ
 - **Hardening**: Replace nav labels with familiar patterns: Gallery, Discover, Create, About. Move FAQ to footer. Move Log In to right side as secondary button.
 
 ### 3. THE SRE (Atomic Probe)

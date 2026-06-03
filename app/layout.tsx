@@ -16,12 +16,12 @@ const SITE_URL =
 
 const SITE_NAME = 'galx.ai';
 const SITE_DESCRIPTION =
-  'galx.ai is an AI avatar creation studio and social showroom. Design unique characters, follow community drops, and remix visual styles instantly — powered by OpenRouter.';
+  'galx.ai is a prompt-led avatar persona studio for composing character identities, preserving useful seeds, and remixing visual systems with intent.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Avatar Forge Studio`,
+    default: `${SITE_NAME} — Persona Forge Studio`,
     template: `%s · ${SITE_NAME}`,
   },
   applicationName: SITE_NAME,
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
     'AI avatar creator',
     'AI art',
     'avatar forge',
+    'persona forge',
     'text to image',
     'OpenRouter',
-    'social showroom',
     'character design',
     'galx.ai',
   ],

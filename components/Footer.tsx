@@ -13,15 +13,14 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { SubscriptionTier } from '../types';
+import { GalxLogo } from './GalxLogo';
 
 interface FooterProps {
   onStartOnboarding?: (selectedTier: SubscriptionTier, targetTab?: 'overview' | 'forge') => void;
-  onQuickAccess?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
-  onStartOnboarding,
-  onQuickAccess
+  onStartOnboarding
 }) => {
   const [email, setEmail] = useState('');
   const [subscribeStatus, setSubscribeStatus] = useState<'idle' | 'loading' | 'success'>('idle');
@@ -55,19 +54,8 @@ export const Footer: React.FC<FooterProps> = ({
               <h3 className="galx-footer-banner-title">
                 Ready to forge your visual identity?
               </h3>
-              <p className="galx-footer-banner-desc">
-                Describe your fantasy avatar, select from hundreds of bespoke traits, adjust lighting, and generate high-fidelity personas in seconds.
-              </p>
             </div>
             <div className="galx-footer-banner-actions">
-              {onQuickAccess && (
-                <button
-                  onClick={onQuickAccess}
-                  className="galx-footer-btn-secondary"
-                >
-                  Launch Instant Demo
-                </button>
-              )}
               <button
                 onClick={() => onStartOnboarding('free', 'forge')}
                 className="galx-footer-btn-primary"
@@ -84,17 +72,10 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Brand Info (3 Cols) */}
           <div className="galx-footer-col-brand">
             <Link href="/" className="galx-footer-logo-container">
-              <div className="galx-footer-logo-box">
-                <svg viewBox="0 0 24 24" style={{ width: '18px', height: '18px', fill: '#00e59b' }}>
-                  <path d="M19.3 2.5h-5.2l-.4.4-2.8 5.3H7.3v3.6h5.8l-5.3 10v1.7h5.2l.4-.4 2.8-5.3h3.6v-3.6h-5.8l5.3-10V2.5z"/>
-                </svg>
-              </div>
-              <span className="galx-footer-brand-title">
-                galx<span>/</span>art
-              </span>
+              <GalxLogo showTagline />
             </Link>
             <p className="galx-footer-brand-desc">
-              The creative frontier for AI-powered avatars and digital characters. Securely forge, customize, and trade design presets with a vibrant community.
+              A prompt-led persona studio for building consistent avatar identities, preserving useful seeds, and remixing visual systems with intention.
             </p>
             {/* Social Icons */}
             <div className="galx-footer-socials">

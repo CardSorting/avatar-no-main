@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, Menu, X, Plus } from 'lucide-react';
 import { SubscriptionTier } from '../types';
+import { GalxLogo } from './GalxLogo';
 
 interface DashboardHeaderProps {
   isMobileMenuOpen: boolean;
@@ -47,14 +48,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
           aria-label="Go to homepage"
           className="flex items-center gap-2 cursor-pointer select-none animate-fade-in"
         >
-          <div className="w-8 h-8 rounded-lg bg-slate-900 border border-[#00e59b]/35 flex items-center justify-center shadow shadow-emerald-950/20 hover:border-[#00e59b] transition-all">
-            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#00e59b]">
-              <path d="M19.3 2.5h-5.2l-.4.4-2.8 5.3H7.3v3.6h5.8l-5.3 10v1.7h5.2l.4-.4 2.8-5.3h3.6v-3.6h-5.8l5.3-10V2.5z"/>
-            </svg>
-          </div>
-          <span className="font-display font-black text-lg tracking-tight text-white flex items-center">
-            galx<span className="text-[#00e59b] font-bold">/</span>art
-          </span>
+          <GalxLogo />
         </button>
       </div>
 

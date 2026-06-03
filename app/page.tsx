@@ -11,9 +11,9 @@ import type { Metadata } from 'next';
 import { AvatarApp } from '../components/AvatarApp';
 import { JsonLd } from '../components/seo/JsonLd';
 
-const TITLE = 'galx.ai — AI Avatar Creator & Social Showroom';
+const TITLE = 'galx.ai — Prompt-Led Avatar Persona Studio';
 const DESCRIPTION =
-  'Design unique AI avatars, follow community drops, and remix visual styles instantly. galx.ai is an Instagram-style AI avatar studio powered by OpenRouter.';
+  'Compose avatar personas from prompts, remix visual DNA from shared creations, and move from idea to polished character identity inside the galx.ai forge.';
 
 export const metadata: Metadata = {
   title: TITLE,
