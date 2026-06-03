@@ -308,13 +308,38 @@ For deeper per-avatar collections, use `collectionTiers` (aliases: `styleEditTie
 }
 ```
 
-Tier 1 edits attach to the base avatar. Tier 2+ edits attach to a specific tier-1 (or prior-tier) style job and use that parent image as their reference when dispatched. Each avatar still shares one `collectionId` across the full tree. Preview responses include `parentStyleId` on chained edits.
+Tier 1 edits attach to the base avatar. Tier 2+ edits attach to a specific tier-1 (or prior-tier) style job and use that parent image as their reference when dispatched. Each avatar still shares one `collectionId` across the full tree. Preview responses include `parentStyleId`, `tier`, and a `collectionSummary` object (`totalEdits`, `maxTier`, per-tier counts). Dispatched edit jobs expose `styleTier` for observability.
+
+Collection guardrails (mirrored in `batchApi.ts` client validation):
+
+- At most **8 tiers** (`BATCH_MAX_COLLECTION_TIERS`) and **50 style edits per tier per avatar** (`BATCH_MAX_EDITS_PER_TIER`) — both configurable
+- Tier numbers must be **contiguous from 1** (no skipped levels, e.g. tier 1 + tier 3 without tier 2)
+- `parentStyleId` references must form an **acyclic** tree (cycles and self-parent refs are rejected)
+- Style edits are **topologically sorted** before job creation so parents always precede children
+- Tier 2+ prompts (static and procedural) include an identity-preservation anchor suffix
+- Fan-out tiers suffix child style ids with `__{parentStyleId}` when needed to keep ids unique
+- Preview `collectionSummary` includes `jobsPerAvatar` / `editsPerAvatar` for dry-run budgeting
+
+Call `GET /api/batches/limits` (or `fetchBatchLimits()` / `syncBatchLimitsFromServer()` on the client) to align UI validation with server-configured caps. Studio subscribers receive higher collection caps via `tier_batch_limits` in backend config. Preview responses may include `collectionSummary.warnings` (80%+ utilization) and `collectionSummary.budget` (remaining headroom) before dispatch; pass `warningSeverity: "critical"` or `"none"` to filter soft warnings.
+
+Batch API errors return structured payloads: `error`, `errorCode`, and optional `details` (including effective limits for collection validation failures). The TypeScript client throws `BatchApiError` with the same fields.
+
+Realtime batch channels forward full job payloads on `avatar_started`, `avatar_queued`, `avatar_completed`, and `avatar_failed`, including `styleTier`, `styleId`, `parentJobId`, and `collectionId`. `GET /api/batches/:id` adds live `collectionMetrics` (per-tier edit counts and completion state) for tiered collections.
+
+Paid plans (`creator`, `studio`) define elevated batch caps in `Billing` and persist `batchLimits` to Firestore on Stripe fulfillment.
+
+`GET /api/batches/schema` returns a JSON Schema (`backend/priv/schemas/batch-api.schema.json`) describing batch payloads, collection metrics, and structured errors. `GET /api/batches/openapi` exports an OpenAPI 3.1 document with the same shapes plus path definitions. Realtime `batch_progress` events include live `collectionMetrics.tierProgress` for collection-aware UIs.
+
+Optional `webhookUrl` (HTTPS only) on batch create registers an automation callback. When a batch reaches a terminal state (`batch_completed`, `batch_failed`, `batch_cancelled`) or a collection tier fully finishes (`collection_tier_completed`), the backend POSTs a signed JSON payload to that URL. Set `BATCH_WEBHOOK_SECRET` to enable `X-Avatar-Signature` HMAC verification (`t=<unix>,v1=<hex>` over `timestamp.body`).
+
+The backend dry-runs collection expansion math before calling the procedural prompt planner or dispatching jobs, and rejects recipes that would exceed `BATCH_MAX_JOBS_PER_BATCH`. Do not combine `collectionTiers` with top-level `styleEdits` / `styleEditRecipes` / `proceduralStyleEdits` on the same recipe object.
 
 ### Frontend
 
-- `src/infrastructure/batchApi.ts` — `createBatch/createProgrammaticBatch/previewProgrammaticBatch/getBatch/cancelBatch`.
+- `src/infrastructure/batchApi.ts` — `createBatch/createProgrammaticBatch/previewProgrammaticBatch/getBatch/cancelBatch`, plus `fetchBatchLimits()`, `syncBatchLimitsFromServer()`, `fetchBatchApiSchema()`, and `fetchBatchOpenApi()` for quota alignment.
 - `src/ui/hooks/useBatchProgress.ts` — backfills via REST, then mirrors realtime `batch:{id}` events.
-- `components/realtime/BatchProgress.tsx` — progress bar, completed/failed counts, live image grid, cancel button.
+- `src/ui/hooks/collectionProgress.ts` — derives per-tier progress rows from `collectionMetrics`.
+- `components/realtime/BatchProgress.tsx` — progress bar, tier breakdown, per-tier image galleries, completed/failed counts, live image grid with style labels, cancel button.
 
 ### Configuration
 
@@ -322,6 +347,10 @@ Tier 1 edits attach to the base avatar. Tier 2+ edits attach to a specific tier-
 BATCH_MAX_GLOBAL_CONCURRENCY=100      # max jobs dispatched to Cloud Tasks at once (all users)
 BATCH_MAX_PER_USER_CONCURRENCY=5      # max in-flight jobs per user
 BATCH_MAX_JOBS_PER_BATCH=100          # hard cap per batch
+BATCH_MAX_COLLECTION_TIERS=8          # max chained collection depth per avatar
+BATCH_MAX_EDITS_PER_TIER=50           # max expanded edits per tier per avatar
+BATCH_WEBHOOK_SECRET=...              # HMAC secret for batch completion webhooks
+BATCH_WEBHOOK_TIMEOUT_MS=10000        # outbound webhook POST timeout
 WORKER_CALLBACK_SECRET=...            # shared secret workers present to report results
 AVATAR_WORKER_URL=https://worker...   # external image worker (Cloud Tasks HTTP target)
 WORKER_CALLBACK_BASE_URL=https://api... # base URL workers call back (your Phoenix host)

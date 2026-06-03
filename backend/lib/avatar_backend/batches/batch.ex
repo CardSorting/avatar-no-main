@@ -12,6 +12,7 @@ defmodule AvatarBackend.Batches.Batch do
           failed_jobs: non_neg_integer(),
           cancelled_jobs: non_neg_integer(),
           reference_image: String.t() | nil,
+          webhook_url: String.t() | nil,
           created_at: DateTime.t(),
           updated_at: DateTime.t()
         }
@@ -25,6 +26,7 @@ defmodule AvatarBackend.Batches.Batch do
             failed_jobs: 0,
             cancelled_jobs: 0,
             reference_image: nil,
+            webhook_url: nil,
             created_at: nil,
             updated_at: nil
 
@@ -52,6 +54,7 @@ defmodule AvatarBackend.Batches.Batch do
       "failedJobs" => batch.failed_jobs,
       "cancelledJobs" => batch.cancelled_jobs,
       "referenceImage" => nil,
+      "webhookUrl" => batch.webhook_url,
       "progress" => progress(batch),
       "createdAt" => to_iso8601(batch.created_at),
       "updatedAt" => to_iso8601(batch.updated_at)

@@ -32,7 +32,7 @@ defmodule AvatarBackend.Batches.Orchestrator do
   @impl true
   def init({batch, jobs}) do
     statuses = Map.new(jobs, fn %AvatarJob{} = job -> {job.id, job.status} end)
-    {:ok, %{batch: batch, statuses: statuses}, {:continue, {:start, jobs}}}
+    {:ok, %{batch: batch, statuses: statuses, notified_tiers: MapSet.new()}, {:continue, {:start, jobs}}}
   end
 
   @impl true
@@ -86,7 +86,8 @@ defmodule AvatarBackend.Batches.Orchestrator do
 
     batch = %{state.batch | status: :cancelled}
     persist_batch(batch)
-    broadcast(batch, "batch_cancelled", Batch.to_map(batch))
+    payload = Batches.batch_progress_payload(batch)
+    broadcast_terminal(batch, "batch_cancelled", payload)
 
     {:stop, :normal, {:ok, batch}, %{state | batch: batch}}
   end
@@ -94,8 +95,8 @@ defmodule AvatarBackend.Batches.Orchestrator do
   # --- event application -------------------------------------------------------
 
   defp apply_event(state, job_id, :started, _attrs) do
-    Batches.store_impl().update_job(job_id, %{status: :running})
-    broadcast(state.batch, "avatar_started", %{"jobId" => job_id, "batchId" => state.batch.id})
+    {:ok, job} = Batches.store_impl().update_job(job_id, %{status: :running})
+    broadcast(state.batch, "avatar_started", AvatarJob.to_map(job))
     %{state | statuses: Map.put(state.statuses, job_id, :running)}
   end
 
@@ -114,11 +115,14 @@ defmodule AvatarBackend.Batches.Orchestrator do
 
     state = %{state | batch: batch, statuses: Map.put(state.statuses, job_id, :completed)}
 
-    if image_url_present?(image_url) do
-      activate_child_jobs(state, job, image_url)
-    else
-      fail_waiting_children(state, job.id, "parent generation completed without an image")
-    end
+    state =
+      if image_url_present?(image_url) do
+        activate_child_jobs(state, job, image_url)
+      else
+        fail_waiting_children(state, job.id, "parent generation completed without an image")
+      end
+
+    maybe_notify_tier_completed(state, job)
   end
 
   defp apply_event(state, job_id, :failed, attrs) do
@@ -133,7 +137,8 @@ defmodule AvatarBackend.Batches.Orchestrator do
     Scheduler.done(job)
 
     state = %{state | batch: batch, statuses: Map.put(state.statuses, job_id, :failed)}
-    fail_waiting_children(state, job.id, "parent generation failed")
+    state = fail_waiting_children(state, job.id, "parent generation failed")
+    maybe_notify_tier_completed(state, job)
   end
 
   defp activate_recoverable_children(jobs) do
@@ -203,12 +208,40 @@ defmodule AvatarBackend.Batches.Orchestrator do
       batch = %{state.batch | status: finished_status(state.batch)}
       persist_batch(batch)
       event = if batch.status == :failed, do: "batch_failed", else: "batch_completed"
-      broadcast(batch, event, Batch.to_map(batch))
+      payload = Batches.batch_progress_payload(batch)
+      broadcast_terminal(batch, event, payload)
       {:stop, :normal, {:ok, batch}, %{state | batch: batch}}
     else
       {:reply, {:ok, state.batch}, state}
     end
   end
+
+  defp maybe_notify_tier_completed(state, %AvatarJob{kind: :edit} = job) do
+    tier = job.style_tier || 1
+
+    if MapSet.member?(state.notified_tiers, tier) do
+      state
+    else
+      tier_jobs =
+        state.batch.id
+        |> Batches.store_impl().list_jobs()
+        |> Enum.filter(fn entry ->
+          entry.kind == :edit and (entry.style_tier || 1) == tier
+        end)
+
+      if tier_jobs != [] and Enum.all?(tier_jobs, &terminal_job?/1) do
+        payload = Batches.collection_tier_completed_payload(state.batch, tier)
+        broadcast_terminal(state.batch, "collection_tier_completed", payload)
+        %{state | notified_tiers: MapSet.put(state.notified_tiers, tier)}
+      else
+        state
+      end
+    end
+  end
+
+  defp maybe_notify_tier_completed(state, _job), do: state
+
+  defp terminal_job?(job), do: job.status in [:completed, :failed, :cancelled]
 
   defp finished_status(%Batch{total_jobs: total, failed_jobs: failed})
        when failed >= total and total > 0,
@@ -276,7 +309,12 @@ defmodule AvatarBackend.Batches.Orchestrator do
     })
   end
 
-  defp broadcast_progress(batch), do: broadcast(batch, "batch_progress", Batch.to_map(batch))
+  defp broadcast_progress(batch), do: broadcast(batch, "batch_progress", Batches.batch_progress_payload(batch))
+
+  defp broadcast_terminal(batch, event, payload) do
+    broadcast(batch, event, payload)
+    Batches.deliver_batch_webhook(batch, event, payload)
+  end
 
   defp broadcast(batch, event, payload) do
     Events.broadcast(Events.batch_topic(batch.id), event, payload)

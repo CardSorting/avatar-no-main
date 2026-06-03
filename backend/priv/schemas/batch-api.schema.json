@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://galx.ai/schemas/batch-api.schema.json",
+  "title": "Avatar Batch API",
+  "description": "JSON Schema for Phoenix batch orchestration endpoints used by programmatic collection expansion.",
+  "definitions": {
+    "BatchLimits": {
+      "type": "object",
+      "required": [
+        "maxJobsPerBatch",
+        "maxCollectionTiers",
+        "maxEditsPerTier",
+        "maxPromptChars",
+        "maxGlobalConcurrency",
+        "maxPerUserConcurrency",
+        "subscriptionTier"
+      ],
+      "properties": {
+        "maxJobsPerBatch": { "type": "integer", "minimum": 1 },
+        "maxCollectionTiers": { "type": "integer", "minimum": 1 },
+        "maxEditsPerTier": { "type": "integer", "minimum": 1 },
+        "maxPromptChars": { "type": "integer", "minimum": 1 },
+        "maxGlobalConcurrency": { "type": "integer", "minimum": 1 },
+        "maxPerUserConcurrency": { "type": "integer", "minimum": 1 },
+        "subscriptionTier": { "type": "string" }
+      }
+    },
+    "TierProgress": {
+      "type": "object",
+      "required": ["total", "completed", "failed", "waiting", "running"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "completed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "waiting": { "type": "integer", "minimum": 0 },
+        "running": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "CollectionMetrics": {
+      "type": "object",
+      "required": [
+        "totalEdits",
+        "maxTier",
+        "completedEdits",
+        "failedEdits",
+        "waitingEdits",
+        "runningEdits",
+        "tiers",
+        "tierProgress"
+      ],
+      "properties": {
+        "totalEdits": { "type": "integer", "minimum": 0 },
+        "maxTier": { "type": "integer", "minimum": 0 },
+        "completedEdits": { "type": "integer", "minimum": 0 },
+        "failedEdits": { "type": "integer", "minimum": 0 },
+        "waitingEdits": { "type": "integer", "minimum": 0 },
+        "runningEdits": { "type": "integer", "minimum": 0 },
+        "tiers": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "tierProgress": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/TierProgress" }
+        }
+      }
+    },
+    "CollectionSummary": {
+      "type": "object",
+      "required": ["totalEdits", "maxTier", "tiers"],
+      "properties": {
+        "totalEdits": { "type": "integer", "minimum": 0 },
+        "maxTier": { "type": "integer", "minimum": 0 },
+        "editsPerAvatar": { "type": "integer", "minimum": 0 },
+        "jobsPerAvatar": { "type": "integer", "minimum": 1 },
+        "tiers": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "warnings": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/QuotaWarning" }
+        },
+        "budget": { "$ref": "#/definitions/CollectionBudget" }
+      }
+    },
+    "CollectionBudget": {
+      "type": "object",
+      "properties": {
+        "maxJobsPerBatch": { "type": "integer" },
+        "maxCollectionTiers": { "type": "integer" },
+        "maxEditsPerTier": { "type": "integer" },
+        "totalJobs": { "type": "integer" },
+        "jobsRemaining": { "type": "integer" },
+        "jobsPerAvatar": { "type": "integer" },
+        "avatarCount": { "type": "integer" },
+        "utilization": { "type": "number" }
+      }
+    },
+    "QuotaWarning": {
+      "type": "object",
+      "required": ["severity", "code", "message", "current", "limit", "utilization"],
+      "properties": {
+        "severity": { "enum": ["warning", "critical"] },
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "current": { "type": "number" },
+        "limit": { "type": "number" },
+        "utilization": { "type": "number" },
+        "tier": { "type": "integer" }
+      }
+    },
+    "BatchJob": {
+      "type": "object",
+      "required": ["id", "status", "prompt"],
+      "properties": {
+        "id": { "type": "string" },
+        "status": { "type": "string" },
+        "kind": { "enum": ["base", "edit"] },
+        "prompt": { "type": "string" },
+        "imageUrl": { "type": ["string", "null"] },
+        "error": { "type": ["string", "null"] },
+        "parentJobId": { "type": ["string", "null"] },
+        "collectionId": { "type": ["string", "null"] },
+        "styleId": { "type": ["string", "null"] },
+        "styleTier": { "type": ["integer", "null"], "minimum": 1 }
+      }
+    },
+    "BatchState": {
+      "type": "object",
+      "required": [
+        "id",
+        "userId",
+        "status",
+        "totalJobs",
+        "completedJobs",
+        "failedJobs",
+        "cancelledJobs",
+        "progress"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "status": {
+          "enum": ["pending", "running", "completed", "failed", "cancelled"]
+        },
+        "totalJobs": { "type": "integer", "minimum": 0 },
+        "completedJobs": { "type": "integer", "minimum": 0 },
+        "failedJobs": { "type": "integer", "minimum": 0 },
+        "cancelledJobs": { "type": "integer", "minimum": 0 },
+        "progress": { "type": "number", "minimum": 0, "maximum": 1 },
+        "webhookUrl": { "type": ["string", "null"], "format": "uri" },
+        "collectionMetrics": { "$ref": "#/definitions/CollectionMetrics" },
+        "jobs": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/BatchJob" }
+        }
+      }
+    },
+    "BatchError": {
+      "type": "object",
+      "required": ["error", "errorCode"],
+      "properties": {
+        "error": { "type": "string" },
+        "errorCode": { "type": "string" },
+        "details": { "type": "object" }
+      }
+    },
+    "BatchCreateRequest": {
+      "type": "object",
+      "properties": {
+        "jobs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["prompt"],
+            "properties": {
+              "prompt": { "type": "string" },
+              "model": { "type": "string" }
+            }
+          }
+        },
+        "programmatic": { "type": "object" },
+        "referenceImage": { "type": "string" },
+        "webhookUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/definitions/BatchLimits" },
+    { "$ref": "#/definitions/BatchState" },
+    { "$ref": "#/definitions/BatchError" }
+  ]
+}

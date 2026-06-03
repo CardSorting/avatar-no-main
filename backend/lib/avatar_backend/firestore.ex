@@ -97,16 +97,18 @@ defmodule AvatarBackend.Firestore do
          {:ok, %{credits_remaining: current_credits, update_time: update_time}} <- get_user_credits_admin(uid) do
       new_credits = max(current_credits, Map.fetch!(plan, :credits_limit))
 
-      subscription = %{
-        "tier" => tier,
-        "planName" => Map.fetch!(plan, :plan_name),
-        "creditsRemaining" => new_credits,
-        "creditsLimit" => Map.fetch!(plan, :credits_limit),
-        "priceMonthly" => Map.fetch!(plan, :price_monthly),
-        "status" => "active",
-        "expiresAt" => expires_at_ms(),
-        "autoRenew" => true
-      }
+      subscription =
+        %{
+          "tier" => tier,
+          "planName" => Map.fetch!(plan, :plan_name),
+          "creditsRemaining" => new_credits,
+          "creditsLimit" => Map.fetch!(plan, :credits_limit),
+          "priceMonthly" => Map.fetch!(plan, :price_monthly),
+          "status" => "active",
+          "expiresAt" => expires_at_ms(),
+          "autoRenew" => true
+        }
+        |> Map.merge(batch_limits_firestore_fields(plan))
 
       extra_fields =
         %{}
@@ -339,12 +341,64 @@ defmodule AvatarBackend.Firestore do
                credits_remaining: credits_remaining,
                credits_limit: credits_limit,
                tier: tier,
+               batch_limits: extract_batch_limits(sub_fields),
                update_time: update_time
              }}
         end
 
       _ ->
         {:error, :profile_missing}
+    end
+  end
+
+  defp batch_limits_firestore_fields(plan) do
+    case Map.get(plan, :batch_limits) do
+      limits when is_map(limits) ->
+        %{
+          "batchLimits" => %{
+            "maxJobsPerBatch" => %{
+              "integerValue" => Integer.to_string(Map.fetch!(limits, :max_jobs_per_batch))
+            },
+            "maxCollectionTiers" => %{
+              "integerValue" => Integer.to_string(Map.fetch!(limits, :max_collection_tiers))
+            },
+            "maxEditsPerTier" => %{
+              "integerValue" => Integer.to_string(Map.fetch!(limits, :max_edits_per_tier))
+            }
+          }
+        }
+
+      _ ->
+        %{}
+    end
+  end
+
+  defp extract_batch_limits(sub_fields) do
+    case Map.get(sub_fields, "batchLimits") do
+      %{"mapValue" => %{"fields" => fields}} ->
+        limits = %{
+          max_jobs_per_batch: firestore_int(fields, "maxJobsPerBatch"),
+          max_collection_tiers: firestore_int(fields, "maxCollectionTiers"),
+          max_edits_per_tier: firestore_int(fields, "maxEditsPerTier")
+        }
+
+        limits
+        |> Enum.reject(fn {_key, value} -> is_nil(value) end)
+        |> Map.new()
+        |> case do
+          map when map == %{} -> nil
+          map -> map
+        end
+
+      _ ->
+        nil
+    end
+  end
+
+  defp firestore_int(fields, key) do
+    case Map.get(fields, key) do
+      %{"integerValue" => val} -> String.to_integer(val)
+      _ -> nil
     end
   end
 

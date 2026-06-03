@@ -7,8 +7,41 @@
 import { getFreshIdToken } from './authToken';
 import { getAppCheckHeaderToken } from './appCheck';
 
-const MAX_BATCH_JOBS = 100;
-const MAX_BATCH_PROMPT_CHARS = 4000;
+export interface BatchLimitsConfig {
+  maxBatchJobs: number;
+  maxCollectionTiers: number;
+  maxEditsPerTier: number;
+  maxPromptChars: number;
+}
+
+export const DEFAULT_BATCH_LIMITS: BatchLimitsConfig = {
+  maxBatchJobs: 100,
+  maxCollectionTiers: 8,
+  maxEditsPerTier: 50,
+  maxPromptChars: 4000,
+};
+
+let configuredLimits: BatchLimitsConfig = { ...DEFAULT_BATCH_LIMITS };
+
+/** Override client-side validation caps (e.g. after fetching server limits). */
+export function configureBatchLimits(limits: Partial<BatchLimitsConfig>): void {
+  configuredLimits = { ...configuredLimits, ...limits };
+}
+
+export function getConfiguredBatchLimits(): BatchLimitsConfig {
+  return { ...configuredLimits };
+}
+
+export interface BatchLimitsResponse {
+  maxJobsPerBatch: number;
+  maxCollectionTiers: number;
+  maxEditsPerTier: number;
+  maxPromptChars: number;
+  maxGlobalConcurrency: number;
+  maxPerUserConcurrency: number;
+  subscriptionTier: string;
+}
+
 const MAX_BATCH_REFERENCE_IMAGE_CHARS = 12_000_000;
 const MAX_PROGRAMMATIC_VARIABLES = 20;
 const MAX_PROGRAMMATIC_VALUES_PER_VARIABLE = 100;
@@ -217,8 +250,38 @@ export type ProgrammaticBatchInput =
   | ProgrammaticBatchRecipe[]
   | ProgrammaticBatchRecipeSet;
 
+export interface CollectionBudgetSummary {
+  maxJobsPerBatch: number;
+  maxCollectionTiers: number;
+  maxEditsPerTier: number;
+  totalJobs: number;
+  jobsRemaining: number;
+  jobsPerAvatar: number;
+  avatarCount: number;
+  utilization: number;
+}
+
+export interface CollectionQuotaWarning {
+  severity: 'warning' | 'critical';
+  code: string;
+  message: string;
+  current: number;
+  limit: number;
+  utilization: number;
+  tier?: number;
+}
+
 export interface ProgrammaticBatchPreview {
   totalJobs: number;
+  collectionSummary?: {
+    totalEdits: number;
+    maxTier: number;
+    editsPerAvatar?: number;
+    jobsPerAvatar?: number;
+    tiers: Record<string, number>;
+    warnings?: CollectionQuotaWarning[];
+    budget?: CollectionBudgetSummary;
+  };
   sampleJobs: Array<{
     prompt: string;
     model?: string;
@@ -236,6 +299,26 @@ export interface BatchState {
   failedJobs: number;
   cancelledJobs: number;
   progress: number;
+  webhookUrl?: string | null;
+  collectionMetrics?: {
+    totalEdits: number;
+    maxTier: number;
+    completedEdits: number;
+    failedEdits: number;
+    waitingEdits: number;
+    runningEdits: number;
+    tiers: Record<string, number>;
+    tierProgress?: Record<
+      string,
+      {
+        total: number;
+        completed: number;
+        failed: number;
+        waiting: number;
+        running: number;
+      }
+    >;
+  };
   jobs?: Array<{
     id: string;
     status: string;
@@ -246,6 +329,7 @@ export interface BatchState {
     parentJobId?: string | null;
     collectionId?: string | null;
     styleId?: string | null;
+    styleTier?: number | null;
   }>;
 }
 
@@ -263,8 +347,44 @@ async function authHeaders(forceRefresh = false): Promise<Record<string, string>
 }
 
 async function parseError(response: Response): Promise<string> {
-  const data = await response.json().catch(() => ({}));
-  return typeof data.error === 'string' ? data.error : `Request failed: ${response.statusText}`;
+  const data = await parseErrorPayload(response);
+  return data.error;
+}
+
+export interface BatchApiErrorPayload {
+  error: string;
+  errorCode?: string;
+  details?: Record<string, unknown>;
+}
+
+export class BatchApiError extends Error {
+  readonly errorCode?: string;
+  readonly details?: Record<string, unknown>;
+  readonly status: number;
+
+  constructor(status: number, payload: BatchApiErrorPayload) {
+    super(payload.error);
+    this.name = 'BatchApiError';
+    this.status = status;
+    this.errorCode = payload.errorCode;
+    this.details = payload.details;
+  }
+}
+
+async function parseErrorPayload(response: Response): Promise<BatchApiErrorPayload> {
+  const data = (await response.json().catch(() => ({}))) as Record<string, unknown>;
+  const error =
+    typeof data.error === 'string' ? data.error : `Request failed: ${response.statusText}`;
+
+  return {
+    error,
+    errorCode: typeof data.errorCode === 'string' ? data.errorCode : undefined,
+    details: typeof data.details === 'object' && data.details !== null ? (data.details as Record<string, unknown>) : undefined,
+  };
+}
+
+async function raiseBatchApiError(response: Response): Promise<never> {
+  throw new BatchApiError(response.status, await parseErrorPayload(response));
 }
 
 function assertBatchWithinMemoryBudget(jobs: AvatarJobSpec[], options: { referenceImage?: string }): void {
@@ -272,16 +392,16 @@ function assertBatchWithinMemoryBudget(jobs: AvatarJobSpec[], options: { referen
     throw new Error('A batch must contain at least one job.');
   }
 
-  if (expandedExplicitJobCount(jobs) > MAX_BATCH_JOBS) {
-    throw new Error(`Batch exceeds the maximum of ${MAX_BATCH_JOBS} jobs.`);
+  if (expandedExplicitJobCount(jobs) > configuredLimits.maxBatchJobs) {
+    throw new Error(`Batch exceeds the maximum of ${configuredLimits.maxBatchJobs} jobs.`);
   }
 
   for (const job of jobs) {
     if (!job.prompt?.trim()) {
       throw new Error('Every batch job must include a prompt.');
     }
-    if (job.prompt.length > MAX_BATCH_PROMPT_CHARS) {
-      throw new Error(`Batch prompts must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
+    if (job.prompt.length > configuredLimits.maxPromptChars) {
+      throw new Error(`Batch prompts must be under ${configuredLimits.maxPromptChars.toLocaleString()} characters.`);
     }
     if (job.referenceImage && job.referenceImage.length > MAX_BATCH_REFERENCE_IMAGE_CHARS) {
       throw new Error('Reference image is too large for queued processing.');
@@ -309,6 +429,9 @@ function assertStyleEditsWithinBudget(edits: AvatarStyleEditSpec[] | undefined):
     if (edit.parentStyleId && !/^[a-zA-Z0-9_.-]{1,80}$/.test(edit.parentStyleId)) {
       throw new Error('Style edit parentStyleId must use letters, numbers, dot, underscore, or dash.');
     }
+    if (edit.parentStyleId === edit.id) {
+      throw new Error('Style edits cannot reference themselves as parentStyleId.');
+    }
     if (ids.has(edit.id)) {
       throw new Error('Style edit ids must be unique within each avatar collection.');
     }
@@ -316,8 +439,8 @@ function assertStyleEditsWithinBudget(edits: AvatarStyleEditSpec[] | undefined):
     if (!edit.prompt?.trim()) {
       throw new Error('Style edits must include a prompt.');
     }
-    if (edit.prompt.length > MAX_BATCH_PROMPT_CHARS) {
-      throw new Error(`Style edit prompts must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
+    if (edit.prompt.length > configuredLimits.maxPromptChars) {
+      throw new Error(`Style edit prompts must be under ${configuredLimits.maxPromptChars.toLocaleString()} characters.`);
     }
   }
 
@@ -325,6 +448,26 @@ function assertStyleEditsWithinBudget(edits: AvatarStyleEditSpec[] | undefined):
     if (edit.parentStyleId && !ids.has(edit.parentStyleId)) {
       throw new Error('Style edit parentStyleId must reference another edit id in the same collection.');
     }
+  }
+
+  assertStyleEditAcyclic(edits);
+}
+
+function assertStyleEditAcyclic(edits: AvatarStyleEditSpec[]): void {
+  const idToParent = new Map(
+    edits.map((edit) => [edit.id, edit.parentStyleId] as const).filter((entry): entry is [string, string] => Boolean(entry[1]))
+  );
+
+  const dfs = (id: string, stack: Set<string>): boolean => {
+    if (stack.has(id)) return true;
+    const parent = idToParent.get(id);
+    if (!parent) return false;
+    stack.add(id);
+    return dfs(parent, stack);
+  };
+
+  if (edits.some((edit) => dfs(edit.id, new Set()))) {
+    throw new Error('Style edit parentStyleId references must form an acyclic collection tree.');
   }
 }
 
@@ -378,6 +521,14 @@ function assertCollectionTiersWithinBudget(tiers: CollectionTierPlan[] | undefin
   if (Math.min(...tierNumbers) !== 1) {
     throw new Error('Collection tiers must start at tier 1.');
   }
+  if (Math.max(...tierNumbers) > configuredLimits.maxCollectionTiers || tiers.length > configuredLimits.maxCollectionTiers) {
+    throw new Error(`Collection tiers cannot exceed ${configuredLimits.maxCollectionTiers} levels.`);
+  }
+
+  const sortedTierNumbers = [...tierNumbers].sort((left, right) => left - right);
+  if (sortedTierNumbers.some((tier, index) => tier !== index + 1)) {
+    throw new Error('Collection tier numbers must be contiguous from 1 (no skipped tier levels).');
+  }
 
   for (const tier of tiers) {
     const tierNum = normalizeTierNumber(tier.tier ?? tier.depth, 1);
@@ -388,10 +539,48 @@ function assertCollectionTiersWithinBudget(tiers: CollectionTierPlan[] | undefin
     if (tierNum > 1 && (!parentTier || parentTier >= tierNum)) {
       throw new Error('Collection tiers must reference a valid parent tier.');
     }
+    if (styleEditContainerCount(tier) === 0) {
+      throw new Error('Each collection tier must declare at least one style edit source.');
+    }
+    const tierSourceCount = styleEditContainerCount(tier);
+    if (tierSourceCount > configuredLimits.maxEditsPerTier) {
+      throw new Error(
+        `Collection tier ${tierNum} declares ${tierSourceCount} edits, exceeding the ${configuredLimits.maxEditsPerTier}-edit per-tier limit.`
+      );
+    }
     assertStyleEditContainerWithinBudget(tier, { allowNestedTiers: false });
   }
 
   collectionTiersEditCount(tiers);
+
+  const perAvatarEdits = collectionTiersEditCount(tiers);
+  if (perAvatarEdits > configuredLimits.maxEditsPerTier * configuredLimits.maxCollectionTiers) {
+    throw new Error('Collection tier expansion exceeds the per-avatar edit volume limit.');
+  }
+}
+
+function hasTopLevelStyleExpansion(container: StyleEditContainer): boolean {
+  return (
+    (container.styleEdits?.length ?? 0) > 0 ||
+    (container.edits?.length ?? 0) > 0 ||
+    Boolean(container.styleEditRecipe) ||
+    Boolean(container.editRecipe) ||
+    (container.styleEditRecipes?.length ?? 0) > 0 ||
+    (container.editRecipes?.length ?? 0) > 0 ||
+    Boolean(container.styleEditSet) ||
+    Boolean(container.editSet) ||
+    Boolean(container.proceduralStyleEdits) ||
+    Boolean(container.proceduralEdits) ||
+    Boolean(container.styleEditGenerator) ||
+    Boolean(container.editGenerator)
+  );
+}
+
+function assertNoConflictingCollectionConfig(container: StyleEditContainer | undefined): void {
+  if (!container) return;
+  if (collectionTiersFrom(container)?.length && hasTopLevelStyleExpansion(container)) {
+    throw new Error('Use either collectionTiers or top-level style edit sources, not both.');
+  }
 }
 
 function expandedProgrammaticJobCount(recipe: ProgrammaticBatchRecipe): number {
@@ -595,8 +784,8 @@ function assertProgrammaticWithinMemoryBudget(
     throw new Error('A batch must contain at least one job.');
   }
 
-  if (totalJobs > MAX_BATCH_JOBS) {
-    throw new Error(`Batch exceeds the maximum of ${MAX_BATCH_JOBS} jobs.`);
+  if (totalJobs > configuredLimits.maxBatchJobs) {
+    throw new Error(`Batch exceeds the maximum of ${configuredLimits.maxBatchJobs} jobs.`);
   }
 
   for (const recipe of recipes) {
@@ -605,17 +794,20 @@ function assertProgrammaticWithinMemoryBudget(
     const include = includeRows(recipe);
     const exclude = excludeRows(recipe);
     assertStyleEditContainerWithinBudget(recipe, { allowNestedTiers: true });
+    assertNoConflictingCollectionConfig(recipe);
     if (typeof recipe.procedural === 'object') {
       assertStyleEditContainerWithinBudget(recipe.procedural, { allowNestedTiers: true });
+      assertNoConflictingCollectionConfig(recipe.procedural);
     }
     assertStyleEditContainerWithinBudget(recipe.promptGenerator, { allowNestedTiers: true });
+    assertNoConflictingCollectionConfig(recipe.promptGenerator);
     assertCollectionTiersWithinBudget(collectionTiersFrom(recipe));
 
     if (!procedural && !hasPromptSource(recipe)) {
       throw new Error('Programmatic generation must include a prompt template.');
     }
-    if (promptSourceLength(recipe) > MAX_BATCH_PROMPT_CHARS) {
-      throw new Error(`Batch prompt templates must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
+    if (promptSourceLength(recipe) > configuredLimits.maxPromptChars) {
+      throw new Error(`Batch prompt templates must be under ${configuredLimits.maxPromptChars.toLocaleString()} characters.`);
     }
     const variants = variantCount(recipe);
     if (!Number.isInteger(variants) || variants < 1) {
@@ -650,8 +842,8 @@ function assertProgrammaticWithinMemoryBudget(
         if (String(value).trim().length === 0) {
           throw new Error('Programmatic generation variables must not be blank.');
         }
-        if (String(value).length > MAX_BATCH_PROMPT_CHARS) {
-          throw new Error(`Programmatic generation variable values must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
+        if (String(value).length > configuredLimits.maxPromptChars) {
+          throw new Error(`Programmatic generation variable values must be under ${configuredLimits.maxPromptChars.toLocaleString()} characters.`);
         }
       }
     }
@@ -682,8 +874,8 @@ function assertMatrixRows(rows: ProgrammaticMatrixRow[], label: string): void {
       if (!['string', 'number', 'boolean'].includes(typeof value) || String(value).trim().length === 0) {
         throw new Error(`Programmatic generation ${label} rows must contain scalar values.`);
       }
-      if (String(value).length > MAX_BATCH_PROMPT_CHARS) {
-        throw new Error(`Programmatic generation ${label} row values must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
+      if (String(value).length > configuredLimits.maxPromptChars) {
+        throw new Error(`Programmatic generation ${label} row values must be under ${configuredLimits.maxPromptChars.toLocaleString()} characters.`);
       }
     }
   }
@@ -852,8 +1044,8 @@ function assertStyleEditRecipeWithinBudget(recipe: AvatarStyleEditRecipe | undef
   if (!hasPromptSource(recipe)) {
     throw new Error('Style edit recipes must include a prompt template.');
   }
-  if (promptSourceLength(recipe) > MAX_BATCH_PROMPT_CHARS) {
-    throw new Error(`Style edit prompt templates must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
+  if (promptSourceLength(recipe) > configuredLimits.maxPromptChars) {
+    throw new Error(`Style edit prompt templates must be under ${configuredLimits.maxPromptChars.toLocaleString()} characters.`);
   }
   const idTemplate = recipe.idTemplate ?? recipe.styleIdTemplate ?? recipe.id ?? recipe.styleId;
   if (idTemplate && idTemplate.length > 120) {
@@ -904,6 +1096,7 @@ function promptPartText(part: ProgrammaticPromptPart): string {
 /** Creates a batch of avatar jobs. Returns the initial batch state (202 Accepted). */
 export interface BatchCreateOptions {
   referenceImage?: string;
+  webhookUrl?: string;
   idempotencyKey?: string;
 }
 
@@ -912,6 +1105,7 @@ export interface ProgrammaticBatchCreateOptions extends BatchCreateOptions {}
 export interface ProgrammaticBatchPreviewOptions {
   referenceImage?: string;
   sampleLimit?: number;
+  warningSeverity?: 'all' | 'critical' | 'none';
 }
 
 export async function createBatch(
@@ -926,6 +1120,7 @@ export async function createBatch(
   const body = JSON.stringify({
     jobs,
     ...(options.referenceImage ? { referenceImage: options.referenceImage } : {}),
+    ...(options.webhookUrl ? { webhookUrl: options.webhookUrl } : {}),
   });
 
   const response = await fetch(`${apiBase()}/batches`, {
@@ -936,7 +1131,7 @@ export async function createBatch(
   });
 
   if (!response.ok) {
-    throw new Error(await parseError(response));
+    await raiseBatchApiError(response);
   }
 
   return response.json();
@@ -955,6 +1150,7 @@ export async function createProgrammaticBatch(
   const body = JSON.stringify({
     programmatic: input,
     ...(options.referenceImage ? { referenceImage: options.referenceImage } : {}),
+    ...(options.webhookUrl ? { webhookUrl: options.webhookUrl } : {}),
   });
 
   const response = await fetch(`${apiBase()}/batches`, {
@@ -965,7 +1161,7 @@ export async function createProgrammaticBatch(
   });
 
   if (!response.ok) {
-    throw new Error(await parseError(response));
+    await raiseBatchApiError(response);
   }
 
   return response.json();
@@ -982,6 +1178,7 @@ export async function previewProgrammaticBatch(
     programmatic: input,
     ...(options.referenceImage ? { referenceImage: options.referenceImage } : {}),
     ...(options.sampleLimit !== undefined ? { sampleLimit: options.sampleLimit } : {}),
+    ...(options.warningSeverity ? { warningSeverity: options.warningSeverity } : {}),
   });
 
   const response = await fetch(`${apiBase()}/batches/preview`, {
@@ -992,7 +1189,64 @@ export async function previewProgrammaticBatch(
   });
 
   if (!response.ok) {
-    throw new Error(await parseError(response));
+    await raiseBatchApiError(response);
+  }
+
+  return response.json();
+}
+
+/** Fetches server-configured batch orchestration limits. */
+export async function fetchBatchLimits(): Promise<BatchLimitsResponse> {
+  const response = await fetch(`${apiBase()}/batches/limits`, {
+    method: 'GET',
+    credentials: 'omit',
+    headers: await authHeaders(),
+  });
+
+  if (!response.ok) {
+    await raiseBatchApiError(response);
+  }
+
+  return response.json();
+}
+
+/** Aligns client-side validation caps with the backend limits endpoint. */
+export async function syncBatchLimitsFromServer(): Promise<BatchLimitsResponse> {
+  const limits = await fetchBatchLimits();
+  configureBatchLimits({
+    maxBatchJobs: limits.maxJobsPerBatch,
+    maxCollectionTiers: limits.maxCollectionTiers,
+    maxEditsPerTier: limits.maxEditsPerTier,
+    maxPromptChars: limits.maxPromptChars,
+  });
+  return limits;
+}
+
+/** Fetches the JSON Schema describing batch API payloads. */
+export async function fetchBatchApiSchema(): Promise<Record<string, unknown>> {
+  const response = await fetch(`${apiBase()}/batches/schema`, {
+    method: 'GET',
+    credentials: 'omit',
+    headers: await authHeaders(),
+  });
+
+  if (!response.ok) {
+    await raiseBatchApiError(response);
+  }
+
+  return response.json();
+}
+
+/** Fetches the OpenAPI 3.1 document for batch endpoints. */
+export async function fetchBatchOpenApi(): Promise<Record<string, unknown>> {
+  const response = await fetch(`${apiBase()}/batches/openapi`, {
+    method: 'GET',
+    credentials: 'omit',
+    headers: await authHeaders(),
+  });
+
+  if (!response.ok) {
+    await raiseBatchApiError(response);
   }
 
   return response.json();
@@ -1007,7 +1261,7 @@ export async function getBatch(batchId: string): Promise<BatchState> {
   });
 
   if (!response.ok) {
-    throw new Error(await parseError(response));
+    await raiseBatchApiError(response);
   }
 
   return response.json();
@@ -1022,6 +1276,6 @@ export async function cancelBatch(batchId: string): Promise<void> {
   });
 
   if (!response.ok) {
-    throw new Error(await parseError(response));
+    await raiseBatchApiError(response);
   }
 }

@@ -37,6 +37,9 @@ defmodule AvatarBackendWeb.Router do
     # Browser reads/cancels — authenticated, but no request body to type-check.
     pipe_through [:app_check, :firebase_auth]
 
+    get "/batches/schema", BatchController, :schema
+    get "/batches/openapi", BatchController, :openapi
+    get "/batches/limits", BatchController, :limits
     get "/batches/:id", BatchController, :show
     delete "/batches/:id", BatchController, :cancel
   end

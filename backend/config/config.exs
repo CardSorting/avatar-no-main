@@ -28,7 +28,10 @@ config :avatar_backend,
   b2_app_key: System.get_env("B2_APP_KEY") || System.get_env("VITE_B2_APP_KEY"),
   b2_public_url:
     System.get_env("B2_PUBLIC_URL") || System.get_env("VITE_B2_PUBLIC_URL") ||
-      "https://cdn.galx.ai"
+      "https://cdn.galx.ai",
+  batch_webhook_secret: System.get_env("BATCH_WEBHOOK_SECRET"),
+  batch_webhook_timeout_ms:
+    String.to_integer(System.get_env("BATCH_WEBHOOK_TIMEOUT_MS") || "10000")
 
 # Phoenix endpoint: hosts both the migrated REST routes and the realtime socket.
 # Firebase remains the source of truth for auth; no Phoenix sessions are used.
@@ -69,6 +72,17 @@ config :avatar_backend, AvatarBackend.Batches,
   max_per_user_concurrency:
     String.to_integer(System.get_env("BATCH_MAX_PER_USER_CONCURRENCY") || "5"),
   max_jobs_per_batch: String.to_integer(System.get_env("BATCH_MAX_JOBS_PER_BATCH") || "100"),
+  max_collection_tiers:
+    String.to_integer(System.get_env("BATCH_MAX_COLLECTION_TIERS") || "8"),
+  max_edits_per_tier:
+    String.to_integer(System.get_env("BATCH_MAX_EDITS_PER_TIER") || "50"),
+  tier_batch_limits: %{
+    "studio" => %{
+      max_jobs_per_batch: 150,
+      max_collection_tiers: 12,
+      max_edits_per_tier: 75
+    }
+  },
   store: AvatarBackend.Batches.Store.InMemory,
   cloud_tasks: AvatarBackend.CloudTasks.Inline
 

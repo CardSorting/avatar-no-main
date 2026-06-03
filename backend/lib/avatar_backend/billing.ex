@@ -11,15 +11,34 @@ defmodule AvatarBackend.Billing do
       plan_name: "Premium Creator",
       credits_limit: 250,
       price_monthly: 19,
-      price_env: :stripe_price_creator
+      price_env: :stripe_price_creator,
+      batch_limits: %{
+        max_jobs_per_batch: 100,
+        max_collection_tiers: 10,
+        max_edits_per_tier: 60
+      }
     },
     "studio" => %{
       plan_name: "Pro Studio",
       credits_limit: 1200,
       price_monthly: 49,
-      price_env: :stripe_price_studio
+      price_env: :stripe_price_studio,
+      batch_limits: %{
+        max_jobs_per_batch: 150,
+        max_collection_tiers: 12,
+        max_edits_per_tier: 75
+      }
     }
   }
+
+  @doc "Returns configured batch orchestration overrides for a paid plan tier."
+  def batch_limits_for_tier(tier) when is_binary(tier) do
+    @plans
+    |> Map.get(tier, %{})
+    |> Map.get(:batch_limits)
+  end
+
+  def batch_limits_for_tier(_tier), do: nil
 
   def start_link(_opts) do
     GenServer.start_link(__MODULE__, MapSet.new(), name: __MODULE__)

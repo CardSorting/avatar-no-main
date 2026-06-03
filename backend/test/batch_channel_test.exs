@@ -2,6 +2,7 @@ defmodule AvatarBackendWeb.BatchChannelTest do
   use AvatarBackendWeb.ChannelCase, async: false
 
   alias AvatarBackend.{Batches, Events}
+  alias AvatarBackend.Batches.AvatarJob
   alias AvatarBackendWeb.UserSocket
 
   setup do
@@ -25,5 +26,42 @@ defmodule AvatarBackendWeb.BatchChannelTest do
 
     Events.broadcast(Events.batch_topic(batch.id), "batch_progress", %{"completedJobs" => 1})
     assert_push "batch_progress", %{"completedJobs" => 1}
+  end
+
+  test "forwards avatar job metadata including styleTier", %{socket: socket, uid: uid} do
+    {:ok, batch} =
+      Batches.create_programmatic_batch(uid, %{
+        "promptTemplate" => "{{subject}} avatar",
+        "variables" => %{"subject" => ["founder"]},
+        "collectionTiers" => [
+          %{"tier" => 1, "styleEdits" => [%{"id" => "neon", "prompt" => "Neon finish"}]},
+          %{
+            "tier" => 2,
+            "parentTier" => 1,
+            "styleEdits" => [%{"id" => "light", "prompt" => "Lighting shift"}]
+          }
+        ]
+      })
+
+    {:ok, _reply, _socket} = subscribe_and_join(socket, "batch:#{batch.id}", %{})
+
+    tier2 =
+      batch.id
+      |> Batches.list_jobs()
+      |> Enum.find(&(&1.style_id == "t2_light__t1_neon"))
+
+    parent_id = tier2.parent_job_id
+
+    Events.broadcast(
+      Events.batch_topic(batch.id),
+      "avatar_completed",
+      tier2 |> Map.put(:status, :completed) |> Map.put(:image_url, "https://img/light.png") |> AvatarJob.to_map()
+    )
+
+    assert_push "avatar_completed", %{
+      "styleTier" => 2,
+      "styleId" => "t2_light__t1_neon",
+      "parentJobId" => parent_id
+    }
   end
 end

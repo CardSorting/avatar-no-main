@@ -25,6 +25,8 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   @default_max_values_per_variable 100
   @default_max_matrix_rows 100
   @default_procedural_count 4
+  @default_max_collection_tiers 8
+  @default_max_edits_per_tier 50
   @placeholder ~r/\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/
 
   @type recipe :: map()
@@ -59,6 +61,178 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   end
 
   def expand(_recipe, _opts), do: {:error, :invalid_generation_program}
+
+  @doc """
+  Summarizes expanded collection edits for preview and automation dashboards.
+
+  Returns tier counts, max depth, and total edit jobs across all sample specs.
+  """
+  def collection_summary(job_specs) when is_list(job_specs) do
+    edits =
+      job_specs
+      |> Enum.flat_map(fn spec -> Map.get(spec, :style_edits) || [] end)
+
+    tier_counts =
+      edits
+      |> Enum.group_by(fn edit -> Map.get(edit, :tier) || 1 end)
+      |> Enum.map(fn {tier, tier_edits} -> {tier, length(tier_edits)} end)
+      |> Enum.sort_by(fn {tier, _count} -> tier end)
+      |> Map.new()
+
+    edits_per_avatar =
+      job_specs
+      |> Enum.map(fn spec -> length(Map.get(spec, :style_edits) || []) end)
+      |> case do
+        [] -> 0
+        counts -> Enum.max(counts)
+      end
+
+    %{
+      total_edits: length(edits),
+      max_tier: tier_counts |> Map.keys() |> Enum.max(fn -> 0 end),
+      tiers: tier_counts,
+      edits_per_avatar: edits_per_avatar,
+      jobs_per_avatar: 1 + edits_per_avatar
+    }
+  end
+
+  def collection_summary(_job_specs),
+    do: %{
+      total_edits: 0,
+      max_tier: 0,
+      tiers: %{},
+      edits_per_avatar: 0,
+      jobs_per_avatar: 1,
+      warnings: [],
+      budget: nil
+    }
+
+  @warning_utilization 0.8
+  @critical_utilization 0.95
+
+  @doc """
+  Adds quota utilization, remaining headroom, and near-cap warnings to a summary.
+
+  Used by preview responses so automation UIs can surface soft limits before dispatch
+  (mirrors cloud quota dashboards and CI matrix budget warnings).
+  """
+  def enrich_collection_summary(summary, total_jobs, opts) when is_map(summary) do
+    max_jobs = Keyword.get(opts, :max_jobs, 100)
+    max_tiers = Keyword.get(opts, :max_collection_tiers, @default_max_collection_tiers)
+    max_edits = Keyword.get(opts, :max_edits_per_tier, @default_max_edits_per_tier)
+
+    jobs_per_avatar = Map.get(summary, :jobs_per_avatar, 1)
+
+    avatar_count =
+      if jobs_per_avatar > 0 do
+        div(total_jobs, jobs_per_avatar)
+      else
+        total_jobs
+      end
+
+    budget = %{
+      max_jobs_per_batch: max_jobs,
+      max_collection_tiers: max_tiers,
+      max_edits_per_tier: max_edits,
+      total_jobs: total_jobs,
+      jobs_remaining: max(max_jobs - total_jobs, 0),
+      jobs_per_avatar: jobs_per_avatar,
+      avatar_count: avatar_count,
+      utilization: utilization_ratio(total_jobs, max_jobs)
+    }
+
+    warnings =
+      maybe_add_depth_warning([], summary.max_tier, max_tiers) ++
+        tier_edit_warnings(summary.tiers, max_edits) ++
+        maybe_add_batch_jobs_warning([], total_jobs, max_jobs)
+
+    Map.merge(summary, %{warnings: warnings, budget: budget})
+  end
+
+  defp utilization_ratio(_value, 0), do: 0.0
+
+  defp utilization_ratio(value, limit) when limit > 0 do
+    Float.round(value / limit, 4)
+  end
+
+  defp maybe_add_depth_warning(warnings, max_tier, max_tiers) when max_tier > 0 do
+    case quota_warning(:tier_depth_near_cap, "Collection tier depth", max_tier, max_tiers) do
+      nil -> warnings
+      warning -> warnings ++ [Map.put(warning, :tier, max_tier)]
+    end
+  end
+
+  defp maybe_add_depth_warning(warnings, _max_tier, _max_tiers), do: warnings
+
+  defp tier_edit_warnings(tiers, max_edits) when is_map(tiers) do
+    tiers
+    |> Enum.flat_map(fn {tier, count} ->
+      case quota_warning(:tier_edits_near_cap, "Tier #{tier} edit volume", count, max_edits) do
+        nil -> []
+        warning -> [Map.put(warning, :tier, tier)]
+      end
+    end)
+  end
+
+  defp tier_edit_warnings(_tiers, _max_edits), do: []
+
+  defp maybe_add_batch_jobs_warning(warnings, total_jobs, max_jobs) do
+    case quota_warning(:batch_jobs_near_cap, "Batch job count", total_jobs, max_jobs) do
+      nil -> warnings
+      warning -> warnings ++ [warning]
+    end
+  end
+
+  defp quota_warning(code, label, current, limit) when limit > 0 do
+    utilization = current / limit
+
+    cond do
+      utilization >= @critical_utilization ->
+        %{
+          severity: "critical",
+          code: code,
+          message: "#{label} is at #{percent(utilization)} of the configured limit.",
+          current: current,
+          limit: limit,
+          utilization: Float.round(utilization, 4)
+        }
+
+      utilization >= @warning_utilization ->
+        %{
+          severity: "warning",
+          code: code,
+          message: "#{label} is approaching the configured limit (#{current}/#{limit}).",
+          current: current,
+          limit: limit,
+          utilization: Float.round(utilization, 4)
+        }
+
+      true ->
+        nil
+    end
+  end
+
+  defp quota_warning(_code, _label, _current, _limit), do: nil
+
+  defp percent(ratio) when is_float(ratio) do
+    "#{Float.round(ratio * 100, 1)}%"
+  end
+
+  @doc """
+  Filters preview quota warnings by severity (`:all`, `:critical`, or `:none`).
+  """
+  def filter_collection_warnings(summary, :all), do: summary
+
+  def filter_collection_warnings(summary, :none) do
+    Map.put(summary, :warnings, [])
+  end
+
+  def filter_collection_warnings(summary, :critical) do
+    warnings = Enum.filter(Map.get(summary, :warnings, []), &(&1.severity == "critical"))
+    Map.put(summary, :warnings, warnings)
+  end
+
+  def filter_collection_warnings(summary, _severity), do: summary
 
   defp expand_recipes(recipes, defaults, opts) do
     recipes
@@ -147,7 +321,7 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
            :ok <- validate_template_variables(template, variables, include_rows),
            {:ok, combinations} <- variable_combinations(variables, strategy),
            combinations <- apply_matrix_rows(combinations, include_rows, exclude_rows),
-           :ok <- validate_expanded_count(combinations, variants, opts) do
+           :ok <- validate_expanded_count(combinations, variants, recipe, opts) do
         build_jobs(template, combinations, variants, recipe, opts)
       end
     end
@@ -161,6 +335,7 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
     with {:ok, count} <- normalize_procedural_count(recipe),
          :ok <- validate_procedural_count(count, max_jobs),
+         :ok <- validate_avatar_collection_budget(count, recipe, opts),
          {:ok, prompts} <-
            AvatarBackend.PromptPlanner.generate(%{
              count: count,
@@ -173,29 +348,26 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
       prompts
       |> Enum.with_index(1)
-      |> Enum.reduce_while({:ok, []}, fn {prompt, index}, {:ok, acc} ->
+      |> Enum.reduce_while({:ok, [], 0}, fn {prompt, index}, {:ok, acc, built_jobs} ->
         context = procedural_context(prompt, index, recipe)
 
-        case expand_style_edits(recipe, context, opts) do
-          {:ok, style_edits} ->
-            {:cont,
-             {:ok,
-              [
-                %{
-                  prompt: prompt,
-                  model: model,
-                  reference_image: reference_image,
-                  style_edits: style_edits
-                }
-                | acc
-              ]}}
+        with :ok <- validate_incremental_collection_budget(built_jobs, recipe, opts),
+             {:ok, style_edits} <- expand_style_edits(recipe, context, opts) do
+          job = %{
+            prompt: prompt,
+            model: model,
+            reference_image: reference_image,
+            style_edits: style_edits
+          }
 
+          {:cont, {:ok, [job | acc], built_jobs + 1 + length(style_edits)}}
+        else
           {:error, reason} ->
             {:halt, {:error, reason}}
         end
       end)
       |> case do
-        {:ok, jobs} -> {:ok, Enum.reverse(jobs)}
+        {:ok, jobs, _built} -> {:ok, Enum.reverse(jobs)}
         error -> error
       end
     end
@@ -676,6 +848,15 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     end
   end
 
+  defp validate_expanded_count(combinations, variants, recipe, opts) do
+    avatar_count = length(combinations) * variants
+
+    cond do
+      avatar_count == 0 -> {:error, :empty_batch}
+      true -> validate_avatar_collection_budget(avatar_count, recipe, opts)
+    end
+  end
+
   defp validate_expanded_count(combinations, variants, opts) do
     count = length(combinations) * variants
     max_jobs = Keyword.get(opts, :max_jobs, 100)
@@ -882,12 +1063,21 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   defp expand_style_edits(recipe, context, opts) do
     enriched = enrich_collection_context(context, recipe)
 
-    case collection_tiers(recipe) do
-      tiers when is_list(tiers) ->
-        expand_collection_tiers(recipe, tiers, enriched, opts)
+    cond do
+      conflicting_collection_config?(recipe) ->
+        {:error, :invalid_collection_tiers}
 
-      _ ->
-        expand_flat_style_edits(recipe, enriched, opts)
+      is_list(collection_tiers(recipe)) ->
+        tiers = collection_tiers(recipe)
+
+        with :ok <- validate_avatar_collection_budget(1, recipe, opts) do
+          expand_collection_tiers(recipe, tiers, enriched, opts)
+        end
+
+      true ->
+        with :ok <- validate_avatar_collection_budget(1, recipe, opts) do
+          expand_flat_style_edits(recipe, enriched, opts)
+        end
     end
   end
 
@@ -920,7 +1110,7 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   end
 
   defp expand_collection_tiers(recipe, tiers, base_context, opts) do
-    with {:ok, tier_plans} <- normalize_collection_tiers(tiers) do
+    with {:ok, tier_plans} <- normalize_collection_tiers(tiers, opts) do
       tier_plans
       |> Enum.reduce_while({:ok, %{}, []}, fn tier_plan, {:ok, tier_map, all_edits} ->
         parent_edits = tier_parent_edits(tier_plan, tier_map, base_context)
@@ -940,8 +1130,13 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
         end
       end)
       |> case do
-        {:ok, _, all_edits} -> validate_style_edit_ids(all_edits)
-        error -> error
+        {:ok, _, all_edits} ->
+          with :ok <- validate_tier_edit_volume(all_edits, opts) do
+            validate_style_edit_ids(all_edits)
+          end
+
+        error ->
+          error
       end
     end
   end
@@ -978,6 +1173,7 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
              parent_style_id,
              recipe,
              acc,
+             tier_plan.tier,
              opts
            ) do
         {:ok, edits} -> {:cont, {:ok, acc ++ edits}}
@@ -986,33 +1182,91 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     end)
   end
 
-  defp expand_tier_sources(tier_recipe, context, parent_style_id, parent_recipe, existing_edits, opts) do
+  defp expand_tier_sources(tier_recipe, context, parent_style_id, parent_recipe, existing_edits, tier, opts) do
     tier_recipe
     |> style_edit_sources()
-    |> Enum.with_index(1)
-    |> Enum.reduce_while({:ok, []}, fn {source, source_index}, {:ok, acc} ->
-      opts =
-        Keyword.put(opts, :existing_edits, existing_edits ++ acc)
+    |> case do
+      [] ->
+        {:error, :invalid_collection_tiers}
 
-      case expand_style_edit_source(source, source_index, context, parent_recipe, opts) do
-        {:ok, edits} ->
-          tagged = tag_style_edits(edits, parent_style_id)
-          {:cont, {:ok, acc ++ tagged}}
+      sources ->
+        sources
+        |> Enum.with_index(1)
+        |> Enum.reduce_while({:ok, []}, fn {source, source_index}, {:ok, acc} ->
+          opts = Keyword.put(opts, :existing_edits, existing_edits ++ acc)
 
-        {:error, reason} ->
-          {:halt, {:error, reason}}
-      end
-    end)
+          case expand_style_edit_source(source, source_index, context, parent_recipe, opts) do
+            {:ok, edits} ->
+              tagged = tag_style_edits(edits, parent_style_id, tier)
+              {:cont, {:ok, acc ++ tagged}}
+
+            {:error, reason} ->
+              {:halt, {:error, reason}}
+          end
+        end)
+    end
   end
 
-  defp tag_style_edits(edits, parent_style_id) do
+  defp tag_style_edits(edits, parent_style_id, tier \\ nil) do
     Enum.map(edits, fn edit ->
       edit
+      |> Map.put(:prompt, anchor_chained_static_prompt(edit.prompt, tier, parent_style_id))
+      |> Map.put(:id, disambiguate_style_edit_id(maybe_prefix_tier_style_id(edit.id, tier), parent_style_id, tier))
       |> Map.put(:parent_style_id, parent_style_id)
+      |> put_optional_field(:tier, tier)
     end)
   end
 
-  defp normalize_collection_tiers(tiers) when is_list(tiers) do
+  defp disambiguate_style_edit_id(id, parent_style_id, tier)
+       when is_binary(parent_style_id) and parent_style_id != "" and is_integer(tier) and tier > 1 do
+    suffix = "__" <> parent_style_id
+
+    cond do
+      String.contains?(id, parent_style_id) ->
+        id
+
+      String.ends_with?(id, suffix) ->
+        id
+
+      byte_size(id <> suffix) > 80 ->
+        trim = 80 - byte_size(suffix)
+        String.slice(id, 0, trim) <> suffix
+
+      true ->
+        id <> suffix
+    end
+  end
+
+  defp disambiguate_style_edit_id(id, _parent_style_id, _tier), do: id
+
+  defp anchor_chained_static_prompt(prompt, tier, parent_style_id)
+       when is_integer(tier) and tier > 1 and is_binary(parent_style_id) and parent_style_id != "" do
+    anchor_style_edit_prompt(prompt, %{
+      "tier" => Integer.to_string(tier),
+      "parentPrompt" => "parent styled result"
+    })
+  end
+
+  defp anchor_chained_static_prompt(prompt, _tier, _parent_style_id), do: prompt
+
+  defp put_optional_field(map, _key, nil), do: map
+  defp put_optional_field(map, key, value), do: Map.put(map, key, value)
+
+  defp maybe_prefix_tier_style_id(id, nil), do: id
+
+  defp maybe_prefix_tier_style_id(id, tier) when is_integer(tier) do
+    prefix = "t#{tier}_"
+    tier_marker = "_t#{tier}_"
+
+    cond do
+      String.starts_with?(id, prefix) -> id
+      String.contains?(id, tier_marker) -> id
+      byte_size(prefix <> id) > 80 -> id
+      true -> prefix <> id
+    end
+  end
+
+  defp normalize_collection_tiers(tiers, opts) when is_list(tiers) do
     tiers
     |> Enum.reduce_while({:ok, []}, fn tier, {:ok, acc} ->
       case normalize_collection_tier(tier) do
@@ -1023,14 +1277,14 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     |> case do
       {:ok, plans} ->
         sorted = Enum.sort_by(Enum.reverse(plans), & &1.tier)
-        validate_tier_chain(sorted)
+        validate_tier_chain(sorted, opts)
 
       error ->
         error
     end
   end
 
-  defp normalize_collection_tiers(_tiers), do: {:error, :invalid_collection_tiers}
+  defp normalize_collection_tiers(_tiers, _opts), do: {:error, :invalid_collection_tiers}
 
   defp normalize_collection_tier(tier) when is_map(tier) do
     tier_num =
@@ -1084,9 +1338,9 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
   defp normalize_optional_tier_number(_value), do: {:error, :invalid_collection_tiers}
 
-  defp validate_tier_chain([]), do: {:ok, []}
+  defp validate_tier_chain([], _opts), do: {:ok, []}
 
-  defp validate_tier_chain(plans) do
+  defp validate_tier_chain(plans, opts) do
     tiers = Enum.map(plans, & &1.tier)
 
     cond do
@@ -1096,13 +1350,67 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
       hd(plans).tier != 1 ->
         {:error, :invalid_collection_tiers}
 
+      not tier_numbers_contiguous?(tiers) ->
+        {:error, :invalid_collection_tiers}
+
       Enum.any?(plans, fn plan ->
         plan.tier > 1 and plan.parent_tier not in tiers
       end) ->
         {:error, :invalid_collection_tiers}
 
       true ->
+        validate_tier_depth(plans, opts)
+    end
+  end
+
+  defp tier_numbers_contiguous?(tiers) do
+    sorted = Enum.sort(tiers)
+    sorted == Enum.to_list(1..length(sorted))
+  end
+
+  defp validate_tier_depth(plans, opts) do
+    tiers = Enum.map(plans, & &1.tier)
+    max_tier = Enum.max(tiers, fn -> 0 end)
+    max_allowed = Keyword.get(opts, :max_collection_tiers, @default_max_collection_tiers)
+
+    cond do
+      length(plans) > max_allowed ->
+        {:error, :invalid_collection_tiers}
+
+      max_tier > max_allowed ->
+        {:error, :invalid_collection_tiers}
+
+      true ->
         {:ok, plans}
+    end
+  end
+
+  defp validate_incremental_collection_budget(built_jobs, recipe, opts) do
+    max_jobs = Keyword.get(opts, :max_jobs, 100)
+
+    with {:ok, edits_per_avatar} <- estimate_recipe_style_edit_count(recipe, opts) do
+      if built_jobs + 1 + edits_per_avatar > max_jobs do
+        {:error, :too_many_jobs}
+      else
+        :ok
+      end
+    end
+  end
+
+  defp validate_tier_edit_volume(edits, opts) do
+    max_edits = Keyword.get(opts, :max_edits_per_tier, @default_max_edits_per_tier)
+
+    over_limit? =
+      edits
+      |> Enum.group_by(fn edit -> Map.get(edit, :tier) || 1 end)
+      |> Enum.any?(fn {_tier, tier_edits} ->
+        length(tier_edits) > max_edits
+      end)
+
+    if over_limit? do
+      {:error, :invalid_collection_tiers}
+    else
+      :ok
     end
   end
 
@@ -1144,6 +1452,149 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     |> Base.encode16(case: :lower)
     |> String.slice(0, 12)
   end
+
+  defp conflicting_collection_config?(recipe) do
+    is_list(collection_tiers(recipe)) and top_level_style_expansion?(recipe)
+  end
+
+  defp top_level_style_expansion?(recipe) do
+    direct_style_edit_sources(recipe) != [] or
+      style_edit_recipe_sources(recipe) != [] or
+      procedural_style_edit_sources(recipe) != []
+  end
+
+  defp validate_avatar_collection_budget(avatar_count, recipe, opts) when is_integer(avatar_count) do
+    max_jobs = Keyword.get(opts, :max_jobs, 100)
+
+    with {:ok, edits_per_avatar} <- estimate_recipe_style_edit_count(recipe, opts) do
+      total_jobs = avatar_count * (1 + edits_per_avatar)
+
+      if total_jobs > max_jobs do
+        {:error, :too_many_jobs}
+      else
+        :ok
+      end
+    end
+  end
+
+  defp estimate_recipe_style_edit_count(recipe, opts) do
+    case collection_tiers(recipe) do
+      tiers when is_list(tiers) -> estimate_collection_tiers_edit_count(tiers, opts)
+      _ -> estimate_flat_style_edit_count(recipe, opts)
+    end
+  end
+
+  defp estimate_flat_style_edit_count(recipe, opts) do
+    recipe
+    |> style_edit_sources()
+    |> estimate_style_edit_sources_count(recipe, opts)
+  end
+
+  defp estimate_collection_tiers_edit_count(tiers, opts) do
+    with {:ok, tier_plans} <- normalize_collection_tiers(tiers, opts) do
+      tier_plans
+      |> Enum.reduce_while({:ok, {0, 0}}, fn plan, {:ok, {parent_count, total}} ->
+        case estimate_tier_edit_count(plan.recipe, opts) do
+          {:ok, per_parent} when per_parent > 0 ->
+            if plan.tier == 1 do
+              {:cont, {:ok, {per_parent, total + per_parent}}}
+            else
+              tier_total = parent_count * per_parent
+              {:cont, {:ok, {tier_total, total + tier_total}}}
+            end
+
+          {:ok, 0} ->
+            {:halt, {:error, :invalid_collection_tiers}}
+
+          {:error, reason} ->
+            {:halt, {:error, reason}}
+        end
+      end)
+      |> case do
+        {:ok, {_leaf, total}} -> {:ok, total}
+        error -> error
+      end
+    end
+  end
+
+  defp estimate_tier_edit_count(tier_recipe, opts) do
+    tier_recipe
+    |> style_edit_sources()
+    |> case do
+      [] -> {:error, :invalid_collection_tiers}
+      sources -> estimate_style_edit_sources_count(sources, tier_recipe, opts)
+    end
+  end
+
+  defp estimate_style_edit_sources_count(sources, recipe, opts) do
+    Enum.reduce_while(sources, {:ok, 0}, fn source, {:ok, acc} ->
+      case estimate_style_edit_source_count(source, recipe, opts) do
+        {:ok, count} -> {:cont, {:ok, acc + count}}
+        {:error, reason} -> {:halt, {:error, reason}}
+      end
+    end)
+  end
+
+  defp estimate_style_edit_source_count({:static, edits}, _recipe, _opts) when is_list(edits),
+    do: {:ok, length(edits)}
+
+  defp estimate_style_edit_source_count({:static, _edits}, _recipe, _opts),
+    do: {:error, :invalid_style_edits}
+
+  defp estimate_style_edit_source_count({:recipe, :invalid}, _recipe, _opts),
+    do: {:error, :invalid_generation_program}
+
+  defp estimate_style_edit_source_count({:recipe, recipe}, _recipe, opts),
+    do: estimate_style_edit_recipe_count(recipe, opts)
+
+  defp estimate_style_edit_source_count({:set, set}, _recipe, opts),
+    do: estimate_style_edit_set_count(set, opts)
+
+  defp estimate_style_edit_source_count({:procedural, plan}, _recipe, _opts) do
+    case normalize_procedural_style_count(procedural_style_plan(plan)) do
+      {:ok, count} -> {:ok, count}
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  defp estimate_style_edit_recipe_count(recipe, _opts) when is_map(recipe) do
+    with {:ok, variables} <- normalize_variables(variable_source(recipe)),
+         {:ok, variants} <- normalize_variants(variant_count(recipe)),
+         {:ok, strategy} <- normalize_matrix_strategy(recipe),
+         {:ok, include_rows} <- normalize_matrix_rows(matrix_rows(recipe, "include", :include)),
+         {:ok, exclude_rows} <- normalize_matrix_rows(matrix_rows(recipe, "exclude", :exclude)),
+         {:ok, combinations} <- variable_combinations(variables, strategy),
+         combinations <- apply_matrix_rows(combinations, include_rows, exclude_rows) do
+      {:ok, max(length(combinations) * variants, 0)}
+    else
+      {:error, reason} -> {:error, reason}
+      _ -> {:error, :invalid_style_edits}
+    end
+  end
+
+  defp estimate_style_edit_recipe_count(_recipe, _opts), do: {:error, :invalid_style_edits}
+
+  defp estimate_style_edit_set_count(set, opts) when is_map(set) do
+    defaults =
+      first_present(set, [{"defaults", :defaults}, {"editDefaults", :edit_defaults}]) || %{}
+
+    recipes = map_get(set, "recipes", :recipes)
+
+    if is_list(recipes) do
+      Enum.reduce_while(recipes, {:ok, 0}, fn recipe, {:ok, acc} ->
+        with {:ok, recipe} <- apply_defaults(recipe, defaults),
+             {:ok, count} <- estimate_style_edit_recipe_count(recipe, opts) do
+          {:cont, {:ok, acc + count}}
+        else
+          {:error, reason} -> {:halt, {:error, reason}}
+        end
+      end)
+    else
+      {:error, :invalid_generation_program}
+    end
+  end
+
+  defp estimate_style_edit_set_count(_set, _opts), do: {:error, :invalid_generation_program}
 
   defp style_edit_sources(recipe) do
     direct_style_edit_sources(recipe) ++
@@ -1286,7 +1737,12 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
          {:ok, template} <- normalize_template(edit, opts),
          :ok <- validate_template_variables(template, [], [], values),
          {:ok, prompt} <- render_style_edit_prompt(template, values, opts) do
-      {:ok, %{id: id, prompt: prompt, model: model}}
+      {:ok,
+       %{
+         id: id,
+         prompt: anchor_style_edit_prompt(prompt, values),
+         model: model
+       }}
     else
       {:error, :missing_prompt_template} -> {:error, :invalid_style_edits}
       {:error, reason} -> {:error, reason}
@@ -1394,7 +1850,16 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
       with {:ok, id} <- render_style_edit_id(id_template, values),
            {:ok, prompt} <- render_style_edit_prompt(template, values, opts) do
-        {:cont, {:ok, [%{id: id, prompt: prompt, model: model} | acc]}}
+        {:cont,
+         {:ok,
+          [
+            %{
+              id: id,
+              prompt: anchor_style_edit_prompt(prompt, values),
+              model: model
+            }
+            | acc
+          ]}}
       else
         {:error, reason} -> {:halt, {:error, reason}}
       end
@@ -1475,11 +1940,23 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
   defp procedural_style_payload(plan, source_index, context, parent, existing_edits) do
     dimensions = map_get(plan, "dimensions", :dimensions)
+    reference_parent = truthy?(map_get(plan, "referenceParent", :reference_parent))
+
+    base_task =
+      "Generate unique image edit prompts for one completed base avatar. Preserve identity, face, pose anchors, and composition unless the edit explicitly changes styling."
+
+    task =
+      if reference_parent and Map.get(context, "parentPrompt") not in [nil, ""] do
+        base_task <>
+          " Each edit must apply on top of the parent styled avatar described by parentPrompt, not restate the raw basePrompt alone."
+      else
+        base_task
+      end
 
     plan
     |> Map.merge(%{
-      "task" =>
-        "Generate unique image edit prompts for one completed base avatar. Preserve identity, face, pose anchors, and composition unless the edit explicitly changes styling.",
+      "task" => task,
+      "referenceParent" => reference_parent,
       "sourceIndex" => source_index,
       "basePrompt" => Map.get(context, "basePrompt"),
       "parentPrompt" => Map.get(context, "parentPrompt"),
@@ -1532,7 +2009,39 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
         {:error, :invalid_style_edits}
 
       true ->
-        validate_style_edit_parent_refs(edits)
+        with :ok <- validate_style_edit_acyclic(edits) do
+          validate_style_edit_parent_refs(edits)
+        end
+    end
+  end
+
+  defp validate_style_edit_acyclic(edits) do
+    id_to_parent =
+      Map.new(edits, fn edit -> {edit.id, Map.get(edit, :parent_style_id)} end)
+
+    cyclic? =
+      Enum.any?(edits, fn edit ->
+        cycle?(edit.id, id_to_parent, MapSet.new([edit.id]))
+      end)
+
+    if cyclic? do
+      {:error, :invalid_style_edits}
+    else
+      :ok
+    end
+  end
+
+  defp cycle?(current, id_to_parent, visited) do
+    case Map.get(id_to_parent, current) do
+      nil ->
+        false
+
+      parent ->
+        if MapSet.member?(visited, parent) do
+          true
+        else
+          cycle?(parent, id_to_parent, MapSet.put(visited, parent))
+        end
     end
   end
 
@@ -1542,8 +2051,11 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     invalid? =
       Enum.any?(edits, fn edit ->
         case Map.get(edit, :parent_style_id) do
-          nil -> false
-          parent_id -> not MapSet.member?(id_set, parent_id)
+          nil ->
+            false
+
+          parent_id ->
+            parent_id == Map.get(edit, :id) or not MapSet.member?(id_set, parent_id)
         end
       end)
 
@@ -1565,6 +2077,27 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
     enrich_collection_context(context, recipe)
   end
+
+  defp anchor_style_edit_prompt(prompt, values) when is_binary(prompt) do
+    tier = Map.get(values, "tier")
+    parent_prompt = Map.get(values, "parentPrompt")
+
+    cond do
+      tier in [nil, "", "1"] ->
+        prompt
+
+      parent_prompt in [nil, ""] ->
+        prompt
+
+      String.match?(prompt, ~r/preserv/i) ->
+        prompt
+
+      true ->
+        String.trim(prompt <> " Preserve identity and composition from the parent styled result.")
+    end
+  end
+
+  defp anchor_style_edit_prompt(prompt, _values), do: prompt
 
   defp render_template(template, values) do
     Regex.replace(@placeholder, template, fn _match, name ->

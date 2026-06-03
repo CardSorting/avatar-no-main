@@ -6,7 +6,7 @@ defmodule AvatarBackend.Batches do
   """
   require Logger
 
-  alias AvatarBackend.Batches.{AvatarJob, Batch, Orchestrator, ProgrammaticGeneration}
+  alias AvatarBackend.Batches.{AvatarJob, Batch, Limits, Orchestrator, ProgrammaticGeneration, Webhook}
   alias AvatarBackend.{CloudTasks, Events, ImageStorage, RequestLimits}
 
   @registry AvatarBackend.Batches.Registry
@@ -20,7 +20,24 @@ defmodule AvatarBackend.Batches do
   def config, do: Application.get_env(:avatar_backend, __MODULE__, [])
   def store_impl, do: config()[:store]
   def cloud_tasks_impl, do: config()[:cloud_tasks]
-  def max_jobs_per_batch, do: config()[:max_jobs_per_batch] || 100
+  def max_jobs_per_batch, do: batch_limits().max_jobs_per_batch
+  def max_collection_tiers, do: batch_limits().max_collection_tiers
+  def max_edits_per_tier, do: batch_limits().max_edits_per_tier
+
+  @doc """
+  Returns configured batch orchestration limits for clients and automation scripts.
+
+  Mirrors env-driven caps so UIs can validate recipes against the same bounds as
+  the backend before calling preview or create.
+  """
+  def batch_limits, do: Limits.base_limits()
+
+  @doc "Returns effective limits for a user, including subscription tier overrides."
+  def batch_limits_for_user(uid, token \\ nil) when is_binary(uid), do: Limits.for_user(uid, token)
+
+  defp programmatic_expand_opts(limits \\ nil) do
+    Limits.expand_opts(limits || batch_limits())
+  end
 
   # --- batch lifecycle ---------------------------------------------------------
 
@@ -29,29 +46,38 @@ defmodule AvatarBackend.Batches do
   persists them, and starts the orchestrator. Returns `{:ok, batch}`.
   """
   def create_batch(uid, job_specs, attrs \\ %{}) when is_binary(uid) and is_list(job_specs) do
-    with {:ok, job_specs} <- normalize_job_specs(job_specs) do
+    attrs = attrs_map(attrs)
+    limits = Map.get(attrs, :limits)
+
+    with {:ok, job_specs} <- normalize_job_specs(job_specs, limits) do
       now = DateTime.utc_now()
       batch_id = generate_id("batch")
 
-      with {:ok, reference_image} <- normalize_batch_reference(uid, batch_id, attrs) do
+      with {:ok, reference_image} <- normalize_batch_reference(uid, batch_id, attrs),
+           {:ok, webhook_url} <- normalize_webhook_url(attrs) do
         batch = %Batch{
           id: batch_id,
           user_id: uid,
           status: :pending,
           total_jobs: expanded_count(job_specs),
           reference_image: reference_image,
+          webhook_url: webhook_url,
           created_at: now,
           updated_at: now
         }
 
-        jobs = build_jobs(job_specs, batch_id, uid, now)
+        case build_jobs(job_specs, batch_id, uid, now) do
+          {:error, reason} ->
+            {:error, reason}
 
-        with :ok <- store_impl().create_batch(batch, jobs) do
-          case DynamicSupervisor.start_child(@supervisor, {Orchestrator, {batch, jobs}}) do
-            {:ok, _pid} -> {:ok, batch}
-            {:error, {:already_started, _pid}} -> {:ok, batch}
-            {:error, reason} -> {:error, reason}
-          end
+          jobs when is_list(jobs) ->
+            with :ok <- store_impl().create_batch(batch, jobs) do
+              case DynamicSupervisor.start_child(@supervisor, {Orchestrator, {batch, jobs}}) do
+                {:ok, _pid} -> {:ok, batch}
+                {:error, {:already_started, _pid}} -> {:ok, batch}
+                {:error, reason} -> {:error, reason}
+              end
+            end
         end
       end
     end
@@ -65,30 +91,44 @@ defmodule AvatarBackend.Batches do
   remains identical after expansion.
   """
   def create_programmatic_batch(uid, recipe_or_recipes, attrs \\ %{}) when is_binary(uid) do
+    attrs = attrs_map(attrs)
+    limits = Map.get(attrs, :limits) || batch_limits_for_user(uid, Map.get(attrs, :id_token))
+    attrs = Map.drop(attrs, [:id_token, :limits])
+
     with {:ok, job_specs} <-
-           ProgrammaticGeneration.expand(recipe_or_recipes,
-             max_jobs: max_jobs_per_batch(),
-             max_prompt_chars: @max_prompt_chars
-           ) do
-      create_batch(uid, job_specs, attrs)
+           ProgrammaticGeneration.expand(recipe_or_recipes, programmatic_expand_opts(limits)) do
+      create_batch(uid, job_specs, Map.put(attrs, :limits, limits))
     end
   end
 
   @doc """
   Expands and validates a programmatic generation request without creating a
   persisted batch or dispatching work. Intended for automation dry-runs.
+
+  Options (via `opts` keyword list):
+    * `:limits` — effective quota map from `batch_limits_for_user/2`
+    * `:warning_severity` — `:all`, `:critical`, or `:none` to filter preview warnings
   """
-  def preview_programmatic_batch(recipe_or_recipes, attrs \\ %{}, sample_limit \\ 10) do
-    with {:ok, job_specs} <-
-           ProgrammaticGeneration.expand(recipe_or_recipes,
-             max_jobs: max_jobs_per_batch(),
-             max_prompt_chars: @max_prompt_chars
-           ),
-         {:ok, normalized_specs} <- normalize_job_specs(job_specs),
+  def preview_programmatic_batch(recipe_or_recipes, attrs \\ %{}, sample_limit \\ 10, opts \\ []) do
+    limits = Keyword.get(opts, :limits) || Map.get(attrs, :limits) || batch_limits()
+    warning_severity = Keyword.get(opts, :warning_severity, :all)
+    expand_opts = programmatic_expand_opts(limits)
+
+    with {:ok, job_specs} <- ProgrammaticGeneration.expand(recipe_or_recipes, expand_opts),
+         {:ok, normalized_specs} <- normalize_job_specs(job_specs, limits),
          :ok <- validate_batch_reference(attrs) do
+      total_jobs = expanded_count(normalized_specs)
+
+      summary =
+        normalized_specs
+        |> ProgrammaticGeneration.collection_summary()
+        |> ProgrammaticGeneration.enrich_collection_summary(total_jobs, expand_opts)
+        |> ProgrammaticGeneration.filter_collection_warnings(warning_severity)
+
       {:ok,
        %{
-         total_jobs: expanded_count(normalized_specs),
+         total_jobs: total_jobs,
+         collection_summary: summary,
          sample_jobs: Enum.take(normalized_specs, max(sample_limit, 0))
        }}
     end
@@ -99,6 +139,137 @@ defmodule AvatarBackend.Batches do
 
   @doc "Lists the jobs of a batch."
   def list_jobs(batch_id), do: store_impl().list_jobs(batch_id)
+
+  @doc """
+  Summarizes live collection depth/progress from persisted batch jobs.
+
+  Used by batch detail responses and dashboards tracking tiered style-edit trees.
+  """
+  def batch_collection_metrics(batch_id) do
+    edits =
+      batch_id
+      |> list_jobs()
+      |> Enum.filter(&(&1.kind == :edit))
+
+    if edits == [] do
+      nil
+    else
+      tier_groups = Enum.group_by(edits, fn job -> job.style_tier || 1 end)
+
+      tier_counts =
+        tier_groups
+        |> Enum.map(fn {tier, tier_jobs} -> {tier, length(tier_jobs)} end)
+        |> Enum.sort_by(fn {tier, _count} -> tier end)
+        |> Map.new()
+
+      tier_progress =
+        tier_groups
+        |> Enum.map(fn {tier, tier_jobs} ->
+          {tier, tier_job_progress(tier_jobs)}
+        end)
+        |> Enum.sort_by(fn {tier, _progress} -> tier end)
+        |> Map.new()
+
+      %{
+        total_edits: length(edits),
+        max_tier: tier_counts |> Map.keys() |> Enum.max(fn -> 0 end),
+        tiers: tier_counts,
+        tier_progress: tier_progress,
+        completed_edits: Enum.count(edits, &(&1.status == :completed)),
+        failed_edits: Enum.count(edits, &(&1.status == :failed)),
+        waiting_edits: Enum.count(edits, &(&1.status == :waiting)),
+        running_edits: Enum.count(edits, &(&1.status in [:pending, :dispatched, :running]))
+      }
+    end
+  end
+
+  @doc "Batch map for REST and realtime progress, including live collection metrics when present."
+  def batch_progress_payload(%Batch{} = batch) do
+    batch
+    |> Batch.to_map()
+    |> enrich_batch_map(batch.id)
+  end
+
+  @doc "Adds collectionMetrics to a batch JSON map when the batch has style-edit jobs."
+  def enrich_batch_map(batch_map, batch_id) when is_map(batch_map) do
+    case batch_collection_metrics(batch_id) do
+      nil -> batch_map
+      metrics -> Map.put(batch_map, "collectionMetrics", collection_metrics_json(metrics))
+    end
+  end
+
+  @doc "Encodes collection metrics for JSON responses and PubSub payloads."
+  def collection_metrics_json(metrics) when is_map(metrics) do
+    %{
+      "totalEdits" => metrics.total_edits,
+      "maxTier" => metrics.max_tier,
+      "completedEdits" => metrics.completed_edits,
+      "failedEdits" => metrics.failed_edits,
+      "waitingEdits" => metrics.waiting_edits,
+      "runningEdits" => metrics.running_edits,
+      "tiers" =>
+        metrics.tiers
+        |> Enum.map(fn {tier, count} -> {Integer.to_string(tier), count} end)
+        |> Map.new(),
+      "tierProgress" =>
+        metrics.tier_progress
+        |> Enum.map(fn {tier, progress} ->
+          {Integer.to_string(tier), tier_progress_json(progress)}
+        end)
+        |> Map.new()
+    }
+  end
+
+  @doc """
+  Builds a PubSub/webhook payload when every edit job in a collection tier reaches
+  a terminal state.
+  """
+  def collection_tier_completed_payload(%Batch{} = batch, tier) when is_integer(tier) do
+    tier_jobs =
+      batch.id
+      |> list_jobs()
+      |> Enum.filter(fn job -> job.kind == :edit and (job.style_tier || 1) == tier end)
+
+    payload = %{
+      "batchId" => batch.id,
+      "tier" => tier,
+      "total" => length(tier_jobs),
+      "completed" => Enum.count(tier_jobs, &(&1.status == :completed)),
+      "failed" => Enum.count(tier_jobs, &(&1.status == :failed)),
+      "cancelled" => Enum.count(tier_jobs, &(&1.status == :cancelled))
+    }
+
+    case batch_collection_metrics(batch.id) do
+      nil -> payload
+      metrics -> Map.put(payload, "collectionMetrics", collection_metrics_json(metrics))
+    end
+  end
+
+  @doc "Delivers a signed webhook when the batch has a configured callback URL."
+  def deliver_batch_webhook(%Batch{} = batch, event, payload)
+      when is_binary(event) and is_map(payload) do
+    Webhook.deliver(batch, event, payload)
+  end
+
+  defp tier_job_progress(jobs) do
+    %{
+      total: length(jobs),
+      completed: Enum.count(jobs, &(&1.status == :completed)),
+      failed: Enum.count(jobs, &(&1.status == :failed)),
+      waiting: Enum.count(jobs, &(&1.status == :waiting)),
+      running: Enum.count(jobs, &(&1.status in [:pending, :dispatched, :running]))
+    }
+  end
+
+  defp tier_progress_json(progress) do
+    %{
+      "total" => progress.total,
+      "completed" => progress.completed,
+      "failed" => progress.failed,
+      "waiting" => progress.waiting,
+      "running" => progress.running
+    }
+  end
 
   @doc "True when the batch exists and belongs to the given user."
   def owner?(batch_id, uid) do
@@ -253,7 +424,7 @@ defmodule AvatarBackend.Batches do
     }
   end
 
-  defp normalize_job_specs(job_specs) do
+  defp normalize_job_specs(job_specs, limits \\ nil) do
     normalized =
       Enum.reduce_while(job_specs, {:ok, []}, fn spec, {:ok, acc} ->
         case normalize_job_spec(spec) do
@@ -264,7 +435,7 @@ defmodule AvatarBackend.Batches do
 
     with {:ok, specs} <- normalized,
          specs <- Enum.reverse(specs),
-         :ok <- validate_count(specs) do
+         :ok <- validate_count(specs, limits) do
       {:ok, specs}
     end
   end
@@ -327,7 +498,38 @@ defmodule AvatarBackend.Batches do
         {:error, :invalid_style_edits}
 
       true ->
-        validate_style_edit_parent_refs(edits)
+        with :ok <- validate_style_edit_acyclic(edits) do
+          validate_style_edit_parent_refs(edits)
+        end
+    end
+  end
+
+  defp validate_style_edit_acyclic(edits) do
+    id_to_parent = Map.new(edits, fn edit -> {edit.id, edit.parent_style_id} end)
+
+    cyclic? =
+      Enum.any?(edits, fn edit ->
+        style_edit_cycle?(edit.id, id_to_parent, MapSet.new([edit.id]))
+      end)
+
+    if cyclic? do
+      {:error, :invalid_style_edits}
+    else
+      :ok
+    end
+  end
+
+  defp style_edit_cycle?(current, id_to_parent, visited) do
+    case Map.get(id_to_parent, current) do
+      nil ->
+        false
+
+      parent ->
+        if MapSet.member?(visited, parent) do
+          true
+        else
+          style_edit_cycle?(parent, id_to_parent, MapSet.put(visited, parent))
+        end
     end
   end
 
@@ -337,8 +539,11 @@ defmodule AvatarBackend.Batches do
     invalid? =
       Enum.any?(edits, fn edit ->
         case edit.parent_style_id do
-          nil -> false
-          parent_id -> not MapSet.member?(id_set, parent_id)
+          nil ->
+            false
+
+          parent_id ->
+            parent_id == edit.id or not MapSet.member?(id_set, parent_id)
         end
       end)
 
@@ -357,11 +562,20 @@ defmodule AvatarBackend.Batches do
     parent_style_id =
       Map.get(edit, "parentStyleId") || Map.get(edit, :parent_style_id)
 
+    tier = Map.get(edit, "tier") || Map.get(edit, :tier)
+
     with {:ok, id} <- normalize_style_id(id),
          {:ok, prompt} <- normalize_prompt(prompt),
          :ok <- validate_model(model),
          {:ok, parent_style_id} <- normalize_optional_style_id(parent_style_id) do
-      {:ok, %{id: id, prompt: prompt, model: model, parent_style_id: parent_style_id}}
+      {:ok,
+       %{
+         id: id,
+         prompt: prompt,
+         model: model,
+         parent_style_id: parent_style_id,
+         tier: tier
+       }}
     end
   end
 
@@ -396,7 +610,8 @@ defmodule AvatarBackend.Batches do
   defp normalize_optional_style_id(_id), do: {:error, :invalid_style_edits}
 
   defp build_jobs(job_specs, batch_id, uid, now) do
-    Enum.flat_map(job_specs, fn spec ->
+    job_specs
+    |> Enum.reduce_while({:ok, []}, fn spec, {:ok, acc} ->
       base_id = generate_id("job")
       collection_id = "collection_" <> base_id
 
@@ -414,57 +629,99 @@ defmodule AvatarBackend.Batches do
         updated_at: now
       }
 
-      edit_jobs =
-        build_edit_jobs(
-          spec.style_edits || [],
-          base_id,
-          collection_id,
-          batch_id,
-          uid,
-          now,
-          spec.model
-        )
+      case build_edit_jobs(
+             spec.style_edits || [],
+             base_id,
+             collection_id,
+             batch_id,
+             uid,
+             now,
+             spec.model
+           ) do
+        {:ok, edit_jobs} ->
+          {:cont, {:ok, acc ++ [base_job | edit_jobs]}}
 
-      [base_job | edit_jobs]
+        {:error, reason} ->
+          {:halt, {:error, reason}}
+      end
     end)
+    |> case do
+      {:ok, jobs} -> jobs
+      error -> error
+    end
   end
 
   defp build_edit_jobs(edits, base_id, collection_id, batch_id, uid, now, default_model) do
-    assigned = Enum.map(edits, fn edit -> {edit, generate_id("job")} end)
+    assigned =
+      edits
+      |> sort_style_edits_topologically()
+      |> Enum.map(fn edit -> {edit, generate_id("job")} end)
 
     style_id_to_job_id =
       Map.new(assigned, fn {edit, job_id} -> {edit.id, job_id} end)
 
-    Enum.map(assigned, fn {edit, job_id} ->
-      parent_job_id = resolve_parent_job_id(edit, base_id, style_id_to_job_id)
+    Enum.reduce_while(assigned, {:ok, []}, fn {edit, job_id}, {:ok, acc} ->
+      case resolve_parent_job_id(edit, base_id, style_id_to_job_id) do
+        {:ok, parent_job_id} ->
+          job = %AvatarJob{
+            id: job_id,
+            batch_id: batch_id,
+            user_id: uid,
+            status: :waiting,
+            kind: :edit,
+            prompt: edit.prompt,
+            model: edit.model || default_model,
+            parent_job_id: parent_job_id,
+            collection_id: collection_id,
+            style_id: edit.id,
+            style_tier: edit.tier,
+            created_at: now,
+            updated_at: now
+          }
 
-      %AvatarJob{
-        id: job_id,
-        batch_id: batch_id,
-        user_id: uid,
-        status: :waiting,
-        kind: :edit,
-        prompt: edit.prompt,
-        model: edit.model || default_model,
-        parent_job_id: parent_job_id,
-        collection_id: collection_id,
-        style_id: edit.id,
-        created_at: now,
-        updated_at: now
-      }
+          {:cont, {:ok, [job | acc]}}
+
+        {:error, reason} ->
+          {:halt, {:error, reason}}
+      end
     end)
+    |> case do
+      {:ok, jobs} -> {:ok, Enum.reverse(jobs)}
+      error -> error
+    end
   end
 
   defp resolve_parent_job_id(edit, base_id, style_id_to_job_id) do
     case edit.parent_style_id do
       nil ->
-        base_id
+        {:ok, base_id}
 
       parent_style_id ->
         case Map.fetch(style_id_to_job_id, parent_style_id) do
-          {:ok, parent_job_id} -> parent_job_id
-          :error -> base_id
+          {:ok, parent_job_id} -> {:ok, parent_job_id}
+          :error -> {:error, :invalid_style_edits}
         end
+    end
+  end
+
+  defp sort_style_edits_topologically(edits) do
+    id_to_edit = Map.new(edits, fn edit -> {edit.id, edit} end)
+
+    Enum.sort_by(edits, fn edit ->
+      style_edit_depth(edit, id_to_edit, 0, MapSet.new())
+    end)
+  end
+
+  defp style_edit_depth(%{parent_style_id: nil}, _id_to_edit, depth, _visited), do: depth
+
+  defp style_edit_depth(%{parent_style_id: parent_id} = edit, id_to_edit, depth, visited) do
+    if MapSet.member?(visited, edit.id) do
+      depth
+    else
+      case Map.get(id_to_edit, parent_id) do
+        nil -> depth + 1
+        parent -> style_edit_depth(parent, id_to_edit, depth + 1, MapSet.put(visited, edit.id))
+      end
     end
   end
 
@@ -511,6 +768,44 @@ defmodule AvatarBackend.Batches do
     end
   end
 
+  @max_webhook_url_chars 2048
+
+  defp normalize_webhook_url(attrs) do
+    attrs = attrs_map(attrs)
+    url = Map.get(attrs, "webhookUrl") || Map.get(attrs, :webhook_url)
+
+    cond do
+      is_nil(url) ->
+        {:ok, nil}
+
+      not is_binary(url) ->
+        {:error, :invalid_webhook_url}
+
+      true ->
+        trimmed = String.trim(url)
+
+        cond do
+          trimmed == "" ->
+            {:ok, nil}
+
+          byte_size(trimmed) > @max_webhook_url_chars ->
+            {:error, :invalid_webhook_url}
+
+          valid_https_webhook?(trimmed) ->
+            {:ok, trimmed}
+
+          true ->
+            {:error, :invalid_webhook_url}
+        end
+    end
+  end
+
+  defp valid_https_webhook?(%URI{scheme: "https", host: host}) when is_binary(host) and host != "",
+    do: true
+
+  defp valid_https_webhook?(url) when is_binary(url), do: valid_https_webhook?(URI.parse(url))
+  defp valid_https_webhook?(_url), do: false
+
   defp validate_batch_reference(attrs) do
     attrs = attrs_map(attrs)
     reference_image = Map.get(attrs, "referenceImage") || Map.get(attrs, :reference_image)
@@ -553,12 +848,13 @@ defmodule AvatarBackend.Batches do
   defp remote_image?("https://" <> _), do: true
   defp remote_image?(_), do: false
 
-  defp validate_count(job_specs) do
+  defp validate_count(job_specs, limits \\ nil) do
     count = length(job_specs)
+    max_jobs = (limits || batch_limits()).max_jobs_per_batch
 
     cond do
       count == 0 -> {:error, :empty_batch}
-      expanded_count(job_specs) > max_jobs_per_batch() -> {:error, :too_many_jobs}
+      expanded_count(job_specs) > max_jobs -> {:error, :too_many_jobs}
       true -> :ok
     end
   end
@@ -695,13 +991,16 @@ defmodule AvatarBackend.Batches do
   defp maybe_broadcast_degraded_progress(nil), do: :ok
 
   defp maybe_broadcast_degraded_progress(%Batch{} = batch) do
-    Events.broadcast(Events.batch_topic(batch.id), "batch_progress", Batch.to_map(batch))
-    Events.broadcast(Events.user_topic(batch.user_id), "batch_progress", Batch.to_map(batch))
+    payload = batch_progress_payload(batch)
+    Events.broadcast(Events.batch_topic(batch.id), "batch_progress", payload)
+    Events.broadcast(Events.user_topic(batch.user_id), "batch_progress", payload)
 
     if Batch.finished?(batch) do
       event = if batch.status == :failed, do: "batch_failed", else: "batch_completed"
-      Events.broadcast(Events.batch_topic(batch.id), event, Batch.to_map(batch))
-      Events.broadcast(Events.user_topic(batch.user_id), event, Batch.to_map(batch))
+      payload = batch_progress_payload(batch)
+      Events.broadcast(Events.batch_topic(batch.id), event, payload)
+      Events.broadcast(Events.user_topic(batch.user_id), event, payload)
+      deliver_batch_webhook(batch, event, payload)
     end
   end
 

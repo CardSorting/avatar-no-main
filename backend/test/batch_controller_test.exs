@@ -254,7 +254,196 @@ defmodule AvatarBackendWeb.BatchControllerTest do
     assert hd(body["sampleJobs"])["referenceImage"] == nil
   end
 
+  test "preview includes collectionSummary for tiered programmatic recipes", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn =
+      conn
+      |> auth(uid)
+      |> post(
+        "/api/batches/preview",
+        Jason.encode!(%{
+          "programmatic" => %{
+            "promptTemplate" => "{{subject}} avatar",
+            "variables" => %{"subject" => ["founder"]},
+            "collectionTiers" => [
+              %{
+                "tier" => 1,
+                "styleEdits" => [
+                  %{"id" => "a", "prompt" => "Edit A"},
+                  %{"id" => "b", "prompt" => "Edit B"}
+                ]
+              },
+              %{
+                "tier" => 2,
+                "parentTier" => 1,
+                "styleEdits" => [%{"id" => "child", "prompt" => "Child edit"}]
+              }
+            ]
+          }
+        })
+      )
+
+    body = json_response(conn, 200)
+    assert body["totalJobs"] == 5
+    assert body["collectionSummary"]["totalEdits"] == 4
+    assert body["collectionSummary"]["maxTier"] == 2
+    assert body["collectionSummary"]["jobsPerAvatar"] == 5
+    assert body["collectionSummary"]["editsPerAvatar"] == 4
+    assert body["collectionSummary"]["tiers"]["1"] == 2
+    assert body["collectionSummary"]["tiers"]["2"] == 2
+    assert is_map(body["collectionSummary"]["budget"])
+    assert body["collectionSummary"]["budget"]["totalJobs"] == 5
+  end
+
+  test "preview surfaces near-cap batch job warnings", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn =
+      conn
+      |> auth(uid)
+      |> post(
+        "/api/batches/preview",
+        Jason.encode!(%{
+          "programmatic" => %{
+            "promptTemplate" => "{{subject}} avatar",
+            "variables" => %{"subject" => Enum.map(1..85, &Integer.to_string/1)}
+          }
+        })
+      )
+
+    body = json_response(conn, 200)
+    assert body["totalJobs"] == 85
+
+    warnings = body["collectionSummary"]["warnings"]
+    assert Enum.any?(warnings, &(&1["code"] == "batch_jobs_near_cap"))
+    assert body["collectionSummary"]["budget"]["jobsRemaining"] == 15
+  end
+
+  test "invalid collection tiers return structured error payloads", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn =
+      conn
+      |> auth(uid)
+      |> post(
+        "/api/batches",
+        Jason.encode!(%{
+          "programmatic" => %{
+            "promptTemplate" => "{{subject}} avatar",
+            "variables" => %{"subject" => ["founder"]},
+            "collectionTiers" => [
+              %{"tier" => 1, "styleEdits" => [%{"id" => "a", "prompt" => "A"}]},
+              %{"tier" => 3, "parentTier" => 1, "styleEdits" => [%{"id" => "b", "prompt" => "B"}]}
+            ]
+          }
+        })
+      )
+
+    body = json_response(conn, 400)
+    assert body["errorCode"] == "invalid_collection_tiers"
+    assert is_map(body["details"]["limits"])
+    assert is_list(body["details"]["rules"])
+  end
+
+  test "preview warningSeverity filters soft quota warnings", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn =
+      conn
+      |> auth(uid)
+      |> post(
+        "/api/batches/preview",
+        Jason.encode!(%{
+          "warningSeverity" => "none",
+          "programmatic" => %{
+            "promptTemplate" => "{{subject}} avatar",
+            "variables" => %{"subject" => Enum.map(1..85, &Integer.to_string/1)}
+          }
+        })
+      )
+
+    body = json_response(conn, 200)
+    assert body["collectionSummary"]["warnings"] == []
+  end
+
+  test "GET /api/batches/schema returns JSON Schema document", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn = conn |> auth(uid) |> get("/api/batches/schema")
+    body = json_response(conn, 200)
+
+    assert body["title"] == "Avatar Batch API"
+    assert Map.has_key?(body["definitions"], "CollectionMetrics")
+    assert Map.has_key?(body["definitions"], "BatchCreateRequest")
+  end
+
+  test "GET /api/batches/openapi returns OpenAPI 3.1 document", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn = conn |> auth(uid) |> get("/api/batches/openapi")
+    body = json_response(conn, 200)
+
+    assert body["openapi"] == "3.1.0"
+    assert Map.has_key?(body["paths"], "/batches")
+    assert get_in(body, ["components", "schemas", "BatchWebhookEvent"])
+  end
+
+  test "POST /api/batches rejects invalid webhookUrl", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn =
+      conn
+      |> auth(uid)
+      |> post(
+        "/api/batches",
+        Jason.encode!(%{
+          "jobs" => [%{"prompt" => "a"}],
+          "webhookUrl" => "http://insecure.example/hook"
+        })
+      )
+
+    body = json_response(conn, 400)
+    assert body["errorCode"] == "invalid_webhook_url"
+  end
+
+  test "GET /api/batches/limits returns configured orchestration caps", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    conn = conn |> auth(uid) |> get("/api/batches/limits")
+    body = json_response(conn, 200)
+
+    assert body["maxJobsPerBatch"] == AvatarBackend.Batches.max_jobs_per_batch()
+    assert body["maxCollectionTiers"] == AvatarBackend.Batches.max_collection_tiers()
+    assert body["maxEditsPerTier"] == AvatarBackend.Batches.max_edits_per_tier()
+    assert is_integer(body["maxPromptChars"])
+    assert is_integer(body["maxGlobalConcurrency"])
+    assert is_integer(body["maxPerUserConcurrency"])
+    assert body["subscriptionTier"] == "free"
+  end
+
   test "shows a batch the user owns and 404s otherwise", %{conn: conn} do
+    uid = "u-#{System.unique_integer([:positive])}"
+
+    {:ok, batch} =
+      AvatarBackend.Batches.create_programmatic_batch(uid, %{
+        "promptTemplate" => "{{subject}} avatar",
+        "variables" => %{"subject" => ["founder"]},
+        "collectionTiers" => [
+          %{"tier" => 1, "styleEdits" => [%{"id" => "neon", "prompt" => "Neon finish"}]}
+        ]
+      })
+
+    conn = conn |> auth(uid) |> get("/api/batches/#{batch.id}")
+    body = json_response(conn, 200)
+    assert body["id"] == batch.id
+    assert is_list(body["jobs"])
+    assert body["collectionMetrics"]["totalEdits"] == 1
+    [first_job | _] = body["jobs"]
+    assert first_job["styleTier"] in [1, nil]
+  end
+
+  test "shows a batch the user owns and 404s otherwise for plain batches", %{conn: conn} do
     uid = "u-#{System.unique_integer([:positive])}"
 
     {:ok, batch} = AvatarBackend.Batches.create_batch(uid, [%{"prompt" => "a"}])
@@ -263,6 +452,11 @@ defmodule AvatarBackendWeb.BatchControllerTest do
     body = json_response(conn, 200)
     assert body["id"] == batch.id
     assert is_list(body["jobs"])
+    refute Map.has_key?(body, "collectionMetrics")
+
+    other = "u-#{System.unique_integer([:positive])}"
+    conn = Phoenix.ConnTest.build_conn() |> auth(other) |> get("/api/batches/#{batch.id}")
+    assert json_response(conn, 403)["errorCode"] == "request_error"
   end
 
   test "cancels a batch the user owns", %{conn: conn} do

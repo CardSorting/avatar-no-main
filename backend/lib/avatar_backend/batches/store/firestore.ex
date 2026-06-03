@@ -199,6 +199,7 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       failed_jobs: b.failed_jobs,
       cancelled_jobs: b.cancelled_jobs,
       reference_image: b.reference_image,
+      webhook_url: b.webhook_url,
       created_at: b.created_at,
       updated_at: b.updated_at
     })
@@ -219,6 +220,7 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       parent_job_id: j.parent_job_id,
       collection_id: j.collection_id,
       style_id: j.style_id,
+      style_tier: j.style_tier,
       attempts: j.attempts,
       created_at: j.created_at,
       updated_at: j.updated_at
@@ -248,6 +250,7 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       failed_jobs: int(fields, "failed_jobs"),
       cancelled_jobs: int(fields, "cancelled_jobs"),
       reference_image: str(fields, "reference_image"),
+      webhook_url: str(fields, "webhook_url"),
       created_at: ts(fields, "created_at"),
       updated_at: ts(fields, "updated_at")
     }
@@ -269,6 +272,7 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       parent_job_id: str(fields, "parent_job_id"),
       collection_id: str(fields, "collection_id"),
       style_id: str(fields, "style_id"),
+      style_tier: optional_int(fields, "style_tier"),
       attempts: int(fields, "attempts"),
       created_at: ts(fields, "created_at"),
       updated_at: ts(fields, "updated_at")
@@ -287,6 +291,26 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       %{"integerValue" => v} when is_binary(v) -> String.to_integer(v)
       %{"integerValue" => v} when is_integer(v) -> v
       _ -> 0
+    end
+  end
+
+  defp optional_int(fields, key) do
+    case Map.get(fields, key) do
+      %{"integerValue" => v} when is_binary(v) ->
+        case Integer.parse(v) do
+          {0, ""} -> nil
+          {parsed, ""} -> parsed
+          _ -> nil
+        end
+
+      %{"integerValue" => v} when is_integer(v) and v > 0 ->
+        v
+
+      %{"nullValue" => nil} ->
+        nil
+
+      _ ->
+        nil
     end
   end
 

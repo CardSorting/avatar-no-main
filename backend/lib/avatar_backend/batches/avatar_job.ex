@@ -19,6 +19,7 @@ defmodule AvatarBackend.Batches.AvatarJob do
           parent_job_id: String.t() | nil,
           collection_id: String.t() | nil,
           style_id: String.t() | nil,
+          style_tier: pos_integer() | nil,
           attempts: non_neg_integer(),
           created_at: DateTime.t(),
           updated_at: DateTime.t()
@@ -39,6 +40,7 @@ defmodule AvatarBackend.Batches.AvatarJob do
             parent_job_id: nil,
             collection_id: nil,
             style_id: nil,
+            style_tier: nil,
             attempts: 0,
             created_at: nil,
             updated_at: nil
@@ -66,6 +68,7 @@ defmodule AvatarBackend.Batches.AvatarJob do
       "parentJobId" => job.parent_job_id,
       "collectionId" => job.collection_id,
       "styleId" => job.style_id,
+      "styleTier" => job.style_tier,
       "attempts" => job.attempts
     }
   end

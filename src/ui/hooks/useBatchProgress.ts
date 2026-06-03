@@ -15,6 +15,9 @@ export interface BatchImage {
   jobId: string;
   imageUrl: string;
   prompt?: string;
+  styleId?: string | null;
+  styleTier?: number | null;
+  collectionId?: string | null;
 }
 
 export interface BatchProgressState {
@@ -27,10 +30,52 @@ export interface BatchProgressState {
 const TERMINAL = new Set(['completed', 'failed', 'cancelled']);
 export const DEFAULT_BATCH_IMAGE_PREVIEW_LIMIT = 48;
 
+type BatchJobEvent = {
+  id?: string;
+  jobId?: string;
+  status?: string;
+  prompt?: string;
+  imageUrl?: string | null;
+  styleId?: string | null;
+  styleTier?: number | null;
+  parentJobId?: string | null;
+  collectionId?: string | null;
+  kind?: 'base' | 'edit';
+};
+
 const trimImages = (images: BatchImage[], maxImages: number) => {
   if (maxImages <= 0) return [];
   return images.length > maxImages ? images.slice(-maxImages) : images;
 };
+
+function jobEventId(job: BatchJobEvent): string | undefined {
+  return job.id ?? job.jobId;
+}
+
+function mergeJobIntoBatch(batch: BatchState | null, job: BatchJobEvent): BatchState | null {
+  const jobId = jobEventId(job);
+  if (!batch || !jobId) return batch;
+
+  const jobs = [...(batch.jobs ?? [])];
+  const index = jobs.findIndex((entry) => entry.id === jobId);
+  const merged = {
+    ...(index >= 0 ? jobs[index] : { id: jobId, prompt: job.prompt ?? '', imageUrl: null, error: null }),
+    id: jobId,
+    status: job.status ?? jobs[index]?.status ?? 'running',
+    prompt: job.prompt ?? jobs[index]?.prompt ?? '',
+    imageUrl: job.imageUrl ?? jobs[index]?.imageUrl ?? null,
+    styleId: job.styleId ?? jobs[index]?.styleId ?? null,
+    styleTier: job.styleTier ?? jobs[index]?.styleTier ?? null,
+    parentJobId: job.parentJobId ?? jobs[index]?.parentJobId ?? null,
+    collectionId: job.collectionId ?? jobs[index]?.collectionId ?? null,
+    kind: job.kind ?? jobs[index]?.kind,
+  };
+
+  if (index >= 0) jobs[index] = merged;
+  else jobs.push(merged);
+
+  return { ...batch, jobs };
+}
 
 export function useBatchProgress(
   batchId: string | null,
@@ -63,22 +108,40 @@ export function useBatchProgress(
       setState((prev) => ({ ...prev, batch: { ...(prev.batch ?? {}), ...(payload as BatchState) } }));
     };
 
+    const mergeJob = (payload: unknown) => {
+      if (!active) return;
+      const job = payload as BatchJobEvent;
+      setState((prev) => ({ ...prev, batch: mergeJobIntoBatch(prev.batch, job) }));
+    };
+
     const addImage = (payload: unknown) => {
       if (!active) return;
-      const job = payload as { id?: string; jobId?: string; imageUrl?: string; prompt?: string };
-      const jobId = job.id ?? job.jobId;
+      const job = payload as BatchJobEvent;
+      const jobId = jobEventId(job);
       if (!jobId || !job.imageUrl) return;
-      setState((prev) =>
-        prev.images.some((image) => image.jobId === jobId)
-          ? prev
-          : {
-              ...prev,
-              images: trimImages(
-                [...prev.images, { jobId, imageUrl: job.imageUrl!, prompt: job.prompt }],
+      setState((prev) => {
+        const batch = mergeJobIntoBatch(prev.batch, job);
+        return {
+          ...prev,
+          batch,
+          images: prev.images.some((image) => image.jobId === jobId)
+            ? prev.images
+            : trimImages(
+                [
+                  ...prev.images,
+                  {
+                    jobId,
+                    imageUrl: job.imageUrl,
+                    prompt: job.prompt,
+                    styleId: job.styleId ?? null,
+                    styleTier: job.styleTier ?? null,
+                    collectionId: job.collectionId ?? null,
+                  },
+                ],
                 maxImages
               ),
-            }
-      );
+        };
+      });
     };
 
     getBatch(batchId)
@@ -86,7 +149,14 @@ export function useBatchProgress(
         if (!active) return;
         const images: BatchImage[] = (batch.jobs ?? [])
           .filter((job) => job.status === 'completed' && job.imageUrl)
-          .map((job) => ({ jobId: job.id, imageUrl: job.imageUrl as string, prompt: job.prompt }));
+          .map((job) => ({
+            jobId: job.id,
+            imageUrl: job.imageUrl as string,
+            prompt: job.prompt,
+            styleId: job.styleId ?? null,
+            styleTier: job.styleTier ?? null,
+            collectionId: job.collectionId ?? null,
+          }));
         setState({ batch, images: trimImages(images, maxImages), loading: false, error: null });
       })
       .catch((error: Error) => {
@@ -99,6 +169,9 @@ export function useBatchProgress(
       batch_completed: mergeBatch,
       batch_failed: mergeBatch,
       batch_cancelled: mergeBatch,
+      avatar_started: mergeJob,
+      avatar_queued: mergeJob,
+      avatar_failed: mergeJob,
       avatar_completed: addImage,
     })
       .then((handle) => {

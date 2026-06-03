@@ -9,6 +9,7 @@ defmodule AvatarBackendWeb.BatchController do
   alias AvatarBackend.Idempotency
   alias AvatarBackend.Batches
   alias AvatarBackend.Batches.{AvatarJob, Batch}
+  alias AvatarBackendWeb.BatchErrors
 
   @doc "POST /api/batches — create a batch of avatar jobs."
   def create(conn, params) do
@@ -33,7 +34,7 @@ defmodule AvatarBackendWeb.BatchController do
   end
 
   defp complete_create(conn, uid, params, idempotency_key) do
-    case create_batch(uid, params) do
+    case create_batch(conn, uid, params) do
       {:ok, %Batch{} = batch} ->
         response = Batch.to_map(batch)
         complete_idempotent_batch(uid, idempotency_key, response)
@@ -41,30 +42,55 @@ defmodule AvatarBackendWeb.BatchController do
 
       {:error, reason} ->
         release_idempotent_batch(uid, idempotency_key)
-        render_batch_error(conn, reason, "Could not create batch")
+        BatchErrors.render(conn, reason, "Could not create batch", user_limits(conn))
     end
   end
 
   @doc "POST /api/batches/preview — expand and validate a programmatic batch without scheduling."
   def preview(conn, params) do
+    limits = user_limits(conn)
+
     case Batches.preview_programmatic_batch(
            preview_spec(params),
            batch_attrs(params),
-           sample_limit(params)
+           sample_limit(params),
+           limits: limits,
+           warning_severity: warning_severity(params)
          ) do
       {:ok, preview} ->
         json(conn, preview_payload(preview))
 
       {:error, reason} ->
-        render_batch_error(conn, reason, "Could not preview batch")
+        BatchErrors.render(conn, reason, "Could not preview batch", limits)
     end
   end
 
-  defp create_batch(uid, params) do
+  defp create_batch(conn, uid, params) do
+    attrs = batch_request_attrs(conn, params)
+
     case programmatic_spec(params) do
-      nil -> Batches.create_batch(uid, job_specs(params), batch_attrs(params))
-      spec -> Batches.create_programmatic_batch(uid, spec, batch_attrs(params))
+      nil -> Batches.create_batch(uid, job_specs(params), attrs)
+      spec -> Batches.create_programmatic_batch(uid, spec, attrs)
     end
+  end
+
+  @doc "GET /api/batches/schema — JSON Schema for batch API payloads."
+  def schema(conn, _params) do
+    conn
+    |> put_resp_content_type("application/schema+json")
+    |> json(batch_api_schema())
+  end
+
+  @doc "GET /api/batches/openapi — OpenAPI 3.1 document for batch endpoints."
+  def openapi(conn, _params) do
+    conn
+    |> put_resp_content_type("application/vnd.oai.openapi+json")
+    |> json(batch_openapi_document())
+  end
+
+  @doc "GET /api/batches/limits — configured batch orchestration quotas."
+  def limits(conn, _params) do
+    json(conn, limits_payload(user_limits(conn)))
   end
 
   @doc "GET /api/batches/:id — batch state and jobs."
@@ -74,7 +100,14 @@ defmodule AvatarBackendWeb.BatchController do
     case Batches.get_batch(batch_id) do
       {:ok, %Batch{user_id: ^uid} = batch} ->
         jobs = batch_id |> Batches.list_jobs() |> Enum.map(&AvatarJob.to_map/1)
-        json(conn, Map.put(Batch.to_map(batch), "jobs", jobs))
+
+        payload =
+          batch
+          |> Batch.to_map()
+          |> Batches.enrich_batch_map(batch_id)
+          |> Map.put("jobs", jobs)
+
+        json(conn, payload)
 
       {:ok, _other} ->
         error(conn, 403, "Forbidden")
@@ -125,11 +158,114 @@ defmodule AvatarBackendWeb.BatchController do
 
   defp sample_limit(_params), do: 10
 
-  defp preview_payload(%{total_jobs: total_jobs, sample_jobs: sample_jobs}) do
-    %{
+  defp preview_payload(%{total_jobs: total_jobs, sample_jobs: sample_jobs} = preview) do
+    payload = %{
       "totalJobs" => total_jobs,
       "sampleJobs" => Enum.map(sample_jobs, &preview_job_payload/1)
     }
+
+    case Map.get(preview, :collection_summary) do
+      nil ->
+        payload
+
+      summary ->
+        Map.put(payload, "collectionSummary", collection_summary_payload(summary))
+    end
+  end
+
+  defp collection_summary_payload(summary) do
+    payload = %{
+      "totalEdits" => summary.total_edits,
+      "maxTier" => summary.max_tier,
+      "editsPerAvatar" => Map.get(summary, :edits_per_avatar, 0),
+      "jobsPerAvatar" => Map.get(summary, :jobs_per_avatar, 1),
+      "tiers" =>
+        summary.tiers
+        |> Enum.map(fn {tier, count} -> {Integer.to_string(tier), count} end)
+        |> Map.new()
+    }
+
+    payload =
+      if Map.has_key?(summary, :warnings) do
+        Map.put(payload, "warnings", Enum.map(summary.warnings, &warning_payload/1))
+      else
+        payload
+      end
+
+    case Map.get(summary, :budget) do
+      nil -> payload
+      budget -> Map.put(payload, "budget", budget_payload(budget))
+    end
+  end
+
+  defp warning_payload(warning) do
+    %{
+      "severity" => warning.severity,
+      "code" => Atom.to_string(warning.code),
+      "message" => warning.message,
+      "current" => warning.current,
+      "limit" => warning.limit,
+      "utilization" => warning.utilization
+    }
+    |> maybe_put_warning_field("tier", Map.get(warning, :tier))
+  end
+
+  defp maybe_put_warning_field(payload, _key, nil), do: payload
+  defp maybe_put_warning_field(payload, key, value), do: Map.put(payload, key, value)
+
+  defp budget_payload(budget) do
+    %{
+      "maxJobsPerBatch" => budget.max_jobs_per_batch,
+      "maxCollectionTiers" => budget.max_collection_tiers,
+      "maxEditsPerTier" => budget.max_edits_per_tier,
+      "totalJobs" => budget.total_jobs,
+      "jobsRemaining" => budget.jobs_remaining,
+      "jobsPerAvatar" => budget.jobs_per_avatar,
+      "avatarCount" => budget.avatar_count,
+      "utilization" => budget.utilization
+    }
+  end
+
+  defp limits_payload(limits) do
+    %{
+      "maxJobsPerBatch" => limits.max_jobs_per_batch,
+      "maxCollectionTiers" => limits.max_collection_tiers,
+      "maxEditsPerTier" => limits.max_edits_per_tier,
+      "maxPromptChars" => limits.max_prompt_chars,
+      "maxGlobalConcurrency" => limits.max_global_concurrency,
+      "maxPerUserConcurrency" => limits.max_per_user_concurrency,
+      "subscriptionTier" => Map.get(limits, :subscription_tier, "free")
+    }
+  end
+
+  defp batch_api_schema do
+    schema_path = Application.app_dir(:avatar_backend, "priv/schemas/batch-api.schema.json")
+
+    case File.read(schema_path) do
+      {:ok, body} ->
+        case Jason.decode(body) do
+          {:ok, schema} -> schema
+          _ -> %{"error" => "Invalid batch API schema on disk"}
+        end
+
+      {:error, _} ->
+        %{"error" => "Batch API schema not found"}
+    end
+  end
+
+  defp batch_openapi_document do
+    openapi_path = Application.app_dir(:avatar_backend, "priv/schemas/batch-api.openapi.json")
+
+    case File.read(openapi_path) do
+      {:ok, body} ->
+        case Jason.decode(body) do
+          {:ok, document} -> document
+          _ -> %{"error" => "Invalid batch OpenAPI document on disk"}
+        end
+
+      {:error, _} ->
+        %{"error" => "Batch OpenAPI document not found"}
+    end
   end
 
   defp preview_job_payload(spec) do
@@ -148,133 +284,54 @@ defmodule AvatarBackendWeb.BatchController do
       "model" => edit.model
     }
 
-    case Map.get(edit, :parent_style_id) do
+    payload =
+      case Map.get(edit, :parent_style_id) do
+        nil -> payload
+        parent_style_id -> Map.put(payload, "parentStyleId", parent_style_id)
+      end
+
+    case Map.get(edit, :tier) do
       nil -> payload
-      parent_style_id -> Map.put(payload, "parentStyleId", parent_style_id)
+      tier -> Map.put(payload, "tier", tier)
     end
+  end
+
+  defp batch_attrs(%{"referenceImage" => reference_image, "webhookUrl" => webhook_url})
+       when is_binary(reference_image) and is_binary(webhook_url) do
+    %{reference_image: reference_image, webhook_url: webhook_url}
   end
 
   defp batch_attrs(%{"referenceImage" => reference_image}) when is_binary(reference_image) do
     %{reference_image: reference_image}
   end
 
+  defp batch_attrs(%{"webhookUrl" => webhook_url}) when is_binary(webhook_url) do
+    %{webhook_url: webhook_url}
+  end
+
   defp batch_attrs(_params), do: %{}
 
+  defp batch_request_attrs(conn, params) do
+    batch_attrs(params) |> Map.put(:limits, user_limits(conn))
+  end
+
+  defp user_limits(conn) do
+    Batches.batch_limits_for_user(conn.assigns.firebase_uid, conn.assigns[:id_token])
+  end
+
+  defp warning_severity(%{"warningSeverity" => severity}) when is_binary(severity) do
+    case String.downcase(String.trim(severity)) do
+      "critical" -> :critical
+      "none" -> :none
+      _ -> :all
+    end
+  end
+
+  defp warning_severity(_params), do: :all
+
   defp error(conn, status, message) do
-    conn |> put_status(status) |> json(%{"error" => message})
+    conn |> put_status(status) |> json(%{"error" => message, "errorCode" => "request_error"})
   end
-
-  defp render_batch_error(conn, :empty_batch, _fallback),
-    do: error(conn, 400, "A batch must contain at least one job")
-
-  defp render_batch_error(conn, :too_many_jobs, _fallback),
-    do: error(conn, 400, "Batch exceeds the maximum of #{Batches.max_jobs_per_batch()} jobs")
-
-  defp render_batch_error(conn, :missing_prompt, _fallback),
-    do: error(conn, 400, "Every batch job must include a prompt")
-
-  defp render_batch_error(conn, :invalid_model, _fallback),
-    do: error(conn, 400, "Unsupported model")
-
-  defp render_batch_error(conn, :invalid_job, _fallback),
-    do: error(conn, 400, "Batch jobs must be objects with a prompt")
-
-  defp render_batch_error(conn, :invalid_style_edits, _fallback),
-    do: error(conn, 400, "Style edits must be objects with id and prompt")
-
-  defp render_batch_error(conn, :invalid_collection_tiers, _fallback),
-    do:
-      error(
-        conn,
-        400,
-        "Collection tiers must start at tier 1, use unique tier numbers, and reference valid parent tiers"
-      )
-
-  defp render_batch_error(conn, :invalid_generation_program, _fallback),
-    do: error(conn, 400, "Programmatic generation must be an object or list of objects")
-
-  defp render_batch_error(conn, :missing_prompt_template, _fallback),
-    do: error(conn, 400, "Programmatic generation must include a promptTemplate")
-
-  defp render_batch_error(conn, :invalid_prompt_parts, _fallback),
-    do:
-      error(conn, 400, "Programmatic generation promptParts must contain strings or text objects")
-
-  defp render_batch_error(conn, :invalid_variables, _fallback) do
-    error(
-      conn,
-      400,
-      "Programmatic generation variables must be strings, numbers, booleans, or non-empty lists of those values"
-    )
-  end
-
-  defp render_batch_error(conn, :invalid_variant_count, _fallback),
-    do: error(conn, 400, "Programmatic generation variants must be a positive integer")
-
-  defp render_batch_error(conn, :invalid_matrix_strategy, _fallback),
-    do: error(conn, 400, "Programmatic generation matrixStrategy must be cartesian or zip")
-
-  defp render_batch_error(conn, :invalid_zip_variables, _fallback),
-    do:
-      error(
-        conn,
-        400,
-        "Programmatic generation zip variables must have the same number of values"
-      )
-
-  defp render_batch_error(conn, :invalid_matrix_rows, _fallback),
-    do:
-      error(
-        conn,
-        400,
-        "Programmatic generation include/exclude rows must be objects with scalar values"
-      )
-
-  defp render_batch_error(conn, :too_many_matrix_rows, _fallback),
-    do: error(conn, 400, "Programmatic generation has too many include/exclude rows")
-
-  defp render_batch_error(conn, :invalid_procedural_request, _fallback),
-    do: error(conn, 400, "Procedural prompt generation request is invalid")
-
-  defp render_batch_error(conn, :invalid_procedural_prompt_response, _fallback),
-    do: error(conn, 502, "Procedural prompt planner returned an invalid response")
-
-  defp render_batch_error(conn, :procedural_prompt_count_mismatch, _fallback),
-    do: error(conn, 502, "Procedural prompt planner returned the wrong number of prompts")
-
-  defp render_batch_error(conn, :duplicate_procedural_prompts, _fallback),
-    do: error(conn, 502, "Procedural prompt planner returned duplicate prompts")
-
-  defp render_batch_error(conn, {:procedural_prompt_planner_failed, _reason}, _fallback),
-    do: error(conn, 502, "Procedural prompt planner failed")
-
-  defp render_batch_error(conn, :too_many_variables, _fallback),
-    do: error(conn, 400, "Programmatic generation has too many variables")
-
-  defp render_batch_error(conn, :too_many_variable_values, _fallback),
-    do: error(conn, 400, "Programmatic generation has too many values for a variable")
-
-  defp render_batch_error(conn, :unresolved_template_variables, _fallback) do
-    error(
-      conn,
-      400,
-      "Programmatic generation promptTemplate contains variables that were not provided"
-    )
-  end
-
-  defp render_batch_error(conn, :invalid_reference_image, _fallback),
-    do: error(conn, 400, "Reference image must be a string")
-
-  defp render_batch_error(conn, :payload_too_large, _fallback),
-    do: error(conn, 413, "Batch prompt is too large")
-
-  defp render_batch_error(conn, :reference_image_too_large, _fallback),
-    do: error(conn, 413, "Reference image is too large for queued processing")
-
-  defp render_batch_error(conn, {:reference_image_storage_failed, _reason}, _fallback),
-    do: error(conn, 502, "Reference image storage failed")
-
-  defp render_batch_error(conn, _reason, fallback), do: error(conn, 500, fallback)
 
   defp idempotency_key(conn) do
     conn

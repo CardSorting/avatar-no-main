@@ -762,21 +762,24 @@ defmodule AvatarBackend.BatchesTest do
     jobs = Batches.list_jobs(batch.id)
     tier1 = Enum.filter(jobs, &(&1.kind == :edit and &1.parent_job_id == base.id))
     assert length(tier1) == 2
-    assert Enum.sort(Enum.map(tier1, & &1.style_id)) == ["mono", "neon"]
+    assert Enum.sort(Enum.map(tier1, & &1.style_id)) == ["t1_mono", "t1_neon"]
 
     assert {:ok, _} =
              Batches.report(base.id, :completed, %{"imageUrl" => "https://img/base.png"})
 
     receive_enqueued(u, 2)
 
-    assert {:ok, neon_job} = Enum.find(tier1, &(&1.style_id == "neon")) |> then(&Batches.store_impl().get_job(&1.id))
+    assert {:ok, neon_job} =
+             Enum.find(tier1, &(&1.style_id == "t1_neon"))
+             |> then(&Batches.store_impl().get_job(&1.id))
+
     assert {:ok, _} = Batches.report(neon_job.id, :completed, %{"imageUrl" => "https://img/neon.png"})
 
     [tier2_job] = receive_enqueued(u, 1)
     assert tier2_job.parent_job_id == neon_job.id
-    assert tier2_job.style_id == "tier2_t2_neon_1_1"
+    assert tier2_job.style_id == "tier2_t2_t1_neon_1_1"
     assert String.contains?(tier2_job.prompt, "tier 2")
-    assert String.contains?(tier2_job.prompt, "parent neon")
+    assert String.contains?(tier2_job.prompt, "parent t1_neon")
     assert tier2_job.reference_image == "https://img/neon.png"
     assert tier2_job.collection_id == base.collection_id
   end
@@ -825,8 +828,119 @@ defmodule AvatarBackend.BatchesTest do
     [base] = receive_enqueued(u, 1)
     edits = Enum.filter(Batches.list_jobs(batch.id), &(&1.kind == :edit))
     assert length(edits) == 2
-    assert Enum.sort(Enum.map(edits, & &1.style_id)) == ["set_a", "set_b"]
+    assert Enum.sort(Enum.map(edits, & &1.style_id)) == ["t1_set_a", "t1_set_b"]
     assert Enum.all?(edits, &(&1.parent_job_id == base.id))
+  end
+
+  test "collection tiers reject empty tier definitions" do
+    u = uid()
+
+    assert {:error, :invalid_collection_tiers} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "A {{subject}} avatar",
+               "variables" => %{"subject" => ["founder"]},
+               "collectionTiers" => [%{"tier" => 1}]
+             })
+  end
+
+  test "collection tiers reject mixing with top-level style edits" do
+    u = uid()
+
+    assert {:error, :invalid_collection_tiers} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "A {{subject}} avatar",
+               "variables" => %{"subject" => ["founder"]},
+               "styleEdits" => [%{"id" => "flat", "prompt" => "Flat edit"}],
+               "collectionTiers" => [
+                 %{
+                   "tier" => 1,
+                   "styleEdits" => [%{"id" => "tiered", "prompt" => "Tier edit"}]
+                 }
+               ]
+             })
+  end
+
+  test "collection tiers reject batches that exceed the job cap" do
+    u = uid()
+
+    assert {:error, :too_many_jobs} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "{{subject}} avatar",
+               "variables" => %{"subject" => Enum.map(1..20, &Integer.to_string/1)},
+               "collectionTiers" => [
+                 %{
+                   "tier" => 1,
+                   "styleEditRecipes" => [
+                     %{
+                       "idTemplate" => "finish_{{finish}}",
+                       "promptTemplate" => "Apply {{finish}} to {{basePrompt}}",
+                       "variables" => %{"finish" => ["a", "b", "c"]}
+                     }
+                   ]
+                 },
+                 %{
+                   "tier" => 2,
+                   "parentTier" => 1,
+                   "styleEdits" => [
+                     %{"id" => "child_a", "prompt" => "Child A"},
+                     %{"id" => "child_b", "prompt" => "Child B"}
+                   ]
+                 }
+               ]
+             })
+  end
+
+  test "failed tier-1 edit only fails its tier-2 children" do
+    u = uid()
+
+    {:ok, batch} =
+      Batches.create_batch(u, [
+        %{
+          "prompt" => "base avatar",
+          "styleEdits" => [
+            %{"id" => "t1_neon", "prompt" => "Neon finish"},
+            %{"id" => "t1_mono", "prompt" => "Mono finish"},
+            %{"id" => "t2_neon_light", "prompt" => "Neon lighting", "parentStyleId" => "t1_neon"},
+            %{"id" => "t2_mono_light", "prompt" => "Mono lighting", "parentStyleId" => "t1_mono"}
+          ]
+        }
+      ])
+
+    [base] = receive_enqueued(u, 1)
+    assert {:ok, _} = Batches.report(base.id, :completed, %{"imageUrl" => "https://img/base.png"})
+
+    receive_enqueued(u, 2)
+
+    jobs = Batches.list_jobs(batch.id)
+    neon_job = Enum.find(jobs, &(&1.style_id == "t1_neon"))
+    mono_job = Enum.find(jobs, &(&1.style_id == "t1_mono"))
+    neon_child = Enum.find(jobs, &(&1.style_id == "t2_neon_light"))
+    mono_child = Enum.find(jobs, &(&1.style_id == "t2_mono_light"))
+
+    assert neon_child.parent_job_id == neon_job.id
+    assert mono_child.parent_job_id == mono_job.id
+
+    assert {:ok, _} =
+             Batches.report(neon_job.id, :failed, %{"error" => "tier-1 neon failed"})
+
+    jobs = Batches.list_jobs(batch.id)
+    neon_child = Enum.find(jobs, &(&1.style_id == "t2_neon_light"))
+    mono_child = Enum.find(jobs, &(&1.style_id == "t2_mono_light"))
+
+    assert neon_child.status == :failed
+    assert mono_child.status == :waiting
+
+    assert {:ok, _} =
+             Batches.report(mono_job.id, :completed, %{"imageUrl" => "https://img/mono.png"})
+
+    jobs = Batches.list_jobs(batch.id)
+    mono_child = Enum.find(jobs, &(&1.style_id == "t2_mono_light"))
+
+    assert mono_child.status in [:pending, :dispatched]
+
+    [mono_child_job] = receive_enqueued(u, 1)
+    assert mono_child_job.id == mono_child.id
+    assert mono_child_job.reference_image == "https://img/mono.png"
   end
 
   test "collection tier preview includes parentStyleId for chained edits" do
@@ -858,9 +972,310 @@ defmodule AvatarBackend.BatchesTest do
     assert length(sample.style_edits) == 2
 
     child =
-      Enum.find(sample.style_edits, fn edit -> edit.id == "child_style" end)
+      Enum.find(sample.style_edits, fn edit -> edit.id == "t2_child_style__t1_base_style" end)
 
-    assert child.parent_style_id == "base_style"
+    assert child.parent_style_id == "t1_base_style"
+    assert child.tier == 2
+
+    assert preview.collection_summary.total_edits == 2
+    assert preview.collection_summary.max_tier == 2
+    assert preview.collection_summary.tiers[1] == 1
+    assert preview.collection_summary.tiers[2] == 1
+  end
+
+  test "collection tier jobs expose styleTier metadata" do
+    u = uid()
+
+    {:ok, batch} =
+      Batches.create_programmatic_batch(u, %{
+        "promptTemplate" => "{{subject}} avatar",
+        "variables" => %{"subject" => ["founder"]},
+        "collectionTiers" => [
+          %{
+            "tier" => 1,
+            "styleEdits" => [%{"id" => "neon", "prompt" => "Neon finish"}]
+          },
+          %{
+            "tier" => 2,
+            "parentTier" => 1,
+            "styleEdits" => [%{"id" => "light", "prompt" => "Lighting shift"}]
+          }
+        ]
+      })
+
+    jobs = Batches.list_jobs(batch.id)
+    tier1 = Enum.find(jobs, &(&1.style_id == "t1_neon"))
+    tier2 = Enum.find(jobs, &(&1.style_id == "t2_light__t1_neon"))
+
+    assert tier1.style_tier == 1
+    assert tier2.style_tier == 2
+  end
+
+  test "collection tiers reject excessive depth" do
+    u = uid()
+
+    tiers =
+      for tier <- 1..9 do
+        %{
+          "tier" => tier,
+          "parentTier" => if(tier == 1, do: nil, else: tier - 1),
+          "styleEdits" => [%{"id" => "tier_#{tier}", "prompt" => "Edit #{tier}"}]
+        }
+      end
+
+    assert {:error, :invalid_collection_tiers} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "A {{subject}} avatar",
+               "variables" => %{"subject" => ["founder"]},
+               "collectionTiers" => tiers
+             })
+  end
+
+  test "style edit cycles are rejected" do
+    u = uid()
+
+    assert {:error, :invalid_style_edits} =
+             Batches.create_batch(u, [
+               %{
+                 "prompt" => "base avatar",
+                 "styleEdits" => [
+                   %{"id" => "a", "prompt" => "Edit A", "parentStyleId" => "b"},
+                   %{"id" => "b", "prompt" => "Edit B", "parentStyleId" => "a"}
+                 ]
+               }
+             ])
+  end
+
+  test "preview includes collectionSummary for tiered recipes" do
+    recipe = %{
+      "promptTemplate" => "{{subject}} avatar",
+      "variables" => %{"subject" => ["founder"]},
+      "collectionTiers" => [
+        %{
+          "tier" => 1,
+          "styleEdits" => [
+            %{"id" => "a", "prompt" => "Edit A"},
+            %{"id" => "b", "prompt" => "Edit B"}
+          ]
+        }
+      ]
+    }
+
+    assert {:ok, preview} = Batches.preview_programmatic_batch(recipe, %{}, 5)
+    assert preview.collection_summary.total_edits == 2
+    assert preview.collection_summary.tiers[1] == 2
+    assert preview.collection_summary.edits_per_avatar == 2
+    assert preview.collection_summary.jobs_per_avatar == 3
+  end
+
+  test "collection tiers reject non-contiguous tier numbers" do
+    u = uid()
+
+    assert {:error, :invalid_collection_tiers} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "{{subject}} avatar",
+               "variables" => %{"subject" => ["founder"]},
+               "collectionTiers" => [
+                 %{
+                   "tier" => 1,
+                   "styleEdits" => [%{"id" => "a", "prompt" => "Edit A"}]
+                 },
+                 %{
+                   "tier" => 3,
+                   "parentTier" => 1,
+                   "styleEdits" => [%{"id" => "b", "prompt" => "Edit B"}]
+                 }
+               ]
+             })
+  end
+
+  test "collection tiers reject per-tier edit volume over the cap" do
+    u = uid()
+
+    edits =
+      for index <- 1..51 do
+        %{"id" => "edit_#{index}", "prompt" => "Edit #{index}"}
+      end
+
+    assert {:error, :invalid_collection_tiers} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "{{subject}} avatar",
+               "variables" => %{"subject" => ["founder"]},
+               "collectionTiers" => [%{"tier" => 1, "styleEdits" => edits}]
+             })
+  end
+
+  test "style edits reject self-parent references" do
+    u = uid()
+
+    assert {:error, :invalid_style_edits} =
+             Batches.create_batch(u, [
+               %{
+                 "prompt" => "base avatar",
+                 "styleEdits" => [
+                   %{"id" => "solo", "prompt" => "Edit solo", "parentStyleId" => "solo"}
+                 ]
+               }
+             ])
+  end
+
+  test "tier-2 static edits include identity preservation anchor" do
+    u = uid()
+
+    {:ok, batch} =
+      Batches.create_programmatic_batch(u, %{
+        "promptTemplate" => "{{subject}} avatar",
+        "variables" => %{"subject" => ["founder"]},
+        "collectionTiers" => [
+          %{
+            "tier" => 1,
+            "styleEdits" => [%{"id" => "neon", "prompt" => "Neon finish"}]
+          },
+          %{
+            "tier" => 2,
+            "parentTier" => 1,
+            "styleEdits" => [%{"id" => "light", "prompt" => "Shift lighting mood"}]
+          }
+        ]
+      })
+
+    tier2 = batch.id |> Batches.list_jobs() |> Enum.find(&(&1.style_id == "t2_light__t1_neon"))
+    assert String.contains?(tier2.prompt, "Preserve identity")
+  end
+
+  test "preview and create agree on total job count for tiered recipes" do
+    u = uid()
+
+    recipe = %{
+      "promptTemplate" => "{{subject}} avatar",
+      "variables" => %{"subject" => ["founder", "designer"]},
+      "collectionTiers" => [
+        %{
+          "tier" => 1,
+          "styleEdits" => [
+            %{"id" => "a", "prompt" => "Edit A"},
+            %{"id" => "b", "prompt" => "Edit B"}
+          ]
+        },
+        %{
+          "tier" => 2,
+          "parentTier" => 1,
+          "styleEdits" => [%{"id" => "child", "prompt" => "Child edit"}]
+        }
+      ]
+    }
+
+    assert {:ok, preview} = Batches.preview_programmatic_batch(recipe, %{}, 5)
+    assert {:ok, batch} = Batches.create_programmatic_batch(u, recipe)
+    assert preview.total_jobs == batch.total_jobs
+    assert preview.collection_summary.jobs_per_avatar == 5
+    assert preview.collection_summary.budget.total_jobs == preview.total_jobs
+  end
+
+  test "batch_collection_metrics summarizes tiered edit progress" do
+    u = uid()
+
+    {:ok, batch} =
+      Batches.create_programmatic_batch(u, %{
+        "promptTemplate" => "{{subject}} avatar",
+        "variables" => %{"subject" => ["founder"]},
+        "collectionTiers" => [
+          %{"tier" => 1, "styleEdits" => [%{"id" => "neon", "prompt" => "Neon finish"}]},
+          %{
+            "tier" => 2,
+            "parentTier" => 1,
+            "styleEdits" => [%{"id" => "light", "prompt" => "Lighting shift"}]
+          }
+        ]
+      })
+
+    metrics = Batches.batch_collection_metrics(batch.id)
+
+    assert metrics.total_edits == 2
+    assert metrics.max_tier == 2
+    assert metrics.waiting_edits == 2
+    assert metrics.tiers[1] == 1
+    assert metrics.tiers[2] == 1
+    assert metrics.tier_progress[1].total == 1
+    assert metrics.tier_progress[2].waiting == 1
+  end
+
+  test "batch_progress_payload includes live collection metrics" do
+    u = uid()
+
+    {:ok, batch} =
+      Batches.create_programmatic_batch(u, %{
+        "promptTemplate" => "{{subject}} avatar",
+        "variables" => %{"subject" => ["founder"]},
+        "collectionTiers" => [
+          %{"tier" => 1, "styleEdits" => [%{"id" => "neon", "prompt" => "Neon finish"}]}
+        ]
+      })
+
+    payload = Batches.batch_progress_payload(batch)
+    assert payload["collectionMetrics"]["totalEdits"] == 1
+    assert payload["collectionMetrics"]["tierProgress"]["1"]["waiting"] == 1
+  end
+
+  test "batch_limits exposes configured orchestration caps" do
+    limits = Batches.batch_limits()
+
+    assert limits.max_jobs_per_batch == Batches.max_jobs_per_batch()
+    assert limits.max_collection_tiers == Batches.max_collection_tiers()
+    assert limits.max_edits_per_tier == Batches.max_edits_per_tier()
+    assert is_integer(limits.max_prompt_chars)
+  end
+
+  test "preview collection summary includes near-cap tier edit warnings" do
+    edits = for index <- 1..45, do: %{"id" => "edit_#{index}", "prompt" => "Edit #{index}"}
+
+    recipe = %{
+      "promptTemplate" => "{{subject}} avatar",
+      "variables" => %{"subject" => ["founder"]},
+      "collectionTiers" => [%{"tier" => 1, "styleEdits" => edits}]
+    }
+
+    assert {:ok, preview} = Batches.preview_programmatic_batch(recipe, %{}, 1)
+
+    assert Enum.any?(preview.collection_summary.warnings, fn warning ->
+      warning.code == :tier_edits_near_cap and warning.severity == "warning"
+    end)
+
+    assert preview.collection_summary.budget.jobs_remaining ==
+             Batches.max_jobs_per_batch() - preview.total_jobs
+  end
+
+  test "collection tier limits honor runtime configuration" do
+    u = uid()
+    original_config = Application.get_env(:avatar_backend, AvatarBackend.Batches)
+
+    on_exit(fn ->
+      Application.put_env(:avatar_backend, AvatarBackend.Batches, original_config)
+    end)
+
+    Application.put_env(:avatar_backend, AvatarBackend.Batches,
+      Keyword.merge(original_config || [], max_collection_tiers: 2, max_edits_per_tier: 3)
+    )
+
+    assert {:error, :invalid_collection_tiers} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "{{subject}} avatar",
+               "variables" => %{"subject" => ["founder"]},
+               "collectionTiers" => [
+                 %{"tier" => 1, "styleEdits" => [%{"id" => "a", "prompt" => "A"}]},
+                 %{"tier" => 2, "parentTier" => 1, "styleEdits" => [%{"id" => "b", "prompt" => "B"}]},
+                 %{"tier" => 3, "parentTier" => 2, "styleEdits" => [%{"id" => "c", "prompt" => "C"}]}
+               ]
+             })
+
+    too_many = for index <- 1..4, do: %{"id" => "edit_#{index}", "prompt" => "Edit #{index}"}
+
+    assert {:error, :invalid_collection_tiers} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "{{subject}} avatar",
+               "variables" => %{"subject" => ["founder"]},
+               "collectionTiers" => [%{"tier" => 1, "styleEdits" => too_many}]
+             })
   end
 
   test "failed base avatars fail waiting style edits" do
@@ -1162,9 +1577,10 @@ defmodule AvatarBackend.BatchesTest do
 
     [second_job] = receive_enqueued(second_user, 1)
 
-    assert {:ok, completed} =
+    assert {:ok, _} =
              Batches.report(second_job.id, :completed, %{"imageUrl" => "https://img/2.png"})
 
+    assert {:ok, completed} = Batches.store_impl().get_job(second_job.id)
     assert completed.status == :completed
   end
 
@@ -1185,9 +1601,9 @@ defmodule AvatarBackend.BatchesTest do
 
     assert {:ok, _} = Batches.report(second.id, :completed, %{"imageUrl" => "https://img/2.png"})
 
-    assert {:ok, completed} =
-             Batches.report(third.id, :completed, %{"imageUrl" => "https://img/3.png"})
+    assert {:ok, _} = Batches.report(third.id, :completed, %{"imageUrl" => "https://img/3.png"})
 
+    assert {:ok, completed} = Batches.store_impl().get_job(third.id)
     assert completed.status == :completed
 
     assert {:ok, stored} = Batches.get_batch(batch.id)
