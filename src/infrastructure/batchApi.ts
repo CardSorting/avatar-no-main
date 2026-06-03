@@ -330,6 +330,7 @@ export interface BatchState {
     collectionId?: string | null;
     styleId?: string | null;
     styleTier?: number | null;
+    gachaTier?: 'ur' | 'ssr' | 'sr' | 'r' | null;
   }>;
 }
 

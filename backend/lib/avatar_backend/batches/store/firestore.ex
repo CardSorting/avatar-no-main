@@ -221,6 +221,7 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       collection_id: j.collection_id,
       style_id: j.style_id,
       style_tier: j.style_tier,
+      gacha_tier: j.gacha_tier,
       attempts: j.attempts,
       created_at: j.created_at,
       updated_at: j.updated_at
@@ -273,6 +274,7 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       collection_id: str(fields, "collection_id"),
       style_id: str(fields, "style_id"),
       style_tier: optional_int(fields, "style_tier"),
+      gacha_tier: str(fields, "gacha_tier"),
       attempts: int(fields, "attempts"),
       created_at: ts(fields, "created_at"),
       updated_at: ts(fields, "updated_at")

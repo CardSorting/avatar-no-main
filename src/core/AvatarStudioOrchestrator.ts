@@ -811,6 +811,7 @@ export class AvatarStudioOrchestrator {
     prompt?: string;
     parentJobId?: string | null;
     collectionId?: string | null;
+    gachaTier?: 'ur' | 'ssr' | 'sr' | 'r' | null;
   }): void {
     if (!job.jobId || !job.imageUrl) return;
     if (this._state.avatars.some((avatar) => avatar.id === job.jobId)) {
@@ -825,11 +826,20 @@ export class AvatarStudioOrchestrator {
     if (lineage.parentId && lineage.collectionId) {
       this.ensureParentCollectionId(lineage.parentId, lineage.collectionId);
     }
+    const gachaTier =
+      job.gachaTier === 'ur' ||
+      job.gachaTier === 'ssr' ||
+      job.gachaTier === 'sr' ||
+      job.gachaTier === 'r'
+        ? job.gachaTier
+        : undefined;
+
     const newAvatar = createAvatar({
       id: job.jobId,
       imageData: job.imageUrl,
       prompt: this.compactPrompt(job.prompt) || 'Queued avatar result',
       ...lineage,
+      ...(gachaTier ? { gachaTier } : {}),
     });
 
     let avatars = [newAvatar, ...this._state.avatars];

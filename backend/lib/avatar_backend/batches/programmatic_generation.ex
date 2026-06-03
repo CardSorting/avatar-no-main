@@ -29,6 +29,8 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   @default_max_edits_per_tier 50
   @placeholder ~r/\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/
 
+  alias AvatarBackend.Batches.GachaRarity
+
   @type recipe :: map()
   @type job_spec :: %{
           required(:prompt) => String.t(),
@@ -352,14 +354,12 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
         context = procedural_context(prompt, index, recipe)
 
         with :ok <- validate_incremental_collection_budget(built_jobs, recipe, opts),
-             {:ok, style_edits} <- expand_style_edits(recipe, context, opts) do
-          job = %{
-            prompt: prompt,
-            model: model,
-            reference_image: reference_image,
-            style_edits: style_edits
-          }
-
+             {:ok, style_edits} <- expand_style_edits(recipe, context, opts),
+             {:ok, job} <-
+               attach_recipe_rarity(
+                 %{prompt: prompt, model: model, reference_image: reference_image, style_edits: style_edits},
+                 recipe
+               ) do
           {:cont, {:ok, [job | acc], built_jobs + 1 + length(style_edits)}}
         else
           {:error, reason} ->
@@ -984,14 +984,13 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
           |> Map.put("prompt", prompt)
           |> enrich_collection_context(recipe)
 
-        with {:ok, style_edits} <- expand_style_edits(recipe, context, opts) do
-          {:ok,
-           %{
-             prompt: prompt,
-             model: model,
-             reference_image: reference_image,
-             style_edits: style_edits
-           }}
+        with {:ok, style_edits} <- expand_style_edits(recipe, context, opts),
+             {:ok, job} <-
+               attach_recipe_rarity(
+                 %{prompt: prompt, model: model, reference_image: reference_image, style_edits: style_edits},
+                 recipe
+               ) do
+          {:ok, job}
         end
     end
   end
@@ -1214,7 +1213,19 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
       |> Map.put(:id, disambiguate_style_edit_id(maybe_prefix_tier_style_id(edit.id, tier), parent_style_id, tier))
       |> Map.put(:parent_style_id, parent_style_id)
       |> put_optional_field(:tier, tier)
+      |> put_optional_field(:gacha_tier, Map.get(edit, :gacha_tier))
     end)
+  end
+
+  defp attach_recipe_rarity(job, recipe) do
+    with {:ok, features} <- GachaRarity.normalize_features(GachaRarity.rarity_features_from(recipe)),
+         {:ok, gacha_tier} <-
+           GachaRarity.normalize_tier(Map.get(recipe, "gachaTier") || Map.get(recipe, :gacha_tier)) do
+      {:ok,
+       job
+       |> put_optional_field(:rarity_features, features)
+       |> put_optional_field(:gacha_tier, gacha_tier)}
+    end
   end
 
   defp disambiguate_style_edit_id(id, parent_style_id, tier)
@@ -1736,13 +1747,17 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     with {:ok, id} <- render_style_edit_id(id, values),
          {:ok, template} <- normalize_template(edit, opts),
          :ok <- validate_template_variables(template, [], [], values),
-         {:ok, prompt} <- render_style_edit_prompt(template, values, opts) do
-      {:ok,
-       %{
-         id: id,
-         prompt: anchor_style_edit_prompt(prompt, values),
-         model: model
-       }}
+         {:ok, prompt} <- render_style_edit_prompt(template, values, opts),
+         {:ok, built} <-
+           GachaRarity.put_edit_tier(
+             %{
+               id: id,
+               prompt: anchor_style_edit_prompt(prompt, values),
+               model: model
+             },
+             edit
+           ) do
+      {:ok, built}
     else
       {:error, :missing_prompt_template} -> {:error, :invalid_style_edits}
       {:error, reason} -> {:error, reason}
@@ -1849,17 +1864,17 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
         |> Map.put("styleIndex", Integer.to_string(index))
 
       with {:ok, id} <- render_style_edit_id(id_template, values),
-           {:ok, prompt} <- render_style_edit_prompt(template, values, opts) do
-        {:cont,
-         {:ok,
-          [
-            %{
-              id: id,
-              prompt: anchor_style_edit_prompt(prompt, values),
-              model: model
-            }
-            | acc
-          ]}}
+           {:ok, prompt} <- render_style_edit_prompt(template, values, opts),
+           {:ok, built} <-
+             GachaRarity.put_edit_tier(
+               %{
+                 id: id,
+                 prompt: anchor_style_edit_prompt(prompt, values),
+                 model: model
+               },
+               recipe
+             ) do
+        {:cont, {:ok, [built | acc]}}
       else
         {:error, reason} -> {:halt, {:error, reason}}
       end

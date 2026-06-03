@@ -17,6 +17,7 @@ export interface BatchImage {
   prompt?: string;
   styleId?: string | null;
   styleTier?: number | null;
+  gachaTier?: 'ur' | 'ssr' | 'sr' | 'r' | null;
   parentJobId?: string | null;
   collectionId?: string | null;
 }
@@ -56,6 +57,7 @@ type BatchJobEvent = {
   imageUrl?: string | null;
   styleId?: string | null;
   styleTier?: number | null;
+  gachaTier?: 'ur' | 'ssr' | 'sr' | 'r' | null;
   parentJobId?: string | null;
   collectionId?: string | null;
   kind?: 'base' | 'edit';
@@ -99,6 +101,7 @@ function mergeJobIntoBatch(batch: BatchState | null, job: BatchJobEvent): BatchS
     imageUrl: job.imageUrl ?? jobs[index]?.imageUrl ?? null,
     styleId: job.styleId ?? jobs[index]?.styleId ?? null,
     styleTier: job.styleTier ?? jobs[index]?.styleTier ?? null,
+    gachaTier: job.gachaTier ?? jobs[index]?.gachaTier ?? null,
     parentJobId: job.parentJobId ?? jobs[index]?.parentJobId ?? null,
     collectionId: job.collectionId ?? jobs[index]?.collectionId ?? null,
     kind: job.kind ?? jobs[index]?.kind,
@@ -164,6 +167,7 @@ export function useBatchProgress(
             prompt: job.prompt,
             styleId: job.styleId ?? null,
             styleTier: job.styleTier ?? null,
+            gachaTier: job.gachaTier ?? null,
             parentJobId,
             collectionId: job.collectionId ?? null,
           },

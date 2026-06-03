@@ -336,7 +336,27 @@ Call `GET /api/batches/limits` (or `fetchBatchLimits()` / `syncBatchLimitsFromSe
 
 Batch API errors return structured payloads: `error`, `errorCode`, and optional `details` (including effective limits for collection validation failures). The TypeScript client throws `BatchApiError` with the same fields.
 
-Realtime batch channels forward full job payloads on `avatar_started`, `avatar_queued`, `avatar_completed`, and `avatar_failed`, including `styleTier`, `styleId`, `parentJobId`, and `collectionId`. `GET /api/batches/:id` adds live `collectionMetrics` (per-tier edit counts and completion state) for tiered collections.
+Realtime batch channels forward full job payloads on `avatar_started`, `avatar_queued`, `avatar_completed`, and `avatar_failed`, including `styleTier`, `gachaTier`, `styleId`, `parentJobId`, and `collectionId`. `GET /api/batches/:id` adds live `collectionMetrics` (per-tier edit counts and completion state) for tiered collections.
+
+Collection batches can assign gacha rarity at creation time via `rarityFeatures` on each job (or programmatic recipe) and/or `gachaTier` on individual style edits:
+
+```json
+{
+  "prompt": "Studio portrait base",
+  "rarityFeatures": {
+    "baseTier": "ur",
+    "variantTiers": ["ssr", "sr", "r"],
+    "defaultVariantTier": "r",
+    "byStyleId": { "neon_rim": "ssr" }
+  },
+  "styleEdits": [
+    { "id": "neon_rim", "prompt": "Neon rim lighting" },
+    { "id": "clay_texture", "prompt": "Clay material", "gachaTier": "sr" }
+  ]
+}
+```
+
+When omitted, the backend infers variant tiers from set size (same rules as the public collection UI). Base jobs default to `ur`.
 
 Paid plans (`creator`, `studio`) define elevated batch caps in `Billing` and persist `batchLimits` to Firestore on Stripe fulfillment.
 

@@ -1011,6 +1011,73 @@ defmodule AvatarBackend.BatchesTest do
     assert tier2.style_tier == 2
   end
 
+  test "collection jobs assign gacha tiers from rarityFeatures and style edits" do
+    u = uid()
+
+    {:ok, batch} =
+      Batches.create_batch(u, [
+        %{
+          "prompt" => "base avatar",
+          "rarityFeatures" => %{
+            "baseTier" => "ur",
+            "variantTiers" => ["ssr", "r"],
+            "byStyleId" => %{"clay_texture" => "sr"}
+          },
+          "styleEdits" => [
+            %{"id" => "neon_rim", "prompt" => "Neon finish"},
+            %{"id" => "clay_texture", "prompt" => "Clay finish", "gachaTier" => "sr"}
+          ]
+        }
+      ])
+
+    jobs = Batches.list_jobs(batch.id)
+    base = Enum.find(jobs, &(&1.kind == :base))
+    neon = Enum.find(jobs, &(&1.style_id == "neon_rim"))
+    clay = Enum.find(jobs, &(&1.style_id == "clay_texture"))
+
+    assert base.gacha_tier == "ur"
+    assert neon.gacha_tier == "ssr"
+    assert clay.gacha_tier == "sr"
+  end
+
+  test "programmatic recipes can declare rarityFeatures on variants" do
+    u = uid()
+
+    {:ok, batch} =
+      Batches.create_programmatic_batch(u, %{
+        "promptTemplate" => "{{subject}} avatar",
+        "variables" => %{"subject" => ["founder"]},
+        "rarityFeatures" => %{
+          "variantTiers" => ["ssr", "r"]
+        },
+        "styleEdits" => [
+          %{"id" => "glow", "prompt" => "soft glow"},
+          %{"id" => "matte", "prompt" => "matte finish"}
+        ]
+      })
+
+    edits = Batches.list_jobs(batch.id) |> Enum.filter(&(&1.kind == :edit))
+    glow = Enum.find(edits, &(&1.style_id == "glow"))
+    matte = Enum.find(edits, &(&1.style_id == "matte"))
+
+    assert glow.gacha_tier == "ssr"
+    assert matte.gacha_tier == "r"
+  end
+
+  test "invalid gacha tiers are rejected" do
+    u = uid()
+
+    assert {:error, :invalid_rarity_features} =
+             Batches.create_batch(u, [
+               %{
+                 "prompt" => "base avatar",
+                 "styleEdits" => [
+                   %{"id" => "bad", "prompt" => "Edit", "gachaTier" => "mythic"}
+                 ]
+               }
+             ])
+  end
+
   test "collection tiers reject excessive depth" do
     u = uid()
 

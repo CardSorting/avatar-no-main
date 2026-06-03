@@ -47,6 +47,7 @@ export interface UseAvatarStudioResult {
       prompt?: string;
       parentJobId?: string | null;
       collectionId?: string | null;
+      gachaTier?: 'ur' | 'ssr' | 'sr' | 'r' | null;
     }) => void;
     finishActiveBatch: (batch?: BatchState) => { variantParentId: string | null };
     mergeRemoteAvatars: (avatars: Avatar[]) => void;

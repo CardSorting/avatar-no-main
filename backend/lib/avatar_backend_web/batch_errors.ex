@@ -37,6 +37,9 @@ defmodule AvatarBackendWeb.BatchErrors do
       :invalid_style_edits ->
         {400, :invalid_style_edits, style_edits_message(), style_edits_details()}
 
+      :invalid_rarity_features ->
+        {400, :invalid_rarity_features, rarity_features_message(), rarity_features_details()}
+
       :invalid_collection_tiers ->
         {400, :invalid_collection_tiers, collection_tiers_message(), collection_tiers_details(limits)}
 
@@ -176,6 +179,21 @@ defmodule AvatarBackendWeb.BatchErrors do
         "ids must be unique within each avatar collection",
         "parentStyleId cannot reference itself",
         "parentStyleId references must not form cycles"
+      ]
+    }
+  end
+
+  defp rarity_features_message do
+    "Rarity features must use gacha tiers ur, ssr, sr, or r on jobs and style edits"
+  end
+
+  defp rarity_features_details do
+    %{
+      validTiers: AvatarBackend.Batches.GachaRarity.tiers(),
+      rules: [
+        "base jobs default to ur when omitted",
+        "variant tiers can be listed in rarityFeatures.variantTiers",
+        "per-edit overrides use gachaTier or rarityFeatures.byStyleId"
       ]
     }
   end

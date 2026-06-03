@@ -123,7 +123,11 @@
         "parentJobId": { "type": ["string", "null"] },
         "collectionId": { "type": ["string", "null"] },
         "styleId": { "type": ["string", "null"] },
-        "styleTier": { "type": ["integer", "null"], "minimum": 1 }
+        "styleTier": { "type": ["integer", "null"], "minimum": 1 },
+        "gachaTier": {
+          "type": ["string", "null"],
+          "enum": ["ur", "ssr", "sr", "r", null]
+        }
       }
     },
     "BatchState": {

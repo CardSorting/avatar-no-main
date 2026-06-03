@@ -72,6 +72,7 @@ export function resolveMemberGachaTier(
   variantCount: number,
   allMembers: PublicCollectionMember[]
 ): GachaTier {
+  if (member.gachaTier) return member.gachaTier;
   if (member.role === 'base') return 'ur';
   const variantOrdinal =
     allMembers.filter((m) => m.role === 'variant').findIndex((m) => m.id === member.id) + 1;

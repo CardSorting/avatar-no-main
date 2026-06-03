@@ -180,6 +180,7 @@ export function toStoredAvatar(avatar: Avatar): Avatar {
     createdAt: avatar.createdAt,
     ...(parentId ? { parentId } : {}),
     ...(avatar.collectionId ? { collectionId: avatar.collectionId } : {}),
+    ...(avatar.gachaTier ? { gachaTier: avatar.gachaTier } : {}),
   };
 }
 

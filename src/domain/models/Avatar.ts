@@ -10,6 +10,8 @@ export interface Avatar {
   createdAt: number;
   parentId?: string;
   collectionId?: string;
+  /** Gacha band assigned at batch creation (ur | ssr | sr | r). */
+  gachaTier?: 'ur' | 'ssr' | 'sr' | 'r';
 }
 
 export function createAvatar(params: {
@@ -18,6 +20,7 @@ export function createAvatar(params: {
   prompt: string;
   parentId?: string;
   collectionId?: string;
+  gachaTier?: 'ur' | 'ssr' | 'sr' | 'r';
 }): Avatar {
   return {
     id: params.id,
@@ -26,6 +29,7 @@ export function createAvatar(params: {
     createdAt: Date.now(),
     ...(params.parentId ? { parentId: params.parentId } : {}),
     ...(params.collectionId ? { collectionId: params.collectionId } : {}),
+    ...(params.gachaTier ? { gachaTier: params.gachaTier } : {}),
   };
 }
 

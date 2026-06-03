@@ -33,6 +33,7 @@ export type PublicCollectionMember = {
   createdAt: number;
   role: PublicCollectionMemberRole;
   parentId?: string;
+  gachaTier?: 'ur' | 'ssr' | 'sr' | 'r';
 };
 
 export type PublicCollection = {
@@ -166,6 +167,7 @@ export function buildPublicCollectionFromAvatars(
     createdAt: avatar.createdAt,
     role: avatar.id === root.id ? 'base' : 'variant',
     ...(avatar.parentId ? { parentId: avatar.parentId } : {}),
+    ...(avatar.gachaTier ? { gachaTier: avatar.gachaTier } : {}),
   }));
 
   const variantCount = Math.max(0, members.length - 1);

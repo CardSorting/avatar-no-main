@@ -290,9 +290,15 @@ defmodule AvatarBackendWeb.BatchController do
         parent_style_id -> Map.put(payload, "parentStyleId", parent_style_id)
       end
 
-    case Map.get(edit, :tier) do
+    payload =
+      case Map.get(edit, :tier) do
+        nil -> payload
+        tier -> Map.put(payload, "tier", tier)
+      end
+
+    case Map.get(edit, :gacha_tier) do
       nil -> payload
-      tier -> Map.put(payload, "tier", tier)
+      gacha_tier -> Map.put(payload, "gachaTier", gacha_tier)
     end
   end
 

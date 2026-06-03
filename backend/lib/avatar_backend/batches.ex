@@ -6,7 +6,15 @@ defmodule AvatarBackend.Batches do
   """
   require Logger
 
-  alias AvatarBackend.Batches.{AvatarJob, Batch, Limits, Orchestrator, ProgrammaticGeneration, Webhook}
+  alias AvatarBackend.Batches.{
+    AvatarJob,
+    Batch,
+    GachaRarity,
+    Limits,
+    Orchestrator,
+    ProgrammaticGeneration,
+    Webhook
+  }
   alias AvatarBackend.{CloudTasks, Events, ImageStorage, RequestLimits}
 
   @registry AvatarBackend.Batches.Registry
@@ -449,12 +457,24 @@ defmodule AvatarBackend.Batches do
       Map.get(spec, "styleEdits") || Map.get(spec, :style_edits) || Map.get(spec, "edits") ||
         Map.get(spec, :edits)
 
+    rarity_features = GachaRarity.rarity_features_from(spec)
+    gacha_tier = Map.get(spec, "gachaTier") || Map.get(spec, :gacha_tier)
+
     with {:ok, prompt} <- normalize_prompt(prompt),
          :ok <- validate_model(model),
          {:ok, reference_image} <- normalize_job_reference(reference_image),
+         {:ok, gacha_tier} <- GachaRarity.normalize_tier(gacha_tier),
+         {:ok, rarity_features} <- GachaRarity.normalize_features(rarity_features),
          {:ok, style_edits} <- normalize_style_edits(style_edits) do
       {:ok,
-       %{prompt: prompt, model: model, reference_image: reference_image, style_edits: style_edits}}
+       %{
+         prompt: prompt,
+         model: model,
+         reference_image: reference_image,
+         style_edits: style_edits,
+         gacha_tier: gacha_tier,
+         rarity_features: rarity_features
+       }}
     end
   end
 
@@ -567,14 +587,16 @@ defmodule AvatarBackend.Batches do
     with {:ok, id} <- normalize_style_id(id),
          {:ok, prompt} <- normalize_prompt(prompt),
          :ok <- validate_model(model),
-         {:ok, parent_style_id} <- normalize_optional_style_id(parent_style_id) do
+         {:ok, parent_style_id} <- normalize_optional_style_id(parent_style_id),
+         {:ok, gacha_tier} <- GachaRarity.tier_from_map(edit) do
       {:ok,
        %{
          id: id,
          prompt: prompt,
          model: model,
          parent_style_id: parent_style_id,
-         tier: tier
+         tier: tier,
+         gacha_tier: gacha_tier
        }}
     end
   end
@@ -639,6 +661,7 @@ defmodule AvatarBackend.Batches do
              spec.model
            ) do
         {:ok, edit_jobs} ->
+          {base_job, edit_jobs} = GachaRarity.assign_collection_jobs(base_job, edit_jobs, spec)
           {:cont, {:ok, acc ++ [base_job | edit_jobs]}}
 
         {:error, reason} ->
@@ -675,6 +698,7 @@ defmodule AvatarBackend.Batches do
             collection_id: collection_id,
             style_id: edit.id,
             style_tier: edit.tier,
+            gacha_tier: edit.gacha_tier,
             created_at: now,
             updated_at: now
           }

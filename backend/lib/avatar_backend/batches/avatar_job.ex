@@ -20,6 +20,7 @@ defmodule AvatarBackend.Batches.AvatarJob do
           collection_id: String.t() | nil,
           style_id: String.t() | nil,
           style_tier: pos_integer() | nil,
+          gacha_tier: String.t() | nil,
           attempts: non_neg_integer(),
           created_at: DateTime.t(),
           updated_at: DateTime.t()
@@ -41,6 +42,7 @@ defmodule AvatarBackend.Batches.AvatarJob do
             collection_id: nil,
             style_id: nil,
             style_tier: nil,
+            gacha_tier: nil,
             attempts: 0,
             created_at: nil,
             updated_at: nil
@@ -69,6 +71,7 @@ defmodule AvatarBackend.Batches.AvatarJob do
       "collectionId" => job.collection_id,
       "styleId" => job.style_id,
       "styleTier" => job.style_tier,
+      "gachaTier" => job.gacha_tier,
       "attempts" => job.attempts
     }
   end
