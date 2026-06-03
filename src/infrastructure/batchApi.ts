@@ -37,6 +37,13 @@ export interface AvatarJobSpec {
   prompt: string;
   model?: string;
   referenceImage?: string;
+  styleEdits?: AvatarStyleEditSpec[];
+}
+
+export interface AvatarStyleEditSpec {
+  id: string;
+  prompt: string;
+  model?: string;
 }
 
 export type ProgrammaticVariableValue = string | number | boolean;
@@ -59,6 +66,8 @@ export interface ProceduralPromptPlan {
   flow?: string;
   mood?: string;
   constraints?: string | string[];
+  styleEdits?: AvatarStyleEditSpec[];
+  edits?: AvatarStyleEditSpec[];
 }
 export interface ProgrammaticMatrix {
   [key: string]:
@@ -88,6 +97,8 @@ export interface ProgrammaticBatchRecipe {
   matrix?: ProgrammaticMatrix;
   include?: ProgrammaticMatrixRow[];
   exclude?: ProgrammaticMatrixRow[];
+  styleEdits?: AvatarStyleEditSpec[];
+  edits?: AvatarStyleEditSpec[];
   procedural?: boolean | ProceduralPromptPlan;
   generatePrompts?: boolean;
   promptGenerator?: ProceduralPromptPlan;
@@ -115,6 +126,7 @@ export interface ProgrammaticBatchPreview {
     prompt: string;
     model?: string;
     referenceImage: null;
+    styleEdits?: AvatarStyleEditSpec[];
   }>;
 }
 
@@ -130,9 +142,13 @@ export interface BatchState {
   jobs?: Array<{
     id: string;
     status: string;
+    kind?: 'base' | 'edit';
     prompt: string;
     imageUrl: string | null;
     error: string | null;
+    parentJobId?: string | null;
+    collectionId?: string | null;
+    styleId?: string | null;
   }>;
 }
 
@@ -159,7 +175,7 @@ function assertBatchWithinMemoryBudget(jobs: AvatarJobSpec[], options: { referen
     throw new Error('A batch must contain at least one job.');
   }
 
-  if (jobs.length > MAX_BATCH_JOBS) {
+  if (expandedExplicitJobCount(jobs) > MAX_BATCH_JOBS) {
     throw new Error(`Batch exceeds the maximum of ${MAX_BATCH_JOBS} jobs.`);
   }
 
@@ -173,6 +189,7 @@ function assertBatchWithinMemoryBudget(jobs: AvatarJobSpec[], options: { referen
     if (job.referenceImage && job.referenceImage.length > MAX_BATCH_REFERENCE_IMAGE_CHARS) {
       throw new Error('Reference image is too large for queued processing.');
     }
+    assertStyleEditsWithinBudget(job.styleEdits);
   }
 
   if (options.referenceImage && options.referenceImage.length > MAX_BATCH_REFERENCE_IMAGE_CHARS) {
@@ -180,9 +197,31 @@ function assertBatchWithinMemoryBudget(jobs: AvatarJobSpec[], options: { referen
   }
 }
 
+function expandedExplicitJobCount(jobs: AvatarJobSpec[]): number {
+  return jobs.reduce((total, job) => total + 1 + (job.styleEdits?.length ?? 0), 0);
+}
+
+function assertStyleEditsWithinBudget(edits: AvatarStyleEditSpec[] | undefined): void {
+  if (!edits) return;
+
+  for (const edit of edits) {
+    if (!/^[a-zA-Z0-9_.-]{1,80}$/.test(edit.id)) {
+      throw new Error('Style edits must include a stable id using letters, numbers, dot, underscore, or dash.');
+    }
+    if (!edit.prompt?.trim()) {
+      throw new Error('Style edits must include a prompt.');
+    }
+    if (edit.prompt.length > MAX_BATCH_PROMPT_CHARS) {
+      throw new Error(`Style edit prompts must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
+    }
+  }
+}
+
 function expandedProgrammaticJobCount(recipe: ProgrammaticBatchRecipe): number {
+  const jobsPerAvatar = 1 + styleEditCount(recipe);
+
   if (isProceduralRecipe(recipe)) {
-    return variantCount(recipe);
+    return variantCount(recipe) * jobsPerAvatar;
   }
 
   const variables = variableEntries(variableSource(recipe));
@@ -193,7 +232,7 @@ function expandedProgrammaticJobCount(recipe: ProgrammaticBatchRecipe): number {
       : cartesianCombinations(variables);
   const combinations = applyMatrixRows(baseCombinations, includeRows(recipe), excludeRows(recipe));
 
-  return combinations.length * variantCount(recipe);
+  return combinations.length * variantCount(recipe) * jobsPerAvatar;
 }
 
 function programmaticRecipes(input: ProgrammaticBatchInput): ProgrammaticBatchRecipe[] {
@@ -361,6 +400,11 @@ function assertProgrammaticWithinMemoryBudget(
     const variables = variableEntries(variableSource(recipe));
     const include = includeRows(recipe);
     const exclude = excludeRows(recipe);
+    assertStyleEditsWithinBudget(recipe.styleEdits ?? recipe.edits);
+    if (typeof recipe.procedural === 'object') {
+      assertStyleEditsWithinBudget(recipe.procedural.styleEdits ?? recipe.procedural.edits);
+    }
+    assertStyleEditsWithinBudget(recipe.promptGenerator?.styleEdits ?? recipe.promptGenerator?.edits);
 
     if (!procedural && !hasPromptSource(recipe)) {
       throw new Error('Programmatic generation must include a prompt template.');
@@ -455,6 +499,17 @@ function isProceduralRecipe(recipe: ProgrammaticBatchRecipe): boolean {
     recipe.generatePrompts === true ||
     Boolean(recipe.promptGenerator)
   );
+}
+
+function styleEditCount(recipe: ProgrammaticBatchRecipe): number {
+  const direct = recipe.styleEdits ?? recipe.edits;
+  if (direct) return direct.length;
+
+  if (typeof recipe.procedural === 'object') {
+    return (recipe.procedural.styleEdits ?? recipe.procedural.edits ?? []).length;
+  }
+
+  return (recipe.promptGenerator?.styleEdits ?? recipe.promptGenerator?.edits ?? []).length;
 }
 
 function promptSourceLength(recipe: ProgrammaticBatchRecipe): number {

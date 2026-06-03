@@ -38,26 +38,13 @@ defmodule AvatarBackend.Batches do
           id: batch_id,
           user_id: uid,
           status: :pending,
-          total_jobs: length(job_specs),
+          total_jobs: expanded_count(job_specs),
           reference_image: reference_image,
           created_at: now,
           updated_at: now
         }
 
-        jobs =
-          Enum.map(job_specs, fn spec ->
-            %AvatarJob{
-              id: generate_id("job"),
-              batch_id: batch_id,
-              user_id: uid,
-              status: :pending,
-              prompt: spec.prompt,
-              model: spec.model,
-              reference_image: spec.reference_image,
-              created_at: now,
-              updated_at: now
-            }
-          end)
+        jobs = build_jobs(job_specs, batch_id, uid, now)
 
         with :ok <- store_impl().create_batch(batch, jobs) do
           case DynamicSupervisor.start_child(@supervisor, {Orchestrator, {batch, jobs}}) do
@@ -101,7 +88,7 @@ defmodule AvatarBackend.Batches do
          :ok <- validate_batch_reference(attrs) do
       {:ok,
        %{
-         total_jobs: length(normalized_specs),
+         total_jobs: expanded_count(normalized_specs),
          sample_jobs: Enum.take(normalized_specs, max(sample_limit, 0))
        }}
     end
@@ -287,10 +274,16 @@ defmodule AvatarBackend.Batches do
     model = Map.get(spec, "model") || Map.get(spec, :model)
     reference_image = Map.get(spec, "referenceImage") || Map.get(spec, :reference_image)
 
+    style_edits =
+      Map.get(spec, "styleEdits") || Map.get(spec, :style_edits) || Map.get(spec, "edits") ||
+        Map.get(spec, :edits)
+
     with {:ok, prompt} <- normalize_prompt(prompt),
          :ok <- validate_model(model),
-         {:ok, reference_image} <- normalize_job_reference(reference_image) do
-      {:ok, %{prompt: prompt, model: model, reference_image: reference_image}}
+         {:ok, reference_image} <- normalize_job_reference(reference_image),
+         {:ok, style_edits} <- normalize_style_edits(style_edits) do
+      {:ok,
+       %{prompt: prompt, model: model, reference_image: reference_image, style_edits: style_edits}}
     end
   end
 
@@ -307,6 +300,92 @@ defmodule AvatarBackend.Batches do
   end
 
   defp normalize_prompt(_prompt), do: {:error, :missing_prompt}
+
+  defp normalize_style_edits(nil), do: {:ok, []}
+
+  defp normalize_style_edits(edits) when is_list(edits) do
+    edits
+    |> Enum.reduce_while({:ok, []}, fn edit, {:ok, acc} ->
+      case normalize_style_edit(edit) do
+        {:ok, normalized} -> {:cont, {:ok, [normalized | acc]}}
+        {:error, reason} -> {:halt, {:error, reason}}
+      end
+    end)
+    |> case do
+      {:ok, edits} -> {:ok, Enum.reverse(edits)}
+      error -> error
+    end
+  end
+
+  defp normalize_style_edits(_edits), do: {:error, :invalid_style_edits}
+
+  defp normalize_style_edit(edit) when is_map(edit) do
+    id = Map.get(edit, "id") || Map.get(edit, :id)
+    prompt = Map.get(edit, "prompt") || Map.get(edit, :prompt)
+    model = Map.get(edit, "model") || Map.get(edit, :model)
+
+    with {:ok, id} <- normalize_style_id(id),
+         {:ok, prompt} <- normalize_prompt(prompt),
+         :ok <- validate_model(model) do
+      {:ok, %{id: id, prompt: prompt, model: model}}
+    end
+  end
+
+  defp normalize_style_edit(_edit), do: {:error, :invalid_style_edits}
+
+  defp normalize_style_id(id) when is_binary(id) do
+    trimmed = String.trim(id)
+
+    cond do
+      trimmed == "" -> {:error, :invalid_style_edits}
+      byte_size(trimmed) > 80 -> {:error, :invalid_style_edits}
+      Regex.match?(~r/^[a-zA-Z0-9_.-]+$/, trimmed) -> {:ok, trimmed}
+      true -> {:error, :invalid_style_edits}
+    end
+  end
+
+  defp normalize_style_id(_id), do: {:error, :invalid_style_edits}
+
+  defp build_jobs(job_specs, batch_id, uid, now) do
+    Enum.flat_map(job_specs, fn spec ->
+      base_id = generate_id("job")
+      collection_id = "collection_" <> base_id
+
+      base_job = %AvatarJob{
+        id: base_id,
+        batch_id: batch_id,
+        user_id: uid,
+        status: :pending,
+        kind: :base,
+        prompt: spec.prompt,
+        model: spec.model,
+        reference_image: spec.reference_image,
+        collection_id: collection_id,
+        created_at: now,
+        updated_at: now
+      }
+
+      edit_jobs =
+        Enum.map(spec.style_edits || [], fn edit ->
+          %AvatarJob{
+            id: generate_id("job"),
+            batch_id: batch_id,
+            user_id: uid,
+            status: :waiting,
+            kind: :edit,
+            prompt: edit.prompt,
+            model: edit.model || spec.model,
+            parent_job_id: base_id,
+            collection_id: collection_id,
+            style_id: edit.id,
+            created_at: now,
+            updated_at: now
+          }
+        end)
+
+      [base_job | edit_jobs]
+    end)
+  end
 
   defp validate_model(nil), do: :ok
 
@@ -398,9 +477,13 @@ defmodule AvatarBackend.Batches do
 
     cond do
       count == 0 -> {:error, :empty_batch}
-      count > max_jobs_per_batch() -> {:error, :too_many_jobs}
+      expanded_count(job_specs) > max_jobs_per_batch() -> {:error, :too_many_jobs}
       true -> :ok
     end
+  end
+
+  defp expanded_count(job_specs) do
+    Enum.reduce(job_specs, 0, fn spec, count -> count + 1 + length(spec.style_edits || []) end)
   end
 
   defp whereis(batch_id) do
@@ -416,7 +499,7 @@ defmodule AvatarBackend.Batches do
 
     cancelled =
       Enum.reduce(jobs, 0, fn
-        %AvatarJob{status: status}, count when status in [:pending, :dispatched] ->
+        %AvatarJob{status: status}, count when status in [:waiting, :pending, :dispatched] ->
           count + 1
 
         _job, count ->
@@ -429,7 +512,7 @@ defmodule AvatarBackend.Batches do
         AvatarBackend.Batches.Scheduler.done(job)
         store_impl().update_job(job.id, %{status: :cancelled})
 
-      %AvatarJob{status: status} = job when status in [:pending, :dispatched] ->
+      %AvatarJob{status: status} = job when status in [:waiting, :pending, :dispatched] ->
         store_impl().update_job(job.id, %{status: :cancelled})
 
       _job ->
@@ -484,8 +567,9 @@ defmodule AvatarBackend.Batches do
     name = "avatar_" <> Atom.to_string(event)
     Events.broadcast(Events.batch_topic(job.batch_id), name, AvatarJob.to_map(updated))
     Events.broadcast(Events.user_topic(job.user_id), name, AvatarJob.to_map(updated))
-    maybe_broadcast_degraded_progress(batch)
     maybe_release_degraded_slot(job, event)
+    batch = maybe_advance_degraded_children(updated, event) || batch
+    maybe_broadcast_degraded_progress(batch)
     {:ok, :degraded}
   end
 
@@ -547,6 +631,42 @@ defmodule AvatarBackend.Batches do
 
   defp maybe_release_degraded_slot(_job, _event), do: :ok
 
+  defp maybe_advance_degraded_children(%AvatarJob{} = parent, :completed) do
+    if image_url_present?(parent.image_url) do
+      parent.batch_id
+      |> list_jobs()
+      |> Enum.filter(&(&1.status == :waiting and &1.parent_job_id == parent.id))
+      |> Enum.map(fn child ->
+        {:ok, updated} =
+          store_impl().update_job(child.id, %{status: :pending, reference_image: parent.image_url})
+
+        %{job_id: updated.id, user_id: updated.user_id}
+      end)
+      |> AvatarBackend.Batches.Scheduler.enqueue()
+
+      recompute_batch_progress(parent.batch_id)
+    else
+      fail_degraded_children(parent, "parent generation completed without an image")
+    end
+  end
+
+  defp maybe_advance_degraded_children(%AvatarJob{} = parent, :failed) do
+    fail_degraded_children(parent, "parent generation failed")
+  end
+
+  defp maybe_advance_degraded_children(_job, _event), do: :ok
+
+  defp fail_degraded_children(%AvatarJob{} = parent, error) do
+    parent.batch_id
+    |> list_jobs()
+    |> Enum.filter(&(&1.status == :waiting and &1.parent_job_id == parent.id))
+    |> Enum.each(fn child ->
+      {:ok, _updated} = store_impl().update_job(child.id, %{status: :failed, error: error})
+    end)
+
+    recompute_batch_progress(parent.batch_id)
+  end
+
   defp get_batch_or_nil(batch_id) do
     case store_impl().get_batch(batch_id) do
       {:ok, batch} -> batch
@@ -557,10 +677,15 @@ defmodule AvatarBackend.Batches do
   defp count_existing(jobs, status), do: Enum.count(jobs, &(&1.status == status))
 
   defp degraded_status(:started, _attrs), do: {:running, %{}}
-  defp degraded_status(:completed, attrs), do: {:completed, %{image_url: attrs["imageUrl"]}}
+
+  defp degraded_status(:completed, attrs),
+    do: {:completed, %{image_url: attrs["imageUrl"] || attrs[:image_url]}}
 
   defp degraded_status(:failed, attrs),
-    do: {:failed, %{error: attrs["error"] || "generation failed"}}
+    do: {:failed, %{error: attrs["error"] || attrs[:error] || "generation failed"}}
+
+  defp image_url_present?(value) when is_binary(value), do: String.trim(value) != ""
+  defp image_url_present?(_value), do: false
 
   defp generate_id(prefix) do
     prefix <> "_" <> Base.encode16(:crypto.strong_rand_bytes(12), case: :lower)

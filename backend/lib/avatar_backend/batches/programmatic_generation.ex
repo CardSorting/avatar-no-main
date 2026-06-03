@@ -170,7 +170,17 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
          {:ok, prompts} <- normalize_procedural_prompts(prompts, count, max_prompt_chars) do
       model = map_get(recipe, "model", :model)
       reference_image = map_get(recipe, "referenceImage", :reference_image)
-      {:ok, Enum.map(prompts, &%{prompt: &1, model: model, reference_image: reference_image})}
+      style_edits = style_edits(recipe)
+
+      {:ok,
+       Enum.map(prompts, fn prompt ->
+         %{
+           prompt: prompt,
+           model: model,
+           reference_image: reference_image,
+           style_edits: style_edits
+         }
+       end)}
     end
   end
 
@@ -700,6 +710,7 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   defp build_jobs(template, combinations, variants, recipe, opts) do
     model = map_get(recipe, "model", :model)
     reference_image = map_get(recipe, "referenceImage", :reference_image)
+    style_edits = style_edits(recipe)
     max_prompt_chars = Keyword.get(opts, :max_prompt_chars, @default_max_prompt_chars)
 
     combinations
@@ -717,6 +728,7 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
              index,
              model,
              reference_image,
+             style_edits,
              max_prompt_chars
            ) do
         {:ok, job} -> {:cont, {:ok, [job | acc]}}
@@ -729,7 +741,16 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     end
   end
 
-  defp build_job(template, combination, variant, index, model, reference_image, max_prompt_chars) do
+  defp build_job(
+         template,
+         combination,
+         variant,
+         index,
+         model,
+         reference_image,
+         style_edits,
+         max_prompt_chars
+       ) do
     generated =
       combination
       |> Map.put("variant", Integer.to_string(variant))
@@ -745,7 +766,13 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
         {:error, :payload_too_large}
 
       true ->
-        {:ok, %{prompt: prompt, model: model, reference_image: reference_image}}
+        {:ok,
+         %{
+           prompt: prompt,
+           model: model,
+           reference_image: reference_image,
+           style_edits: style_edits
+         }}
     end
   end
 
@@ -810,6 +837,29 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     case map_get(recipe, "matrix", :matrix) do
       matrix when is_map(matrix) -> map_get(matrix, string_key, atom_key)
       _ -> nil
+    end
+  end
+
+  defp style_edits(recipe) do
+    map_get(recipe, "styleEdits", :style_edits) ||
+      map_get(recipe, "edits", :edits) ||
+      procedural_style_edits(recipe) ||
+      []
+  end
+
+  defp procedural_style_edits(recipe) do
+    procedural = map_get(recipe, "procedural", :procedural)
+    generator = map_get(recipe, "promptGenerator", :prompt_generator)
+
+    cond do
+      is_map(procedural) ->
+        map_get(procedural, "styleEdits", :style_edits) || map_get(procedural, "edits", :edits)
+
+      is_map(generator) ->
+        map_get(generator, "styleEdits", :style_edits) || map_get(generator, "edits", :edits)
+
+      true ->
+        nil
     end
   end
 

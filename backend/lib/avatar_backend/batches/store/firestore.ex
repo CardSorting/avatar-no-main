@@ -17,7 +17,8 @@ defmodule AvatarBackend.Batches.Store.Firestore do
 
   @batches "batches"
   @jobs "avatar_jobs"
-  @known_statuses ~w[pending dispatched running completed failed cancelled]
+  @known_statuses ~w[waiting pending dispatched running completed failed cancelled]
+  @known_kinds ~w[base edit]
 
   @impl true
   def create_batch(%Batch{} = batch, jobs) do
@@ -208,12 +209,16 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       batch_id: j.batch_id,
       user_id: j.user_id,
       status: j.status,
+      kind: j.kind,
       prompt: j.prompt,
       model: j.model,
       reference_image: j.reference_image,
       image_url: j.image_url,
       error: j.error,
       task_name: j.task_name,
+      parent_job_id: j.parent_job_id,
+      collection_id: j.collection_id,
+      style_id: j.style_id,
       attempts: j.attempts,
       created_at: j.created_at,
       updated_at: j.updated_at
@@ -255,11 +260,15 @@ defmodule AvatarBackend.Batches.Store.Firestore do
       user_id: str(fields, "user_id"),
       prompt: str(fields, "prompt"),
       status: status(fields, "status"),
+      kind: kind(fields, "kind"),
       model: str(fields, "model"),
       reference_image: str(fields, "reference_image"),
       image_url: str(fields, "image_url"),
       error: str(fields, "error"),
       task_name: str(fields, "task_name"),
+      parent_job_id: str(fields, "parent_job_id"),
+      collection_id: str(fields, "collection_id"),
+      style_id: str(fields, "style_id"),
       attempts: int(fields, "attempts"),
       created_at: ts(fields, "created_at"),
       updated_at: ts(fields, "updated_at")
@@ -285,6 +294,13 @@ defmodule AvatarBackend.Batches.Store.Firestore do
     case str(fields, key) do
       value when value in @known_statuses -> String.to_existing_atom(value)
       _ -> :pending
+    end
+  end
+
+  defp kind(fields, key) do
+    case str(fields, key) do
+      value when value in @known_kinds -> String.to_existing_atom(value)
+      _ -> :base
     end
   end
 

@@ -221,6 +221,24 @@ For no-prompt workflows, set `procedural` (or `generatePrompts: true`) and provi
 }
 ```
 
+To create one base variant per avatar plus edited styling collections, attach `styleEdits`. Each base avatar is generated first; edit jobs wait until that base image completes, then use it as their reference image and share a `collectionId` with the base result:
+
+```json
+{
+  "programmatic": {
+    "procedural": {
+      "count": 4,
+      "brief": "distinct creator avatars for a neon editorial campaign"
+    },
+    "styleEdits": [
+      { "id": "neon_hair", "prompt": "Change hair to bright neon green" },
+      { "id": "retro_glasses", "prompt": "Add vintage neon pink 80s sunglasses" }
+    ],
+    "model": "google/gemini-2.5-flash-image"
+  }
+}
+```
+
 ### Frontend
 
 - `src/infrastructure/batchApi.ts` — `createBatch/createProgrammaticBatch/previewProgrammaticBatch/getBatch/cancelBatch`.

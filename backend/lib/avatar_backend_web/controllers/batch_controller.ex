@@ -136,7 +136,16 @@ defmodule AvatarBackendWeb.BatchController do
     %{
       "prompt" => spec.prompt,
       "model" => spec.model,
-      "referenceImage" => nil
+      "referenceImage" => nil,
+      "styleEdits" => Enum.map(spec.style_edits || [], &preview_style_edit_payload/1)
+    }
+  end
+
+  defp preview_style_edit_payload(edit) do
+    %{
+      "id" => edit.id,
+      "prompt" => edit.prompt,
+      "model" => edit.model
     }
   end
 
@@ -164,6 +173,9 @@ defmodule AvatarBackendWeb.BatchController do
 
   defp render_batch_error(conn, :invalid_job, _fallback),
     do: error(conn, 400, "Batch jobs must be objects with a prompt")
+
+  defp render_batch_error(conn, :invalid_style_edits, _fallback),
+    do: error(conn, 400, "Style edits must be objects with id and prompt")
 
   defp render_batch_error(conn, :invalid_generation_program, _fallback),
     do: error(conn, 400, "Programmatic generation must be an object or list of objects")

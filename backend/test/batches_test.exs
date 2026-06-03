@@ -576,6 +576,71 @@ defmodule AvatarBackend.BatchesTest do
     assert Enum.all?(jobs, &(&1.model == "google/gemini-2.5-flash-image"))
   end
 
+  test "style edits wait for the base avatar and then dispatch as a collection" do
+    u = uid()
+
+    {:ok, batch} =
+      Batches.create_batch(u, [
+        %{
+          "prompt" => "base avatar",
+          "model" => "google/gemini-2.5-flash-image",
+          "styleEdits" => [
+            %{"id" => "neon_hair", "prompt" => "Change hair to bright neon green"},
+            %{"id" => "retro_glasses", "prompt" => "Add vintage neon pink 80s sunglasses"}
+          ]
+        }
+      ])
+
+    assert batch.total_jobs == 3
+    [base] = receive_enqueued(u, 1)
+    assert base.kind == :base
+    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+
+    jobs = Batches.list_jobs(batch.id)
+    waiting = Enum.filter(jobs, &(&1.status == :waiting))
+    assert length(waiting) == 2
+    assert Enum.all?(waiting, &(&1.parent_job_id == base.id))
+    assert Enum.uniq(Enum.map(jobs, & &1.collection_id)) == [base.collection_id]
+
+    assert {:ok, _} = Batches.report(base.id, :completed, %{"imageUrl" => "https://img/base.png"})
+    edits = receive_enqueued(u, 2)
+
+    assert Enum.sort(Enum.map(edits, & &1.style_id)) == ["neon_hair", "retro_glasses"]
+    assert Enum.all?(edits, &(&1.kind == :edit))
+    assert Enum.all?(edits, &(&1.reference_image == "https://img/base.png"))
+    assert Enum.all?(edits, &(&1.collection_id == base.collection_id))
+
+    Enum.each(edits, fn edit ->
+      Batches.report(edit.id, :completed, %{"imageUrl" => "https://img/#{edit.style_id}.png"})
+    end)
+
+    assert_batch(batch.id, fn stored ->
+      stored.status == :completed and stored.completed_jobs == 3
+    end)
+  end
+
+  test "failed base avatars fail waiting style edits" do
+    u = uid()
+
+    {:ok, batch} =
+      Batches.create_batch(u, [
+        %{
+          "prompt" => "base avatar",
+          "styleEdits" => [%{"id" => "neon_hair", "prompt" => "Change hair to bright neon green"}]
+        }
+      ])
+
+    [base] = receive_enqueued(u, 1)
+    assert {:ok, _} = Batches.report(base.id, :failed, %{"error" => "base failed"})
+
+    assert_batch(batch.id, fn stored ->
+      stored.status == :failed and stored.failed_jobs == 2
+    end)
+
+    jobs = Batches.list_jobs(batch.id)
+    assert Enum.all?(jobs, &(&1.status == :failed))
+  end
+
   test "procedural preview resolves generated prompts without dispatching jobs" do
     use_prompt_planner(AvatarBackend.Test.ProceduralPromptPlanner)
 
