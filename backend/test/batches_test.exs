@@ -33,6 +33,31 @@ defmodule AvatarBackend.Test.FailingBatchStore do
   def update_job(_job_id, _attrs), do: {:error, :store_unavailable}
 end
 
+defmodule AvatarBackend.Test.ProceduralPromptPlanner do
+  @behaviour AvatarBackend.PromptPlanner
+
+  @impl true
+  def generate(%{count: count, recipe: recipe}) do
+    brief = Map.get(recipe, "brief") || Map.get(recipe, :brief) || "avatar"
+
+    prompts =
+      Enum.map(1..count, fn index ->
+        "#{brief} procedural prompt #{index}, unique composition #{index}, distinct lighting #{index}"
+      end)
+
+    {:ok, prompts}
+  end
+end
+
+defmodule AvatarBackend.Test.DuplicatePromptPlanner do
+  @behaviour AvatarBackend.PromptPlanner
+
+  @impl true
+  def generate(%{count: count}) do
+    {:ok, List.duplicate("duplicate procedural prompt", count)}
+  end
+end
+
 defmodule AvatarBackend.BatchesTest do
   # async: false — exercises the global Scheduler/Store singletons and app env.
   use ExUnit.Case, async: false
@@ -100,6 +125,18 @@ defmodule AvatarBackend.BatchesTest do
     if Process.whereis(AvatarBackend.Batches.Store.InMemory) do
       AvatarBackend.Batches.Store.InMemory.reset()
     end
+  end
+
+  defp use_prompt_planner(impl) do
+    original = Application.get_env(:avatar_backend, AvatarBackend.PromptPlanner, [])
+
+    Application.put_env(
+      :avatar_backend,
+      AvatarBackend.PromptPlanner,
+      Keyword.put(original, :impl, impl)
+    )
+
+    on_exit(fn -> Application.put_env(:avatar_backend, AvatarBackend.PromptPlanner, original) end)
   end
 
   defp assert_batch(batch_id, predicate, attempts \\ 20)
@@ -513,6 +550,59 @@ defmodule AvatarBackend.BatchesTest do
 
     assert Enum.sort(prompts) ==
              Enum.sort(["founder cinematic avatar", "designer editorial avatar"])
+  end
+
+  test "procedural recipes ask the prompt planner for unique concrete prompts" do
+    use_prompt_planner(AvatarBackend.Test.ProceduralPromptPlanner)
+    u = uid()
+
+    recipe = %{
+      "procedural" => %{
+        "count" => 3,
+        "brief" => "founder avatar set",
+        "style" => "cinematic editorial",
+        "composition" => "distinct framing and visual flow"
+      },
+      "model" => "google/gemini-2.5-flash-image"
+    }
+
+    assert {:ok, %Batch{} = batch} = Batches.create_programmatic_batch(u, recipe)
+    jobs = Batches.list_jobs(batch.id)
+    prompts = Enum.map(jobs, & &1.prompt)
+
+    assert batch.total_jobs == 3
+    assert Enum.uniq(prompts) == prompts
+    assert Enum.all?(prompts, &String.contains?(&1, "founder avatar set procedural prompt"))
+    assert Enum.all?(jobs, &(&1.model == "google/gemini-2.5-flash-image"))
+  end
+
+  test "procedural preview resolves generated prompts without dispatching jobs" do
+    use_prompt_planner(AvatarBackend.Test.ProceduralPromptPlanner)
+
+    recipe = %{
+      "generatePrompts" => true,
+      "count" => 2,
+      "brief" => "operator avatar"
+    }
+
+    assert {:ok, preview} = Batches.preview_programmatic_batch(recipe, %{}, 10)
+    assert preview.total_jobs == 2
+
+    assert Enum.map(preview.sample_jobs, & &1.prompt) == [
+             "operator avatar procedural prompt 1, unique composition 1, distinct lighting 1",
+             "operator avatar procedural prompt 2, unique composition 2, distinct lighting 2"
+           ]
+
+    refute_receive {:cloud_task_enqueued, _job}, 200
+  end
+
+  test "procedural recipes reject duplicate planner prompts" do
+    use_prompt_planner(AvatarBackend.Test.DuplicatePromptPlanner)
+
+    assert {:error, :duplicate_procedural_prompts} =
+             Batches.create_programmatic_batch(uid(), %{
+               "procedural" => %{"count" => 2, "brief" => "avatar"}
+             })
   end
 
   test "previews a programmatic batch without dispatching jobs" do

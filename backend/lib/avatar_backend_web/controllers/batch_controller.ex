@@ -208,6 +208,21 @@ defmodule AvatarBackendWeb.BatchController do
   defp render_batch_error(conn, :too_many_matrix_rows, _fallback),
     do: error(conn, 400, "Programmatic generation has too many include/exclude rows")
 
+  defp render_batch_error(conn, :invalid_procedural_request, _fallback),
+    do: error(conn, 400, "Procedural prompt generation request is invalid")
+
+  defp render_batch_error(conn, :invalid_procedural_prompt_response, _fallback),
+    do: error(conn, 502, "Procedural prompt planner returned an invalid response")
+
+  defp render_batch_error(conn, :procedural_prompt_count_mismatch, _fallback),
+    do: error(conn, 502, "Procedural prompt planner returned the wrong number of prompts")
+
+  defp render_batch_error(conn, :duplicate_procedural_prompts, _fallback),
+    do: error(conn, 502, "Procedural prompt planner returned duplicate prompts")
+
+  defp render_batch_error(conn, {:procedural_prompt_planner_failed, _reason}, _fallback),
+    do: error(conn, 502, "Procedural prompt planner failed")
+
   defp render_batch_error(conn, :too_many_variables, _fallback),
     do: error(conn, 400, "Programmatic generation has too many variables")
 

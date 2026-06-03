@@ -47,6 +47,19 @@ export type ProgrammaticVariables =
 export type ProgrammaticPromptPart = string | { text: string };
 export type ProgrammaticMatrixStrategy = 'cartesian' | 'matrix' | 'zip' | 'paired';
 export type ProgrammaticMatrixRow = Record<string, ProgrammaticVariableValue>;
+export interface ProceduralPromptPlan {
+  count?: number;
+  variants?: number;
+  brief?: string;
+  objective?: string;
+  subject?: string;
+  audience?: string;
+  style?: string;
+  composition?: string;
+  flow?: string;
+  mood?: string;
+  constraints?: string | string[];
+}
 export interface ProgrammaticMatrix {
   [key: string]:
     | ProgrammaticVariableValue
@@ -75,6 +88,9 @@ export interface ProgrammaticBatchRecipe {
   matrix?: ProgrammaticMatrix;
   include?: ProgrammaticMatrixRow[];
   exclude?: ProgrammaticMatrixRow[];
+  procedural?: boolean | ProceduralPromptPlan;
+  generatePrompts?: boolean;
+  promptGenerator?: ProceduralPromptPlan;
   variants?: number;
   repeat?: number;
   repeats?: number;
@@ -165,6 +181,10 @@ function assertBatchWithinMemoryBudget(jobs: AvatarJobSpec[], options: { referen
 }
 
 function expandedProgrammaticJobCount(recipe: ProgrammaticBatchRecipe): number {
+  if (isProceduralRecipe(recipe)) {
+    return variantCount(recipe);
+  }
+
   const variables = variableEntries(variableSource(recipe));
   const strategy = matrixStrategy(recipe);
   const baseCombinations =
@@ -237,7 +257,21 @@ function variableSource(recipe: ProgrammaticBatchRecipe): ProgrammaticVariables 
 }
 
 function variantCount(recipe: ProgrammaticBatchRecipe): number {
-  return recipe.variants ?? recipe.repeat ?? recipe.repeats ?? recipe.count ?? 1;
+  return (
+    recipe.variants ??
+    recipe.repeat ??
+    recipe.repeats ??
+    recipe.count ??
+    nestedProceduralCount(recipe) ??
+    1
+  );
+}
+
+function nestedProceduralCount(recipe: ProgrammaticBatchRecipe): number | undefined {
+  if (typeof recipe.procedural === 'object') {
+    return recipe.procedural.count ?? recipe.procedural.variants;
+  }
+  return recipe.promptGenerator?.count ?? recipe.promptGenerator?.variants;
 }
 
 function matrixStrategy(recipe: ProgrammaticBatchRecipe): 'cartesian' | 'zip' | 'invalid' {
@@ -323,11 +357,12 @@ function assertProgrammaticWithinMemoryBudget(
   }
 
   for (const recipe of recipes) {
+    const procedural = isProceduralRecipe(recipe);
     const variables = variableEntries(variableSource(recipe));
     const include = includeRows(recipe);
     const exclude = excludeRows(recipe);
 
-    if (!hasPromptSource(recipe)) {
+    if (!procedural && !hasPromptSource(recipe)) {
       throw new Error('Programmatic generation must include a prompt template.');
     }
     if (promptSourceLength(recipe) > MAX_BATCH_PROMPT_CHARS) {
@@ -336,6 +371,9 @@ function assertProgrammaticWithinMemoryBudget(
     const variants = variantCount(recipe);
     if (!Number.isInteger(variants) || variants < 1) {
       throw new Error('Programmatic generation variants must be a positive integer.');
+    }
+    if (procedural) {
+      continue;
     }
     const strategy = matrixStrategy(recipe);
     if (strategy === 'invalid') {
@@ -408,6 +446,15 @@ function hasPromptSource(recipe: ProgrammaticBatchRecipe): boolean {
   }
 
   return Array.isArray(recipe.promptParts) && recipe.promptParts.some((part) => promptPartText(part).trim());
+}
+
+function isProceduralRecipe(recipe: ProgrammaticBatchRecipe): boolean {
+  return (
+    recipe.procedural === true ||
+    typeof recipe.procedural === 'object' ||
+    recipe.generatePrompts === true ||
+    Boolean(recipe.promptGenerator)
+  );
 }
 
 function promptSourceLength(recipe: ProgrammaticBatchRecipe): number {

@@ -204,6 +204,23 @@ Recipe defaults are inherited by each recipe, including `model`, `referenceImage
 
 Automation clients should send an `Idempotency-Key` header on `POST /api/batches`. Retries with the same key and same payload return the original batch response with `idempotentReplay: true`; reusing a key with a different payload returns `409`.
 
+For no-prompt workflows, set `procedural` (or `generatePrompts: true`) and provide creative direction. The backend asks Gemini 2.5 through OpenRouter for unique final prompts, validates exact count and uniqueness, then queues them normally:
+
+```json
+{
+  "programmatic": {
+    "procedural": {
+      "count": 6,
+      "brief": "founder avatars for a polished SaaS dashboard",
+      "style": "cinematic editorial realism",
+      "composition": "distinct framing, camera distance, and silhouette per image",
+      "flow": "calm, confident, premium product narrative"
+    },
+    "model": "google/gemini-2.5-flash-image"
+  }
+}
+```
+
 ### Frontend
 
 - `src/infrastructure/batchApi.ts` — `createBatch/createProgrammaticBatch/previewProgrammaticBatch/getBatch/cancelBatch`.

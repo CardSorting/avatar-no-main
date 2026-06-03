@@ -24,6 +24,7 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   @default_max_variables 20
   @default_max_values_per_variable 100
   @default_max_matrix_rows 100
+  @default_procedural_count 4
   @placeholder ~r/\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/
 
   @type recipe :: map()
@@ -132,23 +133,152 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   end
 
   defp expand_one(recipe, opts) when is_map(recipe) do
-    with {:ok, template} <- normalize_template(recipe, opts),
-         {:ok, variables} <- normalize_variables(variable_source(recipe)),
-         {:ok, variants} <- normalize_variants(variant_count(recipe)),
-         {:ok, strategy} <- normalize_matrix_strategy(recipe),
-         {:ok, include_rows} <- normalize_matrix_rows(matrix_rows(recipe, "include", :include)),
-         {:ok, exclude_rows} <- normalize_matrix_rows(matrix_rows(recipe, "exclude", :exclude)),
-         :ok <- validate_dimensions(variables, opts),
-         :ok <- validate_matrix_rows(include_rows, exclude_rows, opts),
-         :ok <- validate_template_variables(template, variables, include_rows),
-         {:ok, combinations} <- variable_combinations(variables, strategy),
-         combinations <- apply_matrix_rows(combinations, include_rows, exclude_rows),
-         :ok <- validate_expanded_count(combinations, variants, opts) do
-      build_jobs(template, combinations, variants, recipe, opts)
+    if procedural_recipe?(recipe) do
+      expand_procedural(recipe, opts)
+    else
+      with {:ok, template} <- normalize_template(recipe, opts),
+           {:ok, variables} <- normalize_variables(variable_source(recipe)),
+           {:ok, variants} <- normalize_variants(variant_count(recipe)),
+           {:ok, strategy} <- normalize_matrix_strategy(recipe),
+           {:ok, include_rows} <- normalize_matrix_rows(matrix_rows(recipe, "include", :include)),
+           {:ok, exclude_rows} <- normalize_matrix_rows(matrix_rows(recipe, "exclude", :exclude)),
+           :ok <- validate_dimensions(variables, opts),
+           :ok <- validate_matrix_rows(include_rows, exclude_rows, opts),
+           :ok <- validate_template_variables(template, variables, include_rows),
+           {:ok, combinations} <- variable_combinations(variables, strategy),
+           combinations <- apply_matrix_rows(combinations, include_rows, exclude_rows),
+           :ok <- validate_expanded_count(combinations, variants, opts) do
+        build_jobs(template, combinations, variants, recipe, opts)
+      end
     end
   end
 
   defp expand_one(_recipe, _opts), do: {:error, :invalid_generation_program}
+
+  defp expand_procedural(recipe, opts) do
+    max_jobs = Keyword.get(opts, :max_jobs, 100)
+    max_prompt_chars = Keyword.get(opts, :max_prompt_chars, @default_max_prompt_chars)
+
+    with {:ok, count} <- normalize_procedural_count(recipe),
+         :ok <- validate_procedural_count(count, max_jobs),
+         {:ok, prompts} <-
+           AvatarBackend.PromptPlanner.generate(%{
+             count: count,
+             recipe: procedural_recipe_payload(recipe),
+             max_prompt_chars: max_prompt_chars
+           }),
+         {:ok, prompts} <- normalize_procedural_prompts(prompts, count, max_prompt_chars) do
+      model = map_get(recipe, "model", :model)
+      reference_image = map_get(recipe, "referenceImage", :reference_image)
+      {:ok, Enum.map(prompts, &%{prompt: &1, model: model, reference_image: reference_image})}
+    end
+  end
+
+  defp procedural_recipe?(recipe) do
+    truthy?(map_get(recipe, "procedural", :procedural)) ||
+      truthy?(map_get(recipe, "generatePrompts", :generate_prompts)) ||
+      is_map(map_get(recipe, "promptGenerator", :prompt_generator))
+  end
+
+  defp procedural_recipe_payload(recipe) do
+    procedural = map_get(recipe, "procedural", :procedural)
+    generator = map_get(recipe, "promptGenerator", :prompt_generator)
+
+    cond do
+      is_map(procedural) -> Map.merge(recipe, procedural)
+      is_map(generator) -> Map.merge(recipe, generator)
+      true -> recipe
+    end
+    |> Map.drop(["referenceImage", :reference_image])
+  end
+
+  defp normalize_procedural_count(recipe) do
+    source =
+      first_present(recipe, [
+        {"count", :count},
+        {"variants", :variants},
+        {"repeat", :repeat},
+        {"repeats", :repeats}
+      ]) ||
+        procedural_count(recipe)
+
+    normalize_variants(source || @default_procedural_count)
+  end
+
+  defp procedural_count(recipe) do
+    procedural = map_get(recipe, "procedural", :procedural)
+    generator = map_get(recipe, "promptGenerator", :prompt_generator)
+
+    cond do
+      is_map(procedural) ->
+        first_present(procedural, [{"count", :count}, {"variants", :variants}])
+
+      is_map(generator) ->
+        first_present(generator, [{"count", :count}, {"variants", :variants}])
+
+      true ->
+        nil
+    end
+  end
+
+  defp validate_procedural_count(count, max_jobs) do
+    cond do
+      count <= 0 -> {:error, :invalid_variant_count}
+      count > max_jobs -> {:error, :too_many_jobs}
+      true -> :ok
+    end
+  end
+
+  defp normalize_procedural_prompts(prompts, count, max_prompt_chars) when is_list(prompts) do
+    normalized =
+      prompts
+      |> Enum.reduce_while({:ok, []}, fn prompt, {:ok, acc} ->
+        case normalize_procedural_prompt(prompt, max_prompt_chars) do
+          {:ok, normalized} -> {:cont, {:ok, [normalized | acc]}}
+          {:error, reason} -> {:halt, {:error, reason}}
+        end
+      end)
+
+    with {:ok, prompts} <- normalized,
+         prompts <- Enum.reverse(prompts),
+         :ok <- validate_procedural_prompts(prompts, count) do
+      {:ok, prompts}
+    end
+  end
+
+  defp normalize_procedural_prompts(_prompts, _count, _max_prompt_chars),
+    do: {:error, :invalid_procedural_prompt_response}
+
+  defp normalize_procedural_prompt(prompt, max_prompt_chars) when is_binary(prompt) do
+    trimmed = String.trim(prompt)
+
+    cond do
+      trimmed == "" -> {:error, :invalid_procedural_prompt_response}
+      byte_size(trimmed) > max_prompt_chars -> {:error, :payload_too_large}
+      true -> {:ok, trimmed}
+    end
+  end
+
+  defp normalize_procedural_prompt(_prompt, _max_prompt_chars),
+    do: {:error, :invalid_procedural_prompt_response}
+
+  defp validate_procedural_prompts(prompts, count) do
+    unique_count =
+      prompts
+      |> Enum.map(&String.downcase/1)
+      |> MapSet.new()
+      |> MapSet.size()
+
+    cond do
+      length(prompts) != count -> {:error, :procedural_prompt_count_mismatch}
+      unique_count != length(prompts) -> {:error, :duplicate_procedural_prompts}
+      true -> :ok
+    end
+  end
+
+  defp truthy?(true), do: true
+  defp truthy?(value) when is_map(value), do: true
+  defp truthy?(_value), do: false
 
   defp normalize_template(recipe, opts) do
     case compose_template(recipe) do
