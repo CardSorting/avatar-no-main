@@ -381,6 +381,59 @@ defmodule AvatarBackend.BatchesTest do
            |> Enum.all?(&(&1.model == "google/gemini-2.5-flash-image"))
   end
 
+  test "recipe defaults merge shared variables and prompt parts" do
+    u = uid()
+
+    recipe_set = %{
+      "defaults" => %{
+        "model" => "google/gemini-2.5-flash-image",
+        "promptPrefix" => "Studio portrait",
+        "variables" => %{"quality" => ["ultra detailed"]}
+      },
+      "recipes" => [
+        %{
+          "promptParts" => ["{{role}}", "{{quality}}", "warm rim light"],
+          "variables" => %{"role" => ["founder", "designer"]}
+        }
+      ]
+    }
+
+    assert {:ok, %Batch{} = batch} = Batches.create_programmatic_batch(u, recipe_set)
+    prompts = batch.id |> Batches.list_jobs() |> Enum.map(& &1.prompt)
+
+    assert Enum.sort(prompts) == Enum.sort([
+             "Studio portrait founder, ultra detailed, warm rim light",
+             "Studio portrait designer, ultra detailed, warm rim light"
+           ])
+  end
+
+  test "zip matrix strategy pairs variable rows instead of cartesian expansion" do
+    u = uid()
+
+    recipe = %{
+      "promptTemplate" => "{{subject}} avatar in {{style}} style with {{lighting}}",
+      "matrixStrategy" => "zip",
+      "variables" => [
+        %{"name" => "subject", "values" => ["founder", "designer"]},
+        %{"name" => "style", "values" => ["cinematic", "editorial"]},
+        %{"name" => "lighting", "values" => ["rim light", "softbox"]}
+      ],
+      "repeat" => 2
+    }
+
+    assert {:ok, %Batch{} = batch} = Batches.create_programmatic_batch(u, recipe)
+    prompts = batch.id |> Batches.list_jobs() |> Enum.map(& &1.prompt)
+
+    assert batch.total_jobs == 4
+
+    assert Enum.sort(prompts) == Enum.sort([
+             "founder avatar in cinematic style with rim light",
+             "founder avatar in cinematic style with rim light",
+             "designer avatar in editorial style with softbox",
+             "designer avatar in editorial style with softbox"
+           ])
+  end
+
   test "previews a programmatic batch without dispatching jobs" do
     recipe = %{
       "promptTemplate" => "{{style}} avatar {{variant}}",
@@ -438,6 +491,28 @@ defmodule AvatarBackend.BatchesTest do
              Batches.create_programmatic_batch(u, %{
                "promptTemplate" => "#{String.duplicate("a", 4_000)} {{style}}",
                "variables" => %{"style" => ["cinematic"]}
+             })
+
+    assert {:error, :invalid_prompt_parts} =
+             Batches.create_programmatic_batch(u, %{
+               "promptParts" => [%{"bad" => "missing text"}]
+             })
+
+    assert {:error, :invalid_matrix_strategy} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "A {{style}} avatar",
+               "strategy" => "random",
+               "variables" => %{"style" => ["cinematic"]}
+             })
+
+    assert {:error, :invalid_zip_variables} =
+             Batches.create_programmatic_batch(u, %{
+               "promptTemplate" => "{{subject}} {{style}}",
+               "matrixStrategy" => "zip",
+               "variables" => %{
+                 "subject" => ["founder", "designer"],
+                 "style" => ["cinematic"]
+               }
              })
   end
 

@@ -61,10 +61,10 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   defp expand_recipes(recipes, defaults, opts) do
     recipes
     |> Enum.reduce_while({:ok, []}, fn recipe, {:ok, acc} ->
-      recipe = apply_defaults(recipe, defaults)
-
-      case expand_one(recipe, opts) do
-        {:ok, jobs} -> {:cont, {:ok, [jobs | acc]}}
+      with {:ok, recipe} <- apply_defaults(recipe, defaults),
+           {:ok, jobs} <- expand_one(recipe, opts) do
+        {:cont, {:ok, [jobs | acc]}}
+      else
         {:error, reason} -> {:halt, {:error, reason}}
       end
     end)
@@ -86,28 +86,166 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     end
   end
 
-  defp apply_defaults(recipe, defaults) when is_map(recipe), do: Map.merge(defaults, recipe)
-  defp apply_defaults(recipe, _defaults), do: recipe
+  defp apply_defaults(recipe, defaults) when is_map(recipe) do
+    with {:ok, variables} <- merge_default_variables(defaults, recipe) do
+      merged = Map.merge(defaults, recipe)
+
+      if is_nil(variables) do
+        {:ok, merged}
+      else
+        {:ok, Map.put(merged, "variables", variables)}
+      end
+    end
+  end
+
+  defp apply_defaults(recipe, _defaults), do: {:ok, recipe}
+
+  defp merge_default_variables(defaults, recipe) do
+    default_variables = map_get(defaults, "variables", :variables)
+    recipe_variables = map_get(recipe, "variables", :variables)
+
+    cond do
+      is_nil(default_variables) and is_nil(recipe_variables) ->
+        {:ok, nil}
+
+      is_nil(default_variables) ->
+        {:ok, recipe_variables}
+
+      is_nil(recipe_variables) ->
+        {:ok, default_variables}
+
+      true ->
+        with {:ok, default_pairs} <- normalize_variables(default_variables),
+             {:ok, recipe_pairs} <- normalize_variables(recipe_variables) do
+          recipe_names = MapSet.new(recipe_pairs, fn {name, _values} -> name end)
+
+          variables =
+            default_pairs
+            |> Enum.reject(fn {name, _values} -> MapSet.member?(recipe_names, name) end)
+            |> Kernel.++(recipe_pairs)
+            |> Enum.map(fn {name, values} -> %{"name" => name, "values" => values} end)
+
+          {:ok, variables}
+        end
+    end
+  end
 
   defp expand_one(recipe, opts) when is_map(recipe) do
     with {:ok, template} <- normalize_template(recipe, opts),
          {:ok, variables} <- normalize_variables(map_get(recipe, "variables", :variables)),
-         {:ok, variants} <- normalize_variants(map_get(recipe, "variants", :variants)),
+         {:ok, variants} <- normalize_variants(variant_count(recipe)),
+         {:ok, strategy} <- normalize_matrix_strategy(recipe),
          :ok <- validate_dimensions(variables, opts),
          :ok <- validate_template_variables(template, variables),
-         :ok <- validate_expanded_count(variables, variants, opts) do
-      build_jobs(template, variables, variants, recipe, opts)
+         :ok <- validate_expanded_count(variables, variants, strategy, opts) do
+      build_jobs(template, variables, variants, strategy, recipe, opts)
     end
   end
 
   defp expand_one(_recipe, _opts), do: {:error, :invalid_generation_program}
 
   defp normalize_template(recipe, opts) do
-    template =
+    case compose_template(recipe) do
+      {:ok, template} ->
+        normalize_template_string(template, opts)
+
+      {:error, reason} ->
+        {:error, reason}
+    end
+  end
+
+  defp compose_template(recipe) do
+    base =
       map_get(recipe, "promptTemplate", :prompt_template) ||
         map_get(recipe, "template", :template) ||
-        map_get(recipe, "prompt", :prompt)
+        map_get(recipe, "prompt", :prompt) ||
+        map_get(recipe, "basePrompt", :base_prompt)
 
+    with {:ok, base} <- prompt_base(base, recipe),
+         {:ok, prefix} <-
+           optional_template_part(recipe, [{"promptPrefix", :prompt_prefix}, {"prefix", :prefix}]),
+         {:ok, suffix} <-
+           optional_template_part(recipe, [{"promptSuffix", :prompt_suffix}, {"suffix", :suffix}]) do
+      template =
+        [prefix, base, suffix]
+        |> Enum.reject(&is_nil/1)
+        |> Enum.map(&String.trim/1)
+        |> Enum.reject(&(&1 == ""))
+        |> Enum.join(" ")
+
+      {:ok, template}
+    end
+  end
+
+  defp prompt_base(nil, recipe) do
+    case map_get(recipe, "promptParts", :prompt_parts) do
+      nil -> {:error, :missing_prompt_template}
+      parts -> prompt_parts(parts, prompt_separator(recipe))
+    end
+  end
+
+  defp prompt_base(base, _recipe), do: {:ok, base}
+
+  defp prompt_parts(parts, separator) when is_list(parts) do
+    parts
+    |> Enum.reduce_while({:ok, []}, fn part, {:ok, acc} ->
+      case prompt_part(part) do
+        {:ok, value} -> {:cont, {:ok, [value | acc]}}
+        {:error, reason} -> {:halt, {:error, reason}}
+      end
+    end)
+    |> case do
+      {:ok, []} ->
+        {:error, :missing_prompt_template}
+
+      {:ok, values} ->
+        values =
+          values
+          |> Enum.reverse()
+          |> Enum.map(&String.trim/1)
+          |> Enum.reject(&(&1 == ""))
+
+        if values == [] do
+          {:error, :missing_prompt_template}
+        else
+          {:ok, Enum.join(values, separator)}
+        end
+
+      error ->
+        error
+    end
+  end
+
+  defp prompt_parts(_parts, _separator), do: {:error, :invalid_prompt_parts}
+
+  defp prompt_part(part) when is_binary(part), do: {:ok, part}
+
+  defp prompt_part(part) when is_map(part) do
+    case map_get(part, "text", :text) do
+      text when is_binary(text) -> {:ok, text}
+      _ -> {:error, :invalid_prompt_parts}
+    end
+  end
+
+  defp prompt_part(_part), do: {:error, :invalid_prompt_parts}
+
+  defp prompt_separator(recipe) do
+    case map_get(recipe, "promptSeparator", :prompt_separator) ||
+           map_get(recipe, "separator", :separator) do
+      separator when is_binary(separator) -> separator
+      _ -> ", "
+    end
+  end
+
+  defp optional_template_part(recipe, keys) do
+    case first_present(recipe, keys) do
+      nil -> {:ok, nil}
+      value when is_binary(value) -> {:ok, value}
+      _ -> {:error, :invalid_prompt_parts}
+    end
+  end
+
+  defp normalize_template_string(template, opts) do
     case template do
       value when is_binary(value) ->
         trimmed = String.trim(value)
@@ -229,6 +367,15 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   defp normalize_variable_value(value) when is_boolean(value), do: {:ok, Atom.to_string(value)}
   defp normalize_variable_value(_value), do: {:error, :invalid_variables}
 
+  defp variant_count(recipe) do
+    first_present(recipe, [
+      {"variants", :variants},
+      {"repeat", :repeat},
+      {"repeats", :repeats},
+      {"count", :count}
+    ])
+  end
+
   defp normalize_variants(nil), do: {:ok, 1}
   defp normalize_variants(value) when is_integer(value) and value > 0, do: {:ok, value}
 
@@ -240,6 +387,20 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
   end
 
   defp normalize_variants(_value), do: {:error, :invalid_variant_count}
+
+  defp normalize_matrix_strategy(recipe) do
+    case map_get(recipe, "matrixStrategy", :matrix_strategy) ||
+           map_get(recipe, "strategy", :strategy) ||
+           map_get(recipe, "expansion", :expansion) do
+      nil -> {:ok, :cartesian}
+      "cartesian" -> {:ok, :cartesian}
+      "matrix" -> {:ok, :cartesian}
+      "zip" -> {:ok, :zip}
+      "paired" -> {:ok, :zip}
+      value when is_atom(value) and value in [:cartesian, :zip] -> {:ok, value}
+      _ -> {:error, :invalid_matrix_strategy}
+    end
+  end
 
   defp validate_dimensions(variables, opts) do
     max_variables = Keyword.get(opts, :max_variables, @default_max_variables)
@@ -267,8 +428,14 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     end
   end
 
-  defp validate_expanded_count(variables, variants, opts) do
-    count = max(1, combination_count(variables)) * variants
+  defp validate_expanded_count(variables, variants, strategy, opts) do
+    with {:ok, count} <- combination_count(variables, strategy) do
+      validate_count(count, variants, opts)
+    end
+  end
+
+  defp validate_count(count, variants, opts) do
+    count = max(1, count) * variants
     max_jobs = Keyword.get(opts, :max_jobs, 100)
 
     cond do
@@ -309,36 +476,37 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
 
   defp limit_total(error, _opts), do: error
 
-  defp build_jobs(template, variables, variants, recipe, opts) do
-    combinations = variable_combinations(variables)
+  defp build_jobs(template, variables, variants, strategy, recipe, opts) do
     model = map_get(recipe, "model", :model)
     reference_image = map_get(recipe, "referenceImage", :reference_image)
     max_prompt_chars = Keyword.get(opts, :max_prompt_chars, @default_max_prompt_chars)
 
-    combinations
-    |> Enum.flat_map(fn combination ->
-      Enum.map(1..variants, fn variant ->
-        {combination, variant}
+    with {:ok, combinations} <- variable_combinations(variables, strategy) do
+      combinations
+      |> Enum.flat_map(fn combination ->
+        Enum.map(1..variants, fn variant ->
+          {combination, variant}
+        end)
       end)
-    end)
-    |> Enum.with_index(1)
-    |> Enum.reduce_while({:ok, []}, fn {{combination, variant}, index}, {:ok, acc} ->
-      case build_job(
-             template,
-             combination,
-             variant,
-             index,
-             model,
-             reference_image,
-             max_prompt_chars
-           ) do
-        {:ok, job} -> {:cont, {:ok, [job | acc]}}
-        {:error, reason} -> {:halt, {:error, reason}}
+      |> Enum.with_index(1)
+      |> Enum.reduce_while({:ok, []}, fn {{combination, variant}, index}, {:ok, acc} ->
+        case build_job(
+               template,
+               combination,
+               variant,
+               index,
+               model,
+               reference_image,
+               max_prompt_chars
+             ) do
+          {:ok, job} -> {:cont, {:ok, [job | acc]}}
+          {:error, reason} -> {:halt, {:error, reason}}
+        end
+      end)
+      |> case do
+        {:ok, jobs} -> {:ok, Enum.reverse(jobs)}
+        error -> error
       end
-    end)
-    |> case do
-      {:ok, jobs} -> {:ok, Enum.reverse(jobs)}
-      error -> error
     end
   end
 
@@ -357,19 +525,47 @@ defmodule AvatarBackend.Batches.ProgrammaticGeneration do
     end
   end
 
-  defp variable_combinations([]), do: [%{}]
+  defp variable_combinations([], _strategy), do: {:ok, [%{}]}
 
-  defp variable_combinations([{name, values} | rest]) do
+  defp variable_combinations(variables, :cartesian) do
+    {:ok, cartesian_combinations(variables)}
+  end
+
+  defp variable_combinations(variables, :zip) do
+    with {:ok, count} <- zip_count(variables) do
+      combinations =
+        for index <- 0..(count - 1) do
+          Map.new(variables, fn {name, values} -> {name, Enum.at(values, index)} end)
+        end
+
+      {:ok, combinations}
+    end
+  end
+
+  defp cartesian_combinations([]), do: [%{}]
+
+  defp cartesian_combinations([{name, values} | rest]) do
     for value <- values,
-        combination <- variable_combinations(rest) do
+        combination <- cartesian_combinations(rest) do
       Map.put(combination, name, value)
     end
   end
 
-  defp combination_count([]), do: 1
+  defp combination_count([], _strategy), do: {:ok, 1}
 
-  defp combination_count(variables) do
-    Enum.reduce(variables, 1, fn {_name, values}, acc -> acc * length(values) end)
+  defp combination_count(variables, :cartesian) do
+    {:ok, Enum.reduce(variables, 1, fn {_name, values}, acc -> acc * length(values) end)}
+  end
+
+  defp combination_count(variables, :zip), do: zip_count(variables)
+
+  defp zip_count(variables) do
+    counts = Enum.map(variables, fn {_name, values} -> length(values) end)
+
+    case Enum.uniq(counts) do
+      [count] -> {:ok, count}
+      _ -> {:error, :invalid_zip_variables}
+    end
   end
 
   defp render_template(template, values) do

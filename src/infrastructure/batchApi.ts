@@ -38,21 +38,37 @@ export interface AvatarJobSpec {
   referenceImage?: string;
 }
 
-export interface ProgrammaticBatchRecipe {
-  promptTemplate: string;
-  variables?: ProgrammaticVariables;
-  variants?: number;
-  model?: string;
-  referenceImage?: string;
-}
-
 export type ProgrammaticVariableValue = string | number | boolean;
 export type ProgrammaticVariables =
   | Record<string, ProgrammaticVariableValue | ProgrammaticVariableValue[]>
   | Array<{ name: string; values: ProgrammaticVariableValue | ProgrammaticVariableValue[] }>;
 
+export type ProgrammaticPromptPart = string | { text: string };
+export type ProgrammaticMatrixStrategy = 'cartesian' | 'matrix' | 'zip' | 'paired';
+
+export interface ProgrammaticBatchRecipe {
+  promptTemplate?: string;
+  template?: string;
+  prompt?: string;
+  basePrompt?: string;
+  promptParts?: ProgrammaticPromptPart[];
+  promptPrefix?: string;
+  promptSuffix?: string;
+  promptSeparator?: string;
+  matrixStrategy?: ProgrammaticMatrixStrategy;
+  strategy?: ProgrammaticMatrixStrategy;
+  expansion?: ProgrammaticMatrixStrategy;
+  variables?: ProgrammaticVariables;
+  variants?: number;
+  repeat?: number;
+  repeats?: number;
+  count?: number;
+  model?: string;
+  referenceImage?: string;
+}
+
 export interface ProgrammaticBatchRecipeSet {
-  defaults?: Pick<ProgrammaticBatchRecipe, 'model' | 'referenceImage'>;
+  defaults?: Omit<ProgrammaticBatchRecipe, 'variants' | 'repeat' | 'repeats' | 'count'>;
   recipes: ProgrammaticBatchRecipe[];
 }
 
@@ -134,11 +150,13 @@ function assertBatchWithinMemoryBudget(jobs: AvatarJobSpec[], options: { referen
 
 function expandedProgrammaticJobCount(recipe: ProgrammaticBatchRecipe): number {
   const variables = variableEntries(recipe.variables);
-  const combinations = variables.reduce<number>((total, variable) => {
-    return total * variable.values.length;
-  }, 1);
+  const strategy = matrixStrategy(recipe);
+  const combinations =
+    strategy === 'zip'
+      ? zipCombinationCount(variables)
+      : variables.reduce<number>((total, variable) => total * variable.values.length, 1);
 
-  return combinations * (recipe.variants ?? 1);
+  return combinations * variantCount(recipe);
 }
 
 function programmaticRecipes(input: ProgrammaticBatchInput): ProgrammaticBatchRecipe[] {
@@ -146,9 +164,31 @@ function programmaticRecipes(input: ProgrammaticBatchInput): ProgrammaticBatchRe
     return input;
   }
   if ('recipes' in input) {
-    return input.recipes.map((recipe) => ({ ...(input.defaults ?? {}), ...recipe }));
+    return input.recipes.map((recipe) => applyRecipeDefaults(input.defaults, recipe));
   }
   return [input];
+}
+
+function applyRecipeDefaults(
+  defaults: ProgrammaticBatchRecipeSet['defaults'] | undefined,
+  recipe: ProgrammaticBatchRecipe
+): ProgrammaticBatchRecipe {
+  if (!defaults) {
+    return recipe;
+  }
+
+  const merged: ProgrammaticBatchRecipe = { ...defaults, ...recipe };
+  const defaultVariables = defaults.variables;
+  const recipeVariables = recipe.variables;
+
+  if (defaultVariables && recipeVariables) {
+    const recipeEntries = variableEntries(recipeVariables);
+    const recipeNames = new Set(recipeEntries.map((entry) => entry.name));
+    const defaultEntries = variableEntries(defaultVariables).filter((entry) => !recipeNames.has(entry.name));
+    merged.variables = [...defaultEntries, ...recipeEntries];
+  }
+
+  return merged;
 }
 
 function variableEntries(variables: ProgrammaticVariables | undefined): Array<{ name: string; values: ProgrammaticVariableValue[] }> {
@@ -164,6 +204,37 @@ function variableEntries(variables: ProgrammaticVariables | undefined): Array<{ 
     name,
     values: Array.isArray(values) ? values : [values],
   }));
+}
+
+function variantCount(recipe: ProgrammaticBatchRecipe): number {
+  return recipe.variants ?? recipe.repeat ?? recipe.repeats ?? recipe.count ?? 1;
+}
+
+function matrixStrategy(recipe: ProgrammaticBatchRecipe): 'cartesian' | 'zip' | 'invalid' {
+  const strategy = recipe.matrixStrategy ?? recipe.strategy ?? recipe.expansion ?? 'cartesian';
+
+  if (strategy === 'matrix') return 'cartesian';
+  if (strategy === 'paired') return 'zip';
+  if (strategy === 'cartesian' || strategy === 'zip') return strategy;
+  return 'invalid';
+}
+
+function zipCombinationCount(variables: Array<{ name: string; values: ProgrammaticVariableValue[] }>): number {
+  if (variables.length === 0) {
+    return 1;
+  }
+  assertZipVariables(variables);
+  return variables[0]?.values.length ?? 1;
+}
+
+function assertZipVariables(variables: Array<{ name: string; values: ProgrammaticVariableValue[] }>): void {
+  if (variables.length === 0) {
+    return;
+  }
+  const expected = variables[0].values.length;
+  if (variables.some((variable) => variable.values.length !== expected)) {
+    throw new Error('Programmatic generation zip variables must have the same number of values.');
+  }
 }
 
 function assertProgrammaticWithinMemoryBudget(
@@ -184,17 +255,28 @@ function assertProgrammaticWithinMemoryBudget(
   for (const recipe of recipes) {
     const variables = variableEntries(recipe.variables);
 
-    if (!recipe.promptTemplate?.trim()) {
+    if (!hasPromptSource(recipe)) {
       throw new Error('Programmatic generation must include a prompt template.');
     }
-    if (recipe.promptTemplate.length > MAX_BATCH_PROMPT_CHARS) {
+    if (promptSourceLength(recipe) > MAX_BATCH_PROMPT_CHARS) {
       throw new Error(`Batch prompt templates must be under ${MAX_BATCH_PROMPT_CHARS.toLocaleString()} characters.`);
     }
-    if (recipe.variants !== undefined && (!Number.isInteger(recipe.variants) || recipe.variants < 1)) {
+    const variants = variantCount(recipe);
+    if (!Number.isInteger(variants) || variants < 1) {
       throw new Error('Programmatic generation variants must be a positive integer.');
+    }
+    const strategy = matrixStrategy(recipe);
+    if (strategy === 'invalid') {
+      throw new Error('Programmatic generation matrix strategy must be cartesian or zip.');
+    }
+    if (strategy === 'zip') {
+      assertZipVariables(variables);
     }
     if (variables.length > MAX_PROGRAMMATIC_VARIABLES) {
       throw new Error('Programmatic generation has too many variables.');
+    }
+    if (new Set(variables.map((variable) => variable.name)).size !== variables.length) {
+      throw new Error('Programmatic generation variable names must be unique.');
     }
     for (const variable of variables) {
       if (!/^[a-zA-Z0-9_.-]{1,64}$/.test(variable.name)) {
@@ -220,6 +302,32 @@ function assertProgrammaticWithinMemoryBudget(
   if (options.referenceImage && options.referenceImage.length > MAX_BATCH_REFERENCE_IMAGE_CHARS) {
     throw new Error('Reference image is too large for queued processing.');
   }
+}
+
+function hasPromptSource(recipe: ProgrammaticBatchRecipe): boolean {
+  if (recipe.promptTemplate?.trim() || recipe.template?.trim() || recipe.prompt?.trim() || recipe.basePrompt?.trim()) {
+    return true;
+  }
+
+  return Array.isArray(recipe.promptParts) && recipe.promptParts.some((part) => promptPartText(part).trim());
+}
+
+function promptSourceLength(recipe: ProgrammaticBatchRecipe): number {
+  const parts = [
+    recipe.promptTemplate,
+    recipe.template,
+    recipe.prompt,
+    recipe.basePrompt,
+    recipe.promptPrefix,
+    recipe.promptSuffix,
+    ...(recipe.promptParts ?? []).map(promptPartText),
+  ];
+
+  return parts.reduce((total, part) => total + (part?.length ?? 0), 0);
+}
+
+function promptPartText(part: ProgrammaticPromptPart): string {
+  return typeof part === 'string' ? part : part.text ?? '';
 }
 
 /** Creates a batch of avatar jobs. Returns the initial batch state (202 Accepted). */

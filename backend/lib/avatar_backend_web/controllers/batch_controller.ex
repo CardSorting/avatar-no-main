@@ -171,6 +171,10 @@ defmodule AvatarBackendWeb.BatchController do
   defp render_batch_error(conn, :missing_prompt_template, _fallback),
     do: error(conn, 400, "Programmatic generation must include a promptTemplate")
 
+  defp render_batch_error(conn, :invalid_prompt_parts, _fallback),
+    do:
+      error(conn, 400, "Programmatic generation promptParts must contain strings or text objects")
+
   defp render_batch_error(conn, :invalid_variables, _fallback) do
     error(
       conn,
@@ -181,6 +185,17 @@ defmodule AvatarBackendWeb.BatchController do
 
   defp render_batch_error(conn, :invalid_variant_count, _fallback),
     do: error(conn, 400, "Programmatic generation variants must be a positive integer")
+
+  defp render_batch_error(conn, :invalid_matrix_strategy, _fallback),
+    do: error(conn, 400, "Programmatic generation matrixStrategy must be cartesian or zip")
+
+  defp render_batch_error(conn, :invalid_zip_variables, _fallback),
+    do:
+      error(
+        conn,
+        400,
+        "Programmatic generation zip variables must have the same number of values"
+      )
 
   defp render_batch_error(conn, :too_many_variables, _fallback),
     do: error(conn, 400, "Programmatic generation has too many variables")
