@@ -20,11 +20,14 @@ defmodule AvatarBackend.LocalCredits do
     GenServer.call(__MODULE__, {:spend, uid, cost})
   end
 
-  def refund_credits(uid, _token, amount) when is_binary(uid) and is_integer(amount) and amount > 0 do
+  def refund_credits(uid, token, amount, request_id \\ nil)
+
+  def refund_credits(uid, _token, amount, _request_id)
+      when is_binary(uid) and is_integer(amount) and amount > 0 do
     GenServer.call(__MODULE__, {:refund, uid, amount})
   end
 
-  def refund_credits(_uid, _token, _amount), do: {:ok, :noop}
+  def refund_credits(_uid, _token, _amount, _request_id), do: {:ok, :noop}
 
   @impl true
   def init(_) do

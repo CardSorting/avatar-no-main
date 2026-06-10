@@ -10,6 +10,7 @@ defmodule AvatarBackendWeb.ConnCase do
       import Plug.Conn
       import Phoenix.ConnTest
       import AvatarBackendWeb.ConnCase
+      import AvatarBackendWeb.AuthHelpers
 
       @endpoint AvatarBackendWeb.Endpoint
     end

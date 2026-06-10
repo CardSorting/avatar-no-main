@@ -9,7 +9,7 @@ defmodule AvatarBackend.Application do
       [
         {Phoenix.PubSub, name: AvatarBackend.PubSub},
         AvatarBackend.FirebaseAdmin,
-        AvatarBackend.LocalCredits,
+        AvatarBackend.Ledger,
         AvatarBackend.Idempotency,
         AvatarBackend.RateLimiter,
         AvatarBackend.Gacha.Pulls,

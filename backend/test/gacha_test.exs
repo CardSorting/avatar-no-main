@@ -53,7 +53,7 @@ defmodule AvatarBackend.GachaTest do
   end
 
   test "create_pull claims a collectible globally" do
-    uid = Application.get_env(:avatar_backend, :user_id, "local")
+    uid = "test-user"
 
     assert {:ok, %{batch: batch, pull: pull}} = Gacha.create_pull(uid)
     assert batch.total_jobs == 1

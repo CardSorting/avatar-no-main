@@ -1,4 +1,4 @@
-defmodule AvatarBackendWeb.HomeLive do
+defmodule AvatarBackendWeb.ForgeLive do
   use AvatarBackendWeb, :live_view
 
   alias AvatarBackend.Gacha

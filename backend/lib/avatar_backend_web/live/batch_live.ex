@@ -37,13 +37,13 @@ defmodule AvatarBackendWeb.BatchLive do
         {:ok,
          socket
          |> put_flash(:error, "Forbidden")
-         |> push_navigate(to: ~p"/")}
+         |> push_navigate(to: ~p"/forge")}
 
       :error ->
         {:ok,
          socket
          |> put_flash(:error, "Batch not found")
-         |> push_navigate(to: ~p"/")}
+         |> push_navigate(to: ~p"/forge")}
     end
   end
 
@@ -76,7 +76,7 @@ defmodule AvatarBackendWeb.BatchLive do
         </div>
 
         <div :if={terminal?(@batch)} class="actions">
-          <a href={~p"/"} class="btn btn-secondary">Pull again</a>
+          <a href={~p"/forge"} class="btn btn-secondary">Pull again</a>
         </div>
 
         <div :if={!terminal?(@batch)} class="actions">
@@ -88,7 +88,7 @@ defmodule AvatarBackendWeb.BatchLive do
           >
             {if @cancelling, do: "Cancelling…", else: "Cancel pull"}
           </.button>
-          <a href={~p"/"} class="btn btn-secondary">Back</a>
+          <a href={~p"/forge"} class="btn btn-secondary">Back</a>
         </div>
       </section>
 

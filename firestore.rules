@@ -404,5 +404,21 @@ service cloud.firestore {
       allow read: if ownsResource();
       allow write: if false;
     }
+
+    // --- Cryptographic credit ledger (server-authoritative) ---
+
+    match /ledger_entries/{txId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow write: if false;
+    }
+
+    match /ledger_accounts/{accountId} {
+      allow read: if isSignedIn() && accountId == "user:" + request.auth.uid;
+      allow write: if false;
+    }
+
+    match /ledger_meta/{docId} {
+      allow read, write: if false;
+    }
   }
 }

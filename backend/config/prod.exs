@@ -13,3 +13,9 @@ config :avatar_backend, AvatarBackendWeb.Endpoint,
 
 config :avatar_backend, AvatarBackend.Batches,
   store: AvatarBackend.Batches.Store.Firestore
+
+config :avatar_backend, AvatarBackend.Ledger,
+  store: AvatarBackend.Ledger.Store.Firestore
+
+config :avatar_backend,
+  require_spend_request_id: true

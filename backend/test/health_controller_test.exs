@@ -7,8 +7,11 @@ defmodule AvatarBackendWeb.HealthControllerTest do
 
     assert body["status"] == "ok"
     assert body["mode"] == "headless"
-    assert body["auth"] == "none"
-    assert body["credits"] == "local"
+    assert body["auth"] == "firebase"
+    assert body["credits"] == "ledger"
+    assert body["ledgerStore"] == "file"
+    assert body["ledger"]["integrity"] == "ok"
+    assert is_integer(body["ledger"]["entries"])
   end
 
   test "/health carries the baseline security headers", %{conn: conn} do

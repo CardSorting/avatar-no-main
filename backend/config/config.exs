@@ -1,17 +1,34 @@
 import Config
 
 gacha_data_dir = Path.expand("tmp/gacha", Path.dirname(__DIR__))
+ledger_data_dir = Path.expand("tmp/ledger", Path.dirname(__DIR__))
 
 config :avatar_backend,
   gacha_data_dir: System.get_env("GACHA_DATA_DIR") || gacha_data_dir,
+  ledger_data_dir: System.get_env("LEDGER_DATA_DIR") || ledger_data_dir,
+  initial_credits: 1_000_000,
+  credits_limit: 1_000_000,
   port: String.to_integer(System.get_env("PORT") || "4000"),
-  user_id: System.get_env("AVATAR_USER_ID") || "local",
   subscription_tier: System.get_env("AVATAR_SUBSCRIPTION_TIER") || "studio",
-  credits_impl: AvatarBackend.LocalCredits,
+  credits_impl: AvatarBackend.LedgerCredits,
   http_timeout_ms: String.to_integer(System.get_env("HTTP_TIMEOUT_MS") || "15000"),
+  firebase_project_id:
+    System.get_env("FIREBASE_PROJECT_ID") || System.get_env("NEXT_PUBLIC_FIREBASE_PROJECT_ID") ||
+      System.get_env("GCP_PROJECT_ID"),
+  firebase_api_key:
+    System.get_env("FIREBASE_API_KEY") || System.get_env("NEXT_PUBLIC_FIREBASE_API_KEY"),
+  firebase_auth_domain:
+    System.get_env("FIREBASE_AUTH_DOMAIN") || System.get_env("NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN"),
+  firebase_storage_bucket:
+    System.get_env("FIREBASE_STORAGE_BUCKET") ||
+      System.get_env("NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET"),
+  firebase_messaging_sender_id:
+    System.get_env("FIREBASE_MESSAGING_SENDER_ID") ||
+      System.get_env("NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID"),
+  firebase_app_id: System.get_env("FIREBASE_APP_ID") || System.get_env("NEXT_PUBLIC_FIREBASE_APP_ID"),
+  verify_firebase_signature: System.get_env("VERIFY_FIREBASE_SIGNATURE", "true") != "false",
   firebase_service_account_json: System.get_env("FIREBASE_SERVICE_ACCOUNT_JSON"),
   firebase_service_account_path: System.get_env("GOOGLE_APPLICATION_CREDENTIALS"),
-  firebase_project_id: System.get_env("FIREBASE_PROJECT_ID") || System.get_env("GCP_PROJECT_ID"),
   batch_webhook_secret: System.get_env("BATCH_WEBHOOK_SECRET"),
   batch_webhook_timeout_ms:
     String.to_integer(System.get_env("BATCH_WEBHOOK_TIMEOUT_MS") || "10000")
@@ -55,6 +72,9 @@ config :avatar_backend, AvatarBackend.Batches,
     }
   },
   store: AvatarBackend.Batches.Store.InMemory
+
+config :avatar_backend, AvatarBackend.Ledger,
+  store: AvatarBackend.Ledger.Store.File
 
 env_config = "#{config_env()}.exs"
 

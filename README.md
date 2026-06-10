@@ -39,16 +39,13 @@ Single-user local avatar generation. Elixir/Phoenix backend with OpenRouter imag
 
 Open `http://localhost:4000` in a browser:
 
-- **Gacha pull** — rolls one random character reference + one random style recipe (equal odds, no rarity tiers)
-- **Reveal page** — watch the pull generate live with a display name like `Cipher Nine — Neon Arcade Runner` (not the raw prompt)
+- **Gacha pull** — claims one random uncollected `(character, variation)` pair and generates it live
+- **Reveal page** — progress and finished image with a display name like `Cipher Nine — Neon Arcade Runner`
 
-Gacha content is split for scale:
+### Gacha docs
 
-- `backend/priv/gacha/index.json` — model, categories, and the shared variation library (8+ styles)
-- `backend/priv/gacha/characters/<category>/*.json` — one manifest per base character
-- `backend/priv/gacha/media/` — character reference images
-
-Each base character inherits all index variations by default (minimum 8 per base). A pull claims one `(character, variation)` pair globally — the same character can still drop under a different variation for another user. Override a character's pool with `variationIds` or inline `variations` in its manifest. Claims persist in `backend/tmp/gacha/registry.json` (override with `GACHA_DATA_DIR`).
+- [How the gacha system works](docs/gacha-system.md) — pull lifecycle, registry, modules, configuration
+- [Extending characters and variations](docs/gacha-content.md) — adding bases, recipes, categories, validation rules
 
 ## API
 

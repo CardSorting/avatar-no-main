@@ -4,7 +4,9 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   @user_id "test-user"
 
   defp json(conn) do
-    put_req_header(conn, "content-type", "application/json")
+    conn
+    |> put_req_header("content-type", "application/json")
+    |> auth_conn(@user_id)
   end
 
   test "creates a batch and returns 202 with batch state", %{conn: conn} do
@@ -67,13 +69,13 @@ defmodule AvatarBackendWeb.BatchControllerTest do
     assert json_response(second_conn, 409)["error"] =~ "different batch request"
   end
 
-  test "accepts batch creation without auth headers", %{conn: conn} do
+  test "rejects batch creation without auth headers", %{conn: conn} do
     conn =
       conn
-      |> json()
+      |> put_req_header("content-type", "application/json")
       |> post("/api/batches", Jason.encode!(%{"jobs" => [%{"prompt" => "a"}]}))
 
-    assert json_response(conn, 202)["userId"] == @user_id
+    assert json_response(conn, 401)["error"] == "Unauthorized"
   end
 
   test "rejects an empty batch with 400", %{conn: conn} do

@@ -93,7 +93,7 @@ defmodule AvatarBackend.Avatar do
               complete_generation(uid, request_id, cost, reservation, image_url)
 
             {:error, reason} ->
-              refund_after_failure(uid, token, cost)
+              refund_after_failure(uid, token, cost, request_id)
               Logger.error("Avatar image storage failed for #{uid}: #{inspect(reason)}")
 
               broadcast(uid, request_id, "generation_failed", %{
@@ -105,7 +105,7 @@ defmodule AvatarBackend.Avatar do
           end
 
         {:error, reason} ->
-          refund_after_failure(uid, token, cost)
+          refund_after_failure(uid, token, cost, request_id)
 
           {status, body} = openrouter_error_response(reason)
 
@@ -140,6 +140,12 @@ defmodule AvatarBackend.Avatar do
 
       {:error, :insufficient_credits} ->
         {:error, 402, %{"error" => "Insufficient credits"}}
+
+      {:error, :invalid_amount} ->
+        {:error, 400, %{"error" => "Invalid credit amount"}}
+
+      {:error, :missing_request_id} ->
+        {:error, 400, %{"error" => "Request id is required for credit spends"}}
 
       {:error, :model_locked} ->
         {:error, 403, %{"error" => "HD Image Generation model is locked on the Free plan"}}
@@ -190,8 +196,8 @@ defmodule AvatarBackend.Avatar do
     {:ok, response}
   end
 
-  defp refund_after_failure(uid, token, cost) do
-    case Credits.refund_credits(uid, token, cost) do
+  defp refund_after_failure(uid, token, cost, request_id) do
+    case Credits.refund_credits(uid, token, cost, request_id) do
       {:ok, _} -> :ok
       refund_error -> Logger.error("Credit refund failed for #{uid}: #{inspect(refund_error)}")
     end

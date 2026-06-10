@@ -6,8 +6,17 @@ config :avatar_backend,
       System.tmp_dir!(),
       "avatar_gacha_test_registry_#{System.system_time(:millisecond)}.json"
     ),
+  ledger_path:
+    Path.join(
+      System.tmp_dir!(),
+      "avatar_ledger_test_journal_#{System.system_time(:millisecond)}.jsonl"
+    ),
+  initial_credits: 1_000,
+  credits_limit: 1_000,
   port: String.to_integer(System.get_env("TEST_PORT") || "4002"),
-  user_id: "test-user",
+  firebase_project_id: "shopmore-1e34b",
+  firebase_api_key: "test-firebase-api-key",
+  verify_firebase_signature: false,
   subscription_tier: "studio",
   require_idempotency_key: false,
   job_queue_manual_mode: true
@@ -23,5 +32,8 @@ config :avatar_backend, AvatarBackend.Batches,
   max_per_user_concurrency: 5,
   max_jobs_per_batch: 100,
   store: AvatarBackend.Batches.Store.InMemory
+
+config :avatar_backend, AvatarBackend.Ledger,
+  store: AvatarBackend.Ledger.Store.File
 
 config :logger, level: :warning

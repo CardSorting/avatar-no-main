@@ -32,6 +32,15 @@ defmodule AvatarBackendWeb do
     end
   end
 
+  def landing_live do
+    quote do
+      use Phoenix.LiveView,
+        layout: {AvatarBackendWeb.Layouts, :landing}
+
+      unquote(html_helpers())
+    end
+  end
+
   def live_component do
     quote do
       use Phoenix.LiveComponent
