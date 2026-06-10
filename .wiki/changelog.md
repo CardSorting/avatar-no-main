@@ -223,4 +223,6 @@ Tracked in [docs/roadmap.md](../docs/roadmap.md). Summary:
 - [Contributing guide](../docs/contributing.md)
 - [Roadmap](../docs/roadmap.md)
 - [Architecture decisions](../docs/decisions/README.md)
+- [LiveView realtime](../docs/architecture/liveview-realtime.md)
+- [CI](../docs/ci.md)
 - [Development guide](../docs/development.md)

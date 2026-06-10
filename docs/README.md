@@ -9,6 +9,7 @@ Galx (Avatar Forge) is an Elixir/Phoenix LiveView app for prompt-led avatar gene
 | Run the app locally | [Development guide](development.md) |
 | Contribute code, content, or docs | [Contributing](contributing.md) |
 | See planned features and priorities | [Roadmap](roadmap.md) |
+| Understand LiveView realtime (PubSub vs polling) | [Architecture](architecture/README.md) |
 | Understand sign-in (browser + API) | [Authentication](authentication.md) |
 | Learn how gacha pulls and rotation work | [Gacha system](gacha-system.md) |
 | Add characters or style variations | [Gacha content](gacha-content.md) |
@@ -65,6 +66,8 @@ flowchart TB
 | [Development](development.md) | Setup, env vars, scripts, testing, resetting local data |
 | [Contributing](contributing.md) | Workflow, conventions, PR checklist, module layout |
 | [Roadmap](roadmap.md) | Planned features, priorities, portrait backlog |
+| [Architecture](architecture/README.md) | LiveView realtime, system layers |
+| [CI](ci.md) | GitHub Actions workflow and local parity |
 | [Authentication](authentication.md) | Firebase browser flow, API tokens, session plugs |
 | [Gacha system](gacha-system.md) | Booster cases, featured rotation, pulls, watchlist, realtime |
 | [Gacha content](gacha-content.md) | Characters, variations, print runs, portraits |
@@ -168,4 +171,4 @@ cd backend && mix test
 
 189 tests cover gacha rotation, watchlist, activity feeds, marketplace domain logic, batches, and Firebase auth helpers. Marketplace LiveView UX is documented in [marketplace.md](marketplace.md); run `mix test test/marketplace_test.exs` after backend changes.
 
-**Contributing:** see [contributing.md](contributing.md) for PR expectations and code conventions. **Planned work:** [roadmap.md](roadmap.md).
+**Contributing:** see [contributing.md](contributing.md) for PR expectations and code conventions. **Planned work:** [roadmap.md](roadmap.md). **CI:** [ci.md](ci.md) (runs on every PR).

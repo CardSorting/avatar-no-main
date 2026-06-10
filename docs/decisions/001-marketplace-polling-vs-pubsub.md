@@ -26,4 +26,4 @@ Gacha PubSub remains limited to rotation banner sync on marketplace **home** via
 
 Suggested topic: `marketplace:auction:<auction_id>` with events `bid_placed`, `outbid`, `settled`.
 
-See [Roadmap — Marketplace Next](../roadmap.md#marketplace--next).
+See [Roadmap — Marketplace Next](../roadmap.md#marketplace--next) and [LiveView realtime architecture](../architecture/liveview-realtime.md).

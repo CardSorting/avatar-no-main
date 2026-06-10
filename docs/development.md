@@ -96,7 +96,7 @@ cd backend && mix test test/marketplace_test.exs   # domain: auctions, bids, bro
 cd backend && mix test test/firebase_auth_test.exs
 ```
 
-The full suite is **189 tests** (as of current tree). Gacha tests reset `Stock`, `Registry`, and `Watchlist` in setup to avoid cross-test leakage.
+The full suite is **189 tests**. The same command runs in [CI](ci.md) on every pull request. Gacha tests reset `Stock`, `Registry`, and `Watchlist` in setup to avoid cross-test leakage.
 
 ## Resetting local state
 
@@ -202,6 +202,8 @@ cd backend && mix test test/marketplace_test.exs
 
 - [Contributing](contributing.md)
 - [Roadmap](roadmap.md)
+- [CI](ci.md)
+- [Architecture](architecture/README.md)
 - [Authentication](authentication.md)
 - [Gacha system](gacha-system.md)
 - [Gacha content](gacha-content.md)

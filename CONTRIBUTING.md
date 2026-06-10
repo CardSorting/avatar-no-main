@@ -10,6 +10,8 @@ Quick links:
 |-------|--------|
 | Local setup | [docs/development.md](docs/development.md) |
 | Planned work & priorities | [docs/roadmap.md](docs/roadmap.md) |
+| LiveView realtime design | [docs/architecture/liveview-realtime.md](docs/architecture/liveview-realtime.md) |
+| CI checks | [docs/ci.md](docs/ci.md) |
 | Marketplace UX reference | [docs/marketplace.md](docs/marketplace.md) |
 | Gacha catalog (no Elixir required) | [docs/gacha-content.md](docs/gacha-content.md) |
 | Documentation hub | [docs/README.md](docs/README.md) |

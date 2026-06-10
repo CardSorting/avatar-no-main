@@ -20,7 +20,7 @@ Rough sequencing for contributors — not hard release dates.
 | **M0** | Marketplace UX foundation | Browse, closing soon, recent sales, my activity, sell, polling, presenter labels | **Done** |
 | **M1** | Marketplace realtime & quality | PubSub bids, LiveView tests, client countdown hook | **Next** |
 | **M2** | Content completeness | All 9 character portraits; rotation exhaustion copy | **Next** |
-| **M3** | Integrator & ops | Marketplace OpenAPI, CI on PR, Firestore staging soak | Planned |
+| **M3** | Integrator & ops | Marketplace OpenAPI, CI on PR, Firestore staging soak | In progress (CI done) |
 | **M4** | Engagement & growth | Saved listings, email/push watchlist, price history | Planned |
 
 M1 and M2 can proceed in parallel (different skill sets: Elixir LiveView vs. art/catalog).
@@ -162,7 +162,7 @@ Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required
 
 | Item | Status | Notes |
 |------|--------|-------|
-| **CI pipeline** | Planned | GitHub Actions: `mix compile --warnings-as-errors`, `mix test` on PR |
+| **CI pipeline** | Done | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) — see [CI guide](ci.md) |
 | **Firestore marketplace in staging** | Planned | Dev uses `Store.InMemory`; validate Firestore adapter under load |
 | **Legal / policy pages** | Planned | `/legal/*` terms, privacy — not present (legacy Next.js scratchpad item) |
 | **Observability** | Exploring | Structured logs for bid/settle; health check extensions |
@@ -176,8 +176,9 @@ Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required
 |------|--------|-------|
 | **Contributing guide** | Done | [contributing.md](contributing.md) |
 | **Roadmap** | Done | This file |
-| **LiveView architecture diagram** | Planned | Sequence for polling vs PubSub — see [ADR 001](decisions/001-marketplace-polling-vs-pubsub.md) |
+| **LiveView architecture diagram** | Done | [architecture/liveview-realtime.md](architecture/liveview-realtime.md) |
 | **ADR / decision log** | Started | [docs/decisions/](decisions/README.md) |
+| **CI documentation** | Done | [ci.md](ci.md) |
 
 ---
 
@@ -222,3 +223,5 @@ When you complete a roadmap item, update:
 - [Gacha content](gacha-content.md) — portrait and catalog work
 - [Development](development.md) — local setup and QA
 - [Architecture decisions](decisions/README.md) — ADR index
+- [LiveView realtime](architecture/liveview-realtime.md) — PubSub vs polling
+- [CI](ci.md) — GitHub Actions

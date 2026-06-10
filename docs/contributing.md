@@ -53,6 +53,8 @@ cd backend && mix compile --warnings-as-errors
 cd backend && mix test
 ```
 
+These match the [CI workflow](ci.md). GitHub Actions runs the same steps on every pull request.
+
 For marketplace domain changes:
 
 ```sh
@@ -77,7 +79,7 @@ Include in the PR description:
 
 Link related roadmap items from [Roadmap](roadmap.md) when applicable.
 
-GitHub pull requests use the [PR template](../.github/PULL_REQUEST_TEMPLATE.md) when opened on github.com.
+GitHub pull requests use the [PR template](../.github/PULL_REQUEST_TEMPLATE.md) when opened on github.com. Issue templates: [bug report](../.github/ISSUE_TEMPLATE/bug_report.md), [feature request](../.github/ISSUE_TEMPLATE/feature_request.md).
 
 ## Worked examples
 
@@ -289,3 +291,5 @@ Avoid one-word commits (`fix`, `wip`) on shared branches.
 - [Gacha content](gacha-content.md) — catalog contributions without Elixir
 - [Marketplace](marketplace.md) — current LiveView UX reference
 - [Architecture decisions](decisions/README.md) — ADRs for non-obvious choices
+- [LiveView realtime](architecture/liveview-realtime.md) — PubSub vs polling
+- [CI](ci.md) — automated checks on PRs

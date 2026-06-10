@@ -39,6 +39,8 @@ Open `http://localhost:4000`. See [docs/development.md](docs/development.md) for
 | [docs/contributing.md](docs/contributing.md) | How to contribute, conventions, PR checklist |
 | [docs/roadmap.md](docs/roadmap.md) | Planned features and priorities |
 | [docs/decisions/](docs/decisions/README.md) | Architecture decision records |
+| [docs/architecture/](docs/architecture/README.md) | LiveView realtime, system layers |
+| [docs/ci.md](docs/ci.md) | GitHub Actions CI |
 
 ## Authentication
 
@@ -178,9 +180,11 @@ App config: `gacha_rotation_per_cycle` = **3** featured collections per banner.
 
 ```sh
 npm run build
-cd backend && mix test    # 189 tests
+cd backend && mix test    # 189 tests — also runs in CI on PRs
 npm run clean
 ```
+
+See [docs/ci.md](docs/ci.md) for the GitHub Actions workflow.
 
 ## Production
 

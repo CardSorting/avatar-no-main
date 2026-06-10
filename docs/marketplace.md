@@ -483,10 +483,9 @@ These are intentional gaps in the current release. See [Roadmap](roadmap.md) for
 
 ## Related
 
-- [Architecture decisions](decisions/001-marketplace-polling-vs-pubsub.md) — why polling before PubSub
+- [Architecture — LiveView realtime](architecture/liveview-realtime.md) — why polling before PubSub
 - [Roadmap](roadmap.md) — planned marketplace and platform work
 - [Contributing](contributing.md) — pick up Next items, PR checklist
-
 - [Gacha system](gacha-system.md) — how instances are minted; forge banner on marketplace home
 - [Gacha content](gacha-content.md) — character catalog that defines hubs
 - [Authentication](authentication.md) — bids and listings require sign-in / bearer token
