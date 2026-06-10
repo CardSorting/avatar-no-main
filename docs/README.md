@@ -175,6 +175,6 @@ Full route tables and examples live in the [root README](../README.md) and per-t
 cd backend && mix test
 ```
 
-197 tests cover gacha rotation, watchlist, activity feeds, marketplace domain logic, marketplace PubSub, LiveView smoke tests, batches, and Firebase auth helpers.
+199 tests cover gacha rotation, watchlist, activity feeds, marketplace domain logic, marketplace PubSub, LiveView smoke tests, batches, and Firebase auth helpers.
 
 **Contributing:** see [contributing.md](contributing.md) for PR expectations and code conventions. **Planned work:** [roadmap.md](roadmap.md). **CI:** [ci.md](ci.md) (runs on every PR).

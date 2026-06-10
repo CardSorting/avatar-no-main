@@ -43,6 +43,29 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
     assert html =~ "My activity" or html =~ "Selling" or html =~ "Winning"
   end
 
+  test "listing detail includes live countdown hook for active auction", %{conn: conn} do
+    {seller, collectible_id, character} = seed_collected_avatar("lv-listing")
+
+    assert {:ok, auction} =
+             Marketplace.create_auction(seller, %{
+               "collectibleId" => collectible_id,
+               "startPrice" => 75,
+               "durationSeconds" => 3600
+             })
+
+    path = "/marketplace/characters/#{character.id}/listings/#{auction["id"]}"
+    {:ok, _view, html} = live(conn, path)
+
+    assert html =~ "phx-hook=\"MarketplaceCountdown\""
+    assert html =~ "data-ends-at="
+    assert html =~ "Time left:"
+  end
+
+  test "ending soon page loads for guests", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/marketplace/ending-soon")
+    assert html =~ "Closing soon"
+  end
+
   defp seed_collected_avatar(uid) do
     {:ok, index} = Catalog.load_index()
     character = hd(index.characters)

@@ -184,11 +184,11 @@ App config: `gacha_rotation_per_cycle` = **3** featured collections per banner.
 
 ```sh
 npm run build
-cd backend && mix test    # 197 tests
+cd backend && mix test    # 199 tests
 npm run clean
 ```
 
-See [docs/ci.md](docs/ci.md) for the GitHub Actions workflow (197 tests).
+See [docs/ci.md](docs/ci.md) for the GitHub Actions workflow (199 tests).
 
 ## Production
 

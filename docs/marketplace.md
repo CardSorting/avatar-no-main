@@ -313,7 +313,7 @@ Ownership transfer on sale updates `Registry` via `transfer_ownership/3`.
 | Module | Role |
 |--------|------|
 | `AvatarBackendWeb.MarketplaceLive` | Routes, `apply_action`, events, refresh timers |
-| `AvatarBackendWeb.MarketplaceComponents` | UI components (nav, cards, forms, empty states) |
+| `AvatarBackendWeb.MarketplaceComponents` | UI components (nav, cards, forms, countdown hook) |
 | `AvatarBackend.Marketplace` | Public API: browse, bid, sell, settle, overview |
 | `AvatarBackend.Marketplace.Auction` | Listing struct + JSON map |
 | `AvatarBackend.Marketplace.CharacterHub` | Per-character stats and browse cards |
@@ -482,8 +482,8 @@ These are intentional gaps in the current release. See [Roadmap](roadmap.md) for
 | Real-time bid PubSub | Shipped — LiveView subscribes; polling fallback on timers | [LiveView realtime](architecture/liveview-realtime.md) |
 | Watchlist / saved listings | Not implemented | [Marketplace — Next](roadmap.md#marketplace--next) |
 | Price history charts | Not implemented | [Marketplace — Next](roadmap.md#marketplace--next) |
-| Client-side live countdown | Server labels only | [Marketplace — Next](roadmap.md#marketplace--next) |
-| LiveView tests | Started (3 smoke tests) | [Contributing — Testing](contributing.md#testing) |
+| Client-side live countdown | Shipped — `MarketplaceCountdown` JS hook on listing detail | [LiveView realtime](architecture/liveview-realtime.md) |
+| LiveView tests | Started (5 smoke tests) | [Contributing — Testing](contributing.md#testing) |
 
 ## Related
 

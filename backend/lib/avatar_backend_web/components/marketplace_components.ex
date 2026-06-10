@@ -4,6 +4,27 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
 
   alias AvatarBackend.Marketplace.Presenter
 
+  attr :listing, :map, required: true
+  attr :class, :string, default: nil
+  attr :suffix, :string, default: "main"
+
+  def marketplace_countdown(assigns) do
+    ~H"""
+    <span
+      :if={@listing["active"] and is_binary(@listing["endsAt"])}
+      id={"marketplace-countdown-#{@listing["id"]}-#{@suffix}"}
+      class={["marketplace-countdown", @class]}
+      phx-hook="MarketplaceCountdown"
+      data-ends-at={@listing["endsAt"]}
+      data-starts-at={@listing["startsAt"]}
+      data-ended-label="Ended"
+      aria-live="polite"
+    >
+      {@listing["timeRemainingLabel"]}
+    </span>
+    """
+  end
+
   attr :active, :atom, required: true
   attr :signed_in, :boolean, default: false
   attr :ending_soon_count, :integer, default: 0
@@ -1103,8 +1124,8 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           <span :if={@owner? and not @sold?} class="marketplace-badge-owner">Your listing</span>
           <span :if={@high_bidder? and not @sold? and not @owner?} class="marketplace-badge-winning">High bidder</span>
           <span :if={@listing["endingSoon"] and not @sold?} class="marketplace-badge-ending">
-            {@listing["timeRemainingLabel"]}
-          </span>
+          <.marketplace_countdown listing={@listing} suffix="card" />
+        </span>
           <span :if={@sold?} class="marketplace-badge-sold">Sold</span>
         </div>
         <div class="marketplace-card-body">
@@ -1209,7 +1230,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       <div class="marketplace-detail-media">
         <img src={@listing["imageUrl"]} alt={@listing["title"]} />
         <span :if={@listing["endingSoon"]} class="marketplace-badge-ending">
-          {@listing["timeRemainingLabel"]}
+          <.marketplace_countdown listing={@listing} suffix="badge" />
         </span>
       </div>
 
@@ -1231,7 +1252,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         <h1>{@listing["title"]}</h1>
         <p :if={@listing["description"]} class="lead">{@listing["description"]}</p>
 
-        <aside class="marketplace-purchase-box">
+        <aside class="marketplace-purchase-box" data-marketplace-countdown-scope>
           <p class="marketplace-purchase-price">
             {if @listing["status"] == "sold",
               do: Presenter.sold_price_label(@listing),
@@ -1246,6 +1267,10 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
               style={"width: #{trunc(@auction_progress * 100)}%"}
             />
           </div>
+          <p :if={@listing["active"]} class="marketplace-purchase-countdown">
+            <strong>Time left:</strong>
+            <.marketplace_countdown listing={@listing} suffix="purchase" class="marketplace-countdown-prominent" />
+          </p>
           <p :if={@listing["active"]} class="marketplace-purchase-ends">
             {@listing["endsAtLabel"]}
           </p>
@@ -1390,7 +1415,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           </div>
           <div>
             <dt>Time left</dt>
-            <dd>{@listing["timeRemainingLabel"]}</dd>
+            <dd><.marketplace_countdown listing={@listing} suffix="facts" /></dd>
           </div>
           <div>
             <dt>Ends</dt>
@@ -1447,7 +1472,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     <div :if={@can_bid} class="marketplace-mobile-bid-bar">
       <div>
         <strong>{@listing["priceLabel"]}</strong>
-        <span>{@listing["timeRemainingLabel"]}</span>
+        <.marketplace_countdown listing={@listing} suffix="mobile" />
       </div>
       <button type="button" class="button" phx-click="quick_bid" disabled={not @can_submit_bid} phx-disable-with="…">
         Bid {@listing["minimumBid"]}

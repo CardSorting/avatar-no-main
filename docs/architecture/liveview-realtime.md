@@ -1,6 +1,6 @@
 # LiveView realtime architecture
 
-How Galx keeps browser UI fresh: **PubSub** for gacha feeds, **polling** for marketplace listings today, and the planned **PubSub bid path**.
+How Galx keeps browser UI fresh: **PubSub** for gacha feeds and marketplace bids, **polling** as fallback, and a **client countdown** hook for listing timers.
 
 **Decision record:** [ADR 001 — polling vs PubSub](../decisions/001-marketplace-polling-vs-pubsub.md)
 
@@ -13,7 +13,7 @@ How Galx keeps browser UI fresh: **PubSub** for gacha feeds, **polling** for mar
 | Landing pull feed | PubSub | `gacha:activity` → `pull_collected` |
 | Forge + landing banner | PubSub | `gacha:rotation` → `rotation_tick`, `rotation_changed` |
 | Marketplace home banner | PubSub (via `GachaLiveSync`) | Same rotation topics |
-| Marketplace listings | Polling + **PubSub** | `marketplace:auction:{id}` bid/settle; `marketplace:user:{uid}` outbid |
+| Marketplace listings | Polling + PubSub + **client countdown** | Hook updates labels every second on listing detail |
 | Batch reveal | PubSub | `batch:<id>` job progress |
 | Marketplace bids (future) | PubSub (planned) | `marketplace:auction:<id>` |
 
@@ -157,6 +157,14 @@ Unsubscribe on leave or when navigating away.
 2. Subscribe listing + my-activity LiveViews; handle `%Phoenix.Socket.Broadcast{}`.
 3. Add LiveView tests for subscribe + event handling.
 4. Reduce or remove listing poll interval once PubSub path is reliable (keep slow poll as fallback optional).
+
+---
+
+## Client countdown (shipped)
+
+`priv/static/assets/marketplace.js` — `MarketplaceCountdown` hook on `window.AvatarHooks`.
+
+The `marketplace_countdown/1` component sets `data-ends-at` / `data-starts-at` on listing detail, mobile bid bar, and ending-soon badges. The hook updates labels every second and animates the timer bar inside `data-marketplace-countdown-scope`. Server `Presenter` labels remain the SSR fallback.
 
 ---
 

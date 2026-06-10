@@ -2095,6 +2095,31 @@ input[type="text"]:focus {
   top: 0;
 }
 
+.marketplace-purchase-countdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  align-items: baseline;
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+}
+
+.marketplace-countdown-prominent {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-accent, #7c5cff);
+}
+
+.marketplace-countdown {
+  font-variant-numeric: tabular-nums;
+}
+
+.marketplace-mobile-bid-bar .marketplace-countdown {
+  display: block;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
 .marketplace-timer-bar {
   background: rgba(255, 255, 255, 0.06);
   border-radius: 999px;

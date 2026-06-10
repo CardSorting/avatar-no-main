@@ -18,7 +18,7 @@ Rough sequencing for contributors — not hard release dates.
 | Milestone | Theme | Key deliverables | Status |
 |-----------|-------|------------------|--------|
 | **M0** | Marketplace UX foundation | Browse, closing soon, recent sales, my activity, sell, polling, presenter labels | **Done** |
-| **M1** | Marketplace realtime & quality | PubSub bids, LiveView tests, client countdown hook | **Next** |
+| **M1** | Marketplace realtime & quality | PubSub bids, LiveView tests, client countdown hook | In progress (PubSub + countdown shipped) |
 | **M2** | Content completeness | All 9 character portraits; rotation exhaustion copy | **Next** |
 | **M3** | Integrator & ops | Marketplace OpenAPI, CI on PR, Firestore staging soak | In progress (CI + OpenAPI done) |
 | **M4** | Engagement & growth | Saved listings, email/push watchlist, price history | Planned |
@@ -56,7 +56,7 @@ What the app does today — documented in detail in the linked guides.
 
 - Firebase auth (browser session + bearer API)
 - File-backed gacha registry/watchlist; in-memory dev marketplace/batches; Firestore prod path for batches, ledger, marketplace
-- **197** ExUnit tests; OpenAPI for batches and marketplace
+- **199** ExUnit tests; OpenAPI for batches and marketplace
 
 → [Development](development.md), [Authentication](authentication.md), [Marketplace API](marketplace-api.md)
 
@@ -69,9 +69,9 @@ These items directly extend the current UX strategy and are called out in [Known
 | Item | Status | Notes |
 |------|--------|-------|
 | **Real-time bid updates (PubSub)** | Done | `Marketplace.Broadcasts` + `MarketplaceLiveSync`; topics `marketplace:auction:*`, `marketplace:user:*` |
-| **Client-side countdown timers** | Next | Server labels today; add JS hook for second-by-second display |
+| **Client-side countdown timers** | Done | `MarketplaceCountdown` hook in `priv/static/assets/marketplace.js` |
 | **Saved listings / watchlist** | Planned | Save auctions; notify when outbid or ending soon |
-| **LiveView test suite** | Started | `test/marketplace_live_test.exs` — expand bid/outbid coverage |
+| **LiveView test suite** | Started | `test/marketplace_live_test.exs` (5 tests) |
 | **Price history & charts** | Planned | Per-character floor over time; needs persisted sale snapshots beyond current recent-sales feed |
 | **Buy-now / fixed price** | Exploring | Today is auction-only; evaluate vs. credits escrow model |
 | **Collection offers** | Exploring | Bulk bid or offer on any listing in a hub — not in domain model |
@@ -88,7 +88,7 @@ flowchart LR
 
 1. ~~**PubSub**~~ — shipped; polling remains as fallback on listing/my pages
 2. **LiveView tests** — expand beyond guest mount smoke tests
-3. **Countdown hook** — pure front-end; no domain change
+3. ~~**Countdown hook**~~ — shipped (`marketplace.js` + `MarketplaceCountdown` hook)
 4. **Watchlist** — new store fields + my-activity tab
 5. **Price history** — Firestore aggregation or nightly rollups
 

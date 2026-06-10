@@ -209,7 +209,7 @@ docs/                           # You are here
 | Controllers | `gacha_controller_test.exs`, `batch_controller_test.exs` | HTTP status + JSON shape |
 | Auth | `firebase_auth_test.exs` | Token verification helpers |
 
-**197 tests** in the full suite (`cd backend && mix test`).
+**199 tests** in the full suite (`cd backend && mix test`).
 
 ### What we want more of
 
