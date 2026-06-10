@@ -26,9 +26,18 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     {"Lowest price", "price_asc"}
   ]
 
+  @sales_sort_options [
+    {"Newest first", "newest"},
+    {"Price: high to low", "price_desc"},
+    {"Price: low to high", "price_asc"}
+  ]
+
   @listing_refresh_ms 30_000
   @listing_refresh_urgent_ms 15_000
   @collection_refresh_ms 45_000
+  @activity_refresh_ms 60_000
+  @ending_soon_refresh_ms 45_000
+  @index_refresh_ms 90_000
 
   @impl true
   def mount(_params, _session, socket) do
@@ -60,6 +69,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
      |> assign(:explore_characters, [])
      |> assign(:browse_view, "all")
      |> assign(:browse_sort, "listings_desc")
+     |> assign(:character_floors, %{})
      |> assign(:ending_soon_count, ending_soon_count)}
   end
 
@@ -68,7 +78,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     socket =
       socket
       |> assign(:category_filter, params["category"] || "")
-      |> assign(:sort, params["sort"] || "ending_soon")
+      |> assign(:sort, params["sort"] || default_sort(socket.assigns.live_action))
       |> assign(:sort_options, @sort_options)
       |> assign(:collection_tab, parse_collection_tab(params["tab"]))
       |> assign(:listing_filter, params["filter"] || "all")
@@ -76,6 +86,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> assign(:browse_view, params["view"] || "all")
       |> assign(:browse_sort, params["browse_sort"] || "listings_desc")
       |> assign(:browse_sort_options, @browse_sort_options)
+      |> assign(:sales_sort_options, @sales_sort_options)
       |> assign(:activity_tab, parse_activity_tab(params["tab"]))
       |> assign(:credits, user_credits(socket))
       |> assign(:ending_soon_count, ending_soon_count(socket))
@@ -105,8 +116,32 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       end
 
     socket =
+      if Phoenix.LiveView.connected?(socket) and action == :my do
+        Process.send_after(self(), :refresh_activity, @activity_refresh_ms)
+        socket
+      else
+        socket
+      end
+
+    socket =
       if Phoenix.LiveView.connected?(socket) and action == :character and not socket.assigns.page_loading do
         Process.send_after(self(), :refresh_collection, @collection_refresh_ms)
+        socket
+      else
+        socket
+      end
+
+    socket =
+      if Phoenix.LiveView.connected?(socket) and action == :ending_soon do
+        Process.send_after(self(), :refresh_ending_soon, @ending_soon_refresh_ms)
+        socket
+      else
+        socket
+      end
+
+    socket =
+      if Phoenix.LiveView.connected?(socket) and action == :index do
+        Process.send_after(self(), :refresh_index, @index_refresh_ms)
         socket
       else
         socket
@@ -197,7 +232,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
          {:ok, overview} <- Marketplace.overview() do
       socket
       |> assign(:page_title, "Recent sales")
-      |> assign(:listings, sales)
+      |> assign(:listings, sort_sales(sales, socket.assigns.sort))
       |> assign(:characters, [])
       |> assign(:character, nil)
       |> assign(:listing, nil)
@@ -248,7 +283,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       uid = socket.assigns.user_id
 
       with {:ok, selling} <- Marketplace.list_seller_auctions(uid),
-           {:ok, bidding} <- Marketplace.list_bidder_auctions(uid) do
+           {:ok, bidding} <- Marketplace.list_bidder_auctions(uid),
+           {:ok, overview} <- Marketplace.overview() do
         socket
         |> assign(:page_title, "My activity")
         |> assign(:my_selling, selling)
@@ -259,6 +295,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         |> assign(:listing, nil)
         |> assign(:overview, nil)
         |> assign(:credits, user_credits(socket))
+        |> assign(:ending_soon_count, overview["endingSoonCount"])
       else
         _ -> socket |> put_flash(:error, "Could not load your activity")
       end
@@ -267,12 +304,19 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   defp apply_action(socket, :sell, _params) do
     require_auth(socket, fn socket ->
-      with {:ok, sellable} <- Marketplace.list_sellable_collectibles(socket.assigns.user_id) do
+      with {:ok, sellable} <- Marketplace.list_sellable_collectibles(socket.assigns.user_id),
+           {:ok, characters} <- Marketplace.browse_characters() do
         first = List.first(sellable)
+
+        floors =
+          characters
+          |> Enum.filter(&is_integer(&1["floorPrice"]))
+          |> Map.new(&{&1["characterId"], &1["floorPrice"]})
 
         socket
         |> assign(:page_title, "Sell an avatar")
         |> assign(:sellable, sellable)
+        |> assign(:character_floors, floors)
         |> assign(:sell_collectible_id, first && first["collectibleId"])
         |> assign(:sell_price, 100)
         |> assign(:characters, [])
@@ -308,6 +352,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         :if={is_binary(@user_id) and @user_id != ""}
         credits={@credits}
         signed_in
+        ending_soon_count={@ending_soon_count}
       />
 
       <%= case @live_action do %>
@@ -382,6 +427,12 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           value={@overview["charactersWithListings"]}
           href={~p"/marketplace?view=listings"}
         />
+        <MarketplaceComponents.stat_card
+          :if={@overview["recentSalesCount"] > 0}
+          label="Recent sales"
+          value={@overview["recentSalesCount"]}
+          href={~p"/marketplace/recent-sales"}
+        />
       </div>
     </header>
 
@@ -394,7 +445,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     <MarketplaceComponents.index_section_nav
       show_ending_soon={@overview && @overview["endingSoon"] != []}
       show_browse
-      show_sales={@overview && @overview["recentSales"] != []}
+      show_sales
     />
 
     <MarketplaceComponents.how_it_works />
@@ -403,6 +454,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       :if={@overview && @overview["endingSoonCount"] > 0}
       count={@overview["endingSoonCount"]}
     />
+
+    <MarketplaceComponents.index_refresh_note :if={@overview && @overview["activeListings"] > 0} />
 
     <MarketplaceComponents.search_bar
       query={@search_query}
@@ -433,6 +486,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           :for={listing <- @overview["endingSoon"]}
           listing={listing}
           show_collection
+          user_id={@user_id}
         />
       </div>
     </section>
@@ -524,6 +578,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       ]}
     />
 
+    <MarketplaceComponents.ending_soon_guest_cta :if={is_nil(@user_id) or @user_id == ""} />
+
     <section class="panel">
       <MarketplaceComponents.collection_tip />
       <div class="marketplace-collection-toolbar">
@@ -532,15 +588,19 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         </p>
         <MarketplaceComponents.sort_select options={@sort_options} value={@sort} />
       </div>
+      <MarketplaceComponents.ending_soon_refresh_note :if={@listings != []} />
       <div :if={@listings != []} class="marketplace-listing-grid">
         <MarketplaceComponents.listing_card
           :for={listing <- @listings}
           listing={listing}
           show_collection
+          user_id={@user_id}
         />
       </div>
       <MarketplaceComponents.empty_ending_soon :if={@listings == []} />
     </section>
+
+    <MarketplaceComponents.subpage_footer signed_in={is_binary(@user_id) and @user_id != ""} />
     """
   end
 
@@ -558,7 +618,19 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       ]}
     />
 
+    <MarketplaceComponents.recent_sales_guest_cta :if={is_nil(@user_id) or @user_id == ""} />
+
     <section class="panel">
+      <div class="marketplace-collection-toolbar">
+        <p class="marketplace-toolbar-count">
+          {sales_count_label(length(@listings))}
+        </p>
+        <MarketplaceComponents.sort_select
+          options={@sales_sort_options}
+          value={@sort}
+          name="sales_sort"
+        />
+      </div>
       <div :if={@listings != []} class="marketplace-listing-grid">
         <MarketplaceComponents.listing_card
           :for={listing <- @listings}
@@ -570,8 +642,11 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       <MarketplaceComponents.empty_sales
         :if={@listings == []}
         message="When avatars sell on the marketplace, they'll show up here with the final price."
+        show_actions
       />
     </section>
+
+    <MarketplaceComponents.subpage_footer signed_in={is_binary(@user_id) and @user_id != ""} />
     """
   end
 
@@ -586,11 +661,19 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     character_id = assigns.character && assigns.character["character"]["id"]
     hub = assigns.character && assigns.character["hub"]
 
+    ending_soon_in_collection =
+      if assigns.listings do
+        Enum.count(assigns.listings, & &1["endingSoon"])
+      else
+        0
+      end
+
     assigns =
       assigns
       |> assign(:filtered_listings, filtered_listings)
       |> assign(:character_id, character_id)
       |> assign(:hub, hub)
+      |> assign(:ending_soon_in_collection, ending_soon_in_collection)
 
     ~H"""
     <MarketplaceComponents.collection_skeleton :if={@page_loading} />
@@ -608,6 +691,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         hub={@character["hub"]}
         signed_in={is_binary(@user_id) and @user_id != ""}
         sort={@sort}
+        ending_soon_count={@ending_soon_in_collection}
       />
 
       <MarketplaceComponents.collection_guest_cta
@@ -636,11 +720,13 @@ defmodule AvatarBackendWeb.MarketplaceLive do
               item_count={length(@filtered_listings)}
             />
             <MarketplaceComponents.collection_tip :if={@filtered_listings != []} />
+            <MarketplaceComponents.collection_refresh_note :if={@filtered_listings != []} />
             <div :if={@filtered_listings != []} class="marketplace-listing-grid">
               <MarketplaceComponents.listing_card
                 :for={listing <- @filtered_listings}
                 listing={listing}
                 character_id={@character_id}
+                user_id={@user_id}
               />
             </div>
             <MarketplaceComponents.empty_listings
@@ -673,6 +759,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       <% end %>
 
       <MarketplaceComponents.explore_collections characters={@explore_characters} />
+
+      <MarketplaceComponents.subpage_footer signed_in={is_binary(@user_id) and @user_id != ""} />
     </div>
     """
   end
@@ -716,6 +804,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       related_listings={@related_listings}
       listing_url={@listing_url}
     />
+
+    <MarketplaceComponents.subpage_footer signed_in={is_binary(@user_id) and @user_id != ""} />
     """
   end
 
@@ -736,6 +826,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     <MarketplaceComponents.activity_summary
       selling_count={length(@my_selling)}
       winning_count={length(@my_bidding)}
+      credits={@credits}
+      ending_soon_count={@ending_soon_count}
     />
 
     <MarketplaceComponents.activity_subnav
@@ -744,18 +836,24 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       active_tab={@activity_tab}
     />
 
+    <MarketplaceComponents.activity_refresh_note />
+
     <section
       id="selling"
       class={["panel", "marketplace-activity-section", @activity_tab == :winning && "marketplace-activity-hidden"]}
     >
       <h2>What I'm selling</h2>
       <p class="marketplace-section-lead">Live listings from your inventory across all collections.</p>
+      <MarketplaceComponents.selling_tip
+        :if={@my_selling != [] and Enum.any?(@my_selling, &(Map.get(&1, "bidCount", 0) == 0))}
+      />
       <div :if={@my_selling != []} class="marketplace-listing-grid">
         <MarketplaceComponents.listing_card
           :for={listing <- @my_selling}
           listing={listing}
           show_collection
           show_seller_actions
+          user_id={@user_id}
         />
       </div>
       <MarketplaceComponents.empty_listings
@@ -779,6 +877,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           listing={listing}
           show_collection
           variant="winning"
+          user_id={@user_id}
         />
       </div>
       <div :if={@my_bidding == []} class="marketplace-empty-state marketplace-empty-state-compact">
@@ -786,9 +885,18 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         <p>You're not the high bidder on any live auctions right now. Browse collections to find something you like.</p>
         <div class="marketplace-empty-actions">
           <a href={~p"/marketplace"} class="button">Browse collections</a>
+          <a
+            :if={@ending_soon_count > 0}
+            href={~p"/marketplace/ending-soon"}
+            class="button marketplace-button-secondary"
+          >
+            Closing soon ({@ending_soon_count})
+          </a>
         </div>
       </div>
     </section>
+
+    <MarketplaceComponents.subpage_footer signed_in />
     """
   end
 
@@ -796,7 +904,16 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     selected =
       Enum.find(assigns.sellable, &(&1["collectibleId"] == assigns.sell_collectible_id))
 
-    assigns = assign(assigns, :selected_sellable, selected)
+    sell_floor =
+      case selected do
+        %{"characterId" => character_id} -> Map.get(assigns.character_floors, character_id)
+        _ -> nil
+      end
+
+    assigns =
+      assigns
+      |> assign(:selected_sellable, selected)
+      |> assign(:sell_floor, sell_floor)
 
     ~H"""
     <MarketplaceComponents.breadcrumbs
@@ -810,6 +927,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       <h1>Sell an avatar</h1>
       <p class="lead">Pick a collected avatar from your inventory and choose a starting price in credits.</p>
     </header>
+
+    <MarketplaceComponents.sell_credits_hint credits={@credits} />
 
     <section class="panel marketplace-sell-panel">
       <details class="marketplace-help-details" open>
@@ -831,6 +950,12 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       <form :if={@sellable != []} phx-submit="create_listing" phx-change="sell_form" class="marketplace-sell-form">
         <MarketplaceComponents.sell_preview item={@selected_sellable} start_price={@sell_price} />
 
+        <p :if={@selected_sellable} class="marketplace-sell-collection-link">
+          <a href={~p"/marketplace/characters/#{@selected_sellable["characterId"]}"} class="marketplace-link">
+            View {@selected_sellable["characterName"]} marketplace →
+          </a>
+        </p>
+
         <label>
           Choose avatar
           <select name="collectibleId" required>
@@ -850,7 +975,13 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           <span class="marketplace-field-hint">This is the lowest bid someone can place first.</span>
         </label>
 
-        <MarketplaceComponents.sell_price_chips price={@sell_price} />
+        <MarketplaceComponents.sell_price_chips price={@sell_price} floor={@sell_floor} />
+
+        <MarketplaceComponents.sell_floor_hint
+          :if={is_integer(@sell_floor)}
+          floor={@sell_floor}
+          price={@sell_price}
+        />
 
         <label>
           Listing title (optional)
@@ -862,7 +993,121 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         <.button type="submit" phx-disable-with="Starting auction…">Start auction</.button>
       </form>
     </section>
+
+    <MarketplaceComponents.subpage_footer signed_in />
     """
+  end
+
+  @impl true
+  def handle_info(:refresh_activity, socket) do
+    if socket.assigns.live_action == :my and is_binary(socket.assigns.user_id) do
+      uid = socket.assigns.user_id
+      old_winning_ids = MapSet.new(Enum.map(socket.assigns.my_bidding, & &1["id"]))
+      old_selling = socket.assigns.my_selling
+
+      socket =
+        with {:ok, selling} <- Marketplace.list_seller_auctions(uid),
+             {:ok, bidding} <- Marketplace.list_bidder_auctions(uid) do
+          new_winning_ids = MapSet.new(Enum.map(bidding, & &1["id"]))
+          lost = MapSet.difference(old_winning_ids, new_winning_ids)
+
+          new_bid_count =
+            Enum.count(selling, fn listing ->
+              old = Enum.find(old_selling, &(&1["id"] == listing["id"]))
+
+              old &&
+                Map.get(old, "bidCount", 0) == 0 &&
+                Map.get(listing, "bidCount", 0) > 0
+            end)
+
+          socket =
+            socket
+            |> assign(:my_selling, selling)
+            |> assign(:my_bidding, bidding)
+            |> assign(:credits, user_credits(socket))
+
+          socket =
+            case Marketplace.overview() do
+              {:ok, overview} -> assign(socket, :ending_soon_count, overview["endingSoonCount"])
+              _ -> socket
+            end
+
+          cond do
+            MapSet.size(old_winning_ids) > 0 and MapSet.size(lost) > 0 ->
+              count = MapSet.size(lost)
+
+              message =
+                if count == 1,
+                  do: "You've been outbid — your credits were returned",
+                  else: "You've been outbid on #{count} auctions — credits returned"
+
+              put_flash(socket, :error, message)
+
+            new_bid_count > 0 ->
+              message =
+                if new_bid_count == 1,
+                  do: "You received a new bid on your listing",
+                  else: "You received new bids on #{new_bid_count} listings"
+
+              put_flash(socket, :info, message)
+
+            true ->
+              socket
+          end
+        else
+          _ -> socket
+        end
+
+      Process.send_after(self(), :refresh_activity, @activity_refresh_ms)
+      {:noreply, socket}
+    else
+      {:noreply, socket}
+    end
+  end
+
+  @impl true
+  def handle_info(:refresh_index, socket) do
+    if socket.assigns.live_action == :index do
+      socket =
+        with {:ok, overview} <- Marketplace.overview(),
+             {:ok, characters} <-
+               Marketplace.browse_characters(category: socket.assigns.category_filter) do
+          socket
+          |> assign(:overview, overview)
+          |> assign(:characters, characters)
+          |> assign(:ending_soon_count, overview["endingSoonCount"])
+          |> assign(:credits, user_credits(socket))
+        else
+          _ -> socket
+        end
+
+      Process.send_after(self(), :refresh_index, @index_refresh_ms)
+      {:noreply, socket}
+    else
+      {:noreply, socket}
+    end
+  end
+
+  @impl true
+  def handle_info(:refresh_ending_soon, socket) do
+    if socket.assigns.live_action == :ending_soon do
+      socket =
+        with {:ok, listings} <-
+               Marketplace.discover_auctions(ending_soon: true, sort: socket.assigns.sort),
+             {:ok, overview} <- Marketplace.overview() do
+          socket
+          |> assign(:listings, listings)
+          |> assign(:ending_soon_count, overview["endingSoonCount"])
+          |> assign(:credits, user_credits(socket))
+        else
+          _ -> socket
+        end
+
+      Process.send_after(self(), :refresh_ending_soon, @ending_soon_refresh_ms)
+      {:noreply, socket}
+    else
+      {:noreply, socket}
+    end
   end
 
   @impl true
@@ -880,6 +1125,16 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
           _ ->
             socket
+        end
+
+      socket =
+        if socket.assigns.collection_tab == :sold do
+          case Marketplace.list_character_sales(character_id) do
+            {:ok, sales} -> assign(socket, :recent_sales, sales)
+            _ -> socket
+          end
+        else
+          socket
         end
 
       Process.send_after(self(), :refresh_collection, @collection_refresh_ms)
@@ -1031,6 +1286,23 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     {:noreply, assign(socket, :sell_price, parse_int(price, socket.assigns.sell_price))}
   end
 
+  def handle_event("set_sell_floor", _, socket) do
+    selected =
+      Enum.find(socket.assigns.sellable, &(&1["collectibleId"] == socket.assigns.sell_collectible_id))
+
+    floor =
+      case selected do
+        %{"characterId" => character_id} -> Map.get(socket.assigns.character_floors, character_id)
+        _ -> nil
+      end
+
+    if is_integer(floor) and floor > 0 do
+      {:noreply, assign(socket, :sell_price, floor)}
+    else
+      {:noreply, socket}
+    end
+  end
+
   def handle_event("cancel_listing", %{"character-id" => character_id, "auction-id" => auction_id}, socket) do
     uid = socket.assigns.user_id
 
@@ -1061,6 +1333,9 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       case socket.assigns.live_action do
         :ending_soon ->
           ~p"/marketplace/ending-soon?sort=#{sort}"
+
+        :recent_sales ->
+          recent_sales_path(sort)
 
         :character ->
           if socket.assigns.character do
@@ -1196,6 +1471,29 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   defp sell_error(:missing_avatar_image), do: "Avatar image is not ready yet"
   defp sell_error(:invalid_start_price), do: "Enter a valid starting bid"
   defp sell_error(_), do: "Could not create listing"
+
+  defp default_sort(:recent_sales), do: "newest"
+  defp default_sort(_), do: "ending_soon"
+
+  defp recent_sales_path(sort) do
+    if sort == "newest" do
+      ~p"/marketplace/recent-sales"
+    else
+      ~p"/marketplace/recent-sales?sort=#{sort}"
+    end
+  end
+
+  defp sort_sales(sales, "price_desc"), do: Enum.sort_by(sales, &sale_price/1, :desc)
+  defp sort_sales(sales, "price_asc"), do: Enum.sort_by(sales, &sale_price/1, :asc)
+  defp sort_sales(sales, _), do: sales
+
+  defp sale_price(%{"currentBid" => bid}) when is_integer(bid) and bid > 0, do: bid
+  defp sale_price(%{"startPrice" => start}) when is_integer(start), do: start
+  defp sale_price(_), do: 0
+
+  defp sales_count_label(0), do: "No recent sales"
+  defp sales_count_label(1), do: "1 recent sale"
+  defp sales_count_label(count) when is_integer(count), do: "#{count} recent sales"
 
   defp nav_active_tab(:index), do: :browse
   defp nav_active_tab(:recent_sales), do: :browse

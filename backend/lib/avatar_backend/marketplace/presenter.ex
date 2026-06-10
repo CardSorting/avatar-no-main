@@ -194,6 +194,20 @@ defmodule AvatarBackend.Marketplace.Presenter do
 
   def credits_shortage_label(_, _), do: nil
 
+  def max_bid_hint(balance, minimum) when is_integer(balance) and is_integer(minimum) do
+    if balance >= minimum do
+      "You can bid up to #{format_credits(balance)} with your current balance."
+    else
+      nil
+    end
+  end
+
+  def max_bid_hint(_, _), do: nil
+
+  def ending_soon_count_label(0), do: nil
+  def ending_soon_count_label(1), do: "1 closing soon"
+  def ending_soon_count_label(count) when is_integer(count), do: "#{count} closing soon"
+
   def sell_summary_label(start_price) when is_integer(start_price) do
     "Buyers can open at #{format_credits(start_price)}. #{auction_duration_label()}."
   end

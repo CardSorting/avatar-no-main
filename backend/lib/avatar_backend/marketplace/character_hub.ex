@@ -49,6 +49,7 @@ defmodule AvatarBackend.Marketplace.CharacterHub do
   def browse_map(character, hub \\ nil, opts \\ []) do
     floor_price = Keyword.get(opts, :floor_price)
     preview = Keyword.get(opts, :preview_image_url)
+    ending_soon_count = Keyword.get(opts, :ending_soon_count, 0)
     portrait = Catalog.portrait_url(character)
 
     %{
@@ -58,6 +59,7 @@ defmodule AvatarBackend.Marketplace.CharacterHub do
       "activeAuctions" => hub_active(hub),
       "totalSold" => hub_sold(hub),
       "floorPrice" => floor_price,
+      "endingSoonCount" => ending_soon_count,
       "previewImageUrl" => preview || portrait,
       "portraitUrl" => portrait,
       "hasListings" => hub_active(hub) > 0,

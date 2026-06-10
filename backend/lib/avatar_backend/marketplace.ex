@@ -10,7 +10,7 @@ defmodule AvatarBackend.Marketplace do
   alias AvatarBackend.Gacha.{Catalog, Registry}
   alias AvatarBackend.Ledger
   alias AvatarBackend.Ledger.Accounts
-  alias AvatarBackend.Marketplace.{Auction, CharacterHub, Store}
+  alias AvatarBackend.Marketplace.{Auction, CharacterHub, Presenter, Store}
 
   @doc "Lists persisted character hubs (characters with at least one historical listing)."
   def list_characters do
@@ -49,6 +49,7 @@ defmodule AvatarBackend.Marketplace do
     active = store().list_all_auctions(status: :active)
     ending_soon = store().list_all_auctions(status: :active, ending_soon: true)
     recent_sales = store().list_recent_sales(8)
+    sold_auctions = store().list_all_auctions(status: :sold)
     names = character_name_index()
 
     {:ok,
@@ -56,6 +57,7 @@ defmodule AvatarBackend.Marketplace do
        "activeListings" => length(active),
        "endingSoonCount" => length(ending_soon),
        "charactersWithListings" => active |> Enum.map(& &1.character_id) |> Enum.uniq() |> length(),
+       "recentSalesCount" => length(sold_auctions),
        "recentSales" =>
          recent_sales |> Enum.map(&Auction.to_map/1) |> attach_character_names(names),
        "endingSoon" =>
@@ -533,7 +535,18 @@ defmodule AvatarBackend.Marketplace do
         _ -> nil
       end
 
-    [floor_price: floor, preview_image_url: preview]
+    ending_soon_count =
+      active_auctions
+      |> Enum.count(&ending_soon_auction?/1)
+
+    [floor_price: floor, preview_image_url: preview, ending_soon_count: ending_soon_count]
+  end
+
+  defp ending_soon_auction?(%Auction{} = auction) do
+    auction
+    |> Auction.to_map()
+    |> Presenter.enrich_auction_map()
+    |> Presenter.ending_soon?()
   end
 
   defp sellable_map(entry) do
