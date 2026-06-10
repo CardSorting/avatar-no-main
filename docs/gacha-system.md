@@ -1,120 +1,136 @@
 # Gacha system
 
-The gacha is a lootbox-style collector built into the Phoenix LiveView UI at `http://localhost:4000`. Each pull randomly selects an **available collectible** — a `(base character, style variation)` pair — applies that variation's recipe to the character's reference portrait, and queues exactly **one** image generation job.
+The gacha is a sealed-case collector integrated into the Phoenix LiveView UI. Users sign in, open packs from a **limited-time featured banner**, and receive uniquely minted avatar instances generated from `(base character, style variation)` pairs.
 
-There is **no rarity tiering**. Every remaining collectible in the pool has equal odds.
+There is **no rarity tiering** within the featured pool — every remaining card slot in the active banner has equal odds.
 
-## Concepts
+## Core concepts
 
 | Term | Meaning |
 |------|---------|
-| **Base character** | A unique identity with a reference portrait (e.g. Cipher Nine). Defined in `backend/priv/gacha/characters/`. |
-| **Variation** | A named style recipe applied on top of a base (e.g. Neon Arcade Runner). Defined in `backend/priv/gacha/index.json` or per-character. |
-| **Collectible** | One `(character_id, variation_id)` pair. This is what a pull claims. Display name: `Cipher Nine — Neon Arcade Runner`. |
-| **Claim** | A reserved collectible while generation runs. Released on failure/cancel; finalized on success. |
-| **Collection** | Collectibles that finished generation and are marked `collected` in the registry. |
+| **Base character** | Identity with a reference portrait (e.g. Cipher Nine). Manifest in `priv/gacha/characters/`. |
+| **Variation** | Named style recipe / print run (e.g. Neon Arcade Runner). Defined in `index.json` or per-character. |
+| **Booster case** | Sealed inventory per character. Default: 6 boxes × 36 packs × 10 cards = **2,160 pulls** per character. |
+| **Card slot** | One pull opportunity for a `(character_id, variation_id)` inside a case. Stock is depleted per slot, not per character removal. |
+| **Instance** | Unique owned avatar (`inst_*` id) minted when a pack opens. Multiple users can own the same look. |
+| **Featured banner** | 3 characters eligible for pulls during the current rotation cycle. |
+| **Watchlist** | Saved characters; alerts when they enter the featured banner. |
 
-### Pool math
+### Booster case math
 
-If you have **N** base characters and each has **V** variations (minimum **8**), the total collectible pool is:
+Configured in `index.json` → `boosterCase`:
 
 ```text
-total collectibles = N × V
+total cards per character = boxesPerCase × packsPerBox × cardsPerPack
+default                     = 6 × 36 × 10 = 2,160
 ```
 
-Example today: 9 bases × 8 variations = **72** unique collectibles.
+Variations are **print runs** inside the case. Default split: `total_cards ÷ variation_count` copies each. Override per variation with `recipe.printRun.copiesPerCase`.
 
-The same base can appear many times in the pool (once per variation), but each specific pair can only be owned once globally.
+Example with 8 variations and no overrides: 2,160 ÷ 8 = **270** copies per variation.
+
+### Featured banner rotation
+
+Only **3** characters are pullable at a time. The lineup rotates on a fixed timer (default 24 hours, `GACHA_ROTATION_DURATION_SECONDS`).
+
+| State | Meaning |
+|-------|---------|
+| **Featured / live** | On the banner now; packs can draw from this character's remaining stock |
+| **Up next** | Joins the banner when the countdown ends |
+| **Later rotation** | Waiting for a future cycle in the schedule |
+| **`:rotation_exhausted`** | Featured characters have no stock left, but other characters still have sealed case stock |
+
+Pull selection filters `Stock.available_slots/0` to active banner character ids via `Rotation.filter_available_slots/1`.
 
 ## Directory layout
 
 ```text
 backend/priv/gacha/
-  index.json                 # model, categories, shared variation library
-  media/                     # reference portrait PNGs/JPEGs
+  index.json              # model, boosterCase, categories, shared variations
+  media/                  # reference portrait PNGs/JPEGs
   characters/
     <category_id>/
-      <character_id>.json    # one manifest per base character
+      <character_id>.json
 
-backend/tmp/gacha/
-  registry.json              # persisted claims (created at runtime)
+backend/tmp/gacha/        # runtime (override with GACHA_DATA_DIR)
+  registry.json           # owned instances ledger
+  watchlist.json          # per-user watchlists + last-seen cycle
 ```
-
-Override the registry location with `GACHA_DATA_DIR` (directory) or `gacha_registry_path` in config.
 
 ## Pull lifecycle
 
 ```mermaid
 sequenceDiagram
-  participant UI as HomeLive
+  participant UI as ForgeLive
   participant Gacha
-  participant Catalog
+  participant Rotation
+  participant Stock
   participant Registry
   participant Batches
   participant Collector
+  participant PubSub
 
   UI->>Gacha: create_pull(uid)
-  Gacha->>Catalog: load_index()
-  Gacha->>Registry: available_collectible_ids()
-  Gacha->>Gacha: pick random (character, variation)
-  Gacha->>Registry: claim(collectible_id, uid, metadata)
-  Gacha->>Catalog: load_character (reference image)
-  Gacha->>Batches: create_batch (1 job, referenceImage)
-  Gacha->>Registry: attach_batch(collectible_id, batch_id)
+  Gacha->>Rotation: filter_available_slots
+  Gacha->>Stock: pick random slot
+  Gacha->>Registry: claim_instance → inst_*
+  Gacha->>Batches: create_batch (1 job)
   Gacha->>Collector: watch(batch_id)
-  UI->>UI: navigate to /batches/:id
+  UI->>UI: navigate /batches/:id
 
-  Note over Batches: JobQueue runs OpenRouter generation
-
-  Batches-->>Collector: batch_completed / batch_failed / batch_cancelled
-  alt success
-    Collector->>Registry: finalize(batch_id, image_url)
-  else failure or cancel
-    Collector->>Registry: release(batch_id)
-  end
+  Batches-->>Collector: batch_completed
+  Collector->>Registry: finalize(batch_id, image_url)
+  Collector->>PubSub: pull_collected (gacha:activity)
 ```
 
 ### Step by step
 
-1. **Pool scan** — `AvatarBackend.Gacha.Catalog` loads `index.json` and discovers all `characters/**/*.json` manifests. Each character is merged with its variation list (default: all index variations).
+1. **Rotation gate** — `Gacha.pick_pair/1` loads available stock slots and keeps only characters on the featured banner.
 
-2. **Random selection** — `AvatarBackend.Gacha` picks uniformly from collectibles not present in the registry.
+2. **Stock consume** — `Stock.consume/2` decrements the print-run slot before minting.
 
-3. **Atomic claim** — `AvatarBackend.Gacha.Registry` reserves the collectible before the batch is created. If two pulls race on the same pair, the loser gets `:already_claimed` and must roll again.
+3. **Instance mint** — `Registry.claim_instance/4` creates a unique `inst_*` entry with status `pending`.
 
-4. **Generation** — A single batch job is created with:
-   - `referenceImage` = the base character portrait (data URL loaded from `media/`)
-   - `prompt` = built by `AvatarBackend.CollectionRecipes.recipe_to_prompt/3` using the variation's **display name** and structured recipe sections
+4. **Generation** — One batch job with reference portrait (data URL) and recipe prompt from `CollectionRecipes.recipe_to_prompt/3`.
 
-5. **Realtime UI** — `BatchLive` subscribes to PubSub on `batch:<id>` for progress and the finished image.
+5. **Settlement** — `Collector` on terminal batch events:
+   - `batch_completed` → `finalize/2`, broadcast `pull_collected`
+   - `batch_failed` / `batch_cancelled` → `release/1`, stock restored
 
-6. **Settlement** — `AvatarBackend.Gacha.Collector` listens for terminal batch events:
-   - `batch_completed` → `Registry.finalize/2` (collectible stays off the market)
-   - `batch_failed` / `batch_cancelled` → `Registry.release/1` (collectible returns to the pool)
+6. **Reveal** — `BatchLive` shows live PubSub progress on `batch:<id>`.
 
 ## Elixir modules
 
 | Module | Role |
 |--------|------|
-| `AvatarBackend.Gacha` | Public API: `create_pull/1`, `roll/0`, `stats/0`, `collection/0` |
-| `AvatarBackend.Gacha.Catalog` | Loads index + character manifests; validates minimum variation count |
-| `AvatarBackend.Gacha.Registry` | Global ownership ledger (GenServer + JSON persistence) |
-| `AvatarBackend.Gacha.Collector` | Watches batch PubSub topics; finalize or release claims |
-| `AvatarBackend.Gacha.Pulls` | In-memory batch → pull metadata for LiveView display names |
-| `AvatarBackend.CollectionRecipes` | Turns structured recipe JSON into generation prompts |
+| `AvatarBackend.Gacha` | Public API: `create_pull/1`, `stats/0`, `rotation_banner/0`, `forge_context/1`, watchlist helpers |
+| `AvatarBackend.Gacha.Catalog` | Loads index + character manifests; portrait URLs |
+| `AvatarBackend.Gacha.BoosterCase` | Case dimensions, print-run copy math |
+| `AvatarBackend.Gacha.Stock` | Per `(character_id, variation_id)` stock; lazy seed from catalog |
+| `AvatarBackend.Gacha.Rotation` | Timed banner cycles, schedule, pool summaries |
+| `AvatarBackend.Gacha.RotationTicker` | PubSub countdown + rotation change broadcasts |
+| `AvatarBackend.Gacha.Registry` | Instance ledger (GenServer + JSON) |
+| `AvatarBackend.Gacha.Watchlist` | Per-user saved characters + notification state |
+| `AvatarBackend.Gacha.Activity` | Recent pull feed + live stats |
+| `AvatarBackend.Gacha.Broadcasts` | `gacha:activity` and `gacha:rotation` PubSub |
+| `AvatarBackend.Gacha.Collector` | Batch watcher; finalize or release |
+| `AvatarBackend.Gacha.Presenter` | camelCase JSON for API clients |
+| `AvatarBackend.Gacha.Pulls` | Batch → pull metadata for LiveView |
+| `AvatarBackend.CollectionRecipes` | Recipe JSON → generation prompt |
 
 ## Registry format
 
-`backend/tmp/gacha/registry.json` stores one entry per claimed collectible:
+`registry.json` stores one entry per owned instance:
 
 ```json
 {
   "entries": [
     {
-      "collectibleId": "cipher_nine::neon_arcade_runner",
+      "collectibleId": "inst_a1b2c3d4e5f6a7b8",
       "characterId": "cipher_nine",
       "variationId": "neon_arcade_runner",
-      "ownerUid": "local",
+      "templateId": "cipher_nine::neon_arcade_runner",
+      "ownerUid": "firebase-uid",
       "batchId": "batch_abc123",
       "status": "collected",
       "displayName": "Cipher Nine — Neon Arcade Runner",
@@ -128,77 +144,141 @@ sequenceDiagram
 }
 ```
 
-Statuses:
+Statuses: `pending` (generating), `collected` (finished).
 
-- `pending` — claimed, generation in flight
-- `collected` — generation succeeded; permanently removed from the pool
+Reset dev data: delete files under `GACHA_DATA_DIR` or call `Registry.reset/0` and `Stock.reset/0` in tests.
 
-Delete `registry.json` (or call `Registry.reset/0` in tests) to reset the market.
+## Featured banner UI
 
-## Featured banner rotation
+### Forge tabs (authenticated)
 
-Pulls are limited to a **limited-time featured banner**, similar to gacha games
-(Genshin/Honkai-style event banners). Only **3 character collections** are
-eligible per cycle; the lineup rotates on a fixed timer.
+| Route | Tab |
+|-------|-----|
+| `/forge` | Featured banner — countdown, odds, open pack |
+| `/forge/cases` | All cases — filters: all / featured / up next / later |
+| `/forge/watchlist` | Saved collections + rotation status |
+| `/forge/collection` | Your collected instances |
 
-| Term | Meaning |
-|------|---------|
-| **Featured banner** | The 3 collections you can open packs from right now |
-| **Up next** | The next trio that becomes featured when the timer ends |
-| **Rotation schedule** | Full loop of banner cycles across the roster |
-| **`:rotation_exhausted`** | Featured cases are empty but other collections still have stock |
+### Landing (public)
+
+- Banner teaser with carousel and countdown
+- Live stats (featured cases, cards remaining, pulls in 24h)
+- Community pull feed
+
+### Watchlist notifications
+
+- **☆ Watch** on any case card
+- Notification banner on forge when a watched collection enters a new featured cycle
+- Dismiss or visit `/forge/watchlist` to acknowledge (`lastSeenCycle` in `watchlist.json`)
+
+## Realtime updates
+
+| Topic | Events | Publisher |
+|-------|--------|-----------|
+| `gacha:rotation` | `rotation_tick`, `rotation_changed` | `RotationTicker` (1s) |
+| `gacha:activity` | `pull_collected` | `Collector` on finalize |
+
+`LandingLive`, `ForgeLive`, and `MarketplaceLive` subscribe via `GachaLiveSync` — feeds and countdowns update without reload.
+
+## Pull errors
+
+`Gacha.create_pull/1` and the Forge **Open featured pack** button surface these domain errors:
+
+| Atom | User-facing message (Forge) | Meaning |
+|------|----------------------------|---------|
+| `:rotation_exhausted` | Featured banner cases are empty — try again when the next rotation starts | All 3 featured characters have zero stock; other characters may still have sealed case stock |
+| `:sold_out` | Every sealed case has been fully opened | No stock left anywhere in the catalog |
+| `:missing_character_image` | A character reference image is missing | Portrait file absent under `priv/gacha/media/` |
+| `:already_claimed` | That print run was just claimed by another pull | Race on the last slot of a variation |
+| `:catalog_not_found` | Gacha catalog is missing | `index.json` not found |
+| `:invalid_catalog` | Gacha catalog is invalid | JSON or schema validation failed |
+| `:empty_catalog` | Gacha catalog has no characters | No character manifests discovered |
+| `{:insufficient_variations, id, count}` | Dynamic | Character or index has fewer than 8 variations |
+
+`:rotation_exhausted` is intentional — it distinguishes “wait for the next banner” from global `:sold_out`.
+
+## HTTP API
+
+### Public
 
 ```text
-GET /api/gacha/rotation             # camelCase JSON (countdown, featured, upcoming, schedule, odds)
-GET /api/gacha/recent-pulls         # Community pull feed + live counters
-GET /gacha/characters/:id/portrait  # Character reference portrait (when available)
+GET /api/gacha/rotation
+GET /api/gacha/recent-pulls
+GET /gacha/characters/:character_id/portrait
 ```
 
-The landing page (`/`) shows a public featured-banner teaser with a swipeable carousel; signed-in users pull at `/forge`.
-The forge uses tab navigation: **Featured banner** · **All cases** (filterable) · **Watchlist** · **My pulls**.
+`rotation` returns camelCase JSON via `Presenter.rotation_banner/1`:
 
-Use **☆ Watch** on any case to save it; the watchlist tab shows rotation status and alerts when a saved collection enters the featured banner.
-Authenticated API: `GET /api/gacha/watchlist`, `POST /api/gacha/watchlist/:character_id/toggle`, `POST /api/gacha/watchlist/acknowledge`.
+- `characters`, `upcoming`, `waiting` — roster cards with `status`, `statusLabel`, `remaining`, `capacity`, `stockPercent`
+- `schedule` — full rotation calendar with `startsInLabel` per cycle
+- `pullSummary` — `canPull`, `oddsLabel`, `statusLabel`
+- `poolSummary` — featured slot counts for equal-odds display
+- `timeRemaining` — `{ days, hours, minutes, seconds, label, compactLabel }`
 
-The landing page and forge show a **live pull feed** of recent community opens. Watchlist notifications persist per banner cycle until dismissed or visiting the watchlist tab.
+Example:
 
-### Realtime updates
+```sh
+curl -s http://localhost:4000/api/gacha/rotation | jq '.pullSummary, .timeRemaining.compactLabel'
+```
 
-`Gacha.RotationTicker` publishes banner countdown ticks and rotation changes on `gacha:rotation`.
-When a pull finishes generating, `Gacha.Collector` broadcasts `pull_collected` on `gacha:activity`.
-Landing, Forge, and Marketplace LiveViews subscribe so feeds and timers update without a full page reload.
+`recent-pulls` returns `{ pulls, stats }`:
 
-Configure cycle length with `GACHA_ROTATION_DURATION_SECONDS` (default `86400` = 24h).
-Test env uses a 60-second cycle.
+- Each pull: `displayName`, `imageUrl`, `timeAgoLabel`, `featuredPull` (true when character is on current banner)
+- Stats: `cardsRemaining`, `totalCards`, `featuredLive`, `pullsToday`
 
-## LiveView routes
+```sh
+curl -s http://localhost:4000/api/gacha/recent-pulls | jq '.stats'
+```
 
-| Route | Page |
-|-------|------|
-| `/forge` | Featured banner — countdown, live trio, pack pull, upcoming preview |
-| `/forge/cases` | All sealed cases — featured / up next / later rotation labels |
-| `/forge/watchlist` | Saved collections — highlights when featured |
-| `/forge/collection` | Your collected pulls |
-| `/batches/:id` | Reveal page — live progress and finished image with display name |
+Portraits are served as static files with `Cache-Control: public, max-age=3600`. Missing portraits return **404** JSON.
+
+### Authenticated
+
+Requires `Authorization: Bearer <Firebase ID token>`. See [Authentication](authentication.md).
+
+```text
+GET  /api/gacha/watchlist
+POST /api/gacha/watchlist/:character_id/toggle
+POST /api/gacha/watchlist/acknowledge
+```
+
+Watchlist response shape:
+
+```json
+{
+  "entries": [{ "id": "cipher_nine", "featuredNow": true, "rotationLabel": "Live now" }],
+  "featuredCount": 1,
+  "notifications": [{ "characterId": "cipher_nine", "characterName": "Cipher Nine" }]
+}
+```
 
 ## Configuration
 
 | Variable / config | Default | Purpose |
 |-------------------|---------|---------|
-| `GACHA_DATA_DIR` | `backend/tmp/gacha` | Directory for `registry.json` |
-| `GACHA_ROTATION_DURATION_SECONDS` | `86400` | Seconds per featured banner cycle |
-| `gacha_rotation_per_cycle` | `3` | Collections featured per cycle (config) |
-| `index.json` → `model` | `google/gemini-2.5-flash-image` | OpenRouter model for gacha pulls |
-| `OPENROUTER_API_KEY` | — | Required for real generation |
+| `GACHA_DATA_DIR` | `backend/tmp/gacha` | Registry + watchlist persistence |
+| `GACHA_ROTATION_DURATION_SECONDS` | `86400` | Banner cycle length (60s in test) |
+| `gacha_rotation_per_cycle` | `3` | Featured collections per cycle |
+| `gacha_booster_case` | 6×36×10 | Test override in `config/test.exs` |
+| `index.json` → `model` | `google/gemini-2.5-flash-image` | OpenRouter model |
+| `OPENROUTER_API_KEY` | — | Required for generation |
 
 ## Testing
 
 ```sh
 cd backend && mix test test/gacha_test.exs
+cd backend && mix test test/gacha_rotation_test.exs
+cd backend && mix test test/gacha_watchlist_test.exs
+cd backend && mix test test/gacha_activity_test.exs
+cd backend && mix test test/gacha_controller_test.exs
 ```
 
-Tests call `Registry.reset/0` in setup so claims do not leak between cases.
+Tests reset `Stock`, `Registry`, and `Watchlist` in setup to avoid cross-test leakage.
 
-## Related docs
+## Related
 
-- [Extending characters and variations](gacha-content.md) — how to add bases, recipes, and categories
+- [Gacha content guide](gacha-content.md) — adding characters, variations, print runs
+- [Authentication](authentication.md) — forge and watchlist require sign-in
+- [Batches API](batches.md) — generation jobs created per pull
+- [Development](development.md) — reset registry/stock, run tests
+- [Marketplace](marketplace.md) — sell collected instances at auction

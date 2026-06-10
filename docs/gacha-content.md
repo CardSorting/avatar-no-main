@@ -1,33 +1,36 @@
 # Extending gacha content
 
-This guide covers how to add **base characters**, **style variations** (recipes), and **categories** to the gacha catalog. All content lives under `backend/priv/gacha/` and is loaded at runtime — no Elixir code changes required for catalog-only updates.
+How to add **base characters**, **style variations** (recipes), **print runs**, and **categories** to the gacha catalog. Content lives under `backend/priv/gacha/` and loads at runtime — no Elixir changes needed for catalog-only updates.
 
 For architecture and pull flow, see [Gacha system](gacha-system.md).
 
 ## Quick checklist
 
-Adding a new **variation** to the shared library:
+**New shared variation:**
 
-1. Add an entry to `variations` in `index.json` (keep total ≥ 8).
-2. Restart the server (or rely on next `Catalog.load_index/0` call).
-3. Every base character automatically gains the new variation unless overridden.
+1. Add entry to `variations` in `index.json` (keep ≥ 8 total).
+2. Optionally set `recipe.printRun.copiesPerCase` for non-even distribution.
+3. Restart server (or wait for next catalog load).
 
-Adding a new **base character**:
+**New base character:**
 
-1. Add a portrait to `media/`.
-2. Ensure the category exists in `index.json` → `categories`.
+1. Add portrait to `media/<character_id>.png`.
+2. Ensure category exists in `index.json` → `categories`.
 3. Create `characters/<category_id>/<character_id>.json`.
-4. Restart the server.
+4. Restart server — stock seeds lazily on first pull/stats call.
 
 ## File reference
 
 ### `index.json`
 
-Top-level catalog config:
-
 ```json
 {
   "model": "google/gemini-2.5-flash-image",
+  "boosterCase": {
+    "boxesPerCase": 6,
+    "packsPerBox": 36,
+    "cardsPerPack": 10
+  },
   "categories": [
     { "id": "netrunners", "name": "Netrunners" }
   ],
@@ -37,11 +40,12 @@ Top-level catalog config:
 
 | Field | Required | Notes |
 |-------|----------|-------|
-| `model` | no | OpenRouter image model; defaults to `google/gemini-2.5-flash-image` |
-| `categories` | yes | Used for UI grouping and character manifest validation |
-| `variations` | yes | Shared style library; **minimum 8 entries** |
+| `model` | no | OpenRouter image model |
+| `boosterCase` | no | Defaults to 6×36×10 = 2,160 cards per character |
+| `categories` | yes | UI grouping + manifest validation |
+| `variations` | yes | Shared style library; **minimum 8** |
 
-Legacy key `recipes` is still accepted as an alias for `variations`.
+Legacy key `recipes` aliases `variations`.
 
 ### Character manifest
 
@@ -58,205 +62,163 @@ Legacy key `recipes` is still accepted as an alias for `variations`.
 
 | Field | Required | Notes |
 |-------|----------|-------|
-| `id` | yes | Stable slug; used in collectible ids (`cipher_nine::neon_arcade_runner`) |
-| `name` | yes | Human-facing base name shown in the UI |
-| `category` | yes | Must match a `categories[].id` in `index.json` |
-| `image` | yes | Path relative to the manifest file; PNG/JPEG/WebP |
-| `variationIds` | no | Subset of index variation ids (still need ≥ 8) |
-| `variations` | no | Inline variation objects (see below) |
+| `id` | yes | Stable slug; used in template ids (`cipher_nine::neon_arcade_runner`) |
+| `name` | yes | Display name in UI and prompts |
+| `category` | yes | Must match `categories[].id` |
+| `image` | yes | Path relative to manifest; PNG/JPEG/WebP |
+| `variationIds` | no | Subset of index ids (still ≥ 8) |
+| `variations` | no | Inline variation list (≥ 8) |
+| `boosterCase` | no | Per-character case override |
 
-**Discovery:** any `characters/**/*.json` file is loaded automatically. Folder names are organizational only; `category` in the JSON is authoritative.
+**Discovery:** all `characters/**/*.json` files load automatically.
 
-## Creating variations (recipes)
+**Portraits:** when the image file exists, the UI serves it at `/gacha/characters/:id/portrait`.
 
-A variation has three parts:
+## Print runs (booster case stock)
+
+Each variation has a fixed number of **card slots** per character case.
+
+### Default (even split)
+
+```text
+copiesPerCase = total_cards ÷ variation_count
+              = 2160 ÷ 8 = 270   (with default case + 8 variations)
+```
+
+### Custom print run
+
+Set in the variation recipe:
 
 ```json
 {
   "id": "neon_arcade_runner",
   "name": "Neon Arcade Runner",
   "recipe": {
-    "background": { "description": "dark navy gradient with faint pixel glow noise" },
-    "costume_visible_region_only": { "description": "cropped tech-jacket collar with neon piping" },
+    "printRun": { "copiesPerCase": 270 },
+    "background": { "description": "dark navy gradient" }
+  }
+}
+```
+
+All `copiesPerCase` values for a character should sum to the case `total_cards`. If omitted, the catalog splits evenly.
+
+Stock is tracked per `(character_id, variation_id)` and restored if generation fails.
+
+## Creating variations (recipes)
+
+```json
+{
+  "id": "neon_arcade_runner",
+  "name": "Neon Arcade Runner",
+  "recipe": {
+    "background": { "description": "dark navy gradient with faint pixel glow" },
+    "costume_visible_region_only": { "description": "tech-jacket collar with neon piping" },
     "accessories": {
-      "primary": "neon joystick hair clip near the temple",
-      "secondary": "D-pad ear cuff hugging the ear rim"
+      "primary": "neon joystick hair clip",
+      "secondary": "D-pad ear cuff"
     },
-    "vfx_sfx": { "description": "soft RGB scanline glow across the cheeks" },
-    "additional_elements": { "description": "tiny holographic power-up icons near the temples" },
-    "facial_expression": { "description": "confident gamer grin, pixel-reflected pupils" }
+    "vfx_sfx": { "description": "soft RGB scanline glow" },
+    "facial_expression": { "description": "confident gamer grin" }
   }
 }
 ```
 
 ### `id` vs `name`
 
-- **`id`** — internal slug; never shown to users; part of the collectible key.
-- **`name`** — display title used in the UI (`Cipher Nine — Neon Arcade Runner`) and woven into the generation prompt.
-
-Choose names that describe the **look**, not the prompt machinery.
+- **`id`** — internal slug; part of template id `character_id::variation_id`
+- **`name`** — shown in UI (`Cipher Nine — Neon Arcade Runner`) and woven into prompts
 
 ### Recipe sections
 
-Sections are optional. `AvatarBackend.CollectionRecipes` turns them into a single prompt:
+| Section key | Prompt label |
+|-------------|--------------|
+| `background` | Background |
+| `costume_visible_region_only` | Costume |
+| `accessories` | Accessories |
+| `vfx_sfx` | VFX |
+| `additional_elements` | Additional elements |
+| `facial_expression` | Facial expression |
+| `printRun` | (not in prompt — stock config only) |
 
-| Section key | Prompt label | Typical use |
-|-------------|--------------|-------------|
-| `background` | Background | Scene, gradient, environment |
-| `costume_visible_region_only` | Costume | Collar, jacket, armor visible in a portrait crop |
-| `accessories` | Accessories | Flat map of accessory keys → string or `{ "description": "..." }` |
-| `vfx_sfx` | VFX | Glow, particles, scanlines |
-| `additional_elements` | Additional elements | Floating props, HUD elements |
-| `facial_expression` | Facial expression | Expression and eye details |
-
-Each section can be:
-
-```json
-{ "description": "single prose instruction" }
-```
-
-or a map of labeled parts (accessories often use this):
-
-```json
-{
-  "primary": "neon joystick hair clip",
-  "secondary": "D-pad ear cuff"
-}
-```
-
-The compiler always prepends:
+Prompt prefix (automatic):
 
 ```text
 Transform this portrait of <character name> into the <variation name> look.
 Preserve face identity, bone structure, and pose from the reference image.
 ```
 
-So recipes should focus on **style deltas**, not re-describing the whole character.
-
-### Minimal variation
-
-Valid — unused sections are omitted from the prompt:
-
-```json
-{
-  "id": "crimson_samurai",
-  "name": "Crimson Samurai",
-  "recipe": {
-    "background": { "description": "deep crimson fog with falling embers" },
-    "facial_expression": { "description": "stoic focused expression, golden eyes" }
-  }
-}
-```
-
 ## Variation assignment strategies
 
 ### 1. Shared library (default)
 
-Omit `variationIds` and `variations` on the character manifest. The character inherits **all** entries from `index.json`.
-
-- Best for large uniform pools.
-- Adding one variation to `index.json` adds it to every base.
+Omit `variationIds` / `variations` on the character — inherits all index variations.
 
 ### 2. Curated subset
 
-Reference index variations by id:
-
 ```json
-{
-  "id": "cipher_nine",
-  "name": "Cipher Nine",
-  "category": "netrunners",
-  "image": "../../media/cipher_nine.png",
-  "variationIds": [
-    "neon_arcade_runner",
-    "holo_drifter",
-    "glitch_saint",
-    "chrome_oracle",
-    "ember_warden",
-    "spectral_dj",
-    "void_monk",
-    "crimson_samurai"
-  ]
-}
+"variationIds": ["neon_arcade_runner", "holo_drifter", "..."]
 ```
 
-Rules:
+≥ 8 ids, each must exist in `index.json`.
 
-- Every id must exist in `index.json` → `variations`.
-- Unknown ids → catalog load error `:unknown_variation`.
-- Still need **≥ 8** ids.
+### 3. Character-exclusive
 
-### 3. Character-exclusive variations
-
-Define variations inline on the character file:
-
-```json
-{
-  "id": "cipher_nine",
-  "name": "Cipher Nine",
-  "category": "netrunners",
-  "image": "../../media/cipher_nine.png",
-  "variations": [
-    {
-      "id": "cipher_glitch",
-      "name": "Cipher Glitch",
-      "recipe": {
-        "background": { "description": "broken HUD static" }
-      }
-    }
-  ]
-}
-```
-
-Inline lists must also contain **≥ 8** variations. Mixing inline `variations` with `variationIds` is not supported — `variations` wins if both are present.
+Inline `variations` array on the manifest (≥ 8 entries). Overrides index library for that character only.
 
 ## Adding a category
 
-1. Append to `index.json`:
-
-   ```json
-   { "id": "synthetics", "name": "Synthetics" }
-   ```
-
-2. Create the folder `characters/synthetics/`.
-
-3. Add character manifests with `"category": "synthetics"`.
+1. Add to `index.json` → `categories`.
+2. Create `characters/<category_id>/`.
+3. Point manifests at `"category": "<category_id>"`.
 
 ## Adding a base character
 
-1. **Portrait** — place image in `media/`, e.g. `media/nova_shard.png`.
-   - Use a clear face reference; generation preserves identity from this image.
-   - Square or portrait crop works best.
+1. **Portrait** — `media/nova_shard.png` (square face reference, < 2 MB recommended).
+2. **Manifest** — `characters/netrunners/nova_shard.json`.
+3. **Verify** — open `/forge/cases`; character appears with full case capacity.
 
-2. **Manifest** — `characters/<category>/nova_shard.json`:
+### Current roster (9 characters)
 
-   ```json
-   {
-     "id": "nova_shard",
-     "name": "Nova Shard",
-     "category": "netrunners",
-     "image": "../../media/nova_shard.png"
-   }
-   ```
+| Character | Category | Portrait file |
+|-----------|----------|---------------|
+| Cipher Nine | netrunners | `cipher_nine.png` ✓ |
+| Signal Ghost | netrunners | — (placeholder in UI) |
+| Relay Wisp | netrunners | — |
+| Ash Morrow | ronin | — |
+| Crimson Blade | ronin | `crimson_blade.png` ✓ |
+| Ember Veil | ronin | — |
+| Holo Anchor | voidseekers | — |
+| Null Tide | voidseekers | — |
+| Neon Runner | voidseekers | `neon_runner.png` ✓ |
 
-3. **Verify** — restart the server and open `/`. Pool size increases by the character's variation count (8+ by default).
+Characters without a portrait file cannot be pulled until `media/<character_id>.png` exists. The UI still lists them in **All cases** with a placeholder.
 
-Collectible ids use `id` slugs only. Display names come from `name` fields.
+### Shared variations (8)
+
+All characters inherit these index variations unless overridden with `variationIds` or inline `variations`:
+
+| id | name |
+|----|------|
+| `neon_arcade_runner` | Neon Arcade Runner |
+| `crimson_samurai` | Crimson Samurai |
+| `holo_drifter` | Holo Drifter |
+| `void_monk` | Void Monk |
+| `glitch_saint` | Glitch Saint |
+| `chrome_oracle` | Chrome Oracle |
+| `ember_warden` | Ember Warden |
+| `spectral_dj` | Spectral DJ |
+
+Only `neon_arcade_runner` sets an explicit `printRun.copiesPerCase` (270); the other seven split the remaining case capacity evenly (270 each with default 2,160-card case).
 
 ## Validation rules
 
-The catalog loader enforces:
-
 | Rule | Error |
 |------|-------|
-| `index.json` has ≥ 8 variations | `{:insufficient_variations, :index, count}` |
+| Index has ≥ 8 variations | `{:insufficient_variations, :index, count}` |
 | Each character resolves to ≥ 8 variations | `{:insufficient_variations, character_id, count}` |
-| Duplicate variation `id` in one list | `:duplicate_variation` |
-| Missing portrait file | `:missing_character_image` |
-| Invalid JSON shape | `:invalid_catalog` |
-| No characters discovered | `:empty_catalog` |
-
-Run tests after large catalog changes:
+| Duplicate variation `id` | `:duplicate_variation` |
+| Missing portrait file | `:missing_character_image` (blocks pulls for that character) |
+| Invalid JSON | `:invalid_catalog` |
 
 ```sh
 cd backend && mix test test/gacha_test.exs
@@ -264,44 +226,26 @@ cd backend && mix test test/gacha_test.exs
 
 ## Scaling tips
 
-- **Many characters** — one JSON file per base; images stay in `media/`. Manifests are cheap to add in bulk.
-- **Many variations** — keep them in `index.json` for a single shared library; avoid duplicating recipe JSON across character files unless a look is truly exclusive.
-- **Large images** — reference portraits are read once per pull and encoded as data URLs. Keep files reasonable (< 2 MB recommended).
-- **Reset market** — delete `backend/tmp/gacha/registry.json` during development to return all collectibles to the pool.
-
-## Example: add a ninth variation
-
-Edit `backend/priv/gacha/index.json` and append:
-
-```json
-{
-  "id": "prism_knight",
-  "name": "Prism Knight",
-  "recipe": {
-    "background": { "description": "iridescent white void with soft prismatic caustics" },
-    "costume_visible_region_only": { "description": "faceted crystal pauldron edge at the shoulder" },
-    "facial_expression": { "description": "determined calm, rainbow catchlights in the eyes" }
-  }
-}
-```
-
-All 9 base characters immediately offer 9 variations each → **81** total collectibles (minus any already collected).
-
-## Example: character-only pool
-
-For a limited-edition base that should **not** inherit the global library, supply eight inline variations on that manifest only. Other characters remain unaffected.
+- **Many characters** — one JSON + one PNG per base; stock seeds on demand.
+- **Many variations** — centralize in `index.json`; use `printRun` for chase print counts.
+- **Featured rotation** — all characters participate in the banner schedule; 3 live at a time.
+- **Reset market** — delete `GACHA_DATA_DIR` contents to restore all case stock and clear ownership.
 
 ## Prompt debugging
 
-To inspect the compiled prompt without pulling:
-
 ```elixir
-# in `cd backend && iex -S mix`
+# cd backend && iex -S mix
 alias AvatarBackend.{CollectionRecipes, Gacha.Catalog}
 
-{:ok, c} = Catalog.load_character("cipher_nine")
-[v | _] = c.variations
-IO.puts CollectionRecipes.recipe_to_prompt(v.name, v.recipe, c.name)
+{:ok, index} = Catalog.load_index()
+char = Enum.find(index.characters, &(&1.id == "cipher_nine"))
+[v | _] = char.variations
+
+IO.puts CollectionRecipes.recipe_to_prompt(v.name, v.recipe, char.name)
 ```
 
-Compare output against what you want before committing large recipe batches.
+## Related
+
+- [Gacha system](gacha-system.md) — pulls, rotation, registry, APIs
+- [Development](development.md) — catalog validation via `mix test`
+- [Marketplace](marketplace.md) — auction collected instances

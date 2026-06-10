@@ -1,134 +1,189 @@
-# Avatar Forge
+# Galx — Avatar Forge
 
-Single-user local avatar generation. Elixir/Phoenix backend with OpenRouter image generation, batch orchestration, and a built-in LiveView UI. No authentication — bind locally and use the web UI or HTTP API directly.
+Prompt-led avatar generation with sealed-case gacha pulls, Firebase authentication, and a character-centric auction marketplace. Built with Elixir/Phoenix LiveView and OpenRouter image generation.
 
-## Prerequisites
+## Quick start
 
-- Elixir 1.18+ / Erlang OTP 27+
-- Node.js (optional, for `npm run dev` and trigger scripts)
+```sh
+cp .env.example .env
+# Set OPENROUTER_API_KEY and NEXT_PUBLIC_FIREBASE_* in .env
+npm run dev
+```
 
-## Setup
+Open `http://localhost:4000`. See [docs/development.md](docs/development.md) for full setup, testing, and troubleshooting.
 
-1. Copy environment variables:
+## What you get
 
-   ```sh
-   cp .env.example .env
-   ```
+| Surface | URL | Description |
+|---------|-----|-------------|
+| **Landing** | `/` | Persona grid, featured gacha banner teaser, live pull feed |
+| **Forge** | `/forge` | Open packs from the 3-collection featured rotation (sign-in required) |
+| **Marketplace** | `/marketplace` | OpenSea-style character hubs, auctions, bids |
+| **Reveal** | `/batches/:id` | Live generation progress for a pull or batch |
 
-2. Set your OpenRouter key:
+**Gacha:** each character has a sealed booster case (default 2,160 pulls). Only **3 characters** are pullable per rotation cycle. Watchlist alerts when saved collections return to the banner.
 
-   ```sh
-   OPENROUTER_API_KEY=your-openrouter-api-key
-   ```
+**Marketplace:** list collected `inst_*` avatars on character hub auctions; bids spend ledger credits.
 
-3. Start the API:
+## Documentation
 
-   ```sh
-   npm run dev
-   ```
+| Guide | Description |
+|-------|-------------|
+| [docs/README.md](docs/README.md) | Documentation hub and API map |
+| [docs/development.md](docs/development.md) | Local dev, scripts, tests, data reset |
+| [docs/authentication.md](docs/authentication.md) | Firebase browser + API auth |
+| [docs/gacha-system.md](docs/gacha-system.md) | Rotation, booster cases, watchlist, realtime |
+| [docs/gacha-content.md](docs/gacha-content.md) | Adding characters, variations, portraits |
+| [docs/batches.md](docs/batches.md) | Batch API, collections, OpenAPI |
+| [docs/marketplace.md](docs/marketplace.md) | Auctions, bids, credits |
 
-   Or directly:
+## Authentication
 
-   ```sh
-   cd backend && mix run --no-halt
-   ```
+- **Browser:** Firebase sign-in → `POST /auth/session` with ID token → Phoenix session cookie
+- **API:** `Authorization: Bearer <Firebase ID token>` on protected routes
 
-   The server listens on `http://localhost:4000` by default.
+Public: landing, marketplace browse, gacha rotation JSON. Forge, collection pages, watchlist, and mutations require sign-in. Details: [docs/authentication.md](docs/authentication.md).
 
-## LiveView UI
+## LiveView routes
 
-Open `http://localhost:4000` in a browser:
+| Route | Access | Purpose |
+|-------|--------|---------|
+| `/` | Public | Landing + banner teaser + pull feed |
+| `/login` | Guest | Firebase sign-in |
+| `/forge` | Auth | Featured banner, open packs |
+| `/forge/cases` | Auth | All character cases (filterable) |
+| `/forge/watchlist` | Auth | Watched collections + notifications |
+| `/forge/collection` | Auth | Your pulls |
+| `/marketplace` | Public | Browse character hubs |
+| `/marketplace/ending-soon` | Public | Auctions closing soon |
+| `/marketplace/characters/:id` | Public | Character hub |
+| `/marketplace/characters/:id/listings/:id` | Public | Listing detail |
+| `/marketplace/my` | Auth | Your bids and listings |
+| `/marketplace/sell` | Auth | List an owned avatar |
+| `/batches/:id` | Auth | Generation reveal |
 
-- **Gacha pull** — claims one random uncollected `(character, variation)` pair and generates it live
-- **Reveal page** — progress and finished image with a display name like `Cipher Nine — Neon Arcade Runner`
+## HTTP API
 
-### Gacha docs
-
-- [How the gacha system works](docs/gacha-system.md) — pull lifecycle, registry, modules, configuration
-- [Extending characters and variations](docs/gacha-content.md) — adding bases, recipes, categories, validation rules
-
-## API
-
-No authentication required. All requests run as `AVATAR_USER_ID` (default `local`).
+### Public
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/health` | Health check |
-| POST | `/api/avatar` | Generate or edit a single avatar |
-| POST | `/api/batches` | Create a batch of avatar jobs |
-| POST | `/api/batches/preview` | Preview programmatic batch expansion |
-| GET | `/api/batches/:id` | Get batch status and jobs |
-| DELETE | `/api/batches/:id` | Cancel a batch |
-| GET | `/api/batches/limits` | Get orchestration limits |
-| GET | `/api/batches/schema` | JSON Schema for batch payloads |
-| GET | `/api/batches/openapi` | OpenAPI 3.1 document |
+| GET | `/health` | Health check (ledger + auth mode) |
+| GET | `/api/gacha/rotation` | Featured banner (camelCase JSON) |
+| GET | `/api/gacha/recent-pulls` | Community pull feed + live stats |
+| GET | `/gacha/characters/:id/portrait` | Character reference portrait |
+| GET | `/api/marketplace` | Marketplace overview |
+| GET | `/api/marketplace/browse` | Browse character hubs (`?category=`) |
+| GET | `/api/marketplace/discover` | Cross-character listing feed |
+| GET | `/api/marketplace/recent-sales` | Completed sales feed |
+| GET | `/api/marketplace/characters` | All hub metadata |
+| GET | `/api/marketplace/characters/:id` | Character hub + active auctions |
+| GET | `/api/marketplace/characters/:id/auctions` | Listings for character |
+| GET | `/api/marketplace/characters/:id/auctions/:id` | Listing detail |
 
-### Single avatar
+### Authenticated (`Authorization: Bearer …`)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/avatar` | Single avatar generation |
+| POST | `/api/batches` | Create batch |
+| POST | `/api/batches/preview` | Preview batch expansion |
+| GET | `/api/batches/schema` | JSON Schema |
+| GET | `/api/batches/openapi` | OpenAPI 3.1 |
+| GET | `/api/batches/limits` | Tier limits |
+| GET/DELETE | `/api/batches/:id` | Batch status / cancel |
+| GET | `/api/gacha/watchlist` | Your watchlist |
+| POST | `/api/gacha/watchlist/:character_id/toggle` | Watch / unwatch |
+| POST | `/api/gacha/watchlist/acknowledge` | Dismiss banner notifications |
+| GET | `/api/marketplace/my-auctions` | Your active listings |
+| GET | `/api/marketplace/my-bids` | Auctions you bid on |
+| GET | `/api/marketplace/sellable` | Collected instances you can list |
+| POST | `/api/marketplace/auctions` | Create listing |
+| POST | `/api/marketplace/characters/:id/auctions/:id/bids` | Place bid |
+| DELETE | `/api/marketplace/characters/:id/auctions/:id` | Cancel listing (no bids) |
+| POST | `/api/marketplace/characters/:id/auctions/:id/settle` | Manual settle |
+
+### Session (browser)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/auth/session` | `{ "idToken": "..." }` → session cookie |
+| DELETE | `/auth/session` | Sign out |
+
+### Internal
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/internal/jobs/:id/{started,completed,failed}` | Optional job callbacks |
+
+### Examples
 
 ```sh
+# Featured banner
+curl http://localhost:4000/api/gacha/rotation
+
+# Community feed
+curl http://localhost:4000/api/gacha/recent-pulls
+
+# Single avatar (authenticated)
 curl -X POST http://localhost:4000/api/avatar \
+  -H "Authorization: Bearer $FIREBASE_ID_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"prompt": "Studio portrait, cinematic lighting"}'
-```
 
-### Collection batch
-
-```sh
+# Collection batch
 npm run trigger:collection
+npm run test:collection          # requires OPENROUTER_API_KEY
+npm run test:collection:mock     # placeholder PNGs
 ```
 
-Or without HTTP (direct Elixir):
+## Architecture (brief)
 
-```sh
-npm run trigger:collection:backend
+```text
+LiveView UI ──► Gacha (rotation, stock, registry, watchlist)
+            ──► Batches ──► OpenRouter (image gen)
+            ──► Marketplace ──► Ledger (credits)
+            ──► PubSub (gacha:rotation, gacha:activity, batch:*)
 ```
 
-### Collection test (writes to `collection/`)
-
-Runs a full base + style-edit batch, waits for the local queue, and saves `manifest.json` plus images:
-
-```sh
-# requires OPENROUTER_API_KEY in .env
-npm run test:collection
-
-# mock mode (no API key — 1×1 placeholder PNGs)
-npm run test:collection:mock
-```
-
-Output lands in `collection/` with one unique batch per run (`manifest.json` records `batchId` and `collectionId`).
-
-## Batch orchestration
-
-Phoenix orchestrates large avatar batches. Dispatched jobs run through a local `:queue`-backed `JobQueue` that calls OpenRouter in-process. In production, set `MIX_ENV=prod` to persist batch state to Firestore.
-
-See `backend/priv/schemas/batch-api.schema.json` and `GET /api/batches/openapi` for the full batch API.
+- **Catalog:** `backend/priv/gacha/` (content, no deploy needed for JSON-only changes)
+- **Runtime gacha data:** `GACHA_DATA_DIR` (registry + watchlist JSON)
+- **Dev stores:** in-memory batches/marketplace, file ledger
+- **Prod stores:** Firestore for batches, ledger, marketplace
 
 ## Configuration
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `OPENROUTER_API_KEY` | — | OpenRouter API key (required for generation) |
-| `AVATAR_USER_ID` | `local` | Single-user identity for batches and credits |
-| `AVATAR_SUBSCRIPTION_TIER` | `studio` | Batch quota tier label |
-| `PORT` | `4000` | HTTP listen port |
-| `B2_*` | — | Backblaze B2 storage for generated images |
+| `OPENROUTER_API_KEY` | — | Required for real image generation |
+| `NEXT_PUBLIC_FIREBASE_*` | — | Firebase web client config |
+| `FIREBASE_PROJECT_ID` | — | Server-side Firebase |
+| `VERIFY_FIREBASE_SIGNATURE` | `true` | `false` only for local claim checks |
+| `PORT` | `4000` | HTTP port |
+| `AVATAR_SUBSCRIPTION_TIER` | `studio` | Batch quota tier |
+| `GACHA_DATA_DIR` | `backend/tmp/gacha` | Registry + watchlist |
+| `GACHA_ROTATION_DURATION_SECONDS` | `86400` | Banner cycle (60s in test) |
+| `LEDGER_DATA_DIR` | `backend/tmp/ledger` | Dev credits ledger |
+| `B2_*` | — | Backblaze B2 for uploaded images |
+| `SECRET_KEY_BASE` | — | Required in production |
+| `GOOGLE_APPLICATION_CREDENTIALS` | — | Firestore (prod) |
 
-Jobs run automatically via the local queue. Manual worker callbacks are still available at `POST /api/internal/jobs/:id/{started,completed,failed}` if needed.
+App config: `gacha_rotation_per_cycle` = **3** featured collections per banner.
 
 ## Build and test
 
 ```sh
 npm run build
-cd backend && mix test
+cd backend && mix test    # 189 tests
 npm run clean
 ```
 
 ## Production
 
-Set `MIX_ENV=prod` and configure:
+```sh
+MIX_ENV=prod mix run --no-halt
+```
 
-- `SECRET_KEY_BASE` (generate with `cd backend && mix phx.gen.secret`)
-- `OPENROUTER_API_KEY`
-- `GOOGLE_APPLICATION_CREDENTIALS` or `FIREBASE_SERVICE_ACCOUNT_JSON` for Firestore batch store (optional)
+Required: `SECRET_KEY_BASE`, `OPENROUTER_API_KEY`, Firebase credentials, Firestore service account.
 
-Bind to localhost or protect the API at the network layer — there is no built-in authentication.
+Stores: `Batches.Store.Firestore`, `Ledger.Store.Firestore`, `Marketplace.Store.Firestore`.

@@ -1,0 +1,155 @@
+# Documentation
+
+Galx (Avatar Forge) is an Elixir/Phoenix LiveView app for prompt-led avatar generation, sealed-case gacha pulls, and a character-centric auction marketplace.
+
+## Start here
+
+| If you want to… | Read |
+|-----------------|------|
+| Run the app locally | [Development guide](development.md) |
+| Understand sign-in (browser + API) | [Authentication](authentication.md) |
+| Learn how gacha pulls and rotation work | [Gacha system](gacha-system.md) |
+| Add characters or style variations | [Gacha content](gacha-content.md) |
+| Integrate batch generation | [Batches API](batches.md) |
+| Build marketplace clients | [Marketplace](marketplace.md) |
+
+## System overview
+
+```mermaid
+flowchart TB
+  subgraph clients [Clients]
+    Browser[Browser LiveView]
+    API[HTTP API clients]
+  end
+
+  subgraph auth [Auth]
+    Firebase[Firebase Auth]
+    Session[Phoenix session cookie]
+    Bearer[Bearer ID token]
+  end
+
+  subgraph core [Core services]
+    Gacha[Gacha: rotation, stock, registry]
+    Batches[Batch orchestration + OpenRouter]
+    Market[Marketplace auctions]
+    Ledger[Credits ledger]
+  end
+
+  subgraph realtime [Realtime]
+    PubSub[Phoenix PubSub]
+  end
+
+  Browser --> Firebase
+  Firebase --> Session
+  API --> Bearer
+  Session --> Gacha
+  Bearer --> Gacha
+  Session --> Market
+  Bearer --> Market
+  Gacha --> Batches
+  Gacha --> PubSub
+  Market --> Ledger
+  Market --> Gacha
+  Batches --> Gacha
+```
+
+**Data flow in one sentence:** users sign in with Firebase; gacha pulls mint unique `inst_*` instances from sealed booster-case stock and queue a one-job image batch; finished avatars land in the registry and can be listed on character hub auctions paid with ledger credits.
+
+## Guides
+
+| Doc | What it covers |
+|-----|----------------|
+| [Development](development.md) | Setup, env vars, scripts, testing, resetting local data |
+| [Authentication](authentication.md) | Firebase browser flow, API tokens, session plugs |
+| [Gacha system](gacha-system.md) | Booster cases, featured rotation, pulls, watchlist, realtime |
+| [Gacha content](gacha-content.md) | Characters, variations, print runs, portraits |
+| [Batches API](batches.md) | Avatar jobs, programmatic collections, limits, OpenAPI |
+| [Marketplace](marketplace.md) | Character hubs, auctions, bids, credits, APIs |
+
+## Surfaces
+
+| Surface | URL | Auth |
+|---------|-----|------|
+| Landing | `/` | Public — banner teaser, live stats, pull feed |
+| Sign in | `/login` | Guest only |
+| Gacha forge | `/forge`, `/forge/cases`, `/forge/watchlist`, `/forge/collection` | Required |
+| Marketplace | `/marketplace` and sub-routes | Browse public; bid/sell requires sign-in |
+| Batch reveal | `/batches/:id` | Required |
+
+## HTTP API map
+
+### Public (no `Authorization` header)
+
+```text
+GET  /health
+GET  /api/gacha/rotation
+GET  /api/gacha/recent-pulls
+GET  /gacha/characters/:character_id/portrait
+GET  /api/marketplace
+GET  /api/marketplace/browse
+GET  /api/marketplace/discover
+GET  /api/marketplace/recent-sales
+GET  /api/marketplace/characters
+GET  /api/marketplace/characters/:character_id
+GET  /api/marketplace/characters/:character_id/auctions
+GET  /api/marketplace/characters/:character_id/auctions/:auction_id
+```
+
+### Authenticated
+
+Send `Authorization: Bearer <Firebase ID token>`.
+
+```text
+POST   /api/avatar
+POST   /api/batches
+POST   /api/batches/preview
+GET    /api/batches/schema
+GET    /api/batches/openapi
+GET    /api/batches/limits
+GET    /api/batches/:id
+DELETE /api/batches/:id
+
+GET  /api/gacha/watchlist
+POST /api/gacha/watchlist/:character_id/toggle
+POST /api/gacha/watchlist/acknowledge
+
+GET    /api/marketplace/my-auctions
+GET    /api/marketplace/my-bids
+GET    /api/marketplace/sellable
+POST   /api/marketplace/auctions
+POST   /api/marketplace/characters/:character_id/auctions/:auction_id/bids
+DELETE /api/marketplace/characters/:character_id/auctions/:auction_id
+POST   /api/marketplace/characters/:character_id/auctions/:auction_id/settle
+```
+
+### Browser session
+
+```text
+POST   /auth/session    { "idToken": "..." }
+DELETE /auth/session
+```
+
+### Internal (optional job callbacks)
+
+```text
+POST /api/internal/jobs/:id/{started,completed,failed}
+```
+
+Full route tables and examples live in the [root README](../README.md) and per-topic guides above.
+
+## Runtime stores
+
+| Concern | Dev / test | Production |
+|---------|------------|------------|
+| Gacha registry + watchlist | JSON under `GACHA_DATA_DIR` | Same (file-backed) |
+| Batch state | In-memory | Firestore |
+| Credits ledger | File store under `LEDGER_DATA_DIR` | Firestore |
+| Marketplace auctions | In-memory | Firestore |
+
+## Test suite
+
+```sh
+cd backend && mix test
+```
+
+189 tests cover gacha rotation, watchlist, activity feeds, marketplace, batches, and Firebase auth helpers.
