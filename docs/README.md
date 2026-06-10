@@ -14,7 +14,8 @@ Galx (Avatar Forge) is an Elixir/Phoenix LiveView app for prompt-led avatar gene
 | Learn how gacha pulls and rotation work | [Gacha system](gacha-system.md) |
 | Add characters or style variations | [Gacha content](gacha-content.md) |
 | Integrate batch generation | [Batches API](batches.md) |
-| Use or extend the marketplace UI / API | [Marketplace](marketplace.md) |
+| Use or extend the marketplace UI / API | [Marketplace](marketplace.md) · [Marketplace API](marketplace-api.md) |
+| Deploy to production | [Production](production.md) |
 | Understand design decisions | [Architecture decisions](decisions/README.md) |
 
 ## System overview
@@ -66,14 +67,16 @@ flowchart TB
 | [Development](development.md) | Setup, env vars, scripts, testing, resetting local data |
 | [Contributing](contributing.md) | Workflow, conventions, PR checklist, module layout |
 | [Roadmap](roadmap.md) | Planned features, priorities, portrait backlog |
-| [Architecture](architecture/README.md) | LiveView realtime, system layers |
+| [Architecture](architecture/README.md) | Domain model, LiveView realtime |
 | [CI](ci.md) | GitHub Actions workflow and local parity |
+| [Production](production.md) | Deploy, Firestore, pre-flight checklist |
 | [Authentication](authentication.md) | Firebase browser flow, API tokens, session plugs |
 | [Gacha system](gacha-system.md) | Booster cases, featured rotation, pulls, watchlist, realtime |
 | [Gacha content](gacha-content.md) | Characters, variations, print runs, portraits |
 | [Batches API](batches.md) | Avatar jobs, programmatic collections, limits, OpenAPI |
-| [Marketplace](marketplace.md) | LiveView UX, character hubs, auctions, bids, credits, APIs |
-| [Architecture decisions](decisions/README.md) | ADRs (polling vs PubSub, …) |
+| [Marketplace](marketplace.md) | LiveView UX, character hubs, auctions, bids, credits |
+| [Marketplace API](marketplace-api.md) | JSON API reference, errors, OpenAPI plan |
+| [Architecture decisions](decisions/README.md) | ADRs (polling vs PubSub, character hubs) |
 
 ## Surfaces
 

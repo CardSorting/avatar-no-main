@@ -151,7 +151,8 @@ Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required
 
 | Item | Status | Notes |
 |------|--------|-------|
-| **Marketplace OpenAPI document** | Planned | Batches has `/api/batches/openapi`; marketplace endpoints are documented in markdown only |
+| **Marketplace OpenAPI document** | Planned | Spec outline in [marketplace-api.md](marketplace-api.md); endpoint TBD |
+| **Firestore staging guide** | Done | [production.md](production.md#staging-validation-roadmap-m3) |
 | **Webhook on auction settled** | Exploring | For external indexers or Discord bots |
 | **Pagination cursors** | Planned | Discover and recent-sales use limits; add stable cursors for large catalogs |
 | **Rate limiting on bid POST** | Planned | Request limits exist elsewhere; extend to bid endpoints |
@@ -177,8 +178,12 @@ Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required
 | **Contributing guide** | Done | [contributing.md](contributing.md) |
 | **Roadmap** | Done | This file |
 | **LiveView architecture diagram** | Done | [architecture/liveview-realtime.md](architecture/liveview-realtime.md) |
-| **ADR / decision log** | Started | [docs/decisions/](decisions/README.md) |
+| **ADR / decision log** | Started | [decisions/](decisions/README.md) — 001 polling, 002 character hubs |
 | **CI documentation** | Done | [ci.md](ci.md) |
+| **Production guide** | Done | [production.md](production.md) |
+| **Marketplace API reference** | Done | [marketplace-api.md](marketplace-api.md) |
+| **Domain model** | Done | [architecture/domain-model.md](architecture/domain-model.md) |
+| **Portrait contribution guide** | Done | [gacha-content.md](gacha-content.md#portrait-contribution-guide) + GitHub issue template |
 
 ---
 

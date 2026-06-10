@@ -210,6 +210,48 @@ All characters inherit these index variations unless overridden with `variationI
 
 Only `neon_arcade_runner` sets an explicit `printRun.copiesPerCase` (270); the other seven split the remaining case capacity evenly (270 each with default 2,160-card case).
 
+## Portrait contribution guide
+
+**Roadmap:** [M2 — 6 missing portraits](roadmap.md#portrait-backlog) · **Issue template:** [portrait_contribution.md](../.github/ISSUE_TEMPLATE/portrait_contribution.md)
+
+Reference portraits are required for gacha pulls — OpenRouter uses the PNG as a visual anchor for generation.
+
+### Requirements
+
+| Requirement | Detail |
+|-------------|--------|
+| **Path** | `backend/priv/gacha/media/<character_id>.png` |
+| **Format** | PNG preferred; JPEG/WebP also served |
+| **Id match** | Filename must match character `id` in manifest |
+| **Aspect** | Square or portrait-oriented; faces readable at card size |
+| **Style** | Consistent with existing portraits (Cipher Nine, Neon Runner, Crimson Blade) |
+
+### Steps
+
+1. Pick a character from the [portrait backlog](roadmap.md#portrait-backlog).
+2. Add `backend/priv/gacha/media/<character_id>.png`.
+3. Confirm manifest: `backend/priv/gacha/characters/<category>/<character_id>.json`.
+4. Restart server (`npm run dev`).
+5. Verify:
+   ```sh
+   curl -I http://localhost:4000/gacha/characters/<character_id>/portrait
+   ```
+6. Sign in → `/forge` → open a pack that includes the character (when on featured banner) or check cases page.
+7. Open PR; update roadmap portrait row to **Done**.
+
+### Characters needing portraits
+
+| Character id | Category |
+|--------------|----------|
+| `relay_wisp` | netrunners |
+| `signal_ghost` | netrunners |
+| `ash_morrow` | ronin |
+| `ember_veil` | ronin |
+| `null_tide` | voidseekers |
+| `holo_anchor` | voidseekers |
+
+No Elixir changes required for portrait-only PRs.
+
 ## Validation rules
 
 | Rule | Error |

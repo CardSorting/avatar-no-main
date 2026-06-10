@@ -4,8 +4,9 @@ High-level design notes for Galx. Feature guides cover day-to-day usage; these d
 
 | Doc | Topic |
 |-----|--------|
-| [LiveView realtime](liveview-realtime.md) | Gacha PubSub vs marketplace polling; future bid events |
-| [ADR index](../decisions/README.md) | All architecture decision records |
+| [Domain model](domain-model.md) | Instances, credits, auctions, ownership transfer |
+| [LiveView realtime](liveview-realtime.md) | Gacha PubSub vs marketplace polling |
+| [ADR index](../decisions/README.md) | Architecture decision records |
 | [CI](../ci.md) | GitHub Actions workflow |
 
 ## System layers

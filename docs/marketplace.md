@@ -338,7 +338,9 @@ Ownership transfer on sale updates `Registry` via `transfer_ownership/3`.
 
 ## HTTP API
 
-JSON clients use the same domain layer as LiveView. Responses include presenter-enriched fields where `Auction.to_map/1` is used.
+JSON clients use the same domain layer as LiveView. Full reference: **[Marketplace API](marketplace-api.md)** (errors, query params, OpenAPI plan).
+
+Responses include presenter-enriched fields where `Auction.to_map/1` is used.
 
 ### Public
 
@@ -489,4 +491,6 @@ These are intentional gaps in the current release. See [Roadmap](roadmap.md) for
 - [Gacha system](gacha-system.md) — how instances are minted; forge banner on marketplace home
 - [Gacha content](gacha-content.md) — character catalog that defines hubs
 - [Authentication](authentication.md) — bids and listings require sign-in / bearer token
-- [Development](development.md) — reset in-memory marketplace by restarting the server
+- [Marketplace API](marketplace-api.md) — JSON reference for integrators
+- [Architecture — Domain model](architecture/domain-model.md) — credits and ownership
+- [Production](production.md) — Firestore deploy

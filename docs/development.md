@@ -202,9 +202,11 @@ cd backend && mix test test/marketplace_test.exs
 
 - [Contributing](contributing.md)
 - [Roadmap](roadmap.md)
+- [Authentication](authentication.md)
 - [CI](ci.md)
 - [Architecture](architecture/README.md)
-- [Authentication](authentication.md)
+- [Production](production.md)
+- [Marketplace API](marketplace-api.md)
 - [Gacha system](gacha-system.md)
 - [Gacha content](gacha-content.md)
 - [Batches API](batches.md)

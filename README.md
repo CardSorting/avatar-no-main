@@ -36,10 +36,12 @@ Open `http://localhost:4000`. See [docs/development.md](docs/development.md) for
 | [docs/gacha-content.md](docs/gacha-content.md) | Adding characters, variations, portraits |
 | [docs/batches.md](docs/batches.md) | Batch API, collections, OpenAPI |
 | [docs/marketplace.md](docs/marketplace.md) | LiveView UX, character hubs, auctions, bids, credits |
+| [docs/marketplace-api.md](docs/marketplace-api.md) | Marketplace JSON API reference |
+| [docs/production.md](docs/production.md) | Production deploy and Firestore |
 | [docs/contributing.md](docs/contributing.md) | How to contribute, conventions, PR checklist |
 | [docs/roadmap.md](docs/roadmap.md) | Planned features and priorities |
 | [docs/decisions/](docs/decisions/README.md) | Architecture decision records |
-| [docs/architecture/](docs/architecture/README.md) | LiveView realtime, system layers |
+| [docs/architecture/](docs/architecture/README.md) | Domain model, LiveView realtime |
 | [docs/ci.md](docs/ci.md) | GitHub Actions CI |
 
 ## Authentication
@@ -194,7 +196,7 @@ MIX_ENV=prod mix run --no-halt
 
 Required: `SECRET_KEY_BASE`, `OPENROUTER_API_KEY`, Firebase credentials, Firestore service account.
 
-Stores: `Batches.Store.Firestore`, `Ledger.Store.Firestore`, `Marketplace.Store.Firestore`.
+See [docs/production.md](docs/production.md) for deploy checklist and Firestore layout.
 
 ## Contributing
 

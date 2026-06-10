@@ -224,5 +224,6 @@ Tracked in [docs/roadmap.md](../docs/roadmap.md). Summary:
 - [Roadmap](../docs/roadmap.md)
 - [Architecture decisions](../docs/decisions/README.md)
 - [LiveView realtime](../docs/architecture/liveview-realtime.md)
-- [CI](../docs/ci.md)
+- [Production](../docs/production.md)
+- [Marketplace API](../docs/marketplace-api.md)
 - [Development guide](../docs/development.md)

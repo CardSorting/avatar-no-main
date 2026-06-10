@@ -31,5 +31,7 @@ Planned features and priorities for Galx. The canonical, detailed roadmap is mai
 ## Contributing
 
 - [docs/contributing.md](docs/contributing.md) — workflow, conventions, worked examples
-- [docs/architecture/liveview-realtime.md](docs/architecture/liveview-realtime.md) — polling vs PubSub design
+- [docs/architecture/](docs/architecture/README.md) — domain model, LiveView realtime
+- [docs/marketplace-api.md](docs/marketplace-api.md) — JSON API for integrators
 - [docs/ci.md](docs/ci.md) — GitHub Actions checks
+- [docs/production.md](docs/production.md) — deploy guide

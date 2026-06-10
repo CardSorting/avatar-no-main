@@ -79,7 +79,7 @@ Include in the PR description:
 
 Link related roadmap items from [Roadmap](roadmap.md) when applicable.
 
-GitHub pull requests use the [PR template](../.github/PULL_REQUEST_TEMPLATE.md) when opened on github.com. Issue templates: [bug report](../.github/ISSUE_TEMPLATE/bug_report.md), [feature request](../.github/ISSUE_TEMPLATE/feature_request.md).
+GitHub pull requests use the [PR template](../.github/PULL_REQUEST_TEMPLATE.md). Issue templates: [bug report](../.github/ISSUE_TEMPLATE/bug_report.md), [feature request](../.github/ISSUE_TEMPLATE/feature_request.md), [portrait contribution](../.github/ISSUE_TEMPLATE/portrait_contribution.md).
 
 ## Worked examples
 
@@ -289,7 +289,8 @@ Avoid one-word commits (`fix`, `wip`) on shared branches.
 - [Development guide](development.md) — setup, scripts, troubleshooting
 - [Roadmap](roadmap.md) — planned features and priorities
 - [Gacha content](gacha-content.md) — catalog contributions without Elixir
-- [Marketplace](marketplace.md) — current LiveView UX reference
+- [Marketplace API](marketplace-api.md) — JSON reference for integrators
+- [Production](production.md) — deploy and Firestore
 - [Architecture decisions](decisions/README.md) — ADRs for non-obvious choices
 - [LiveView realtime](architecture/liveview-realtime.md) — PubSub vs polling
 - [CI](ci.md) — automated checks on PRs
