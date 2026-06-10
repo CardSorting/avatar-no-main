@@ -25,6 +25,7 @@ defmodule AvatarBackendWeb.Router do
       live "/", LandingLive, :index
       live "/marketplace", MarketplaceLive, :index
       live "/marketplace/ending-soon", MarketplaceLive, :ending_soon
+      live "/marketplace/recent-sales", MarketplaceLive, :recent_sales
       live "/marketplace/characters/:character_id", MarketplaceLive, :character
       live "/marketplace/characters/:character_id/listings/:auction_id", MarketplaceLive, :listing
       live "/marketplace/my", MarketplaceLive, :my

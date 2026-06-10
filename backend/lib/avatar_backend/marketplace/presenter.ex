@@ -167,6 +167,74 @@ defmodule AvatarBackend.Marketplace.Presenter do
   def bid_position(_user_id, %{"active" => true}), do: {:open, nil}
   def bid_position(_, _), do: {:closed, nil}
 
+  def auction_duration_label do
+    seconds = Auction.default_duration_seconds()
+
+    cond do
+      seconds >= 86_400 and rem(seconds, 86_400) == 0 ->
+        days = div(seconds, 86_400)
+        "Runs for #{days} #{if days == 1, do: "day", else: "days"}"
+
+      seconds >= 3600 ->
+        hours = div(seconds, 3600)
+        "Runs for #{hours} #{if hours == 1, do: "hour", else: "hours"}"
+
+      true ->
+        "Runs for #{seconds} seconds"
+    end
+  end
+
+  def credits_shortage_label(balance, minimum) when is_integer(balance) and is_integer(minimum) do
+    if balance < minimum do
+      "You need at least #{format_credits(minimum)} to bid. Your balance is #{format_credits(balance)}."
+    else
+      nil
+    end
+  end
+
+  def credits_shortage_label(_, _), do: nil
+
+  def sell_summary_label(start_price) when is_integer(start_price) do
+    "Buyers can open at #{format_credits(start_price)}. #{auction_duration_label()}."
+  end
+
+  def sell_summary_label(_), do: auction_duration_label()
+
+  def starting_price_fact(%{"currentBid" => 0, "startPrice" => start}) do
+    format_credits(start)
+  end
+
+  def starting_price_fact(%{"startPrice" => start}) do
+    format_credits(start)
+  end
+
+  def starting_price_fact(_), do: "—"
+
+  def high_bid_fact(%{"currentBid" => 0}), do: "No bids yet"
+  def high_bid_fact(%{"currentBid" => bid}), do: format_credits(bid)
+  def high_bid_fact(_), do: "—"
+
+  @doc "Elapsed fraction of an active auction (0.0–1.0) for progress UI."
+  def auction_progress(%{"status" => "active", "startsAt" => starts_at, "endsAt" => ends_at})
+      when is_binary(starts_at) and is_binary(ends_at) do
+    with {:ok, start_dt, _} <- DateTime.from_iso8601(starts_at),
+         {:ok, end_dt, _} <- DateTime.from_iso8601(ends_at) do
+      total = DateTime.diff(end_dt, start_dt, :second)
+      elapsed = DateTime.diff(DateTime.utc_now(), start_dt, :second)
+
+      cond do
+        total <= 0 -> 1.0
+        elapsed <= 0 -> 0.0
+        elapsed >= total -> 1.0
+        true -> elapsed / total
+      end
+    else
+      _ -> nil
+    end
+  end
+
+  def auction_progress(_), do: nil
+
   def minimum_bid_label(nil), do: "—"
   def minimum_bid_label(amount) when is_integer(amount), do: format_credits(amount)
 

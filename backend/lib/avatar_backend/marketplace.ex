@@ -100,7 +100,12 @@ defmodule AvatarBackend.Marketplace do
 
   @doc "Recent completed sales across all character collections."
   def recent_sales(limit \\ 12) when is_integer(limit) and limit > 0 do
-    {:ok, store().list_recent_sales(limit) |> Enum.map(&Auction.to_map/1)}
+    names = character_name_index()
+
+    {:ok,
+     store().list_recent_sales(limit)
+     |> Enum.map(&Auction.to_map/1)
+     |> attach_character_names(names)}
   end
 
   @doc "Returns a character hub and its active auctions."
