@@ -95,6 +95,8 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     """
   end
 
+  attr :ending_soon_count, :integer, default: 0
+
   def guest_quick_start(assigns) do
     ~H"""
     <nav class="marketplace-quick-start panel" aria-label="Getting started">
@@ -107,9 +109,16 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           </a>
         </li>
         <li>
-          <a href="#browse-collections" class="marketplace-quick-start-step">
+          <a
+            href={if(@ending_soon_count > 0, do: ~p"/marketplace/ending-soon", else: "#browse-collections")}
+            class="marketplace-quick-start-step"
+          >
             <span class="marketplace-quick-start-num">2</span>
-            <span>Browse a collection & open a listing</span>
+            <span>
+              {if @ending_soon_count > 0,
+                do: "Check #{@ending_soon_count} auctions closing soon",
+                else: "Browse a collection & open a listing"}
+            </span>
           </a>
         </li>
         <li>
@@ -352,6 +361,44 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     """
   end
 
+  attr :ending_soon_count, :integer, default: 0
+  attr :recent_sales_count, :integer, default: 0
+
+  def browse_shortcuts(assigns) do
+    ~H"""
+    <div
+      :if={@ending_soon_count > 0 or @recent_sales_count > 0}
+      class="marketplace-browse-shortcuts"
+      role="navigation"
+      aria-label="Marketplace quick links"
+    >
+      <span class="marketplace-browse-shortcuts-label">Quick links:</span>
+      <a
+        :if={@ending_soon_count > 0}
+        href={~p"/marketplace/ending-soon"}
+        class="marketplace-chip marketplace-chip-urgent"
+      >
+        Closing soon ({@ending_soon_count})
+      </a>
+      <a
+        :if={@recent_sales_count > 0}
+        href={~p"/marketplace/recent-sales"}
+        class="marketplace-chip"
+      >
+        Recent sales ({@recent_sales_count})
+      </a>
+    </div>
+    """
+  end
+
+  def recent_sales_refresh_note(assigns) do
+    ~H"""
+    <p class="marketplace-refresh-note" role="status">
+      Sales refresh automatically every 60 seconds.
+    </p>
+    """
+  end
+
   attr :credits, :integer, default: nil
 
   def sell_credits_hint(assigns) do
@@ -549,6 +596,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
 
   attr :category, :string, default: ""
   attr :query, :string, default: ""
+  attr :ending_soon_count, :integer, default: 0
 
   def empty_browse(assigns) do
     ~H"""
@@ -561,6 +609,12 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           true -> "No characters found. Check back after new packs drop in the Forge."
         end}
       </p>
+      <div class="marketplace-empty-actions">
+        <a :if={@ending_soon_count > 0} href={~p"/marketplace/ending-soon"} class="button">
+          Closing soon ({@ending_soon_count})
+        </a>
+        <a href={~p"/marketplace"} class="marketplace-link">Clear filters</a>
+      </div>
     </div>
     """
   end
@@ -1130,13 +1184,20 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         Presenter.max_bid_hint(assigns.credits, assigns.listing["minimumBid"])
       end
 
+    show_max_bid? =
+      assigns.can_bid and is_integer(assigns.credits) and
+        is_integer(assigns.listing["minimumBid"]) and
+        assigns.credits > assigns.listing["minimumBid"]
+
     assigns =
       assigns
       |> assign(:status_class, status_class)
+      |> assign(:bid_position, bid_position)
       |> assign(:bid_position_class, bid_position_class)
       |> assign(:bid_position_label, bid_position_label)
       |> assign(:credits_warning, credits_warning)
       |> assign(:max_bid_hint, max_bid_hint)
+      |> assign(:show_max_bid?, show_max_bid?)
       |> assign(:bid_increment, increment)
       |> assign(:can_submit_bid, can_submit_bid)
       |> assign(:can_cancel?, can_cancel?)
@@ -1156,6 +1217,9 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         <div class={["marketplace-status-banner", @status_class]}>{@listing["statusLabel"]}</div>
         <p :if={@bid_position_label} class={["marketplace-bid-status", @bid_position_class]}>
           {@bid_position_label}
+        </p>
+        <p :if={@bid_position == :winning} class="marketplace-bid-hint marketplace-winning-hint">
+          Stay ahead — place a higher bid if someone outbids you before the timer ends.
         </p>
 
         <p class="marketplace-card-eyebrow">
@@ -1217,6 +1281,14 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
               </button>
               <button type="button" phx-click="adjust_bid" phx-value-reset="min" class="marketplace-bid-adjust-btn">
                 Min bid
+              </button>
+              <button
+                :if={@show_max_bid?}
+                type="button"
+                phx-click="set_bid_max"
+                class="marketplace-bid-adjust-btn marketplace-bid-adjust-max"
+              >
+                Max ({@credits})
               </button>
             </div>
             <div class="marketplace-bid-actions">
@@ -1365,6 +1437,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
               :for={listing <- @related_listings}
               listing={listing}
               character_id={@character["id"]}
+              user_id={@user_id}
             />
           </div>
         </section>

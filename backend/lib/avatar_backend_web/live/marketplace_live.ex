@@ -38,6 +38,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   @activity_refresh_ms 60_000
   @ending_soon_refresh_ms 45_000
   @index_refresh_ms 90_000
+  @recent_sales_refresh_ms 60_000
 
   @impl true
   def mount(_params, _session, socket) do
@@ -142,6 +143,14 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     socket =
       if Phoenix.LiveView.connected?(socket) and action == :index do
         Process.send_after(self(), :refresh_index, @index_refresh_ms)
+        socket
+      else
+        socket
+      end
+
+    socket =
+      if Phoenix.LiveView.connected?(socket) and action == :recent_sales do
+        Process.send_after(self(), :refresh_recent_sales, @recent_sales_refresh_ms)
         socket
       else
         socket
@@ -440,7 +449,10 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       :if={@overview && @overview["activeListings"] == 0}
     />
 
-    <MarketplaceComponents.guest_quick_start :if={is_nil(@user_id) or @user_id == ""} />
+    <MarketplaceComponents.guest_quick_start
+      :if={is_nil(@user_id) or @user_id == ""}
+      ending_soon_count={@ending_soon_count}
+    />
 
     <MarketplaceComponents.index_section_nav
       show_ending_soon={@overview && @overview["endingSoon"] != []}
@@ -468,6 +480,12 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       query={@search_query}
       view={@browse_view}
       browse_sort={@browse_sort}
+    />
+
+    <MarketplaceComponents.browse_shortcuts
+      :if={@overview}
+      ending_soon_count={@overview["endingSoonCount"]}
+      recent_sales_count={@overview["recentSalesCount"]}
     />
 
     <GachaComponents.marketplace_banner_strip
@@ -541,6 +559,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         :if={@visible_count == 0}
         category={@category_filter}
         query={@search_query}
+        ending_soon_count={@ending_soon_count}
       />
     </section>
 
@@ -556,6 +575,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           listing={listing}
           variant="sold"
           show_collection
+          user_id={@user_id}
         />
       </div>
     </section>
@@ -631,12 +651,14 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           name="sales_sort"
         />
       </div>
+      <MarketplaceComponents.recent_sales_refresh_note :if={@listings != []} />
       <div :if={@listings != []} class="marketplace-listing-grid">
         <MarketplaceComponents.listing_card
           :for={listing <- @listings}
           listing={listing}
           variant="sold"
           show_collection
+          user_id={@user_id}
         />
       </div>
       <MarketplaceComponents.empty_sales
@@ -1066,6 +1088,27 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   @impl true
+  def handle_info(:refresh_recent_sales, socket) do
+    if socket.assigns.live_action == :recent_sales do
+      socket =
+        with {:ok, sales} <- Marketplace.recent_sales(24),
+             {:ok, overview} <- Marketplace.overview() do
+          socket
+          |> assign(:listings, sort_sales(sales, socket.assigns.sort))
+          |> assign(:ending_soon_count, overview["endingSoonCount"])
+          |> assign(:credits, user_credits(socket))
+        else
+          _ -> socket
+        end
+
+      Process.send_after(self(), :refresh_recent_sales, @recent_sales_refresh_ms)
+      {:noreply, socket}
+    else
+      {:noreply, socket}
+    end
+  end
+
+  @impl true
   def handle_info(:refresh_index, socket) do
     if socket.assigns.live_action == :index do
       socket =
@@ -1164,11 +1207,17 @@ defmodule AvatarBackendWeb.MarketplaceLive do
               |> assign(:listing, payload)
               |> assign(:bid_amount, listing["minimumBid"])
               |> assign(:credits, user_credits(socket))
+              |> refresh_related_listings(character_id, auction_id)
 
-            if was_winning and not now_winning and listing["active"] do
-              put_flash(socket, :error, "You've been outbid — your credits were returned")
-            else
-              socket
+            cond do
+              was_winning and not now_winning and listing["active"] ->
+                put_flash(socket, :error, "You've been outbid — your credits were returned")
+
+              old_listing["active"] and not listing["active"] ->
+                put_flash(socket, :info, "This auction has ended")
+
+              true ->
+                socket
             end
 
           _ ->
@@ -1279,6 +1328,18 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
       _ ->
         {:noreply, put_flash(socket, :error, "Could not place bid")}
+    end
+  end
+
+  def handle_event("set_bid_max", _, socket) do
+    listing = socket.assigns.listing["listing"]
+    credits = socket.assigns.credits
+    min = listing["minimumBid"]
+
+    if is_integer(credits) and is_integer(min) and credits >= min do
+      {:noreply, assign(socket, :bid_amount, credits)}
+    else
+      {:noreply, socket}
     end
   end
 
@@ -1609,23 +1670,31 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   defp reload_listing_page(socket, character_id, auction_id) do
-    with {:ok, payload} <- Marketplace.get_listing(character_id, auction_id),
-         {:ok, all_listings} <-
-           Marketplace.list_auctions(character_id, status: :active, sort: :ending_soon) do
+    with {:ok, payload} <- Marketplace.get_listing(character_id, auction_id) do
       listing = payload["listing"]
-
-      related =
-        all_listings
-        |> Enum.reject(&(&1["id"] == auction_id))
-        |> Enum.take(4)
 
       socket
       |> assign(:listing, payload)
-      |> assign(:related_listings, related)
+      |> refresh_related_listings(character_id, auction_id)
       |> assign(:bid_amount, listing["minimumBid"])
       |> assign(:credits, user_credits(socket))
     else
       _ -> socket
+    end
+  end
+
+  defp refresh_related_listings(socket, character_id, auction_id) do
+    case Marketplace.list_auctions(character_id, status: :active, sort: :ending_soon) do
+      {:ok, all_listings} ->
+        related =
+          all_listings
+          |> Enum.reject(&(&1["id"] == auction_id))
+          |> Enum.take(4)
+
+        assign(socket, :related_listings, related)
+
+      _ ->
+        socket
     end
   end
 end
