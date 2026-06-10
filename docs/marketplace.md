@@ -1,53 +1,262 @@
 # Marketplace
 
-Character-centric auction marketplace for owned gacha avatars. Listings are organized under **base character hubs** (e.g. all Cipher Nine auctions share one collection page) — not per-user storefronts.
+Character-centric auction marketplace for owned gacha avatars. Listings live under **base character hubs** (e.g. all Cipher Nine auctions share one collection page) — not per-user storefronts.
 
-Public users can browse, view listings, and see recent sales. Signed-in users bid with credits, list owned collectibles, and manage activity.
+The LiveView UI follows familiar patterns from **OpenSea** (collection browse), **eBay** (closing soon / my bids), and **game item markets** (sell from inventory). Public users can browse, search, and view sales. Signed-in users bid with credits, track activity, and list collected instances.
 
-## Concepts
+## Design principles
 
-| Term | Meaning |
-|------|---------|
-| **Character hub** | Shared marketplace page for one `character_id` |
-| **Listing / auction** | Timed auction for one owned `inst_*` collectible |
-| **Template** | `(character_id, variation_id)` print type — many instances can exist |
-| **Credits** | In-app currency for bids (ledger-backed) |
-| **Floor price** | Lowest active bid on a character hub |
-
-Familiar UX patterns: OpenSea-style collection browse, eBay-style ending-soon and bids, game-item-market sell-from-inventory.
+| Principle | How it shows up |
+|-----------|-----------------|
+| **Collections first** | Browse by character hub, not seller profile |
+| **Urgency without noise** | “Closing soon” is a first-class destination with badges and counts |
+| **Approachable for guests** | Browse, recent sales, and listing detail are public; sign-in CTAs are contextual |
+| **Credits are safe** | Trust copy + outbid refunds surfaced on bid forms and wallet bar |
+| **Polling over PubSub** | Live pages refresh listings on timers (no watchlist / live bid stream yet) |
+| **Human labels everywhere** | `Presenter` enriches API and UI maps with friendly copy |
 
 ## LiveView routes
 
-| Route | Access | Purpose |
-|-------|--------|---------|
-| `/marketplace` | Public | Browse character hubs, ending soon, recent sales |
-| `/marketplace/ending-soon` | Public | Auctions closing within the hour |
-| `/marketplace/characters/:id` | Public | Character hub + active listings |
-| `/marketplace/characters/:id/listings/:id` | Public | Listing detail, bid UI |
-| `/marketplace/my` | Auth | Your active bids and listings |
-| `/marketplace/sell` | Auth | List a collected avatar |
+| Route | Live action | Access | Purpose |
+|-------|-------------|--------|---------|
+| `/marketplace` | `:index` | Public | Home: stat cards, browse, search, closing soon preview, recent sales preview |
+| `/marketplace/ending-soon` | `:ending_soon` | Public | All auctions ending within the next hour |
+| `/marketplace/recent-sales` | `:recent_sales` | Public | Completed sales across all collections |
+| `/marketplace/characters/:character_id` | `:character` | Public | Collection hub: for sale, recently sold, about |
+| `/marketplace/characters/:character_id/listings/:auction_id` | `:listing` | Public | Listing detail, bid/sell UI |
+| `/marketplace/my` | `:my` | Auth | Your listings and winning bids |
+| `/marketplace/sell` | `:sell` | Auth | List a collected avatar |
 
-Signed-in users see a **featured forge banner** strip on marketplace browse linking to `/forge`.
+Implementation: `AvatarBackendWeb.MarketplaceLive` + `AvatarBackendWeb.MarketplaceComponents`.
+
+## Navigation architecture
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│  Top tabs: Collections | Closing soon (badge) | My | Sell    │
+│  Guest: single “Sign in” tab                                │
+├─────────────────────────────────────────────────────────────┤
+│  Wallet bar (signed in): balance, Closing soon, Get credits │
+├─────────────────────────────────────────────────────────────┤
+│  Page content                                               │
+├─────────────────────────────────────────────────────────────┤
+│  Mobile bottom nav: Browse | Soon | My bids | Sell / Sign in│
+└─────────────────────────────────────────────────────────────┘
+```
+
+| Element | Role |
+|---------|------|
+| **Top tabs** | Primary section switcher; closing-soon tab shows live count badge |
+| **Mobile nav** | Thumb-friendly duplicate of top tabs on small screens |
+| **Breadcrumbs** | `All collections → …` on every sub-page |
+| **Subpage footer** | Quick links (Browse, Closing soon, Recent sales, My activity, Sell) on secondary pages |
+| **Index jump nav** | Anchor links: Closing soon · Browse · Recent sales |
+| **Wallet bar** | Credit balance + shortcuts (only when signed in) |
+| **Guest banner** | Persistent sign-in prompt on all marketplace pages for guests |
+
+Signed-in users also see the **featured forge banner** strip on the marketplace home (`GachaComponents.marketplace_banner_strip`) linking to `/forge`.
+
+## Page guide
+
+### Home — `/marketplace`
+
+**Stat cards** (clickable when data exists):
+
+- Items for sale → `?view=listings`
+- Closing soon → `/marketplace/ending-soon`
+- Active collections → `?view=listings`
+- Recent sales → `/marketplace/recent-sales`
+
+**Sections:**
+
+1. Welcome empty state when nothing is listed yet
+2. Guest 3-step quick start (Forge → browse or closing soon → sign in)
+3. Collapsible “How the marketplace works”
+4. Urgency banner when auctions end within the hour
+5. **Closing soon** preview grid + “View all”
+6. **Collections with listings** grid
+7. **Browse collections** with search, category chips, view/sort filters
+8. **Recent sales** preview + “View all”
+9. Footer FAQ accordion
+
+**Query parameters:**
+
+| Param | Values | Effect |
+|-------|--------|--------|
+| `category` | catalog category slug | Filter character cards |
+| `q` | search string | Filter by character name (debounced) |
+| `view` | `all`, `listings` | All characters vs. only those with active listings |
+| `browse_sort` | `listings_desc`, `name_asc`, `price_asc` | Sort browse grids |
+| `sort` | listing sort keys | Used when linking from other pages |
+
+Active filter chips and a **Clear** control on search let users undo filters quickly. **Quick links** chips jump to Closing soon and Recent sales when counts are non-zero.
+
+**Auto-refresh:** overview and browse data every **90 seconds** while on the home page.
+
+### Closing soon — `/marketplace/ending-soon`
+
+Cross-collection feed of auctions ending within **one hour** (`Presenter.ending_soon?/1`).
+
+- Sort: closing soon, price asc/desc, newest
+- Guest CTA to sign in and bid
+- Listing cards show collection name, time remaining, and **High bidder** badge when you are winning
+- **Auto-refresh:** every **45 seconds**
+
+Query: `?sort=ending_soon|price_asc|price_desc|newest`
+
+### Recent sales — `/marketplace/recent-sales`
+
+Completed auctions (`status: sold`) across all hubs.
+
+- Sort: newest (default), price high→low, price low→high
+- Guest CTA explaining browse vs. sales history
+- **Auto-refresh:** every **60 seconds**
+
+Query: `?sort=newest|price_desc|price_asc`
+
+### Character collection — `/marketplace/characters/:character_id`
+
+OpenSea-style **collection hero**: banner, cover, stats (for sale, total sold, floor price), sell CTA, jump pills.
+
+**Sub-nav tabs:**
+
+| Tab | URL | Content |
+|-----|-----|---------|
+| For sale | default | Active listings grid + toolbar |
+| Recently sold | `?tab=sold` | Character-scoped sales history |
+| About | `?tab=about` | How auctions work for this collection |
+
+**For sale toolbar:**
+
+- Filter: All / Closing soon (`?filter=all|ending_soon`)
+- Sort: closing soon, price, newest
+
+Hero shows a **Closing soon (N)** jump pill when the collection has ending-soon listings.
+
+**Async load:** client-side navigation shows a skeleton shimmer, then loads hub data via `{:load_character_page, …}`.
+
+**Auto-refresh:** active listings every **45 seconds**; sold tab refreshes recent sales on the same interval.
+
+Query: `?tab=sold|about`, `?sort=…`, `?filter=all|ending_soon`
+
+### Listing detail — `/marketplace/characters/:character_id/listings/:auction_id`
+
+**Purchase box** (sticky on desktop):
+
+- Status banner, price, bid count, timer bar, ends-at label
+- Trust strip (credits refunded if outbid)
+- Bid form: amount input, +increment buttons, **Min bid**, **Max (balance)**, quick bid at minimum
+- Credits shortage warning with link to `/forge`
+- Max-bid hint when balance ≥ minimum
+- Guest sign-in + Forge link
+- Owner: manage in My activity, **Remove listing** (zero bids only)
+- Share link with **Copy link** button
+
+**Closed / sold states:** final price, sold-at time, links back to collection and recent sales.
+
+**Related listings:** more active listings from the same collection.
+
+**Mobile:** sticky bottom bid bar when you can bid.
+
+**Auto-refresh:** every **30 seconds** ( **15 seconds** when `endingSoon`). Flashes on outbid or when the auction ends. Related listings update on refresh.
+
+### My activity — `/marketplace/my`
+
+**Stat row:** Selling count, Winning count, Credits available, Closing soon (when > 0).
+
+**Tabs:** `?tab=selling|winning`
+
+| Tab | Content |
+|-----|---------|
+| Selling | Your live listings; **Remove listing** on cards with zero bids; tip when listings have no bids yet |
+| Winning | Auctions where you are high bidder; tip to check back before end |
+
+**Auto-refresh:** every **60 seconds**. Flashes when:
+
+- You are outbid (credits returned)
+- You receive a first bid on a listing you are selling
+
+### Sell — `/marketplace/sell`
+
+1. Credit balance hint + link to Forge
+2. Choose collected instance (must have generated image, not already listed)
+3. Starting price input + **popular price chips** (50 / 100 / 250 / 500)
+4. **Match floor** chip/hint when the character hub has a floor price
+5. Link to view that character’s marketplace
+6. Listing summary (duration, refund-if-no-bids copy)
+7. Submit → redirects to new listing detail
+
+## Guest vs signed-in
+
+| Feature | Guest | Signed in |
+|---------|-------|-----------|
+| Browse collections & listings | Yes | Yes |
+| View recent sales | Yes | Yes |
+| Place bids | No — sign-in CTA on listing | Yes |
+| Wallet bar | Hidden | Shown |
+| My activity / Sell tabs | Hidden (Sign in tab instead) | Shown |
+| High bidder / Your listing badges | No | Yes (when applicable) |
+| Featured forge banner on home | No | Yes |
+
+## Listing & character cards
+
+**Character cards** show:
+
+- Portrait / preview image
+- Category, name, listings label, floor price
+- Badge: `N for sale` or `None listed yet`
+- Badge: `N closing soon` when applicable
+
+**Listing cards** show:
+
+- Image, title, price label, bid count · time remaining (or sold-at for sales)
+- Badges: **High bidder**, **Your listing**, **Closing soon** timer, **Sold**
+- Winning variant uses green highlight + “Increase bid →” CTA
+- Seller manage: **Remove listing** under card when zero bids
+
+## Presenter labels
+
+`AvatarBackend.Marketplace.Presenter` enriches auction and hub maps for UI and JSON:
+
+| Field | Example |
+|-------|---------|
+| `statusLabel` | Live auction, Closing soon, Sold |
+| `priceLabel` | Starts at 50 credits / High bid 120 credits |
+| `timeRemainingLabel` | 23m left |
+| `endsAtLabel` | Ends Wed 3:45 PM |
+| `soldAtLabel` | Sold 2h ago |
+| `endingSoon` | boolean (< 1 hour) |
+| `listingsLabel` / `floorPriceLabel` | on hub browse cards |
+| `bid_position` | `:winning` → “You're the high bidder”, `:owner` → “Your listing” |
+
+Browse cards also include `endingSoonCount` per character (auctions in that hub ending within the hour).
 
 ## User flows
 
 ### Browse (public)
 
 1. Open `/marketplace`.
-2. Filter by category; view floor prices and listing counts.
-3. Drill into a character hub or listing detail.
+2. Search, filter by category, or use quick links.
+3. Open a character hub or listing.
 
 ### Bid (authenticated)
 
-1. Open a listing on `/marketplace/characters/:character_id/listings/:auction_id`.
-2. Enter bid amount ≥ minimum next bid.
+1. Open listing detail.
+2. Enter bid ≥ minimum (or use Max / quick bid).
 3. Credits escrow via ledger; previous high bidder refunded on outbid.
+4. Stay on page — listing reloads in place after bid; polling keeps state fresh.
 
 ### Sell (authenticated)
 
-1. Go to `/marketplace/sell`.
-2. Choose a **collected** instance from your gacha inventory (`sellable` API).
-3. Set starting price; auction runs for configured duration (default 7 days).
+1. Collect an avatar in the Forge (image must finish generating).
+2. Go to `/marketplace/sell`.
+3. Pick instance, set starting price (chips / match floor optional).
+4. Auction runs for configured duration (default 7 days).
+
+### Cancel (seller, before first bid)
+
+- From **My activity** selling cards, or **listing detail** when you own the listing and `bidCount == 0`.
+- API: `DELETE …/auctions/:id` (same rules).
 
 ### Settlement
 
@@ -57,6 +266,19 @@ Signed-in users see a **featured forge banner** strip on marketplace browse link
 - No bids → listing expires
 
 Disable auto-settle in test: `config :avatar_backend, :marketplace_auto_settle, false`.
+
+## LiveView refresh intervals
+
+| Page | Interval | Notes |
+|------|----------|-------|
+| Home | 90s | Overview + browse characters |
+| Closing soon | 45s | Full discover feed |
+| Recent sales | 60s | Sold feed + sort preserved |
+| Character (for sale) | 45s | Active listings; sold tab included |
+| Listing detail | 30s / 15s | 15s when `endingSoon` |
+| My activity | 60s | Selling + winning lists; outbid / new-bid flashes |
+
+There is **no PubSub bid stream** yet — polling is the source of live updates on listing pages.
 
 ## Data model
 
@@ -90,10 +312,12 @@ Ownership transfer on sale updates `Registry` via `transfer_ownership/3`.
 
 | Module | Role |
 |--------|------|
-| `AvatarBackend.Marketplace` | Public API: browse, bid, sell, settle |
+| `AvatarBackendWeb.MarketplaceLive` | Routes, `apply_action`, events, refresh timers |
+| `AvatarBackendWeb.MarketplaceComponents` | UI components (nav, cards, forms, empty states) |
+| `AvatarBackend.Marketplace` | Public API: browse, bid, sell, settle, overview |
 | `AvatarBackend.Marketplace.Auction` | Listing struct + JSON map |
 | `AvatarBackend.Marketplace.CharacterHub` | Per-character stats and browse cards |
-| `AvatarBackend.Marketplace.Presenter` | Human labels (`statusLabel`, `timeRemainingLabel`, …) |
+| `AvatarBackend.Marketplace.Presenter` | Human labels and bid-position copy |
 | `AvatarBackend.Marketplace.Settler` | GenServer auto-settlement |
 | `AvatarBackend.Marketplace.Store` | Behaviour |
 | `AvatarBackend.Marketplace.Store.InMemory` | Dev/test store |
@@ -101,33 +325,44 @@ Ownership transfer on sale updates `Registry` via `transfer_ownership/3`.
 | `AvatarBackend.Ledger` | Credits for bids |
 | `AvatarBackend.Gacha.Registry` | Owned instance source of truth |
 
+### LiveView events (selected)
+
+| Event | Purpose |
+|-------|---------|
+| `place_bid` / `quick_bid` | Submit bid; reload listing in place |
+| `adjust_bid` / `set_bid_max` | Bid amount helpers |
+| `cancel_listing` | Seller cancel before first bid |
+| `create_listing` | Start auction from sell form |
+| `set_sell_price` / `set_sell_floor` | Sell form price chips |
+| `search`, `filter_category`, `browse_sort`, `sort`, `filter_listings` | URL-patched filters |
+
 ## HTTP API
+
+JSON clients use the same domain layer as LiveView. Responses include presenter-enriched fields where `Auction.to_map/1` is used.
 
 ### Public
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/api/marketplace` | Overview stats + ending soon preview |
+| GET | `/api/marketplace` | Overview: counts, ending soon preview, recent sales preview |
 | GET | `/api/marketplace/browse` | Character hub cards (`?category=`) |
-| GET | `/api/marketplace/discover` | Cross-character listings (`?sort=`, `?ending_soon=`) |
-| GET | `/api/marketplace/recent-sales` | Completed sales feed |
+| GET | `/api/marketplace/discover` | Cross-character listings (`?sort=`, `?endingSoon=`) |
+| GET | `/api/marketplace/recent-sales` | Completed sales feed (`?limit=`) |
 | GET | `/api/marketplace/characters` | All hub metadata |
 | GET | `/api/marketplace/characters/:id` | Hub + active auctions |
 | GET | `/api/marketplace/characters/:id/auctions` | Listings for character |
 | GET | `/api/marketplace/characters/:id/auctions/:id` | Listing detail |
-
-Presenter-enriched responses include `statusLabel`, `priceLabel`, `timeRemainingLabel`, `endingSoon`.
 
 ### Authenticated
 
 | Method | Path | Description |
 |--------|------|-------------|
 | GET | `/api/marketplace/my-auctions` | Your active listings |
-| GET | `/api/marketplace/my-bids` | Auctions you are winning or trailing |
+| GET | `/api/marketplace/my-bids` | Auctions where you are the high bidder |
 | GET | `/api/marketplace/sellable` | Collected instances you can list |
 | POST | `/api/marketplace/auctions` | Create listing |
 | POST | `.../auctions/:id/bids` | Place bid |
-| DELETE | `.../auctions/:id` | Cancel your listing |
+| DELETE | `.../auctions/:id` | Cancel your listing (no bids) |
 | POST | `.../auctions/:id/settle` | Manual settle (if auto-settle off) |
 
 All authenticated routes require `Authorization: Bearer <Firebase ID token>`.
@@ -135,8 +370,11 @@ All authenticated routes require `Authorization: Bearer <Firebase ID token>`.
 ### Example: browse
 
 ```sh
+curl http://localhost:4000/api/marketplace
 curl http://localhost:4000/api/marketplace/browse
 curl "http://localhost:4000/api/marketplace/browse?category=netrunners"
+curl "http://localhost:4000/api/marketplace/discover?endingSoon=true&sort=ending_soon"
+curl http://localhost:4000/api/marketplace/recent-sales
 ```
 
 ### Example: create listing
@@ -168,6 +406,7 @@ curl -X POST http://localhost:4000/api/marketplace/characters/cipher_nine/auctio
 | Self-bid | Rejected (`:cannot_bid_on_own_auction`) |
 | Credits | Bid amount must be ≤ ledger balance (`:insufficient_credits` → **402**) |
 | Outbid | Previous high bidder refunded when a higher bid is placed |
+| Cancel | Seller only, `bid_count == 0`, listing still active |
 
 ### API error codes
 
@@ -198,7 +437,7 @@ Bids spend credits from the user's ledger account.
 | Dev / test | `Ledger.Store.File` under `LEDGER_DATA_DIR` |
 | Production | `Ledger.Store.Firestore` |
 
-Default dev balance is configured in `config.exs` (`initial_credits`, `credits_limit`).
+Default dev balance is configured in `config.exs` (`initial_credits`, `credits_limit`). The LiveView wallet bar and sell page surface balance; insufficient bids link users to `/forge`.
 
 ## Configuration
 
@@ -209,19 +448,46 @@ Default dev balance is configured in `config.exs` (`initial_credits`, `credits_l
 | `marketplace_auto_settle` | `true` | Background settlement GenServer |
 | Prod store | Firestore | `AvatarBackend.Marketplace.Store.Firestore` |
 
-Test config uses 1-hour auctions and in-memory store.
+Test config uses shorter auctions and in-memory store.
+
+LiveView refresh intervals are module attributes in `MarketplaceLive` (not application env) — see table above if you change polling behavior.
 
 ## Testing
 
 ```sh
+cd backend && mix test test/marketplace_test.exs
 cd backend && mix test test/marketplace*
 ```
 
-Marketplace tests use in-memory store and file ledger; they do not require Firestore.
+Marketplace tests use in-memory store and file ledger; they do not require Firestore. They cover auction creation, bids, settlement, browse merge, seller cancel, and inventory rules.
+
+Manual UX checks (recommended after UI changes):
+
+1. Guest browse home → collection → listing (sign-in CTAs visible)
+2. Sign in → bid → outbid flash on listing or My activity refresh
+3. Sell flow with price chips and floor match
+4. Cancel listing with zero bids from My activity and listing detail
+5. Closing soon and recent sales sorts via URL params
+
+## Known limitations
+
+These are intentional gaps in the current release. See [Roadmap](roadmap.md) for priority and [ADR 001](decisions/001-marketplace-polling-vs-pubsub.md) for the polling-first decision.
+
+| Feature | Status | Roadmap |
+|---------|--------|---------|
+| Real-time bid PubSub | Not implemented — polling only | [Marketplace — Next](roadmap.md#marketplace--next) |
+| Watchlist / saved listings | Not implemented | [Marketplace — Next](roadmap.md#marketplace--next) |
+| Price history charts | Not implemented | [Marketplace — Next](roadmap.md#marketplace--next) |
+| Client-side live countdown | Server labels only; refresh updates timers | [Marketplace — Next](roadmap.md#marketplace--next) |
+| LiveView tests | Domain tests only | [Contributing — Testing](contributing.md#testing) |
 
 ## Related
 
-- [Gacha system](gacha-system.md) — how instances are minted
+- [Architecture decisions](decisions/001-marketplace-polling-vs-pubsub.md) — why polling before PubSub
+- [Roadmap](roadmap.md) — planned marketplace and platform work
+- [Contributing](contributing.md) — pick up Next items, PR checklist
+
+- [Gacha system](gacha-system.md) — how instances are minted; forge banner on marketplace home
 - [Gacha content](gacha-content.md) — character catalog that defines hubs
-- [Authentication](authentication.md) — bids and listings require bearer token
-- [Development](development.md) — reset in-memory marketplace by restarting
+- [Authentication](authentication.md) — bids and listings require sign-in / bearer token
+- [Development](development.md) — reset in-memory marketplace by restarting the server

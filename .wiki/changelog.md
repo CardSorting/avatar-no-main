@@ -205,16 +205,22 @@ Full documentation pass aligned with the current codebase:
 
 ## Known gaps / future work
 
+Tracked in [docs/roadmap.md](../docs/roadmap.md). Summary:
+
 | Item | Status |
 |------|--------|
-| Email/push watchlist notifications | Not implemented (in-app banner only) |
-| Phoenix Channel `gacha:activity` for mobile | Optional |
-| Character portraits | 3 of 9 characters have PNGs in `priv/gacha/media/` |
-| Legal pages (`/legal/*`) | Not present — old scratchpad item from Next.js era |
+| Email/push watchlist notifications | Not implemented (in-app banner only) — see [Roadmap](../docs/roadmap.md#gacha--forge--next) |
+| Phoenix Channel `gacha:activity` for mobile | Optional — see [Roadmap](../docs/roadmap.md#gacha--forge--next) |
+| Character portraits | 3 of 9 characters have PNGs in `priv/gacha/media/` — see [Roadmap](../docs/roadmap.md#portrait-backlog) |
+| Legal pages (`/legal/*`) | Not present — see [Roadmap](../docs/roadmap.md#platform--production--planned) |
+| Marketplace real-time bids | Polling only — see [Roadmap](../docs/roadmap.md#marketplace--next) |
 
 ---
 
 ## Related
 
 - [Documentation hub](../docs/README.md)
+- [Contributing guide](../docs/contributing.md)
+- [Roadmap](../docs/roadmap.md)
+- [Architecture decisions](../docs/decisions/README.md)
 - [Development guide](../docs/development.md)

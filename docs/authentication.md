@@ -91,7 +91,7 @@ See `.env.example` for the full list.
 | Area | Public browse | Requires auth |
 |------|---------------|---------------|
 | Landing `/` | Yes | — |
-| Marketplace browse | Yes | Bid, sell, `/marketplace/my` |
+| Marketplace home, closing soon, recent sales, collections, listing detail | Yes | Bid, sell, `/marketplace/my` |
 | Gacha rotation API | Yes | Watchlist, opening packs |
 | Forge `/forge*` | — | Yes |
 | Batch reveal `/batches/:id` | — | Yes |
@@ -132,7 +132,9 @@ cd backend && mix test test/firebase_auth_test.exs
 
 ## Related
 
+- [Contributing](contributing.md)
+- [Roadmap](roadmap.md)
 - [Development guide](development.md) — Firebase setup in `.env`
 - [Gacha system](gacha-system.md) — forge requires sign-in
 - [Batches API](batches.md) — all batch routes require bearer token
-- [Marketplace](marketplace.md) — bids and listings require bearer token
+- [Marketplace](marketplace.md) — bids and listings require bearer token; browse/closing soon/recent sales are public

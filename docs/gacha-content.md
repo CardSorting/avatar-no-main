@@ -247,5 +247,7 @@ IO.puts CollectionRecipes.recipe_to_prompt(v.name, v.recipe, char.name)
 ## Related
 
 - [Gacha system](gacha-system.md) — pulls, rotation, registry, APIs
+- [Roadmap](roadmap.md) — portrait backlog (6 of 9 characters need PNGs)
+- [Contributing](contributing.md) — catalog-only contributions without Elixir
 - [Development](development.md) — catalog validation via `mix test`
-- [Marketplace](marketplace.md) — auction collected instances
+- [Marketplace](marketplace.md) — auction collected instances; LiveView UX and API

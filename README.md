@@ -18,12 +18,12 @@ Open `http://localhost:4000`. See [docs/development.md](docs/development.md) for
 |---------|-----|-------------|
 | **Landing** | `/` | Persona grid, featured gacha banner teaser, live pull feed |
 | **Forge** | `/forge` | Open packs from the 3-collection featured rotation (sign-in required) |
-| **Marketplace** | `/marketplace` | OpenSea-style character hubs, auctions, bids |
+| **Marketplace** | `/marketplace` | Browse collections, closing soon, recent sales, bids (OpenSea/eBay-style UX) |
 | **Reveal** | `/batches/:id` | Live generation progress for a pull or batch |
 
 **Gacha:** each character has a sealed booster case (default 2,160 pulls). Only **3 characters** are pullable per rotation cycle. Watchlist alerts when saved collections return to the banner.
 
-**Marketplace:** list collected `inst_*` avatars on character hub auctions; bids spend ledger credits.
+**Marketplace:** list collected `inst_*` avatars on character hub auctions; bids spend ledger credits. LiveView UI supports browse/search, closing soon, recent sales, my activity, sell-from-inventory, and polling-based live updates. See [docs/marketplace.md](docs/marketplace.md).
 
 ## Documentation
 
@@ -35,14 +35,17 @@ Open `http://localhost:4000`. See [docs/development.md](docs/development.md) for
 | [docs/gacha-system.md](docs/gacha-system.md) | Rotation, booster cases, watchlist, realtime |
 | [docs/gacha-content.md](docs/gacha-content.md) | Adding characters, variations, portraits |
 | [docs/batches.md](docs/batches.md) | Batch API, collections, OpenAPI |
-| [docs/marketplace.md](docs/marketplace.md) | Auctions, bids, credits |
+| [docs/marketplace.md](docs/marketplace.md) | LiveView UX, character hubs, auctions, bids, credits |
+| [docs/contributing.md](docs/contributing.md) | How to contribute, conventions, PR checklist |
+| [docs/roadmap.md](docs/roadmap.md) | Planned features and priorities |
+| [docs/decisions/](docs/decisions/README.md) | Architecture decision records |
 
 ## Authentication
 
 - **Browser:** Firebase sign-in → `POST /auth/session` with ID token → Phoenix session cookie
 - **API:** `Authorization: Bearer <Firebase ID token>` on protected routes
 
-Public: landing, marketplace browse, gacha rotation JSON. Forge, collection pages, watchlist, and mutations require sign-in. Details: [docs/authentication.md](docs/authentication.md).
+Public: landing, marketplace browse (including closing soon, recent sales, listing detail), gacha rotation JSON. Forge, collection pages, watchlist, marketplace bid/sell/my, and mutations require sign-in. Details: [docs/authentication.md](docs/authentication.md).
 
 ## LiveView routes
 
@@ -54,10 +57,11 @@ Public: landing, marketplace browse, gacha rotation JSON. Forge, collection page
 | `/forge/cases` | Auth | All character cases (filterable) |
 | `/forge/watchlist` | Auth | Watched collections + notifications |
 | `/forge/collection` | Auth | Your pulls |
-| `/marketplace` | Public | Browse character hubs |
-| `/marketplace/ending-soon` | Public | Auctions closing soon |
-| `/marketplace/characters/:id` | Public | Character hub |
-| `/marketplace/characters/:id/listings/:id` | Public | Listing detail |
+| `/marketplace` | Public | Browse collections, search, stat cards, previews |
+| `/marketplace/ending-soon` | Public | Auctions closing within the hour |
+| `/marketplace/recent-sales` | Public | Completed sales across all collections |
+| `/marketplace/characters/:id` | Public | Character hub (for sale / sold / about) |
+| `/marketplace/characters/:id/listings/:id` | Public | Listing detail and bid UI |
 | `/marketplace/my` | Auth | Your bids and listings |
 | `/marketplace/sell` | Auth | List an owned avatar |
 | `/batches/:id` | Auth | Generation reveal |
@@ -187,3 +191,7 @@ MIX_ENV=prod mix run --no-halt
 Required: `SECRET_KEY_BASE`, `OPENROUTER_API_KEY`, Firebase credentials, Firestore service account.
 
 Stores: `Batches.Store.Firestore`, `Ledger.Store.Firestore`, `Marketplace.Store.Firestore`.
+
+## Contributing
+
+See [docs/contributing.md](docs/contributing.md) for setup, code conventions, and pull request expectations. Planned work is tracked in [docs/roadmap.md](docs/roadmap.md). Root shortcuts: [CONTRIBUTING.md](CONTRIBUTING.md), [ROADMAP.md](ROADMAP.md).

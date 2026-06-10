@@ -2,6 +2,8 @@
 
 Local setup, scripts, testing, and common troubleshooting for Galx.
 
+**Contributors:** read [Contributing](contributing.md) for workflow and conventions. **Roadmap:** [Roadmap](roadmap.md).
+
 ## Prerequisites
 
 - Elixir **1.18+** / Erlang OTP **27+**
@@ -90,7 +92,7 @@ Targeted suites:
 cd backend && mix test test/gacha_test.exs test/gacha_rotation_test.exs
 cd backend && mix test test/gacha_watchlist_test.exs test/gacha_activity_test.exs
 cd backend && mix test test/gacha_controller_test.exs
-cd backend && mix test test/marketplace*
+cd backend && mix test test/marketplace_test.exs   # domain: auctions, bids, browse
 cd backend && mix test test/firebase_auth_test.exs
 ```
 
@@ -158,6 +160,7 @@ Returns `status`, `auth: firebase`, ledger store type, and integrity flags — u
 | `Gacha catalog unavailable` (503) | Invalid or missing `index.json` | Fix JSON; check server logs |
 | Featured banner empty but cases exist | `:rotation_exhausted` | Wait for next rotation or pull from future featured set |
 | No generated images | Missing `OPENROUTER_API_KEY` | Set key in `.env` |
+| Marketplace empty after restart | In-memory store cleared | Expected in dev — create test listings via `/marketplace/sell` or API |
 | Port already in use | Previous dev server | `DEV_CLEAN_PORTS=1 npm run dev` or change `PORT` |
 
 ## Production build
@@ -171,8 +174,34 @@ Required env: `SECRET_KEY_BASE`, `OPENROUTER_API_KEY`, Firebase config, `GOOGLE_
 
 Prod stores: Firestore for batches, ledger, and marketplace.
 
+## Marketplace (LiveView)
+
+The browser marketplace is implemented in `AvatarBackendWeb.MarketplaceLive` with polling-based updates (listing detail refreshes every 30s, or 15s when closing soon). It does **not** use gacha PubSub for bid events.
+
+For full navigation, query parameters, page-by-page UX, and API parity, see [Marketplace](marketplace.md).
+
+### Manual QA checklist
+
+After marketplace LiveView changes, spot-check in the browser:
+
+| Route | What to verify |
+|-------|----------------|
+| `/marketplace` | Stat cards, search, filter chips, guest banner, 90s refresh note |
+| `/marketplace/ending-soon` | Sort, high-bidder badges, guest CTA |
+| `/marketplace/recent-sales` | Sold feed, sort |
+| `/marketplace/characters/:id` | Hero, tabs (for sale / sold / about), filters |
+| `/marketplace/characters/:id/listings/:id` | Bid form, Min/Max buttons, outbid flash, 30s/15s refresh |
+| `/marketplace/my` | Selling/winning tabs, cancel listing, outbid flash |
+| `/marketplace/sell` | Instance picker, price chips, floor match hint |
+
+```sh
+cd backend && mix test test/marketplace_test.exs
+```
+
 ## Related
 
+- [Contributing](contributing.md)
+- [Roadmap](roadmap.md)
 - [Authentication](authentication.md)
 - [Gacha system](gacha-system.md)
 - [Gacha content](gacha-content.md)

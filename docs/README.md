@@ -7,11 +7,14 @@ Galx (Avatar Forge) is an Elixir/Phoenix LiveView app for prompt-led avatar gene
 | If you want to… | Read |
 |-----------------|------|
 | Run the app locally | [Development guide](development.md) |
+| Contribute code, content, or docs | [Contributing](contributing.md) |
+| See planned features and priorities | [Roadmap](roadmap.md) |
 | Understand sign-in (browser + API) | [Authentication](authentication.md) |
 | Learn how gacha pulls and rotation work | [Gacha system](gacha-system.md) |
 | Add characters or style variations | [Gacha content](gacha-content.md) |
 | Integrate batch generation | [Batches API](batches.md) |
-| Build marketplace clients | [Marketplace](marketplace.md) |
+| Use or extend the marketplace UI / API | [Marketplace](marketplace.md) |
+| Understand design decisions | [Architecture decisions](decisions/README.md) |
 
 ## System overview
 
@@ -60,11 +63,14 @@ flowchart TB
 | Doc | What it covers |
 |-----|----------------|
 | [Development](development.md) | Setup, env vars, scripts, testing, resetting local data |
+| [Contributing](contributing.md) | Workflow, conventions, PR checklist, module layout |
+| [Roadmap](roadmap.md) | Planned features, priorities, portrait backlog |
 | [Authentication](authentication.md) | Firebase browser flow, API tokens, session plugs |
 | [Gacha system](gacha-system.md) | Booster cases, featured rotation, pulls, watchlist, realtime |
 | [Gacha content](gacha-content.md) | Characters, variations, print runs, portraits |
 | [Batches API](batches.md) | Avatar jobs, programmatic collections, limits, OpenAPI |
-| [Marketplace](marketplace.md) | Character hubs, auctions, bids, credits, APIs |
+| [Marketplace](marketplace.md) | LiveView UX, character hubs, auctions, bids, credits, APIs |
+| [Architecture decisions](decisions/README.md) | ADRs (polling vs PubSub, …) |
 
 ## Surfaces
 
@@ -73,8 +79,16 @@ flowchart TB
 | Landing | `/` | Public — banner teaser, live stats, pull feed |
 | Sign in | `/login` | Guest only |
 | Gacha forge | `/forge`, `/forge/cases`, `/forge/watchlist`, `/forge/collection` | Required |
-| Marketplace | `/marketplace` and sub-routes | Browse public; bid/sell requires sign-in |
+| Marketplace home | `/marketplace` | Public browse; bid/sell/my require sign-in |
+| Marketplace closing soon | `/marketplace/ending-soon` | Public |
+| Marketplace recent sales | `/marketplace/recent-sales` | Public |
+| Character collection | `/marketplace/characters/:id` | Public |
+| Listing detail | `/marketplace/characters/:id/listings/:id` | Public view; bid requires sign-in |
+| My activity | `/marketplace/my` | Required |
+| Sell | `/marketplace/sell` | Required |
 | Batch reveal | `/batches/:id` | Required |
+
+See [Marketplace](marketplace.md) for navigation patterns, query parameters, and auto-refresh behavior.
 
 ## HTTP API map
 
@@ -152,4 +166,6 @@ Full route tables and examples live in the [root README](../README.md) and per-t
 cd backend && mix test
 ```
 
-189 tests cover gacha rotation, watchlist, activity feeds, marketplace, batches, and Firebase auth helpers.
+189 tests cover gacha rotation, watchlist, activity feeds, marketplace domain logic, batches, and Firebase auth helpers. Marketplace LiveView UX is documented in [marketplace.md](marketplace.md); run `mix test test/marketplace_test.exs` after backend changes.
+
+**Contributing:** see [contributing.md](contributing.md) for PR expectations and code conventions. **Planned work:** [roadmap.md](roadmap.md).

@@ -178,7 +178,7 @@ Reset dev data: delete files under `GACHA_DATA_DIR` or call `Registry.reset/0` a
 | `gacha:rotation` | `rotation_tick`, `rotation_changed` | `RotationTicker` (1s) |
 | `gacha:activity` | `pull_collected` | `Collector` on finalize |
 
-`LandingLive`, `ForgeLive`, and `MarketplaceLive` subscribe via `GachaLiveSync` — feeds and countdowns update without reload.
+`LandingLive`, `ForgeLive`, and `MarketplaceLive` subscribe via `GachaLiveSync` for **rotation banner** updates on marketplace and forge pages. Marketplace listing state uses server-side polling, not PubSub bid events — see [Marketplace](marketplace.md).
 
 ## Pull errors
 
@@ -277,8 +277,10 @@ Tests reset `Stock`, `Registry`, and `Watchlist` in setup to avoid cross-test le
 
 ## Related
 
+- [Roadmap](roadmap.md) — watchlist notifications, mobile channel, portrait backlog
+- [Contributing](contributing.md) — gacha and forge contribution patterns
 - [Gacha content guide](gacha-content.md) — adding characters, variations, print runs
 - [Authentication](authentication.md) — forge and watchlist require sign-in
 - [Batches API](batches.md) — generation jobs created per pull
 - [Development](development.md) — reset registry/stock, run tests
-- [Marketplace](marketplace.md) — sell collected instances at auction
+- [Marketplace](marketplace.md) — sell collected instances at auction; OpenSea/eBay-style LiveView UX

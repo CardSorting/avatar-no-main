@@ -146,7 +146,10 @@ Protected by `BATCH_WEBHOOK_SECRET` when configured. The default in-process queu
 
 ## Related
 
+- [Contributing](contributing.md) — workflow and PR expectations
+- [Roadmap](roadmap.md) — marketplace OpenAPI, webhooks
 - [Gacha system](gacha-system.md) — pull → batch → reveal flow
 - [Gacha content](gacha-content.md) — recipe JSON used in prompts
 - [Authentication](authentication.md) — bearer token required
 - [Development](development.md) — collection test scripts
+- [Marketplace](marketplace.md) — list finished `inst_*` avatars after batch reveal
