@@ -15,7 +15,7 @@ defmodule AvatarBackend.Batches.Orchestrator do
 
   alias AvatarBackend.Batches
   alias AvatarBackend.Batches.{AvatarJob, Batch, Scheduler}
-  alias AvatarBackend.{CloudTasks, Events}
+  alias AvatarBackend.{Batches.Queue, Events}
 
   def start_link({%Batch{} = batch, jobs}) do
     GenServer.start_link(__MODULE__, {batch, jobs}, name: via(batch.id))
@@ -68,7 +68,7 @@ defmodule AvatarBackend.Batches.Orchestrator do
         {:reply, {:error, :unknown_job}, state}
 
       status when status in [:completed, :failed, :cancelled] ->
-        # Idempotent: ignore duplicate/late terminal callbacks (Cloud Tasks may retry).
+        # Idempotent: ignore duplicate/late terminal callbacks.
         {:reply, {:ok, :ignored}, state}
 
       _ ->
@@ -262,7 +262,7 @@ defmodule AvatarBackend.Batches.Orchestrator do
   end
 
   defp cancel_job(state, %AvatarJob{status: :dispatched} = job) do
-    CloudTasks.cancel(job.task_name)
+    Queue.cancel(job.task_name)
     Scheduler.done(job)
     Batches.store_impl().update_job(job.id, %{status: :cancelled})
     bump_cancelled(state, job.id)

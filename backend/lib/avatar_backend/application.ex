@@ -16,6 +16,7 @@ defmodule AvatarBackend.Application do
         batch_store_children() ++
         [
           {Registry, keys: :unique, name: AvatarBackend.Batches.Registry},
+          AvatarBackend.Batches.JobQueue,
           AvatarBackend.Batches.Scheduler,
           {DynamicSupervisor,
            name: AvatarBackend.Batches.OrchestratorSupervisor, strategy: :one_for_one},

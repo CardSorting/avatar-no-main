@@ -9,12 +9,12 @@ defmodule AvatarBackend.BatchesWebhookTest do
     original_secret = Application.get_env(:avatar_backend, :batch_webhook_secret)
 
     reset_batch_system()
-    Application.put_env(:avatar_backend, :cloud_tasks_test_pid, self())
+    Application.put_env(:avatar_backend, :job_queue_test_pid, self())
 
     on_exit(fn ->
       restore_env(:batch_webhook_sender, original_sender)
       restore_env(:batch_webhook_secret, original_secret)
-      Application.delete_env(:avatar_backend, :cloud_tasks_test_pid)
+      Application.delete_env(:avatar_backend, :job_queue_test_pid)
     end)
 
     :ok
@@ -59,7 +59,7 @@ defmodule AvatarBackend.BatchesWebhookTest do
 
     {:ok, batch} = Batches.create_batch(uid, [%{"prompt" => "a"}], %{webhook_url: webhook_url})
 
-    assert_receive {:cloud_task_enqueued, %AvatarBackend.Batches.AvatarJob{id: job_id, user_id: ^uid}}, 1_000
+    assert_receive {:job_queued, %AvatarBackend.Batches.AvatarJob{id: job_id, user_id: ^uid}}, 1_000
     Batches.report(job_id, :completed, %{"imageUrl" => "https://img/#{job_id}.png"})
 
     assert_receive {:webhook, ^webhook_url, body}, 1_000
@@ -119,6 +119,10 @@ defmodule AvatarBackend.BatchesWebhookTest do
 
     if Process.whereis(AvatarBackend.Batches.Scheduler) do
       AvatarBackend.Batches.Scheduler.reset()
+    end
+
+    if Process.whereis(AvatarBackend.Batches.JobQueue) do
+      AvatarBackend.Batches.JobQueue.reset()
     end
 
     if Process.whereis(AvatarBackend.Batches.Store.InMemory) do

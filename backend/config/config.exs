@@ -48,15 +48,7 @@ config :avatar_backend, AvatarBackend.Batches,
       max_edits_per_tier: 75
     }
   },
-  store: AvatarBackend.Batches.Store.InMemory,
-  cloud_tasks: AvatarBackend.CloudTasks.Inline
-
-config :avatar_backend, AvatarBackend.CloudTasks.Google,
-  project_id: System.get_env("GCP_PROJECT_ID") || System.get_env("FIREBASE_PROJECT_ID"),
-  location: System.get_env("CLOUD_TASKS_LOCATION") || "us-central1",
-  queue: System.get_env("CLOUD_TASKS_QUEUE") || "avatar-jobs",
-  worker_url: System.get_env("AVATAR_WORKER_URL"),
-  callback_base_url: System.get_env("WORKER_CALLBACK_BASE_URL") || "http://localhost:4000"
+  store: AvatarBackend.Batches.Store.InMemory
 
 env_config = "#{config_env()}.exs"
 

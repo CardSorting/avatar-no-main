@@ -6,7 +6,7 @@ defmodule AvatarBackend.Batches.Scheduler do
   a global cap and a per-user cap (both configurable). A user at its limit does
   not block other users (jobs are skipped, not head-of-line blocked). As jobs
   reach a terminal state, orchestrators release slots (`done/1`) and the queue is
-  drained again.
+  drained again. Dispatched jobs are handed to the local `JobQueue`.
 
   This is the in-memory scheduling brain. State accounting is via casts to avoid
   reentrancy with orchestrators; `stats/0` is exposed for tests/observability.
@@ -17,7 +17,7 @@ defmodule AvatarBackend.Batches.Scheduler do
 
   alias AvatarBackend.Batches
   alias AvatarBackend.Batches.AvatarJob
-  alias AvatarBackend.CloudTasks
+  alias AvatarBackend.Batches.Queue
 
   def start_link(_opts), do: GenServer.start_link(__MODULE__, :ok, name: __MODULE__)
 
@@ -168,7 +168,7 @@ defmodule AvatarBackend.Batches.Scheduler do
   end
 
   defp enqueue_dispatched_job(%AvatarJob{} = job) do
-    case CloudTasks.enqueue(job) do
+    case Queue.enqueue(job) do
       {:ok, task_name} ->
         case Batches.store_impl().update_job(job.id, %{task_name: task_name}) do
           {:ok, _job} ->

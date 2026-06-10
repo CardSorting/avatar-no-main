@@ -12,5 +12,4 @@ config :avatar_backend, AvatarBackendWeb.Endpoint,
   server: true
 
 config :avatar_backend, AvatarBackend.Batches,
-  store: AvatarBackend.Batches.Store.Firestore,
-  cloud_tasks: AvatarBackend.CloudTasks.Google
+  store: AvatarBackend.Batches.Store.Firestore

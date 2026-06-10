@@ -24,12 +24,16 @@ defmodule AvatarBackendWeb.JobCallbackControllerTest do
       AvatarBackend.Batches.Scheduler.reset()
     end
 
+    if Process.whereis(AvatarBackend.Batches.JobQueue) do
+      AvatarBackend.Batches.JobQueue.reset()
+    end
+
     if Process.whereis(AvatarBackend.Batches.Store.InMemory) do
       AvatarBackend.Batches.Store.InMemory.reset()
     end
 
-    Application.put_env(:avatar_backend, :cloud_tasks_test_pid, self())
-    on_exit(fn -> Application.delete_env(:avatar_backend, :cloud_tasks_test_pid) end)
+    Application.put_env(:avatar_backend, :job_queue_test_pid, self())
+    on_exit(fn -> Application.delete_env(:avatar_backend, :job_queue_test_pid) end)
     :ok
   end
 
@@ -37,7 +41,7 @@ defmodule AvatarBackendWeb.JobCallbackControllerTest do
     uid = "u-#{System.unique_integer([:positive])}"
     {:ok, batch} = Batches.create_batch(uid, [%{"prompt" => "a"}])
 
-    assert_receive {:cloud_task_enqueued, %{user_id: ^uid, batch_id: batch_id} = job}
+    assert_receive {:job_queued, %{user_id: ^uid, batch_id: batch_id} = job}
                    when batch_id == batch.id,
                    1_000
 

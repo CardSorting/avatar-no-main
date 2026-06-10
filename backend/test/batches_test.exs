@@ -1,11 +1,5 @@
-defmodule AvatarBackend.Test.FailingCloudTasks do
-  @behaviour AvatarBackend.CloudTasks
-
-  @impl true
+defmodule AvatarBackend.Test.FailingJobQueue do
   def enqueue(_job), do: {:error, :forced_failure}
-
-  @impl true
-  def cancel(_task_name), do: :ok
 end
 
 defmodule AvatarBackend.Test.FailingBatchStore do
@@ -85,8 +79,8 @@ defmodule AvatarBackend.BatchesTest do
 
   setup do
     reset_batch_system()
-    Application.put_env(:avatar_backend, :cloud_tasks_test_pid, self())
-    on_exit(fn -> Application.delete_env(:avatar_backend, :cloud_tasks_test_pid) end)
+    Application.put_env(:avatar_backend, :job_queue_test_pid, self())
+    on_exit(fn -> Application.delete_env(:avatar_backend, :job_queue_test_pid) end)
     :ok
   end
 
@@ -96,7 +90,7 @@ defmodule AvatarBackend.BatchesTest do
 
   defp receive_enqueued(uid, count) do
     for _ <- 1..count do
-      assert_receive {:cloud_task_enqueued, %{user_id: ^uid} = job}, 1_000
+      assert_receive {:job_queued, %{user_id: ^uid} = job}, 1_000
       job
     end
   end
@@ -137,6 +131,10 @@ defmodule AvatarBackend.BatchesTest do
 
     if Process.whereis(AvatarBackend.Batches.Scheduler) do
       AvatarBackend.Batches.Scheduler.reset()
+    end
+
+    if Process.whereis(AvatarBackend.Batches.JobQueue) do
+      AvatarBackend.Batches.JobQueue.reset()
     end
 
     if Process.whereis(AvatarBackend.Batches.Store.InMemory) do
@@ -198,7 +196,7 @@ defmodule AvatarBackend.BatchesTest do
     end)
 
     assert {:error, :store_unavailable} = Batches.create_batch(uid(), specs(1))
-    refute_receive {:cloud_task_enqueued, _job}, 200
+    refute_receive {:job_queued, _job}, 200
   end
 
   test "enforces the per-user concurrency limit and drains as jobs finish" do
@@ -207,7 +205,7 @@ defmodule AvatarBackend.BatchesTest do
 
     # Per-user limit is 5 in test config: only 5 dispatch immediately.
     jobs = receive_enqueued(u, 5)
-    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+    refute_receive {:job_queued, %{user_id: ^u}}, 200
 
     # Completing one frees a slot, which dispatches the 6th queued job.
     first = hd(jobs)
@@ -221,14 +219,11 @@ defmodule AvatarBackend.BatchesTest do
   test "dispatch failures fail jobs without leaking scheduler slots" do
     original_config = Application.get_env(:avatar_backend, AvatarBackend.Batches)
 
-    Application.put_env(
-      :avatar_backend,
-      AvatarBackend.Batches,
-      Keyword.put(original_config, :cloud_tasks, AvatarBackend.Test.FailingCloudTasks)
-    )
+    Application.put_env(:avatar_backend, :job_queue_impl, AvatarBackend.Test.FailingJobQueue)
 
     on_exit(fn ->
       Application.put_env(:avatar_backend, AvatarBackend.Batches, original_config)
+      Application.delete_env(:avatar_backend, :job_queue_impl)
     end)
 
     u = uid()
@@ -241,7 +236,7 @@ defmodule AvatarBackend.BatchesTest do
     stats = AvatarBackend.Batches.Scheduler.stats()
     assert stats.global == 0
     assert stats.queued == 0
-    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+    refute_receive {:job_queued, %{user_id: ^u}}, 200
   end
 
   test "broadcasts progress and completes the batch when all jobs succeed" do
@@ -341,7 +336,7 @@ defmodule AvatarBackend.BatchesTest do
     assert stored.completed_jobs == 0
     assert stored.cancelled_jobs == 2
     assert AvatarBackend.Batches.Scheduler.stats().global == 0
-    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+    refute_receive {:job_queued, %{user_id: ^u}}, 200
   end
 
   test "late callbacks against completed batches release restored in-flight slots" do
@@ -384,7 +379,7 @@ defmodule AvatarBackend.BatchesTest do
     assert {:error, :payload_too_large} =
              Batches.create_batch(u, [%{"prompt" => String.duplicate("a", 4_001)}])
 
-    refute_receive {:cloud_task_enqueued, _job}, 200
+    refute_receive {:job_queued, _job}, 200
   end
 
   test "creates a batch from a programmatic generation recipe" do
@@ -611,7 +606,7 @@ defmodule AvatarBackend.BatchesTest do
     assert batch.total_jobs == 3
     [base] = receive_enqueued(u, 1)
     assert base.kind == :base
-    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+    refute_receive {:job_queued, %{user_id: ^u}}, 200
 
     jobs = Batches.list_jobs(batch.id)
     waiting = Enum.filter(jobs, &(&1.status == :waiting))
@@ -657,7 +652,7 @@ defmodule AvatarBackend.BatchesTest do
     assert batch.total_jobs == 5
 
     [base] = receive_enqueued(u, 1)
-    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+    refute_receive {:job_queued, %{user_id: ^u}}, 200
 
     edits =
       batch.id
@@ -697,7 +692,7 @@ defmodule AvatarBackend.BatchesTest do
     assert batch.total_jobs == 6
 
     receive_enqueued(u, 2)
-    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+    refute_receive {:job_queued, %{user_id: ^u}}, 200
 
     edits =
       batch.id
@@ -757,7 +752,7 @@ defmodule AvatarBackend.BatchesTest do
     assert batch.total_jobs == 5
 
     [base] = receive_enqueued(u, 1)
-    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+    refute_receive {:job_queued, %{user_id: ^u}}, 200
 
     jobs = Batches.list_jobs(batch.id)
     tier1 = Enum.filter(jobs, &(&1.kind == :edit and &1.parent_job_id == base.id))
@@ -1384,7 +1379,7 @@ defmodule AvatarBackend.BatchesTest do
              "operator avatar procedural prompt 2, unique composition 2, distinct lighting 2"
            ]
 
-    refute_receive {:cloud_task_enqueued, _job}, 200
+    refute_receive {:job_queued, _job}, 200
   end
 
   test "procedural recipes reject duplicate planner prompts" do
@@ -1413,7 +1408,7 @@ defmodule AvatarBackend.BatchesTest do
              "editorial avatar 1"
            ]
 
-    refute_receive {:cloud_task_enqueued, _job}, 200
+    refute_receive {:job_queued, _job}, 200
   end
 
   test "programmatic generation rejects invalid recipes" do
@@ -1587,7 +1582,7 @@ defmodule AvatarBackend.BatchesTest do
     u = uid()
     {:ok, batch} = Batches.create_batch(u, specs(2))
     [first] = receive_enqueued(u, 1)
-    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+    refute_receive {:job_queued, %{user_id: ^u}}, 200
 
     stop_orchestrator(batch.id)
     AvatarBackend.Batches.Scheduler.reset()
@@ -1596,7 +1591,7 @@ defmodule AvatarBackend.BatchesTest do
     Batches.recover_active_batches()
     assert is_pid(wait_for_orchestrator(batch.id))
     assert AvatarBackend.Batches.Scheduler.stats().global == 1
-    refute_receive {:cloud_task_enqueued, %{user_id: ^u}}, 200
+    refute_receive {:job_queued, %{user_id: ^u}}, 200
 
     assert {:ok, _} = Batches.report(first.id, :completed, %{"imageUrl" => "https://img/1.png"})
     [second] = receive_enqueued(u, 1)
@@ -1627,7 +1622,7 @@ defmodule AvatarBackend.BatchesTest do
     [first_job] = receive_enqueued(first_user, 1)
 
     {:ok, second_batch} = Batches.create_batch(second_user, specs(1))
-    refute_receive {:cloud_task_enqueued, %{user_id: ^second_user}}, 200
+    refute_receive {:job_queued, %{user_id: ^second_user}}, 200
 
     stop_orchestrator(first_batch.id)
     stop_orchestrator(second_batch.id)
@@ -1637,7 +1632,7 @@ defmodule AvatarBackend.BatchesTest do
     assert is_pid(wait_for_orchestrator(first_batch.id))
     assert is_pid(wait_for_orchestrator(second_batch.id))
     assert AvatarBackend.Batches.Scheduler.stats().global == 1
-    refute_receive {:cloud_task_enqueued, %{user_id: ^second_user}}, 200
+    refute_receive {:job_queued, %{user_id: ^second_user}}, 200
 
     assert {:ok, _} =
              Batches.report(first_job.id, :completed, %{"imageUrl" => "https://img/1.png"})

@@ -15,7 +15,7 @@ defmodule AvatarBackend.Batches do
     ProgrammaticGeneration,
     Webhook
   }
-  alias AvatarBackend.{CloudTasks, Events, ImageStorage, RequestLimits}
+  alias AvatarBackend.{Batches.Queue, Events, ImageStorage, RequestLimits}
 
   @registry AvatarBackend.Batches.Registry
   @supervisor AvatarBackend.Batches.OrchestratorSupervisor
@@ -27,7 +27,6 @@ defmodule AvatarBackend.Batches do
 
   def config, do: Application.get_env(:avatar_backend, __MODULE__, [])
   def store_impl, do: config()[:store]
-  def cloud_tasks_impl, do: config()[:cloud_tasks]
   def max_jobs_per_batch, do: batch_limits().max_jobs_per_batch
   def max_collection_tiers, do: batch_limits().max_collection_tiers
   def max_edits_per_tier, do: batch_limits().max_edits_per_tier
@@ -909,7 +908,7 @@ defmodule AvatarBackend.Batches do
 
     Enum.each(jobs, fn
       %AvatarJob{status: :dispatched} = job ->
-        CloudTasks.cancel(job.task_name)
+        Queue.cancel(job.task_name)
         AvatarBackend.Batches.Scheduler.done(job)
         store_impl().update_job(job.id, %{status: :cancelled})
 

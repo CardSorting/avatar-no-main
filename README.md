@@ -73,7 +73,7 @@ npm run trigger:collection:backend
 
 ## Batch orchestration
 
-Phoenix orchestrates large avatar batches. In development, jobs run inline with an in-memory store. In production, configure Firestore persistence and Google Cloud Tasks.
+Phoenix orchestrates large avatar batches. Dispatched jobs run through a local `:queue`-backed `JobQueue` that calls OpenRouter in-process. In production, set `MIX_ENV=prod` to persist batch state to Firestore.
 
 See `backend/priv/schemas/batch-api.schema.json` and `GET /api/batches/openapi` for the full batch API.
 
@@ -87,7 +87,7 @@ See `backend/priv/schemas/batch-api.schema.json` and `GET /api/batches/openapi` 
 | `PORT` | `4000` | HTTP listen port |
 | `B2_*` | — | Backblaze B2 storage for generated images |
 
-Worker callbacks use open `POST /api/internal/jobs/:id/{started,completed,failed}` endpoints (intended for localhost only).
+Jobs run automatically via the local queue. Manual worker callbacks are still available at `POST /api/internal/jobs/:id/{started,completed,failed}` if needed.
 
 ## Build and test
 
@@ -103,7 +103,6 @@ Set `MIX_ENV=prod` and configure:
 
 - `SECRET_KEY_BASE` (generate with `cd backend && mix phx.gen.secret`)
 - `OPENROUTER_API_KEY`
-- `GOOGLE_APPLICATION_CREDENTIALS` or `FIREBASE_SERVICE_ACCOUNT_JSON` for Firestore batch store
-- `AVATAR_WORKER_URL`, `WORKER_CALLBACK_BASE_URL` for Cloud Tasks
+- `GOOGLE_APPLICATION_CREDENTIALS` or `FIREBASE_SERVICE_ACCOUNT_JSON` for Firestore batch store (optional)
 
 Bind to localhost or protect the API at the network layer — there is no built-in authentication.
