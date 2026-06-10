@@ -197,6 +197,26 @@ defmodule AvatarBackend.Gacha.Catalog do
     Application.app_dir(:avatar_backend, "priv/gacha")
   end
 
+  @doc "Public URL for a character portrait when the reference image exists."
+  def portrait_url(%{id: id} = meta) when is_binary(id) do
+    if portrait_available?(meta), do: "/gacha/characters/#{id}/portrait", else: nil
+  end
+
+  @doc "Whether the character reference portrait is available on disk."
+  def portrait_available?(%{image_path: path}) when is_binary(path), do: File.exists?(path)
+  def portrait_available?(_), do: false
+
+  @doc "Absolute filesystem path for a character portrait, if present."
+  def portrait_path(character_id) when is_binary(character_id) do
+    with {:ok, index} <- load_index(),
+         %{image_path: path} <- Enum.find(index.characters, &(&1.id == character_id)),
+         true <- portrait_available?(%{image_path: path}) do
+      {:ok, path}
+    else
+      _ -> {:error, :not_found}
+    end
+  end
+
   defp variations_per_character(characters) do
     case characters do
       [] -> 0

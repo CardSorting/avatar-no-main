@@ -15,6 +15,8 @@ defmodule AvatarBackend.Application do
         AvatarBackend.Gacha.Pulls,
         AvatarBackend.Gacha.Stock,
         AvatarBackend.Gacha.Registry,
+        AvatarBackend.Gacha.Watchlist,
+        AvatarBackend.Gacha.RotationTicker,
         AvatarBackend.Gacha.Collector
       ] ++
         marketplace_children() ++

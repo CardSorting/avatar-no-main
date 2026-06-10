@@ -1121,3 +1121,125 @@
     grid-column: span 3;
   }
 }
+
+.landing-banner-teaser {
+  margin: 2rem auto 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.landing-banner-teaser-head {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.landing-banner-teaser-title {
+  font-size: 1.75rem;
+  margin: 0.35rem 0 0.5rem;
+}
+
+.landing-banner-teaser-copy {
+  color: #94a3b8;
+  margin: 0;
+  max-width: 36rem;
+}
+
+.landing-banner-carousel {
+  display: flex;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.landing-banner-carousel .landing-banner-teaser-card {
+  flex: 0 0 min(85%, 320px);
+  scroll-snap-align: start;
+}
+
+@media (min-width: 900px) {
+  .landing-banner-carousel {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .landing-banner-carousel .landing-banner-teaser-card {
+    flex: initial;
+  }
+}
+
+.landing-banner-teaser-card {
+  align-items: center;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--da-dark-border);
+  border-radius: 14px;
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.85rem;
+}
+
+.landing-banner-teaser-media {
+  border-radius: 10px;
+  flex-shrink: 0;
+  height: 4.5rem;
+  overflow: hidden;
+  width: 4.5rem;
+}
+
+.landing-banner-teaser-media img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.landing-banner-teaser-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.landing-banner-teaser .rotation-timer {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: var(--da-dark-border);
+}
+
+.landing-banner-teaser .rotation-countdown-part {
+  background: #020617;
+  border-color: var(--da-dark-border);
+}
+
+.landing-banner-teaser .rotation-countdown-part strong {
+  color: var(--da-green-bright);
+}
+
+.landing-page .gacha-live-stats {
+  color: #94a3b8;
+}
+
+.landing-page .gacha-activity-feed {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--da-dark-border);
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.landing-page .gacha-activity-feed h2 {
+  color: #f8fafc;
+}
+
+.landing-page .gacha-activity-card {
+  background: rgba(2, 6, 23, 0.85);
+  border-color: var(--da-dark-border);
+}

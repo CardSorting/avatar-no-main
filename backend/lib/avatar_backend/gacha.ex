@@ -9,13 +9,87 @@ defmodule AvatarBackend.Gacha do
 
   alias AvatarBackend.Batches
   alias AvatarBackend.CollectionRecipes
-  alias AvatarBackend.Gacha.{Catalog, Collector, Pulls, Registry, Rotation, Stock}
+  alias AvatarBackend.Gacha.{Activity, Catalog, Collector, Pulls, Registry, Rotation, Stock, Watchlist}
 
   @doc "Returns sealed-case pool stats for the UI."
   def stats, do: Catalog.stats()
 
   @doc "Returns the active timed character banner cycle (3 collections per rotation)."
   def rotation_banner, do: Rotation.current_banner()
+
+  @doc "Loads forge page context in one pass (stats, banner, portrait urls)."
+  def forge_context(uid \\ nil) do
+    stats = stats()
+    banner = rotation_banner() |> unwrap_banner()
+    portraits = portrait_urls_map()
+
+    %{
+      stats: stats,
+      banner: banner,
+      portrait_urls: portraits,
+      watchlist: watchlist_context(uid, banner)
+    }
+  end
+
+  @doc "Toggles a watched character for banner alerts."
+  def toggle_watch(uid, character_id), do: Watchlist.toggle(uid, character_id)
+
+  @doc "Whether a character is on the user's watchlist."
+  def watching?(uid, character_id), do: Watchlist.watched?(uid, character_id)
+
+  @doc "Watchlist entries enriched with rotation status."
+  def watchlist_entries(uid), do: Watchlist.entries_for(uid)
+
+  @doc "Watched characters currently on the featured banner."
+  def watchlist_featured_alerts(uid, banner), do: Watchlist.featured_alerts(uid, banner)
+
+  @doc "Unread watchlist notifications for the active banner cycle."
+  def watchlist_notifications(uid, banner), do: Watchlist.pending_notifications(uid, banner)
+
+  @doc "Marks banner notifications as seen for this cycle."
+  def acknowledge_watchlist_banner(uid, cycle_index),
+    do: Watchlist.acknowledge_banner(uid, cycle_index)
+
+  @doc "Recent community pulls for discovery feeds."
+  def recent_pulls(limit \\ 8), do: Activity.recent_pulls(limit)
+
+  @doc "Live counters for landing and forge surfaces."
+  def live_stats, do: Activity.live_stats()
+
+  defp watchlist_context(nil, _banner), do: %{ids: [], entries: [], featured_count: 0, notifications: []}
+
+  defp watchlist_context(uid, banner) when is_map(banner) do
+    entries = Watchlist.entries_for(uid)
+
+    %{
+      ids: Watchlist.list(uid),
+      entries: entries,
+      featured_count: Enum.count(entries, & &1.featured_now),
+      notifications: Watchlist.pending_notifications(uid, banner)
+    }
+  end
+
+  defp watchlist_context(uid, _) do
+    %{
+      ids: Watchlist.list(uid),
+      entries: Watchlist.entries_for(uid),
+      featured_count: 0,
+      notifications: []
+    }
+  end
+
+  defp unwrap_banner({:ok, banner}), do: banner
+  defp unwrap_banner(_), do: nil
+
+  defp portrait_urls_map do
+    case Catalog.load_index() do
+      {:ok, %{characters: characters}} ->
+        Map.new(characters, fn meta -> {meta.id, Catalog.portrait_url(meta)} end)
+
+      _ ->
+        %{}
+    end
+  end
 
   @doc "Lists collectibles that have been successfully claimed."
   def collection(owner_uid \\ nil) do

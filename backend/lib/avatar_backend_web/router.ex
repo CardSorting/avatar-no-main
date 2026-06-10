@@ -37,6 +37,9 @@ defmodule AvatarBackendWeb.Router do
 
     live_session :authenticated, on_mount: [{AvatarBackendWeb.LiveUser, :require_auth}] do
       live "/forge", ForgeLive, :index
+      live "/forge/cases", ForgeLive, :cases
+      live "/forge/watchlist", ForgeLive, :watchlist
+      live "/forge/collection", ForgeLive, :collection
       live "/batches/:id", BatchLive, :show
     end
 
@@ -56,8 +59,13 @@ defmodule AvatarBackendWeb.Router do
     post "/batches", BatchController, :create
   end
 
+  scope "/", AvatarBackendWeb do
+    get "/gacha/characters/:character_id/portrait", GachaController, :portrait
+  end
+
   scope "/api", AvatarBackendWeb do
     get "/gacha/rotation", GachaController, :rotation
+    get "/gacha/recent-pulls", GachaController, :recent_pulls
     get "/marketplace", MarketplaceController, :overview
     get "/marketplace/browse", MarketplaceController, :browse
     get "/marketplace/discover", MarketplaceController, :discover
@@ -84,6 +92,10 @@ defmodule AvatarBackendWeb.Router do
     post "/marketplace/characters/:character_id/auctions/:auction_id/bids", MarketplaceController, :place_bid
     delete "/marketplace/characters/:character_id/auctions/:auction_id", MarketplaceController, :cancel_auction
     post "/marketplace/characters/:character_id/auctions/:auction_id/settle", MarketplaceController, :settle_auction
+
+    get "/gacha/watchlist", GachaController, :watchlist
+    post "/gacha/watchlist/acknowledge", GachaController, :acknowledge_notifications
+    post "/gacha/watchlist/:character_id/toggle", GachaController, :toggle_watch
   end
 
   scope "/api/internal", AvatarBackendWeb do

@@ -3,7 +3,8 @@ defmodule AvatarBackendWeb.LandingLive do
 
   import AvatarBackendWeb.LandingComponents
 
-  alias AvatarBackendWeb.Landing.Artworks
+  alias AvatarBackend.Gacha
+  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, Landing.Artworks}
 
   @style_tabs [
     {"all", "All Showcases 🌌"},
@@ -24,10 +25,18 @@ defmodule AvatarBackendWeb.LandingLive do
   @impl true
   def mount(_params, _session, socket) do
     artworks = Artworks.with_like_state(Artworks.all())
+    banner = load_rotation_banner()
+    live_stats = Gacha.live_stats()
+    recent_pulls = Gacha.recent_pulls(8)
 
     {:ok,
-     assign(socket,
+     socket
+     |> GachaLiveSync.subscribe()
+     |> assign(
        page_title: "galx.ai — Prompt-Led Avatar Persona Studio",
+       rotation_banner: banner,
+       gacha_live_stats: live_stats,
+       recent_pulls: recent_pulls,
        style_tabs: @style_tabs,
        sort_tabs: @sort_tabs,
        artworks: artworks,
@@ -41,6 +50,29 @@ defmodule AvatarBackendWeb.LandingLive do
        hero_liked: true,
        hero_likes: 245
      )}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: payload}, socket) do
+    {:noreply, GachaLiveSync.handle_pull_collected(socket, payload)}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: payload}, socket) do
+    {:noreply, GachaLiveSync.handle_rotation_tick(socket, payload)}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_changed", payload: %{banner: banner}}, socket) do
+    {:noreply,
+     socket
+     |> GachaLiveSync.handle_rotation_changed(%{banner: banner})
+     |> assign(:gacha_live_stats, Gacha.live_stats())}
+  end
+
+  @impl true
+  def handle_info(:clear_pull_highlight, socket) do
+    {:noreply, GachaLiveSync.clear_highlight(socket)}
   end
 
   @impl true
@@ -66,9 +98,9 @@ defmodule AvatarBackendWeb.LandingLive do
             </p>
 
             <div class="landing-stats">
-              <span>🟢 142 Live Persona Builds</span>
-              <span>⚡ 2.4s Median Draft Time</span>
-              <span>🌌 Prompt Seeds Saved Locally</span>
+              <span>🟢 {@gacha_live_stats.featured_live} Featured Cases Live</span>
+              <span>📦 {@gacha_live_stats.cards_remaining} Cards Remaining</span>
+              <span>🎴 {@gacha_live_stats.pulls_today} Pulls in 24h</span>
             </div>
           </div>
 
@@ -113,6 +145,25 @@ defmodule AvatarBackendWeb.LandingLive do
           </div>
         </div>
       </section>
+
+      <GachaComponents.banner_teaser
+        :if={@rotation_banner}
+        banner={@rotation_banner}
+        authenticated={@user_id != nil}
+      />
+
+      <div :if={@rotation_banner} class="landing-shell">
+        <GachaComponents.live_stats_strip stats={@gacha_live_stats} />
+      </div>
+
+      <div class="landing-shell">
+        <GachaComponents.recent_pulls_feed
+          pulls={@recent_pulls}
+          highlight_pull_id={@highlight_pull_id}
+          title="Live pull feed"
+          subtitle="See what the community is opening from the featured banner right now."
+        />
+      </div>
 
       <section id="showroom-grid" class="landing-showroom landing-shell">
         <div class="landing-showroom-header">
@@ -232,6 +283,13 @@ defmodule AvatarBackendWeb.LandingLive do
        subscribe_success: true,
        toast_message: "✨ Welcome to the guild! Inbox linked."
      )}
+  end
+
+  defp load_rotation_banner do
+    case Gacha.rotation_banner() do
+      {:ok, banner} -> banner
+      _ -> nil
+    end
   end
 
   defp refresh_visible(socket, overrides) do

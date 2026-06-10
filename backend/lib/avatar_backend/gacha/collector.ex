@@ -6,7 +6,7 @@ defmodule AvatarBackend.Gacha.Collector do
 
   alias AvatarBackend.Batches
   alias AvatarBackend.Events
-  alias AvatarBackend.Gacha.Registry
+  alias AvatarBackend.Gacha.{Broadcasts, Registry}
 
   def start_link(opts) do
     GenServer.start_link(__MODULE__, opts, name: __MODULE__)
@@ -57,7 +57,12 @@ defmodule AvatarBackend.Gacha.Collector do
       end)
 
     if is_binary(image_url) do
-      Registry.finalize(batch_id, image_url)
+      :ok = Registry.finalize(batch_id, image_url)
+
+      case Registry.get_by_batch(batch_id) do
+        %{status: :collected} = entry -> Broadcasts.pull_collected(entry)
+        _ -> :ok
+      end
     else
       Registry.release(batch_id)
     end

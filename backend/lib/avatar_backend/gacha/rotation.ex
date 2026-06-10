@@ -2,8 +2,9 @@ defmodule AvatarBackend.Gacha.Rotation do
   @moduledoc """
   Timed character collection banner cycles.
 
-  Shows a small featured set of base characters at a time (default: 3); the
-  lineup rotates on a fixed schedule so the forge banner stays focused.
+  Mirrors familiar gacha-shop patterns: a limited-time featured banner (default
+  3 collections), countdown to the next rotation, and a preview of upcoming
+  featured characters.
   """
   alias AvatarBackend.Gacha.{Catalog, Stock}
 
@@ -25,18 +26,7 @@ defmodule AvatarBackend.Gacha.Rotation do
         roster = roster_characters(index.characters)
         cycle = cycle_state(roster, now)
 
-        {:ok,
-         %{
-           cycle_index: cycle.index,
-           cycle_total: cycle.total_cycles,
-           per_cycle: per_cycle(),
-           starts_at: DateTime.to_iso8601(cycle.starts_at),
-           ends_at: DateTime.to_iso8601(cycle.ends_at),
-           seconds_remaining: cycle.seconds_remaining,
-           time_remaining_label: format_duration(cycle.seconds_remaining),
-           characters: cycle.featured,
-           active_character_ids: Enum.map(cycle.featured, & &1.id)
-         }}
+        {:ok, build_banner_payload(roster, cycle)}
 
       error ->
         error
@@ -57,6 +47,99 @@ defmodule AvatarBackend.Gacha.Rotation do
     Enum.filter(slots, fn {character_id, _variation_id} -> MapSet.member?(active, character_id) end)
   end
 
+  @doc "Counts remaining pull slots in the current featured banner."
+  def featured_pool_slots do
+    active_character_ids() |> then(&count_featured_slots/1)
+  end
+
+  defp count_featured_slots(active_ids) when is_map(active_ids) do
+    Stock.available_slots()
+    |> Enum.count(fn {character_id, _} -> MapSet.member?(active_ids, character_id) end)
+  end
+
+  @doc "Splits remaining seconds into countdown parts for UI display."
+  def time_parts(seconds) when is_integer(seconds) and seconds >= 0 do
+    days = div(seconds, 86_400)
+    hours = div(rem(seconds, 86_400), 3600)
+    minutes = div(rem(seconds, 3600), 60)
+    secs = rem(seconds, 60)
+
+    %{
+      days: days,
+      hours: hours,
+      minutes: minutes,
+      seconds: secs,
+      label: format_duration(seconds),
+      compact_label: format_compact_duration(seconds)
+    }
+  end
+
+  defp build_banner_payload(roster, cycle) do
+    featured = enrich_characters(cycle.featured, :featured)
+    upcoming = upcoming_characters(roster, cycle)
+    waiting = waiting_characters(roster, cycle)
+
+    live_count = Enum.count(featured, &(not &1.exhausted))
+    featured_ids = MapSet.new(cycle.featured, & &1.id)
+    featured_slots = count_featured_slots(featured_ids)
+
+    %{
+      headline: "Limited-Time Banner",
+      subheadline: "Open packs from featured collections only until the timer ends.",
+      cycle_index: cycle.index,
+      cycle_total: cycle.total_cycles,
+      cycle_label: "Banner #{cycle.index + 1} of #{cycle.total_cycles}",
+      per_cycle: per_cycle(),
+      roster_size: length(roster),
+      starts_at: DateTime.to_iso8601(cycle.starts_at),
+      ends_at: DateTime.to_iso8601(cycle.ends_at),
+      seconds_remaining: cycle.seconds_remaining,
+      time_remaining: time_parts(cycle.seconds_remaining),
+      time_remaining_label: format_duration(cycle.seconds_remaining),
+      characters: featured,
+      active_character_ids: Enum.map(featured, & &1.id),
+      upcoming: enrich_characters(upcoming, :upcoming),
+      waiting: enrich_characters(waiting, :waiting),
+      schedule:
+        build_schedule(roster, cycle.total_cycles, cycle.index, cycle.seconds_remaining, cycle_duration_seconds()),
+      pool_summary: %{
+        featured_slots: featured_slots,
+        featured_slots_label: pool_slots_label(featured_slots)
+      },
+      pull_summary: %{
+        live_collections: live_count,
+        featured_collections: length(featured),
+        featured_slots: featured_slots,
+        can_pull: live_count > 0 and featured_slots > 0,
+        status_label:
+          cond do
+            live_count > 0 and featured_slots > 0 ->
+              "#{live_count} of #{length(featured)} collections have stock"
+
+            live_count > 0 ->
+              "Featured collections are tapped out — wait for the next banner"
+
+            true ->
+              "Featured banner sold out — check when the next rotation starts"
+          end,
+        odds_label:
+          if(featured_slots > 0,
+            do: "Equal odds across #{featured_slots} remaining featured cards",
+            else: "No featured cards left in this banner"
+          )
+      },
+      upcoming_starts_label:
+        if(cycle.seconds_remaining > 0,
+          do: "Next banner starts in #{format_duration(cycle.seconds_remaining)}",
+          else: "Next banner starts now"
+        )
+    }
+  end
+
+  defp pool_slots_label(0), do: "No cards left in featured pool"
+  defp pool_slots_label(1), do: "1 card left in featured pool"
+  defp pool_slots_label(n), do: "#{n} cards left in featured pool"
+
   defp roster_characters(characters) do
     characters
     |> Enum.sort_by(& &1.id)
@@ -68,11 +151,111 @@ defmodule AvatarBackend.Gacha.Rotation do
         id: character.id,
         name: character.name,
         category: character.category,
+        image_url: Catalog.portrait_url(character),
         remaining: remaining,
         capacity: capacity,
-        exhausted: remaining == 0
+        exhausted: remaining == 0,
+        stock_label: stock_label(remaining, capacity),
+        stock_percent: stock_percent(remaining, capacity)
       }
     end)
+  end
+
+  defp stock_percent(_remaining, 0), do: 0.0
+
+  defp stock_percent(remaining, capacity) do
+    Float.round(remaining / capacity * 100, 1)
+  end
+
+  defp enrich_characters(characters, role) do
+    Enum.map(characters, fn character ->
+      status =
+        case {role, character.exhausted} do
+          {:featured, true} -> "sold_out"
+          {:featured, false} -> "live"
+          {:upcoming, _} -> "upcoming"
+          {:waiting, _} -> "waiting"
+        end
+
+      status_label =
+        case status do
+          "live" -> "Live now"
+          "sold_out" -> "Sold out"
+          "upcoming" -> "Up next"
+          "waiting" -> "Later rotation"
+        end
+
+      Map.merge(character, %{status: status, status_label: status_label, role: role})
+    end)
+  end
+
+  defp upcoming_characters(roster, cycle) do
+    next_index = rem(cycle.index + 1, cycle.total_cycles)
+
+    roster
+    |> Enum.drop(next_index * per_cycle())
+    |> Enum.take(per_cycle())
+  end
+
+  defp waiting_characters(roster, cycle) do
+    active_ids =
+      cycle.featured
+      |> Enum.map(& &1.id)
+      |> MapSet.new()
+
+    upcoming_ids =
+      upcoming_characters(roster, cycle)
+      |> Enum.map(& &1.id)
+      |> MapSet.new()
+
+    Enum.reject(roster, fn character ->
+      MapSet.member?(active_ids, character.id) or MapSet.member?(upcoming_ids, character.id)
+    end)
+  end
+
+  defp build_schedule(roster, total_cycles, active_index, seconds_remaining, duration) do
+    per = per_cycle()
+
+    for index <- 0..(total_cycles - 1) do
+      featured =
+        roster
+        |> Enum.drop(index * per)
+        |> Enum.take(per)
+
+      timing = schedule_timing(index, active_index, total_cycles, seconds_remaining, duration)
+
+      %{
+        cycle_index: index,
+        cycle_label: "Banner #{index + 1}",
+        character_ids: Enum.map(featured, & &1.id),
+        character_names: Enum.map(featured, & &1.name),
+        active: index == active_index,
+        status: timing.status,
+        starts_in_label: timing.starts_in_label
+      }
+    end
+  end
+
+  defp schedule_timing(index, active_index, total_cycles, seconds_remaining, duration) do
+    cond do
+      index == active_index ->
+        %{status: "live", starts_in_label: "Live now"}
+
+      index == rem(active_index + 1, total_cycles) ->
+        %{status: "next", starts_in_label: "Starts in #{format_duration(seconds_remaining)}"}
+
+      true ->
+        cycles_ahead = cycles_until(index, active_index, total_cycles)
+
+        %{
+          status: "scheduled",
+          starts_in_label: "Starts in ~#{format_duration(seconds_remaining + cycles_ahead * duration)}"
+        }
+    end
+  end
+
+  defp cycles_until(index, active_index, total_cycles) do
+    if index > active_index, do: index - active_index, else: total_cycles - active_index + index
   end
 
   defp cycle_state(roster, %DateTime{} = now) do
@@ -105,22 +288,55 @@ defmodule AvatarBackend.Gacha.Rotation do
     div(DateTime.to_unix(now), duration) * duration
   end
 
+  defp stock_label(0, capacity), do: "Case empty · 0 of #{capacity} cards"
+  defp stock_label(remaining, capacity), do: "#{remaining} of #{capacity} cards left"
+
   defp format_duration(seconds) when seconds < 60, do: "#{seconds}s"
 
   defp format_duration(seconds) when seconds < 3600 do
     minutes = div(seconds, 60)
-    "#{minutes}m"
+    secs = rem(seconds, 60)
+    if secs > 0, do: "#{minutes}m #{secs}s", else: "#{minutes}m"
   end
 
   defp format_duration(seconds) when seconds < 86_400 do
     hours = div(seconds, 3600)
     minutes = div(rem(seconds, 3600), 60)
-    if minutes > 0, do: "#{hours}h #{minutes}m", else: "#{hours}h"
+    cond do
+      minutes > 0 -> "#{hours}h #{minutes}m"
+      true -> "#{hours}h"
+    end
   end
 
   defp format_duration(seconds) do
     days = div(seconds, 86_400)
     hours = div(rem(seconds, 86_400), 3600)
-    if hours > 0, do: "#{days}d #{hours}h", else: "#{days}d"
+    minutes = div(rem(seconds, 3600), 60)
+
+    parts =
+      ["#{days}d", if(hours > 0, do: "#{hours}h"), if(minutes > 0, do: "#{minutes}m")]
+      |> Enum.reject(&is_nil/1)
+
+    Enum.join(parts, " ")
   end
+
+  defp format_compact_duration(seconds) when seconds >= 86_400 do
+    days = div(seconds, 86_400)
+    hours = div(rem(seconds, 86_400), 3600)
+    "#{pad2(days)}d #{pad2(hours)}h"
+  end
+
+  defp format_compact_duration(seconds) when seconds >= 3600 do
+    hours = div(seconds, 3600)
+    minutes = div(rem(seconds, 3600), 60)
+    "#{pad2(hours)}h #{pad2(minutes)}m"
+  end
+
+  defp format_compact_duration(seconds) do
+    minutes = div(seconds, 60)
+    secs = rem(seconds, 60)
+    "#{pad2(minutes)}m #{pad2(secs)}s"
+  end
+
+  defp pad2(value), do: value |> Integer.to_string() |> String.pad_leading(2, "0")
 end

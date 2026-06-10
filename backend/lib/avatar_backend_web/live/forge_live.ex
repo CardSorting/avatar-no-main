@@ -2,139 +2,292 @@ defmodule AvatarBackendWeb.ForgeLive do
   use AvatarBackendWeb, :live_view
 
   alias AvatarBackend.Gacha
-
-  @rotation_tick_ms 1_000
+  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync}
 
   @impl true
   def mount(_params, _session, socket) do
-    if connected?(socket), do: schedule_rotation_tick()
+    {:ok,
+     socket
+     |> assign(:case_filter, "all")
+     |> assign(:rotation_cycle_index, nil)
+     |> GachaLiveSync.subscribe()
+     |> assign_forge()}
+  end
 
-    {:ok, assign_forge(socket)}
+  @impl true
+  def handle_params(params, _uri, socket) do
+    case_filter = params["filter"] || Map.get(socket.assigns, :case_filter, "all")
+
+    socket =
+      socket
+      |> assign(:nav_active, :forge)
+      |> assign(:case_filter, case_filter)
+      |> assign(:page_title, page_title(socket.assigns.live_action))
+
+    socket =
+      if socket.assigns.live_action == :watchlist do
+        acknowledge_watchlist(socket)
+      else
+        socket
+      end
+
+    {:noreply, socket}
   end
 
   @impl true
   def render(assigns) do
     ~H"""
     <div class="gacha">
-      <h1>Gacha Forge</h1>
-      <p class="lead">
-        Each base character ships as a sealed booster case —
-        {@stats.booster_case.boxes_per_case} boxes ×
-        {@stats.booster_case.packs_per_box} packs ×
-        {@stats.booster_case.cards_per_pack} cards =
-        {@stats.booster_case.total_cards} pulls per character.
-        Only {@banner.per_cycle} featured collections are live per rotation.
+      <GachaComponents.nav_tabs
+        active={tab_active(@live_action)}
+        watchlist_featured_count={@watchlist.featured_count}
+      />
+
+      <p class="gacha-breadcrumb">
+        <a href={~p"/"}>Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Forge</span>
       </p>
 
-      <section :if={@banner} class="panel rotation-banner">
-        <div class="rotation-banner-head">
-          <div>
-            <span class="gacha-label">Featured rotation</span>
-            <h2>Live collections · cycle {@banner.cycle_index + 1} of {@banner.cycle_total}</h2>
-          </div>
-          <div class="rotation-timer" aria-live="polite">
-            <span class="rotation-timer-label">Rotates in</span>
-            <strong>{@banner.time_remaining_label}</strong>
-          </div>
-        </div>
-
-        <div class="rotation-banner-grid">
-          <article
-            :for={character <- @banner.characters}
-            class={["rotation-banner-card", character.exhausted && "rotation-banner-card-exhausted"]}
-          >
-            <p class="marketplace-card-eyebrow">{format_category(character.category)}</p>
-            <h3>{character.name}</h3>
-            <p class="case-progress">
-              {character.remaining} / {character.capacity} cards left
-            </p>
-            <span :if={character.exhausted} class="status-pill cancelled">case empty</span>
-            <span :if={not character.exhausted} class="status-pill completed">live now</span>
-          </article>
-        </div>
-
-        <p class="gacha-hint rotation-banner-foot">
-          Opens from these {@banner.per_cycle} characters only until the timer expires.
-        </p>
-      </section>
-
-      <section class="panel gacha-machine">
-        <div class="gacha-window">
-          <span class="gacha-label">Sealed inventory</span>
-          <p class="gacha-pool">
-            {@stats.remaining_collectibles} of {@stats.total_collectibles} cards remaining
-          </p>
-          <p class="gacha-hint">
-            {@stats.total_characters} characters · {@stats.variations_per_character} print runs each ·
-            {@stats.booster_case.total_packs} packs per case
-          </p>
-        </div>
-
-        <div :if={@stats.categories != []} class="category-grid">
-          <article :for={category <- @stats.categories} class="category-card">
-            <h3>{category.name}</h3>
-            <p>{category.remaining} / {category.total} cards left</p>
-            <p class="job-subtitle">{category.characters} cases · {category.variations_per_character} vars</p>
-          </article>
-        </div>
-
-        <div class="actions">
-          <.button
-            type="button"
-            phx-click="pull"
-            disabled={@pulling or not can_pull?(@stats, @banner)}
-            class="btn-gacha"
-          >
-            {pull_label(@pulling, @stats, @banner)}
-          </.button>
-        </div>
-      </section>
-
-      <section :if={@stats.characters != []} class="panel">
-        <h2>All character cases</h2>
-        <div class="case-grid">
-          <article
-            :for={character <- @stats.characters}
-            class={[
-              "case-card",
-              character.exhausted && "case-card-exhausted",
-              featured?(@banner, character.id) && "case-card-featured"
-            ]}
-          >
-            <div class="case-card-head">
-              <h3>{character.name}</h3>
-              <span :if={featured?(@banner, character.id)} class="status-pill completed">featured</span>
-              <span :if={character.exhausted} class="status-pill cancelled">case empty</span>
-              <span :if={not character.exhausted and not featured?(@banner, character.id)} class="status-pill">waiting</span>
-            </div>
-            <p class="job-subtitle">{format_category(character.category)}</p>
-            <p class="case-progress">
-              {character.remaining} / {character.capacity} cards ·
-              {character.packs_remaining} / {character.packs_total} packs left
-            </p>
-            <div class="progress-bar" aria-hidden="true">
-              <div
-                class="progress-fill"
-                style={"width: #{case_progress_percent(character)}%"}
-              />
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section :if={@collection != []} class="panel">
-        <h2>Your pulls</h2>
-        <div class="collection-list">
-          <article :for={entry <- @collection} class="collection-item">
-            <div>
-              <p class="job-name">{entry.display_name || entry.character_name}</p>
-              <p class="job-subtitle">{entry.character_name} · {entry.variation_name}</p>
-            </div>
-            <span class="status-pill completed">collected</span>
-          </article>
-        </div>
-      </section>
+      <%= case @live_action do %>
+        <% :index -> %>
+          <.featured_tab
+            banner={@banner}
+            stats={@stats}
+            pulling={@pulling}
+            collection={@collection}
+            watched_ids={@watchlist.ids}
+            notifications={@watchlist.notifications}
+            recent_pulls={@recent_pulls}
+          />
+        <% :cases -> %>
+          <.cases_tab
+            banner={@banner}
+            stats={@stats}
+            portrait_urls={@portrait_urls}
+            case_filter={@case_filter}
+            watched_ids={@watchlist.ids}
+          />
+        <% :watchlist -> %>
+          <GachaComponents.watchlist_panel entries={@watchlist.entries} />
+        <% :collection -> %>
+          <.collection_tab collection={@collection} portrait_urls={@portrait_urls} />
+      <% end %>
     </div>
+    """
+  end
+
+  attr :banner, :map
+  attr :stats, :map, required: true
+  attr :pulling, :boolean, required: true
+  attr :collection, :list, required: true
+  attr :watched_ids, :list, required: true
+  attr :notifications, :list, required: true
+  attr :recent_pulls, :list, required: true
+
+  defp featured_tab(assigns) do
+    ~H"""
+    <GachaComponents.notification_banner notifications={@notifications} />
+
+    <GachaComponents.how_it_works />
+
+    <GachaComponents.featured_hero
+      :if={@banner}
+      banner={@banner}
+      watched_ids={@watched_ids}
+    />
+
+    <GachaComponents.stats_strip :if={@banner} stats={featured_stats(@stats, @banner)} />
+
+    <section class="panel gacha-machine">
+      <div class="gacha-window">
+        <span class="gacha-label">Open a pack</span>
+        <p class="gacha-pool">
+          Pull from the featured banner — {@stats.booster_case.cards_per_pack} cards per pack
+        </p>
+        <p class="gacha-hint">
+          Each case holds {@stats.booster_case.total_cards} cards across
+          {@stats.booster_case.total_packs} packs.
+        </p>
+      </div>
+
+      <div class="actions">
+        <.button
+          type="button"
+          phx-click="pull"
+          disabled={@pulling or not can_pull?(@stats, @banner)}
+          class="btn-gacha"
+        >
+          {pull_label(@pulling, @stats, @banner)}
+        </.button>
+      </div>
+      <p :if={@banner} class="gacha-hint gacha-pull-note">{@banner.pull_summary.status_label}</p>
+    </section>
+
+    <GachaComponents.upcoming_strip :if={@banner} characters={@banner.upcoming} />
+
+    <GachaComponents.rotation_schedule :if={@banner} schedule={@banner.schedule} />
+
+    <GachaComponents.recent_pulls_feed
+      pulls={@recent_pulls}
+      highlight_pull_id={@highlight_pull_id}
+    />
+
+    <section :if={@collection != []} class="panel gacha-recent-pulls">
+      <div class="gacha-recent-head">
+        <h2>Recent pulls</h2>
+        <a href={~p"/forge/collection"} class="gacha-inline-link">View all</a>
+      </div>
+      <div class="collection-list">
+        <article :for={entry <- Enum.take(@collection, 3)} class="collection-item">
+          <div>
+            <p class="job-name">{entry.display_name || entry.character_name}</p>
+            <p class="job-subtitle">{entry.character_name} · {entry.variation_name}</p>
+          </div>
+          <span class="status-pill completed">collected</span>
+        </article>
+      </div>
+    </section>
+    """
+  end
+
+  attr :banner, :map
+  attr :stats, :map, required: true
+  attr :portrait_urls, :map, required: true
+  attr :case_filter, :string, required: true
+  attr :watched_ids, :list, required: true
+
+  defp cases_tab(assigns) do
+    assigns = assign(assigns, :visible_characters, filtered_characters(assigns))
+
+    ~H"""
+    <section class="panel">
+      <h1>All character cases</h1>
+      <p class="lead">
+        Browse every sealed case in the catalog. Only featured collections (see
+        <a href={~p"/forge"}>Featured banner</a>) can be pulled right now.
+      </p>
+
+      <GachaComponents.case_filter_tabs active={@case_filter} />
+
+      <div :if={@stats.categories != []} class="category-grid">
+        <article :for={category <- @stats.categories} class="category-card">
+          <h3>{category.name}</h3>
+          <p>{category.remaining} / {category.total} cards left</p>
+          <p class="job-subtitle">{category.characters} cases · {category.variations_per_character} print runs</p>
+        </article>
+      </div>
+
+      <p :if={@visible_characters == []} class="gacha-empty-inline">
+        No cases match this filter. Try another tab or check the featured banner.
+      </p>
+
+      <div class="case-grid">
+        <article
+          :for={character <- @visible_characters}
+          class={[
+            "case-card",
+            character.exhausted && "case-card-exhausted",
+            featured?(@banner, character.id) && "case-card-featured",
+            waiting?(@banner, character.id) && "case-card-waiting"
+          ]}
+        >
+          <div class="case-card-media">
+            <img
+              :if={@portrait_urls[character.id]}
+              src={@portrait_urls[character.id]}
+              alt={character.name}
+              loading="lazy"
+            />
+            <div :if={is_nil(@portrait_urls[character.id])} class="rotation-card-placeholder" aria-hidden="true" />
+          </div>
+          <div class="case-card-head">
+            <h3>{character.name}</h3>
+            <span :if={featured?(@banner, character.id)} class="status-pill completed">featured</span>
+            <span :if={upcoming?(@banner, character.id)} class="status-pill">up next</span>
+            <span :if={character.exhausted} class="status-pill cancelled">case empty</span>
+            <span
+              :if={not character.exhausted and not featured?(@banner, character.id) and not upcoming?(@banner, character.id)}
+              class="status-pill"
+            >
+              later rotation
+            </span>
+          </div>
+          <p class="job-subtitle">{format_category(character.category)}</p>
+          <p class="case-progress">
+            {character.remaining} / {character.capacity} cards ·
+            {character.packs_remaining} / {character.packs_total} packs left
+          </p>
+          <div class="progress-bar" aria-hidden="true">
+            <div class="progress-fill" style={"width: #{case_progress_percent(character)}%"} />
+          </div>
+          <div class="rotation-card-actions">
+            <a href={~p"/marketplace/characters/#{character.id}"} class="gacha-inline-link">
+              Marketplace listings
+            </a>
+            <GachaComponents.watch_button
+              character_id={character.id}
+              watched={character.id in @watched_ids}
+            />
+          </div>
+        </article>
+      </div>
+    </section>
+    """
+  end
+
+  attr :collection, :list, required: true
+  attr :portrait_urls, :map, required: true
+
+  defp collection_tab(assigns) do
+    ~H"""
+    <section class="panel">
+      <h1>My pulls</h1>
+      <p class="lead">Avatars you have opened from featured banner packs.</p>
+
+      <div :if={@collection == []} class="gacha-empty">
+        <p>No pulls yet.</p>
+        <a href={~p"/forge"} class="btn-gacha-link">Open your first pack</a>
+      </div>
+
+      <div :if={@collection != []} class="collection-grid">
+        <article :for={entry <- Enum.reverse(@collection)} class="collection-card">
+          <div class="collection-card-media">
+            <img
+              :if={entry.image_url}
+              src={entry.image_url}
+              alt={entry.display_name || entry.character_name}
+              loading="lazy"
+            />
+            <img
+              :if={is_nil(entry.image_url) and @portrait_urls[entry.character_id]}
+              src={@portrait_urls[entry.character_id]}
+              alt={entry.character_name}
+              loading="lazy"
+            />
+            <div
+              :if={is_nil(entry.image_url) and is_nil(@portrait_urls[entry.character_id])}
+              class="rotation-card-placeholder"
+              aria-hidden="true"
+            />
+          </div>
+          <div class="collection-card-body">
+            <p class="job-name">{entry.display_name || entry.character_name}</p>
+            <p class="job-subtitle">{entry.character_name} · {entry.variation_name}</p>
+            <div class="collection-card-actions">
+              <span class="status-pill completed">collected</span>
+              <a
+                :if={entry.character_id}
+                href={~p"/marketplace/characters/#{entry.character_id}"}
+                class="gacha-inline-link"
+              >
+                Trade on marketplace
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
     """
   end
 
@@ -160,64 +313,165 @@ defmodule AvatarBackendWeb.ForgeLive do
   end
 
   @impl true
-  def handle_info(:rotation_tick, socket) do
-    schedule_rotation_tick()
+  def handle_event("filter_cases", %{"filter" => filter}, socket) do
+    {:noreply, push_patch(socket, to: ~p"/forge/cases?#{%{filter: filter}}")}
+  end
 
-    {:noreply, assign_forge(socket)}
+  @impl true
+  def handle_event("dismiss_watch_notifications", _params, socket) do
+    {:noreply, acknowledge_watchlist(socket)}
+  end
+
+  @impl true
+  def handle_event("toggle_watch", %{"character-id" => character_id}, socket) do
+    uid = socket.assigns.user_id
+
+    case Gacha.toggle_watch(uid, character_id) do
+      {:ok, true} ->
+        {:noreply,
+         socket
+         |> assign_forge()
+         |> put_flash(:info, "Watching this collection — we'll highlight it on the featured banner")}
+
+      {:ok, false} ->
+        {:noreply,
+         socket
+         |> assign_forge()
+         |> put_flash(:info, "Removed from watchlist")}
+
+      {:error, reason} ->
+        {:noreply, put_flash(socket, :error, "Could not update watchlist (#{inspect(reason)})")}
+    end
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: payload}, socket) do
+    {:noreply, GachaLiveSync.handle_pull_collected(socket, payload)}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: payload}, socket) do
+    {:noreply, GachaLiveSync.handle_rotation_tick(socket, payload)}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_changed", payload: _payload}, socket) do
+    previous_cycle = socket.assigns.rotation_cycle_index
+    socket = assign_forge(socket)
+
+    socket =
+      if previous_cycle != nil and previous_cycle != socket.assigns.rotation_cycle_index do
+        put_flash(socket, :info, rotation_flash(socket.assigns.banner, socket.assigns.user_id))
+      else
+        socket
+      end
+
+    {:noreply, socket}
+  end
+
+  @impl true
+  def handle_info(:clear_pull_highlight, socket) do
+    {:noreply, GachaLiveSync.clear_highlight(socket)}
   end
 
   defp assign_forge(socket, opts \\ []) do
     pulling = Keyword.get(opts, :pulling, Map.get(socket.assigns, :pulling, false))
-    banner = load_banner()
+    uid = Map.get(socket.assigns, :user_id)
+    context = Gacha.forge_context(uid)
 
     socket
     |> assign(
-      page_title: "Gacha Forge",
       pulling: pulling,
-      stats: Gacha.stats(),
-      collection: Gacha.collection(Map.get(socket.assigns, :user_id)),
-      banner: banner
+      stats: context.stats,
+      collection: Gacha.collection(uid),
+      banner: context.banner,
+      portrait_urls: context.portrait_urls,
+      watchlist: context.watchlist,
+      recent_pulls: Gacha.recent_pulls(6),
+      nav_active: :forge,
+      rotation_cycle_index: cycle_index(context.banner)
     )
   end
 
-  defp load_banner do
-    case Gacha.rotation_banner() do
-      {:ok, banner} -> banner
-      _ -> nil
+  defp acknowledge_watchlist(socket) do
+    uid = socket.assigns.user_id
+
+    if uid && socket.assigns.banner do
+      Gacha.acknowledge_watchlist_banner(uid, socket.assigns.banner.cycle_index)
+    end
+
+    assign_forge(socket)
+  end
+
+  defp rotation_flash(banner, uid) do
+    alerts = Gacha.watchlist_featured_alerts(uid, banner)
+
+    if alerts != [] do
+      names = alerts |> Enum.map(& &1.name) |> Enum.join(", ")
+      "Featured banner rotated — #{names} from your watchlist are live"
+    else
+      "Featured banner rotated — new collections are live"
     end
   end
 
-  defp schedule_rotation_tick do
-    Process.send_after(self(), :rotation_tick, @rotation_tick_ms)
+  defp cycle_index(%{cycle_index: index}), do: index
+  defp cycle_index(_), do: nil
+
+  defp tab_active(:index), do: :featured
+  defp tab_active(:cases), do: :cases
+  defp tab_active(:watchlist), do: :watchlist
+  defp tab_active(:collection), do: :collection
+  defp tab_active(_), do: :featured
+
+  defp page_title(:index), do: "Featured Banner · Forge"
+  defp page_title(:cases), do: "All Cases · Forge"
+  defp page_title(:watchlist), do: "Watchlist · Forge"
+  defp page_title(:collection), do: "My Pulls · Forge"
+  defp page_title(_), do: "Gacha Forge"
+
+  defp featured_stats(stats, banner) do
+    Map.put(stats, :pool_summary, banner.pool_summary)
+  end
+
+  defp filtered_characters(%{stats: %{characters: characters}, banner: banner, case_filter: filter}) do
+    case filter do
+      "featured" -> Enum.filter(characters, &featured?(banner, &1.id))
+      "upcoming" -> Enum.filter(characters, &upcoming?(banner, &1.id))
+      "waiting" -> Enum.filter(characters, &waiting?(banner, &1.id))
+      _ -> characters
+    end
   end
 
   defp can_pull?(%{remaining_collectibles: remaining}, banner)
        when is_integer(remaining) and remaining > 0 do
-    banner != nil and Enum.any?(banner.characters, &(not &1.exhausted))
+    banner != nil and banner.pull_summary.can_pull
   end
 
   defp can_pull?(_, _), do: false
 
   defp featured?(nil, _id), do: false
-
   defp featured?(%{active_character_ids: ids}, id) when is_list(ids), do: id in ids
+
+  defp upcoming?(nil, _id), do: false
+
+  defp upcoming?(%{upcoming: upcoming}, id) when is_list(upcoming) do
+    Enum.any?(upcoming, &(&1.id == id))
+  end
+
+  defp waiting?(banner, id), do: not featured?(banner, id) and not upcoming?(banner, id)
 
   defp pull_label(true, _, _), do: "Opening pack…"
 
   defp pull_label(_, %{remaining_collectibles: 0}, _), do: "All cases empty"
 
-  defp pull_label(_, _, nil), do: "Open pack"
+  defp pull_label(_, _, nil), do: "Open featured pack"
 
-  defp pull_label(_, _, %{characters: chars}) do
-    if Enum.any?(chars, &(not &1.exhausted)) do
-      "Open pack"
-    else
-      "Featured rotation sold out"
-    end
-  end
+  defp pull_label(_, _, %{pull_summary: %{can_pull: true}}), do: "Open featured pack"
+
+  defp pull_label(_, _, _), do: "Featured banner sold out"
 
   defp pull_error(:rotation_exhausted),
-    do: "Featured rotation cases are empty — wait for the next cycle"
+    do: "Featured banner cases are empty — try again when the next rotation starts"
 
   defp pull_error(:sold_out), do: "Every sealed case has been fully opened"
   defp pull_error(:catalog_not_found), do: "Gacha catalog is missing"

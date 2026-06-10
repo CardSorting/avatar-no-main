@@ -1,0 +1,485 @@
+defmodule AvatarBackendWeb.GachaComponents do
+  @moduledoc false
+  use AvatarBackendWeb, :html
+
+  attr :active, :atom, required: true
+  attr :watchlist_featured_count, :integer, default: 0
+
+  def nav_tabs(assigns) do
+    ~H"""
+    <nav class="gacha-tabs" aria-label="Forge sections">
+      <.tab_link label="Featured banner" to={~p"/forge"} active={@active == :featured} />
+      <.tab_link label="All cases" to={~p"/forge/cases"} active={@active == :cases} />
+      <.tab_link
+        label={watchlist_tab_label(@watchlist_featured_count)}
+        to={~p"/forge/watchlist"}
+        active={@active == :watchlist}
+        badge={@watchlist_featured_count > 0}
+      />
+      <.tab_link label="My pulls" to={~p"/forge/collection"} active={@active == :collection} />
+    </nav>
+    """
+  end
+
+  attr :label, :string, required: true
+  attr :to, :string, required: true
+  attr :active, :boolean, default: false
+  attr :badge, :boolean, default: false
+
+  defp tab_link(assigns) do
+    ~H"""
+    <a href={@to} class={["gacha-tab", @active && "gacha-tab-active", @badge && "gacha-tab-badge"]}>
+      {@label}
+    </a>
+    """
+  end
+
+  attr :character_id, :string, required: true
+  attr :watched, :boolean, default: false
+
+  def watch_button(assigns) do
+    ~H"""
+    <button
+      type="button"
+      phx-click="toggle_watch"
+      phx-value-character-id={@character_id}
+      class={["gacha-watch-btn", @watched && "gacha-watch-btn-active"]}
+      aria-pressed={@watched}
+      title={if @watched, do: "Stop watching this collection", else: "Notify when this collection is featured"}
+    >
+      {if @watched, do: "★ Watching", else: "☆ Watch"}
+    </button>
+    """
+  end
+
+  attr :notifications, :list, required: true
+
+  def notification_banner(assigns) do
+    ~H"""
+    <section :if={@notifications != []} class="panel gacha-notification-banner" role="status">
+      <div>
+        <span class="gacha-label">Watchlist alert</span>
+        <h2>Watched collections are live</h2>
+        <ul class="gacha-notification-list">
+          <li :for={note <- @notifications}>{note.message}</li>
+        </ul>
+      </div>
+      <div class="gacha-notification-actions">
+        <a href={~p"/forge/watchlist"} class="gacha-inline-link">View watchlist</a>
+        <button type="button" phx-click="dismiss_watch_notifications" class="gacha-watch-btn">
+          Dismiss
+        </button>
+      </div>
+    </section>
+    """
+  end
+
+  attr :pulls, :list, required: true
+  attr :title, :string, default: "Recent community pulls"
+  attr :subtitle, :string, default: "Latest avatars opened from featured banner packs."
+  attr :highlight_pull_id, :string, default: nil
+
+  def recent_pulls_feed(assigns) do
+    ~H"""
+    <section :if={@pulls != []} class="panel gacha-activity-feed">
+      <div class="gacha-recent-head">
+        <div>
+          <h2>{@title}</h2>
+          <p class="gacha-hint">{@subtitle}</p>
+        </div>
+      </div>
+      <div class="gacha-activity-grid">
+        <article
+          :for={pull <- @pulls}
+          class={["gacha-activity-card", pull.id == @highlight_pull_id && "gacha-activity-card-new"]}
+        >
+          <div class="gacha-activity-media">
+            <img
+              :if={pull.image_url}
+              src={pull.image_url}
+              alt={pull.display_name}
+              loading="lazy"
+            />
+            <div :if={is_nil(pull.image_url)} class="rotation-card-placeholder" aria-hidden="true" />
+            <span :if={pull.featured_pull} class="rotation-card-badge rotation-card-badge-live">
+              Featured
+            </span>
+          </div>
+          <div class="gacha-activity-body">
+            <p class="job-name">{pull.display_name}</p>
+            <p class="job-subtitle">{pull.time_ago_label}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    """
+  end
+
+  attr :stats, :map, required: true
+
+  def live_stats_strip(assigns) do
+    ~H"""
+    <div class="gacha-live-stats">
+      <span>{@stats.featured_live} featured cases live</span>
+      <span>{@stats.cards_remaining} cards remaining</span>
+      <span>{@stats.pulls_today} pulls in 24h</span>
+    </div>
+    """
+  end
+
+  attr :entries, :list, required: true
+
+  def watchlist_panel(assigns) do
+    ~H"""
+    <section class="panel">
+      <h1>Watchlist</h1>
+      <p class="lead">
+        Save collections you care about. We highlight when they return to the featured banner.
+      </p>
+
+      <div :if={@entries == []} class="gacha-empty">
+        <p>No watched collections yet.</p>
+        <a href={~p"/forge/cases"} class="btn-gacha-link">Browse all cases</a>
+      </div>
+
+      <div :if={@entries != []} class="watchlist-grid">
+        <article
+          :for={entry <- @entries}
+          class={["watchlist-card", entry.featured_now && "watchlist-card-live"]}
+        >
+          <div class="watchlist-card-media">
+            <img :if={entry.image_url} src={entry.image_url} alt={entry.name} loading="lazy" />
+            <div :if={is_nil(entry.image_url)} class="rotation-card-placeholder" aria-hidden="true" />
+          </div>
+          <div class="watchlist-card-body">
+            <p class="marketplace-card-eyebrow">{format_category(entry.category)}</p>
+            <h3>{entry.name}</h3>
+            <span class={["status-pill", entry.featured_now && "completed"]}>{entry.rotation_label}</span>
+            <div class="watchlist-card-actions">
+              <.watch_button character_id={entry.id} watched={true} />
+              <a :if={entry.featured_now} href={~p"/forge"} class="gacha-inline-link">Open featured pack</a>
+              <a href={~p"/marketplace/characters/#{entry.id}"} class="gacha-inline-link">Marketplace</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    """
+  end
+
+  attr :banner, :map, required: true
+
+  def marketplace_banner_strip(assigns) do
+    ~H"""
+    <section class="panel marketplace-banner-strip">
+      <div class="marketplace-banner-strip-head">
+        <div>
+          <span class="gacha-label">Featured forge banner</span>
+          <h2>{@banner.headline}</h2>
+          <p class="gacha-hint">{@banner.pull_summary.status_label}</p>
+        </div>
+        <.countdown_timer time={@banner.time_remaining} label="Banner ends" />
+      </div>
+      <div class="marketplace-banner-strip-names">
+        <span :for={character <- @banner.characters} class="status-pill completed">{character.name}</span>
+      </div>
+      <a href={~p"/forge"} class="gacha-inline-link">Open packs on featured banner →</a>
+    </section>
+    """
+  end
+
+  attr :stats, :map, default: nil
+
+  def stats_strip(assigns) do
+    ~H"""
+    <div :if={@stats} class="gacha-stats-strip">
+      <article class="gacha-stat-card">
+        <span class="gacha-stat-label">Featured pool</span>
+        <strong>{@stats.pool_summary.featured_slots_label}</strong>
+      </article>
+      <article class="gacha-stat-card">
+        <span class="gacha-stat-label">Global stock</span>
+        <strong>{@stats.remaining_collectibles} / {@stats.total_collectibles}</strong>
+      </article>
+      <article class="gacha-stat-card">
+        <span class="gacha-stat-label">Case format</span>
+        <strong>
+          {@stats.booster_case.boxes_per_case}×{@stats.booster_case.packs_per_box}×{@stats.booster_case.cards_per_pack}
+        </strong>
+      </article>
+    </div>
+    """
+  end
+
+  attr :banner, :map, required: true
+  attr :watched_ids, :list, default: []
+
+  def featured_hero(assigns) do
+    ~H"""
+    <section class="panel rotation-hero">
+      <div class="rotation-hero-top">
+        <div>
+          <span class="gacha-label rotation-hero-badge">Limited time</span>
+          <h1 class="rotation-hero-title">{@banner.headline}</h1>
+          <p class="rotation-hero-lead">{@banner.subheadline}</p>
+          <p class="rotation-hero-meta">{@banner.cycle_label} · {@banner.roster_size} total collections</p>
+          <p :if={@banner.pull_summary.odds_label} class="rotation-odds-label">{@banner.pull_summary.odds_label}</p>
+        </div>
+        <.countdown_timer time={@banner.time_remaining} label="Banner ends in" />
+      </div>
+
+      <div class="rotation-banner-grid">
+        <.featured_card
+          :for={character <- @banner.characters}
+          character={character}
+          watched={character.id in @watched_ids}
+        />
+      </div>
+
+      <p class="gacha-hint rotation-banner-foot">
+        {@banner.pull_summary.status_label}. {@banner.upcoming_starts_label}.
+      </p>
+    </section>
+    """
+  end
+
+  attr :banner, :map, required: true
+  attr :authenticated, :boolean, default: false
+
+  def banner_teaser(assigns) do
+    ~H"""
+    <section class="landing-banner-teaser landing-shell">
+      <div class="landing-banner-teaser-head">
+        <div>
+          <p class="landing-section-kicker">⏳ LIMITED-TIME BANNER</p>
+          <h2 class="landing-banner-teaser-title">{@banner.headline}</h2>
+          <p class="landing-banner-teaser-copy">{@banner.subheadline}</p>
+        </div>
+        <.countdown_timer time={@banner.time_remaining} label="Ends in" />
+      </div>
+
+      <div class="landing-banner-carousel" tabindex="0" aria-label="Featured collections carousel">
+        <article :for={character <- @banner.characters} class="landing-banner-teaser-card">
+          <div class="landing-banner-teaser-media">
+            <img
+              :if={character.image_url}
+              src={character.image_url}
+              alt={character.name}
+              loading="lazy"
+            />
+            <div :if={is_nil(character.image_url)} class="rotation-card-placeholder" aria-hidden="true" />
+          </div>
+          <div>
+            <p class="marketplace-card-eyebrow">{format_category(character.category)}</p>
+            <h3>{character.name}</h3>
+            <span class={["status-pill", character.status == "live" && "completed"]}>
+              {character.status_label}
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <div class="landing-banner-teaser-actions">
+        <a
+          href={if @authenticated, do: ~p"/forge", else: ~p"/login"}
+          class="landing-btn-primary"
+        >
+          {if @authenticated, do: "Open featured pack", else: "Sign in to pull"}
+        </a>
+        <a href={~p"/marketplace"} class="landing-btn-ghost">Browse marketplace</a>
+      </div>
+    </section>
+    """
+  end
+
+  attr :active, :string, required: true
+
+  def case_filter_tabs(assigns) do
+    ~H"""
+    <div class="gacha-filter-tabs" role="tablist" aria-label="Filter cases">
+      <button
+        :for={{id, label} <- case_filters()}
+        type="button"
+        phx-click="filter_cases"
+        phx-value-filter={id}
+        class={["gacha-filter-tab", @active == id && "gacha-filter-tab-active"]}
+        role="tab"
+        aria-selected={@active == id}
+      >
+        {label}
+      </button>
+    </div>
+    """
+  end
+
+  defp case_filters do
+    [
+      {"all", "All cases"},
+      {"featured", "Featured now"},
+      {"upcoming", "Up next"},
+      {"waiting", "Later"}
+    ]
+  end
+
+  attr :character, :map, required: true
+  attr :watched, :boolean, default: false
+
+  def featured_card(assigns) do
+    ~H"""
+    <article class={["rotation-banner-card", card_class(@character)]}>
+      <div class="rotation-card-media">
+        <img
+          :if={@character.image_url}
+          src={@character.image_url}
+          alt={@character.name}
+          loading="lazy"
+        />
+        <div :if={is_nil(@character.image_url)} class="rotation-card-placeholder" aria-hidden="true" />
+        <span class={["rotation-card-badge", badge_class(@character)]}>{@character.status_label}</span>
+      </div>
+      <div class="rotation-card-body">
+        <p class="marketplace-card-eyebrow">{format_category(@character.category)}</p>
+        <h3>{@character.name}</h3>
+        <p class="case-progress">{@character.stock_label}</p>
+        <div class="progress-bar" aria-hidden="true">
+          <div class="progress-fill" style={"width: #{@character.stock_percent}%"} />
+        </div>
+        <div class="rotation-card-actions">
+          <a href={~p"/marketplace/characters/#{@character.id}"} class="gacha-inline-link">
+            View marketplace
+          </a>
+          <.watch_button character_id={@character.id} watched={@watched} />
+        </div>
+      </div>
+    </article>
+    """
+  end
+
+  attr :characters, :list, required: true
+  attr :label, :string, default: "Up next"
+
+  def upcoming_strip(assigns) do
+    ~H"""
+    <section :if={@characters != []} class="panel rotation-upcoming">
+      <div class="rotation-upcoming-head">
+        <h2>{@label}</h2>
+        <p class="gacha-hint">These collections join the featured banner when the timer resets.</p>
+      </div>
+      <div class="rotation-upcoming-grid">
+        <article :for={character <- @characters} class="rotation-upcoming-card">
+          <div class="rotation-upcoming-media">
+            <img
+              :if={character.image_url}
+              src={character.image_url}
+              alt={character.name}
+              loading="lazy"
+            />
+            <div :if={is_nil(character.image_url)} class="rotation-card-placeholder" aria-hidden="true" />
+          </div>
+          <div>
+            <p class="marketplace-card-eyebrow">{format_category(character.category)}</p>
+            <h3>{character.name}</h3>
+            <span class="status-pill">{character.status_label}</span>
+          </div>
+        </article>
+      </div>
+    </section>
+    """
+  end
+
+  attr :schedule, :list, required: true
+
+  def rotation_schedule(assigns) do
+    ~H"""
+    <section class="panel rotation-schedule">
+      <h2>Rotation schedule</h2>
+      <p class="gacha-hint">Every collection gets a turn on the featured banner. The lineup loops automatically.</p>
+      <ol class="rotation-schedule-list">
+        <li
+          :for={entry <- @schedule}
+          class={["rotation-schedule-item", entry.active && "rotation-schedule-item-active"]}
+        >
+          <span class="rotation-schedule-label">{entry.cycle_label}</span>
+          <span class="rotation-schedule-names">{Enum.join(entry.character_names, " · ")}</span>
+          <span class={["status-pill", entry.active && "completed"]}>{entry.starts_in_label}</span>
+        </li>
+      </ol>
+    </section>
+    """
+  end
+
+  defp watchlist_tab_label(0), do: "Watchlist"
+  defp watchlist_tab_label(count), do: "Watchlist (#{count} live)"
+
+  attr :time, :map, required: true
+  attr :label, :string, default: "Ends in"
+
+  def countdown_timer(assigns) do
+    ~H"""
+    <div class="rotation-timer" aria-live="polite">
+      <span class="rotation-timer-label">{@label}</span>
+      <div class="rotation-countdown">
+        <span :if={@time.days > 0} class="rotation-countdown-part">
+          <strong>{pad(@time.days)}</strong>
+          <small>days</small>
+        </span>
+        <span class="rotation-countdown-part">
+          <strong>{pad(@time.hours)}</strong>
+          <small>hrs</small>
+        </span>
+        <span class="rotation-countdown-part">
+          <strong>{pad(@time.minutes)}</strong>
+          <small>min</small>
+        </span>
+        <span class="rotation-countdown-part">
+          <strong>{pad(@time.seconds)}</strong>
+          <small>sec</small>
+        </span>
+      </div>
+      <span class="rotation-timer-compact">{@time.compact_label}</span>
+    </div>
+    """
+  end
+
+  def how_it_works(assigns) do
+    ~H"""
+    <details class="panel gacha-faq">
+      <summary>How the featured banner works</summary>
+      <ol class="gacha-faq-list">
+        <li>
+          <strong>Featured banner</strong> — Only 3 character collections are open for pack pulls at a time,
+          like a limited-time gacha banner.
+        </li>
+        <li>
+          <strong>Sealed cases</strong> — Each character has a fixed number of cards in its case. Opening a
+          pack uses one card from that case.
+        </li>
+        <li>
+          <strong>Timer</strong> — When the countdown ends, a new trio of collections becomes featured.
+        </li>
+        <li>
+          <strong>Sold out</strong> — If a featured case empties before the timer, wait for the next
+          rotation or try another featured collection.
+        </li>
+        <li>
+          <strong>Watchlist</strong> — Tap ☆ Watch on any case to get alerted when it returns to the
+          featured banner.
+        </li>
+      </ol>
+    </details>
+    """
+  end
+
+  defp card_class(%{status: "sold_out"}), do: "rotation-banner-card-exhausted"
+  defp card_class(_), do: nil
+
+  defp badge_class(%{status: "live"}), do: "rotation-card-badge-live"
+  defp badge_class(%{status: "sold_out"}), do: "rotation-card-badge-sold"
+  defp badge_class(_), do: "rotation-card-badge-wait"
+
+  defp pad(value), do: value |> Integer.to_string() |> String.pad_leading(2, "0")
+
+  defp format_category(category) when is_binary(category) do
+    category |> String.replace("_", " ") |> String.capitalize()
+  end
+end

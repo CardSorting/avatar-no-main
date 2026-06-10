@@ -2,8 +2,15 @@
   <div class="container header-inner">
     <a href={~p"/"} class="brand">Galx</a>
     <nav class="header-nav" aria-label="Main">
-      <a href={~p"/forge"} class="header-nav-link">Forge</a>
-      <a href={~p"/marketplace"} class="header-nav-link">Marketplace</a>
+      <a href={~p"/forge"} class={["header-nav-link", @nav_active == :forge && "header-nav-link-active"]}>
+        Forge
+      </a>
+      <a
+        href={~p"/marketplace"}
+        class={["header-nav-link", @nav_active == :marketplace && "header-nav-link-active"]}
+      >
+        Marketplace
+      </a>
     </nav>
     <div :if={@user_id} class="header-user">
       <span class="badge">{@user_email || truncate_uid(@user_id)}</span>

@@ -135,11 +135,50 @@ Statuses:
 
 Delete `registry.json` (or call `Registry.reset/0` in tests) to reset the market.
 
+## Featured banner rotation
+
+Pulls are limited to a **limited-time featured banner**, similar to gacha games
+(Genshin/Honkai-style event banners). Only **3 character collections** are
+eligible per cycle; the lineup rotates on a fixed timer.
+
+| Term | Meaning |
+|------|---------|
+| **Featured banner** | The 3 collections you can open packs from right now |
+| **Up next** | The next trio that becomes featured when the timer ends |
+| **Rotation schedule** | Full loop of banner cycles across the roster |
+| **`:rotation_exhausted`** | Featured cases are empty but other collections still have stock |
+
+```text
+GET /api/gacha/rotation             # camelCase JSON (countdown, featured, upcoming, schedule, odds)
+GET /api/gacha/recent-pulls         # Community pull feed + live counters
+GET /gacha/characters/:id/portrait  # Character reference portrait (when available)
+```
+
+The landing page (`/`) shows a public featured-banner teaser with a swipeable carousel; signed-in users pull at `/forge`.
+The forge uses tab navigation: **Featured banner** · **All cases** (filterable) · **Watchlist** · **My pulls**.
+
+Use **☆ Watch** on any case to save it; the watchlist tab shows rotation status and alerts when a saved collection enters the featured banner.
+Authenticated API: `GET /api/gacha/watchlist`, `POST /api/gacha/watchlist/:character_id/toggle`, `POST /api/gacha/watchlist/acknowledge`.
+
+The landing page and forge show a **live pull feed** of recent community opens. Watchlist notifications persist per banner cycle until dismissed or visiting the watchlist tab.
+
+### Realtime updates
+
+`Gacha.RotationTicker` publishes banner countdown ticks and rotation changes on `gacha:rotation`.
+When a pull finishes generating, `Gacha.Collector` broadcasts `pull_collected` on `gacha:activity`.
+Landing, Forge, and Marketplace LiveViews subscribe so feeds and timers update without a full page reload.
+
+Configure cycle length with `GACHA_ROTATION_DURATION_SECONDS` (default `86400` = 24h).
+Test env uses a 60-second cycle.
+
 ## LiveView routes
 
 | Route | Page |
 |-------|------|
-| `/` | Gacha home — pool stats, category breakdown, Pull button, collected list |
+| `/forge` | Featured banner — countdown, live trio, pack pull, upcoming preview |
+| `/forge/cases` | All sealed cases — featured / up next / later rotation labels |
+| `/forge/watchlist` | Saved collections — highlights when featured |
+| `/forge/collection` | Your collected pulls |
 | `/batches/:id` | Reveal page — live progress and finished image with display name |
 
 ## Configuration
@@ -147,6 +186,8 @@ Delete `registry.json` (or call `Registry.reset/0` in tests) to reset the market
 | Variable / config | Default | Purpose |
 |-------------------|---------|---------|
 | `GACHA_DATA_DIR` | `backend/tmp/gacha` | Directory for `registry.json` |
+| `GACHA_ROTATION_DURATION_SECONDS` | `86400` | Seconds per featured banner cycle |
+| `gacha_rotation_per_cycle` | `3` | Collections featured per cycle (config) |
 | `index.json` → `model` | `google/gemini-2.5-flash-image` | OpenRouter model for gacha pulls |
 | `OPENROUTER_API_KEY` | — | Required for real generation |
 

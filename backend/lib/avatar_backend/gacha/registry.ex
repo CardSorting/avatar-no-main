@@ -77,9 +77,19 @@ defmodule AvatarBackend.Gacha.Registry do
     GenServer.call(__MODULE__, {:list_collected, owner_uid})
   end
 
+  @doc "Returns the newest collected items across all owners."
+  def list_recent_collected(limit \\ 12) when is_integer(limit) and limit > 0 do
+    GenServer.call(__MODULE__, {:list_recent_collected, limit})
+  end
+
   @doc "Returns a collectible entry by id."
   def get_collectible(collectible_id) when is_binary(collectible_id) do
     GenServer.call(__MODULE__, {:get_collectible, collectible_id})
+  end
+
+  @doc "Returns a collectible entry by batch id after finalize."
+  def get_by_batch(batch_id) when is_binary(batch_id) do
+    GenServer.call(__MODULE__, {:get_by_batch, batch_id})
   end
 
   @doc "Transfers collected ownership from one user to another."
@@ -243,6 +253,16 @@ defmodule AvatarBackend.Gacha.Registry do
     {:reply, Map.get(state.by_collectible, collectible_id), state}
   end
 
+  def handle_call({:get_by_batch, batch_id}, _from, state) do
+    reply =
+      case Map.fetch(state.by_batch, batch_id) do
+        {:ok, collectible_id} -> Map.get(state.by_collectible, collectible_id)
+        :error -> nil
+      end
+
+    {:reply, reply, state}
+  end
+
   def handle_call({:transfer_ownership, collectible_id, from_uid, to_uid}, _from, state) do
     case Map.fetch(state.by_collectible, collectible_id) do
       {:ok, %{owner_uid: ^from_uid, status: :collected} = entry} ->
@@ -269,6 +289,17 @@ defmodule AvatarBackend.Gacha.Registry do
         is_nil(owner_uid) or entry.owner_uid == owner_uid
       end)
       |> Enum.sort_by(& &1.collected_at, DateTime)
+
+    {:reply, entries, state}
+  end
+
+  def handle_call({:list_recent_collected, limit}, _from, state) do
+    entries =
+      state.by_collectible
+      |> Map.values()
+      |> Enum.filter(&(&1.status == :collected))
+      |> Enum.sort_by(& &1.collected_at, {:desc, DateTime})
+      |> Enum.take(limit)
 
     {:reply, entries, state}
   end

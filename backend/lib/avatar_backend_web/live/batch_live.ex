@@ -24,6 +24,7 @@ defmodule AvatarBackendWeb.BatchLive do
 
         {:ok,
          socket
+         |> assign(:nav_active, :forge)
          |> assign(
            page_title: pull_title(pull, batch_id),
            batch_id: batch_id,

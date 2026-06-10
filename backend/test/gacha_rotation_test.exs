@@ -2,11 +2,12 @@ defmodule AvatarBackend.GachaRotationTest do
   use ExUnit.Case, async: false
 
   alias AvatarBackend.Gacha
-  alias AvatarBackend.Gacha.{Catalog, Registry, Rotation, Stock}
+  alias AvatarBackend.Gacha.{Catalog, Registry, Rotation, Stock, Watchlist}
 
   setup do
     Stock.reset()
     Registry.reset()
+    Watchlist.reset()
     :ok
   end
 
@@ -18,6 +19,17 @@ defmodule AvatarBackend.GachaRotationTest do
     assert banner.seconds_remaining > 0
     assert is_binary(banner.time_remaining_label)
     assert length(banner.active_character_ids) == 3
+    assert banner.headline == "Limited-Time Banner"
+    assert banner.cycle_label =~ "Banner"
+  end
+
+  test "banner includes countdown parts and upcoming preview" do
+    assert {:ok, banner} = Rotation.current_banner()
+    assert %{days: _, hours: _, minutes: _, seconds: _} = banner.time_remaining
+    assert length(banner.upcoming) == 3
+    assert Enum.all?(banner.upcoming, &(&1.status == "upcoming"))
+    assert length(banner.schedule) == banner.cycle_total
+    assert Enum.count(banner.schedule, & &1.active) == 1
   end
 
   test "filter_available_slots limits pulls to the active rotation" do
@@ -45,11 +57,33 @@ defmodule AvatarBackend.GachaRotationTest do
     end
   end
 
-  test "rotation_banner exposes cycle expiry metadata" do
+  test "rotation_banner exposes cycle expiry metadata and pull summary" do
     assert {:ok, banner} = Gacha.rotation_banner()
     assert banner.ends_at
     assert banner.starts_at
     assert banner.cycle_index >= 0
+    assert is_map(banner.pull_summary)
+    assert is_boolean(banner.pull_summary.can_pull)
+    assert is_binary(banner.pull_summary.odds_label)
+    assert is_binary(banner.upcoming_starts_label)
+    assert banner.pool_summary.featured_slots >= 0
+  end
+
+  test "presenter emits API-friendly keys" do
+    assert {:ok, banner} = Gacha.rotation_banner()
+    json = AvatarBackend.Gacha.Presenter.rotation_banner(banner)
+    assert json["cycleIndex"] == banner.cycle_index
+    assert json["pullSummary"]["canPull"] == banner.pull_summary.can_pull
+    assert json["poolSummary"]["featuredSlots"] == banner.pool_summary.featured_slots
+  end
+
+  test "portrait_url returns path when image exists" do
+    {:ok, index} = Catalog.load_index()
+
+    case Enum.find(index.characters, &Catalog.portrait_available?/1) do
+      nil -> :ok
+      meta -> assert Catalog.portrait_url(meta) =~ "/gacha/characters/"
+    end
   end
 
   defp exhaust_character(character_id) do

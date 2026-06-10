@@ -8,8 +8,9 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   use AvatarBackendWeb, :live_view
 
   alias AvatarBackend.Credits
+  alias AvatarBackend.Gacha
   alias AvatarBackend.Marketplace
-  alias AvatarBackendWeb.MarketplaceComponents
+  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, MarketplaceComponents}
 
   @sort_options [
     {"Ending soon", "ending_soon"},
@@ -22,6 +23,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
+     |> GachaLiveSync.subscribe()
+     |> assign(:nav_active, :marketplace)
      |> assign(:page_title, "Marketplace")
      |> assign(:sort, "ending_soon")
      |> assign(:category_filter, "")
@@ -46,6 +49,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
          {:ok, characters} <- Marketplace.browse_characters(category: socket.assigns.category_filter) do
       socket
       |> assign(:page_title, "Marketplace")
+      |> assign(:rotation_banner, load_rotation_banner())
       |> assign(:overview, overview)
       |> assign(:characters, characters)
       |> assign(:listings, [])
@@ -220,6 +224,11 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         <span>{@overview["charactersWithListings"]} active collections</span>
       </div>
     </header>
+
+    <GachaComponents.marketplace_banner_strip
+      :if={@rotation_banner && @user_id}
+      banner={@rotation_banner}
+    />
 
     <section :if={@overview && @overview["endingSoon"] != []} class="panel">
       <div class="marketplace-section-head">
@@ -466,6 +475,27 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   @impl true
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: payload}, socket) do
+    {:noreply, GachaLiveSync.handle_rotation_tick(socket, payload)}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_changed", payload: %{banner: banner}}, socket) do
+    {:noreply, assign(socket, :rotation_banner, banner)}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: _payload}, socket) do
+    {:noreply, socket}
+  end
+
+  @impl true
+  def handle_info(:clear_pull_highlight, socket) do
+    {:noreply, socket}
+  end
+
+  @impl true
   def handle_event("filter_category", %{"category" => category}, socket) do
     path =
       if category == "" do
@@ -599,4 +629,11 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   defp nav_active_tab(:index), do: :browse
   defp nav_active_tab(action), do: action
+
+  defp load_rotation_banner do
+    case Gacha.rotation_banner() do
+      {:ok, banner} -> banner
+      _ -> nil
+    end
+  end
 end
