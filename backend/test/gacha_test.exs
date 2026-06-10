@@ -2,9 +2,10 @@ defmodule AvatarBackend.GachaTest do
   use ExUnit.Case, async: false
 
   alias AvatarBackend.Gacha
-  alias AvatarBackend.Gacha.{Catalog, Pulls, Registry}
+  alias AvatarBackend.Gacha.{Catalog, Pulls, Registry, Stock}
 
   setup do
+    Stock.reset()
     Registry.reset()
     :ok
   end
@@ -19,12 +20,21 @@ defmodule AvatarBackend.GachaTest do
     assert length(index.variations) >= Catalog.min_variations_per_character()
   end
 
-  test "index loads categories and character manifests without images" do
+  test "index loads booster case defaults and character manifests" do
     assert {:ok, index} = Catalog.load_index()
     assert length(index.characters) == 9
     assert length(index.variations) == 8
     assert length(index.categories) == 3
+    assert index.booster_case.boxes_per_case == 6
+    assert index.booster_case.packs_per_box == 36
+    assert index.booster_case.cards_per_pack == 10
     refute Map.has_key?(hd(index.characters), :reference_image)
+  end
+
+  test "variations default to even print runs inside a case" do
+    assert {:ok, index} = Catalog.load_index()
+    character = hd(index.characters)
+    assert Enum.all?(character.variations, &(&1.copies_per_case == 270))
   end
 
   test "load_character loads reference image lazily" do
@@ -35,72 +45,101 @@ defmodule AvatarBackend.GachaTest do
     assert length(character.variations) >= 8
   end
 
-  test "roll only considers unclaimed collectibles" do
+  test "roll only considers variation slots with remaining stock" do
     assert {:ok, index} = Catalog.load_index()
     character = hd(index.characters)
     variation = hd(character.variations)
-    collectible_id = Catalog.collectible_id(character.id, variation.id)
 
-    :ok =
-      Registry.claim(collectible_id, "other-user", %{
-        display_name: "Test",
-        character_name: character.name,
-        variation_name: variation.name
-      })
+    assert {:ok, _instance_id} =
+             Registry.claim_instance(character.id, variation.id, "other-user", %{
+               display_name: "Test",
+               character_name: character.name,
+               variation_name: variation.name
+             })
 
-    assert {:ok, pull} = Gacha.roll()
-    refute pull.collectible_id == collectible_id
+    refute {character.id, variation.id} in Stock.available_slots()
+    assert {:ok, _pull} = Gacha.roll()
   end
 
-  test "create_pull claims a collectible globally" do
+  test "create_pull mints unique owned instances" do
     uid = "test-user"
 
     assert {:ok, %{batch: batch, pull: pull}} = Gacha.create_pull(uid)
     assert batch.total_jobs == 1
     assert is_binary(pull.display_name)
-    assert is_binary(pull.collectible_id)
-    refute pull.collectible_id in Registry.available_collectible_ids()
+    assert String.starts_with?(pull.collectible_id, "inst_")
 
     stored = Pulls.get(batch.id)
     assert stored.display_name == pull.display_name
     assert stored.variation.name == pull.variation.name
   end
 
-  test "another pull cannot claim the same character variation" do
+  test "the same variation can be minted until its print run is exhausted" do
     assert {:ok, index} = Catalog.load_index()
     character = hd(index.characters)
     variation = hd(character.variations)
-    collectible_id = Catalog.collectible_id(character.id, variation.id)
 
-    :ok =
-      Registry.claim(collectible_id, "user-a", %{
-        display_name: "A",
-        character_name: character.name,
-        variation_name: variation.name
-      })
+    assert {:ok, first} =
+             Registry.claim_instance(character.id, variation.id, "user-a", %{
+               display_name: "A",
+               character_name: character.name,
+               variation_name: variation.name
+             })
 
-    refute collectible_id in Registry.available_collectible_ids()
+    assert {:error, :sold_out} =
+             Registry.claim_instance(character.id, variation.id, "user-b", %{
+               display_name: "B",
+               character_name: character.name,
+               variation_name: variation.name
+             })
+
+    assert first != nil
+    assert Stock.remaining(character.id, variation.id) == 0
   end
 
-  test "different variations of the same base can still be claimed" do
+  test "characters stay pullable while any variation still has stock" do
     assert {:ok, index} = Catalog.load_index()
     character = hd(index.characters)
     [first | rest] = character.variations
-    first_id = Catalog.collectible_id(character.id, first.id)
 
-    :ok =
-      Registry.claim(first_id, "user-a", %{
-        display_name: "A",
-        character_name: character.name,
-        variation_name: first.name
-      })
+    assert {:ok, _} =
+             Registry.claim_instance(character.id, first.id, "user-a", %{
+               display_name: "A",
+               character_name: character.name,
+               variation_name: first.name
+             })
 
     still_available =
       Enum.any?(rest, fn variation ->
-        Catalog.collectible_id(character.id, variation.id) in Registry.available_collectible_ids()
+        Stock.remaining(character.id, variation.id) > 0
       end)
 
     assert still_available
+    assert Stock.character_remaining(character.id) > 0
   end
 
+  test "stats report sealed-case inventory instead of vanished characters" do
+    assert {:ok, index} = Catalog.load_index()
+    character = hd(index.characters)
+    variation = hd(character.variations)
+
+    before = Gacha.stats()
+    assert before.remaining_collectibles > 0
+
+    assert {:ok, _} =
+             Registry.claim_instance(character.id, variation.id, "stats-user", %{
+               display_name: "Stats",
+               character_name: character.name,
+               variation_name: variation.name
+             })
+
+    after_stats = Gacha.stats()
+    assert after_stats.remaining_collectibles == before.remaining_collectibles - 1
+
+    card =
+      Enum.find(after_stats.characters, &(&1.id == character.id))
+
+    assert card.remaining == card.capacity - 1
+    refute card.exhausted
+  end
 end

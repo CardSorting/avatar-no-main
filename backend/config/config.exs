@@ -76,6 +76,13 @@ config :avatar_backend, AvatarBackend.Batches,
 config :avatar_backend, AvatarBackend.Ledger,
   store: AvatarBackend.Ledger.Store.File
 
+config :avatar_backend, AvatarBackend.Marketplace,
+  store: AvatarBackend.Marketplace.Store.InMemory
+
+config :avatar_backend,
+  marketplace_bid_increment: 1,
+  marketplace_auction_duration_seconds: 7 * 24 * 3600
+
 env_config = "#{config_env()}.exs"
 
 if File.exists?(Path.join(__DIR__, env_config)) do

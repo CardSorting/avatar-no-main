@@ -1,11 +1,14 @@
 defmodule AvatarBackend.Gacha.Registry do
   @moduledoc """
-  Global collectible ownership ledger. Each `(character, variation)` pair can be
-  claimed by at most one user.
+  Owned avatar instance ledger.
+
+  Each pull mints a unique instance from a character's sealed booster-case stock.
+  Multiple users can own the same character look; characters stay in the pool until
+  their case print run is exhausted.
   """
   use GenServer
 
-  alias AvatarBackend.Gacha.Catalog
+  alias AvatarBackend.Gacha.{Catalog, Stock}
 
   @type entry :: %{
           collectible_id: String.t(),
@@ -26,15 +29,26 @@ defmodule AvatarBackend.Gacha.Registry do
     GenServer.start_link(__MODULE__, opts, name: __MODULE__)
   end
 
-  @doc "Collectible ids that are not pending or collected."
-  def available_collectible_ids do
-    GenServer.call(__MODULE__, :available_collectible_ids)
+  @doc "Consumes case stock and mints a unique owned instance for `uid`."
+  def claim_instance(character_id, variation_id, uid, metadata)
+      when is_binary(character_id) and is_binary(variation_id) and is_binary(uid) do
+    GenServer.call(__MODULE__, {:claim_instance, character_id, variation_id, uid, metadata})
   end
 
-  @doc "Atomically reserves a collectible for `uid` before batch creation."
+  @doc "Backward-compatible claim helper used in tests and seeds."
   def claim(collectible_id, uid, metadata)
       when is_binary(collectible_id) and is_binary(uid) do
-    GenServer.call(__MODULE__, {:claim, collectible_id, uid, metadata})
+    case Catalog.parse_collectible_id(collectible_id) do
+      {:ok, character_id, variation_id} ->
+        case claim_instance(character_id, variation_id, uid, metadata) do
+          {:ok, _instance_id} -> :ok
+          {:error, :sold_out} -> {:error, :already_claimed}
+          error -> error
+        end
+
+      :error ->
+        GenServer.call(__MODULE__, {:claim_legacy_instance, collectible_id, uid, metadata})
+    end
   end
 
   @doc "Associates a created batch id with an existing pending claim."
@@ -63,9 +77,15 @@ defmodule AvatarBackend.Gacha.Registry do
     GenServer.call(__MODULE__, {:list_collected, owner_uid})
   end
 
-  @doc "Returns collectible ids that are unavailable."
-  def claimed_collectible_ids do
-    GenServer.call(__MODULE__, :claimed_collectible_ids)
+  @doc "Returns a collectible entry by id."
+  def get_collectible(collectible_id) when is_binary(collectible_id) do
+    GenServer.call(__MODULE__, {:get_collectible, collectible_id})
+  end
+
+  @doc "Transfers collected ownership from one user to another."
+  def transfer_ownership(collectible_id, from_uid, to_uid)
+      when is_binary(collectible_id) and is_binary(from_uid) and is_binary(to_uid) do
+    GenServer.call(__MODULE__, {:transfer_ownership, collectible_id, from_uid, to_uid})
   end
 
   @doc false
@@ -77,39 +97,54 @@ defmodule AvatarBackend.Gacha.Registry do
     {:ok, load_persisted(state)}
   end
 
-  @impl true
-  def handle_call(:available_collectible_ids, _from, state) do
-    with {:ok, collectibles} <- Catalog.list_collectibles() do
-      claimed = Map.keys(state.by_collectible) |> MapSet.new()
+  def handle_call({:claim_instance, character_id, variation_id, uid, metadata}, _from, state) do
+    with :ok <- Stock.consume(character_id, variation_id) do
+      instance_id = generate_instance_id()
+      now = DateTime.utc_now()
 
-      available =
-        collectibles
-        |> Enum.map(& &1.collectible_id)
-        |> Enum.reject(&MapSet.member?(claimed, &1))
+      entry = %{
+        collectible_id: instance_id,
+        character_id: character_id,
+        variation_id: variation_id,
+        template_id: Catalog.template_id(character_id, variation_id),
+        owner_uid: uid,
+        batch_id: Map.get(metadata, :batch_id),
+        status: :pending,
+        display_name: Map.get(metadata, :display_name),
+        character_name: Map.get(metadata, :character_name),
+        variation_name: Map.get(metadata, :variation_name),
+        image_url: nil,
+        claimed_at: now,
+        collected_at: nil
+      }
 
-      {:reply, available, state}
+      state =
+        state
+        |> put_collectible_entry(instance_id, entry)
+        |> maybe_put_batch_index(entry)
+
+      {:reply, {:ok, instance_id}, persist(state)}
     else
-      _ -> {:reply, [], state}
+      {:error, :slot_exhausted} -> {:reply, {:error, :sold_out}, state}
+      error -> {:reply, error, state}
     end
   end
 
-  def handle_call(:claimed_collectible_ids, _from, state) do
-    {:reply, Map.keys(state.by_collectible) |> MapSet.new(), state}
-  end
-
-  def handle_call({:claim, collectible_id, uid, metadata}, _from, state) do
+  def handle_call({:claim_legacy_instance, collectible_id, uid, metadata}, _from, state) do
     cond do
       Map.has_key?(state.by_collectible, collectible_id) ->
         {:reply, {:error, :already_claimed}, state}
 
       true ->
-        with {:ok, character_id, variation_id} <- Catalog.parse_collectible_id(collectible_id) do
+        with {:ok, character_id, variation_id} <- Catalog.parse_collectible_id(collectible_id),
+             :ok <- Stock.consume(character_id, variation_id) do
           now = DateTime.utc_now()
 
           entry = %{
             collectible_id: collectible_id,
             character_id: character_id,
             variation_id: variation_id,
+            template_id: Catalog.template_id(character_id, variation_id),
             owner_uid: uid,
             batch_id: Map.get(metadata, :batch_id),
             status: :pending,
@@ -128,6 +163,7 @@ defmodule AvatarBackend.Gacha.Registry do
 
           {:reply, :ok, persist(state)}
         else
+          {:error, :slot_exhausted} -> {:reply, {:error, :sold_out}, state}
           :error -> {:reply, {:error, :invalid_collectible}, state}
         end
     end
@@ -168,7 +204,9 @@ defmodule AvatarBackend.Gacha.Registry do
 
   def handle_call({:release_collectible, collectible_id}, _from, state) do
     case Map.fetch(state.by_collectible, collectible_id) do
-      {:ok, %{batch_id: batch_id}} ->
+      {:ok, %{batch_id: batch_id} = entry} ->
+        :ok = Stock.restore(entry.character_id, entry.variation_id)
+
         state =
           state
           |> Map.update!(:by_collectible, &Map.delete(&1, collectible_id))
@@ -185,6 +223,9 @@ defmodule AvatarBackend.Gacha.Registry do
   def handle_call({:release, batch_id}, _from, state) do
     case Map.fetch(state.by_batch, batch_id) do
       {:ok, collectible_id} ->
+        entry = Map.fetch!(state.by_collectible, collectible_id)
+        :ok = Stock.restore(entry.character_id, entry.variation_id)
+
         state =
           state
           |> Map.update!(:by_collectible, &Map.delete(&1, collectible_id))
@@ -195,6 +236,27 @@ defmodule AvatarBackend.Gacha.Registry do
 
       :error ->
         {:reply, :ignored, state}
+    end
+  end
+
+  def handle_call({:get_collectible, collectible_id}, _from, state) do
+    {:reply, Map.get(state.by_collectible, collectible_id), state}
+  end
+
+  def handle_call({:transfer_ownership, collectible_id, from_uid, to_uid}, _from, state) do
+    case Map.fetch(state.by_collectible, collectible_id) do
+      {:ok, %{owner_uid: ^from_uid, status: :collected} = entry} ->
+        entry = %{entry | owner_uid: to_uid}
+        {:reply, :ok, state |> put_collectible_entry(collectible_id, entry) |> persist()}
+
+      {:ok, %{owner_uid: ^from_uid}} ->
+        {:reply, {:error, :collectible_not_collected}, state}
+
+      {:ok, %{owner_uid: _}} ->
+        {:reply, {:error, :not_owner}, state}
+
+      :error ->
+        {:reply, {:error, :not_found}, state}
     end
   end
 
@@ -214,6 +276,10 @@ defmodule AvatarBackend.Gacha.Registry do
   def handle_call(:reset, _from, _state) do
     File.rm(persistence_path())
     {:reply, :ok, %{by_collectible: %{}, by_batch: %{}}}
+  end
+
+  defp generate_instance_id do
+    "inst_" <> Base.encode16(:crypto.strong_rand_bytes(8), case: :lower)
   end
 
   defp put_collectible_entry(state, collectible_id, entry) do
@@ -292,6 +358,7 @@ defmodule AvatarBackend.Gacha.Registry do
   defp serialize_entry(entry) do
     %{
       "collectibleId" => entry.collectible_id,
+      "templateId" => Map.get(entry, :template_id),
       "characterId" => entry.character_id,
       "variationId" => entry.variation_id,
       "ownerUid" => entry.owner_uid,
@@ -309,12 +376,15 @@ defmodule AvatarBackend.Gacha.Registry do
   defp deserialize_entry(entry) do
     collectible_id =
       entry["collectibleId"] ||
-        Catalog.collectible_id(entry["characterId"], entry["variationId"])
+        Catalog.template_id(entry["characterId"], entry["variationId"])
 
     %{
       collectible_id: collectible_id,
       character_id: entry["characterId"],
       variation_id: entry["variationId"],
+      template_id:
+        entry["templateId"] ||
+          Catalog.template_id(entry["characterId"], entry["variationId"]),
       owner_uid: entry["ownerUid"],
       batch_id: entry["batchId"],
       status: entry_status(entry["status"]),

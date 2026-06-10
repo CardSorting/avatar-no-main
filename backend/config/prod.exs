@@ -19,3 +19,6 @@ config :avatar_backend, AvatarBackend.Ledger,
 
 config :avatar_backend,
   require_spend_request_id: true
+
+config :avatar_backend, AvatarBackend.Marketplace,
+  store: AvatarBackend.Marketplace.Store.Firestore

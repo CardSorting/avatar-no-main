@@ -1,5 +1,10 @@
 {
   "model": "google/gemini-2.5-flash-image",
+  "boosterCase": {
+    "boxesPerCase": 6,
+    "packsPerBox": 36,
+    "cardsPerPack": 10
+  },
   "categories": [
     {
       "id": "netrunners",
@@ -19,6 +24,9 @@
       "id": "neon_arcade_runner",
       "name": "Neon Arcade Runner",
       "recipe": {
+        "printRun": {
+          "copiesPerCase": 270
+        },
         "background": {
           "description": "dark navy gradient with faint pixel glow noise"
         },

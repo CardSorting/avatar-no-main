@@ -36,4 +36,18 @@ config :avatar_backend, AvatarBackend.Batches,
 config :avatar_backend, AvatarBackend.Ledger,
   store: AvatarBackend.Ledger.Store.File
 
+config :avatar_backend, AvatarBackend.Marketplace,
+  store: AvatarBackend.Marketplace.Store.InMemory
+
+config :avatar_backend, :marketplace_auto_settle, false
+
+config :avatar_backend, :gacha_booster_case, %{
+  boxes_per_case: 1,
+  packs_per_box: 1,
+  cards_per_pack: 8
+}
+
+config :avatar_backend,
+  marketplace_auction_duration_seconds: 3600
+
 config :logger, level: :warning

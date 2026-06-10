@@ -13,9 +13,11 @@ defmodule AvatarBackend.Application do
         AvatarBackend.Idempotency,
         AvatarBackend.RateLimiter,
         AvatarBackend.Gacha.Pulls,
+        AvatarBackend.Gacha.Stock,
         AvatarBackend.Gacha.Registry,
         AvatarBackend.Gacha.Collector
       ] ++
+        marketplace_children() ++
         batch_store_children() ++
         [
           {Registry, keys: :unique, name: AvatarBackend.Batches.Registry},
@@ -34,6 +36,26 @@ defmodule AvatarBackend.Application do
   def config_change(changed, _new, removed) do
     AvatarBackendWeb.Endpoint.config_change(changed, removed)
     :ok
+  end
+
+  defp marketplace_children do
+    store = AvatarBackend.Marketplace.Store.impl()
+
+    store_children =
+      if Code.ensure_loaded?(store) and function_exported?(store, :child_spec, 1) do
+        [store]
+      else
+        []
+      end
+
+    settler =
+      if Application.get_env(:avatar_backend, :marketplace_auto_settle, true) do
+        [AvatarBackend.Marketplace.Settler]
+      else
+        []
+      end
+
+    store_children ++ settler
   end
 
   defp batch_store_children do

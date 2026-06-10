@@ -1,7 +1,10 @@
 <header class="site-header">
   <div class="container header-inner">
     <a href={~p"/"} class="brand">Galx</a>
-    <a href={~p"/forge"} class="badge">Forge</a>
+    <nav class="header-nav" aria-label="Main">
+      <a href={~p"/forge"} class="header-nav-link">Forge</a>
+      <a href={~p"/marketplace"} class="header-nav-link">Marketplace</a>
+    </nav>
     <div :if={@user_id} class="header-user">
       <span class="badge">{@user_email || truncate_uid(@user_id)}</span>
       <button type="button" id="sign-out-button" class="btn-link" phx-hook="SignOut">

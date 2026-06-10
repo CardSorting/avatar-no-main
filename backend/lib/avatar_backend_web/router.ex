@@ -23,6 +23,12 @@ defmodule AvatarBackendWeb.Router do
 
     live_session :public, on_mount: [{AvatarBackendWeb.LiveUser, :default}] do
       live "/", LandingLive, :index
+      live "/marketplace", MarketplaceLive, :index
+      live "/marketplace/ending-soon", MarketplaceLive, :ending_soon
+      live "/marketplace/characters/:character_id", MarketplaceLive, :character
+      live "/marketplace/characters/:character_id/listings/:auction_id", MarketplaceLive, :listing
+      live "/marketplace/my", MarketplaceLive, :my
+      live "/marketplace/sell", MarketplaceLive, :sell
     end
 
     live_session :guest_only, on_mount: [{AvatarBackendWeb.LiveUser, :redirect_if_authenticated}] do
@@ -51,6 +57,17 @@ defmodule AvatarBackendWeb.Router do
   end
 
   scope "/api", AvatarBackendWeb do
+    get "/marketplace", MarketplaceController, :overview
+    get "/marketplace/browse", MarketplaceController, :browse
+    get "/marketplace/discover", MarketplaceController, :discover
+    get "/marketplace/recent-sales", MarketplaceController, :recent_sales
+    get "/marketplace/characters", MarketplaceController, :index_characters
+    get "/marketplace/characters/:character_id", MarketplaceController, :show_character
+    get "/marketplace/characters/:character_id/auctions", MarketplaceController, :index_auctions
+    get "/marketplace/characters/:character_id/auctions/:auction_id", MarketplaceController, :show_listing
+  end
+
+  scope "/api", AvatarBackendWeb do
     pipe_through [:firebase_auth]
 
     get "/batches/schema", BatchController, :schema
@@ -58,6 +75,14 @@ defmodule AvatarBackendWeb.Router do
     get "/batches/limits", BatchController, :limits
     get "/batches/:id", BatchController, :show
     delete "/batches/:id", BatchController, :cancel
+
+    get "/marketplace/my-auctions", MarketplaceController, :my_auctions
+    get "/marketplace/my-bids", MarketplaceController, :my_bids
+    get "/marketplace/sellable", MarketplaceController, :sellable
+    post "/marketplace/auctions", MarketplaceController, :create_auction
+    post "/marketplace/characters/:character_id/auctions/:auction_id/bids", MarketplaceController, :place_bid
+    delete "/marketplace/characters/:character_id/auctions/:auction_id", MarketplaceController, :cancel_auction
+    post "/marketplace/characters/:character_id/auctions/:auction_id/settle", MarketplaceController, :settle_auction
   end
 
   scope "/api/internal", AvatarBackendWeb do

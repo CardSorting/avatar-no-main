@@ -420,5 +420,17 @@ service cloud.firestore {
     match /ledger_meta/{docId} {
       allow read, write: if false;
     }
+
+    // --- Avatar marketplace (centralized per base character) ---
+
+    match /marketplace_characters/{characterId} {
+      allow read: if true;
+      allow write: if false;
+
+      match /auctions/{auctionId} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
   }
 }

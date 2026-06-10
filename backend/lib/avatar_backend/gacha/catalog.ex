@@ -9,7 +9,8 @@ defmodule AvatarBackend.Gacha.Catalog do
   default from `index.json` but can be narrowed or extended per character via
   `variationIds` or inline `variations`.
 
-  Collectibles are unique `(character_id, variation_id)` pairs.
+  Each character ships as a sealed booster case (default: 6 boxes × 36 packs ×
+  10 cards = 2,160 pulls). Variations are print runs inside that case.
   """
 
   @index_name "index.json"
@@ -18,7 +19,8 @@ defmodule AvatarBackend.Gacha.Catalog do
   @type variation :: %{
           id: String.t(),
           name: String.t(),
-          recipe: map()
+          recipe: map(),
+          copies_per_case: pos_integer()
         }
 
   @type character_meta :: %{
@@ -27,6 +29,7 @@ defmodule AvatarBackend.Gacha.Catalog do
           category: String.t(),
           manifest_path: String.t(),
           image_path: String.t(),
+          booster_case: AvatarBackend.Gacha.BoosterCase.t(),
           variations: [variation()]
         }
 
@@ -36,18 +39,25 @@ defmodule AvatarBackend.Gacha.Catalog do
           model: String.t(),
           categories: [map()],
           variations: [variation()],
+          booster_case: AvatarBackend.Gacha.BoosterCase.t(),
           characters: [character_meta()]
         }
 
   def min_variations_per_character, do: @min_variations_per_character
 
-  @doc "Builds the global collectible id for a character + variation pair."
-  def collectible_id(character_id, variation_id)
+  alias AvatarBackend.Gacha.{BoosterCase, Stock}
+
+  @doc "Template key for a character + variation print run inside a case."
+  def template_id(character_id, variation_id)
       when is_binary(character_id) and is_binary(variation_id) do
     character_id <> "::" <> variation_id
   end
 
-  @doc "Splits a collectible id back into `{character_id, variation_id}`."
+  @doc "Backward-compatible alias for template ids."
+  def collectible_id(character_id, variation_id),
+    do: template_id(character_id, variation_id)
+
+  @doc "Splits a template id back into `{character_id, variation_id}`."
   def parse_collectible_id(collectible_id) when is_binary(collectible_id) do
     case String.split(collectible_id, "::", parts: 2) do
       [character_id, variation_id] -> {:ok, character_id, variation_id}
@@ -59,7 +69,7 @@ defmodule AvatarBackend.Gacha.Catalog do
   def load_index do
     with {:ok, json} <- read_json(Path.join(gacha_dir(), @index_name)),
          {:ok, index} <- normalize_index(json),
-         {:ok, characters} <- discover_characters(index.variations) do
+         {:ok, characters} <- discover_characters(index.variations, index.booster_case) do
       {:ok, %{index | characters: characters}}
     else
       {:error, reason} when is_atom(reason) -> {:error, reason}
@@ -72,7 +82,8 @@ defmodule AvatarBackend.Gacha.Catalog do
   def load_character(%{manifest_path: manifest_path} = meta) do
     with {:ok, json} <- read_json(manifest_path),
          {:ok, index} <- load_index(),
-         {:ok, character} <- normalize_character_entry(json, manifest_path, index.variations),
+         {:ok, character} <-
+           normalize_character_entry(json, manifest_path, index.variations, index.booster_case),
          {:ok, reference_image} <- load_reference_image(character.image_path) do
       {:ok, Map.merge(meta, %{reference_image: reference_image})}
     end
@@ -106,42 +117,47 @@ defmodule AvatarBackend.Gacha.Catalog do
     end
   end
 
-  @doc "Returns pool stats for the LiveView."
-  def stats(claimed_ids \\ MapSet.new()) when is_struct(claimed_ids, MapSet) do
+  @doc "Returns sealed-case pool stats for the LiveView."
+  def stats do
     case load_index() do
       {:ok, index} ->
-        all_collectibles =
-          for character <- index.characters,
-              variation <- character.variations do
-            collectible_id(character.id, variation.id)
-          end
+        case_info = BoosterCase.describe(index.booster_case)
 
-        remaining =
-          all_collectibles
-          |> Enum.reject(&MapSet.member?(claimed_ids, &1))
-          |> length()
+        characters =
+          Enum.map(index.characters, fn character ->
+            capacity = Stock.character_capacity(character.id)
+            remaining = Stock.character_remaining(character.id)
+
+            %{
+              id: character.id,
+              name: character.name,
+              category: character.category,
+              capacity: capacity,
+              remaining: remaining,
+              opened: capacity - remaining,
+              packs_remaining: div(remaining, case_info.cards_per_pack),
+              packs_total: case_info.total_packs,
+              exhausted: remaining == 0
+            }
+          end)
+
+        total_capacity = Enum.map(characters, & &1.capacity) |> Enum.sum()
+        total_remaining = Enum.map(characters, & &1.remaining) |> Enum.sum()
 
         categories =
           index.categories
           |> Enum.map(fn category ->
             category_id = category["id"] || category[:id]
 
-            category_collectibles =
-              index.characters
-              |> Enum.filter(&(&1.category == category_id))
-              |> Enum.flat_map(fn character ->
-                Enum.map(character.variations, &collectible_id(character.id, &1.id))
-              end)
+            category_characters =
+              Enum.filter(characters, &(&1.category == category_id))
 
             %{
               id: category_id,
               name: category["name"] || category[:name],
-              total: length(category_collectibles),
-              remaining:
-                category_collectibles
-                |> Enum.reject(&MapSet.member?(claimed_ids, &1))
-                |> length(),
-              characters: length(Enum.filter(index.characters, &(&1.category == category_id))),
+              total: Enum.map(category_characters, & &1.capacity) |> Enum.sum(),
+              remaining: Enum.map(category_characters, & &1.remaining) |> Enum.sum(),
+              characters: length(category_characters),
               variations_per_character:
                 index.characters
                 |> Enum.find(&(&1.category == category_id))
@@ -155,9 +171,11 @@ defmodule AvatarBackend.Gacha.Catalog do
         %{
           total_characters: length(index.characters),
           variations_per_character: variations_per_character(index.characters),
-          total_collectibles: length(all_collectibles),
-          remaining_collectibles: remaining,
-          collected_collectibles: length(all_collectibles) - remaining,
+          booster_case: case_info,
+          total_collectibles: total_capacity,
+          remaining_collectibles: total_remaining,
+          collected_collectibles: total_capacity - total_remaining,
+          characters: characters,
           categories: categories
         }
 
@@ -165,9 +183,11 @@ defmodule AvatarBackend.Gacha.Catalog do
         %{
           total_characters: 0,
           variations_per_character: 0,
+          booster_case: BoosterCase.describe(BoosterCase.standard()),
           total_collectibles: 0,
           remaining_collectibles: 0,
           collected_collectibles: 0,
+          characters: [],
           categories: []
         }
     end
@@ -189,13 +209,22 @@ defmodule AvatarBackend.Gacha.Catalog do
     categories = Map.get(json, "categories") || []
     raw_variations = Map.get(json, "variations") || Map.get(json, "recipes") || []
 
-    with {:ok, variations} <- normalize_variations(raw_variations),
+    booster_case = BoosterCase.resolve(json)
+
+    with {:ok, variations} <- normalize_variations(raw_variations, booster_case),
          :ok <- ensure_min_variations(variations, :index) do
-      {:ok, %{model: model, categories: categories, variations: variations, characters: []}}
+      {:ok,
+       %{
+         model: model,
+         categories: categories,
+         variations: variations,
+         booster_case: booster_case,
+         characters: []
+       }}
     end
   end
 
-  defp discover_characters(index_variations) do
+  defp discover_characters(index_variations, default_booster_case \\ BoosterCase.standard()) do
     pattern = Path.join(gacha_dir(), @character_glob)
 
     characters =
@@ -205,7 +234,7 @@ defmodule AvatarBackend.Gacha.Catalog do
       |> Enum.reduce_while([], fn manifest_path, acc ->
         case read_json(manifest_path) do
           {:ok, json} ->
-            case normalize_character_entry(json, manifest_path, index_variations) do
+            case normalize_character_entry(json, manifest_path, index_variations, default_booster_case) do
               {:ok, character} -> {:cont, [character | acc]}
               {:error, reason} -> {:halt, {:error, reason}}
             end
@@ -222,16 +251,21 @@ defmodule AvatarBackend.Gacha.Catalog do
     end
   end
 
-  defp normalize_character_entry(json, manifest_path, index_variations) do
+  defp normalize_character_entry(json, manifest_path, index_variations, default_booster_case) do
     id = Map.get(json, "id")
     name = Map.get(json, "name")
     category = Map.get(json, "category")
     image = Map.get(json, "image")
 
+    resolved_case = BoosterCase.resolve(json)
+
+    booster_case =
+      if resolved_case == BoosterCase.standard(), do: default_booster_case, else: resolved_case
+
     with true <- is_binary(id) and is_binary(name) and is_binary(category) and is_binary(image),
          manifest_dir = Path.dirname(manifest_path),
          image_path = Path.expand(image, manifest_dir),
-         {:ok, variations} <- resolve_character_variations(json, index_variations),
+         {:ok, variations} <- resolve_character_variations(json, index_variations, booster_case),
          :ok <- ensure_min_variations(variations, id) do
       {:ok,
        %{
@@ -240,6 +274,7 @@ defmodule AvatarBackend.Gacha.Catalog do
          category: String.trim(category),
          manifest_path: manifest_path,
          image_path: image_path,
+         booster_case: booster_case,
          variations: variations
        }}
     else
@@ -248,10 +283,10 @@ defmodule AvatarBackend.Gacha.Catalog do
     end
   end
 
-  defp resolve_character_variations(json, index_variations) do
+  defp resolve_character_variations(json, index_variations, booster_case) do
     cond do
       is_list(Map.get(json, "variations")) ->
-        normalize_variations(Map.get(json, "variations"))
+        normalize_variations(Map.get(json, "variations"), booster_case)
 
       is_list(Map.get(json, "variationIds")) ->
         lookup_variations(Map.get(json, "variationIds"), index_variations)
@@ -277,10 +312,11 @@ defmodule AvatarBackend.Gacha.Catalog do
     end
   end
 
-  defp normalize_variations(variations) when is_list(variations) do
+  defp normalize_variations(variations, booster_case \\ BoosterCase.standard())
+       when is_list(variations) do
     variations
     |> Enum.reduce_while({:ok, []}, fn entry, {:ok, acc} ->
-      case normalize_variation(entry) do
+      case normalize_variation(entry, length(variations), booster_case) do
         {:ok, variation} -> {:cont, {:ok, [variation | acc]}}
         {:error, reason} -> {:halt, {:error, reason}}
       end
@@ -301,14 +337,21 @@ defmodule AvatarBackend.Gacha.Catalog do
     end
   end
 
-  defp normalize_variations(_), do: {:error, :invalid_catalog}
+  defp normalize_variations(_, _), do: {:error, :invalid_catalog}
 
-  defp normalize_variation(%{"id" => id, "name" => name} = entry)
+  defp normalize_variation(%{"id" => id, "name" => name} = entry, variation_count, booster_case)
        when is_binary(id) and is_binary(name) do
     recipe = Map.get(entry, "recipe") || %{}
 
     if is_map(recipe) do
-      {:ok, %{id: String.trim(id), name: String.trim(name), recipe: recipe}}
+      variation = %{
+        id: String.trim(id),
+        name: String.trim(name),
+        recipe: recipe
+      }
+
+      copies = BoosterCase.copies_per_variation(variation, variation_count, booster_case)
+      {:ok, Map.put(variation, :copies_per_case, copies)}
     else
       {:error, :invalid_catalog}
     end
