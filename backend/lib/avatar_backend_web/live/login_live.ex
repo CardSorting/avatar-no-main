@@ -57,6 +57,12 @@ defmodule AvatarBackendWeb.LoginLive do
             Continue with Google
           </.button>
         </div>
+
+        <p class="auth-legal-links">
+          <a href={~p"/legal/terms"}>Terms</a>
+          ·
+          <a href={~p"/legal/privacy"}>Privacy</a>
+        </p>
       </section>
     </div>
     """

@@ -9,22 +9,22 @@ Planned features and priorities for Galx. The canonical, detailed roadmap is mai
 | Milestone | Theme | Status |
 |-----------|-------|--------|
 | **M0** | Marketplace UX foundation (browse, closing soon, my activity, sell, polling) | **Done** |
-| **M1** | Marketplace realtime & quality (PubSub, countdown, LiveView tests) | In progress — countdown shipped |
-| **M2** | Content completeness (6 missing character portraits) | **Next** |
+| **M1** | Marketplace realtime & quality (PubSub, countdown, LiveView tests) | **Done** |
+| **M2** | Content completeness (9 portraits; rotation exhaustion copy) | **Done** |
 | **M3** | Integrator & ops (marketplace OpenAPI, CI, Firestore staging) | In progress — CI + OpenAPI done |
-| **M4** | Engagement (saved listings, watchlist alerts, price history) | Planned |
+| **M4** | Engagement (saved listings, watchlist alerts, price history) | In progress — saved listings shipped |
 
 ## At a glance
 
 | Priority | Focus |
 |----------|--------|
-| **Next** | Expand LiveView tests, 6 missing character portraits, saved listings |
-| **Planned** | Saved listings, price history, email/push watchlist, legal pages (`/legal/*`) |
+| **Next** | Price history charts, saved-listing email/push alerts, Firestore staging soak |
+| **Planned** | Price history, email/push watchlist, Firestore staging soak |
 | **Exploring** | Buy-now listings, credit purchase, collection offers |
 
 ## Portrait backlog (M2)
 
-3 of 9 characters have reference PNGs. Missing: Relay Wisp, Signal Ghost, Ash Morrow, Ember Veil, Null Tide, Holo Anchor.
+All 9 characters have dedicated reference PNGs in `backend/priv/gacha/media/`.
 
 → [Full table in docs/roadmap.md](docs/roadmap.md#portrait-backlog) · [Contributing portraits](docs/gacha-content.md)
 

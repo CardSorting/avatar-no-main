@@ -18,10 +18,10 @@ Rough sequencing for contributors — not hard release dates.
 | Milestone | Theme | Key deliverables | Status |
 |-----------|-------|------------------|--------|
 | **M0** | Marketplace UX foundation | Browse, closing soon, recent sales, my activity, sell, polling, presenter labels | **Done** |
-| **M1** | Marketplace realtime & quality | PubSub bids, LiveView tests, client countdown hook | In progress (PubSub + countdown shipped) |
-| **M2** | Content completeness | All 9 character portraits; rotation exhaustion copy | **Next** |
+| **M1** | Marketplace realtime & quality | PubSub bids, LiveView tests, client countdown hook | **Done** (12 LiveView tests) |
+| **M2** | Content completeness | All 9 character portraits; rotation exhaustion copy | **Done** |
 | **M3** | Integrator & ops | Marketplace OpenAPI, CI on PR, Firestore staging soak | In progress (CI + OpenAPI done) |
-| **M4** | Engagement & growth | Saved listings, email/push watchlist, price history | Planned |
+| **M4** | Engagement & growth | Saved listings, email/push watchlist, price history | In progress (saved listings shipped) |
 
 M1 and M2 can proceed in parallel (different skill sets: Elixir LiveView vs. art/catalog).
 
@@ -33,9 +33,11 @@ What the app does today — documented in detail in the linked guides.
 
 ### Gacha & Forge
 
+- All **9** character reference portraits in `priv/gacha/media/`
 - Sealed booster cases per character (default 2,160 pulls)
 - Featured banner rotation (3 characters per cycle)
 - Watchlist with **in-app** notifications when saved characters return to the banner
+- Rotation exhaustion copy when featured cases empty but off-banner stock remains (`offRotationSlots` in banner payload)
 - PubSub live updates for rotation banner and community pull feed on Landing / Forge / Marketplace home
 - Batch reveal at `/batches/:id`
 
@@ -45,9 +47,12 @@ What the app does today — documented in detail in the linked guides.
 
 - OpenSea-style collection browse, eBay-style closing soon / my activity, game-market sell-from-inventory
 - Public browse: home, closing soon, recent sales, collection hubs, listing detail
-- Signed-in: bid with credits, my activity, sell, seller cancel (zero bids)
+- Signed-in: bid with credits, my activity (selling / winning / **saved**), sell, seller cancel (zero bids)
+- **Saved listings** — bookmark active auctions from listing detail; review on My activity → Saved
 - Polling-based live refresh (90s / 60s / 45s / 30s / 15s by page)
 - Presenter-enriched human labels across UI and JSON
+- Per-character **price history** (sale + floor snapshots) on collection About tab
+- **Bid rate limiting** (15 bids/min per user) on domain + API
 - Domain tests for auctions, bids, settlement, browse
 
 → [Marketplace](marketplace.md)
@@ -55,8 +60,9 @@ What the app does today — documented in detail in the linked guides.
 ### Platform
 
 - Firebase auth (browser session + bearer API)
+- Draft legal pages at `/legal/terms`, `/legal/privacy`, `/legal/marketplace`
 - File-backed gacha registry/watchlist; in-memory dev marketplace/batches; Firestore prod path for batches, ledger, marketplace
-- **199** ExUnit tests; OpenAPI for batches and marketplace
+- **219** ExUnit tests; OpenAPI for batches and marketplace
 
 → [Development](development.md), [Authentication](authentication.md), [Marketplace API](marketplace-api.md)
 
@@ -70,9 +76,10 @@ These items directly extend the current UX strategy and are called out in [Known
 |------|--------|-------|
 | **Real-time bid updates (PubSub)** | Done | `Marketplace.Broadcasts` + `MarketplaceLiveSync`; topics `marketplace:auction:*`, `marketplace:user:*` |
 | **Client-side countdown timers** | Done | `MarketplaceCountdown` hook in `priv/static/assets/marketplace.js` |
-| **Saved listings / watchlist** | Planned | Save auctions; notify when outbid or ending soon |
-| **LiveView test suite** | Started | `test/marketplace_live_test.exs` (5 tests) |
-| **Price history & charts** | Planned | Per-character floor over time; needs persisted sale snapshots beyond current recent-sales feed |
+| **Saved listings / watchlist** | Done | `Marketplace.SavedListings` + Save button on listing detail; My activity → Saved tab |
+| **Saved listing alerts (email/push)** | Planned | Ending-soon / outbid push beyond in-app PubSub flashes |
+| **LiveView test suite** | Done | `test/marketplace_live_test.exs` (12 tests) + `test/marketplace_saved_listings_test.exs` (3) |
+| **Price history & charts** | Done (v1) | `PriceHistory` store + collection About tab table + `GET …/price-history` API |
 | **Buy-now / fixed price** | Exploring | Today is auction-only; evaluate vs. credits escrow model |
 | **Collection offers** | Exploring | Bulk bid or offer on any listing in a hub — not in domain model |
 
@@ -87,10 +94,10 @@ flowchart LR
 ```
 
 1. ~~**PubSub**~~ — shipped; polling remains as fallback on listing/my pages
-2. **LiveView tests** — expand beyond guest mount smoke tests
+2. ~~**LiveView tests**~~ — sell flow, my-activity PubSub, saved listings
 3. ~~**Countdown hook**~~ — shipped (`marketplace.js` + `MarketplaceCountdown` hook)
-4. **Watchlist** — new store fields + my-activity tab
-5. **Price history** — Firestore aggregation or nightly rollups
+4. ~~**Saved listings**~~ — file-backed store + My activity Saved tab
+5. ~~**Price history**~~ — file-backed snapshots on settle; charts/Firestore rollups optional follow-up
 
 ### Technical sketch — PubSub bids (shipped)
 
@@ -123,10 +130,10 @@ Keep polling until PubSub coverage is tested; then reduce intervals or remove re
 
 | Item | Status | Notes |
 |------|--------|-------|
-| **Missing character portraits** | Next | **3 of 9** characters have PNGs in `priv/gacha/media/`. Pulls fail without reference image. See table below. |
+| **Missing character portraits** | Done | All **9 of 9** characters have dedicated PNGs in `priv/gacha/media/` |
 | **Email / push watchlist alerts** | Planned | In-app banner only today; needs notification provider + user prefs |
 | **`gacha:activity` Phoenix Channel** | Planned | Optional mobile/API client for live pull feed without LiveView |
-| **Rotation exhaustion UX** | Planned | Clearer copy when featured set is sold out but other cases remain |
+| **Rotation exhaustion UX** | Done | Off-banner stock counts in banner payload; Forge pull label/error + All cases FAQ link |
 | **Pull analytics** | Exploring | Per-character sell-through, variation distribution dashboards |
 
 ### Portrait backlog
@@ -136,12 +143,12 @@ Keep polling until PubSub coverage is tested; then reduce intervals or remove re
 | Cipher Nine | netrunners | Done |
 | Neon Runner | voidseekers | Done |
 | Crimson Blade | ronin | Done |
-| Relay Wisp | netrunners | **Missing** |
-| Signal Ghost | netrunners | **Missing** |
-| Ash Morrow | ronin | **Missing** |
-| Ember Veil | ronin | **Missing** |
-| Null Tide | voidseekers | **Missing** |
-| Holo Anchor | voidseekers | **Missing** |
+| Relay Wisp | netrunners | Done |
+| Signal Ghost | netrunners | Done |
+| Ash Morrow | ronin | Done |
+| Ember Veil | ronin | Done |
+| Null Tide | voidseekers | Done |
+| Holo Anchor | voidseekers | Done |
 
 Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required.
 
@@ -155,7 +162,7 @@ Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required
 | **Firestore staging guide** | Done | [production.md](production.md#staging-validation-roadmap-m3) |
 | **Webhook on auction settled** | Exploring | For external indexers or Discord bots |
 | **Pagination cursors** | Planned | Discover and recent-sales use limits; add stable cursors for large catalogs |
-| **Rate limiting on bid POST** | Planned | Request limits exist elsewhere; extend to bid endpoints |
+| **Rate limiting on bid POST** | Done | `RateLimiter.allow(uid, :bid)` — 15 bids/min per user; 429 on API |
 
 ---
 
@@ -165,7 +172,7 @@ Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required
 |------|--------|-------|
 | **CI pipeline** | Done | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) — see [CI guide](ci.md) |
 | **Firestore marketplace in staging** | Planned | Dev uses `Store.InMemory`; validate Firestore adapter under load |
-| **Legal / policy pages** | Planned | `/legal/*` terms, privacy — see [legal.md](legal.md) |
+| **Legal / policy pages** | Done | `/legal/terms`, `/legal/privacy`, `/legal/marketplace` — draft copy in [legal.md](legal.md) |
 | **Observability** | Exploring | Structured logs for bid/settle; health check extensions |
 | **Credit purchase flow** | Exploring | Today credits come from forge/game loop; no Stripe checkout in tree |
 
@@ -185,7 +192,7 @@ Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required
 | **Domain model** | Done | [architecture/domain-model.md](architecture/domain-model.md) |
 | **Portrait contribution guide** | Done | [gacha-content.md](gacha-content.md#portrait-contribution-guide) + GitHub issue template |
 | **Security guide** | Done | [security.md](security.md) |
-| **Legal pages outline** | Done | [legal.md](legal.md) — routes not implemented |
+| **Legal pages** | Done | [legal.md](legal.md) — LiveView routes + footer links |
 
 ---
 
@@ -198,10 +205,9 @@ Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required
 
 **Good starter issues:**
 
-- Add one missing character portrait + verify pull in forge
-- Add `Phoenix.LiveViewTest` for marketplace index mount (guest)
-- PubSub broadcast in `Marketplace.place_bid/3` + subscribe in `MarketplaceLive` listing action
-- Client-side countdown hook on listing detail timer bar
+- Saved-listing ending-soon email/push alerts
+- Price history charts (visualize existing snapshots)
+- Rate limiting on marketplace bid POST
 
 **Please coordinate before starting:**
 

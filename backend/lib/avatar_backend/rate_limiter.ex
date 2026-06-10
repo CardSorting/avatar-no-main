@@ -1,8 +1,10 @@
 defmodule AvatarBackend.RateLimiter do
   use GenServer
 
-  @window_ms 60_000
-  @max_requests 30
+  @scopes %{
+    default: %{window_ms: 60_000, max_requests: 30},
+    bid: %{window_ms: 60_000, max_requests: 15}
+  }
 
   def start_link(opts) do
     GenServer.start_link(__MODULE__, opts, name: __MODULE__)
@@ -14,19 +16,35 @@ defmodule AvatarBackend.RateLimiter do
   @doc """
   Returns :ok when the caller is under the per-UID request limit, otherwise {:error, :rate_limited}.
   """
-  def allow(uid) when is_binary(uid) do
-    GenServer.call(__MODULE__, {:allow, uid})
+  def allow(uid, scope \\ :default) when is_binary(uid) and is_atom(scope) do
+    GenServer.call(__MODULE__, {:allow, uid, scope})
+  end
+
+  @doc false
+  def reset do
+    GenServer.call(__MODULE__, :reset)
   end
 
   @impl true
-  def handle_call({:allow, uid}, _from, state) do
-    now = System.monotonic_time(:millisecond)
-    {recent, rest} = Map.get(state, uid, []) |> Enum.split_with(fn ts -> now - ts < @window_ms end)
+  def handle_call({:allow, uid, scope}, _from, state) do
+    %{window_ms: window_ms, max_requests: max_requests} =
+      Map.fetch!(@scopes, scope)
 
-    if length(recent) >= @max_requests do
-      {:reply, {:error, :rate_limited}, Map.put(state, uid, recent)}
+    key = {uid, scope}
+    now = System.monotonic_time(:millisecond)
+
+    {recent, rest} =
+      Map.get(state, key, [])
+      |> Enum.split_with(fn ts -> now - ts < window_ms end)
+
+    if length(recent) >= max_requests do
+      {:reply, {:error, :rate_limited}, Map.put(state, key, recent)}
     else
-      {:reply, :ok, Map.put(state, uid, [now | recent] ++ rest)}
+      {:reply, :ok, Map.put(state, key, [now | recent] ++ rest)}
     end
+  end
+
+  def handle_call(:reset, _from, _state) do
+    {:reply, :ok, %{}}
   end
 end

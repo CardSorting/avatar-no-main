@@ -112,10 +112,12 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
     uid = socket.assigns.user_id
 
     with {:ok, selling} <- Marketplace.list_seller_auctions(uid),
-         {:ok, bidding} <- Marketplace.list_bidder_auctions(uid) do
+         {:ok, bidding} <- Marketplace.list_bidder_auctions(uid),
+         {:ok, saved} <- Marketplace.list_saved_auctions(uid) do
       socket_with_flash
       |> assign(:my_selling, selling)
       |> assign(:my_bidding, bidding)
+      |> assign(:my_saved, saved)
       |> assign(:credits, credits_for(socket))
     else
       _ -> socket_with_flash

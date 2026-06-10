@@ -1119,6 +1119,109 @@ input[type="text"]:focus {
   color: var(--text);
 }
 
+.legal-page {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0 auto;
+  max-width: 48rem;
+  padding: 1rem 0 2rem;
+}
+
+.legal-draft-notice {
+  background: rgba(250, 204, 21, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 10px;
+  color: #fde68a;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0.85rem 1rem;
+}
+
+.legal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.legal-nav-link {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.legal-nav-link:hover,
+.legal-nav-link-active {
+  color: var(--text);
+}
+
+.legal-prose {
+  background: var(--panel, #151820);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.legal-prose h1 {
+  font-size: 1.6rem;
+  margin: 0 0 0.35rem;
+}
+
+.legal-updated {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 1.25rem;
+}
+
+.legal-prose section {
+  margin-top: 1.25rem;
+}
+
+.legal-prose h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+}
+
+.legal-prose p,
+.legal-prose li {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0.35rem 0;
+}
+
+.legal-prose a {
+  color: #93c5fd;
+}
+
+.legal-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.legal-footer-links a {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.legal-footer-links a:hover {
+  color: var(--text);
+}
+
+.auth-legal-links {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 1rem 0 0;
+  text-align: center;
+}
+
+.auth-legal-links a {
+  color: #93c5fd;
+  text-decoration: none;
+}
+
 .auth-page {
   display: flex;
   justify-content: center;
@@ -1475,6 +1578,38 @@ input[type="text"]:focus {
 .marketplace-detail-media img {
   display: block;
   width: 100%;
+}
+
+.marketplace-detail-head {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  justify-content: space-between;
+}
+
+.marketplace-detail-head h1 {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+
+.marketplace-save-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+}
+
+.marketplace-save-btn:hover,
+.marketplace-save-btn-active {
+  background: rgba(96, 165, 250, 0.12);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #93c5fd;
 }
 
 .marketplace-facts {
@@ -2789,6 +2924,43 @@ input[type="text"]:focus {
 
 .marketplace-collection-about h2 {
   margin-top: 0;
+}
+
+.marketplace-price-history {
+  border-top: 1px solid var(--border);
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+}
+
+.marketplace-price-history h3 {
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.marketplace-price-history-lead,
+.marketplace-price-history-empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 0.75rem;
+}
+
+.marketplace-price-history-table {
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  width: 100%;
+}
+
+.marketplace-price-history-table th,
+.marketplace-price-history-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.45rem 0.35rem;
+  text-align: left;
+}
+
+.marketplace-price-history-table th {
+  color: var(--muted);
+  font-weight: 600;
 }
 
 .marketplace-help-details {

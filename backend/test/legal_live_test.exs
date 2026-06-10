@@ -1,0 +1,36 @@
+defmodule AvatarBackendWeb.LegalLiveTest do
+  use AvatarBackendWeb.ConnCase, async: true
+
+  import Phoenix.LiveViewTest
+
+  test "terms page loads with draft notice", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/legal/terms")
+
+    assert html =~ "Terms of service"
+    assert html =~ "Draft policy"
+    assert html =~ "Virtual credits"
+  end
+
+  test "privacy page loads", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/legal/privacy")
+
+    assert html =~ "Privacy policy"
+    assert html =~ "Firebase"
+    assert html =~ "OpenRouter"
+  end
+
+  test "marketplace rules page loads", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/legal/marketplace")
+
+    assert html =~ "Marketplace rules"
+    assert html =~ "English auctions"
+    assert html =~ "before the first bid"
+  end
+
+  test "legal nav links to all policy pages", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/legal/terms")
+
+    assert html =~ "/legal/privacy"
+    assert html =~ "/legal/marketplace"
+  end
+end

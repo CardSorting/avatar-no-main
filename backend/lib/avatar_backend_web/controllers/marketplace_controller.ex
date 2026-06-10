@@ -47,6 +47,13 @@ defmodule AvatarBackendWeb.MarketplaceController do
     end
   end
 
+  def price_history(conn, %{"character_id" => character_id} = params) do
+    limit = parse_limit(params["limit"], 30)
+
+    {:ok, history} = Marketplace.character_price_history(character_id, limit)
+    json(conn, %{"characterId" => character_id, "history" => history})
+  end
+
   def index_auctions(conn, %{"character_id" => character_id} = params) do
     opts =
       []
@@ -190,6 +197,7 @@ defmodule AvatarBackendWeb.MarketplaceController do
       :cannot_bid_on_own_auction -> error(conn, 409, "Cannot bid on your own auction")
       :bid_too_low -> error(conn, 400, "Bid is below the minimum")
       :insufficient_credits -> error(conn, 402, "Insufficient credits")
+      :rate_limited -> error(conn, 429, "Too many bids. Please wait and try again.")
       :invalid_start_price -> error(conn, 400, "Invalid start price")
       :missing_collectible_id -> error(conn, 400, "collectibleId is required")
       _ -> error(conn, 503, "Marketplace operation failed")

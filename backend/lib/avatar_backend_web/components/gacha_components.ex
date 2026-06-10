@@ -458,8 +458,9 @@ defmodule AvatarBackendWeb.GachaComponents do
           <strong>Timer</strong> — When the countdown ends, a new trio of collections becomes featured.
         </li>
         <li>
-          <strong>Sold out</strong> — If a featured case empties before the timer, wait for the next
-          rotation or try another featured collection.
+          <strong>Sold out</strong> — If every featured case empties before the timer, you cannot pull
+          until the next rotation — even when other collections still have sealed stock. Browse
+          <a href={~p"/forge/cases"}>All cases</a> to see what's left off-banner.
         </li>
         <li>
           <strong>Watchlist</strong> — Tap ☆ Watch on any case to get alerted when it returns to the

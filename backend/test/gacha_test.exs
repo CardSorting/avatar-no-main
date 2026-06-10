@@ -45,6 +45,21 @@ defmodule AvatarBackend.GachaTest do
     assert length(character.variations) >= 8
   end
 
+  test "every catalog character has a dedicated portrait file" do
+    assert {:ok, index} = Catalog.load_index()
+
+    for character <- index.characters do
+      assert Catalog.portrait_available?(character),
+             "missing portrait for #{character.id}"
+
+      assert {:ok, path} = Catalog.portrait_path(character.id)
+      assert Path.basename(path) == "#{character.id}.png"
+
+      assert {:ok, loaded} = Catalog.load_character(character)
+      assert String.starts_with?(loaded.reference_image, "data:image/")
+    end
+  end
+
   test "roll only considers variation slots with remaining stock" do
     assert {:ok, index} = Catalog.load_index()
     character = hd(index.characters)

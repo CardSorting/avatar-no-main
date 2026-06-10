@@ -105,14 +105,17 @@ defmodule AvatarBackend.Gacha.Presenter do
       "featuredCollections" => summary.featured_collections,
       "canPull" => summary.can_pull,
       "statusLabel" => summary.status_label,
-      "oddsLabel" => Map.get(summary, :odds_label)
+      "oddsLabel" => Map.get(summary, :odds_label),
+      "offRotationSlots" => Map.get(summary, :off_rotation_slots, 0)
     }
   end
 
   defp pool_summary(banner) do
     %{
       "featuredSlots" => banner.pool_summary.featured_slots,
-      "featuredSlotsLabel" => banner.pool_summary.featured_slots_label
+      "featuredSlotsLabel" => banner.pool_summary.featured_slots_label,
+      "offRotationSlots" => Map.get(banner.pool_summary, :off_rotation_slots, 0),
+      "offRotationSlotsLabel" => Map.get(banner.pool_summary, :off_rotation_slots_label)
     }
   end
 

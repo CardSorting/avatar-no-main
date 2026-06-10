@@ -1,20 +1,27 @@
-# Legal and policy pages (planned)
+# Legal and policy pages
 
-Galx does not yet ship in-app legal pages. Terms of service, privacy policy, and marketplace rules are on the [roadmap](roadmap.md#platform--production--planned).
+Galx ships draft in-app legal pages at `/legal/*`. Copy is for product transparency and **has not been reviewed by legal counsel**.
 
-## Current state
+## Routes
 
-| Page | Route | Status |
-|------|-------|--------|
-| Terms of service | `/legal/terms` | Not implemented |
-| Privacy policy | `/legal/privacy` | Not implemented |
-| Marketplace rules | `/legal/marketplace` | Not implemented |
+| Page | Route | LiveView action |
+|------|-------|-----------------|
+| Terms of service | `/legal/terms` | `:terms` |
+| Privacy policy | `/legal/privacy` | `:privacy` |
+| Marketplace rules | `/legal/marketplace` | `:marketplace` |
 
-There is no footer link to legal content today. Firebase Authentication and third-party services (OpenRouter, optional B2 storage) apply their own terms.
+Implementation: `AvatarBackendWeb.LegalLive` + `AvatarBackendWeb.LegalComponents`.
 
-## Planned scope
+## Where links appear
 
-When implemented, legal pages should cover at minimum:
+| Location | Links |
+|----------|-------|
+| Landing footer | Terms · Privacy · Marketplace rules |
+| Marketplace FAQ footer (`footer_help`) | All three |
+| Marketplace subpage footer | Marketplace rules · Privacy |
+| Sign-in page | Terms · Privacy |
+
+## Policy scope (summary)
 
 ### Terms of service
 
@@ -25,10 +32,10 @@ When implemented, legal pages should cover at minimum:
 ### Privacy policy
 
 - Firebase Authentication (email/identity provider data handled by Google)
-- What is stored: registry ownership, watchlists, ledger, auction history
+- What is stored: registry ownership, watchlists, ledger, auction history, saved listings
 - Image generation prompts sent to OpenRouter
 - Optional B2/CDN URLs for generated images
-- No sale of personal data; contact for deletion requests
+- No sale of personal data; contact maintainers for deletion requests
 
 ### Marketplace rules
 
@@ -38,14 +45,12 @@ When implemented, legal pages should cover at minimum:
 - Prohibited content (no illegal, harassing, or infringing listings)
 - Dispute process (manual / best-effort — no automated arbitration in v1)
 
-## Implementation notes for contributors
+## Updating copy
 
-1. Add LiveView or static pages under `AvatarBackendWeb` at `/legal/*`.
-2. Link from marketplace guest banner footer and sign-in page.
-3. Keep copy in markdown or HEEx partials for easy legal review.
-4. Do **not** claim legal compliance without review — mark drafts clearly.
-
-Coordinate before starting — see [Roadmap — How to claim](roadmap.md#how-to-claim-roadmap-work).
+1. Edit sections in `backend/lib/avatar_backend_web/components/legal_components.ex`.
+2. Keep the draft notice visible until counsel review.
+3. Add or extend tests in `backend/test/legal_live_test.exs`.
+4. Update this file if routes or scope change.
 
 ## Third-party services
 

@@ -12,7 +12,8 @@ The LiveView UI follows familiar patterns from **OpenSea** (collection browse), 
 | **Urgency without noise** | “Closing soon” is a first-class destination with badges and counts |
 | **Approachable for guests** | Browse, recent sales, and listing detail are public; sign-in CTAs are contextual |
 | **Credits are safe** | Trust copy + outbid refunds surfaced on bid forms and wallet bar |
-| **Polling over PubSub** | Live pages refresh listings on timers (no watchlist / live bid stream yet) |
+| **Polling + PubSub** | PubSub for bid/outbid flashes; polling remains as fallback refresh |
+| **Saved listings** | Bookmark auctions on listing detail; My activity → Saved tab |
 | **Human labels everywhere** | `Presenter` enriches API and UI maps with friendly copy |
 
 ## LiveView routes
@@ -24,7 +25,7 @@ The LiveView UI follows familiar patterns from **OpenSea** (collection browse), 
 | `/marketplace/recent-sales` | `:recent_sales` | Public | Completed sales across all collections |
 | `/marketplace/characters/:character_id` | `:character` | Public | Collection hub: for sale, recently sold, about |
 | `/marketplace/characters/:character_id/listings/:auction_id` | `:listing` | Public | Listing detail, bid/sell UI |
-| `/marketplace/my` | `:my` | Auth | Your listings and winning bids |
+| `/marketplace/my` | `:my` | Auth | Your listings, winning bids, and saved bookmarks (`?tab=selling\|winning\|saved`) |
 | `/marketplace/sell` | `:sell` | Auth | List a collected avatar |
 
 Implementation: `AvatarBackendWeb.MarketplaceLive` + `AvatarBackendWeb.MarketplaceComponents`.
@@ -480,10 +481,10 @@ These are intentional gaps in the current release. See [Roadmap](roadmap.md) for
 | Feature | Status | Roadmap |
 |---------|--------|---------|
 | Real-time bid PubSub | Shipped — LiveView subscribes; polling fallback on timers | [LiveView realtime](architecture/liveview-realtime.md) |
-| Watchlist / saved listings | Not implemented | [Marketplace — Next](roadmap.md#marketplace--next) |
-| Price history charts | Not implemented | [Marketplace — Next](roadmap.md#marketplace--next) |
+| Saved listing email/push alerts | Not implemented | [Roadmap — Saved listing alerts](roadmap.md#marketplace--next) |
+| Price history charts (visual) | Table shipped on About tab; charts planned | [Roadmap](roadmap.md#marketplace--next) |
 | Client-side live countdown | Shipped — `MarketplaceCountdown` JS hook on listing detail | [LiveView realtime](architecture/liveview-realtime.md) |
-| LiveView tests | Started (5 smoke tests) | [Contributing — Testing](contributing.md#testing) |
+| LiveView tests | Shipped — 12 tests in `marketplace_live_test.exs` | [Contributing — Testing](contributing.md#testing) |
 
 ## Related
 

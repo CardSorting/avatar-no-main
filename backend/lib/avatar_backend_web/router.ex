@@ -30,6 +30,9 @@ defmodule AvatarBackendWeb.Router do
       live "/marketplace/characters/:character_id/listings/:auction_id", MarketplaceLive, :listing
       live "/marketplace/my", MarketplaceLive, :my
       live "/marketplace/sell", MarketplaceLive, :sell
+      live "/legal/terms", LegalLive, :terms
+      live "/legal/privacy", LegalLive, :privacy
+      live "/legal/marketplace", LegalLive, :marketplace
     end
 
     live_session :guest_only, on_mount: [{AvatarBackendWeb.LiveUser, :redirect_if_authenticated}] do
@@ -76,6 +79,7 @@ defmodule AvatarBackendWeb.Router do
     get "/marketplace/characters/:character_id", MarketplaceController, :show_character
     get "/marketplace/characters/:character_id/auctions", MarketplaceController, :index_auctions
     get "/marketplace/characters/:character_id/auctions/:auction_id", MarketplaceController, :show_listing
+    get "/marketplace/characters/:character_id/price-history", MarketplaceController, :price_history
   end
 
   scope "/api", AvatarBackendWeb do

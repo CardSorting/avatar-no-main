@@ -89,6 +89,18 @@ Single listing detail.
 **Response:** `{ "listing": { … }, … }` (presenter-enriched auction map)  
 **404** — listing or character not found
 
+### `GET /api/marketplace/characters/:character_id/price-history`
+
+Persisted sale snapshots for a character collection — hammer price and hub floor after each settled sale.
+
+| Query | Type | Description |
+|-------|------|-------------|
+| `limit` | integer | 1–50, default 30 |
+
+**Response:** `{ "characterId": "…", "history": [ … ] }`
+
+Each history row includes `salePrice`, `salePriceLabel`, `floorPrice`, `floorPriceLabel`, `soldAt`, `soldAtLabel`, `auctionId`.
+
 ---
 
 ## Authenticated endpoints
@@ -139,7 +151,8 @@ Place a bid.
 { "amount": 150 }
 ```
 
-**200** — updated auction map
+**200** — updated auction map  
+**429** — more than 15 bids per minute from this user (`:rate_limited`)
 
 ### `DELETE /api/marketplace/characters/:character_id/auctions/:auction_id`
 
@@ -194,6 +207,7 @@ Errors return JSON: `{ "error": "<message>" }`.
 | 400 | `:invalid_start_price` | Invalid start price |
 | 400 | `:missing_collectible_id` | collectibleId is required |
 | 402 | `:insufficient_credits` | Insufficient credits |
+| 429 | `:rate_limited` | Too many bids. Please wait and try again. |
 | 403 | `:not_owner` | You do not own this collectible |
 | 403 | `:forbidden` | Forbidden |
 | 404 | `:not_found` | Auction / listing not found |

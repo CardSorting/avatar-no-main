@@ -10,7 +10,17 @@ defmodule AvatarBackend.Marketplace do
   alias AvatarBackend.Gacha.{Catalog, Registry}
   alias AvatarBackend.Ledger
   alias AvatarBackend.Ledger.Accounts
-  alias AvatarBackend.Marketplace.{Auction, Broadcasts, CharacterHub, Presenter, Store}
+  alias AvatarBackend.Marketplace.{
+    Auction,
+    Broadcasts,
+    CharacterHub,
+    Presenter,
+    PriceHistory,
+    SavedListings,
+    Store
+  }
+
+  alias AvatarBackend.RateLimiter
 
   @doc "Lists persisted character hubs (characters with at least one historical listing)."
   def list_characters do
@@ -140,6 +150,12 @@ defmodule AvatarBackend.Marketplace do
      |> Enum.map(&Auction.to_map/1)}
   end
 
+  @doc "Persisted sale snapshots for a character — floor and hammer price over time."
+  def character_price_history(character_id, limit \\ 30)
+      when is_binary(character_id) and is_integer(limit) and limit > 0 do
+    {:ok, PriceHistory.list_for_character(character_id, limit)}
+  end
+
   @doc "Recent completed sales for a single character collection."
   def list_character_sales(character_id, limit \\ 8) when is_binary(character_id) and is_integer(limit) do
     sales =
@@ -222,7 +238,8 @@ defmodule AvatarBackend.Marketplace do
   def place_bid(bidder_uid, character_id, auction_id, amount)
       when is_binary(bidder_uid) and is_binary(character_id) and is_binary(auction_id) and
              is_integer(amount) do
-    with {:ok, auction} <- fetch_auction(character_id, auction_id),
+    with :ok <- RateLimiter.allow(bidder_uid, :bid),
+         {:ok, auction} <- fetch_auction(character_id, auction_id),
          :ok <- ensure_active(auction),
          :ok <- ensure_not_seller(auction, bidder_uid),
          :ok <- ensure_valid_bid(auction, amount),
@@ -270,7 +287,8 @@ defmodule AvatarBackend.Marketplace do
              buyer_uid: buyer_uid,
              sold_at: now
            }),
-         :ok <- refresh_character_hub(character_id, sold: true) do
+         :ok <- refresh_character_hub(character_id, sold: true),
+         :ok <- record_price_history_sale(character_id, updated) do
       map = Auction.to_map(updated)
       Broadcasts.settled(map)
       {:ok, map}
@@ -289,8 +307,68 @@ defmodule AvatarBackend.Marketplace do
     end
   end
 
+  @doc "Whether the user saved a listing for later."
+  def saved_listing?(uid, character_id, auction_id),
+    do: SavedListings.saved?(uid, character_id, auction_id)
+
+  @doc "Bookmarks or removes a listing from the user's saved list."
+  def toggle_saved_listing(uid, character_id, auction_id) do
+    SavedListings.toggle(uid, character_id, auction_id)
+  end
+
+  @doc "Active listings the user bookmarked, sorted with ending-soon first."
+  def list_saved_auctions(uid) when is_binary(uid) do
+    listings =
+      uid
+      |> SavedListings.list()
+      |> Enum.flat_map(&fetch_saved_listing/1)
+      |> Enum.sort_by(
+        fn listing ->
+          {if(listing["endingSoon"], do: 0, else: 1), listing["endsAt"] || ""}
+        end,
+        :asc
+      )
+
+    {:ok, listings}
+  end
+
   @doc false
-  def reset, do: store().reset()
+  def reset do
+    SavedListings.reset()
+    PriceHistory.reset()
+    RateLimiter.reset()
+    store().reset()
+  end
+
+  defp record_price_history_sale(character_id, %Auction{} = auction) do
+    floor_price =
+      case store().get_character_hub(character_id) do
+        {:ok, hub} -> hub.floor_price
+        _ -> nil
+      end
+
+    PriceHistory.record_sale(%{
+      character_id: character_id,
+      auction_id: auction.id,
+      sale_price: auction.current_bid,
+      floor_price: floor_price,
+      title: auction.title,
+      sold_at: auction.sold_at || DateTime.utc_now()
+    })
+  end
+
+  defp fetch_saved_listing(key) when is_binary(key) do
+    case String.split(key, ":", parts: 2) do
+      [character_id, auction_id] ->
+        case get_listing(character_id, auction_id) do
+          {:ok, %{"listing" => %{"status" => "active"} = listing}} -> [listing]
+          _ -> []
+        end
+
+      _ ->
+        []
+    end
+  end
 
   defp store, do: Store.impl()
 

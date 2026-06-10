@@ -20,9 +20,21 @@ defmodule AvatarBackendWeb.GachaControllerTest do
     assert pull_summary["oddsLabel"]
   end
 
-  test "GET /gacha/characters/:id/portrait returns image or 404", %{conn: conn} do
-    conn = get(conn, "/gacha/characters/cipher_nine/portrait")
-
-    assert conn.status in [200, 404]
+  test "GET /gacha/characters/:id/portrait returns image for all roster characters", %{conn: conn} do
+    for character_id <- [
+          "cipher_nine",
+          "relay_wisp",
+          "signal_ghost",
+          "crimson_blade",
+          "ash_morrow",
+          "ember_veil",
+          "neon_runner",
+          "null_tide",
+          "holo_anchor"
+        ] do
+      conn = get(conn, "/gacha/characters/#{character_id}/portrait")
+      assert conn.status == 200
+      assert byte_size(conn.resp_body) > 0
+    end
   end
 end

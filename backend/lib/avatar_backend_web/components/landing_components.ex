@@ -2,6 +2,8 @@ defmodule AvatarBackendWeb.LandingComponents do
   @moduledoc false
   use Phoenix.Component
 
+  alias AvatarBackendWeb.LegalComponents
+
   attr :show_tagline, :boolean, default: false
 
   def galx_logo(assigns) do
@@ -210,6 +212,7 @@ defmodule AvatarBackendWeb.LandingComponents do
             <span class="galx-footer-bottom-info-brand">galx.ai</span>
             <span>© 2026 • Made for global creators</span>
           </div>
+          <LegalComponents.footer_links />
         </div>
       </div>
     </footer>

@@ -54,6 +54,11 @@ defmodule AvatarBackend.GachaRotationTest do
     if off_rotation_id do
       assert Stock.character_remaining(off_rotation_id) > 0
       assert {:error, :rotation_exhausted} = Gacha.create_pull("rotation-user")
+
+      assert {:ok, exhausted_banner} = Rotation.current_banner()
+      assert exhausted_banner.pull_summary.can_pull == false
+      assert exhausted_banner.pool_summary.off_rotation_slots > 0
+      assert exhausted_banner.pull_summary.status_label =~ "other collections"
     end
   end
 

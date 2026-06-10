@@ -57,6 +57,27 @@ defmodule AvatarBackend.Gacha.Rotation do
     |> Enum.count(fn {character_id, _} -> MapSet.member?(active_ids, character_id) end)
   end
 
+  defp count_off_rotation_slots(featured_ids) when is_map(featured_ids) do
+    Stock.available_slots()
+    |> Enum.count(fn {character_id, _} -> not MapSet.member?(featured_ids, character_id) end)
+  end
+
+  defp pull_status_label(live_count, featured_count, featured_slots, off_rotation_slots) do
+    cond do
+      live_count > 0 and featured_slots > 0 ->
+        "#{live_count} of #{featured_count} collections have stock"
+
+      live_count > 0 ->
+        "Featured collections are tapped out — wait for the next banner"
+
+      off_rotation_slots > 0 ->
+        "Featured cases are empty — #{off_rotation_slots} cards remain in other collections (not pullable until they rotate in). Browse all cases or wait for the next banner"
+
+      true ->
+        "Featured banner sold out — check when the next rotation starts"
+    end
+  end
+
   @doc "Splits remaining seconds into countdown parts for UI display."
   def time_parts(seconds) when is_integer(seconds) and seconds >= 0 do
     days = div(seconds, 86_400)
@@ -82,6 +103,7 @@ defmodule AvatarBackend.Gacha.Rotation do
     live_count = Enum.count(featured, &(not &1.exhausted))
     featured_ids = MapSet.new(cycle.featured, & &1.id)
     featured_slots = count_featured_slots(featured_ids)
+    off_rotation_slots = count_off_rotation_slots(featured_ids)
 
     %{
       headline: "Limited-Time Banner",
@@ -104,24 +126,18 @@ defmodule AvatarBackend.Gacha.Rotation do
         build_schedule(roster, cycle.total_cycles, cycle.index, cycle.seconds_remaining, cycle_duration_seconds()),
       pool_summary: %{
         featured_slots: featured_slots,
-        featured_slots_label: pool_slots_label(featured_slots)
+        featured_slots_label: pool_slots_label(featured_slots),
+        off_rotation_slots: off_rotation_slots,
+        off_rotation_slots_label: off_rotation_slots_label(off_rotation_slots)
       },
       pull_summary: %{
         live_collections: live_count,
         featured_collections: length(featured),
         featured_slots: featured_slots,
+        off_rotation_slots: off_rotation_slots,
         can_pull: live_count > 0 and featured_slots > 0,
         status_label:
-          cond do
-            live_count > 0 and featured_slots > 0 ->
-              "#{live_count} of #{length(featured)} collections have stock"
-
-            live_count > 0 ->
-              "Featured collections are tapped out — wait for the next banner"
-
-            true ->
-              "Featured banner sold out — check when the next rotation starts"
-          end,
+          pull_status_label(live_count, length(featured), featured_slots, off_rotation_slots),
         odds_label:
           if(featured_slots > 0,
             do: "Equal odds across #{featured_slots} remaining featured cards",
@@ -139,6 +155,10 @@ defmodule AvatarBackend.Gacha.Rotation do
   defp pool_slots_label(0), do: "No cards left in featured pool"
   defp pool_slots_label(1), do: "1 card left in featured pool"
   defp pool_slots_label(n), do: "#{n} cards left in featured pool"
+
+  defp off_rotation_slots_label(0), do: "No off-banner cards remain"
+  defp off_rotation_slots_label(1), do: "1 card left in off-banner collections"
+  defp off_rotation_slots_label(n), do: "#{n} cards left in off-banner collections"
 
   defp roster_characters(characters) do
     characters

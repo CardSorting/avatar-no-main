@@ -186,7 +186,7 @@ Reset dev data: delete files under `GACHA_DATA_DIR` or call `Registry.reset/0` a
 
 | Atom | User-facing message (Forge) | Meaning |
 |------|----------------------------|---------|
-| `:rotation_exhausted` | Featured banner cases are empty — try again when the next rotation starts | All 3 featured characters have zero stock; other characters may still have sealed case stock |
+| `:rotation_exhausted` | Featured cases are empty — *N* cards remain in other collections. Browse All Cases or wait for the next banner. | All 3 featured characters have zero stock; off-banner collections may still have sealed case stock (`poolSummary.offRotationSlots`) |
 | `:sold_out` | Every sealed case has been fully opened | No stock left anywhere in the catalog |
 | `:missing_character_image` | A character reference image is missing | Portrait file absent under `priv/gacha/media/` |
 | `:already_claimed` | That print run was just claimed by another pull | Race on the last slot of a variation |

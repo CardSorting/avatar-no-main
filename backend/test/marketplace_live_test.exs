@@ -3,6 +3,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
 
   import Phoenix.LiveViewTest
 
+  alias AvatarBackend.Credits
   alias AvatarBackend.Gacha.{Catalog, Registry, Stock}
   alias AvatarBackend.Marketplace
   alias AvatarBackend.Marketplace.Store.InMemory
@@ -64,6 +65,169 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
   test "ending soon page loads for guests", %{conn: conn} do
     {:ok, _view, html} = live(conn, "/marketplace/ending-soon")
     assert html =~ "Closing soon"
+  end
+
+  test "signed-in user places bid via quick_bid", %{conn: conn} do
+    {seller, collectible_id, character} = seed_collected_avatar("lv-sell")
+    buyer = "lv-bidder"
+    start_price = 60
+
+    assert {:ok, auction} =
+             Marketplace.create_auction(seller, %{
+               "collectibleId" => collectible_id,
+               "startPrice" => start_price
+             })
+
+    assert {:ok, _} = Credits.get_user_credits(buyer, nil)
+
+    conn =
+      conn
+      |> init_test_session(%{"firebase_uid" => buyer, "user_email" => "bidder@example.com"})
+
+    path = "/marketplace/characters/#{character.id}/listings/#{auction["id"]}"
+    {:ok, view, _html} = live(conn, path)
+
+    view |> element("button.marketplace-quick-bid") |> render_click()
+
+    html = render(view)
+    assert html =~ "high bidder"
+    assert html =~ Integer.to_string(start_price)
+  end
+
+  test "listing detail shows outbid flash when another user bids via PubSub", %{conn: conn} do
+    {seller, collectible_id, character} = seed_collected_avatar("lv-outbid-seller")
+    buyer_a = "lv-outbid-a"
+    buyer_b = "lv-outbid-b"
+    start_price = 45
+
+    assert {:ok, auction} =
+             Marketplace.create_auction(seller, %{
+               "collectibleId" => collectible_id,
+               "startPrice" => start_price
+             })
+
+    assert {:ok, _} = Credits.get_user_credits(buyer_a, nil)
+    assert {:ok, _} = Credits.get_user_credits(buyer_b, nil)
+    assert {:ok, _} = Marketplace.place_bid(buyer_a, character.id, auction["id"], start_price)
+
+    conn_a =
+      conn
+      |> init_test_session(%{"firebase_uid" => buyer_a, "user_email" => "a@example.com"})
+
+    path = "/marketplace/characters/#{character.id}/listings/#{auction["id"]}"
+    {:ok, view, _html} = live(conn_a, path)
+
+    assert {:ok, _} = Marketplace.place_bid(buyer_b, character.id, auction["id"], start_price + 1)
+
+    html = render(view)
+    assert html =~ "outbid"
+    assert html =~ Integer.to_string(start_price + 1)
+  end
+
+  test "recent sales page loads for guests", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/marketplace/recent-sales")
+    assert html =~ "Recent sales"
+  end
+
+  test "signed-in user creates listing from sell page", %{conn: conn} do
+    {seller, collectible_id, character} = seed_collected_avatar("lv-sell-flow")
+    start_price = 85
+
+    conn =
+      conn
+      |> init_test_session(%{"firebase_uid" => seller, "user_email" => "seller@example.com"})
+
+    {:ok, view, html} = live(conn, "/marketplace/sell")
+    assert html =~ "Sell an avatar"
+    assert html =~ "Start auction"
+
+    {:ok, view, _html} =
+      view
+      |> form(".marketplace-sell-form", %{
+        "collectibleId" => collectible_id,
+        "startPrice" => Integer.to_string(start_price)
+      })
+      |> render_submit()
+      |> follow_redirect(conn)
+
+    html = render(view)
+    assert html =~ Integer.to_string(start_price)
+    assert html =~ character.name
+  end
+
+  test "seller sees first bid flash on my activity via PubSub", %{conn: conn} do
+    {seller, collectible_id, character} = seed_collected_avatar("lv-seller-bid")
+    buyer = "lv-first-bidder"
+    start_price = 50
+
+    assert {:ok, auction} =
+             Marketplace.create_auction(seller, %{
+               "collectibleId" => collectible_id,
+               "startPrice" => start_price
+             })
+
+    conn_seller =
+      conn
+      |> init_test_session(%{"firebase_uid" => seller, "user_email" => "seller@example.com"})
+
+    {:ok, view, _html} = live(conn_seller, "/marketplace/my?tab=selling")
+
+    assert {:ok, _} = Credits.get_user_credits(buyer, nil)
+    assert {:ok, _} = Marketplace.place_bid(buyer, character.id, auction["id"], start_price)
+
+    html = render(view)
+    assert html =~ "new bid"
+  end
+
+  test "winning tab shows outbid flash via PubSub", %{conn: conn} do
+    {seller, collectible_id, character} = seed_collected_avatar("lv-win-seller")
+    buyer_a = "lv-win-a"
+    buyer_b = "lv-win-b"
+    start_price = 42
+
+    assert {:ok, auction} =
+             Marketplace.create_auction(seller, %{
+               "collectibleId" => collectible_id,
+               "startPrice" => start_price
+             })
+
+    assert {:ok, _} = Credits.get_user_credits(buyer_a, nil)
+    assert {:ok, _} = Credits.get_user_credits(buyer_b, nil)
+    assert {:ok, _} = Marketplace.place_bid(buyer_a, character.id, auction["id"], start_price)
+
+    conn_a =
+      conn
+      |> init_test_session(%{"firebase_uid" => buyer_a, "user_email" => "a@example.com"})
+
+    {:ok, view, _html} = live(conn_a, "/marketplace/my?tab=winning")
+    assert {:ok, _} = Marketplace.place_bid(buyer_b, character.id, auction["id"], start_price + 1)
+
+    html = render(view)
+    assert html =~ "outbid"
+  end
+
+  test "signed-in user saves listing and sees it on saved tab", %{conn: conn} do
+    {seller, collectible_id, character} = seed_collected_avatar("lv-save-seller")
+    watcher = "lv-save-watcher"
+
+    assert {:ok, auction} =
+             Marketplace.create_auction(seller, %{
+               "collectibleId" => collectible_id,
+               "startPrice" => 70
+             })
+
+    conn =
+      conn
+      |> init_test_session(%{"firebase_uid" => watcher, "user_email" => "watch@example.com"})
+
+    path = "/marketplace/characters/#{character.id}/listings/#{auction["id"]}"
+    {:ok, view, _html} = live(conn, path)
+
+    view |> element("button.marketplace-save-btn") |> render_click()
+
+    {:ok, _view, html} = live(conn, "/marketplace/my?tab=saved")
+    assert html =~ "Saved listings"
+    assert html =~ auction["title"] || html =~ character.name
   end
 
   defp seed_collected_avatar(uid) do

@@ -57,7 +57,11 @@ defmodule AvatarBackend.Application do
         []
       end
 
-    store_children ++ settler
+    store_children ++
+      [
+        AvatarBackend.Marketplace.SavedListings,
+        AvatarBackend.Marketplace.PriceHistory
+      ] ++ settler
   end
 
   defp batch_store_children do

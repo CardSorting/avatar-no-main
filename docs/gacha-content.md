@@ -182,16 +182,16 @@ Inline `variations` array on the manifest (≥ 8 entries). Overrides index libra
 | Character | Category | Portrait file |
 |-----------|----------|---------------|
 | Cipher Nine | netrunners | `cipher_nine.png` ✓ |
-| Signal Ghost | netrunners | — (placeholder in UI) |
-| Relay Wisp | netrunners | — |
-| Ash Morrow | ronin | — |
+| Relay Wisp | netrunners | `relay_wisp.png` ✓ |
+| Signal Ghost | netrunners | `signal_ghost.png` ✓ |
+| Ash Morrow | ronin | `ash_morrow.png` ✓ |
 | Crimson Blade | ronin | `crimson_blade.png` ✓ |
-| Ember Veil | ronin | — |
-| Holo Anchor | voidseekers | — |
-| Null Tide | voidseekers | — |
+| Ember Veil | ronin | `ember_veil.png` ✓ |
+| Holo Anchor | voidseekers | `holo_anchor.png` ✓ |
+| Null Tide | voidseekers | `null_tide.png` ✓ |
 | Neon Runner | voidseekers | `neon_runner.png` ✓ |
 
-Characters without a portrait file cannot be pulled until `media/<character_id>.png` exists. The UI still lists them in **All cases** with a placeholder.
+Each character manifest points at `media/<character_id>.png`. Pulls fail with `:missing_character_image` when that file is absent.
 
 ### Shared variations (8)
 
@@ -212,7 +212,7 @@ Only `neon_arcade_runner` sets an explicit `printRun.copiesPerCase` (270); the o
 
 ## Portrait contribution guide
 
-**Roadmap:** [M2 — 6 missing portraits](roadmap.md#portrait-backlog) · **Issue template:** [portrait_contribution.md](../.github/ISSUE_TEMPLATE/portrait_contribution.md)
+**Roadmap:** [M2 portraits — complete](roadmap.md#portrait-backlog) · **Issue template:** [portrait_contribution.md](../.github/ISSUE_TEMPLATE/portrait_contribution.md) (for replacements or new characters)
 
 Reference portraits are required for gacha pulls — OpenRouter uses the PNG as a visual anchor for generation.
 
@@ -239,16 +239,7 @@ Reference portraits are required for gacha pulls — OpenRouter uses the PNG as 
 6. Sign in → `/forge` → open a pack that includes the character (when on featured banner) or check cases page.
 7. Open PR; update roadmap portrait row to **Done**.
 
-### Characters needing portraits
-
-| Character id | Category |
-|--------------|----------|
-| `relay_wisp` | netrunners |
-| `signal_ghost` | netrunners |
-| `ash_morrow` | ronin |
-| `ember_veil` | ronin |
-| `null_tide` | voidseekers |
-| `holo_anchor` | voidseekers |
+All nine roster characters now have portraits. New characters still follow the same steps above.
 
 No Elixir changes required for portrait-only PRs.
 

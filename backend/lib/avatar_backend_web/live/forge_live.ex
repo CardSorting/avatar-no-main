@@ -304,6 +304,12 @@ defmodule AvatarBackendWeb.ForgeLive do
          |> put_flash(:info, "Opened a pack — #{pull.display_name}")
          |> push_navigate(to: ~p"/batches/#{batch.id}")}
 
+      {:error, :rotation_exhausted} ->
+        {:noreply,
+         socket
+         |> assign_forge(pulling: false)
+         |> put_flash(:error, rotation_exhausted_message(socket.assigns.banner))}
+
       {:error, reason} ->
         {:noreply,
          socket
@@ -468,10 +474,20 @@ defmodule AvatarBackendWeb.ForgeLive do
 
   defp pull_label(_, _, %{pull_summary: %{can_pull: true}}), do: "Open featured pack"
 
+  defp pull_label(_, _, %{pool_summary: %{off_rotation_slots: slots}}) when slots > 0,
+    do: "Featured cases empty"
+
   defp pull_label(_, _, _), do: "Featured banner sold out"
 
-  defp pull_error(:rotation_exhausted),
+  defp rotation_exhausted_message(%{pool_summary: %{off_rotation_slots: slots}}) when slots > 0 do
+    "Featured cases are empty — #{slots} cards remain in other collections. Browse All Cases or wait for the next banner."
+  end
+
+  defp rotation_exhausted_message(_),
     do: "Featured banner cases are empty — try again when the next rotation starts"
+
+  defp pull_error(:rotation_exhausted),
+    do: rotation_exhausted_message(nil)
 
   defp pull_error(:sold_out), do: "Every sealed case has been fully opened"
   defp pull_error(:catalog_not_found), do: "Gacha catalog is missing"
