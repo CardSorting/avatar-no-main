@@ -124,7 +124,7 @@ defmodule AvatarBackend.Gacha.Stock do
 
   defp ensure_ready(%{ready: true} = state), do: state
 
-  defp ensure_ready(state) do
+  defp ensure_ready(_state) do
     load_or_seed(%{slots: %{}, capacities: %{}}) |> Map.put(:ready, true)
   end
 

@@ -244,7 +244,7 @@ defmodule AvatarBackend.Gacha.Catalog do
     end
   end
 
-  defp discover_characters(index_variations, default_booster_case \\ BoosterCase.standard()) do
+  defp discover_characters(index_variations, default_booster_case) do
     pattern = Path.join(gacha_dir(), @character_glob)
 
     characters =
@@ -332,8 +332,7 @@ defmodule AvatarBackend.Gacha.Catalog do
     end
   end
 
-  defp normalize_variations(variations, booster_case \\ BoosterCase.standard())
-       when is_list(variations) do
+  defp normalize_variations(variations, booster_case) when is_list(variations) do
     variations
     |> Enum.reduce_while({:ok, []}, fn entry, {:ok, acc} ->
       case normalize_variation(entry, length(variations), booster_case) do
@@ -377,7 +376,7 @@ defmodule AvatarBackend.Gacha.Catalog do
     end
   end
 
-  defp normalize_variation(_), do: {:error, :invalid_catalog}
+  defp normalize_variation(_, _, _), do: {:error, :invalid_catalog}
 
   defp ensure_min_variations(variations, subject) do
     if length(variations) >= @min_variations_per_character do

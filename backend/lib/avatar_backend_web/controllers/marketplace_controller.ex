@@ -4,10 +4,8 @@ defmodule AvatarBackendWeb.MarketplaceController do
   alias AvatarBackend.Marketplace
 
   def overview(conn, _params) do
-    case Marketplace.overview() do
-      {:ok, payload} -> json(conn, payload)
-      {:error, _} -> error(conn, 503, "Marketplace unavailable")
-    end
+    {:ok, payload} = Marketplace.overview()
+    json(conn, payload)
   end
 
   def browse(conn, params) do
@@ -76,11 +74,8 @@ defmodule AvatarBackendWeb.MarketplaceController do
 
   def sellable(conn, _params) do
     uid = conn.assigns.user_id
-
-    case Marketplace.list_sellable_collectibles(uid) do
-      {:ok, items} -> json(conn, %{"items" => items})
-      {:error, _} -> error(conn, 503, "Marketplace unavailable")
-    end
+    {:ok, items} = Marketplace.list_sellable_collectibles(uid)
+    json(conn, %{"items" => items})
   end
 
   def create_auction(conn, params) do

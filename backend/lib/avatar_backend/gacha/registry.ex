@@ -107,6 +107,7 @@ defmodule AvatarBackend.Gacha.Registry do
     {:ok, load_persisted(state)}
   end
 
+  @impl true
   def handle_call({:claim_instance, character_id, variation_id, uid, metadata}, _from, state) do
     with :ok <- Stock.consume(character_id, variation_id) do
       instance_id = generate_instance_id()

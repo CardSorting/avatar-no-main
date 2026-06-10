@@ -475,7 +475,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   @impl true
-  @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: payload}, socket) do
     {:noreply, GachaLiveSync.handle_rotation_tick(socket, payload)}
   end
