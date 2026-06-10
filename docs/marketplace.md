@@ -317,6 +317,8 @@ Ownership transfer on sale updates `Registry` via `transfer_ownership/3`.
 | `AvatarBackend.Marketplace` | Public API: browse, bid, sell, settle, overview |
 | `AvatarBackend.Marketplace.Auction` | Listing struct + JSON map |
 | `AvatarBackend.Marketplace.CharacterHub` | Per-character stats and browse cards |
+| `AvatarBackendWeb.MarketplaceLiveSync` | PubSub subscribe + reload listing/my activity |
+| `AvatarBackend.Marketplace.Broadcasts` | PubSub topics and bid/settle events |
 | `AvatarBackend.Marketplace.Presenter` | Human labels and bid-position copy |
 | `AvatarBackend.Marketplace.Settler` | GenServer auto-settlement |
 | `AvatarBackend.Marketplace.Store` | Behaviour |
@@ -477,11 +479,11 @@ These are intentional gaps in the current release. See [Roadmap](roadmap.md) for
 
 | Feature | Status | Roadmap |
 |---------|--------|---------|
-| Real-time bid PubSub | Not implemented — polling only | [Marketplace — Next](roadmap.md#marketplace--next) |
+| Real-time bid PubSub | Shipped — LiveView subscribes; polling fallback on timers | [LiveView realtime](architecture/liveview-realtime.md) |
 | Watchlist / saved listings | Not implemented | [Marketplace — Next](roadmap.md#marketplace--next) |
 | Price history charts | Not implemented | [Marketplace — Next](roadmap.md#marketplace--next) |
-| Client-side live countdown | Server labels only; refresh updates timers | [Marketplace — Next](roadmap.md#marketplace--next) |
-| LiveView tests | Domain tests only | [Contributing — Testing](contributing.md#testing) |
+| Client-side live countdown | Server labels only | [Marketplace — Next](roadmap.md#marketplace--next) |
+| LiveView tests | Started (3 smoke tests) | [Contributing — Testing](contributing.md#testing) |
 
 ## Related
 

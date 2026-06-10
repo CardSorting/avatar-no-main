@@ -35,7 +35,7 @@ See [Contributing — Pull request checklist](contributing.md#pull-request-check
 | Firebase signature verification | Disabled in `config/test.exs` |
 | Firestore integration | Tests use in-memory and file stores |
 | `npm run test:collection` | Optional integration script; needs live server + key |
-| LiveView browser tests | Not in suite yet ([roadmap](roadmap.md#marketplace--next)) |
+| LiveView browser tests | Requires `lazy_html` test dep; smoke tests in `test/marketplace_live_test.exs` |
 
 ## Secrets
 

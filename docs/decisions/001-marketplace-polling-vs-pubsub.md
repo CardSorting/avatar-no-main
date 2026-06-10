@@ -1,6 +1,6 @@
 # ADR 001: Marketplace live updates — polling first, PubSub next
 
-**Status:** Accepted (interim)  
+**Status:** Accepted (interim — PubSub shipped 2026-06-10; polling retained as fallback)  
 **Date:** 2026-06-10
 
 ## Context
@@ -22,8 +22,6 @@ Gacha PubSub remains limited to rotation banner sync on marketplace **home** via
 
 ## Follow-up
 
-**Next roadmap item:** add `Marketplace.Broadcasts` (mirror `Gacha.Broadcasts`) and subscribe from listing + my-activity LiveViews. Keep polling as fallback or remove once PubSub is stable.
+~~**Next roadmap item:** add `Marketplace.Broadcasts`~~ — **Done.** `Marketplace.Broadcasts` + `MarketplaceLiveSync` subscribe on listing and my activity. Polling intervals unchanged as fallback.
 
-Suggested topic: `marketplace:auction:<auction_id>` with events `bid_placed`, `outbid`, `settled`.
-
-See [Roadmap — Marketplace Next](../roadmap.md#marketplace--next) and [LiveView realtime architecture](../architecture/liveview-realtime.md).
+See [LiveView realtime architecture](../architecture/liveview-realtime.md).

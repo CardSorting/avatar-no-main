@@ -42,7 +42,8 @@ Open `http://localhost:4000`. See [docs/development.md](docs/development.md) for
 | [docs/roadmap.md](docs/roadmap.md) | Planned features and priorities |
 | [docs/decisions/](docs/decisions/README.md) | Architecture decision records |
 | [docs/architecture/](docs/architecture/README.md) | Domain model, LiveView realtime |
-| [docs/ci.md](docs/ci.md) | GitHub Actions CI |
+| [docs/security.md](docs/security.md) | Auth, secrets, production hardening |
+| [docs/legal.md](docs/legal.md) | Legal pages outline (routes planned) |
 
 ## Authentication
 
@@ -80,6 +81,7 @@ Public: landing, marketplace browse (including closing soon, recent sales, listi
 | GET | `/api/gacha/rotation` | Featured banner (camelCase JSON) |
 | GET | `/api/gacha/recent-pulls` | Community pull feed + live stats |
 | GET | `/gacha/characters/:id/portrait` | Character reference portrait |
+| GET | `/api/marketplace/openapi` | OpenAPI 3.1 for marketplace endpoints |
 | GET | `/api/marketplace` | Marketplace overview |
 | GET | `/api/marketplace/browse` | Browse character hubs (`?category=`) |
 | GET | `/api/marketplace/discover` | Cross-character listing feed |
@@ -182,11 +184,11 @@ App config: `gacha_rotation_per_cycle` = **3** featured collections per banner.
 
 ```sh
 npm run build
-cd backend && mix test    # 189 tests — also runs in CI on PRs
+cd backend && mix test    # 197 tests
 npm run clean
 ```
 
-See [docs/ci.md](docs/ci.md) for the GitHub Actions workflow.
+See [docs/ci.md](docs/ci.md) for the GitHub Actions workflow (197 tests).
 
 ## Production
 

@@ -1,0 +1,625 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Galx Marketplace API",
+    "version": "0.1.0",
+    "description": "Character-centric auction marketplace for collected gacha avatars. Public browse endpoints require no auth; bids and listings require a Firebase ID bearer token."
+  },
+  "servers": [{ "url": "/api" }],
+  "paths": {
+    "/marketplace/openapi": {
+      "get": {
+        "operationId": "getMarketplaceOpenApi",
+        "summary": "OpenAPI document for marketplace endpoints",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 document"
+          }
+        }
+      }
+    },
+    "/marketplace": {
+      "get": {
+        "operationId": "getMarketplaceOverview",
+        "summary": "Marketplace overview counts and previews",
+        "responses": {
+          "200": {
+            "description": "Overview payload",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/MarketplaceOverview" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marketplace/browse": {
+      "get": {
+        "operationId": "browseCharacterHubs",
+        "summary": "Character hub cards for collection browse",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Catalog category slug (e.g. netrunners)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Browse grid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["characters"],
+                  "properties": {
+                    "characters": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/CharacterBrowseCard" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": { "$ref": "#/components/responses/ServiceUnavailable" }
+        }
+      }
+    },
+    "/marketplace/discover": {
+      "get": {
+        "operationId": "discoverAuctions",
+        "summary": "Cross-collection listing feed",
+        "parameters": [
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["ending_soon", "price_asc", "price_desc", "newest"]
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["active", "sold", "cancelled", "expired"]
+            }
+          },
+          {
+            "name": "endingSoon",
+            "in": "query",
+            "schema": { "type": "boolean" },
+            "description": "When true, only auctions ending within one hour"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Listing feed",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AuctionList" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marketplace/recent-sales": {
+      "get": {
+        "operationId": "getRecentSales",
+        "summary": "Completed sales across all collections",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 12 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recent sales",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["sales"],
+                  "properties": {
+                    "sales": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Auction" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marketplace/characters": {
+      "get": {
+        "operationId": "listCharacterHubs",
+        "summary": "All character hub metadata",
+        "responses": {
+          "200": {
+            "description": "Hub index",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["characters"],
+                  "properties": {
+                    "characters": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/CharacterHub" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marketplace/characters/{characterId}": {
+      "get": {
+        "operationId": "getCharacterMarketplace",
+        "summary": "Character hub with active auctions",
+        "parameters": [{ "$ref": "#/components/parameters/characterId" }],
+        "responses": {
+          "200": {
+            "description": "Hub detail",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/CharacterMarketplace" }
+              }
+            }
+          },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+    "/marketplace/characters/{characterId}/auctions": {
+      "get": {
+        "operationId": "listCharacterAuctions",
+        "summary": "Listings for one character",
+        "parameters": [
+          { "$ref": "#/components/parameters/characterId" },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["active", "sold", "cancelled", "expired"]
+            }
+          },
+          {
+            "name": "sellerUid",
+            "in": "query",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Character auctions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["characterId", "auctions"],
+                  "properties": {
+                    "characterId": { "type": "string" },
+                    "auctions": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Auction" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marketplace/characters/{characterId}/auctions/{auctionId}": {
+      "get": {
+        "operationId": "getListing",
+        "summary": "Single listing detail",
+        "parameters": [
+          { "$ref": "#/components/parameters/characterId" },
+          { "$ref": "#/components/parameters/auctionId" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Listing detail",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ListingDetail" }
+              }
+            }
+          },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      },
+      "delete": {
+        "operationId": "cancelAuction",
+        "summary": "Cancel listing (seller, zero bids)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "$ref": "#/components/parameters/characterId" },
+          { "$ref": "#/components/parameters/auctionId" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cancelled auction",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Auction" }
+              }
+            }
+          },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/marketplace/characters/{characterId}/auctions/{auctionId}/bids": {
+      "post": {
+        "operationId": "placeBid",
+        "summary": "Place a bid on an active listing",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "$ref": "#/components/parameters/characterId" },
+          { "$ref": "#/components/parameters/auctionId" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/PlaceBidRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated auction",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Auction" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "402": { "$ref": "#/components/responses/PaymentRequired" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/marketplace/characters/{characterId}/auctions/{auctionId}/settle": {
+      "post": {
+        "operationId": "settleAuction",
+        "summary": "Manually settle an ended auction",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "$ref": "#/components/parameters/characterId" },
+          { "$ref": "#/components/parameters/auctionId" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Settled auction",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Auction" }
+              }
+            }
+          },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    },
+    "/marketplace/my-auctions": {
+      "get": {
+        "operationId": "getMyAuctions",
+        "summary": "Your active listings",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Seller listings",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AuctionList" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+    "/marketplace/my-bids": {
+      "get": {
+        "operationId": "getMyBids",
+        "summary": "Auctions where you are the high bidder",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Winning bids",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AuctionList" }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+    "/marketplace/sellable": {
+      "get": {
+        "operationId": "getSellableCollectibles",
+        "summary": "Collected instances you can list",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Sellable inventory",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["items"],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/SellableItem" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+    "/marketplace/auctions": {
+      "post": {
+        "operationId": "createAuction",
+        "summary": "Create a listing from an owned collectible",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateAuctionRequest" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created auction",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Auction" }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "409": { "$ref": "#/components/responses/Conflict" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Firebase ID token"
+      }
+    },
+    "parameters": {
+      "characterId": {
+        "name": "characterId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "string" },
+        "description": "Base character slug (e.g. cipher_nine)"
+      },
+      "auctionId": {
+        "name": "auctionId",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "string" }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid request",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Missing or invalid bearer token",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Not allowed",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Resource not found",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "PaymentRequired": {
+        "description": "Insufficient credits",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "Business rule conflict",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "Marketplace unavailable",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/Error" }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": { "type": "string" }
+        }
+      },
+      "MarketplaceOverview": {
+        "type": "object",
+        "properties": {
+          "activeListings": { "type": "integer", "minimum": 0 },
+          "endingSoonCount": { "type": "integer", "minimum": 0 },
+          "recentSalesCount": { "type": "integer", "minimum": 0 },
+          "characterCount": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "CharacterHub": {
+        "type": "object",
+        "properties": {
+          "characterId": { "type": "string" },
+          "name": { "type": "string" },
+          "category": { "type": "string" },
+          "activeAuctions": { "type": "integer", "minimum": 0 },
+          "totalSold": { "type": "integer", "minimum": 0 },
+          "floorPrice": { "type": ["integer", "null"], "minimum": 0 }
+        }
+      },
+      "CharacterBrowseCard": {
+        "allOf": [
+          { "$ref": "#/components/schemas/CharacterHub" },
+          {
+            "type": "object",
+            "properties": {
+              "listingsLabel": { "type": "string" },
+              "floorPriceLabel": { "type": "string" },
+              "endingSoonCount": { "type": "integer", "minimum": 0 },
+              "portraitUrl": { "type": "string" }
+            }
+          }
+        ]
+      },
+      "CharacterMarketplace": {
+        "type": "object",
+        "properties": {
+          "hub": { "$ref": "#/components/schemas/CharacterHub" },
+          "auctions": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Auction" }
+          }
+        }
+      },
+      "ListingDetail": {
+        "type": "object",
+        "properties": {
+          "listing": { "$ref": "#/components/schemas/Auction" }
+        }
+      },
+      "AuctionList": {
+        "type": "object",
+        "required": ["auctions"],
+        "properties": {
+          "auctions": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/Auction" }
+          }
+        }
+      },
+      "Auction": {
+        "type": "object",
+        "required": ["id", "characterId", "status", "startPrice", "currentBid"],
+        "properties": {
+          "id": { "type": "string" },
+          "characterId": { "type": "string" },
+          "variationId": { "type": "string" },
+          "collectibleId": { "type": "string" },
+          "sellerUid": { "type": "string" },
+          "imageUrl": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["active", "sold", "cancelled", "expired"]
+          },
+          "startPrice": { "type": "integer", "minimum": 1 },
+          "currentBid": { "type": "integer", "minimum": 0 },
+          "minimumBid": { "type": "integer", "minimum": 1 },
+          "bidCount": { "type": "integer", "minimum": 0 },
+          "highestBidderUid": { "type": ["string", "null"] },
+          "endsAt": { "type": "string", "format": "date-time" },
+          "active": { "type": "boolean" },
+          "endingSoon": { "type": "boolean" },
+          "statusLabel": { "type": "string" },
+          "priceLabel": { "type": "string" },
+          "timeRemainingLabel": { "type": "string" }
+        }
+      },
+      "CreateAuctionRequest": {
+        "type": "object",
+        "required": ["collectibleId", "startPrice"],
+        "properties": {
+          "collectibleId": { "type": "string" },
+          "startPrice": { "type": "integer", "minimum": 1 }
+        }
+      },
+      "PlaceBidRequest": {
+        "type": "object",
+        "required": ["amount"],
+        "properties": {
+          "amount": { "type": "integer", "minimum": 1 }
+        }
+      },
+      "SellableItem": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "characterId": { "type": "string" },
+          "characterName": { "type": "string" },
+          "imageUrl": { "type": "string" },
+          "variationId": { "type": "string" }
+        }
+      }
+    }
+  }
+}

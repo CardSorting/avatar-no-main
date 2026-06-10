@@ -13,7 +13,7 @@ How Galx keeps browser UI fresh: **PubSub** for gacha feeds, **polling** for mar
 | Landing pull feed | PubSub | `gacha:activity` → `pull_collected` |
 | Forge + landing banner | PubSub | `gacha:rotation` → `rotation_tick`, `rotation_changed` |
 | Marketplace home banner | PubSub (via `GachaLiveSync`) | Same rotation topics |
-| Marketplace listings | Polling | 90s home · 60s activity/sales · 45s collection/ending soon · 30s/15s listing |
+| Marketplace listings | Polling + **PubSub** | `marketplace:auction:{id}` bid/settle; `marketplace:user:{uid}` outbid |
 | Batch reveal | PubSub | `batch:<id>` job progress |
 | Marketplace bids (future) | PubSub (planned) | `marketplace:auction:<id>` |
 
@@ -105,9 +105,9 @@ Polling handlers preserve query params (sort, filter, tab) when reloading.
 
 ---
 
-## Marketplace PubSub (planned — M1)
+## Marketplace PubSub (shipped)
 
-Target: instant bid updates on listing detail and my activity without waiting for the next poll.
+Bid and settlement events broadcast from the domain layer; LiveView subscribes on listing detail and my activity. Polling timers remain as fallback.
 
 ```mermaid
 sequenceDiagram

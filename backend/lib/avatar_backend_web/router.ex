@@ -68,6 +68,7 @@ defmodule AvatarBackendWeb.Router do
     get "/gacha/rotation", GachaController, :rotation
     get "/gacha/recent-pulls", GachaController, :recent_pulls
     get "/marketplace", MarketplaceController, :overview
+    get "/marketplace/openapi", MarketplaceController, :openapi
     get "/marketplace/browse", MarketplaceController, :browse
     get "/marketplace/discover", MarketplaceController, :discover
     get "/marketplace/recent-sales", MarketplaceController, :recent_sales

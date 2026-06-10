@@ -3,6 +3,13 @@ defmodule AvatarBackendWeb.MarketplaceController do
 
   alias AvatarBackend.Marketplace
 
+  @doc "GET /api/marketplace/openapi — OpenAPI 3.1 document for marketplace endpoints."
+  def openapi(conn, _params) do
+    conn
+    |> put_resp_content_type("application/vnd.oai.openapi+json")
+    |> json(marketplace_openapi_document())
+  end
+
   def overview(conn, _params) do
     {:ok, payload} = Marketplace.overview()
     json(conn, payload)
@@ -191,5 +198,14 @@ defmodule AvatarBackendWeb.MarketplaceController do
 
   defp error(conn, status, message) do
     conn |> put_status(status) |> json(%{"error" => message})
+  end
+
+  defp marketplace_openapi_document do
+    openapi_path = Application.app_dir(:avatar_backend, "priv/schemas/marketplace-api.openapi.json")
+
+    case File.read(openapi_path) do
+      {:ok, body} -> Jason.decode!(body)
+      {:error, reason} -> raise "marketplace OpenAPI schema missing: #{inspect(reason)}"
+    end
   end
 end

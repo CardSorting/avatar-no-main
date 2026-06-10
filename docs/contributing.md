@@ -133,18 +133,9 @@ end
 
 Use `async: false` if tests touch marketplace in-memory store. See [Contributing — Testing](#testing).
 
-### Example D — PubSub bid broadcast (spike)
+### Example D — PubSub bid broadcast (shipped)
 
-**Roadmap:** [Real-time bid updates](roadmap.md#marketplace--next)  
-**ADR:** [001 — polling vs PubSub](decisions/001-marketplace-polling-vs-pubsub.md)
-
-Follow the gacha pattern:
-
-1. Add `AvatarBackend.Marketplace.Broadcasts` with `auction_topic/1` → `"marketplace:auction:" <> id`.
-2. After successful `place_bid/4`, call `Events.broadcast(topic, "bid_placed", %{auction: map})`.
-3. In `MarketplaceLive` listing `apply_action`, subscribe when `connected?(socket)`.
-4. Handle `%Phoenix.Socket.Broadcast{}` in `handle_info/2` — reload listing assign, flash on outbid.
-5. Keep existing polling as fallback until PubSub path is tested.
+Implemented in `AvatarBackend.Marketplace.Broadcasts` and `AvatarBackendWeb.MarketplaceLiveSync`. Tests: `test/marketplace_broadcasts_test.exs`.
 
 Reference: `Gacha.Broadcasts`, `GachaLiveSync`, `AvatarBackend.Events`.
 
@@ -218,7 +209,7 @@ docs/                           # You are here
 | Controllers | `gacha_controller_test.exs`, `batch_controller_test.exs` | HTTP status + JSON shape |
 | Auth | `firebase_auth_test.exs` | Token verification helpers |
 
-**189 tests** in the full suite (`cd backend && mix test`).
+**197 tests** in the full suite (`cd backend && mix test`).
 
 ### What we want more of
 
@@ -248,7 +239,7 @@ When your change affects users or integrators, update the relevant guide:
 | Change type | Update |
 |-------------|--------|
 | New LiveView route or query param | [Marketplace](marketplace.md), [docs hub](README.md), root [README](../README.md) |
-| New public API route | Same + [Batches API](batches.md) if batch-related |
+| New public API route | [Marketplace API](marketplace-api.md), [docs hub](README.md), root [README](../README.md); update `priv/schemas/*.openapi.json` if applicable |
 | New env var | `.env.example` + [Development](development.md) |
 | Planned but not shipped feature | [Roadmap](roadmap.md) only — do not document as current behavior |
 | Shipped roadmap item | Move from roadmap **Planned** to **Done**; document in the feature guide |

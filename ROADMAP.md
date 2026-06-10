@@ -9,17 +9,17 @@ Planned features and priorities for Galx. The canonical, detailed roadmap is mai
 | Milestone | Theme | Status |
 |-----------|-------|--------|
 | **M0** | Marketplace UX foundation (browse, closing soon, my activity, sell, polling) | **Done** |
-| **M1** | Marketplace realtime & quality (PubSub bids, LiveView tests, countdown hook) | **Next** |
+| **M1** | Marketplace realtime & quality (PubSub bids, LiveView tests, countdown hook) | In progress — PubSub + LiveView tests started |
 | **M2** | Content completeness (6 missing character portraits) | **Next** |
-| **M3** | Integrator & ops (marketplace OpenAPI, CI, Firestore staging) | In progress — CI shipped |
+| **M3** | Integrator & ops (marketplace OpenAPI, CI, Firestore staging) | In progress — CI + OpenAPI done |
 | **M4** | Engagement (saved listings, watchlist alerts, price history) | Planned |
 
 ## At a glance
 
 | Priority | Focus |
 |----------|--------|
-| **Next** | Marketplace PubSub bid updates, LiveView tests, client countdown timers, 6 missing character portraits |
-| **Planned** | Saved listings, price history, marketplace OpenAPI, email/push watchlist |
+| **Next** | Client countdown hook, expand LiveView tests, 6 missing character portraits |
+| **Planned** | Saved listings, price history, email/push watchlist, legal pages (`/legal/*`) |
 | **Exploring** | Buy-now listings, credit purchase, collection offers |
 
 ## Portrait backlog (M2)

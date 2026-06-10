@@ -208,34 +208,19 @@ Errors return JSON: `{ "error": "<message>" }`.
 
 ---
 
-## OpenAPI (planned)
+## OpenAPI
 
-Target: `GET /api/marketplace/openapi` mirroring batches.
+**Shipped:** `GET /api/marketplace/openapi` (public, no auth)
 
-Proposed scope for v1 document:
+Returns OpenAPI **3.1** JSON (`application/vnd.oai.openapi+json`). Source: `backend/priv/schemas/marketplace-api.openapi.json`.
 
-```yaml
-openapi: 3.1.0
-info:
-  title: Galx Marketplace API
-  version: 0.1.0
-paths:
-  /api/marketplace: …
-  /api/marketplace/browse: …
-  # … all routes above
-components:
-  schemas:
-    Auction: …
-    CharacterHub: …
-    Error: { type: object, properties: { error: { type: string } } }
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
+```sh
+curl -s http://localhost:4000/api/marketplace/openapi | jq .info
 ```
 
-Contributors: see [Roadmap — API](roadmap.md#api--integrations--planned) and [Contributing](contributing.md).
+Regenerate or extend the spec when adding routes; keep [this reference](marketplace-api.md) in sync.
+
+Mirrors the batches pattern: `GET /api/batches/openapi`.
 
 ---
 

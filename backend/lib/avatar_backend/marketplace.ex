@@ -10,7 +10,7 @@ defmodule AvatarBackend.Marketplace do
   alias AvatarBackend.Gacha.{Catalog, Registry}
   alias AvatarBackend.Ledger
   alias AvatarBackend.Ledger.Accounts
-  alias AvatarBackend.Marketplace.{Auction, CharacterHub, Presenter, Store}
+  alias AvatarBackend.Marketplace.{Auction, Broadcasts, CharacterHub, Presenter, Store}
 
   @doc "Lists persisted character hubs (characters with at least one historical listing)."
   def list_characters do
@@ -233,7 +233,9 @@ defmodule AvatarBackend.Marketplace do
              highest_bidder_uid: bidder_uid,
              bid_count: auction.bid_count + 1
            }) do
-      {:ok, Auction.to_map(updated)}
+      map = Auction.to_map(updated)
+      Broadcasts.bid_placed(map, previous_bidder_uid: auction.highest_bidder_uid, previous_bid: auction.current_bid)
+      {:ok, map}
     end
   end
 
@@ -247,7 +249,9 @@ defmodule AvatarBackend.Marketplace do
          {:ok, updated} <-
            store().update_auction(character_id, auction_id, %{status: :cancelled}),
          :ok <- refresh_character_hub(character_id) do
-      {:ok, Auction.to_map(updated)}
+      map = Auction.to_map(updated)
+      Broadcasts.cancelled(map)
+      {:ok, map}
     end
   end
 
@@ -267,13 +271,17 @@ defmodule AvatarBackend.Marketplace do
              sold_at: now
            }),
          :ok <- refresh_character_hub(character_id, sold: true) do
-      {:ok, Auction.to_map(updated)}
+      map = Auction.to_map(updated)
+      Broadcasts.settled(map)
+      {:ok, map}
     else
       {:ok, :no_bids} ->
         with {:ok, updated} <-
                store().update_auction(character_id, auction_id, %{status: :expired}),
              :ok <- refresh_character_hub(character_id) do
-          {:ok, Auction.to_map(updated)}
+          map = Auction.to_map(updated)
+          Broadcasts.settled(map)
+          {:ok, map}
         end
 
       error ->

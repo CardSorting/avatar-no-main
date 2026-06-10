@@ -11,7 +11,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   alias AvatarBackend.Gacha
   alias AvatarBackend.Marketplace
   alias AvatarBackend.Marketplace.Presenter
-  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, MarketplaceComponents}
+  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, MarketplaceComponents, MarketplaceLiveSync}
 
   @sort_options [
     {"Closing soon", "ending_soon"},
@@ -106,6 +106,23 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         socket
         |> apply_action(action, params)
         |> assign(:page_loading, false)
+      end
+
+    socket =
+      if Phoenix.LiveView.connected?(socket) and action == :listing and socket.assigns[:listing] do
+        auction_id = get_in(socket.assigns, [:listing, "listing", "id"])
+
+        socket
+        |> MarketplaceLiveSync.subscribe_listing(auction_id)
+      else
+        socket
+      end
+
+    socket =
+      if Phoenix.LiveView.connected?(socket) and action == :my and is_binary(socket.assigns.user_id) do
+        MarketplaceLiveSync.subscribe_user(socket, socket.assigns.user_id)
+      else
+        socket
       end
 
     socket =
@@ -1252,6 +1269,14 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:auction:" <> _} = broadcast, socket) do
+    {:noreply, MarketplaceLiveSync.handle_auction_event(socket, broadcast)}
+  end
+
+  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:user:" <> _} = broadcast, socket) do
+    {:noreply, MarketplaceLiveSync.handle_user_event(socket, broadcast)}
+  end
+
   def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: payload}, socket) do
     {:noreply, GachaLiveSync.handle_rotation_tick(socket, payload)}
   end

@@ -9,6 +9,7 @@ Galx (Avatar Forge) is an Elixir/Phoenix LiveView app for prompt-led avatar gene
 | Run the app locally | [Development guide](development.md) |
 | Contribute code, content, or docs | [Contributing](contributing.md) |
 | See planned features and priorities | [Roadmap](roadmap.md) |
+| Review security model | [Security](security.md) |
 | Understand LiveView realtime (PubSub vs polling) | [Architecture](architecture/README.md) |
 | Understand sign-in (browser + API) | [Authentication](authentication.md) |
 | Learn how gacha pulls and rotation work | [Gacha system](gacha-system.md) |
@@ -75,8 +76,9 @@ flowchart TB
 | [Gacha content](gacha-content.md) | Characters, variations, print runs, portraits |
 | [Batches API](batches.md) | Avatar jobs, programmatic collections, limits, OpenAPI |
 | [Marketplace](marketplace.md) | LiveView UX, character hubs, auctions, bids, credits |
-| [Marketplace API](marketplace-api.md) | JSON API reference, errors, OpenAPI plan |
-| [Architecture decisions](decisions/README.md) | ADRs (polling vs PubSub, character hubs) |
+| [Marketplace API](marketplace-api.md) | JSON API reference, errors, OpenAPI document |
+| [Security](security.md) | Auth, secrets, production hardening |
+| [Legal (planned)](legal.md) | Terms, privacy, marketplace rules outline |
 
 ## Surfaces
 
@@ -105,6 +107,7 @@ GET  /health
 GET  /api/gacha/rotation
 GET  /api/gacha/recent-pulls
 GET  /gacha/characters/:character_id/portrait
+GET  /api/marketplace/openapi
 GET  /api/marketplace
 GET  /api/marketplace/browse
 GET  /api/marketplace/discover
@@ -172,6 +175,6 @@ Full route tables and examples live in the [root README](../README.md) and per-t
 cd backend && mix test
 ```
 
-189 tests cover gacha rotation, watchlist, activity feeds, marketplace domain logic, batches, and Firebase auth helpers. Marketplace LiveView UX is documented in [marketplace.md](marketplace.md); run `mix test test/marketplace_test.exs` after backend changes.
+197 tests cover gacha rotation, watchlist, activity feeds, marketplace domain logic, marketplace PubSub, LiveView smoke tests, batches, and Firebase auth helpers.
 
 **Contributing:** see [contributing.md](contributing.md) for PR expectations and code conventions. **Planned work:** [roadmap.md](roadmap.md). **CI:** [ci.md](ci.md) (runs on every PR).

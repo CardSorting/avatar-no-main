@@ -20,7 +20,7 @@ Rough sequencing for contributors — not hard release dates.
 | **M0** | Marketplace UX foundation | Browse, closing soon, recent sales, my activity, sell, polling, presenter labels | **Done** |
 | **M1** | Marketplace realtime & quality | PubSub bids, LiveView tests, client countdown hook | **Next** |
 | **M2** | Content completeness | All 9 character portraits; rotation exhaustion copy | **Next** |
-| **M3** | Integrator & ops | Marketplace OpenAPI, CI on PR, Firestore staging soak | In progress (CI done) |
+| **M3** | Integrator & ops | Marketplace OpenAPI, CI on PR, Firestore staging soak | In progress (CI + OpenAPI done) |
 | **M4** | Engagement & growth | Saved listings, email/push watchlist, price history | Planned |
 
 M1 and M2 can proceed in parallel (different skill sets: Elixir LiveView vs. art/catalog).
@@ -56,9 +56,9 @@ What the app does today — documented in detail in the linked guides.
 
 - Firebase auth (browser session + bearer API)
 - File-backed gacha registry/watchlist; in-memory dev marketplace/batches; Firestore prod path for batches, ledger, marketplace
-- 189 ExUnit tests; OpenAPI for batches
+- **197** ExUnit tests; OpenAPI for batches and marketplace
 
-→ [Development](development.md), [Authentication](authentication.md)
+→ [Development](development.md), [Authentication](authentication.md), [Marketplace API](marketplace-api.md)
 
 ---
 
@@ -68,10 +68,10 @@ These items directly extend the current UX strategy and are called out in [Known
 
 | Item | Status | Notes |
 |------|--------|-------|
-| **Real-time bid updates (PubSub)** | Next | Replace or supplement polling on listing detail and my activity; broadcast on `place_bid`, outbid, settle. Topic design TBD (`marketplace:auction:*` or hub-scoped). |
-| **Client-side countdown timers** | Next | Server labels today (`timeRemainingLabel`); add JS hook for second-by-second display without full page refresh |
-| **Saved listings / watchlist** | Planned | Save auctions; notify when outbid or ending soon — mirror forge watchlist patterns |
-| **LiveView test suite** | Next | `Phoenix.LiveViewTest` for mount, bid event, guest CTA, sort query params — none exist yet |
+| **Real-time bid updates (PubSub)** | Done | `Marketplace.Broadcasts` + `MarketplaceLiveSync`; topics `marketplace:auction:*`, `marketplace:user:*` |
+| **Client-side countdown timers** | Next | Server labels today; add JS hook for second-by-second display |
+| **Saved listings / watchlist** | Planned | Save auctions; notify when outbid or ending soon |
+| **LiveView test suite** | Started | `test/marketplace_live_test.exs` — expand bid/outbid coverage |
 | **Price history & charts** | Planned | Per-character floor over time; needs persisted sale snapshots beyond current recent-sales feed |
 | **Buy-now / fixed price** | Exploring | Today is auction-only; evaluate vs. credits escrow model |
 | **Collection offers** | Exploring | Bulk bid or offer on any listing in a hub — not in domain model |
@@ -86,15 +86,15 @@ flowchart LR
   D --> E[Price history store]
 ```
 
-1. **PubSub** — smallest user-visible win on listing detail; reuses existing `AvatarBackend.Events` wrapper
-2. **LiveView tests** — lock in behavior before more UI churn
+1. ~~**PubSub**~~ — shipped; polling remains as fallback on listing/my pages
+2. **LiveView tests** — expand beyond guest mount smoke tests
 3. **Countdown hook** — pure front-end; no domain change
 4. **Watchlist** — new store fields + my-activity tab
 5. **Price history** — Firestore aggregation or nightly rollups
 
-### Technical sketch — PubSub bids (M1)
+### Technical sketch — PubSub bids (shipped)
 
-Mirror existing gacha broadcasts; do not invent a parallel event system.
+Implemented in `AvatarBackend.Marketplace.Broadcasts` and `AvatarBackendWeb.MarketplaceLiveSync`.
 
 ```text
 Marketplace.place_bid/4
@@ -151,7 +151,7 @@ Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required
 
 | Item | Status | Notes |
 |------|--------|-------|
-| **Marketplace OpenAPI document** | Planned | Spec outline in [marketplace-api.md](marketplace-api.md); endpoint TBD |
+| **Marketplace OpenAPI document** | Done | `GET /api/marketplace/openapi` — [marketplace-api.md](marketplace-api.md#openapi) |
 | **Firestore staging guide** | Done | [production.md](production.md#staging-validation-roadmap-m3) |
 | **Webhook on auction settled** | Exploring | For external indexers or Discord bots |
 | **Pagination cursors** | Planned | Discover and recent-sales use limits; add stable cursors for large catalogs |
@@ -165,7 +165,7 @@ Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required
 |------|--------|-------|
 | **CI pipeline** | Done | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) — see [CI guide](ci.md) |
 | **Firestore marketplace in staging** | Planned | Dev uses `Store.InMemory`; validate Firestore adapter under load |
-| **Legal / policy pages** | Planned | `/legal/*` terms, privacy — not present (legacy Next.js scratchpad item) |
+| **Legal / policy pages** | Planned | `/legal/*` terms, privacy — see [legal.md](legal.md) |
 | **Observability** | Exploring | Structured logs for bid/settle; health check extensions |
 | **Credit purchase flow** | Exploring | Today credits come from forge/game loop; no Stripe checkout in tree |
 
@@ -178,12 +178,14 @@ Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required
 | **Contributing guide** | Done | [contributing.md](contributing.md) |
 | **Roadmap** | Done | This file |
 | **LiveView architecture diagram** | Done | [architecture/liveview-realtime.md](architecture/liveview-realtime.md) |
-| **ADR / decision log** | Started | [decisions/](decisions/README.md) — 001 polling, 002 character hubs |
+| **ADR / decision log** | Started | [decisions/](decisions/README.md) — 001 polling, 002 hubs, 003 escrow |
 | **CI documentation** | Done | [ci.md](ci.md) |
 | **Production guide** | Done | [production.md](production.md) |
 | **Marketplace API reference** | Done | [marketplace-api.md](marketplace-api.md) |
 | **Domain model** | Done | [architecture/domain-model.md](architecture/domain-model.md) |
 | **Portrait contribution guide** | Done | [gacha-content.md](gacha-content.md#portrait-contribution-guide) + GitHub issue template |
+| **Security guide** | Done | [security.md](security.md) |
+| **Legal pages outline** | Done | [legal.md](legal.md) — routes not implemented |
 
 ---
 
@@ -230,3 +232,5 @@ When you complete a roadmap item, update:
 - [Architecture decisions](decisions/README.md) — ADR index
 - [LiveView realtime](architecture/liveview-realtime.md) — PubSub vs polling
 - [CI](ci.md) — GitHub Actions
+- [Security](security.md)
+- [Legal (planned)](legal.md)
