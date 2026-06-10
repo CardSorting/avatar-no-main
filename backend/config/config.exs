@@ -27,9 +27,12 @@ config :avatar_backend, AvatarBackendWeb.Endpoint,
   secret_key_base:
     System.get_env("SECRET_KEY_BASE") ||
       "dev_only_secret_key_base_change_me_in_production_0123456789abcdef0123456789",
+  live_view: [signing_salt: "avatar_lv_signing_salt"],
   server: true
 
 config :phoenix, :json_library, Jason
+
+config :phoenix, :filter_parameters, ["password", "secret", "referenceImage", "image"]
 
 config :avatar_backend, AvatarBackend.Batches,
   max_global_concurrency:

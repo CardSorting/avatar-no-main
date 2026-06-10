@@ -1,10 +1,6 @@
 #!/usr/bin/env node
 /**
  * Creates a parent-anchored collection batch via POST /api/batches.
- *
- * Usage:
- *   node scripts/trigger-collection-batch.mjs
- *   BATCH_API_URL=http://localhost:4000/api node scripts/trigger-collection-batch.mjs
  */
 
 import fs from 'node:fs';
@@ -12,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const recipesPath = path.join(rootDir, 'scripts/collection-recipes.json');
 
 function loadEnvFile(filePath) {
   if (!fs.existsSync(filePath)) return;
@@ -32,6 +29,56 @@ function loadEnvFile(filePath) {
   }
 }
 
+function section(label, value) {
+  if (!value) return null;
+  if (typeof value.description === 'string') return `${label}: ${value.description}`;
+  const parts = Object.values(value).flatMap((entry) => {
+    if (typeof entry === 'string') return [entry];
+    if (entry && typeof entry.description === 'string') return [entry.description];
+    return [];
+  });
+  return parts.length ? `${label}: ${parts.join(', ')}` : null;
+}
+
+function recipeToPrompt(id, recipe) {
+  return [
+    `Transform this portrait into ${id} PFP style. Preserve face identity, bone structure, and pose from the base image.`,
+    section('Background', recipe.background),
+    section('Costume', recipe.costume_visible_region_only),
+    section('Accessories', recipe.accessories),
+    section('VFX', recipe.vfx_sfx),
+    section('Additional elements', recipe.additional_elements),
+    section('Facial expression', recipe.facial_expression),
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
+function buildSpec() {
+  if (fs.existsSync(recipesPath)) {
+    const recipes = JSON.parse(fs.readFileSync(recipesPath, 'utf8'));
+    return {
+      prompt:
+        process.env.COLLECTION_BASE_PROMPT ||
+        recipes.basePrompt ||
+        'A close-up portrait of a futuristic cyberpunk character, neon lighting, detailed digital art style',
+      model: process.env.BATCH_MODEL || recipes.model || 'google/gemini-2.5-flash-image',
+      styleEdits: (recipes.styleEdits || []).map(({ id, prompt, recipe }) => ({
+        id,
+        prompt: prompt || recipeToPrompt(id, recipe),
+      })),
+    };
+  }
+
+  return {
+    prompt:
+      process.env.COLLECTION_BASE_PROMPT ||
+      'A close-up portrait of a futuristic cyberpunk character, neon lighting, detailed digital art style',
+    model: process.env.BATCH_MODEL || 'google/gemini-2.5-flash-image',
+    styleEdits: [],
+  };
+}
+
 loadEnvFile(path.join(rootDir, '.env'));
 loadEnvFile(path.join(rootDir, '.env.local'));
 
@@ -47,27 +94,7 @@ function apiBase() {
   }
 }
 
-const model = process.env.BATCH_MODEL || 'google/gemini-2.5-flash-image';
-
-const payload = {
-  jobs: [
-    {
-      prompt: process.env.COLLECTION_BASE_PROMPT || 'Studio portrait of a cyberpunk street vendor, cinematic lighting',
-      model,
-      styleEdits: [
-        {
-          id: 'neon_rim',
-          prompt: process.env.STYLE_EDIT_1 || 'neon cyberpunk rim lighting, preserve face and pose',
-        },
-        {
-          id: 'clay_texture',
-          prompt: process.env.STYLE_EDIT_2 || 'soft pastel clay material, preserve identity',
-        },
-      ],
-    },
-  ],
-};
-
+const payload = { jobs: [buildSpec()] };
 const url = `${apiBase()}/batches`;
 const idempotencyKey = process.env.IDEMPOTENCY_KEY || `collection-${Date.now()}`;
 

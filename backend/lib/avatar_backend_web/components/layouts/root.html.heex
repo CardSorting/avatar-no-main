@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <.live_title default="Avatar Forge">
+      {assigns[:page_title]}
+    </.live_title>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
+    <script
+      defer
+      phx-track-static
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/phoenix@1.7.21/priv/static/phoenix.min.js"
+    >
+    </script>
+    <script
+      defer
+      phx-track-static
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/phoenix_live_view@1.0.18/priv/static/phoenix_live_view.min.js"
+    >
+    </script>
+    <script defer>
+      document.addEventListener("DOMContentLoaded", function () {
+        const csrfToken = document
+          .querySelector("meta[name='csrf-token']")
+          .getAttribute("content");
+        const liveSocket = new LiveSocket("/live", Socket, {
+          params: { _csrf_token: csrfToken },
+        });
+        liveSocket.connect();
+        window.liveSocket = liveSocket;
+      });
+    </script>
+  </head>
+  <body>
+    {@inner_content}
+  </body>
+</html>

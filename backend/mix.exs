@@ -25,6 +25,8 @@ defmodule AvatarBackend.MixProject do
   defp deps do
     [
       {:phoenix, "~> 1.7"},
+      {:phoenix_live_view, "~> 1.0"},
+      {:phoenix_html, "~> 4.1"},
       {:phoenix_pubsub, "~> 2.1"},
       {:bandit, "~> 1.5"},
       {:plug, "~> 1.16"},

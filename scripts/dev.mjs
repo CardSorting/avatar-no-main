@@ -207,7 +207,7 @@ try {
     process.stdout.write(`[dev] Port ${requestedPort} is busy; using ${backendPort}.\n`);
   }
 
-  process.stdout.write(`[dev] Starting headless API on http://localhost:${backendPort}\n`);
+  process.stdout.write(`[dev] Starting API + LiveView on http://localhost:${backendPort}\n`);
 
   child = spawn('mix', ['run', '--no-halt'], {
     cwd: backendDir,
@@ -230,7 +230,7 @@ try {
   });
 
   await waitForBackend();
-  process.stdout.write(`[dev] Ready. No auth required — local single-user API.\n`);
+  process.stdout.write(`[dev] Ready. UI at http://localhost:${backendPort} — no auth required.\n`);
 } catch (error) {
   process.stderr.write(`[dev] ${error.message}\n`);
   shutdown(1);

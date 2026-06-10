@@ -1,0 +1,43 @@
+{
+  "basePrompt": "A close-up portrait of a futuristic cyberpunk character, neon lighting, detailed digital art style, sharp focus on face, premium PFP composition",
+  "model": "google/gemini-2.5-flash-image",
+  "styleEdits": [
+    {
+      "id": "pfp_neon_arcade_runner",
+      "recipe": {
+        "background": {
+          "description": "dark navy gradient with faint pixel glow noise"
+        },
+        "costume_visible_region_only": {
+          "description": "cropped tech-jacket collar with neon piping along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "neon joystick hair clip near the temple",
+          "secondary": "D-pad ear cuff hugging the ear rim",
+          "micro_details": "LED pixel face stickers under each eye",
+          "material_notes": "chrome polymer, matte nylon, LED acrylic"
+        },
+        "vfx_sfx": {
+          "description": "soft RGB scanline glow washing across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny holographic power-up icons floating near the temples"
+        },
+        "facial_expression": {
+          "description": "confident gamer grin, pixel-reflected pupils, electric blush under the eyes"
+        }
+      }
+    },
+    {
+      "id": "pfp_crimson_samurai",
+      "recipe": {
+        "background": {
+          "description": "deep crimson fog with falling embers"
+        },
+        "facial_expression": {
+          "description": "stoic focused expression, golden eyes"
+        }
+      }
+    }
+  ]
+}

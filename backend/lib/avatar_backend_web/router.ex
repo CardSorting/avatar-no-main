@@ -1,5 +1,14 @@
 defmodule AvatarBackendWeb.Router do
-  use Phoenix.Router
+  use AvatarBackendWeb, :router
+
+  pipeline :browser do
+    plug :accepts, ["html"]
+    plug :fetch_session
+    plug :fetch_live_flash
+    plug :put_root_layout, html: {AvatarBackendWeb.Layouts, :root}
+    plug :protect_from_forgery
+    plug AvatarBackendWeb.Plugs.AssignLocalUser
+  end
 
   pipeline :json_in do
     plug AvatarBackendWeb.Plugs.JsonContentType
@@ -7,6 +16,15 @@ defmodule AvatarBackendWeb.Router do
 
   pipeline :local_user do
     plug AvatarBackendWeb.Plugs.AssignLocalUser
+  end
+
+  scope "/", AvatarBackendWeb do
+    pipe_through :browser
+
+    live_session :browser, on_mount: [{AvatarBackendWeb.LiveUser, :default}] do
+      live "/", HomeLive, :index
+      live "/batches/:id", BatchLive, :show
+    end
   end
 
   scope "/", AvatarBackendWeb do

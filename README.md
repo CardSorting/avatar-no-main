@@ -1,6 +1,6 @@
 # Avatar Forge
 
-Headless single-user local avatar generation API. Elixir/Phoenix backend with OpenRouter image generation and batch orchestration. No frontend, no authentication — bind locally and call the HTTP API directly.
+Single-user local avatar generation. Elixir/Phoenix backend with OpenRouter image generation, batch orchestration, and a built-in LiveView UI. No authentication — bind locally and use the web UI or HTTP API directly.
 
 ## Prerequisites
 
@@ -34,6 +34,15 @@ Headless single-user local avatar generation API. Elixir/Phoenix backend with Op
    ```
 
    The server listens on `http://localhost:4000` by default.
+
+## LiveView UI
+
+Open `http://localhost:4000` in a browser:
+
+- **Single avatar** — enter a prompt and generate one image inline
+- **Batch** — enter one prompt per line, then watch live progress on the batch page
+
+Batch pages subscribe to PubSub for real-time job and progress updates.
 
 ## API
 
@@ -70,6 +79,20 @@ Or without HTTP (direct Elixir):
 ```sh
 npm run trigger:collection:backend
 ```
+
+### Collection test (writes to `collection/`)
+
+Runs a full base + style-edit batch, waits for the local queue, and saves `manifest.json` plus images:
+
+```sh
+# requires OPENROUTER_API_KEY in .env
+npm run test:collection
+
+# mock mode (no API key — 1×1 placeholder PNGs)
+npm run test:collection:mock
+```
+
+Output lands in `collection/` with one unique batch per run (`manifest.json` records `batchId` and `collectionId`).
 
 ## Batch orchestration
 

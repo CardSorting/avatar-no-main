@@ -10,6 +10,7 @@ config :avatar_backend,
 config :avatar_backend, AvatarBackendWeb.Endpoint,
   http: [ip: {127, 0, 0, 1}, port: String.to_integer(System.get_env("TEST_PORT") || "4002")],
   secret_key_base: String.duplicate("test_secret_key_base_0123456789abcdef", 2),
+  live_view: [signing_salt: "test_lv_signing_salt"],
   server: false
 
 config :avatar_backend, AvatarBackend.Batches,
