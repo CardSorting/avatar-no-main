@@ -2,15 +2,9 @@
 /**
  * Creates a parent-anchored collection batch via POST /api/batches.
  *
- * Backend assigns collection_<baseJobId> to the base job and all styleEdits.
- *
  * Usage:
- *   node scripts/trigger-collection-batch.mjs
- *   FIREBASE_ID_TOKEN="<real id token>" node scripts/trigger-collection-batch.mjs
- *   BATCH_API_URL=http://localhost:4000/api FIREBASE_UID=my-uid node scripts/trigger-collection-batch.mjs
- *
- * Local dev: start the backend with signature verification off (npm run dev does this
- * when VERIFY_FIREBASE_SIGNATURE=false in .env), then run this script without a token.
+ *   AVATAR_API_KEY=your-key node scripts/trigger-collection-batch.mjs
+ *   BATCH_API_URL=http://localhost:4000/api node scripts/trigger-collection-batch.mjs
  */
 
 import fs from 'node:fs';
@@ -42,11 +36,7 @@ loadEnvFile(path.join(rootDir, '.env'));
 loadEnvFile(path.join(rootDir, '.env.local'));
 
 function apiBase() {
-  const raw =
-    process.env.BATCH_API_URL ||
-    (process.env.USE_LOCAL_BATCH_API === '1' ? 'http://localhost:4000/api' : null) ||
-    process.env.NEXT_PUBLIC_AVATAR_API_URL ||
-    'http://localhost:4000/api';
+  const raw = process.env.BATCH_API_URL || 'http://localhost:4000/api';
   try {
     const parsed = new URL(raw);
     if (parsed.pathname.endsWith('/api/avatar')) return `${parsed.origin}/api`;
@@ -57,32 +47,12 @@ function apiBase() {
   }
 }
 
-function base64UrlJson(value) {
-  return Buffer.from(JSON.stringify(value))
-    .toString('base64')
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/g, '');
+const apiKey = process.env.AVATAR_API_KEY;
+if (!apiKey) {
+  console.error('AVATAR_API_KEY is required');
+  process.exit(1);
 }
 
-/** Unsigned dev token (works when VERIFY_FIREBASE_SIGNATURE=false). */
-function devFirebaseToken(uid, projectId) {
-  const now = Math.floor(Date.now() / 1000);
-  const claims = {
-    sub: uid,
-    exp: now + 3600,
-    iat: now,
-    auth_time: now,
-    iss: `https://securetoken.google.com/${projectId}`,
-    aud: projectId,
-    email_verified: true,
-  };
-  return `header.${base64UrlJson(claims)}.sig`;
-}
-
-const projectId = process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || 'shopmore-1e34b';
-const uid = process.env.FIREBASE_UID || 'collection-trigger-dev';
-const token = process.env.FIREBASE_ID_TOKEN?.trim() || devFirebaseToken(uid, projectId);
 const model = process.env.BATCH_MODEL || 'google/gemini-2.5-flash-image';
 
 const payload = {
@@ -108,13 +78,12 @@ const url = `${apiBase()}/batches`;
 const idempotencyKey = process.env.IDEMPOTENCY_KEY || `collection-${Date.now()}`;
 
 console.log(`POST ${url}`);
-console.log(`uid=${uid} (use FIREBASE_ID_TOKEN for production)`);
 
 const response = await fetch(url, {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    Authorization: `Bearer ${token}`,
+    Authorization: `Bearer ${apiKey}`,
     'Idempotency-Key': idempotencyKey,
   },
   body: JSON.stringify(payload),

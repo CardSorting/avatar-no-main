@@ -44,7 +44,7 @@ defmodule AvatarBackend.PromptPlanner.OpenRouter do
 
     headers = [
       {"authorization", "Bearer #{api_key}"},
-      {"http-referer", System.get_env("NEXT_PUBLIC_SITE_URL") || "https://galx.ai"},
+      {"http-referer", System.get_env("OPENROUTER_HTTP_REFERER") || "https://avatar-forge.local"},
       {"x-title", "galx.ai"}
     ]
 

@@ -3,20 +3,13 @@ defmodule AvatarBackend.Batches.LimitsTest do
 
   alias AvatarBackend.Batches.Limits
 
-  test "for_subscription_tier applies studio overrides from billing plans" do
+  test "for_subscription_tier applies studio overrides from config" do
     limits = Limits.for_subscription_tier("studio")
 
     assert limits.subscription_tier == "studio"
     assert limits.max_jobs_per_batch == 150
     assert limits.max_collection_tiers == 12
     assert limits.max_edits_per_tier == 75
-  end
-
-  test "for_subscription_tier applies creator overrides from billing plans" do
-    limits = Limits.for_subscription_tier("creator")
-
-    assert limits.max_collection_tiers == 10
-    assert limits.max_edits_per_tier == 60
   end
 
   test "for_subscription_tier keeps free defaults without overrides" do

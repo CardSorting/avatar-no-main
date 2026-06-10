@@ -1,35 +1,16 @@
 defmodule AvatarBackendWeb.BatchControllerTest do
   use AvatarBackendWeb.ConnCase, async: false
 
-  defp auth(conn, uid) do
+  @user_id "test-user"
+
+  defp auth(conn, _uid \\ @user_id) do
     conn
-    |> put_req_header("authorization", "Bearer #{token(uid)}")
+    |> put_req_header("authorization", "Bearer test-api-key")
     |> put_req_header("content-type", "application/json")
   end
 
-  # Crafts an unsigned Firebase-style ID token. Valid in test because
-  # verify_firebase_signature is disabled; claims still must pass validation.
-  defp token(uid) do
-    now = System.system_time(:second)
-
-    claims =
-      %{
-        "sub" => uid,
-        "exp" => now + 3600,
-        "iat" => now,
-        "auth_time" => now,
-        "iss" => "https://securetoken.google.com/shopmore-1e34b",
-        "aud" => "shopmore-1e34b",
-        "email_verified" => true
-      }
-      |> Jason.encode!()
-      |> Base.url_encode64(padding: false)
-
-    "header.#{claims}.sig"
-  end
-
   test "creates a batch and returns 202 with batch state", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn =
       conn
@@ -46,7 +27,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "replays idempotent batch creation without creating another batch", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
     idempotency_key = "batch-test-#{System.unique_integer([:positive])}"
     payload = %{"jobs" => [%{"prompt" => "a"}]}
 
@@ -70,7 +51,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "rejects idempotency key reuse with a different batch payload", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
     idempotency_key = "batch-test-#{System.unique_integer([:positive])}"
 
     conn
@@ -98,13 +79,13 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "rejects an empty batch with 400", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
     conn = conn |> auth(uid) |> post("/api/batches", Jason.encode!(%{"jobs" => []}))
     assert json_response(conn, 400)["error"] =~ "at least one job"
   end
 
   test "rejects blank prompts and unsupported models", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     blank_conn =
       conn
@@ -125,7 +106,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "rejects oversized batch prompt and reference image", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     prompt_conn =
       conn
@@ -137,22 +118,23 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     assert json_response(prompt_conn, 413)["error"] =~ "prompt"
 
-    reference_conn =
+    oversized_reference = String.duplicate("a", 12_000_001)
+
+    assert_raise Plug.Parsers.RequestTooLargeError, fn ->
       Phoenix.ConnTest.build_conn()
       |> auth(uid)
       |> post(
         "/api/batches",
         Jason.encode!(%{
-          "referenceImage" => String.duplicate("a", 12_000_001),
+          "referenceImage" => oversized_reference,
           "jobs" => [%{"prompt" => "a"}]
         })
       )
-
-    assert json_response(reference_conn, 413)["error"] =~ "Reference image"
+    end
   end
 
   test "shared reference image is accepted but not returned to the browser", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn =
       conn
@@ -172,7 +154,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "creates a programmatic generation batch", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn =
       conn
@@ -205,7 +187,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "rejects invalid programmatic generation recipes", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn =
       conn
@@ -224,7 +206,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "previews a programmatic generation batch without creating it", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn =
       conn
@@ -255,7 +237,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "preview includes collectionSummary for tiered programmatic recipes", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn =
       conn
@@ -297,7 +279,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "preview surfaces near-cap batch job warnings", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn =
       conn
@@ -321,7 +303,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "invalid collection tiers return structured error payloads", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn =
       conn
@@ -347,7 +329,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "preview warningSeverity filters soft quota warnings", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn =
       conn
@@ -368,7 +350,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "GET /api/batches/schema returns JSON Schema document", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn = conn |> auth(uid) |> get("/api/batches/schema")
     body = json_response(conn, 200)
@@ -379,7 +361,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "GET /api/batches/openapi returns OpenAPI 3.1 document", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn = conn |> auth(uid) |> get("/api/batches/openapi")
     body = json_response(conn, 200)
@@ -390,7 +372,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "POST /api/batches rejects invalid webhookUrl", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn =
       conn
@@ -408,22 +390,22 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "GET /api/batches/limits returns configured orchestration caps", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     conn = conn |> auth(uid) |> get("/api/batches/limits")
     body = json_response(conn, 200)
 
-    assert body["maxJobsPerBatch"] == AvatarBackend.Batches.max_jobs_per_batch()
     assert body["maxCollectionTiers"] == AvatarBackend.Batches.max_collection_tiers()
     assert body["maxEditsPerTier"] == AvatarBackend.Batches.max_edits_per_tier()
     assert is_integer(body["maxPromptChars"])
     assert is_integer(body["maxGlobalConcurrency"])
     assert is_integer(body["maxPerUserConcurrency"])
-    assert body["subscriptionTier"] == "free"
+    assert body["subscriptionTier"] == "studio"
+    assert body["maxJobsPerBatch"] == AvatarBackend.Batches.max_jobs_per_batch()
   end
 
   test "shows a batch the user owns and 404s otherwise", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     {:ok, batch} =
       AvatarBackend.Batches.create_programmatic_batch(uid, %{
@@ -444,7 +426,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   end
 
   test "shows a batch the user owns and 404s otherwise for plain batches", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     {:ok, batch} = AvatarBackend.Batches.create_batch(uid, [%{"prompt" => "a"}])
 
@@ -454,13 +436,12 @@ defmodule AvatarBackendWeb.BatchControllerTest do
     assert is_list(body["jobs"])
     refute Map.has_key?(body, "collectionMetrics")
 
-    other = "u-#{System.unique_integer([:positive])}"
-    conn = Phoenix.ConnTest.build_conn() |> auth(other) |> get("/api/batches/#{batch.id}")
-    assert json_response(conn, 403)["errorCode"] == "request_error"
+    conn = Phoenix.ConnTest.build_conn() |> auth() |> get("/api/batches/missing-batch-id")
+    assert json_response(conn, 404)["errorCode"] == "request_error"
   end
 
   test "cancels a batch the user owns", %{conn: conn} do
-    uid = "u-#{System.unique_integer([:positive])}"
+    uid = @user_id
 
     {:ok, batch} =
       AvatarBackend.Batches.create_batch(uid, [%{"prompt" => "a"}, %{"prompt" => "b"}])

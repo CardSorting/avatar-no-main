@@ -13,7 +13,7 @@ defmodule AvatarBackendWeb.BatchController do
 
   @doc "POST /api/batches — create a batch of avatar jobs."
   def create(conn, params) do
-    uid = conn.assigns.firebase_uid
+    uid = conn.assigns.user_id
 
     idempotency_key = idempotency_key(conn)
     fingerprint = request_fingerprint(params)
@@ -95,7 +95,7 @@ defmodule AvatarBackendWeb.BatchController do
 
   @doc "GET /api/batches/:id — batch state and jobs."
   def show(conn, %{"id" => batch_id}) do
-    uid = conn.assigns.firebase_uid
+    uid = conn.assigns.user_id
 
     case Batches.get_batch(batch_id) do
       {:ok, %Batch{user_id: ^uid} = batch} ->
@@ -119,7 +119,7 @@ defmodule AvatarBackendWeb.BatchController do
 
   @doc "DELETE /api/batches/:id — cancel a batch."
   def cancel(conn, %{"id" => batch_id}) do
-    uid = conn.assigns.firebase_uid
+    uid = conn.assigns.user_id
 
     case Batches.cancel_batch(uid, batch_id) do
       {:ok, %Batch{} = batch} -> json(conn, Batch.to_map(batch))
@@ -322,7 +322,7 @@ defmodule AvatarBackendWeb.BatchController do
   end
 
   defp user_limits(conn) do
-    Batches.batch_limits_for_user(conn.assigns.firebase_uid, conn.assigns[:id_token])
+    Batches.batch_limits_for_user(conn.assigns.user_id)
   end
 
   defp warning_severity(%{"warningSeverity" => severity}) when is_binary(severity) do

@@ -8,8 +8,8 @@ defmodule AvatarBackendWeb.AvatarController do
   import Plug.Conn
 
   def create(conn, params) do
-    uid = conn.assigns.firebase_uid
-    token = conn.assigns.id_token
+    uid = conn.assigns.user_id
+    token = nil
 
     idempotency_key =
       conn |> get_req_header("idempotency-key") |> List.first() |> normalize_idempotency_key()

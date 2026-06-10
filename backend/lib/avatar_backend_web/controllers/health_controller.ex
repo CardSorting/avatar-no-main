@@ -4,11 +4,10 @@ defmodule AvatarBackendWeb.HealthController do
   def show(conn, _params) do
     json(conn, %{
       "status" => "ok",
-      "auth" => "firebase",
-      "credits" => "firestore",
-      "billing" => "stripe",
-      "realtime" => "phoenix_pubsub",
-      "version" => 5
+      "mode" => "headless",
+      "auth" => "api_key",
+      "credits" => "local",
+      "version" => 6
     })
   end
 end

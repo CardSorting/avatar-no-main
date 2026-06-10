@@ -18,20 +18,4 @@ defmodule AvatarBackendWeb.AvatarControllerTest do
 
     assert json_response(conn, 415)["error"] =~ "application/json"
   end
-
-  test "rejects a disallowed cross-origin POST with 403", %{conn: conn} do
-    # require_browser_origin is false in test, so an explicitly mismatched origin
-    # against a configured origin is what triggers the denial.
-    original = Application.get_env(:avatar_backend, :frontend_origin)
-    Application.put_env(:avatar_backend, :frontend_origin, "http://localhost:3000")
-    on_exit(fn -> Application.put_env(:avatar_backend, :frontend_origin, original) end)
-
-    conn =
-      conn
-      |> put_req_header("content-type", "application/json")
-      |> put_req_header("origin", "http://evil.example")
-      |> post("/api/avatar", "{}")
-
-    assert json_response(conn, 403)["error"] == "Origin not allowed"
-  end
 end

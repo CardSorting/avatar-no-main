@@ -4,7 +4,7 @@
 
 alias AvatarBackend.Batches
 
-uid = System.get_env("FIREBASE_UID") || "collection-trigger-dev"
+uid = System.get_env("AVATAR_USER_ID") || "local"
 
 spec = %{
   "prompt" => System.get_env("COLLECTION_BASE_PROMPT") ||

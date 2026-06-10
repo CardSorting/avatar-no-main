@@ -6,8 +6,9 @@ defmodule AvatarBackendWeb.HealthControllerTest do
     body = json_response(conn, 200)
 
     assert body["status"] == "ok"
-    assert body["auth"] == "firebase"
-    assert body["realtime"] == "phoenix_pubsub"
+    assert body["mode"] == "headless"
+    assert body["auth"] == "api_key"
+    assert body["credits"] == "local"
   end
 
   test "/health carries the baseline security headers", %{conn: conn} do

@@ -19,21 +19,13 @@ defmodule AvatarBackend.Batches.Limits do
   end
 
   @doc """
-  Returns effective limits for a user, merging tier overrides from Firestore subscription data.
+  Returns effective limits from runtime configuration for the single-user app.
   """
-  def for_user(uid, token \\ nil) when is_binary(uid) do
-    case AvatarBackend.Firestore.get_user_credits(uid, token) do
-      {:ok, %{tier: tier, batch_limits: batch_limits}} when is_map(batch_limits) ->
-        base_limits()
-        |> Map.merge(batch_limits)
-        |> Map.put(:subscription_tier, tier || "free")
+  def for_user(_uid, _token \\ nil) do
+    tier = Application.get_env(:avatar_backend, :subscription_tier, "studio")
 
-      {:ok, %{tier: tier}} when is_binary(tier) and tier != "" ->
-        for_subscription_tier(tier)
-
-      _ ->
-        for_subscription_tier("free")
-    end
+    base_limits()
+    |> Map.put(:subscription_tier, tier)
   end
 
   @doc """
@@ -60,13 +52,7 @@ defmodule AvatarBackend.Batches.Limits do
     cfg = Application.get_env(:avatar_backend, AvatarBackend.Batches, [])
     config_overrides = cfg[:tier_batch_limits] || %{}
 
-    overrides =
-      config_overrides
-      |> Map.get(tier)
-      |> case do
-        nil -> AvatarBackend.Billing.batch_limits_for_tier(tier)
-        tier_limits -> tier_limits
-      end
+    overrides = Map.get(config_overrides, tier)
 
     case overrides do
       nil -> base

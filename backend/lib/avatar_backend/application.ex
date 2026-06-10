@@ -9,9 +9,9 @@ defmodule AvatarBackend.Application do
       [
         {Phoenix.PubSub, name: AvatarBackend.PubSub},
         AvatarBackend.FirebaseAdmin,
+        AvatarBackend.LocalCredits,
         AvatarBackend.Idempotency,
-        AvatarBackend.RateLimiter,
-        AvatarBackend.Billing
+        AvatarBackend.RateLimiter
       ] ++
         batch_store_children() ++
         [
@@ -32,8 +32,6 @@ defmodule AvatarBackend.Application do
     :ok
   end
 
-  # The batch store only needs a process for the in-memory implementation;
-  # the Firestore store is stateless.
   defp batch_store_children do
     store = AvatarBackend.Batches.store_impl()
 

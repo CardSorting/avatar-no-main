@@ -12,8 +12,8 @@ defmodule AvatarBackend.Avatar do
   require Logger
 
   alias AvatarBackend.{
+    Credits,
     Events,
-    Firestore,
     Idempotency,
     ImageStorage,
     OpenRouter,
@@ -79,7 +79,7 @@ defmodule AvatarBackend.Avatar do
          action = Map.get(payload, "action"),
          cost = get_credit_cost(action, model),
          {:ok, reservation} <-
-           Firestore.spend_credits(uid, token, cost, model, request_id, action) do
+           Credits.spend_credits(uid, token, cost, model, request_id, action) do
       broadcast(uid, request_id, "generation_started", %{
         "generationId" => request_id,
         "action" => action,
@@ -162,11 +162,8 @@ defmodule AvatarBackend.Avatar do
       {:error, :missing_idempotency_key} ->
         {:error, 400, %{"error" => "Idempotency-Key header is required"}}
 
-      {:error, :firestore_unavailable} ->
-        {:error, 503, %{"error" => "Billing service temporarily unavailable"}}
-
-      {:error, :firestore_write_failed} ->
-        {:error, 503, %{"error" => "Unable to reserve credits right now"}}
+      {:error, :credits_unavailable} ->
+        {:error, 503, %{"error" => "Credit service temporarily unavailable"}}
 
       {:error, :invalid_uid} ->
         {:error, 401, %{"error" => "Unauthorized"}}
@@ -194,7 +191,7 @@ defmodule AvatarBackend.Avatar do
   end
 
   defp refund_after_failure(uid, token, cost) do
-    case Firestore.refund_credits(uid, token, cost) do
+    case Credits.refund_credits(uid, token, cost) do
       {:ok, _} -> :ok
       refund_error -> Logger.error("Credit refund failed for #{uid}: #{inspect(refund_error)}")
     end
