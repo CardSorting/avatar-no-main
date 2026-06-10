@@ -101,7 +101,7 @@ defmodule AvatarBackend.MarketplaceTest do
 
     assert card["activeAuctions"] == 1
     assert card["floorPrice"] == 40
-    assert card["listingsLabel"] == "1 live listing"
+    assert card["listingsLabel"] == "1 for sale"
     assert card["previewImageUrl"]
   end
 

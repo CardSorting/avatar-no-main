@@ -2,27 +2,37 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   @moduledoc false
   use AvatarBackendWeb, :html
 
+  alias AvatarBackend.Marketplace.Presenter
+
   attr :active, :atom, required: true
   attr :signed_in, :boolean, default: false
+  attr :ending_soon_count, :integer, default: 0
 
   def nav_tabs(assigns) do
     ~H"""
     <nav class="marketplace-tabs" aria-label="Marketplace sections">
-      <.tab_link label="Browse" to={~p"/marketplace"} active={@active == :browse} />
-      <.tab_link label="Ending soon" to={~p"/marketplace/ending-soon"} active={@active == :ending_soon} />
-      <.tab_link
-        :if={@signed_in}
-        label="My activity"
-        to={~p"/marketplace/my"}
-        active={@active == :my}
-      />
-      <.tab_link
-        :if={@signed_in}
-        label="Sell"
-        to={~p"/marketplace/sell"}
-        active={@active == :sell}
-      />
-      <.tab_link :if={not @signed_in} label="Sign in to sell" to={~p"/login"} active={false} />
+      <div class="marketplace-tabs-scroll">
+        <.tab_link label="Collections" to={~p"/marketplace"} active={@active == :browse} />
+        <.tab_link
+          label="Closing soon"
+          to={~p"/marketplace/ending-soon"}
+          active={@active == :ending_soon}
+          badge={@ending_soon_count}
+        />
+        <.tab_link
+          :if={@signed_in}
+          label="My bids & listings"
+          to={~p"/marketplace/my"}
+          active={@active == :my}
+        />
+        <.tab_link
+          :if={@signed_in}
+          label="Sell an avatar"
+          to={~p"/marketplace/sell"}
+          active={@active == :sell}
+        />
+        <.tab_link :if={not @signed_in} label="Sign in to sell" to={~p"/login"} active={false} />
+      </div>
     </nav>
     """
   end
@@ -30,12 +40,217 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   attr :label, :string, required: true
   attr :to, :string, required: true
   attr :active, :boolean, default: false
+  attr :badge, :integer, default: 0
 
   defp tab_link(assigns) do
     ~H"""
-    <a href={@to} class={["marketplace-tab", @active && "marketplace-tab-active"]}>
+    <a
+      href={@to}
+      class={["marketplace-tab", @active && "marketplace-tab-active"]}
+      aria-current={if @active, do: "page", else: false}
+    >
       {@label}
+      <span :if={@badge > 0} class="marketplace-tab-badge">{@badge}</span>
     </a>
+    """
+  end
+
+  def how_it_works(assigns) do
+    ~H"""
+    <details class="marketplace-how panel">
+      <summary aria-labelledby="marketplace-how-title">
+        <span id="marketplace-how-title">How the marketplace works</span>
+      </summary>
+      <ol class="marketplace-steps">
+        <li>
+          <strong>1. Collect an avatar</strong>
+          <span>Open packs in the Forge until your avatar image is ready.</span>
+        </li>
+        <li>
+          <strong>2. Browse & bid</strong>
+          <span>Find a listing you like and enter a bid in credits before time runs out.</span>
+        </li>
+        <li>
+          <strong>3. Win the auction</strong>
+          <span>The highest bid when the timer ends wins. Outbid? Your credits come back.</span>
+        </li>
+      </ol>
+    </details>
+    """
+  end
+
+  def guest_banner(assigns) do
+    ~H"""
+    <div class="marketplace-guest-bar panel" role="region" aria-label="Sign in prompt">
+      <div>
+        <strong>Sign in to bid or sell</strong>
+        <p>Create a free account to place bids, track your listings, and list avatars from your collection.</p>
+      </div>
+      <div class="marketplace-guest-actions">
+        <a href={~p"/login"} class="button">Sign in</a>
+        <a href={~p"/forge"} class="marketplace-link">Get avatars first →</a>
+      </div>
+    </div>
+    """
+  end
+
+  attr :query, :string, default: ""
+
+  def search_bar(assigns) do
+    ~H"""
+    <form class="marketplace-search" phx-change="search" phx-submit="search">
+      <label class="marketplace-search-label">
+        <span class="marketplace-sort-label">Search collections</span>
+        <input
+          type="search"
+          name="q"
+          value={@query}
+          placeholder="Search by character name…"
+          autocomplete="off"
+          aria-label="Search collections by name"
+        />
+      </label>
+    </form>
+    """
+  end
+
+  attr :category, :string, default: ""
+  attr :query, :string, default: ""
+
+  def active_filters(assigns) do
+    ~H"""
+    <div :if={@category != "" or @query != ""} class="marketplace-active-filters" role="status">
+      <span class="marketplace-active-filters-label">Showing:</span>
+      <a :if={@category != ""} href={filter_clear_url(@category, @query, :category)} class="marketplace-filter-chip">
+        {format_category(@category)} ×
+      </a>
+      <a :if={@query != ""} href={filter_clear_url(@category, @query, :query)} class="marketplace-filter-chip">
+        “{@query}” ×
+      </a>
+      <a :if={@category != "" and @query != ""} href={~p"/marketplace"} class="marketplace-link">
+        Clear all
+      </a>
+    </div>
+    """
+  end
+
+  def footer_help(assigns) do
+    ~H"""
+    <footer class="marketplace-footer-help panel">
+      <h2>Need help?</h2>
+      <div class="marketplace-footer-help-grid">
+        <div>
+          <strong>New to bidding?</strong>
+          <p>Browse a collection, open a listing, and enter your bid in credits. You only pay if you win.</p>
+        </div>
+        <div>
+          <strong>Want to sell?</strong>
+          <p>Collect an avatar in the Forge first, then use Sell an avatar to set a starting price.</p>
+        </div>
+        <div>
+          <strong>Outbid?</strong>
+          <p>Your credits return automatically. Place a higher bid anytime before the timer ends.</p>
+        </div>
+      </div>
+    </footer>
+    """
+  end
+
+  attr :credits, :integer, default: nil
+
+  def wallet_bar(assigns) do
+    ~H"""
+    <div class="marketplace-wallet-bar panel">
+      <div>
+        <span class="marketplace-wallet-label">Your balance</span>
+        <strong class="marketplace-wallet-balance">
+          {if is_integer(@credits), do: Presenter.credits_balance_label(@credits), else: "Loading…"}
+        </strong>
+      </div>
+      <p class="marketplace-wallet-hint">Credits are used to place bids. You get them back if someone outbids you.</p>
+    </div>
+    """
+  end
+
+  attr :label, :string, required: true
+  attr :value, :integer, required: true
+  attr :href, :string, default: nil
+
+  def stat_card(assigns) do
+    ~H"""
+    <%= if @href do %>
+      <a href={@href} class="marketplace-stat-card marketplace-stat-card-link">
+        <span class="marketplace-stat-value">{@value}</span>
+        <span class="marketplace-stat-label">{@label} →</span>
+      </a>
+    <% else %>
+      <article class="marketplace-stat-card">
+        <span class="marketplace-stat-value">{@value}</span>
+        <span class="marketplace-stat-label">{@label}</span>
+      </article>
+    <% end %>
+    """
+  end
+
+  attr :category, :string, default: ""
+  attr :query, :string, default: ""
+
+  def empty_browse(assigns) do
+    ~H"""
+    <div class="marketplace-empty-state marketplace-empty-state-compact">
+      <h3>No collections match</h3>
+      <p>
+        {cond do
+          @query != "" -> "No characters match \"#{@query}\". Try a different search or clear filters."
+          @category != "" -> "No characters in this category yet. Try All categories."
+          true -> "No characters found. Check back after new packs drop in the Forge."
+        end}
+      </p>
+    </div>
+    """
+  end
+
+  attr :selling_count, :integer, default: 0
+  attr :winning_count, :integer, default: 0
+  attr :active_tab, :atom, default: :selling
+
+  def activity_subnav(assigns) do
+    ~H"""
+    <nav class="marketplace-collection-subnav marketplace-activity-subnav" aria-label="Your activity">
+      <.collection_tab_link
+        label="Selling"
+        to={~p"/marketplace/my?tab=selling"}
+        active={@active_tab == :selling}
+        count={@selling_count}
+      />
+      <.collection_tab_link
+        label="Winning"
+        to={~p"/marketplace/my?tab=winning"}
+        active={@active_tab == :winning}
+        count={@winning_count}
+      />
+    </nav>
+    """
+  end
+
+  def empty_ending_soon(assigns) do
+    ~H"""
+    <div class="marketplace-empty-state">
+      <div class="marketplace-empty-icon" aria-hidden="true">⏱</div>
+      <h3>Nothing closing soon</h3>
+      <p>No auctions end within the next hour. Browse collections or check back later.</p>
+      <div class="marketplace-empty-actions">
+        <a href={~p"/marketplace"} class="button">Browse collections</a>
+      </div>
+    </div>
+    """
+  end
+
+  def collection_tip(assigns) do
+    ~H"""
+    <p class="marketplace-collection-tip" role="note">
+      Tap any item to see full details and place a bid. Prices show the current high bid or starting price.
+    </p>
     """
   end
 
@@ -54,9 +269,291 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     """
   end
 
+  attr :character_id, :string, required: true
+  attr :active_tab, :atom, required: true
+  attr :for_sale_count, :integer, default: 0
+  attr :sold_count, :integer, default: 0
+  attr :sort, :string, default: "ending_soon"
+
+  def collection_subnav(assigns) do
+    ~H"""
+    <nav class="marketplace-collection-subnav" aria-label="Collection sections">
+      <.collection_tab_link
+        label="For sale"
+        to={collection_tab_url(@character_id, :for_sale, @sort)}
+        active={@active_tab == :for_sale}
+        count={@for_sale_count}
+      />
+      <.collection_tab_link
+        label="Recently sold"
+        to={collection_tab_url(@character_id, :sold, @sort)}
+        active={@active_tab == :sold}
+        count={@sold_count}
+      />
+      <.collection_tab_link
+        label="About"
+        to={collection_tab_url(@character_id, :about, @sort)}
+        active={@active_tab == :about}
+      />
+    </nav>
+    """
+  end
+
+  attr :label, :string, required: true
+  attr :to, :string, required: true
+  attr :active, :boolean, default: false
+  attr :count, :integer, default: nil
+
+  defp collection_tab_link(assigns) do
+    ~H"""
+    <a
+      href={@to}
+      class={["marketplace-collection-tab", @active && "marketplace-collection-tab-active"]}
+      aria-current={if @active, do: "page", else: false}
+    >
+      {@label}
+      <span :if={is_integer(@count)} class="marketplace-collection-tab-count">{@count}</span>
+    </a>
+    """
+  end
+
+  attr :character, :map, required: true
+  attr :hub, :map, required: true
+  attr :signed_in, :boolean, default: false
+  attr :sort, :string, default: "ending_soon"
+
+  def collection_hero(assigns) do
+    assigns =
+      assigns
+      |> assign(:cover_url, collection_cover_url(assigns.hub, assigns.character))
+      |> assign(:for_sale_count, assigns.hub["activeAuctions"] || 0)
+      |> assign(:character_id, assigns.character["id"])
+
+    ~H"""
+    <header class="marketplace-collection-header">
+      <div
+        class="marketplace-collection-banner"
+        style={if @cover_url, do: "--collection-banner-image: url(#{@cover_url})", else: nil}
+      />
+
+      <div class="marketplace-collection-header-body panel">
+        <a href={~p"/marketplace"} class="marketplace-back-link">← All collections</a>
+
+        <div class="marketplace-collection-hero">
+          <div class="marketplace-collection-cover">
+            <img
+              :if={@cover_url}
+              src={@cover_url}
+              alt={"#{@character["name"]} collection preview"}
+              loading="lazy"
+            />
+            <.portrait_placeholder
+              :if={is_nil(@cover_url)}
+              name={@character["name"]}
+              category={@character["category"]}
+              large
+            />
+          </div>
+
+          <div class="marketplace-collection-meta">
+            <div class="marketplace-collection-badges">
+              <span class="marketplace-collection-badge">{format_category(@character["category"])}</span>
+              <span class="marketplace-collection-badge marketplace-collection-badge-muted">
+                {Presenter.items_for_sale_label(@for_sale_count)}
+              </span>
+            </div>
+            <h1 class="marketplace-collection-title">{@character["name"]}</h1>
+            <p class="marketplace-collection-lead">
+              All {@character["name"]} avatars share one shop window. Sellers list here; buyers bid with credits until the timer runs out.
+            </p>
+
+            <dl class="marketplace-collection-stats">
+              <div>
+                <dt>For sale</dt>
+                <dd>{@hub["listingsLabel"]}</dd>
+              </div>
+              <div>
+                <dt>Total sold</dt>
+                <dd>{@hub["salesLabel"]}</dd>
+              </div>
+              <div>
+                <dt>Lowest price</dt>
+                <dd>{@hub["floorPriceLabel"]}</dd>
+              </div>
+            </dl>
+
+            <div class="marketplace-collection-actions">
+              <a :if={@signed_in} href={~p"/marketplace/sell"} class="button">Sell an avatar</a>
+              <a :if={not @signed_in} href={~p"/login"} class="button">Sign in to sell</a>
+              <a href={~p"/forge"} class="marketplace-link">Get avatars from the Forge →</a>
+            </div>
+
+            <div class="marketplace-collection-jumps" aria-label="Jump to section">
+              <a href={collection_tab_url(@character_id, :for_sale, @sort)} class="marketplace-jump-pill">
+                For sale
+              </a>
+              <a href={collection_tab_url(@character_id, :sold, @sort)} class="marketplace-jump-pill">
+                Recently sold
+              </a>
+              <a href={collection_tab_url(@character_id, :about, @sort)} class="marketplace-jump-pill">
+                About
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    """
+  end
+
+  attr :active_filter, :string, default: "all"
+  attr :sort_options, :list, required: true
+  attr :sort, :string, required: true
+  attr :item_count, :integer, default: 0
+  attr :show_filters, :boolean, default: true
+
+  def collection_toolbar(assigns) do
+    ~H"""
+    <div class="marketplace-collection-toolbar">
+      <div class="marketplace-collection-toolbar-left">
+        <p class="marketplace-toolbar-count">{Presenter.items_for_sale_label(@item_count)}</p>
+        <div :if={@show_filters} class="marketplace-toolbar-filters" role="group" aria-label="Filter listings">
+          <button
+            type="button"
+            phx-click="filter_listings"
+            phx-value-filter="all"
+            class={["marketplace-chip", @active_filter == "all" && "marketplace-chip-active"]}
+          >
+            All
+          </button>
+          <button
+            type="button"
+            phx-click="filter_listings"
+            phx-value-filter="ending_soon"
+            class={["marketplace-chip", @active_filter == "ending_soon" && "marketplace-chip-active"]}
+          >
+            Closing soon
+          </button>
+        </div>
+      </div>
+      <.sort_select options={@sort_options} value={@sort} />
+    </div>
+    """
+  end
+
+  attr :character_name, :string, required: true
+
+  def collection_about(assigns) do
+    ~H"""
+    <section class="panel marketplace-collection-about">
+      <h2>About this collection</h2>
+      <p>
+        This is the shared marketplace for <strong>one base character</strong>. Anyone who owns a collected
+        {@character_name} avatar can list it here. Buyers bid with credits until the auction timer ends.
+      </p>
+      <details class="marketplace-help-details">
+        <summary>How do auctions work?</summary>
+        <ol class="marketplace-help-list">
+          <li>Sellers choose a collected avatar and set a <strong>starting price</strong> in credits.</li>
+          <li>Buyers place bids. Each new bid must be at least one credit higher than the last.</li>
+          <li>When the timer hits zero, the highest bidder wins and receives the avatar.</li>
+          <li>If nobody bids, the listing expires and returns to the seller.</li>
+        </ol>
+      </details>
+      <details class="marketplace-help-details">
+        <summary>What are credits?</summary>
+        <p>
+          Credits are the in-app currency used for bids. Your balance is shown when you sign in.
+          If you are outbid, your credits are returned automatically.
+        </p>
+      </details>
+    </section>
+    """
+  end
+
+  attr :count, :integer, default: 6
+
+  def collection_skeleton(assigns) do
+    ~H"""
+    <div class="marketplace-collection-skeleton" aria-busy="true" aria-label="Loading collection">
+      <div class="marketplace-skeleton marketplace-skeleton-breadcrumb" />
+      <div class="marketplace-skeleton marketplace-skeleton-banner" />
+      <div class="marketplace-collection-hero panel marketplace-collection-hero-skeleton">
+        <div class="marketplace-skeleton marketplace-skeleton-cover" />
+        <div class="marketplace-collection-meta">
+          <div class="marketplace-skeleton marketplace-skeleton-eyebrow" />
+          <div class="marketplace-skeleton marketplace-skeleton-title" />
+          <div class="marketplace-skeleton marketplace-skeleton-line" />
+          <div class="marketplace-collection-stats">
+            <div :for={_ <- 1..3} class="marketplace-skeleton marketplace-skeleton-stat" />
+          </div>
+        </div>
+      </div>
+      <div class="marketplace-skeleton marketplace-skeleton-subnav" />
+      <section class="panel">
+        <div class="marketplace-section-head">
+          <div class="marketplace-skeleton marketplace-skeleton-heading" />
+          <div class="marketplace-skeleton marketplace-skeleton-select" />
+        </div>
+        <.listing_skeleton_grid count={@count} />
+      </section>
+    </div>
+    """
+  end
+
+  attr :count, :integer, default: 6
+
+  def listing_skeleton_grid(assigns) do
+    ~H"""
+    <div class="marketplace-listing-grid" aria-hidden="true">
+      <article :for={_ <- 1..@count} class="marketplace-listing-card marketplace-listing-card-skeleton">
+        <div class="marketplace-skeleton marketplace-skeleton-media" />
+        <div class="marketplace-card-body">
+          <div class="marketplace-skeleton marketplace-skeleton-eyebrow" />
+          <div class="marketplace-skeleton marketplace-skeleton-card-title" />
+          <div class="marketplace-skeleton marketplace-skeleton-line short" />
+        </div>
+      </article>
+    </div>
+    """
+  end
+
+  attr :title, :string, default: "Nothing for sale yet"
+  attr :message, :string, required: true
+  attr :signed_in, :boolean, default: false
+
+  def empty_listings(assigns) do
+    ~H"""
+    <div class="marketplace-empty-state">
+      <div class="marketplace-empty-icon" aria-hidden="true">◇</div>
+      <h3>{@title}</h3>
+      <p>{@message}</p>
+      <div class="marketplace-empty-actions">
+        <a :if={@signed_in} href={~p"/marketplace/sell"} class="button">List an avatar</a>
+        <a :if={not @signed_in} href={~p"/login"} class="button">Sign in to list</a>
+        <a href={~p"/forge"} class="marketplace-link">Open packs in the Forge</a>
+      </div>
+    </div>
+    """
+  end
+
+  attr :message, :string, required: true
+
+  def empty_sales(assigns) do
+    ~H"""
+    <div class="marketplace-empty-state marketplace-empty-state-compact">
+      <h3>No sales yet</h3>
+      <p>{@message}</p>
+    </div>
+    """
+  end
+
   attr :character, :map, required: true
 
   def character_card(assigns) do
+    assigns =
+      assign(assigns, :image_url, card_image_url(assigns.character))
+
     ~H"""
     <a
       href={~p"/marketplace/characters/#{@character["characterId"]}"}
@@ -64,50 +561,289 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     >
       <div class="marketplace-card-media">
         <img
-          :if={@character["previewImageUrl"]}
-          src={@character["previewImageUrl"]}
+          :if={@image_url}
+          src={@image_url}
           alt={@character["name"]}
           loading="lazy"
         />
-        <div :if={is_nil(@character["previewImageUrl"])} class="marketplace-card-placeholder" />
+        <.portrait_placeholder
+          :if={is_nil(@image_url)}
+          name={@character["name"]}
+          category={@character["category"]}
+        />
+        <span :if={@character["activeAuctions"] > 0} class="marketplace-card-badge-live">
+          {@character["activeAuctions"]} for sale
+        </span>
       </div>
       <div class="marketplace-card-body">
         <p class="marketplace-card-eyebrow">{format_category(@character["category"])}</p>
         <h3 class="marketplace-card-title">{@character["name"]}</h3>
         <p class="marketplace-card-meta">{@character["listingsLabel"]}</p>
-        <p :if={@character["floorPrice"]} class="marketplace-card-price">
-          {@character["floorPriceLabel"]}
-        </p>
+        <p class="marketplace-card-price">{@character["floorPriceLabel"]}</p>
+        <span class="marketplace-card-cta">View collection →</span>
       </div>
     </a>
     """
   end
 
+  attr :name, :string, required: true
+  attr :category, :string, default: nil
+  attr :large, :boolean, default: false
+
+  defp portrait_placeholder(assigns) do
+    ~H"""
+    <div
+      class={["marketplace-portrait-placeholder", @large && "marketplace-portrait-placeholder-large"]}
+      aria-hidden="true"
+    >
+      <span class="marketplace-portrait-initials">{initials(@name)}</span>
+      <span :if={@category} class="marketplace-portrait-category">{format_category(@category)}</span>
+    </div>
+    """
+  end
+
   attr :listing, :map, required: true
   attr :character_id, :string, default: nil
+  attr :variant, :string, default: "active"
+  attr :show_collection, :boolean, default: false
+  attr :show_seller_actions, :boolean, default: false
 
   def listing_card(assigns) do
     character_id = assigns.character_id || assigns.listing["characterId"]
-    assigns = assign(assigns, :character_id, character_id)
+    sold? = assigns.variant == "sold"
+    collection_name = assigns.listing["characterName"]
+    can_cancel? =
+      assigns.show_seller_actions and assigns.listing["status"] == "active" and
+        (assigns.listing["bidCount"] || 0) == 0
+
+    assigns =
+      assigns
+      |> assign(:character_id, character_id)
+      |> assign(:sold?, sold?)
+      |> assign(:collection_name, collection_name)
+      |> assign(:can_cancel?, can_cancel?)
+      |> assign(:price_label, listing_price_label(assigns.listing, sold?))
+      |> assign(:meta_label, listing_meta_label(assigns.listing, sold?))
 
     ~H"""
-    <a
-      href={
-        ~p"/marketplace/characters/#{@character_id}/listings/#{@listing["id"]}"
-      }
-      class="marketplace-listing-card"
-    >
-      <div class="marketplace-card-media">
-        <img src={@listing["imageUrl"]} alt={@listing["title"]} loading="lazy" />
-        <span :if={@listing["endingSoon"]} class="marketplace-badge-ending">Ending soon</span>
+    <article class={["marketplace-listing-card-wrap", @can_cancel? && "marketplace-listing-card-manage"]}>
+      <a
+        href={
+          ~p"/marketplace/characters/#{@character_id}/listings/#{@listing["id"]}"
+        }
+        class={["marketplace-listing-card", @sold? && "marketplace-listing-card-sold"]}
+      >
+        <div class="marketplace-card-media">
+          <img src={@listing["imageUrl"]} alt={@listing["title"]} loading="lazy" />
+          <span :if={@listing["endingSoon"] and not @sold?} class="marketplace-badge-ending">
+            {@listing["timeRemainingLabel"]}
+          </span>
+          <span :if={@sold?} class="marketplace-badge-sold">Sold</span>
+        </div>
+        <div class="marketplace-card-body">
+          <p class="marketplace-card-eyebrow">
+            {if @show_collection and @collection_name,
+              do: @collection_name,
+              else: if(@sold?, do: "Recent sale", else: @listing["statusLabel"])}
+          </p>
+          <h3 class="marketplace-card-title">{@listing["title"]}</h3>
+          <p class="marketplace-card-price">{@price_label}</p>
+          <p class="marketplace-card-meta">{@meta_label}</p>
+          <span class="marketplace-card-cta">{@listing["cardActionLabel"] || "View item"}</span>
+        </div>
+      </a>
+      <button
+        :if={@can_cancel?}
+        type="button"
+        class="marketplace-cancel-listing"
+        phx-click="cancel_listing"
+        phx-value-character-id={@character_id}
+        phx-value-auction-id={@listing["id"]}
+        data-confirm="Remove this listing? It hasn't received any bids yet."
+      >
+        Remove listing
+      </button>
+    </article>
+    """
+  end
+
+  attr :listing, :map, required: true
+  attr :character, :map, required: true
+  attr :credits, :integer, default: nil
+  attr :bid_amount, :integer, default: nil
+  attr :can_bid, :boolean, default: false
+  attr :own_listing, :boolean, default: false
+  attr :signed_in, :boolean, default: false
+  attr :user_id, :string, default: nil
+  attr :related_listings, :list, default: []
+
+  def listing_detail(assigns) do
+    status_class =
+      cond do
+        assigns.listing["status"] == "sold" -> "marketplace-status-sold"
+        assigns.listing["endingSoon"] -> "marketplace-status-ending"
+        assigns.listing["active"] -> "marketplace-status-live"
+        true -> "marketplace-status-ended"
+      end
+
+    {bid_position, bid_position_label} =
+      Presenter.bid_position(assigns.user_id, assigns.listing)
+
+    bid_position_class =
+      case bid_position do
+        :winning -> "marketplace-bid-status-winning"
+        :owner -> "marketplace-bid-status-owner"
+        _ -> nil
+      end
+
+    assigns =
+      assigns
+      |> assign(:status_class, status_class)
+      |> assign(:bid_position_class, bid_position_class)
+      |> assign(:bid_position_label, bid_position_label)
+
+    ~H"""
+    <section class="marketplace-detail panel">
+      <div class="marketplace-detail-media">
+        <img src={@listing["imageUrl"]} alt={@listing["title"]} />
+        <span :if={@listing["endingSoon"]} class="marketplace-badge-ending">
+          {@listing["timeRemainingLabel"]}
+        </span>
       </div>
-      <div class="marketplace-card-body">
-        <p class="marketplace-card-eyebrow">{@listing["statusLabel"]}</p>
-        <h3 class="marketplace-card-title">{@listing["title"]}</h3>
-        <p class="marketplace-card-price">{@listing["priceLabel"]}</p>
-        <p class="marketplace-card-meta">{@listing["timeRemainingLabel"]}</p>
+
+      <div class="marketplace-detail-body">
+        <div class={["marketplace-status-banner", @status_class]}>{@listing["statusLabel"]}</div>
+        <p :if={@bid_position_label} class={["marketplace-bid-status", @bid_position_class]}>
+          {@bid_position_label}
+        </p>
+
+        <p class="marketplace-card-eyebrow">
+          <a href={~p"/marketplace/characters/#{@character["id"]}"} class="marketplace-link">
+            ← Back to {@character["name"]} collection
+          </a>
+        </p>
+
+        <h1>{@listing["title"]}</h1>
+        <p :if={@listing["description"]} class="lead">{@listing["description"]}</p>
+
+        <aside class="marketplace-purchase-box">
+          <p class="marketplace-purchase-price">{@listing["priceLabel"]}</p>
+          <p class="marketplace-purchase-meta">
+            {Presenter.bid_count_label(@listing["bidCount"] || 0)} · {@listing["timeRemainingLabel"]}
+          </p>
+          <p :if={@listing["active"]} class="marketplace-purchase-ends">
+            {@listing["endsAtLabel"]}
+          </p>
+
+          <form :if={@can_bid} phx-submit="place_bid" class="marketplace-bid-form">
+            <label>
+              Your bid (min {@listing["minimumBidLabel"] || @listing["minimumBid"]})
+              <input
+                type="number"
+                name="amount"
+                min={@listing["minimumBid"]}
+                value={@bid_amount || @listing["minimumBid"]}
+                required
+              />
+            </label>
+            <div class="marketplace-bid-actions">
+              <.button type="submit" class="marketplace-bid-button">{@listing["bidActionLabel"]}</.button>
+              <button
+                type="button"
+                class="marketplace-quick-bid"
+                phx-click="quick_bid"
+              >
+                Bid {@listing["minimumBidLabel"] || @listing["minimumBid"]} now
+              </button>
+            </div>
+            <p class="marketplace-bid-hint">
+              You'll be charged only if you win. Outbid? Credits return to your balance instantly.
+            </p>
+          </form>
+
+          <div :if={not @signed_in} class="marketplace-purchase-signin">
+            <a href={~p"/login"} class="button">Sign in to bid</a>
+            <p class="marketplace-bid-hint">You need an account and credits to participate.</p>
+          </div>
+
+          <p :if={@own_listing} class="marketplace-purchase-note">This is your listing — you can't bid on your own item.</p>
+          <p :if={@signed_in and not @listing["active"] and not @own_listing} class="marketplace-purchase-note">
+            This auction is closed and no longer accepting bids.
+          </p>
+
+          <details :if={@listing["active"] and not @own_listing} class="marketplace-help-details marketplace-purchase-help">
+            <summary>What happens when I bid?</summary>
+            <ol class="marketplace-help-list">
+              <li>Your bid is held in credits until the auction ends or someone outbids you.</li>
+              <li>If outbid, your credits return immediately — no action needed.</li>
+              <li>If you win, the avatar moves to your collection automatically.</li>
+            </ol>
+          </details>
+        </aside>
+
+        <dl class="marketplace-facts">
+          <div>
+            <dt>Collection</dt>
+            <dd>
+              <a href={~p"/marketplace/characters/#{@character["id"]}"} class="marketplace-link">
+                {@character["name"]}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Time left</dt>
+            <dd>{@listing["timeRemainingLabel"]}</dd>
+          </div>
+          <div>
+            <dt>Ends</dt>
+            <dd>{@listing["endsAtLabel"]}</dd>
+          </div>
+          <div>
+            <dt>Total bids</dt>
+            <dd>{@listing["bidCount"]}</dd>
+          </div>
+          <div :if={is_integer(@credits)}>
+            <dt>Your balance</dt>
+            <dd>{Presenter.credits_balance_label(@credits)}</dd>
+          </div>
+        </dl>
+
+        <section :if={@related_listings != []} class="marketplace-related">
+          <h2>More from this collection</h2>
+          <div class="marketplace-listing-grid marketplace-related-grid">
+            <.listing_card
+              :for={listing <- @related_listings}
+              listing={listing}
+              character_id={@character["id"]}
+            />
+          </div>
+        </section>
       </div>
-    </a>
+    </section>
+
+    <div :if={@can_bid} class="marketplace-mobile-bid-bar">
+      <div>
+        <strong>{@listing["priceLabel"]}</strong>
+        <span>{@listing["timeRemainingLabel"]}</span>
+      </div>
+      <button type="button" class="button" phx-click="quick_bid">
+        Bid {@listing["minimumBid"]}
+      </button>
+    </div>
+    """
+  end
+
+  attr :item, :map, default: nil
+
+  def sell_preview(assigns) do
+    ~H"""
+    <div :if={@item} class="marketplace-sell-preview">
+      <img src={@item["imageUrl"]} alt={@item["title"]} />
+      <div>
+        <p class="marketplace-card-eyebrow">{@item["characterName"]}</p>
+        <p class="marketplace-card-title">{@item["title"]}</p>
+      </div>
+    </div>
     """
   end
 
@@ -118,8 +854,8 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   def sort_select(assigns) do
     ~H"""
     <label class="marketplace-sort">
-      <span>Sort by</span>
-      <select name={@name} phx-change="sort">
+      <span class="marketplace-sort-label">Sort</span>
+      <select name={@name} phx-change="sort" aria-label="Sort listings">
         <option
           :for={{label, value} <- @options}
           value={value}
@@ -144,7 +880,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         phx-value-category=""
         class={["marketplace-chip", @active == "" && "marketplace-chip-active"]}
       >
-        All
+        All categories
       </button>
       <button
         :for={category <- @categories}
@@ -159,6 +895,65 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     """
   end
 
+  defp card_image_url(character) do
+    character["previewImageUrl"] || character["portraitUrl"]
+  end
+
+  defp collection_cover_url(hub, character) do
+    hub["previewImageUrl"] || character["portraitUrl"]
+  end
+
+  defp collection_tab_url(character_id, tab, sort) do
+    base = ~p"/marketplace/characters/#{character_id}"
+
+    params =
+      []
+      |> maybe_param("tab", tab_param(tab))
+      |> maybe_param("sort", if(sort != "ending_soon", do: sort, else: nil))
+
+    case params do
+      [] -> base
+      _ -> base <> "?" <> URI.encode_query(params)
+    end
+  end
+
+  defp tab_param(:for_sale), do: nil
+  defp tab_param(:sold), do: "sold"
+  defp tab_param(:about), do: "about"
+
+  defp maybe_param(params, _key, nil), do: params
+  defp maybe_param(params, _key, ""), do: params
+  defp maybe_param(params, key, value), do: [{key, value} | params]
+
+  defp listing_price_label(listing, true), do: Presenter.sold_price_label(listing)
+  defp listing_price_label(listing, false), do: listing["priceLabel"]
+
+  defp listing_meta_label(listing, true) do
+    listing["soldAtLabel"] || "Recently sold"
+  end
+
+  defp listing_meta_label(listing, false) do
+    "#{Presenter.bid_count_label(listing["bidCount"] || 0)} · #{listing["timeRemainingLabel"]}"
+  end
+
+  defp initials(name) when is_binary(name) do
+    name
+    |> String.split(~r/\s+/, trim: true)
+    |> Enum.take(2)
+    |> Enum.map_join("", &String.first/1)
+    |> String.upcase()
+  end
+
+  defp initials(_), do: "?"
+
   defp format_category(nil), do: "Unknown"
   defp format_category(category), do: category |> String.replace("_", " ") |> String.capitalize()
+
+  defp filter_clear_url(_category, query, :category) do
+    if query == "", do: ~p"/marketplace", else: ~p"/marketplace?q=#{query}"
+  end
+
+  defp filter_clear_url(category, _query, :query) do
+    if category == "", do: ~p"/marketplace", else: ~p"/marketplace?category=#{category}"
+  end
 end

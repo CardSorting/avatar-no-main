@@ -19,6 +19,10 @@ defmodule AvatarBackend.Marketplace.Presenter do
     |> Map.put("timeRemainingLabel", time_remaining_label(map["endsAt"], map["status"]))
     |> Map.put("priceLabel", price_label(map))
     |> Map.put("bidActionLabel", bid_action_label(map))
+    |> Map.put("cardActionLabel", card_action_label(map))
+    |> Map.put("soldAtLabel", sold_at_label(map["soldAt"]))
+    |> Map.put("endsAtLabel", ends_at_label(map["endsAt"], map["status"]))
+    |> Map.put("minimumBidLabel", minimum_bid_label(map["minimumBid"]))
     |> Map.put("endingSoon", ending_soon?(map))
     |> Map.put("ended", ended?(map))
   end
@@ -31,29 +35,33 @@ defmodule AvatarBackend.Marketplace.Presenter do
   end
 
   def status_label(%{"status" => "active"} = map) do
-    if ended?(map), do: "Ended — awaiting settlement", else: "Live auction"
+    cond do
+      ended?(map) -> "Auction ended"
+      ending_soon?(map) -> "Closing soon"
+      true -> "Live auction"
+    end
   end
 
   def status_label(%{"status" => "sold"}), do: "Sold"
   def status_label(%{"status" => "cancelled"}), do: "Cancelled"
-  def status_label(%{"status" => "expired"}), do: "Ended — no sale"
-  def status_label(_), do: "Unknown"
+  def status_label(%{"status" => "expired"}), do: "Ended with no bids"
+  def status_label(_), do: "Unavailable"
 
   def price_label(%{"currentBid" => 0, "startPrice" => start}) do
-    "Starting bid · #{format_credits(start)}"
+    "Starts at #{format_credits(start)}"
   end
 
   def price_label(%{"currentBid" => bid}) do
-    "Current bid · #{format_credits(bid)}"
+    "High bid #{format_credits(bid)}"
   end
 
-  def bid_action_label(%{"currentBid" => 0, "minimumBid" => min}) do
-    "Place opening bid · #{format_credits(min)}"
-  end
+  def bid_action_label(%{"currentBid" => 0, "minimumBid" => _min}), do: "Place opening bid"
 
-  def bid_action_label(%{"minimumBid" => min}) do
-    "Place bid · #{format_credits(min)} or more"
-  end
+  def bid_action_label(_), do: "Place bid"
+
+  def card_action_label(%{"status" => "sold"}), do: "View sale"
+  def card_action_label(%{"active" => false}), do: "View listing"
+  def card_action_label(_), do: "View & bid"
 
   def time_remaining_label(nil, _), do: "—"
 
@@ -99,16 +107,92 @@ defmodule AvatarBackend.Marketplace.Presenter do
 
   def ended?(_), do: false
 
-  def listings_label(0), do: "No listings yet"
-  def listings_label(1), do: "1 live listing"
-  def listings_label(count) when is_integer(count), do: "#{count} live listings"
+  def listings_label(0), do: "Nothing for sale"
+  def listings_label(1), do: "1 for sale"
+  def listings_label(count) when is_integer(count), do: "#{count} for sale"
 
   def sales_label(0), do: "No sales yet"
   def sales_label(1), do: "1 sold"
   def sales_label(count) when is_integer(count), do: "#{count} sold"
 
-  def floor_price_label(nil), do: "No floor price"
-  def floor_price_label(price) when is_integer(price), do: "Floor · #{format_credits(price)}"
+  def floor_price_label(nil), do: "No listings yet"
+  def floor_price_label(price) when is_integer(price), do: "From #{format_credits(price)}"
+
+  def items_for_sale_label(0), do: "No items for sale"
+  def items_for_sale_label(1), do: "1 item for sale"
+  def items_for_sale_label(count) when is_integer(count), do: "#{count} items for sale"
+
+  def bid_count_label(0), do: "No bids yet"
+  def bid_count_label(1), do: "1 bid"
+  def bid_count_label(count) when is_integer(count), do: "#{count} bids"
+
+  def sold_price_label(%{"currentBid" => bid}) when is_integer(bid) and bid > 0 do
+    "Sold for #{format_credits(bid)}"
+  end
+
+  def sold_price_label(%{"startPrice" => start}) when is_integer(start) do
+    "Sold for #{format_credits(start)}"
+  end
+
+  def sold_price_label(_), do: "Sold"
+
+  def sold_at_label(nil), do: "Recently sold"
+
+  def sold_at_label(sold_at) when is_binary(sold_at) do
+    case DateTime.from_iso8601(sold_at) do
+      {:ok, dt, _} -> format_relative_past(dt)
+      _ -> "Recently sold"
+    end
+  end
+
+  def sold_at_label(_), do: "Recently sold"
+
+  def credits_balance_label(nil), do: nil
+
+  def credits_balance_label(balance) when is_integer(balance) do
+    "#{balance} #{if balance == 1, do: "credit", else: "credits"} available"
+  end
+
+  @doc "User-facing bid position on a live listing (eBay-style)."
+  def bid_position(user_id, %{"active" => true, "highestBidderUid" => bidder})
+      when is_binary(user_id) and user_id != "" and bidder == user_id do
+    {:winning, "You're the high bidder"}
+  end
+
+  def bid_position(user_id, %{"active" => true, "sellerUid" => seller})
+      when is_binary(user_id) and user_id != "" and seller == user_id do
+    {:owner, "Your listing"}
+  end
+
+  def bid_position(_user_id, %{"active" => true}), do: {:open, nil}
+  def bid_position(_, _), do: {:closed, nil}
+
+  def minimum_bid_label(nil), do: "—"
+  def minimum_bid_label(amount) when is_integer(amount), do: format_credits(amount)
+
+  def ends_at_label(nil, _), do: "—"
+
+  def ends_at_label(ends_at, status) when is_binary(ends_at) do
+    case DateTime.from_iso8601(ends_at) do
+      {:ok, dt, _} -> ends_at_label(dt, status)
+      _ -> "—"
+    end
+  end
+
+  def ends_at_label(%DateTime{} = dt, status) do
+    cond do
+      status in ["sold", "cancelled", "expired"] ->
+        "Closed"
+
+      DateTime.compare(DateTime.utc_now(), dt) != :lt ->
+        "Ended"
+
+      true ->
+        "Ends #{Calendar.strftime(dt, "%a %-I:%M %p")}"
+    end
+  end
+
+  def ends_at_label(_, _), do: "—"
 
   def format_credits(amount) when is_integer(amount) do
     "#{amount} #{if amount == 1, do: "credit", else: "credits"}"
@@ -131,5 +215,17 @@ defmodule AvatarBackend.Marketplace.Presenter do
     days = div(seconds, 86_400)
     hours = div(rem(seconds, 86_400), 3600)
     if hours > 0, do: "#{days}d #{hours}h left", else: "#{days}d left"
+  end
+
+  defp format_relative_past(%DateTime{} = dt) do
+    seconds = DateTime.diff(DateTime.utc_now(), dt, :second)
+
+    cond do
+      seconds < 60 -> "Sold just now"
+      seconds < 3600 -> "Sold #{div(seconds, 60)}m ago"
+      seconds < 86_400 -> "Sold #{div(seconds, 3600)}h ago"
+      seconds < 604_800 -> "Sold #{div(seconds, 86_400)}d ago"
+      true -> "Sold on #{Calendar.strftime(dt, "%b %-d")}"
+    end
   end
 end

@@ -49,21 +49,33 @@ defmodule AvatarBackend.Marketplace do
     active = store().list_all_auctions(status: :active)
     ending_soon = store().list_all_auctions(status: :active, ending_soon: true)
     recent_sales = store().list_recent_sales(8)
+    names = character_name_index()
 
     {:ok,
      %{
        "activeListings" => length(active),
        "endingSoonCount" => length(ending_soon),
        "charactersWithListings" => active |> Enum.map(& &1.character_id) |> Enum.uniq() |> length(),
-       "recentSales" => Enum.map(recent_sales, &Auction.to_map/1),
-       "endingSoon" => Enum.take(Enum.map(ending_soon, &Auction.to_map/1), 6)
+       "recentSales" =>
+         recent_sales |> Enum.map(&Auction.to_map/1) |> attach_character_names(names),
+       "endingSoon" =>
+         ending_soon
+         |> Enum.take(6)
+         |> Enum.map(&Auction.to_map/1)
+         |> attach_character_names(names)
      }}
   end
 
   @doc "Cross-character discovery feed with familiar sort options."
   def discover_auctions(opts \\ []) do
-    auctions = store().list_all_auctions(normalize_discover_opts(opts))
-    {:ok, Enum.map(auctions, &Auction.to_map/1)}
+    names = character_name_index()
+
+    auctions =
+      store().list_all_auctions(normalize_discover_opts(opts))
+      |> Enum.map(&Auction.to_map/1)
+      |> attach_character_names(names)
+
+    {:ok, auctions}
   end
 
   @doc "Returns a single listing with character context for detail pages."
@@ -103,7 +115,8 @@ defmodule AvatarBackend.Marketplace do
          "character" => %{
            "id" => character.id,
            "name" => character.name,
-           "category" => character.category
+           "category" => character.category,
+           "portraitUrl" => Catalog.portrait_url(character)
          },
          "auctions" => Enum.map(auctions, &Auction.to_map/1)
        }}
@@ -113,27 +126,47 @@ defmodule AvatarBackend.Marketplace do
     end
   end
 
-  @doc "Lists auctions for a character, optionally filtered by status or seller."
+  @doc "Lists active auctions for a character, optionally filtered by status or seller."
   def list_auctions(character_id, opts \\ []) when is_binary(character_id) do
     {:ok,
      store().list_auctions(character_id, normalize_list_opts(opts))
      |> Enum.map(&Auction.to_map/1)}
   end
 
+  @doc "Recent completed sales for a single character collection."
+  def list_character_sales(character_id, limit \\ 8) when is_binary(character_id) and is_integer(limit) do
+    sales =
+      character_id
+      |> store().list_auctions(status: :sold)
+      |> Enum.sort_by(& &1.sold_at, {:desc, DateTime})
+      |> Enum.take(limit)
+      |> Enum.map(&Auction.to_map/1)
+
+    {:ok, sales}
+  end
+
   @doc "Lists active auctions a user is selling across all characters."
   def list_seller_auctions(seller_uid) when is_binary(seller_uid) do
+    names = character_name_index()
+
     auctions =
       store().list_all_auctions(seller_uid: seller_uid, status: :active, sort: :ending_soon)
+      |> Enum.map(&Auction.to_map/1)
+      |> attach_character_names(names)
 
-    {:ok, Enum.map(auctions, &Auction.to_map/1)}
+    {:ok, auctions}
   end
 
   @doc "Lists active auctions where the user is the current high bidder."
   def list_bidder_auctions(bidder_uid) when is_binary(bidder_uid) do
+    names = character_name_index()
+
     auctions =
       store().list_all_auctions(bidder_uid: bidder_uid, status: :active, sort: :ending_soon)
+      |> Enum.map(&Auction.to_map/1)
+      |> attach_character_names(names)
 
-    {:ok, Enum.map(auctions, &Auction.to_map/1)}
+    {:ok, auctions}
   end
 
   @doc "Avatars the user owns that can be listed (collected, not already on market)."
@@ -508,6 +541,19 @@ defmodule AvatarBackend.Marketplace do
       "variationName" => entry.variation_name,
       "imageUrl" => entry.image_url
     }
+  end
+
+  defp character_name_index do
+    case Catalog.load_index() do
+      {:ok, index} -> Map.new(index.characters, &{&1.id, &1.name})
+      _ -> %{}
+    end
+  end
+
+  defp attach_character_names(listings, names) when is_list(listings) do
+    Enum.map(listings, fn listing ->
+      Map.put(listing, "characterName", Map.get(names, listing["characterId"]))
+    end)
   end
 
   defp maybe_filter_category(characters, nil), do: characters

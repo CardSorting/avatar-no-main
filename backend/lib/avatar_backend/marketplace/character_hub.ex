@@ -3,6 +3,8 @@ defmodule AvatarBackend.Marketplace.CharacterHub do
   Centralized marketplace metadata for a base character collection.
   One hub exists per character id (e.g. `cipher_nine`), shared by all users.
   """
+  alias AvatarBackend.Gacha.Catalog
+
   @enforce_keys [:character_id, :name, :category, :active_auctions, :updated_at]
 
   defstruct [
@@ -47,6 +49,7 @@ defmodule AvatarBackend.Marketplace.CharacterHub do
   def browse_map(character, hub \\ nil, opts \\ []) do
     floor_price = Keyword.get(opts, :floor_price)
     preview = Keyword.get(opts, :preview_image_url)
+    portrait = Catalog.portrait_url(character)
 
     %{
       "characterId" => character.id,
@@ -55,7 +58,8 @@ defmodule AvatarBackend.Marketplace.CharacterHub do
       "activeAuctions" => hub_active(hub),
       "totalSold" => hub_sold(hub),
       "floorPrice" => floor_price,
-      "previewImageUrl" => preview,
+      "previewImageUrl" => preview || portrait,
+      "portraitUrl" => portrait,
       "hasListings" => hub_active(hub) > 0,
       "updatedAt" =>
         case hub do
