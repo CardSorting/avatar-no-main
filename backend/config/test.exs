@@ -1,6 +1,11 @@
 import Config
 
 config :avatar_backend,
+  gacha_registry_path:
+    Path.join(
+      System.tmp_dir!(),
+      "avatar_gacha_test_registry_#{System.system_time(:millisecond)}.json"
+    ),
   port: String.to_integer(System.get_env("TEST_PORT") || "4002"),
   user_id: "test-user",
   subscription_tier: "studio",

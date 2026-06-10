@@ -4,6 +4,7 @@ defmodule AvatarBackendWeb.BatchLive do
   alias AvatarBackend.Batches
   alias AvatarBackend.Batches.{AvatarJob, Batch}
   alias AvatarBackend.Events
+  alias AvatarBackend.Gacha.Pulls
 
   @job_events ~w(avatar_started avatar_completed avatar_failed avatar_queued)
   @batch_events ~w(batch_progress batch_completed batch_failed batch_cancelled)
@@ -19,14 +20,16 @@ defmodule AvatarBackendWeb.BatchLive do
         end
 
         jobs = batch_id |> Batches.list_jobs() |> Enum.map(&AvatarJob.to_map/1)
+        pull = Pulls.get(batch_id)
 
         {:ok,
          socket
          |> assign(
-           page_title: "Batch #{batch_id}",
+           page_title: pull_title(pull, batch_id),
            batch_id: batch_id,
            batch: batch_payload(batch),
            jobs: jobs,
+           pull: pull,
            cancelling: false
          )}
 
@@ -49,11 +52,16 @@ defmodule AvatarBackendWeb.BatchLive do
     ~H"""
     <div>
       <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-        <h1 style="margin: 0;">Batch {@batch_id}</h1>
+        <h1 style="margin: 0;">
+          {if @pull, do: @pull.display_name, else: "Batch #{@batch_id}"}
+        </h1>
         <span class={"status-pill #{@batch["status"]}"}>{@batch["status"]}</span>
       </div>
 
-      <p class="lead">Live progress for queued avatar jobs.</p>
+      <p :if={@pull} class="lead">
+        {@pull.character.name} styled as {pull_variation_name(@pull)}
+      </p>
+      <p :if={!@pull} class="lead">Live progress for queued avatar jobs.</p>
 
       <section class="panel">
         <div class="progress-bar" aria-label="Batch progress">
@@ -68,7 +76,7 @@ defmodule AvatarBackendWeb.BatchLive do
         </div>
 
         <div :if={terminal?(@batch)} class="actions">
-          <a href={~p"/"} class="btn btn-secondary">Back home</a>
+          <a href={~p"/"} class="btn btn-secondary">Pull again</a>
         </div>
 
         <div :if={!terminal?(@batch)} class="actions">
@@ -78,27 +86,28 @@ defmodule AvatarBackendWeb.BatchLive do
             phx-click="cancel"
             disabled={@cancelling or @batch["status"] == "cancelled"}
           >
-            {if @cancelling, do: "Cancelling…", else: "Cancel batch"}
+            {if @cancelling, do: "Cancelling…", else: "Cancel pull"}
           </.button>
-          <a href={~p"/"} class="btn btn-secondary">Back home</a>
+          <a href={~p"/"} class="btn btn-secondary">Back</a>
         </div>
       </section>
 
       <section class="panel">
-        <h2>Jobs</h2>
-        <div :if={@jobs == []} class="empty">No jobs yet.</div>
+        <h2>{if @pull, do: "Reveal", else: "Jobs"}</h2>
+        <div :if={@jobs == []} class="empty">Waiting to start…</div>
         <div :if={@jobs != []} class="job-grid">
           <article :for={job <- @jobs} class="job-card" id={"job-#{job["id"]}"}>
             <img
               :if={job["imageUrl"]}
               src={job["imageUrl"]}
-              alt={job["prompt"]}
+              alt={job_label(@pull, job)}
               loading="lazy"
             />
-            <div :if={!job["imageUrl"]} style="aspect-ratio: 1; background: #0b0d12;" />
+            <div :if={!job["imageUrl"]} class="job-placeholder" />
             <div class="job-meta">
               <span class={"status-pill #{job["status"]}"}>{job["status"]}</span>
-              <p class="prompt">{job["prompt"]}</p>
+              <p class="job-name">{job_label(@pull, job)}</p>
+              <p :if={@pull} class="job-subtitle">{@pull.character.name} · {pull_variation_name(@pull)}</p>
               <p :if={job["error"]} class="error-text" style="margin-top: 0.35rem;">
                 {job["error"]}
               </p>
@@ -121,7 +130,7 @@ defmodule AvatarBackendWeb.BatchLive do
         {:noreply,
          socket
          |> assign(batch: batch_payload(batch), cancelling: false)
-         |> put_flash(:info, "Batch cancelled")}
+         |> put_flash(:info, "Pull cancelled")}
 
       {:ok, _} ->
         {:noreply, assign(socket, cancelling: false)}
@@ -146,6 +155,17 @@ defmodule AvatarBackendWeb.BatchLive do
   end
 
   def handle_info(_message, socket), do: {:noreply, socket}
+
+  defp pull_variation_name(%{variation: %{name: name}}), do: name
+  defp pull_variation_name(%{recipe: %{name: name}}), do: name
+  defp pull_variation_name(_), do: "Variation"
+
+  defp pull_title(%{display_name: name}, _batch_id), do: name
+  defp pull_title(_pull, batch_id), do: "Batch #{batch_id}"
+
+  defp job_label(%{display_name: name}, _job), do: name
+  defp job_label(_pull, %{"prompt" => prompt}) when is_binary(prompt), do: prompt
+  defp job_label(_pull, _job), do: "Avatar"
 
   defp batch_payload(%Batch{} = batch) do
     batch

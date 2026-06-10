@@ -118,3 +118,4 @@ backend/_build/
 backend/deps/
 backend/.elixir_ls/
 backend/erl_crash.dump
+backend/tmp/gacha/

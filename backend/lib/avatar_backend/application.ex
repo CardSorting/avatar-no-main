@@ -11,7 +11,10 @@ defmodule AvatarBackend.Application do
         AvatarBackend.FirebaseAdmin,
         AvatarBackend.LocalCredits,
         AvatarBackend.Idempotency,
-        AvatarBackend.RateLimiter
+        AvatarBackend.RateLimiter,
+        AvatarBackend.Gacha.Pulls,
+        AvatarBackend.Gacha.Registry,
+        AvatarBackend.Gacha.Collector
       ] ++
         batch_store_children() ++
         [

@@ -1,6 +1,9 @@
 import Config
 
+gacha_data_dir = Path.expand("tmp/gacha", Path.dirname(__DIR__))
+
 config :avatar_backend,
+  gacha_data_dir: System.get_env("GACHA_DATA_DIR") || gacha_data_dir,
   port: String.to_integer(System.get_env("PORT") || "4000"),
   user_id: System.get_env("AVATAR_USER_ID") || "local",
   subscription_tier: System.get_env("AVATAR_SUBSCRIPTION_TIER") || "studio",

@@ -286,3 +286,102 @@ input[type="text"]:focus {
   font-size: 0.9rem;
   margin-top: 0.75rem;
 }
+
+.gacha-machine {
+  text-align: center;
+}
+
+.gacha-window {
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 2rem 1.25rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(180deg, rgba(108, 140, 255, 0.08), transparent);
+}
+
+.gacha-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.gacha-pool {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.gacha-hint {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.9rem;
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.btn-gacha {
+  min-width: 10rem;
+  font-size: 1rem;
+  padding: 0.8rem 1.5rem;
+}
+
+.job-placeholder {
+  aspect-ratio: 1;
+  background: #0b0d12;
+}
+
+.job-name {
+  font-weight: 600;
+  margin: 0.35rem 0 0;
+  color: var(--text);
+}
+
+.job-subtitle {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.category-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  background: #12151d;
+}
+
+.category-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.category-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.collection-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.collection-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  background: #12151d;
+}

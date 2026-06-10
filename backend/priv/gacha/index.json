@@ -1,0 +1,152 @@
+{
+  "model": "google/gemini-2.5-flash-image",
+  "categories": [
+    {
+      "id": "netrunners",
+      "name": "Netrunners"
+    },
+    {
+      "id": "ronin",
+      "name": "Ronin Line"
+    },
+    {
+      "id": "voidseekers",
+      "name": "Voidseekers"
+    }
+  ],
+  "variations": [
+    {
+      "id": "neon_arcade_runner",
+      "name": "Neon Arcade Runner",
+      "recipe": {
+        "background": {
+          "description": "dark navy gradient with faint pixel glow noise"
+        },
+        "costume_visible_region_only": {
+          "description": "cropped tech-jacket collar with neon piping along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "neon joystick hair clip near the temple",
+          "secondary": "D-pad ear cuff hugging the ear rim",
+          "micro_details": "LED pixel face stickers under each eye"
+        },
+        "vfx_sfx": {
+          "description": "soft RGB scanline glow washing across the cheeks"
+        },
+        "facial_expression": {
+          "description": "confident gamer grin, pixel-reflected pupils"
+        }
+      }
+    },
+    {
+      "id": "crimson_samurai",
+      "name": "Crimson Samurai",
+      "recipe": {
+        "background": {
+          "description": "deep crimson fog with falling embers"
+        },
+        "facial_expression": {
+          "description": "stoic focused expression, golden eyes"
+        }
+      }
+    },
+    {
+      "id": "holo_drifter",
+      "name": "Holo Drifter",
+      "recipe": {
+        "background": {
+          "description": "teal hologram haze with drifting light particles"
+        },
+        "costume_visible_region_only": {
+          "description": "translucent visor collar with refracted city lights"
+        },
+        "vfx_sfx": {
+          "description": "subtle chromatic aberration along the jawline"
+        },
+        "facial_expression": {
+          "description": "calm half-smile, reflective pupils catching neon signage"
+        }
+      }
+    },
+    {
+      "id": "void_monk",
+      "name": "Void Monk",
+      "recipe": {
+        "background": {
+          "description": "ink-black void with faint violet star dust"
+        },
+        "costume_visible_region_only": {
+          "description": "high collar robe trim with matte obsidian fabric"
+        },
+        "facial_expression": {
+          "description": "serene closed-mouth expression, pale luminous skin"
+        }
+      }
+    },
+    {
+      "id": "glitch_saint",
+      "name": "Glitch Saint",
+      "recipe": {
+        "background": {
+          "description": "broken CRT static with magenta tear lines"
+        },
+        "vfx_sfx": {
+          "description": "datamosh halo flicker around the hairline"
+        },
+        "facial_expression": {
+          "description": "knowing smirk, one eye catching a UI reflection"
+        }
+      }
+    },
+    {
+      "id": "chrome_oracle",
+      "name": "Chrome Oracle",
+      "recipe": {
+        "background": {
+          "description": "polished silver studio void with soft rim light"
+        },
+        "accessories": {
+          "primary": "thin chrome forehead circlet",
+          "secondary": "mirror-finish cheek glyphs"
+        },
+        "facial_expression": {
+          "description": "quiet intensity, liquid-metal highlights on the cheeks"
+        }
+      }
+    },
+    {
+      "id": "ember_warden",
+      "name": "Ember Warden",
+      "recipe": {
+        "background": {
+          "description": "volcanic ash haze with slow-floating sparks"
+        },
+        "costume_visible_region_only": {
+          "description": "charred leather collar with glowing ember seams"
+        },
+        "facial_expression": {
+          "description": "fierce protective stare, warm uplighting"
+        }
+      }
+    },
+    {
+      "id": "spectral_dj",
+      "name": "Spectral DJ",
+      "recipe": {
+        "background": {
+          "description": "indigo club fog with laser grid lines"
+        },
+        "accessories": {
+          "primary": "holographic headphone band",
+          "secondary": "glowstick ear charm"
+        },
+        "vfx_sfx": {
+          "description": "bass-wave pulse rippling across the skin"
+        },
+        "facial_expression": {
+          "description": "euphoric open smile, UV-reactive eyeliner"
+        }
+      }
+    }
+  ]
+}
