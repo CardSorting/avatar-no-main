@@ -4,6 +4,9 @@ gacha_data_dir = Path.expand("tmp/gacha", Path.dirname(__DIR__))
 ledger_data_dir = Path.expand("tmp/ledger", Path.dirname(__DIR__))
 
 config :avatar_backend,
+  gacha_rotation_per_cycle: 3,
+  gacha_rotation_duration_seconds:
+    String.to_integer(System.get_env("GACHA_ROTATION_DURATION_SECONDS") || "86400"),
   gacha_data_dir: System.get_env("GACHA_DATA_DIR") || gacha_data_dir,
   ledger_data_dir: System.get_env("LEDGER_DATA_DIR") || ledger_data_dir,
   initial_credits: 1_000_000,

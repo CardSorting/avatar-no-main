@@ -57,6 +57,7 @@ defmodule AvatarBackendWeb.Router do
   end
 
   scope "/api", AvatarBackendWeb do
+    get "/gacha/rotation", GachaController, :rotation
     get "/marketplace", MarketplaceController, :overview
     get "/marketplace/browse", MarketplaceController, :browse
     get "/marketplace/discover", MarketplaceController, :discover

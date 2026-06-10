@@ -47,6 +47,8 @@ config :avatar_backend, :gacha_booster_case, %{
   cards_per_pack: 8
 }
 
+config :avatar_backend, :gacha_rotation_duration_seconds, 60
+
 config :avatar_backend,
   marketplace_auction_duration_seconds: 3600
 

@@ -9,10 +9,13 @@ defmodule AvatarBackend.Gacha do
 
   alias AvatarBackend.Batches
   alias AvatarBackend.CollectionRecipes
-  alias AvatarBackend.Gacha.{Catalog, Collector, Pulls, Registry, Stock}
+  alias AvatarBackend.Gacha.{Catalog, Collector, Pulls, Registry, Rotation, Stock}
 
   @doc "Returns sealed-case pool stats for the UI."
   def stats, do: Catalog.stats()
+
+  @doc "Returns the active timed character banner cycle (3 collections per rotation)."
+  def rotation_banner, do: Rotation.current_banner()
 
   @doc "Lists collectibles that have been successfully claimed."
   def collection(owner_uid \\ nil) do
@@ -98,19 +101,30 @@ defmodule AvatarBackend.Gacha do
   end
 
   defp pick_pair(index) do
-    available = Stock.available_slots()
+    available =
+      Stock.available_slots()
+      |> Rotation.filter_available_slots()
 
-    if available == [] do
-      {:error, :sold_out}
+    cond do
+      available == [] and Stock.available_slots() != [] ->
+        {:error, :rotation_exhausted}
+
+      available == [] ->
+        {:error, :sold_out}
+
+      true ->
+        pick_from_slots(index, available)
+    end
+  end
+
+  defp pick_from_slots(index, available) do
+    {character_id, variation_id} = Enum.random(available)
+
+    with %{} = character_meta <- Enum.find(index.characters, &(&1.id == character_id)),
+         %{} = variation <- Enum.find(character_meta.variations, &(&1.id == variation_id)) do
+      {:ok, character_meta, variation}
     else
-      {character_id, variation_id} = Enum.random(available)
-
-      with %{} = character_meta <- Enum.find(index.characters, &(&1.id == character_id)),
-           %{} = variation <- Enum.find(character_meta.variations, &(&1.id == variation_id)) do
-        {:ok, character_meta, variation}
-      else
-        _ -> {:error, :sold_out}
-      end
+      _ -> {:error, :sold_out}
     end
   end
 
