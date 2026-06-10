@@ -230,7 +230,7 @@ try {
   });
 
   await waitForBackend();
-  process.stdout.write(`[dev] Ready. Use Authorization: Bearer $AVATAR_API_KEY\n`);
+  process.stdout.write(`[dev] Ready. No auth required — local single-user API.\n`);
 } catch (error) {
   process.stderr.write(`[dev] ${error.message}\n`);
   shutdown(1);

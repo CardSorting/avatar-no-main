@@ -2,7 +2,6 @@ import Config
 
 config :avatar_backend,
   port: String.to_integer(System.get_env("PORT") || "4000"),
-  api_key: System.get_env("AVATAR_API_KEY"),
   user_id: System.get_env("AVATAR_USER_ID") || "local",
   subscription_tier: System.get_env("AVATAR_SUBSCRIPTION_TIER") || "studio",
   credits_impl: AvatarBackend.LocalCredits,
@@ -58,8 +57,6 @@ config :avatar_backend, AvatarBackend.CloudTasks.Google,
   queue: System.get_env("CLOUD_TASKS_QUEUE") || "avatar-jobs",
   worker_url: System.get_env("AVATAR_WORKER_URL"),
   callback_base_url: System.get_env("WORKER_CALLBACK_BASE_URL") || "http://localhost:4000"
-
-config :avatar_backend, worker_callback_secret: System.get_env("WORKER_CALLBACK_SECRET")
 
 env_config = "#{config_env()}.exs"
 

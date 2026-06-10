@@ -1,6 +1,6 @@
 # Avatar Forge
 
-Headless single-user avatar generation API. Elixir/Phoenix backend with OpenRouter image generation and batch orchestration. No frontend — interact via HTTP or the included scripts.
+Headless single-user local avatar generation API. Elixir/Phoenix backend with OpenRouter image generation and batch orchestration. No frontend, no authentication — bind locally and call the HTTP API directly.
 
 ## Prerequisites
 
@@ -15,10 +15,9 @@ Headless single-user avatar generation API. Elixir/Phoenix backend with OpenRout
    cp .env.example .env
    ```
 
-2. Set at minimum:
+2. Set your OpenRouter key:
 
    ```sh
-   AVATAR_API_KEY=your-long-random-secret
    OPENROUTER_API_KEY=your-openrouter-api-key
    ```
 
@@ -38,7 +37,7 @@ Headless single-user avatar generation API. Elixir/Phoenix backend with OpenRout
 
 ## API
 
-All authenticated routes require `Authorization: Bearer <AVATAR_API_KEY>`.
+No authentication required. All requests run as `AVATAR_USER_ID` (default `local`).
 
 | Method | Path | Description |
 |--------|------|-------------|
@@ -56,7 +55,6 @@ All authenticated routes require `Authorization: Bearer <AVATAR_API_KEY>`.
 
 ```sh
 curl -X POST http://localhost:4000/api/avatar \
-  -H "Authorization: Bearer $AVATAR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"prompt": "Studio portrait, cinematic lighting"}'
 ```
@@ -83,14 +81,13 @@ See `backend/priv/schemas/batch-api.schema.json` and `GET /api/batches/openapi` 
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `AVATAR_API_KEY` | — | API authentication secret (required) |
-| `AVATAR_USER_ID` | `local` | Single-user identity for batches and credits |
-| `AVATAR_SUBSCRIPTION_TIER` | `studio` | Batch quota tier |
 | `OPENROUTER_API_KEY` | — | OpenRouter API key (required for generation) |
+| `AVATAR_USER_ID` | `local` | Single-user identity for batches and credits |
+| `AVATAR_SUBSCRIPTION_TIER` | `studio` | Batch quota tier label |
 | `PORT` | `4000` | HTTP listen port |
 | `B2_*` | — | Backblaze B2 storage for generated images |
 
-Worker callbacks use `POST /api/internal/jobs/:id/{started,completed,failed}` with `Authorization: Bearer $WORKER_CALLBACK_SECRET`.
+Worker callbacks use open `POST /api/internal/jobs/:id/{started,completed,failed}` endpoints (intended for localhost only).
 
 ## Build and test
 
@@ -105,6 +102,8 @@ npm run clean
 Set `MIX_ENV=prod` and configure:
 
 - `SECRET_KEY_BASE` (generate with `cd backend && mix phx.gen.secret`)
-- `AVATAR_API_KEY`, `OPENROUTER_API_KEY`
+- `OPENROUTER_API_KEY`
 - `GOOGLE_APPLICATION_CREDENTIALS` or `FIREBASE_SERVICE_ACCOUNT_JSON` for Firestore batch store
-- `AVATAR_WORKER_URL`, `WORKER_CALLBACK_BASE_URL`, `WORKER_CALLBACK_SECRET` for Cloud Tasks
+- `AVATAR_WORKER_URL`, `WORKER_CALLBACK_BASE_URL` for Cloud Tasks
+
+Bind to localhost or protect the API at the network layer — there is no built-in authentication.

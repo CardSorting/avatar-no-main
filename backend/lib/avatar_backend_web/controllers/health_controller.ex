@@ -5,7 +5,7 @@ defmodule AvatarBackendWeb.HealthController do
     json(conn, %{
       "status" => "ok",
       "mode" => "headless",
-      "auth" => "api_key",
+      "auth" => "none",
       "credits" => "local",
       "version" => 6
     })

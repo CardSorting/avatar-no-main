@@ -3,7 +3,7 @@
  * Creates a parent-anchored collection batch via POST /api/batches.
  *
  * Usage:
- *   AVATAR_API_KEY=your-key node scripts/trigger-collection-batch.mjs
+ *   node scripts/trigger-collection-batch.mjs
  *   BATCH_API_URL=http://localhost:4000/api node scripts/trigger-collection-batch.mjs
  */
 
@@ -47,12 +47,6 @@ function apiBase() {
   }
 }
 
-const apiKey = process.env.AVATAR_API_KEY;
-if (!apiKey) {
-  console.error('AVATAR_API_KEY is required');
-  process.exit(1);
-}
-
 const model = process.env.BATCH_MODEL || 'google/gemini-2.5-flash-image';
 
 const payload = {
@@ -83,7 +77,6 @@ const response = await fetch(url, {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    Authorization: `Bearer ${apiKey}`,
     'Idempotency-Key': idempotencyKey,
   },
   body: JSON.stringify(payload),

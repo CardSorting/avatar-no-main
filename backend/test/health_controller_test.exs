@@ -7,7 +7,7 @@ defmodule AvatarBackendWeb.HealthControllerTest do
 
     assert body["status"] == "ok"
     assert body["mode"] == "headless"
-    assert body["auth"] == "api_key"
+    assert body["auth"] == "none"
     assert body["credits"] == "local"
   end
 

@@ -2,7 +2,6 @@ import Config
 
 config :avatar_backend,
   strict_production_hardening: true,
-  require_idempotency_key: true,
   listen_host: System.get_env("LISTEN_HOST") || "0.0.0.0"
 
 config :avatar_backend, AvatarBackendWeb.Endpoint,

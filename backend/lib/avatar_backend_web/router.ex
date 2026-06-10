@@ -5,12 +5,8 @@ defmodule AvatarBackendWeb.Router do
     plug AvatarBackendWeb.Plugs.JsonContentType
   end
 
-  pipeline :api_key_auth do
-    plug AvatarBackendWeb.Plugs.ApiKeyAuth
-  end
-
-  pipeline :worker_auth do
-    plug AvatarBackendWeb.Plugs.WorkerAuth
+  pipeline :local_user do
+    plug AvatarBackendWeb.Plugs.AssignLocalUser
   end
 
   scope "/", AvatarBackendWeb do
@@ -18,7 +14,7 @@ defmodule AvatarBackendWeb.Router do
   end
 
   scope "/api", AvatarBackendWeb do
-    pipe_through [:json_in, :api_key_auth]
+    pipe_through [:json_in, :local_user]
 
     post "/avatar", AvatarController, :create
     post "/batches/preview", BatchController, :preview
@@ -26,7 +22,7 @@ defmodule AvatarBackendWeb.Router do
   end
 
   scope "/api", AvatarBackendWeb do
-    pipe_through [:api_key_auth]
+    pipe_through [:local_user]
 
     get "/batches/schema", BatchController, :schema
     get "/batches/openapi", BatchController, :openapi
@@ -36,7 +32,7 @@ defmodule AvatarBackendWeb.Router do
   end
 
   scope "/api/internal", AvatarBackendWeb do
-    pipe_through [:worker_auth]
+    pipe_through [:json_in]
 
     post "/jobs/:id/started", JobCallbackController, :started
     post "/jobs/:id/completed", JobCallbackController, :completed

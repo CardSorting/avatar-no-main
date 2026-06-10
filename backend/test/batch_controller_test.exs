@@ -3,10 +3,8 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
   @user_id "test-user"
 
-  defp auth(conn, _uid \\ @user_id) do
-    conn
-    |> put_req_header("authorization", "Bearer test-api-key")
-    |> put_req_header("content-type", "application/json")
+  defp json(conn) do
+    put_req_header(conn, "content-type", "application/json")
   end
 
   test "creates a batch and returns 202 with batch state", %{conn: conn} do
@@ -14,7 +12,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     conn =
       conn
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches",
         Jason.encode!(%{"jobs" => [%{"prompt" => "a"}, %{"prompt" => "b"}]})
@@ -33,7 +31,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     first_conn =
       conn
-      |> auth(uid)
+      |> json()
       |> put_req_header("idempotency-key", idempotency_key)
       |> post("/api/batches", Jason.encode!(payload))
 
@@ -41,7 +39,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     second_conn =
       Phoenix.ConnTest.build_conn()
-      |> auth(uid)
+      |> json()
       |> put_req_header("idempotency-key", idempotency_key)
       |> post("/api/batches", Jason.encode!(payload))
 
@@ -55,32 +53,32 @@ defmodule AvatarBackendWeb.BatchControllerTest do
     idempotency_key = "batch-test-#{System.unique_integer([:positive])}"
 
     conn
-    |> auth(uid)
+    |> json()
     |> put_req_header("idempotency-key", idempotency_key)
     |> post("/api/batches", Jason.encode!(%{"jobs" => [%{"prompt" => "a"}]}))
     |> json_response(202)
 
     second_conn =
       Phoenix.ConnTest.build_conn()
-      |> auth(uid)
+      |> json()
       |> put_req_header("idempotency-key", idempotency_key)
       |> post("/api/batches", Jason.encode!(%{"jobs" => [%{"prompt" => "b"}]}))
 
     assert json_response(second_conn, 409)["error"] =~ "different batch request"
   end
 
-  test "rejects unauthenticated batch creation", %{conn: conn} do
+  test "accepts batch creation without auth headers", %{conn: conn} do
     conn =
       conn
-      |> put_req_header("content-type", "application/json")
+      |> json()
       |> post("/api/batches", Jason.encode!(%{"jobs" => [%{"prompt" => "a"}]}))
 
-    assert json_response(conn, 401)["error"] == "Unauthorized"
+    assert json_response(conn, 202)["userId"] == @user_id
   end
 
   test "rejects an empty batch with 400", %{conn: conn} do
     uid = @user_id
-    conn = conn |> auth(uid) |> post("/api/batches", Jason.encode!(%{"jobs" => []}))
+    conn = conn |> json() |> post("/api/batches", Jason.encode!(%{"jobs" => []}))
     assert json_response(conn, 400)["error"] =~ "at least one job"
   end
 
@@ -89,14 +87,14 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     blank_conn =
       conn
-      |> auth(uid)
+      |> json()
       |> post("/api/batches", Jason.encode!(%{"jobs" => [%{"prompt" => "   "}]}))
 
     assert json_response(blank_conn, 400)["error"] =~ "prompt"
 
     model_conn =
       Phoenix.ConnTest.build_conn()
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches",
         Jason.encode!(%{"jobs" => [%{"prompt" => "a", "model" => "not/a-model"}]})
@@ -110,7 +108,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     prompt_conn =
       conn
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches",
         Jason.encode!(%{"jobs" => [%{"prompt" => String.duplicate("a", 4_001)}]})
@@ -122,7 +120,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     assert_raise Plug.Parsers.RequestTooLargeError, fn ->
       Phoenix.ConnTest.build_conn()
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches",
         Jason.encode!(%{
@@ -138,7 +136,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     conn =
       conn
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches",
         Jason.encode!(%{
@@ -158,7 +156,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     conn =
       conn
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches",
         Jason.encode!(%{
@@ -191,7 +189,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     conn =
       conn
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches",
         Jason.encode!(%{
@@ -210,7 +208,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     conn =
       conn
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches/preview",
         Jason.encode!(%{
@@ -241,7 +239,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     conn =
       conn
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches/preview",
         Jason.encode!(%{
@@ -283,7 +281,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     conn =
       conn
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches/preview",
         Jason.encode!(%{
@@ -307,7 +305,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     conn =
       conn
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches",
         Jason.encode!(%{
@@ -333,7 +331,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     conn =
       conn
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches/preview",
         Jason.encode!(%{
@@ -352,7 +350,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   test "GET /api/batches/schema returns JSON Schema document", %{conn: conn} do
     uid = @user_id
 
-    conn = conn |> auth(uid) |> get("/api/batches/schema")
+    conn = conn |> json() |> get("/api/batches/schema")
     body = json_response(conn, 200)
 
     assert body["title"] == "Avatar Batch API"
@@ -363,7 +361,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   test "GET /api/batches/openapi returns OpenAPI 3.1 document", %{conn: conn} do
     uid = @user_id
 
-    conn = conn |> auth(uid) |> get("/api/batches/openapi")
+    conn = conn |> json() |> get("/api/batches/openapi")
     body = json_response(conn, 200)
 
     assert body["openapi"] == "3.1.0"
@@ -376,7 +374,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     conn =
       conn
-      |> auth(uid)
+      |> json()
       |> post(
         "/api/batches",
         Jason.encode!(%{
@@ -392,7 +390,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
   test "GET /api/batches/limits returns configured orchestration caps", %{conn: conn} do
     uid = @user_id
 
-    conn = conn |> auth(uid) |> get("/api/batches/limits")
+    conn = conn |> json() |> get("/api/batches/limits")
     body = json_response(conn, 200)
 
     assert body["maxCollectionTiers"] == AvatarBackend.Batches.max_collection_tiers()
@@ -416,7 +414,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
         ]
       })
 
-    conn = conn |> auth(uid) |> get("/api/batches/#{batch.id}")
+    conn = conn |> json() |> get("/api/batches/#{batch.id}")
     body = json_response(conn, 200)
     assert body["id"] == batch.id
     assert is_list(body["jobs"])
@@ -430,13 +428,13 @@ defmodule AvatarBackendWeb.BatchControllerTest do
 
     {:ok, batch} = AvatarBackend.Batches.create_batch(uid, [%{"prompt" => "a"}])
 
-    conn = conn |> auth(uid) |> get("/api/batches/#{batch.id}")
+    conn = conn |> json() |> get("/api/batches/#{batch.id}")
     body = json_response(conn, 200)
     assert body["id"] == batch.id
     assert is_list(body["jobs"])
     refute Map.has_key?(body, "collectionMetrics")
 
-    conn = Phoenix.ConnTest.build_conn() |> auth() |> get("/api/batches/missing-batch-id")
+    conn = Phoenix.ConnTest.build_conn() |> json() |> get("/api/batches/missing-batch-id")
     assert json_response(conn, 404)["errorCode"] == "request_error"
   end
 
@@ -446,7 +444,7 @@ defmodule AvatarBackendWeb.BatchControllerTest do
     {:ok, batch} =
       AvatarBackend.Batches.create_batch(uid, [%{"prompt" => "a"}, %{"prompt" => "b"}])
 
-    conn = conn |> auth(uid) |> delete("/api/batches/#{batch.id}")
+    conn = conn |> json() |> delete("/api/batches/#{batch.id}")
     assert json_response(conn, 200)["status"] == "cancelled"
   end
 end

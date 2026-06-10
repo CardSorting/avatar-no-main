@@ -3,12 +3,8 @@ defmodule AvatarBackendWeb.JobCallbackControllerTest do
 
   alias AvatarBackend.{Batches, Events}
 
-  @secret "test-worker-secret"
-
-  defp worker(conn) do
-    conn
-    |> put_req_header("authorization", "Bearer #{@secret}")
-    |> put_req_header("content-type", "application/json")
+  defp json(conn) do
+    put_req_header(conn, "content-type", "application/json")
   end
 
   setup do
@@ -48,24 +44,13 @@ defmodule AvatarBackendWeb.JobCallbackControllerTest do
     {uid, batch, job}
   end
 
-  test "rejects callbacks without the shared secret", %{conn: conn} do
-    {_uid, _batch, job} = create_job()
-
-    conn =
-      conn
-      |> put_req_header("content-type", "application/json")
-      |> post("/api/internal/jobs/#{job.id}/completed", Jason.encode!(%{}))
-
-    assert json_response(conn, 401)["error"] == "Unauthorized"
-  end
-
   test "completed callback updates batch state and broadcasts", %{conn: conn} do
     {uid, batch, job} = create_job()
     Events.subscribe(Events.batch_topic(batch.id))
 
     conn =
       conn
-      |> worker()
+      |> json()
       |> post(
         "/api/internal/jobs/#{job.id}/completed",
         Jason.encode!(%{"imageUrl" => "https://img/x.png"})
@@ -83,7 +68,7 @@ defmodule AvatarBackendWeb.JobCallbackControllerTest do
   test "unknown job returns 404", %{conn: conn} do
     conn =
       conn
-      |> worker()
+      |> json()
       |> post("/api/internal/jobs/job_missing/failed", Jason.encode!(%{"error" => "x"}))
 
     assert json_response(conn, 404)["error"] == "Unknown job"

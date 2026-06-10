@@ -1,8 +1,7 @@
 defmodule AvatarBackendWeb.JobCallbackController do
   @moduledoc """
-  Internal endpoints workers call to report job results. Authenticated by the
-  `WorkerAuth` plug (shared secret). Workers only report status — they never talk
-  to the UI directly; Phoenix is the single source of orchestration truth.
+  Internal endpoints workers call to report job results. Open on localhost for
+  single-user local use — protect at the network layer in production.
   """
   use Phoenix.Controller, formats: [:json]
 
