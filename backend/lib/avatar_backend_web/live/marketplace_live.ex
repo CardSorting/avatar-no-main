@@ -187,17 +187,17 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
       <%= case @live_action do %>
         <% :index -> %>
-          <.render_index {@assigns} />
+          <.render_index {assigns} />
         <% :ending_soon -> %>
-          <.render_ending_soon {@assigns} />
+          <.render_ending_soon {assigns} />
         <% :character -> %>
-          <.render_character {@assigns} />
+          <.render_character {assigns} />
         <% :listing -> %>
-          <.render_listing {@assigns} />
+          <.render_listing {assigns} />
         <% :my -> %>
-          <.render_my {@assigns} />
+          <.render_my {assigns} />
         <% :sell -> %>
-          <.render_sell {@assigns} />
+          <.render_sell {assigns} />
       <% end %>
     </div>
     """
