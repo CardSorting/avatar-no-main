@@ -1,6 +1,6 @@
 import React from 'react';
 import { Modal } from './Modal';
-import { Avatar } from '../types';
+import { Avatar } from '@/src/domain/models/Avatar';
 import { Button } from './Button';
 import { ManagedImage } from './ManagedImage';
 

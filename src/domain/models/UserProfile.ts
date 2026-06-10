@@ -40,6 +40,14 @@ export interface SaasMetrics {
   creditBurnTrend: { day: string; value: number }[];
 }
 
+/** Billing workspace slice shown in dashboard SaaS views. */
+export interface SaasWorkspaceState {
+  subscription: SaasSubscription;
+  transactions: CreditTxLog[];
+  invoices: InvoiceItem[];
+  selectedModel: string;
+}
+
 export function getPlanConfig(tier: SubscriptionTier): {
   planName: string;
   creditsLimit: number;

@@ -6,7 +6,6 @@
 export * from './models/Avatar';
 export * from './models/Trait';
 export * from './models/UserProfile';
-export * from './models/Collection';
 export * from './value-objects/Rarity';
 export * from './value-objects/Step';
 export * from './state-machines/EvolutionMachine';

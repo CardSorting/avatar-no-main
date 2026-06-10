@@ -10,16 +10,12 @@
 import { useEffect, useState } from 'react';
 import { joinChannel } from '@/src/infrastructure/realtime/socketClient';
 import { getBatch, type BatchState } from '@/src/infrastructure/batchApi';
+import type { BatchAvatarJobInput, GachaTier } from '@/src/domain/models/Avatar';
 
-export interface BatchImage {
-  jobId: string;
-  imageUrl: string;
-  prompt?: string;
+export interface BatchImage extends BatchAvatarJobInput {
   styleId?: string | null;
   styleTier?: number | null;
-  gachaTier?: 'ur' | 'ssr' | 'sr' | 'r' | null;
-  parentJobId?: string | null;
-  collectionId?: string | null;
+  gachaTier?: GachaTier | null;
 }
 
 export interface BatchProgressState {
@@ -57,7 +53,7 @@ type BatchJobEvent = {
   imageUrl?: string | null;
   styleId?: string | null;
   styleTier?: number | null;
-  gachaTier?: 'ur' | 'ssr' | 'sr' | 'r' | null;
+  gachaTier?: GachaTier | null;
   parentJobId?: string | null;
   collectionId?: string | null;
   kind?: 'base' | 'edit';

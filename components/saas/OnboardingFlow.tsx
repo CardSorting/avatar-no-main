@@ -12,7 +12,7 @@ import {
   Cpu,
   Smile
 } from 'lucide-react';
-import { SubscriptionTier } from '../../types';
+import { SubscriptionTier } from '@/src/domain/models/UserProfile';
 import { auth, db } from '../../src/infrastructure/firebase';
 import {
   createUserWithEmailAndPassword,
@@ -146,7 +146,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
       { prg: 20, msg: 'Preparing showroom space handles...' },
       { prg: 45, msg: 'Connecting to galx.ai social style showroom grid...' },
       { prg: 70, msg: 'Synchronizing OpenRouter visual rendering pipelines...' },
-      { prg: 90, msg: 'Provisioning initial token credits to layout reducer...' },
+      { prg: 90, msg: 'Provisioning initial token credits to your workspace...' },
       { prg: 100, msg: 'Creator handle secured! Transitioning to private creator Dashboard...' }
     ];
 

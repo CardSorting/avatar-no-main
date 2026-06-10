@@ -170,6 +170,36 @@ export function summarizeLibraryCollections(avatars: Avatar[]): {
 const sortNewest = (list: Avatar[]): Avatar[] =>
   [...list].sort((a, b) => b.createdAt - a.createdAt);
 
+/** Backfill collectionId on a parent when a variant arrives first. */
+export function patchParentCollectionId(
+  avatars: Avatar[],
+  parentId: string,
+  collectionId: string
+): Avatar[] {
+  const parentIndex = avatars.findIndex((avatar) => avatar.id === parentId);
+  if (parentIndex < 0) return avatars;
+
+  const parent = avatars[parentIndex];
+  if (parent.collectionId === collectionId) return avatars;
+
+  const next = [...avatars];
+  next[parentIndex] = { ...parent, collectionId };
+  return next;
+}
+
+/** Prepend a new avatar and normalize lineage (parent collectionId backfill included). */
+export function prependAvatarWithLineage(
+  existing: Avatar[],
+  newAvatar: Avatar,
+  lineage: { parentId?: string; collectionId?: string } = {}
+): Avatar[] {
+  let avatars = [newAvatar, ...existing];
+  if (lineage.parentId && lineage.collectionId) {
+    avatars = patchParentCollectionId(avatars, lineage.parentId, lineage.collectionId);
+  }
+  return normalizeAvatarLineage(avatars);
+}
+
 /** Canonical stored shape — omits empty lineage fields for Firestore merge writes. */
 export function toStoredAvatar(avatar: Avatar): Avatar {
   const parentId = avatar.parentId === avatar.id ? undefined : avatar.parentId;

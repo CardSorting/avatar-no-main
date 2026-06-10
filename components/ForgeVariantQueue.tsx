@@ -2,7 +2,7 @@
 
 import React, { useCallback, useState } from 'react';
 import { Layers, Play, Trash2 } from 'lucide-react';
-import { Avatar } from '../types';
+import { Avatar } from '@/src/domain/models/Avatar';
 import { QueueItem } from '../src/domain/models/Trait';
 import { Button } from './Button';
 import {

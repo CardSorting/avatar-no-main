@@ -1,4 +1,4 @@
-import { Avatar } from '../types';
+import { Avatar } from '../src/domain/models/Avatar';
 import { normalizeAvatarLineage, toStoredAvatar } from '../src/domain/rules/CollectionLineage';
 import {
   buildPublicCollectionFromAvatars,

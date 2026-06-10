@@ -1,10 +1,13 @@
 import React, { useState, useMemo } from 'react';
 import { Button } from '../Button';
 import { Modal } from '../Modal';
-import { AvatarState, SubscriptionTier, CreditTxLog, InvoiceItem } from '../../types';
+import {
+  SubscriptionTier,
+  type SaasWorkspaceState,
+} from '../../src/domain/models/UserProfile';
 
 interface SaaSStepProps {
-  saas: AvatarState['saas'];
+  saas: SaasWorkspaceState;
   avatarsCount: number;
   actions: {
     selectModel: (model: string) => void;

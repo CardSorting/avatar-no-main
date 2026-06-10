@@ -22,7 +22,7 @@ import {
   ExternalLink,
   Code
 } from 'lucide-react';
-import { SubscriptionTier } from '../../types';
+import { SubscriptionTier } from '@/src/domain/models/UserProfile';
 import { Footer } from '../Footer';
 import { GalxLogo } from '../GalxLogo';
 

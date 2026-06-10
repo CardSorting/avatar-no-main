@@ -1,7 +1,7 @@
+import type { GachaTier } from '../domain/models/Avatar';
 import type { PublicCollectionMember } from './publicCollections';
 
-/** Gacha rarity bands (industry UR → R ladder). */
-export type GachaTier = 'ur' | 'ssr' | 'sr' | 'r';
+export type { GachaTier };
 
 export type GachaTrait = {
   label: string;

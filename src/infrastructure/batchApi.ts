@@ -4,6 +4,7 @@
  * Phoenix owns batch state; this client just creates/reads/cancels batches.
  * Live progress arrives over the realtime channel (see `useBatchProgress`).
  */
+import type { GachaTier } from '../domain/models/Avatar';
 import { getFreshIdToken } from './authToken';
 import { getAppCheckHeaderToken } from './appCheck';
 
@@ -330,7 +331,7 @@ export interface BatchState {
     collectionId?: string | null;
     styleId?: string | null;
     styleTier?: number | null;
-    gachaTier?: 'ur' | 'ssr' | 'sr' | 'r' | null;
+    gachaTier?: GachaTier | null;
   }>;
 }
 

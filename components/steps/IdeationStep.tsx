@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../Button';
 import { Modal } from '../Modal';
 import { DEFAULT_AVATAR_PROMPT } from '../../constants';
-import { Avatar } from '../../types';
+import { Avatar } from '@/src/domain/models/Avatar';
 import { ManagedImage } from '../ManagedImage';
 import { BatchProgress } from '../realtime/BatchProgress';
 import type { BatchImage } from '../../src/ui/hooks/useBatchProgress';

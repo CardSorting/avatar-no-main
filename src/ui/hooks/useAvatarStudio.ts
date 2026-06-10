@@ -10,7 +10,7 @@ import { SubscriptionTier } from '../../domain/models/UserProfile';
 import { EvolutionStage, EvolutionState } from '../../domain/state-machines/EvolutionMachine';
 import { getAllTraits, getTraitById, getTraitsByCategory } from '../../infrastructure/TraitLibrary';
 import { IStorageService as IAvatarStorage } from '../../infrastructure/contracts/IStorageService';
-import { Avatar } from '../../domain/models/Avatar';
+import { Avatar, BatchAvatarJobInput } from '../../domain/models/Avatar';
 import { auth } from '../../infrastructure/firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { BatchState } from '../../infrastructure/batchApi';
@@ -41,14 +41,7 @@ export interface UseAvatarStudioResult {
     topUpCredits: (amount: number, costDollars: number) => Promise<void>;
     syncFromFirestore: () => Promise<void>;
     resetToDefaults: () => void;
-    acceptBatchAvatar: (job: {
-      jobId: string;
-      imageUrl: string;
-      prompt?: string;
-      parentJobId?: string | null;
-      collectionId?: string | null;
-      gachaTier?: 'ur' | 'ssr' | 'sr' | 'r' | null;
-    }) => void;
+    acceptBatchAvatar: (job: BatchAvatarJobInput) => void;
     finishActiveBatch: (batch?: BatchState) => { variantParentId: string | null };
     mergeRemoteAvatars: (avatars: Avatar[]) => void;
     refreshLibrary: () => Promise<void>;
@@ -219,13 +212,7 @@ export function useAvatarStudio(
         [orchestrator]
       ),
       acceptBatchAvatar: useCallback(
-        (job: {
-          jobId: string;
-          imageUrl: string;
-          prompt?: string;
-          parentJobId?: string | null;
-          collectionId?: string | null;
-        }) => orchestrator.acceptBatchAvatar(job),
+        (job: BatchAvatarJobInput) => orchestrator.acceptBatchAvatar(job),
         [orchestrator]
       ),
       finishActiveBatch: useCallback(

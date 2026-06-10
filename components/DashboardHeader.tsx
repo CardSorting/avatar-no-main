@@ -1,6 +1,6 @@
 import React from 'react';
 import { Sparkles, Menu, X, Plus } from 'lucide-react';
-import { SubscriptionTier } from '../types';
+import { SubscriptionTier } from '@/src/domain/models/UserProfile';
 import { GalxLogo } from './GalxLogo';
 
 interface DashboardHeaderProps {

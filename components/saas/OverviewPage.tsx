@@ -12,7 +12,8 @@ import {
   BookOpen,
   PlusCircle
 } from 'lucide-react';
-import { Avatar, SaasSubscription } from '../../types';
+import { Avatar } from '@/src/domain/models/Avatar';
+import { SaasSubscription } from '@/src/domain/models/UserProfile';
 import { ManagedImage } from '../ManagedImage';
 import { CollectionPreviewCard } from '../CollectionPreviewCard';
 import {

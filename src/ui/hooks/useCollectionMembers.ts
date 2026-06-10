@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Avatar } from '../../../types';
+import { Avatar } from '@/src/domain/models/Avatar';
 import { avatarStorage } from '../../../services/storageService';
 import {
   ALL_COLLECTION_ID,

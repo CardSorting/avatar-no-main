@@ -1,7 +1,7 @@
 
 import React from 'react';
-import { Trait } from '../types';
-import { TRAITS } from '../constants';
+import { Trait } from '@/src/domain/models/Trait';
+import { getAllTraits } from '@/src/infrastructure/TraitLibrary';
 
 interface TraitSelectorProps {
   onTraitClick: (trait: Trait) => void;
@@ -16,13 +16,13 @@ export const TraitSelector: React.FC<TraitSelectorProps> = ({
   selectedTraitIds = [],
   loadingTraitId = null,
 }) => {
-  // Dynamically extract unique categories
-  const categories = Array.from(new Set(TRAITS.map(t => t.category)));
+  const traits = getAllTraits();
+  const categories = Array.from(new Set(traits.map((t) => t.category)));
 
   return (
     <div className="space-y-8">
       {categories.map((category) => {
-        const categoryTraits = TRAITS.filter(t => t.category === category);
+        const categoryTraits = traits.filter((t) => t.category === category);
         if (categoryTraits.length === 0) return null;
 
         return (

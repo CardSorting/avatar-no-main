@@ -32,6 +32,8 @@ export {
   mergeAvatarsById,
   normalizeAvatarLineage,
   partitionCollectionPreviews,
+  patchParentCollectionId,
+  prependAvatarWithLineage,
   repairMissingCollectionIds,
   repairCollectionLineage,
   alignTreeCollectionIds,

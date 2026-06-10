@@ -1,5 +1,5 @@
 import React from 'react';
-import { Avatar } from '../types';
+import { Avatar } from '@/src/domain/models/Avatar';
 import { ManagedImage } from './ManagedImage';
 
 interface AvatarCardProps {

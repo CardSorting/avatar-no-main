@@ -1,5 +1,5 @@
 
-import { Trait, TraitCategory } from '../types';
+import { Trait, TraitCategory } from '../src/domain/models/Trait';
 
 // Abstract Factory
 abstract class TraitFactory {

@@ -4,7 +4,7 @@
  * Public showcase collections (multi-avatar trees published to Discover).
  */
 
-import { Avatar } from '../models/Avatar';
+import { Avatar, GachaTier } from '../models/Avatar';
 import {
   getAvatarsInCollection,
   normalizeAvatarLineage,
@@ -33,7 +33,7 @@ export type PublicCollectionMember = {
   createdAt: number;
   role: PublicCollectionMemberRole;
   parentId?: string;
-  gachaTier?: 'ur' | 'ssr' | 'sr' | 'r';
+  gachaTier?: GachaTier;
 };
 
 export type PublicCollection = {

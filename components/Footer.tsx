@@ -12,7 +12,7 @@ import {
   Globe, 
   ArrowRight
 } from 'lucide-react';
-import { SubscriptionTier } from '../types';
+import { SubscriptionTier } from '@/src/domain/models/UserProfile';
 import { GalxLogo } from './GalxLogo';
 
 interface FooterProps {

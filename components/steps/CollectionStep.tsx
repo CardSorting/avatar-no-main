@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, Compass, Download, LayoutGrid, Link2, Sparkles, Trash2 } from 'lucide-react';
 import { getPublicCollectionPath, isPublicCollectionPublishable } from '../../src/ui/publicCollections';
 import { usePublishedCollectionRoots } from '../../src/ui/hooks/usePublishedCollectionRoots';
-import { Avatar } from '../../types';
+import { Avatar } from '@/src/domain/models/Avatar';
 import { Button } from '../Button';
 import { AvatarDetailsModal } from '../AvatarDetailsModal';
 import { Pagination } from '../Pagination';

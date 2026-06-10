@@ -3,7 +3,12 @@
  */
 // [CORE LAYER] Orchestrator — coordinates domain models with infrastructure adapters
 
-import { Avatar, createAvatar, isAvatar } from '../domain/models/Avatar';
+import {
+  Avatar,
+  BatchAvatarJobInput,
+  createAvatarFromBatchJob,
+  isAvatar,
+} from '../domain/models/Avatar';
 import { QueueItem } from '../domain/models/Trait';
 import { getPlanConfig, SubscriptionTier, CreditTxLog, createCreditTx, InvoiceItem } from '../domain/models/UserProfile';
 import { createPlanCheckoutSession, createTopUpCheckoutSession } from '../infrastructure/billingApi';
@@ -19,6 +24,7 @@ import {
   getAvatarDeletionIds,
   mergeAvatarsById,
   normalizeAvatarLineage,
+  prependAvatarWithLineage,
   repairCollectionLineage,
   resolveVariantBatchParentId,
   toStoredAvatar,
@@ -351,22 +357,6 @@ export class AvatarStudioOrchestrator {
     );
     this.setState({ avatars });
     this.saveAvatarAutomatically(parentId);
-  }
-
-  private patchParentCollectionId(
-    avatars: Avatar[],
-    parentId: string,
-    collectionId: string
-  ): Avatar[] {
-    const parentIndex = avatars.findIndex((avatar) => avatar.id === parentId);
-    if (parentIndex < 0) return avatars;
-
-    const parent = avatars[parentIndex];
-    if (parent.collectionId === collectionId) return avatars;
-
-    const next = [...avatars];
-    next[parentIndex] = { ...parent, collectionId };
-    return next;
   }
 
   private async persistAvatar(avatar: Avatar): Promise<void> {
@@ -805,15 +795,7 @@ export class AvatarStudioOrchestrator {
     }
   }
 
-  acceptBatchAvatar(job: {
-    jobId: string;
-    imageUrl: string;
-    prompt?: string;
-    parentJobId?: string | null;
-    collectionId?: string | null;
-    gachaTier?: 'ur' | 'ssr' | 'sr' | 'r' | null;
-  }): void {
-    if (!job.jobId || !job.imageUrl) return;
+  acceptBatchAvatar(job: BatchAvatarJobInput): void {
     if (this._state.avatars.some((avatar) => avatar.id === job.jobId)) {
       return;
     }
@@ -826,29 +808,15 @@ export class AvatarStudioOrchestrator {
     if (lineage.parentId && lineage.collectionId) {
       this.ensureParentCollectionId(lineage.parentId, lineage.collectionId);
     }
-    const gachaTier =
-      job.gachaTier === 'ur' ||
-      job.gachaTier === 'ssr' ||
-      job.gachaTier === 'sr' ||
-      job.gachaTier === 'r'
-        ? job.gachaTier
-        : undefined;
 
-    const newAvatar = createAvatar({
-      id: job.jobId,
-      imageData: job.imageUrl,
-      prompt: this.compactPrompt(job.prompt) || 'Queued avatar result',
-      ...lineage,
-      ...(gachaTier ? { gachaTier } : {}),
+    const newAvatar = createAvatarFromBatchJob(job, lineage, {
+      compactPrompt: (value) => this.compactPrompt(value),
     });
+    if (!newAvatar) return;
 
-    let avatars = [newAvatar, ...this._state.avatars];
-    if (lineage.parentId && lineage.collectionId) {
-      avatars = this.patchParentCollectionId(avatars, lineage.parentId, lineage.collectionId);
-    }
-
+    const before = this._state.avatars;
     const nextCollectionId = lineage.collectionId ?? this._state.activeBatchCollectionId;
-    const normalized = normalizeAvatarLineage(avatars);
+    const normalized = prependAvatarWithLineage(before, newAvatar, lineage);
 
     const keepParentSelected = Boolean(
       this._state.activeBatchParentId && lineage.parentId === this._state.activeBatchParentId
@@ -863,7 +831,7 @@ export class AvatarStudioOrchestrator {
         nextCollectionId ?? lineage.collectionId ?? this._state.activeBatchCollectionId,
     });
 
-    this.applyLineageRepairs(avatars, normalized);
+    this.applyLineageRepairs(before, normalized);
     this.saveGeneratedAvatarAutomatically(newAvatar.id);
     if (lineage.parentId && lineage.collectionId) {
       this.saveAvatarAutomatically(lineage.parentId);

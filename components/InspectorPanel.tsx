@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Avatar } from '../types';
+import { Avatar } from '@/src/domain/models/Avatar';
 import { Button } from './Button';
 import { ManagedImage } from './ManagedImage';
 import {
