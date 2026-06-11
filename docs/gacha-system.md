@@ -4,7 +4,7 @@ The gacha is a sealed-case collector integrated into the Phoenix LiveView UI. Us
 
 Featured banner pulls use **weighted rarity rates**, **soft/hard pity**, **spark welfare**, **category + spotlight rate-up**, and **scarcity print runs** (industry-style sealed inventory).
 
-Collection characters ship **88 print variants** each (4,400 variants across 50 fantasy characters): signature SSR/UR tiers, category spotlight SSR, themed SR/R accents, universal SR finishes, and deep R alt-art abundance.
+Collection characters ship **104 print variants** each (5,200 variants across 50 fantasy characters): signature SSR/UR tiers, category spotlight SSR, themed SR/R accents, universal SR finishes, and deep R alt-art abundance.
 
 ## Core concepts
 
@@ -25,6 +25,8 @@ Collection characters ship **88 print variants** each (4,400 variants across 50 
 | **Character completion** | Featured characters you don't own yet get a weight boost to help roster completion. |
 | **Category roster boost** | First-time collectors on a category banner get a boost across all slots in that category. |
 | **Duplicate dampening** | Owned R-tier templates are slightly down-weighted to reduce duplicate fatigue. |
+| **Signature chase** | Spotlight character archetype + herald prints get a boost until the base archetype is owned. |
+| **Ascension chase** | Ascended/mythic prints get a boost when you own the archetype but not ascended yet. |
 | **Effective rates** | Banner API exposes computed tier odds after rate-up modifiers on featured stock. |
 | **Rate-up** | Archetype, ascended, mythic, spotlight, and category-accent prints on the active category banner get tiered boosts. |
 | **Spotlight** | Lead featured character gets an additional rate-up; pity/spark SSR+ pulls anchor 50% to spotlight character. |
@@ -328,8 +330,10 @@ Watchlist response shape:
 | `gacha_character_completion_boost` | `1.25` | Boost for unowned featured characters |
 | `gacha_category_roster_boost` | `1.15` | Boost when user owns no characters in active category |
 | `gacha_duplicate_dampening` | `0.85` | Weight multiplier for owned R-tier templates |
+| `gacha_signature_chase_boost` | `1.4` | Spotlight character signature chase rate-up |
+| `gacha_ascension_chase_boost` | `1.25` | Ascended/mythic chase when archetype owned |
 | `gacha_pity` | SSR 90 / UR 200 | Hard pity thresholds (soft starts at 75 / 180) |
-| `gacha_booster_case` | 6×36×10 | Test override: 1×1×88 in `config/test.exs` |
+| `gacha_booster_case` | 6×36×10 | Test override: 1×1×104 in `config/test.exs` |
 | `index.json` → `model` | `google/gemini-2.5-flash-image` | OpenRouter model |
 | `OPENROUTER_API_KEY` | — | Required for generation |
 
@@ -354,12 +358,12 @@ Synced from `scripts/recipe-variant-pools.mjs` via `npm run sync:gacha`:
 |-------|-------|------------|----------|
 | Signature | 3 | SSR + UR | `archetype`, `ascended`, `mythic` |
 | Category spotlight | 1 | SSR | `banner_sovereign`, `trench_herald`, … |
-| Category SR accents | 5 | SR | `scale_sovereign`, `wyrm_echo`, … |
-| Universal SR finishes | 23 | SR | `radiant_finish`, `oracle_gleam`, … |
+| Category SR accents | 6 | SR | `scale_sovereign`, `dynasty_scale`, … |
+| Universal SR finishes | 28 | SR | `radiant_finish`, `inferno_lattice`, … |
 | Category R accents | 3 | R | `scale_dust`, `ember_pelt`, … |
-| Universal R alt-arts | 44 | R | `arcane_sigil`, `amethyst_wash`, … |
+| Universal R alt-arts | 63 | R | `arcane_sigil`, `ivory_bloom`, … |
 
-**Total: 88 variations × 50 collection characters = 4,400 print variants** (+ legacy cyberpunk characters).
+**Total: 104 variations × 50 collection characters = 5,200 print variants** (+ legacy cyberpunk characters).
 
 Rate-up tiers on the active category banner:
 

@@ -5,7 +5,7 @@
   "image": "../../media/oni.png",
   "collectionCategory": "eastern_spirits",
   "collectionRecipeId": "pfp_oni",
-  "variationCount": 88,
+  "variationCount": 104,
   "variations": [
     {
       "id": "archetype",
@@ -178,7 +178,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -213,7 +213,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -248,7 +248,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -283,7 +283,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -318,7 +318,39 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "spirit_dynasty",
+      "name": "Oni — Spirit Dynasty",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "description": "spirit dynasty hair pins and shrine-court jade charms at the temples"
+        },
+        "vfx_sfx": {
+          "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
         }
       }
     },
@@ -353,7 +385,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -388,7 +420,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -423,7 +455,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -455,7 +487,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -490,7 +522,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -525,7 +557,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -560,7 +592,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -595,7 +627,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -630,7 +662,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -665,7 +697,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -700,7 +732,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -735,7 +767,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -767,7 +799,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -802,7 +834,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -834,7 +866,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -869,7 +901,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -904,7 +936,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -939,7 +971,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -974,7 +1006,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1006,7 +1038,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1041,7 +1073,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1076,7 +1108,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1111,7 +1143,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1146,7 +1178,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1181,7 +1213,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1216,7 +1248,74 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Oni — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Oni — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
         }
       }
     },
@@ -1251,7 +1350,7 @@
         "gachaTier": "r",
         "variantKind": "category_r_accent",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1286,7 +1385,7 @@
         "gachaTier": "r",
         "variantKind": "category_r_accent",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1318,7 +1417,7 @@
         "gachaTier": "r",
         "variantKind": "category_r_accent",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1353,7 +1452,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1388,7 +1487,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1420,7 +1519,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1455,7 +1554,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1490,7 +1589,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1525,7 +1624,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1560,7 +1659,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1595,7 +1694,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1627,7 +1726,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1662,7 +1761,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1697,7 +1796,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1732,7 +1831,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1767,7 +1866,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1802,7 +1901,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1837,7 +1936,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1872,7 +1971,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1907,7 +2006,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1939,7 +2038,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1974,7 +2073,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2009,7 +2108,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2044,7 +2143,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2079,7 +2178,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2111,7 +2210,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2146,7 +2245,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2181,7 +2280,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2216,7 +2315,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2251,7 +2350,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2286,7 +2385,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2321,7 +2420,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2356,7 +2455,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2391,7 +2490,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2423,7 +2522,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2458,7 +2557,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2493,7 +2592,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2528,7 +2627,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2560,7 +2659,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2595,7 +2694,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2630,7 +2729,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2665,7 +2764,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2700,7 +2799,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2735,7 +2834,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2770,7 +2869,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2805,7 +2904,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2840,7 +2939,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2872,7 +2971,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2907,7 +3006,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2942,7 +3041,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2977,7 +3076,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -3012,7 +3111,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -3047,7 +3146,459 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Oni — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Oni — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Oni — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Oni — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Oni — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Oni — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Oni — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Oni — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Oni — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Oni — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Oni — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Oni — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Oni — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+        },
+        "costume_visible_region_only": {
+          "description": "tiger-skin collar over iron armor plates along shoulders"
+        },
+        "accessories": {
+          "primary": "single curved oni horn at the temple",
+          "secondary": "iron kanabō spike ear cuff",
+          "micro_details": "red oni skin tone with tribal scarification on the cheek",
+          "material_notes": "oni horn, iron, tiger hide"
+        },
+        "vfx_sfx": {
+          "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+        },
+        "additional_elements": {
+          "description": "floating ofuda talismans burning in the air behind"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_oni",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
         }
       }
     }

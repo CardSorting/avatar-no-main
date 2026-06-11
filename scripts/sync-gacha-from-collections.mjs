@@ -3,7 +3,7 @@
  * Mirrors scripts/collection-recipes.json into the gacha catalog:
  * - copies collection-recipes.json to priv/gacha/
  * - merges collection categories into index.json
- * - generates character manifests with ~88 inline variations each
+ * - generates character manifests with ~104 inline variations each
  * - seeds placeholder portraits from an existing reference image
  *
  * Run: node scripts/expand-collection-recipes.mjs && node scripts/sync-gacha-from-collections.mjs

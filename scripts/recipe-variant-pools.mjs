@@ -189,6 +189,20 @@ export const SR_PRINT_VARIANTS = [
     section: 'additional_elements',
     description: 'starlit veil constellation map softly orbiting behind the portrait frame',
   },
+  {
+    id: 'celestial_shard',
+    name: 'Celestial Shard',
+    gachaTier: 'sr',
+    section: 'accessories',
+    description: 'celestial shard hair pins refracting starlight across the temples',
+  },
+  {
+    id: 'inferno_lattice',
+    name: 'Inferno Lattice',
+    gachaTier: 'sr',
+    section: 'vfx_sfx',
+    description: 'inferno lattice heat grid glowing across the cheeks with prestige ember nodes',
+  },
 ];
 
 /** Universal R finish prints (alt-art abundance layer). */
@@ -543,6 +557,97 @@ export const R_PRINT_VARIANTS = [
     section: 'additional_elements',
     description: 'topaz spark motes and golden gem dust floating near the temples',
   },
+  {
+    id: 'pearl_haze',
+    name: 'Pearl Haze',
+    gachaTier: 'r',
+    section: 'background',
+    description: 'pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights',
+  },
+  {
+    id: 'scarlet_thread',
+    name: 'Scarlet Thread',
+    gachaTier: 'r',
+    section: 'costume_visible_region_only',
+    description: 'scarlet thread embroidery accents along collar with silk sheen highlights',
+  },
+  {
+    id: 'umbral_weft',
+    name: 'Umbral Weft',
+    gachaTier: 'r',
+    section: 'vfx_sfx',
+    description: 'umbral weft shadows stitching faint dark filaments across the brow',
+  },
+  {
+    id: 'zephyr_trace',
+    name: 'Zephyr Trace',
+    gachaTier: 'r',
+    section: 'facial_expression',
+    description: 'zephyr trace wind-kissed expression with airy sky-blue eye highlights',
+  },
+  {
+    id: 'amber_drizzle',
+    name: 'Amber Drizzle',
+    gachaTier: 'r',
+    section: 'vfx_sfx',
+    description: 'amber drizzle droplets catching warm light along the cheekbones',
+  },
+  {
+    id: 'basalt_grain',
+    name: 'Basalt Grain',
+    gachaTier: 'r',
+    section: 'costume_visible_region_only',
+    description: 'basalt grain texture freckles and volcanic stone dust along armor trim',
+  },
+  {
+    id: 'citrine_glow',
+    name: 'Citrine Glow',
+    gachaTier: 'r',
+    section: 'accessories',
+    description: 'citrine glow ear beads and pale gold gem chips near the temples',
+  },
+  {
+    id: 'dewfall_mist',
+    name: 'Dewfall Mist',
+    gachaTier: 'r',
+    section: 'background',
+    description: 'dewfall mist morning haze with cool green bokeh and soft sun pins',
+  },
+  {
+    id: 'ember_fleck',
+    name: 'Ember Fleck',
+    gachaTier: 'r',
+    section: 'vfx_sfx',
+    description: 'ember fleck sparks scattered across the temples like firefly ash',
+  },
+  {
+    id: 'frost_lace',
+    name: 'Frost Lace',
+    gachaTier: 'r',
+    section: 'additional_elements',
+    description: 'frost lace filigree motes crystallizing in delicate patterns near the ears',
+  },
+  {
+    id: 'gilded_mist',
+    name: 'Gilded Mist',
+    gachaTier: 'r',
+    section: 'background',
+    description: 'gilded mist veil with antique gold dust and soft imperial haze',
+  },
+  {
+    id: 'hex_dust',
+    name: 'Hex Dust',
+    gachaTier: 'r',
+    section: 'additional_elements',
+    description: 'hex dust motes and tiny spell-grid particles orbiting the frame edges',
+  },
+  {
+    id: 'ivory_bloom',
+    name: 'Ivory Bloom',
+    gachaTier: 'r',
+    section: 'facial_expression',
+    description: 'ivory bloom complexion with porcelain-soft highlights and gentle poise',
+  },
 ];
 
 /** Per-category themed SR accents layered on archetype recipes. */
@@ -578,6 +683,12 @@ export const CATEGORY_ACCENT_VARIANTS = {
       section: 'additional_elements',
       description: 'wyrm echo spirit silhouette coiling behind the head in molten scale light',
     },
+    {
+      id: 'dynasty_scale',
+      name: 'Dynasty Scale',
+      section: 'background',
+      description: 'dynasty scale mural backdrop with ancient beast dynasty seal geometry',
+    },
   ],
   abyssal_depths: [
     {
@@ -609,6 +720,12 @@ export const CATEGORY_ACCENT_VARIANTS = {
       name: 'Current Weave',
       section: 'vfx_sfx',
       description: 'deep-current weave ribbons flowing along the jaw with pressure-bubble sparkle',
+    },
+    {
+      id: 'hadal_seal',
+      name: 'Hadal Seal',
+      section: 'additional_elements',
+      description: 'hadal seal glyphs and trench-court crest rings orbiting the frame',
     },
   ],
   fae_sylvan: [
@@ -642,6 +759,12 @@ export const CATEGORY_ACCENT_VARIANTS = {
       section: 'background',
       description: 'grove whisper canopy bokeh with ancient tree spirit light filtering through leaves',
     },
+    {
+      id: 'fae_dynasty',
+      name: 'Fae Dynasty',
+      section: 'accessories',
+      description: 'fae dynasty circlet leaves and court pollen jewels at the temples',
+    },
   ],
   wild_frontier: [
     {
@@ -673,6 +796,12 @@ export const CATEGORY_ACCENT_VARIANTS = {
       name: 'Stampede Dust',
       section: 'vfx_sfx',
       description: 'stampede dust plumes and hoof-rumble vibration shimmer at the temples',
+    },
+    {
+      id: 'frontier_seal',
+      name: 'Frontier Seal',
+      section: 'additional_elements',
+      description: 'frontier seal brand marks and hunter dynasty sigils framing the portrait',
     },
   ],
   undead_legion: [
@@ -706,6 +835,12 @@ export const CATEGORY_ACCENT_VARIANTS = {
       section: 'facial_expression',
       description: 'crypt chill breath mist and deathly pale blue eye luminescence',
     },
+    {
+      id: 'necro_dynasty',
+      name: 'Necro Dynasty',
+      section: 'background',
+      description: 'necro dynasty tomb fresco backdrop with legion crest skull mandala',
+    },
   ],
   dark_arcane: [
     {
@@ -737,6 +872,12 @@ export const CATEGORY_ACCENT_VARIANTS = {
       name: 'Summon Smoke',
       section: 'background',
       description: 'summon smoke vortex backdrop with arcane circle ember geometry',
+    },
+    {
+      id: 'arcane_dynasty',
+      name: 'Arcane Dynasty',
+      section: 'accessories',
+      description: 'arcane dynasty seal earrings and pact-crown filigree at the ear rims',
     },
   ],
   celestial_orders: [
@@ -770,6 +911,12 @@ export const CATEGORY_ACCENT_VARIANTS = {
       section: 'additional_elements',
       description: 'vesper chime light motes and faint choir bell ripple rings behind the ears',
     },
+    {
+      id: 'sanctum_seal',
+      name: 'Sanctum Seal',
+      section: 'background',
+      description: 'sanctum seal stained-glass crest backdrop with choir dynasty rays',
+    },
   ],
   elemental_cosmic: [
     {
@@ -801,6 +948,12 @@ export const CATEGORY_ACCENT_VARIANTS = {
       name: 'Rift Spark',
       section: 'vfx_sfx',
       description: 'dimensional rift sparks and elemental discharge filaments at the cheekbones',
+    },
+    {
+      id: 'cosmic_dynasty',
+      name: 'Cosmic Dynasty',
+      section: 'additional_elements',
+      description: 'cosmic dynasty glyph ring and spell-empire constellation map behind the head',
     },
   ],
   eastern_spirits: [
@@ -834,6 +987,12 @@ export const CATEGORY_ACCENT_VARIANTS = {
       section: 'facial_expression',
       description: 'moon fox gaze with silver kitsune fire reflected in luminous pale eyes',
     },
+    {
+      id: 'spirit_dynasty',
+      name: 'Spirit Dynasty',
+      section: 'accessories',
+      description: 'spirit dynasty hair pins and shrine-court jade charms at the temples',
+    },
   ],
   brutish_horde: [
     {
@@ -866,11 +1025,17 @@ export const CATEGORY_ACCENT_VARIANTS = {
       section: 'background',
       description: 'rampart ash fallout and siege smoke columns rising in war-torn backdrop haze',
     },
+    {
+      id: 'horde_dynasty',
+      name: 'Horde Dynasty',
+      section: 'additional_elements',
+      description: 'horde dynasty war banners and clan dynasty iron seals framing the portrait',
+    },
   ],
 };
 
 /** Expected variation count per collection character (sync validates >= 8). */
-export const EXPECTED_VARIATIONS_PER_CHARACTER = 88;
+export const EXPECTED_VARIATIONS_PER_CHARACTER = 104;
 
 /** Per-category themed R alt-art accents (deep collection abundance). */
 export const CATEGORY_R_ACCENT_VARIANTS = {

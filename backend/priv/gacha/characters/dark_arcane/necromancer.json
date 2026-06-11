@@ -5,7 +5,7 @@
   "image": "../../media/necromancer.png",
   "collectionCategory": "dark_arcane",
   "collectionRecipeId": "pfp_necromancer",
-  "variationCount": 88,
+  "variationCount": 104,
   "variations": [
     {
       "id": "archetype",
@@ -178,7 +178,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -213,7 +213,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -248,7 +248,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -283,7 +283,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -318,7 +318,39 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "arcane_dynasty",
+      "name": "Necromancer — Arcane Dynasty",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "description": "arcane dynasty seal earrings and pact-crown filigree at the ear rims"
+        },
+        "vfx_sfx": {
+          "description": "purple necrotic energy spiraling from the hands toward the face"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
         }
       }
     },
@@ -353,7 +385,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -388,7 +420,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -423,7 +455,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -455,7 +487,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -490,7 +522,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -525,7 +557,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -560,7 +592,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -595,7 +627,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -630,7 +662,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -665,7 +697,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -700,7 +732,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -735,7 +767,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -767,7 +799,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -802,7 +834,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -834,7 +866,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -869,7 +901,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -904,7 +936,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -939,7 +971,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -974,7 +1006,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1006,7 +1038,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1041,7 +1073,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1076,7 +1108,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1111,7 +1143,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1146,7 +1178,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1181,7 +1213,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1216,7 +1248,74 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Necromancer — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "purple necrotic energy spiraling from the hands toward the face"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Necromancer — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
         }
       }
     },
@@ -1251,7 +1350,7 @@
         "gachaTier": "r",
         "variantKind": "category_r_accent",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1286,7 +1385,7 @@
         "gachaTier": "r",
         "variantKind": "category_r_accent",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1321,7 +1420,7 @@
         "gachaTier": "r",
         "variantKind": "category_r_accent",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1356,7 +1455,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1391,7 +1490,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1423,7 +1522,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1458,7 +1557,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1493,7 +1592,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1528,7 +1627,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1563,7 +1662,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1598,7 +1697,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1630,7 +1729,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1665,7 +1764,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1700,7 +1799,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1735,7 +1834,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1770,7 +1869,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1805,7 +1904,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1840,7 +1939,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1875,7 +1974,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1910,7 +2009,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1942,7 +2041,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1977,7 +2076,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2012,7 +2111,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2047,7 +2146,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2082,7 +2181,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2114,7 +2213,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2149,7 +2248,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2184,7 +2283,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2219,7 +2318,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2254,7 +2353,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2289,7 +2388,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2324,7 +2423,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2359,7 +2458,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2394,7 +2493,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2426,7 +2525,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2461,7 +2560,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2496,7 +2595,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2531,7 +2630,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2563,7 +2662,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2598,7 +2697,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2633,7 +2732,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2668,7 +2767,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2703,7 +2802,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2738,7 +2837,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2773,7 +2872,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2808,7 +2907,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2843,7 +2942,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2875,7 +2974,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2910,7 +3009,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2945,7 +3044,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2980,7 +3079,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -3015,7 +3114,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -3050,7 +3149,459 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Necromancer — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "purple necrotic energy spiraling from the hands toward the face"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Necromancer — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "purple necrotic energy spiraling from the hands toward the face"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Necromancer — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Necromancer — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "purple necrotic energy spiraling from the hands toward the face"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Necromancer — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Necromancer — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "purple necrotic energy spiraling from the hands toward the face"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Necromancer — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "purple necrotic energy spiraling from the hands toward the face"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Necromancer — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "purple necrotic energy spiraling from the hands toward the face"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Necromancer — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Necromancer — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "purple necrotic energy spiraling from the hands toward the face"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Necromancer — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "purple necrotic energy spiraling from the hands toward the face"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Necromancer — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "purple necrotic energy spiraling from the hands toward the face"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Necromancer — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+        },
+        "costume_visible_region_only": {
+          "description": "hooded dark robe collar with bone-button trim along shoulders"
+        },
+        "accessories": {
+          "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+          "secondary": "bone ear cuff linked by a chain to a nose stud",
+          "micro_details": "glowing purple rune tattoos circling one eye",
+          "material_notes": "aged bone, ritual chalk, dark wool"
+        },
+        "vfx_sfx": {
+          "description": "purple necrotic energy spiraling from the hands toward the face"
+        },
+        "additional_elements": {
+          "description": "spectral skull faces orbiting in the candle smoke behind"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "dark_arcane",
+        "collectionRecipeId": "pfp_necromancer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
         }
       }
     }

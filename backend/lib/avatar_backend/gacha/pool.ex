@@ -222,15 +222,48 @@ defmodule AvatarBackend.Gacha.Pool do
     novelty = novelty_boost(character_id, variation.id, uid)
     completion = character_completion_boost(character_id, uid)
     duplicate = duplicate_dampening(tier, character_id, variation.id, uid)
+    signature_chase = signature_chase_boost(variation, character_id, spotlight_character_id, uid)
+    ascension_chase = ascension_chase_boost(variation, character_id, uid)
 
     max(
       trunc(
         base * featured_boost * spotlight_boost * masterwork_boost * pity_multiplier * novelty *
-          completion * roster_mult * duplicate
+          completion * roster_mult * duplicate * signature_chase * ascension_chase
       ),
       1
     )
   end
+
+  defp signature_chase_boost(variation, character_id, spotlight_id, uid)
+       when is_binary(uid) and is_binary(spotlight_id) and spotlight_id != "" and
+              character_id == spotlight_id do
+    archetype_template = Catalog.template_id(character_id, "archetype")
+    kind = variant_kind(variation)
+
+    if (variation.id == "archetype" or kind == "spotlight") and
+         not MapSet.member?(Registry.owned_template_ids(uid), archetype_template) do
+      Application.get_env(:avatar_backend, :gacha_signature_chase_boost, 1.4)
+    else
+      1.0
+    end
+  end
+
+  defp signature_chase_boost(_variation, _character_id, _spotlight_id, _uid), do: 1.0
+
+  defp ascension_chase_boost(variation, character_id, uid)
+       when is_binary(uid) and variation.id in ["ascended", "mythic"] do
+    owned = Registry.owned_template_ids(uid)
+    archetype = Catalog.template_id(character_id, "archetype")
+    ascended = Catalog.template_id(character_id, "ascended")
+
+    if MapSet.member?(owned, archetype) and not MapSet.member?(owned, ascended) do
+      Application.get_env(:avatar_backend, :gacha_ascension_chase_boost, 1.25)
+    else
+      1.0
+    end
+  end
+
+  defp ascension_chase_boost(_variation, _character_id, _uid), do: 1.0
 
   defp category_roster_multiplier(_featured_category, nil, _character_index), do: 1.0
 

@@ -5,7 +5,7 @@
   "image": "../../media/goblin.png",
   "collectionCategory": "brutish_horde",
   "collectionRecipeId": "pfp_goblin",
-  "variationCount": 88,
+  "variationCount": 104,
   "variations": [
     {
       "id": "archetype",
@@ -178,7 +178,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -213,7 +213,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -248,7 +248,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -283,7 +283,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -318,7 +318,42 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "horde_dynasty",
+      "name": "Goblin — Horde Dynasty",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+        },
+        "additional_elements": {
+          "description": "horde dynasty war banners and clan dynasty iron seals framing the portrait"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
         }
       }
     },
@@ -353,7 +388,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -388,7 +423,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -423,7 +458,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -455,7 +490,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -490,7 +525,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -525,7 +560,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -560,7 +595,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -595,7 +630,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -630,7 +665,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -665,7 +700,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -700,7 +735,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -735,7 +770,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -767,7 +802,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -802,7 +837,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -834,7 +869,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -869,7 +904,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -904,7 +939,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -939,7 +974,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -974,7 +1009,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1006,7 +1041,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1041,7 +1076,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1076,7 +1111,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1111,7 +1146,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1146,7 +1181,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1181,7 +1216,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1216,7 +1251,74 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Goblin — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Goblin — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
         }
       }
     },
@@ -1251,7 +1353,7 @@
         "gachaTier": "r",
         "variantKind": "category_r_accent",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1286,7 +1388,7 @@
         "gachaTier": "r",
         "variantKind": "category_r_accent",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1321,7 +1423,7 @@
         "gachaTier": "r",
         "variantKind": "category_r_accent",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1356,7 +1458,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1391,7 +1493,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1423,7 +1525,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1458,7 +1560,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1493,7 +1595,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1528,7 +1630,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1563,7 +1665,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1598,7 +1700,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1630,7 +1732,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1665,7 +1767,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1700,7 +1802,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1735,7 +1837,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1770,7 +1872,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1805,7 +1907,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1840,7 +1942,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1875,7 +1977,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1910,7 +2012,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1942,7 +2044,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1977,7 +2079,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2012,7 +2114,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2047,7 +2149,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2082,7 +2184,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2114,7 +2216,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2149,7 +2251,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2184,7 +2286,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2219,7 +2321,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2254,7 +2356,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2289,7 +2391,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2324,7 +2426,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2359,7 +2461,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2394,7 +2496,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2426,7 +2528,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2461,7 +2563,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2496,7 +2598,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2531,7 +2633,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2563,7 +2665,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2598,7 +2700,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2633,7 +2735,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2668,7 +2770,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2703,7 +2805,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2738,7 +2840,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2773,7 +2875,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2808,7 +2910,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2843,7 +2945,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2875,7 +2977,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2910,7 +3012,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2945,7 +3047,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2980,7 +3082,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -3015,7 +3117,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -3050,7 +3152,459 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Goblin — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Goblin — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Goblin — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Goblin — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Goblin — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Goblin — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Goblin — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Goblin — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Goblin — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Goblin — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Goblin — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Goblin — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Goblin — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+        },
+        "costume_visible_region_only": {
+          "description": "patched leather vest collar with mismatched button clasps along shoulders"
+        },
+        "accessories": {
+          "primary": "oversized brass goggle pushed up on the forehead",
+          "secondary": "mismatched gold coin earring",
+          "micro_details": "grease smudge and a tiny scar across the nose bridge",
+          "material_notes": "brass, scrap leather, tarnished copper"
+        },
+        "vfx_sfx": {
+          "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+        },
+        "additional_elements": {
+          "description": "tiny stolen trinkets floating in the hoard clutter behind"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_goblin",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
         }
       }
     }

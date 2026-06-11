@@ -49,7 +49,7 @@ defmodule AvatarBackend.Gacha.PoolTest do
     {:ok, index} = Catalog.load_index()
     dragon = Enum.find(index.characters, &(&1.id == "dragon"))
     assert dragon
-    assert length(dragon.variations) >= 85
+    assert length(dragon.variations) >= 100
 
     tiers =
       dragon.variations
@@ -71,6 +71,85 @@ defmodule AvatarBackend.Gacha.PoolTest do
     assert Map.has_key?(tiers, "crimson_wash")
     assert Map.has_key?(tiers, "ember_pelt")
     assert Map.has_key?(tiers, "oracle_gleam")
+    assert Map.has_key?(tiers, "dynasty_scale")
+    assert Map.has_key?(tiers, "celestial_shard")
+    assert Map.has_key?(tiers, "zephyr_trace")
+  end
+
+  test "signature chase boost favors spotlight character archetype when unowned" do
+    uid = "signature-chase-user"
+    {:ok, index} = Catalog.load_index()
+    dragon = Enum.find(index.characters, &(&1.id == "dragon"))
+    dragon_arch =
+      Pool.preview_slots(index, [{"dragon", "archetype"}],
+        uid: uid,
+        featured_category: "mythic_beasts",
+        spotlight_character_id: "dragon"
+      )
+
+    off_spotlight =
+      Pool.preview_slots(index, [{"phoenix", "archetype"}],
+        uid: uid,
+        featured_category: "mythic_beasts",
+        spotlight_character_id: "dragon"
+      )
+
+    assert hd(dragon_arch).weight > hd(off_spotlight).weight
+
+    {:ok, _} =
+      Registry.claim_instance("dragon", "archetype", uid, %{
+        display_name: "Owned",
+        character_name: dragon.name,
+        variation_name: "Dragon"
+      })
+
+    owned =
+      Pool.preview_slots(index, [{"dragon", "archetype"}],
+        uid: uid,
+        featured_category: "mythic_beasts",
+        spotlight_character_id: "dragon"
+      )
+
+    assert hd(dragon_arch).weight > hd(owned).weight
+  end
+
+  test "ascension chase boost favors ascended when archetype is owned" do
+    uid = "ascension-chase-user"
+    {:ok, index} = Catalog.load_index()
+    dragon = Enum.find(index.characters, &(&1.id == "dragon"))
+    phoenix = Enum.find(index.characters, &(&1.id == "phoenix"))
+
+    previous = Application.get_env(:avatar_backend, :gacha_ascension_chase_boost)
+    Application.put_env(:avatar_backend, :gacha_ascension_chase_boost, 2.0)
+    on_exit(fn -> Application.put_env(:avatar_backend, :gacha_ascension_chase_boost, previous) end)
+
+    {:ok, _} =
+      Registry.claim_instance("phoenix", "archetype", uid, %{
+        display_name: "Other",
+        character_name: phoenix.name,
+        variation_name: "Phoenix"
+      })
+
+    before =
+      Pool.preview_slots(index, [{"dragon", "ascended"}],
+        uid: uid,
+        featured_category: "mythic_beasts"
+      )
+
+    {:ok, _} =
+      Registry.claim_instance("dragon", "archetype", uid, %{
+        display_name: "Base",
+        character_name: dragon.name,
+        variation_name: "Dragon"
+      })
+
+    boosted =
+      Pool.preview_slots(index, [{"dragon", "ascended"}],
+        uid: uid,
+        featured_category: "mythic_beasts"
+      )
+
+    assert hd(boosted).weight > hd(before).weight
   end
 
   test "duplicate dampening lowers weight for owned R templates" do

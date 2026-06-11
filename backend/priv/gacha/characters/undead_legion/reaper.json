@@ -5,7 +5,7 @@
   "image": "../../media/reaper.png",
   "collectionCategory": "undead_legion",
   "collectionRecipeId": "pfp_reaper",
-  "variationCount": 88,
+  "variationCount": 104,
   "variations": [
     {
       "id": "archetype",
@@ -178,7 +178,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -213,7 +213,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -245,7 +245,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -280,7 +280,7 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -315,7 +315,42 @@
         "gachaTier": "sr",
         "variantKind": "category_accent",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "necro_dynasty",
+      "name": "Reaper — Necro Dynasty",
+      "recipe": {
+        "background": {
+          "description": "necro dynasty tomb fresco backdrop with legion crest skull mandala"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "soul mist wisps being drawn toward the hood from the surroundings"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
         }
       }
     },
@@ -350,7 +385,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -385,7 +420,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -420,7 +455,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -452,7 +487,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -487,7 +522,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -522,7 +557,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -557,7 +592,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -592,7 +627,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -627,7 +662,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -662,7 +697,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -697,7 +732,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -732,7 +767,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -764,7 +799,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -799,7 +834,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -831,7 +866,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -866,7 +901,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -901,7 +936,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -936,7 +971,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -971,7 +1006,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1003,7 +1038,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1038,7 +1073,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1073,7 +1108,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1108,7 +1143,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1143,7 +1178,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1178,7 +1213,7 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
         }
       }
     },
@@ -1213,7 +1248,74 @@
         "gachaTier": "sr",
         "variantKind": "sr_print",
         "printRun": {
-          "copiesPerCase": 21
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Reaper — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "soul mist wisps being drawn toward the hood from the surroundings"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Reaper — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
         }
       }
     },
@@ -1248,7 +1350,7 @@
         "gachaTier": "r",
         "variantKind": "category_r_accent",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1283,7 +1385,7 @@
         "gachaTier": "r",
         "variantKind": "category_r_accent",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1315,7 +1417,7 @@
         "gachaTier": "r",
         "variantKind": "category_r_accent",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1350,7 +1452,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1385,7 +1487,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1417,7 +1519,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1452,7 +1554,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1487,7 +1589,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1522,7 +1624,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1557,7 +1659,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1592,7 +1694,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1624,7 +1726,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1659,7 +1761,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1694,7 +1796,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1729,7 +1831,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1764,7 +1866,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1799,7 +1901,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1834,7 +1936,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1869,7 +1971,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1904,7 +2006,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1936,7 +2038,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -1971,7 +2073,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2006,7 +2108,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2041,7 +2143,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2076,7 +2178,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2108,7 +2210,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2143,7 +2245,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2178,7 +2280,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2213,7 +2315,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2248,7 +2350,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2283,7 +2385,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2318,7 +2420,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2353,7 +2455,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2388,7 +2490,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2420,7 +2522,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2455,7 +2557,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2490,7 +2592,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2525,7 +2627,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2557,7 +2659,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2592,7 +2694,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2627,7 +2729,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2662,7 +2764,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2697,7 +2799,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2732,7 +2834,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2767,7 +2869,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2802,7 +2904,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2837,7 +2939,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2869,7 +2971,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2904,7 +3006,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2939,7 +3041,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -2974,7 +3076,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -3009,7 +3111,7 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
         }
       }
     },
@@ -3044,7 +3146,459 @@
         "gachaTier": "r",
         "variantKind": "r_print",
         "printRun": {
-          "copiesPerCase": 26
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Reaper — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "soul mist wisps being drawn toward the hood from the surroundings"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Reaper — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "soul mist wisps being drawn toward the hood from the surroundings"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Reaper — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Reaper — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "soul mist wisps being drawn toward the hood from the surroundings"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Reaper — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Reaper — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "soul mist wisps being drawn toward the hood from the surroundings"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Reaper — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "soul mist wisps being drawn toward the hood from the surroundings"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Reaper — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "soul mist wisps being drawn toward the hood from the surroundings"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Reaper — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Reaper — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "soul mist wisps being drawn toward the hood from the surroundings"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Reaper — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "soul mist wisps being drawn toward the hood from the surroundings"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Reaper — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "soul mist wisps being drawn toward the hood from the surroundings"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Reaper — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+        },
+        "costume_visible_region_only": {
+          "description": "tattered black hood collar with bone clasp along shoulders"
+        },
+        "accessories": {
+          "primary": "shadowed hood framing the face with only eyes visible",
+          "secondary": "hourglass charm ear drop on a black chain",
+          "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+          "material_notes": "shadow cloth, bone clasp, sand glass"
+        },
+        "vfx_sfx": {
+          "description": "soul mist wisps being drawn toward the hood from the surroundings"
+        },
+        "additional_elements": {
+          "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_reaper",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
         }
       }
     }
