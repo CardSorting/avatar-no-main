@@ -1,0 +1,3612 @@
+{
+  "id": "crimson_snowfall_spirit_archer",
+  "name": "Crimson Snowfall Spirit Archer",
+  "category": "elemental_cosmic",
+  "image": "../../media/crimson_snowfall_spirit_archer.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Crimson Snowfall Spirit Archer",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "cosmic_herald",
+      "name": "Crimson Snowfall Spirit Archer — Cosmic Herald",
+      "recipe": {
+        "background": {
+          "description": "cosmic herald singularity backdrop with gravitational lens crown"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Crimson Snowfall Spirit Archer",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks; elemental storm fusion, gravitational lens shimmer, and starburst particles"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait; orbiting micro-planets, spell-glyphs, and nebula halo rings"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm; cosmic elemental transcendence, galaxy-filled eyes, infinite calm power"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Crimson Snowfall Spirit Archer",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks; elemental storm fusion, gravitational lens shimmer, and starburst particles; elemental singularity swirl with gravitational lens sparks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait; orbiting micro-planets, spell-glyphs, and nebula halo rings; orbiting spell-planets and cosmic glyph ring behind the head"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm; cosmic elemental transcendence, galaxy-filled eyes, infinite calm power; cosmic archmage transcendence, galaxy-core eyes, infinite calm"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "astral_weave",
+      "name": "Crimson Snowfall Spirit Archer — Astral Weave",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "astral weave filaments and elemental particle fusion trails"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nebula_veil",
+      "name": "Crimson Snowfall Spirit Archer — Nebula Veil",
+      "recipe": {
+        "background": {
+          "description": "nebula veil backdrop with micro-starfield depth"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prism_core",
+      "name": "Crimson Snowfall Spirit Archer — Prism Core",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "prism-core eyes refracting elemental spectrum highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "comet_wake",
+      "name": "Crimson Snowfall Spirit Archer — Comet Wake",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "comet wake streaks and micro-meteor sparkle trails behind the shoulders"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "rift_spark",
+      "name": "Crimson Snowfall Spirit Archer — Rift Spark",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "dimensional rift sparks and elemental discharge filaments at the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "cosmic_dynasty",
+      "name": "Crimson Snowfall Spirit Archer — Cosmic Dynasty",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "cosmic dynasty glyph ring and spell-empire constellation map behind the head"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Crimson Snowfall Spirit Archer — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Crimson Snowfall Spirit Archer — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Crimson Snowfall Spirit Archer — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Crimson Snowfall Spirit Archer — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Crimson Snowfall Spirit Archer — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Crimson Snowfall Spirit Archer — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Crimson Snowfall Spirit Archer — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Crimson Snowfall Spirit Archer — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Crimson Snowfall Spirit Archer — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Crimson Snowfall Spirit Archer — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Crimson Snowfall Spirit Archer — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Crimson Snowfall Spirit Archer — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Crimson Snowfall Spirit Archer — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Crimson Snowfall Spirit Archer — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Crimson Snowfall Spirit Archer — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Crimson Snowfall Spirit Archer — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Crimson Snowfall Spirit Archer — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Crimson Snowfall Spirit Archer — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Crimson Snowfall Spirit Archer — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Crimson Snowfall Spirit Archer — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Crimson Snowfall Spirit Archer — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Crimson Snowfall Spirit Archer — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Crimson Snowfall Spirit Archer — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Crimson Snowfall Spirit Archer — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Crimson Snowfall Spirit Archer — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Crimson Snowfall Spirit Archer — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Crimson Snowfall Spirit Archer — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Crimson Snowfall Spirit Archer — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "mana_spark",
+      "name": "Crimson Snowfall Spirit Archer — Mana Spark",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "mana spark crackles and elemental motes fusing at the temples"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "orbit_dust",
+      "name": "Crimson Snowfall Spirit Archer — Orbit Dust",
+      "recipe": {
+        "background": {
+          "description": "orbit dust ring and micro-planet bokeh in cosmic depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "spell_ash",
+      "name": "Crimson Snowfall Spirit Archer — Spell Ash",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "spell ash glyphs dissolving into glittering arcane residue behind the head"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Crimson Snowfall Spirit Archer — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Crimson Snowfall Spirit Archer — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Crimson Snowfall Spirit Archer — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Crimson Snowfall Spirit Archer — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Crimson Snowfall Spirit Archer — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Crimson Snowfall Spirit Archer — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Crimson Snowfall Spirit Archer — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Crimson Snowfall Spirit Archer — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Crimson Snowfall Spirit Archer — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Crimson Snowfall Spirit Archer — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Crimson Snowfall Spirit Archer — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Crimson Snowfall Spirit Archer — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Crimson Snowfall Spirit Archer — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Crimson Snowfall Spirit Archer — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Crimson Snowfall Spirit Archer — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Crimson Snowfall Spirit Archer — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Crimson Snowfall Spirit Archer — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Crimson Snowfall Spirit Archer — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Crimson Snowfall Spirit Archer — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Crimson Snowfall Spirit Archer — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Crimson Snowfall Spirit Archer — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Crimson Snowfall Spirit Archer — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Crimson Snowfall Spirit Archer — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Crimson Snowfall Spirit Archer — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Crimson Snowfall Spirit Archer — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Crimson Snowfall Spirit Archer — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Crimson Snowfall Spirit Archer — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Crimson Snowfall Spirit Archer — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Crimson Snowfall Spirit Archer — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Crimson Snowfall Spirit Archer — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Crimson Snowfall Spirit Archer — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Crimson Snowfall Spirit Archer — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Crimson Snowfall Spirit Archer — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Crimson Snowfall Spirit Archer — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Crimson Snowfall Spirit Archer — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Crimson Snowfall Spirit Archer — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Crimson Snowfall Spirit Archer — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Crimson Snowfall Spirit Archer — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Crimson Snowfall Spirit Archer — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Crimson Snowfall Spirit Archer — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Crimson Snowfall Spirit Archer — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Crimson Snowfall Spirit Archer — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Crimson Snowfall Spirit Archer — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Crimson Snowfall Spirit Archer — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Crimson Snowfall Spirit Archer — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Crimson Snowfall Spirit Archer — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Crimson Snowfall Spirit Archer — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Crimson Snowfall Spirit Archer — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Crimson Snowfall Spirit Archer — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Crimson Snowfall Spirit Archer — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Crimson Snowfall Spirit Archer — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Crimson Snowfall Spirit Archer — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Crimson Snowfall Spirit Archer — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Crimson Snowfall Spirit Archer — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Crimson Snowfall Spirit Archer — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Crimson Snowfall Spirit Archer — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Crimson Snowfall Spirit Archer — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Crimson Snowfall Spirit Archer — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Crimson Snowfall Spirit Archer — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Crimson Snowfall Spirit Archer — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Crimson Snowfall Spirit Archer — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Crimson Snowfall Spirit Archer — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Crimson Snowfall Spirit Archer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Crimson Snowfall Spirit Archer — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Crimson Snowfall Spirit Archer realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "crimson snowfall spirit archer-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "crimson snowfall spirit archer sigil hair ornament glowing at the temple",
+          "secondary": "engraved crimson snowfall spirit archer ear cuff with thematic crystal",
+          "micro_details": "subtle crimson snowfall spirit archer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "crimson snowfall spirit archer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating crimson snowfall spirit archer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_crimson_snowfall_spirit_archer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}

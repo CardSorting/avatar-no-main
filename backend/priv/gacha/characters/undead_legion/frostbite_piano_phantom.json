@@ -1,0 +1,3606 @@
+{
+  "id": "frostbite_piano_phantom",
+  "name": "Frostbite Piano Phantom",
+  "category": "undead_legion",
+  "image": "../../media/frostbite_piano_phantom.png",
+  "collectionCategory": "undead_legion",
+  "collectionRecipeId": "pfp_frostbite_piano_phantom",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Frostbite Piano Phantom",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "grave_herald",
+      "name": "Frostbite Piano Phantom — Grave Herald",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "grave herald soul-flame coronet with tomb-mist procession trails"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Frostbite Piano Phantom",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks; soul-fire wisps, necrotic mist, and pale moonlit prestige glow"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait; grave mist spirits and bone crown fragments floating in the dark"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm; eternal undead dominion, soul-lit eyes, cold immortal authority"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Frostbite Piano Phantom",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks; soul-fire wisps, necrotic mist, and pale moonlit prestige glow; necropolis coronation mist with soul-crown fire and bone halo fragments"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait; grave mist spirits and bone crown fragments floating in the dark; grave legion banners dissolving into soul-ash behind the shoulders"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm; eternal undead dominion, soul-lit eyes, cold immortal authority; eternal lich-king poise, soul inferno eyes, deathless imperial calm"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "grave_court",
+      "name": "Frostbite Piano Phantom — Grave Court",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "grave court soul wisps and tomb-mist curls at the temples"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ossuary_glow",
+      "name": "Frostbite Piano Phantom — Ossuary Glow",
+      "recipe": {
+        "background": {
+          "description": "ossuary glow backdrop with pale bone lantern light"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "soul_chain",
+      "name": "Frostbite Piano Phantom — Soul Chain",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "spectral soul-chain ear loops and grave-iron temple studs"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "tomb_lantern",
+      "name": "Frostbite Piano Phantom — Tomb Lantern",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating tomb lantern motes and pale grave-candle halos behind the head"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crypt_chill",
+      "name": "Frostbite Piano Phantom — Crypt Chill",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "crypt chill breath mist and deathly pale blue eye luminescence"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "necro_dynasty",
+      "name": "Frostbite Piano Phantom — Necro Dynasty",
+      "recipe": {
+        "background": {
+          "description": "necro dynasty tomb fresco backdrop with legion crest skull mandala"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Frostbite Piano Phantom — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Frostbite Piano Phantom — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Frostbite Piano Phantom — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Frostbite Piano Phantom — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Frostbite Piano Phantom — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Frostbite Piano Phantom — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Frostbite Piano Phantom — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Frostbite Piano Phantom — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Frostbite Piano Phantom — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Frostbite Piano Phantom — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Frostbite Piano Phantom — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Frostbite Piano Phantom — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Frostbite Piano Phantom — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Frostbite Piano Phantom — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Frostbite Piano Phantom — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Frostbite Piano Phantom — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Frostbite Piano Phantom — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Frostbite Piano Phantom — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Frostbite Piano Phantom — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Frostbite Piano Phantom — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Frostbite Piano Phantom — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Frostbite Piano Phantom — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Frostbite Piano Phantom — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Frostbite Piano Phantom — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Frostbite Piano Phantom — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Frostbite Piano Phantom — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Frostbite Piano Phantom — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Frostbite Piano Phantom — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "bone_dust",
+      "name": "Frostbite Piano Phantom — Bone Dust",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "bone dust motes and pale grave-candle flicker along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shroud_mist",
+      "name": "Frostbite Piano Phantom — Shroud Mist",
+      "recipe": {
+        "background": {
+          "description": "shroud mist veil with tombstone silhouettes in cold grey fog"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "grave_ivy",
+      "name": "Frostbite Piano Phantom — Grave Ivy",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "grave ivy tendrils and wilted black rose pins at the temples"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Frostbite Piano Phantom — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Frostbite Piano Phantom — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Frostbite Piano Phantom — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Frostbite Piano Phantom — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Frostbite Piano Phantom — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Frostbite Piano Phantom — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Frostbite Piano Phantom — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Frostbite Piano Phantom — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Frostbite Piano Phantom — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Frostbite Piano Phantom — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Frostbite Piano Phantom — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Frostbite Piano Phantom — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Frostbite Piano Phantom — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Frostbite Piano Phantom — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Frostbite Piano Phantom — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Frostbite Piano Phantom — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Frostbite Piano Phantom — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Frostbite Piano Phantom — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Frostbite Piano Phantom — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Frostbite Piano Phantom — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Frostbite Piano Phantom — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Frostbite Piano Phantom — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Frostbite Piano Phantom — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Frostbite Piano Phantom — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Frostbite Piano Phantom — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Frostbite Piano Phantom — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Frostbite Piano Phantom — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Frostbite Piano Phantom — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Frostbite Piano Phantom — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Frostbite Piano Phantom — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Frostbite Piano Phantom — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Frostbite Piano Phantom — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Frostbite Piano Phantom — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Frostbite Piano Phantom — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Frostbite Piano Phantom — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Frostbite Piano Phantom — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Frostbite Piano Phantom — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Frostbite Piano Phantom — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Frostbite Piano Phantom — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Frostbite Piano Phantom — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Frostbite Piano Phantom — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Frostbite Piano Phantom — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Frostbite Piano Phantom — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Frostbite Piano Phantom — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Frostbite Piano Phantom — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Frostbite Piano Phantom — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Frostbite Piano Phantom — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Frostbite Piano Phantom — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Frostbite Piano Phantom — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Frostbite Piano Phantom — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Frostbite Piano Phantom — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Frostbite Piano Phantom — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Frostbite Piano Phantom — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Frostbite Piano Phantom — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Frostbite Piano Phantom — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Frostbite Piano Phantom — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Frostbite Piano Phantom — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Frostbite Piano Phantom — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Frostbite Piano Phantom — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Frostbite Piano Phantom — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Frostbite Piano Phantom — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Frostbite Piano Phantom — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Frostbite Piano Phantom sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Frostbite Piano Phantom — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Frostbite Piano Phantom realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "frostbite piano phantom-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "frostbite piano phantom sigil hair ornament glowing at the temple",
+          "secondary": "engraved frostbite piano phantom ear cuff with thematic crystal",
+          "micro_details": "subtle frostbite piano phantom marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostbite piano phantom aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating frostbite piano phantom spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_frostbite_piano_phantom",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}

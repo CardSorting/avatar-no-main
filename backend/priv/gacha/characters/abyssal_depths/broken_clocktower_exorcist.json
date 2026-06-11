@@ -1,0 +1,3606 @@
+{
+  "id": "broken_clocktower_exorcist",
+  "name": "Broken Clocktower Exorcist",
+  "category": "abyssal_depths",
+  "image": "../../media/broken_clocktower_exorcist.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Broken Clocktower Exorcist",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "trench_herald",
+      "name": "Broken Clocktower Exorcist — Trench Herald",
+      "recipe": {
+        "background": {
+          "description": "trench herald pressure halo with crushing deep-current light pillars"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Broken Clocktower Exorcist",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks; bioluminescent depth glow with pressure mist, bubble trails, and tidal light caustics"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait; ancient abyssal currents and deep-sea leviathan shadows in the background"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm; primordial oceanic power, luminous deep-sea eyes, haunting abyssal calm"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Broken Clocktower Exorcist",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks; bioluminescent depth glow with pressure mist, bubble trails, and tidal light caustics; hadal pressure aura with crushing depth lightning and pearl foam crown"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait; ancient abyssal currents and deep-sea leviathan shadows in the background; leviathan spine silhouettes circling in the deep-current background"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm; primordial oceanic power, luminous deep-sea eyes, haunting abyssal calm; absolute abyssal dominion, trench-lantern eyes, silent oceanic god calm"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "tidal_crown",
+      "name": "Broken Clocktower Exorcist — Tidal Crown",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "tidal crown foam and bioluminescent depth streaks along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "abyssal_mirror",
+      "name": "Broken Clocktower Exorcist — Abyssal Mirror",
+      "recipe": {
+        "background": {
+          "description": "abyssal mirror reflections with crushing deep-sea pressure haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "pearl_abyss",
+      "name": "Broken Clocktower Exorcist — Pearl Abyss",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "pearl-lit abyssal eyes with bioluminescent tear-track glow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "kelp_wreath",
+      "name": "Broken Clocktower Exorcist — Kelp Wreath",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "kelp wreath strands and barnacle pearl charms woven at the temples"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "current_weave",
+      "name": "Broken Clocktower Exorcist — Current Weave",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "deep-current weave ribbons flowing along the jaw with pressure-bubble sparkle"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hadal_seal",
+      "name": "Broken Clocktower Exorcist — Hadal Seal",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hadal seal glyphs and trench-court crest rings orbiting the frame"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Broken Clocktower Exorcist — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Broken Clocktower Exorcist — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Broken Clocktower Exorcist — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Broken Clocktower Exorcist — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Broken Clocktower Exorcist — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Broken Clocktower Exorcist — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Broken Clocktower Exorcist — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Broken Clocktower Exorcist — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Broken Clocktower Exorcist — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Broken Clocktower Exorcist — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Broken Clocktower Exorcist — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Broken Clocktower Exorcist — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Broken Clocktower Exorcist — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Broken Clocktower Exorcist — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Broken Clocktower Exorcist — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Broken Clocktower Exorcist — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Broken Clocktower Exorcist — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Broken Clocktower Exorcist — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Broken Clocktower Exorcist — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Broken Clocktower Exorcist — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Broken Clocktower Exorcist — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Broken Clocktower Exorcist — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Broken Clocktower Exorcist — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Broken Clocktower Exorcist — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Broken Clocktower Exorcist — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Broken Clocktower Exorcist — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Broken Clocktower Exorcist — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Broken Clocktower Exorcist — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "brine_trace",
+      "name": "Broken Clocktower Exorcist — Brine Trace",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "salt brine trace streaks and sea-foam sparkle along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "depth_glimmer",
+      "name": "Broken Clocktower Exorcist — Depth Glimmer",
+      "recipe": {
+        "background": {
+          "description": "depth glimmer pinpoints like distant angler lights in dark water haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "salt_crown",
+      "name": "Broken Clocktower Exorcist — Salt Crown",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "salt crown crystals and sea-glass shard charms woven at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Broken Clocktower Exorcist — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Broken Clocktower Exorcist — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Broken Clocktower Exorcist — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Broken Clocktower Exorcist — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Broken Clocktower Exorcist — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Broken Clocktower Exorcist — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Broken Clocktower Exorcist — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Broken Clocktower Exorcist — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Broken Clocktower Exorcist — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Broken Clocktower Exorcist — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Broken Clocktower Exorcist — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Broken Clocktower Exorcist — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Broken Clocktower Exorcist — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Broken Clocktower Exorcist — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Broken Clocktower Exorcist — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Broken Clocktower Exorcist — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Broken Clocktower Exorcist — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Broken Clocktower Exorcist — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Broken Clocktower Exorcist — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Broken Clocktower Exorcist — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Broken Clocktower Exorcist — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Broken Clocktower Exorcist — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Broken Clocktower Exorcist — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Broken Clocktower Exorcist — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Broken Clocktower Exorcist — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Broken Clocktower Exorcist — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Broken Clocktower Exorcist — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Broken Clocktower Exorcist — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Broken Clocktower Exorcist — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Broken Clocktower Exorcist — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Broken Clocktower Exorcist — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Broken Clocktower Exorcist — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Broken Clocktower Exorcist — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Broken Clocktower Exorcist — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Broken Clocktower Exorcist — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Broken Clocktower Exorcist — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Broken Clocktower Exorcist — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Broken Clocktower Exorcist — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Broken Clocktower Exorcist — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Broken Clocktower Exorcist — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Broken Clocktower Exorcist — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Broken Clocktower Exorcist — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Broken Clocktower Exorcist — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Broken Clocktower Exorcist — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Broken Clocktower Exorcist — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Broken Clocktower Exorcist — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Broken Clocktower Exorcist — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Broken Clocktower Exorcist — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Broken Clocktower Exorcist — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Broken Clocktower Exorcist — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Broken Clocktower Exorcist — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Broken Clocktower Exorcist — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Broken Clocktower Exorcist — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Broken Clocktower Exorcist — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Broken Clocktower Exorcist — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Broken Clocktower Exorcist — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Broken Clocktower Exorcist — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Broken Clocktower Exorcist — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Broken Clocktower Exorcist — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Broken Clocktower Exorcist — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Broken Clocktower Exorcist — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Broken Clocktower Exorcist — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Broken Clocktower Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Broken Clocktower Exorcist — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Broken Clocktower Exorcist realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "broken clocktower exorcist-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "broken clocktower exorcist sigil hair ornament glowing at the temple",
+          "secondary": "engraved broken clocktower exorcist ear cuff with thematic crystal",
+          "micro_details": "subtle broken clocktower exorcist marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "broken clocktower exorcist aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating broken clocktower exorcist spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_broken_clocktower_exorcist",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}
