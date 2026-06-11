@@ -1479,10 +1479,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     {:noreply, MarketplaceLiveSync.handle_user_event(socket, broadcast)}
   end
 
-  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: payload}, socket) do
-    {:noreply, GachaLiveSync.handle_rotation_tick(socket, payload)}
-  end
-
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_changed", payload: %{banner: banner}}, socket) do
     {:noreply, assign(socket, :rotation_banner, banner)}

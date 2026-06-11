@@ -178,7 +178,13 @@ defmodule AvatarBackendWeb.GachaComponents do
           <h2>{@banner.headline}</h2>
           <p class="gacha-hint">{@banner.pull_summary.status_label}</p>
         </div>
-        <.countdown_timer time={@banner.time_remaining} label="Banner ends" />
+        <.countdown_timer
+          time={@banner.time_remaining}
+          ends_at={@banner.ends_at}
+          starts_at={@banner.starts_at}
+          label="Banner ends"
+          suffix="strip"
+        />
       </div>
       <div class="marketplace-banner-strip-names">
         <span :for={character <- @banner.characters} class="status-pill completed">{character.name}</span>
@@ -225,7 +231,13 @@ defmodule AvatarBackendWeb.GachaComponents do
           <p class="rotation-hero-meta">{@banner.cycle_label} · {@banner.roster_size} total collections</p>
           <p :if={@banner.pull_summary.odds_label} class="rotation-odds-label">{@banner.pull_summary.odds_label}</p>
         </div>
-        <.countdown_timer time={@banner.time_remaining} label="Banner ends in" />
+        <.countdown_timer
+          time={@banner.time_remaining}
+          ends_at={@banner.ends_at}
+          starts_at={@banner.starts_at}
+          label="Banner ends in"
+          suffix="hero"
+        />
       </div>
 
       <div class="rotation-banner-grid">
@@ -255,7 +267,13 @@ defmodule AvatarBackendWeb.GachaComponents do
           <h2 class="landing-banner-teaser-title">{@banner.headline}</h2>
           <p class="landing-banner-teaser-copy">{@banner.subheadline}</p>
         </div>
-        <.countdown_timer time={@banner.time_remaining} label="Ends in" />
+        <.countdown_timer
+          time={@banner.time_remaining}
+          ends_at={@banner.ends_at}
+          starts_at={@banner.starts_at}
+          label="Ends in"
+          suffix="teaser"
+        />
       </div>
 
       <div class="landing-banner-carousel" tabindex="0" aria-label="Featured collections carousel">
@@ -287,6 +305,113 @@ defmodule AvatarBackendWeb.GachaComponents do
           {if @authenticated, do: "Open featured pack", else: "Sign in to pull"}
         </a>
         <a href={~p"/marketplace"} class="landing-btn-ghost">Browse marketplace</a>
+      </div>
+    </section>
+    """
+  end
+
+  attr :banner, :map, required: true
+  attr :avatars, :list, required: true
+  attr :category_tabs, :list, required: true
+  attr :rotation_tabs, :list, required: true
+  attr :selected_category, :string, required: true
+  attr :selected_rotation, :string, required: true
+  attr :stats, :map, default: nil
+  attr :authenticated, :boolean, default: false
+
+  def preview_banner(assigns) do
+    ~H"""
+    <section id="showroom-grid" class="landing-preview-banner landing-shell">
+      <div class="landing-preview-banner-head">
+        <div>
+          <p class="landing-section-kicker">⏳ LIMITED-TIME BANNER</p>
+          <h2 class="landing-section-title">{@banner.headline}</h2>
+          <p class="landing-section-copy">
+            {@banner.subheadline} Browse portrait previews from every collection in the current rotation cycle.
+          </p>
+          <.live_stats_strip :if={@stats} stats={@stats} />
+        </div>
+        <.countdown_timer
+          time={@banner.time_remaining}
+          ends_at={@banner.ends_at}
+          starts_at={@banner.starts_at}
+          label="Banner ends"
+          suffix="preview"
+        />
+      </div>
+
+      <div class="landing-sort-tabs" role="tablist" aria-label="Filter by rotation status">
+        <button
+          :for={{id, label} <- @rotation_tabs}
+          type="button"
+          phx-click="set_preview_rotation"
+          phx-value-rotation={id}
+          class={["landing-sort-tab", @selected_rotation == id && "active"]}
+          role="tab"
+          aria-selected={@selected_rotation == id}
+        >
+          {label}
+        </button>
+      </div>
+
+      <div class="landing-style-tabs" role="tablist" aria-label="Filter by collection category">
+        <button
+          :for={{id, label} <- @category_tabs}
+          type="button"
+          phx-click="set_preview_category"
+          phx-value-category={id}
+          class={["landing-style-tab", @selected_category == id && "active"]}
+          role="tab"
+          aria-selected={@selected_category == id}
+        >
+          {label}
+        </button>
+      </div>
+
+      <%= if @avatars == [] do %>
+        <div class="landing-empty">
+          <div class="landing-empty-icon">🎴</div>
+          <h3>No Previews in This Filter</h3>
+          <p>Try another rotation stage or collection category to see portrait previews.</p>
+          <button type="button" phx-click="reset_preview_filters" class="landing-reset-btn">
+            Reset filters
+          </button>
+        </div>
+      <% else %>
+        <div class="landing-preview-carousel" tabindex="0" aria-label="Avatar preview carousel">
+          <article :for={avatar <- @avatars} class="landing-preview-card">
+            <div class="landing-preview-media">
+              <img
+                :if={avatar.image_url}
+                src={avatar.image_url}
+                alt={avatar.name}
+                loading="lazy"
+              />
+              <div :if={is_nil(avatar.image_url)} class="rotation-card-placeholder" aria-hidden="true" />
+              <span class={["landing-preview-badge", preview_badge_class(avatar)]}>
+                {avatar.status_label}
+              </span>
+            </div>
+            <div class="landing-preview-body">
+              <p class="marketplace-card-eyebrow">{format_category(avatar.category)}</p>
+              <h3>{avatar.name}</h3>
+              <p class="landing-preview-stock">{avatar.stock_label}</p>
+              <a href={~p"/marketplace/characters/#{avatar.id}"} class="gacha-inline-link">
+                View collection →
+              </a>
+            </div>
+          </article>
+        </div>
+      <% end %>
+
+      <div class="landing-preview-actions">
+        <a
+          href={if @authenticated, do: ~p"/forge", else: ~p"/login"}
+          class="landing-btn-primary"
+        >
+          {if @authenticated, do: "Open featured pack", else: "Sign in to pull"}
+        </a>
+        <a href={~p"/forge/cases"} class="landing-btn-ghost">Browse all cases</a>
       </div>
     </section>
     """
@@ -412,31 +537,46 @@ defmodule AvatarBackendWeb.GachaComponents do
   defp watchlist_tab_label(count), do: "Watchlist (#{count} live)"
 
   attr :time, :map, required: true
+  attr :ends_at, :string, default: nil
+  attr :starts_at, :string, default: nil
   attr :label, :string, default: "Ends in"
+  attr :suffix, :string, default: "main"
 
   def countdown_timer(assigns) do
     ~H"""
-    <div class="rotation-timer" aria-live="polite">
+    <div
+      id={"gacha-banner-countdown-#{@suffix}"}
+      class="rotation-timer"
+      aria-live="polite"
+      phx-hook={if @ends_at, do: "GachaBannerCountdown"}
+      data-ends-at={@ends_at}
+      data-starts-at={@starts_at}
+    >
       <span class="rotation-timer-label">{@label}</span>
-      <div class="rotation-countdown">
-        <span :if={@time.days > 0} class="rotation-countdown-part">
-          <strong>{pad(@time.days)}</strong>
-          <small>days</small>
-        </span>
-        <span class="rotation-countdown-part">
-          <strong>{pad(@time.hours)}</strong>
-          <small>hrs</small>
-        </span>
-        <span class="rotation-countdown-part">
-          <strong>{pad(@time.minutes)}</strong>
-          <small>min</small>
-        </span>
-        <span class="rotation-countdown-part">
-          <strong>{pad(@time.seconds)}</strong>
-          <small>sec</small>
-        </span>
+      <div id={"gacha-banner-countdown-face-#{@suffix}"} phx-update="ignore">
+        <div class="rotation-countdown">
+          <span data-countdown-part="days" class="rotation-countdown-part" hidden={@time.days == 0}>
+            <strong>{pad(@time.days)}</strong>
+            <small>days</small>
+          </span>
+          <span data-countdown-part="hours" class="rotation-countdown-part">
+            <strong>{pad(@time.hours)}</strong>
+            <small>hrs</small>
+          </span>
+          <span data-countdown-part="minutes" class="rotation-countdown-part">
+            <strong>{pad(@time.minutes)}</strong>
+            <small>min</small>
+          </span>
+          <span data-countdown-part="seconds" class="rotation-countdown-part">
+            <strong>{pad(@time.seconds)}</strong>
+            <small>sec</small>
+          </span>
+        </div>
+        <span class="rotation-timer-compact" data-countdown-part="compact">{@time.compact_label}</span>
+        <div :if={@starts_at} class="rotation-timer-progress" aria-hidden="true">
+          <div class="rotation-timer-progress-fill" data-countdown-part="progress"></div>
+        </div>
       </div>
-      <span class="rotation-timer-compact">{@time.compact_label}</span>
     </div>
     """
   end
@@ -477,6 +617,11 @@ defmodule AvatarBackendWeb.GachaComponents do
   defp badge_class(%{status: "live"}), do: "rotation-card-badge-live"
   defp badge_class(%{status: "sold_out"}), do: "rotation-card-badge-sold"
   defp badge_class(_), do: "rotation-card-badge-wait"
+
+  defp preview_badge_class(%{status: "live"}), do: "landing-preview-badge-live"
+  defp preview_badge_class(%{status: "sold_out"}), do: "landing-preview-badge-sold"
+  defp preview_badge_class(%{status: "upcoming"}), do: "landing-preview-badge-upcoming"
+  defp preview_badge_class(_), do: "landing-preview-badge-wait"
 
   defp pad(value), do: value |> Integer.to_string() |> String.pad_leading(2, "0")
 

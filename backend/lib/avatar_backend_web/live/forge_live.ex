@@ -440,11 +440,6 @@ defmodule AvatarBackendWeb.ForgeLive do
   end
 
   @impl true
-  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: payload}, socket) do
-    {:noreply, GachaLiveSync.handle_rotation_tick(socket, payload)}
-  end
-
-  @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_changed", payload: _payload}, socket) do
     previous_cycle = socket.assigns.rotation_cycle_index
     socket = assign_forge(socket)

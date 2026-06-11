@@ -4,27 +4,10 @@ defmodule AvatarBackendWeb.LandingLive do
   import AvatarBackendWeb.LandingComponents
 
   alias AvatarBackend.Gacha
-  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, Landing.Artworks}
-
-  @style_tabs [
-    {"all", "All Showcases 🌌"},
-    {"cyberpunk", "Cyberpunk & Visors 🌆"},
-    {"clay", "3D Clay Vinyls 🧸"},
-    {"watercolor", "Watercolor Dream 🎨"},
-    {"anime", "Vintage Anime 📺"},
-    {"fantasy", "Epic Fantasy ⚔️"}
-  ]
-
-  @sort_tabs [
-    {"hot", "Live Now"},
-    {"daily", "Editor Picks"},
-    {"undiscovered", "Fresh Seeds"},
-    {"popular", "Most Popular"}
-  ]
+  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, Landing.PreviewAvatars}
 
   @impl true
   def mount(_params, _session, socket) do
-    artworks = Artworks.with_like_state(Artworks.all())
     banner = load_rotation_banner()
     live_stats = Gacha.live_stats()
     recent_pulls = Gacha.recent_pulls(8)
@@ -37,16 +20,13 @@ defmodule AvatarBackendWeb.LandingLive do
        rotation_banner: banner,
        gacha_live_stats: live_stats,
        recent_pulls: recent_pulls,
-       style_tabs: @style_tabs,
-       sort_tabs: @sort_tabs,
-       artworks: artworks,
-       visible_artworks: Artworks.filter(artworks, "all", "", "hot"),
-       selected_style: "all",
-       sort_by: "hot",
-       search_query: "",
+       preview_avatars: PreviewAvatars.from_banner(banner),
+       preview_category_tabs: PreviewAvatars.category_tabs(banner),
+       preview_rotation_tabs: PreviewAvatars.rotation_tabs(),
+       preview_category: "all",
+       preview_rotation: "live",
+       visible_previews: preview_visible(banner, "all", "live"),
        toast_message: nil,
-       subscribe_success: false,
-       subscribe_busy: false,
        hero_liked: true,
        hero_likes: 245
      )}
@@ -58,16 +38,12 @@ defmodule AvatarBackendWeb.LandingLive do
   end
 
   @impl true
-  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: payload}, socket) do
-    {:noreply, GachaLiveSync.handle_rotation_tick(socket, payload)}
-  end
-
-  @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_changed", payload: %{banner: banner}}, socket) do
     {:noreply,
      socket
      |> GachaLiveSync.handle_rotation_changed(%{banner: banner})
-     |> assign(:gacha_live_stats, Gacha.live_stats())}
+     |> assign(:gacha_live_stats, Gacha.live_stats())
+     |> refresh_previews(banner)}
   end
 
   @impl true
@@ -146,15 +122,17 @@ defmodule AvatarBackendWeb.LandingLive do
         </div>
       </section>
 
-      <GachaComponents.banner_teaser
+      <GachaComponents.preview_banner
         :if={@rotation_banner}
         banner={@rotation_banner}
+        avatars={@visible_previews}
+        category_tabs={@preview_category_tabs}
+        rotation_tabs={@preview_rotation_tabs}
+        selected_category={@preview_category}
+        selected_rotation={@preview_rotation}
+        stats={@gacha_live_stats}
         authenticated={@user_id != nil}
       />
-
-      <div :if={@rotation_banner} class="landing-shell">
-        <GachaComponents.live_stats_strip stats={@gacha_live_stats} />
-      </div>
 
       <div class="landing-shell">
         <GachaComponents.recent_pulls_feed
@@ -165,97 +143,22 @@ defmodule AvatarBackendWeb.LandingLive do
         />
       </div>
 
-      <section id="showroom-grid" class="landing-showroom landing-shell">
-        <div class="landing-showroom-header">
-          <div>
-            <p class="landing-section-kicker">🧭 COMMUNITY PERSONA INDEX</p>
-            <h2 class="landing-section-title">Persona Studies</h2>
-            <p class="landing-section-copy">
-              Each piece is a working study in pose, palette, materials, and atmosphere. Browse the index, copy the prompt logic, and carry the strongest ideas into your own forge without starting from a blank canvas.
-            </p>
-          </div>
-
-          <div class="landing-search-wrap">
-            <input
-              type="search"
-              name="search"
-              value={@search_query}
-              phx-change="search"
-              phx-debounce="200"
-              placeholder="Search style, creator, or prompt..."
-              class="landing-search-input"
-            />
-          </div>
-        </div>
-
-        <div class="landing-sort-tabs">
-          <button
-            :for={{id, label} <- @sort_tabs}
-            type="button"
-            phx-click="set_sort"
-            phx-value-sort={id}
-            class={["landing-sort-tab", @sort_by == id && "active"]}
-          >
-            {label}
-          </button>
-        </div>
-
-        <div class="landing-style-tabs">
-          <button
-            :for={{id, label} <- @style_tabs}
-            type="button"
-            phx-click="set_style"
-            phx-value-style={id}
-            class={["landing-style-tab", @selected_style == id && "active"]}
-          >
-            {label}
-          </button>
-        </div>
-
-        <%= if @visible_artworks == [] do %>
-          <div class="landing-empty">
-            <div class="landing-empty-icon">🌌</div>
-            <h3>No Studies Found</h3>
-            <p>Try a material, mood, creator handle, or visual motif from the persona you want to build.</p>
-            <button type="button" phx-click="reset_filters" class="landing-reset-btn">Reset Persona Index</button>
-          </div>
-        <% else %>
-          <div class="da-masonry-grid">
-            <.artwork_card :for={art <- @visible_artworks} art={art} />
-          </div>
-        <% end %>
-      </section>
-
-      <.landing_footer
-        authenticated={@user_id != nil}
-        subscribe_success={@subscribe_success}
-        subscribe_busy={@subscribe_busy}
-      />
+      <.landing_footer authenticated={@user_id != nil} />
     </div>
     """
   end
 
   @impl true
-  def handle_event("search", %{"search" => query}, socket) do
-    {:noreply, refresh_visible(socket, search_query: query)}
+  def handle_event("set_preview_category", %{"category" => category}, socket) do
+    {:noreply, refresh_preview_filters(socket, preview_category: category)}
   end
 
-  def handle_event("set_style", %{"style" => style}, socket) do
-    {:noreply, refresh_visible(socket, selected_style: style)}
+  def handle_event("set_preview_rotation", %{"rotation" => rotation}, socket) do
+    {:noreply, refresh_preview_filters(socket, preview_rotation: rotation)}
   end
 
-  def handle_event("set_sort", %{"sort" => sort}, socket) do
-    {:noreply, refresh_visible(socket, sort_by: sort)}
-  end
-
-  def handle_event("reset_filters", _params, socket) do
-    {:noreply,
-     refresh_visible(socket, selected_style: "all", sort_by: "hot", search_query: "")}
-  end
-
-  def handle_event("like", %{"id" => id}, socket) do
-    artworks = Artworks.toggle_like(socket.assigns.artworks, id)
-    {:noreply, refresh_visible(socket, artworks: artworks)}
+  def handle_event("reset_preview_filters", _params, socket) do
+    {:noreply, refresh_preview_filters(socket, preview_category: "all", preview_rotation: "live")}
   end
 
   def handle_event("hero_like", _params, socket) do
@@ -269,22 +172,6 @@ defmodule AvatarBackendWeb.LandingLive do
      )}
   end
 
-  def handle_event("copy_seed", %{"prompt" => prompt}, socket) do
-    {:noreply,
-     socket
-     |> push_event("copy_text", %{text: prompt})
-     |> assign(toast_message: "📋 Prompt seed copied to your clipboard.")}
-  end
-
-  def handle_event("subscribe", %{"email" => email}, socket) when byte_size(email) > 0 do
-    {:noreply,
-     assign(socket,
-       subscribe_busy: false,
-       subscribe_success: true,
-       toast_message: "✨ Welcome to the guild! Inbox linked."
-     )}
-  end
-
   defp load_rotation_banner do
     case Gacha.rotation_banner() do
       {:ok, banner} -> banner
@@ -292,18 +179,38 @@ defmodule AvatarBackendWeb.LandingLive do
     end
   end
 
-  defp refresh_visible(socket, overrides) do
+  defp refresh_preview_filters(socket, overrides) do
     socket = assign(socket, overrides)
 
     assign(socket,
-      :visible_artworks,
-      Artworks.filter(
-        socket.assigns.artworks,
-        socket.assigns.selected_style,
-        socket.assigns.search_query,
-        socket.assigns.sort_by
+      :visible_previews,
+      preview_visible(
+        socket.assigns.rotation_banner,
+        socket.assigns.preview_category,
+        socket.assigns.preview_rotation
       )
     )
+  end
+
+  defp refresh_previews(socket, banner) do
+    avatars = PreviewAvatars.from_banner(banner)
+
+    socket
+    |> assign(
+      rotation_banner: banner,
+      preview_avatars: avatars,
+      preview_category_tabs: PreviewAvatars.category_tabs(banner),
+      visible_previews:
+        PreviewAvatars.filter(avatars, socket.assigns.preview_rotation, socket.assigns.preview_category)
+    )
+  end
+
+  defp preview_visible(nil, _category, _rotation), do: []
+
+  defp preview_visible(banner, category, rotation) do
+    banner
+    |> PreviewAvatars.from_banner()
+    |> PreviewAvatars.filter(rotation, category)
   end
 
 end
