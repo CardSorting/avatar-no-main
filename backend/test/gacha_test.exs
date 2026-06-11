@@ -25,7 +25,7 @@ defmodule AvatarBackend.GachaTest do
 
   test "index loads booster case defaults and character manifests" do
     assert {:ok, index} = Catalog.load_index()
-    assert length(index.characters) == 59
+    assert length(index.characters) == 109
     assert length(index.variations) == 8
     assert length(index.categories) == 13
     assert index.booster_case.boxes_per_case == 6

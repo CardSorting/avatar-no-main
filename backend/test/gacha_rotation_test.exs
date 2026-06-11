@@ -51,9 +51,7 @@ defmodule AvatarBackend.GachaRotationTest do
     assert {:ok, banner} = Rotation.current_banner()
     off_rotation_id = off_rotation_character_id(banner)
 
-    for character <- banner.characters do
-      exhaust_character(character.id)
-    end
+    exhaust_featured_pool()
 
     if off_rotation_id do
       assert Stock.character_remaining(off_rotation_id) > 0
@@ -92,6 +90,18 @@ defmodule AvatarBackend.GachaRotationTest do
     case Enum.find(index.characters, &Catalog.portrait_available?/1) do
       nil -> :ok
       meta -> assert Catalog.portrait_url(meta) =~ "/gacha/characters/"
+    end
+  end
+
+  defp exhaust_featured_pool do
+    if Rotation.featured_pool_slots() > 0 do
+      assert {:ok, banner} = Rotation.current_banner()
+
+      for character_id <- banner.active_character_ids do
+        exhaust_character(character_id)
+      end
+
+      exhaust_featured_pool()
     end
   end
 

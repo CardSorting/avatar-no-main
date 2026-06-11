@@ -1,0 +1,3606 @@
+{
+  "id": "storm_titan",
+  "name": "Storm Titan",
+  "category": "abyssal_depths",
+  "image": "../../media/storm_titan.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_storm_titan",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Storm Titan",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "trench_herald",
+      "name": "Storm Titan — Trench Herald",
+      "recipe": {
+        "background": {
+          "description": "trench herald pressure halo with crushing deep-current light pillars"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Storm Titan",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks; bioluminescent depth glow with pressure mist, bubble trails, and tidal light caustics"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait; ancient abyssal currents and deep-sea leviathan shadows in the background"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm; primordial oceanic power, luminous deep-sea eyes, haunting abyssal calm"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Storm Titan",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks; bioluminescent depth glow with pressure mist, bubble trails, and tidal light caustics; hadal pressure aura with crushing depth lightning and pearl foam crown"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait; ancient abyssal currents and deep-sea leviathan shadows in the background; leviathan spine silhouettes circling in the deep-current background"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm; primordial oceanic power, luminous deep-sea eyes, haunting abyssal calm; absolute abyssal dominion, trench-lantern eyes, silent oceanic god calm"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "tidal_crown",
+      "name": "Storm Titan — Tidal Crown",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "tidal crown foam and bioluminescent depth streaks along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "abyssal_mirror",
+      "name": "Storm Titan — Abyssal Mirror",
+      "recipe": {
+        "background": {
+          "description": "abyssal mirror reflections with crushing deep-sea pressure haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "pearl_abyss",
+      "name": "Storm Titan — Pearl Abyss",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "pearl-lit abyssal eyes with bioluminescent tear-track glow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "kelp_wreath",
+      "name": "Storm Titan — Kelp Wreath",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "kelp wreath strands and barnacle pearl charms woven at the temples"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "current_weave",
+      "name": "Storm Titan — Current Weave",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "deep-current weave ribbons flowing along the jaw with pressure-bubble sparkle"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hadal_seal",
+      "name": "Storm Titan — Hadal Seal",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hadal seal glyphs and trench-court crest rings orbiting the frame"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Storm Titan — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Storm Titan — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Storm Titan — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Storm Titan — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Storm Titan — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Storm Titan — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Storm Titan — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Storm Titan — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Storm Titan — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Storm Titan — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Storm Titan — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Storm Titan — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Storm Titan — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Storm Titan — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Storm Titan — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Storm Titan — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Storm Titan — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Storm Titan — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Storm Titan — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Storm Titan — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Storm Titan — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Storm Titan — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Storm Titan — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Storm Titan — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Storm Titan — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Storm Titan — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Storm Titan — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Storm Titan — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "brine_trace",
+      "name": "Storm Titan — Brine Trace",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "salt brine trace streaks and sea-foam sparkle along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "depth_glimmer",
+      "name": "Storm Titan — Depth Glimmer",
+      "recipe": {
+        "background": {
+          "description": "depth glimmer pinpoints like distant angler lights in dark water haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "salt_crown",
+      "name": "Storm Titan — Salt Crown",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "salt crown crystals and sea-glass shard charms woven at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Storm Titan — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Storm Titan — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Storm Titan — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Storm Titan — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Storm Titan — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Storm Titan — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Storm Titan — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Storm Titan — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Storm Titan — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Storm Titan — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Storm Titan — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Storm Titan — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Storm Titan — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Storm Titan — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Storm Titan — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Storm Titan — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Storm Titan — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Storm Titan — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Storm Titan — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Storm Titan — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Storm Titan — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Storm Titan — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Storm Titan — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Storm Titan — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Storm Titan — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Storm Titan — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Storm Titan — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Storm Titan — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Storm Titan — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Storm Titan — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Storm Titan — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Storm Titan — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Storm Titan — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Storm Titan — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Storm Titan — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Storm Titan — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Storm Titan — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Storm Titan — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Storm Titan — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Storm Titan — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Storm Titan — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Storm Titan — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Storm Titan — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Storm Titan — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Storm Titan — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Storm Titan — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Storm Titan — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Storm Titan — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Storm Titan — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Storm Titan — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Storm Titan — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Storm Titan — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Storm Titan — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Storm Titan — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Storm Titan — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Storm Titan — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Storm Titan — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Storm Titan — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Storm Titan — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Storm Titan — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Storm Titan — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Storm Titan — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Storm Titan — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "storm titan sigil hair ornament glowing at the temple",
+          "secondary": "engraved storm titan ear cuff with thematic crystal",
+          "micro_details": "subtle storm titan marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "storm titan aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_storm_titan",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}

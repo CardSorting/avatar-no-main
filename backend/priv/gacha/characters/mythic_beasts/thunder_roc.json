@@ -1,0 +1,3609 @@
+{
+  "id": "thunder_roc",
+  "name": "Thunder Roc",
+  "category": "mythic_beasts",
+  "image": "../../media/thunder_roc.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_thunder_roc",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Thunder Roc",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "banner_sovereign",
+      "name": "Thunder Roc — Banner Sovereign",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "banner sovereign flare with ancient beast constellation crown and prestige ember wake"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Thunder Roc",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks; mythic aura surge with particle embers, radiant scale glints, and heat-shimmer prestige glow"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait; floating rune sigils and legendary beast spirit echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm; apex mythic sovereignty, intensified eyes, commanding legendary presence"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Thunder Roc",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks; mythic aura surge with particle embers, radiant scale glints, and heat-shimmer prestige glow; mythic transcendence flare with ancient scale constellation map across the skin"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait; floating rune sigils and legendary beast spirit echoes framing the portrait; primordial beast totems orbiting as golden spirit-glyphs"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm; apex mythic sovereignty, intensified eyes, commanding legendary presence; apex legendary transcendence, world-eater calm, divine predator poise"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "scale_sovereign",
+      "name": "Thunder Roc — Scale Sovereign",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "dragon-scale shimmer and ancient beast-spirit embers across the face"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "skyfire_plume",
+      "name": "Thunder Roc — Skyfire Plume",
+      "recipe": {
+        "background": {
+          "description": "skyfire plume backdrop with drifting feather-ash and thermal glow"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "primordial_crown",
+      "name": "Thunder Roc — Primordial Crown",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "primordial beast horn crown fragments and ancient scale filigree"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "beastheart_flare",
+      "name": "Thunder Roc — Beastheart Flare",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "beastheart flare eyes with primal gold ember pupils and apex calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "wyrm_echo",
+      "name": "Thunder Roc — Wyrm Echo",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "wyrm echo spirit silhouette coiling behind the head in molten scale light"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "dynasty_scale",
+      "name": "Thunder Roc — Dynasty Scale",
+      "recipe": {
+        "background": {
+          "description": "dynasty scale mural backdrop with ancient beast dynasty seal geometry"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Thunder Roc — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Thunder Roc — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Thunder Roc — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Thunder Roc — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Thunder Roc — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Thunder Roc — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Thunder Roc — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Thunder Roc — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Thunder Roc — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Thunder Roc — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Thunder Roc — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Thunder Roc — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Thunder Roc — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Thunder Roc — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Thunder Roc — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Thunder Roc — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Thunder Roc — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Thunder Roc — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Thunder Roc — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Thunder Roc — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Thunder Roc — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Thunder Roc — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Thunder Roc — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Thunder Roc — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Thunder Roc — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Thunder Roc — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Thunder Roc — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Thunder Roc — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "scale_dust",
+      "name": "Thunder Roc — Scale Dust",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "fine scale dust motes catching torchlight across the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "claw_mark",
+      "name": "Thunder Roc — Claw Mark",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "faint ritual claw-mark lines and feral gold eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_pelt",
+      "name": "Thunder Roc — Ember Pelt",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ember pelt texture highlights and warm beast-fur glow along the shoulders"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Thunder Roc — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Thunder Roc — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Thunder Roc — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Thunder Roc — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Thunder Roc — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Thunder Roc — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Thunder Roc — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Thunder Roc — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Thunder Roc — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Thunder Roc — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Thunder Roc — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Thunder Roc — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Thunder Roc — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Thunder Roc — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Thunder Roc — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Thunder Roc — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Thunder Roc — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Thunder Roc — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Thunder Roc — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Thunder Roc — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Thunder Roc — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Thunder Roc — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Thunder Roc — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Thunder Roc — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Thunder Roc — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Thunder Roc — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Thunder Roc — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Thunder Roc — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Thunder Roc — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Thunder Roc — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Thunder Roc — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Thunder Roc — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Thunder Roc — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Thunder Roc — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Thunder Roc — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Thunder Roc — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Thunder Roc — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Thunder Roc — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Thunder Roc — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Thunder Roc — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Thunder Roc — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Thunder Roc — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Thunder Roc — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Thunder Roc — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Thunder Roc — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Thunder Roc — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Thunder Roc — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Thunder Roc — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Thunder Roc — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Thunder Roc — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Thunder Roc — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Thunder Roc — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Thunder Roc — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Thunder Roc — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Thunder Roc — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Thunder Roc — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Thunder Roc — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Thunder Roc — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Thunder Roc — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Thunder Roc — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Thunder Roc — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Thunder Roc — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Thunder Roc — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "thunder roc sigil hair ornament glowing at the temple",
+          "secondary": "engraved thunder roc ear cuff with thematic crystal",
+          "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_thunder_roc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}

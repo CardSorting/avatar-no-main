@@ -4,7 +4,7 @@ The gacha is a sealed-case collector integrated into the Phoenix LiveView UI. Us
 
 Featured banner pulls use **weighted rarity rates**, **soft/hard pity**, **spark welfare**, **category + spotlight rate-up**, and **scarcity print runs** (industry-style sealed inventory).
 
-Collection characters ship **104 print variants** each (5,200 variants across 50 fantasy characters): signature SSR/UR tiers, category spotlight SSR, themed SR/R accents, universal SR finishes, and deep R alt-art abundance.
+Collection characters ship **104 print variants** each (10,400 variants across 100 fantasy characters): signature SSR/UR tiers, category spotlight SSR, themed SR/R accents, universal SR finishes, and deep R alt-art abundance.
 
 ## Core concepts
 
@@ -363,7 +363,7 @@ Synced from `scripts/recipe-variant-pools.mjs` via `npm run sync:gacha`:
 | Category R accents | 3 | R | `scale_dust`, `ember_pelt`, … |
 | Universal R alt-arts | 63 | R | `arcane_sigil`, `ivory_bloom`, … |
 
-**Total: 104 variations × 50 collection characters = 5,200 print variants** (+ legacy cyberpunk characters).
+**Total: 104 variations × 100 collection characters = 10,400 print variants** (+ legacy cyberpunk characters).
 
 Rate-up tiers on the active category banner:
 

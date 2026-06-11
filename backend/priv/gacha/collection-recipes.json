@@ -140,6 +140,136 @@
                   "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
                 }
               }
+            },
+            {
+              "id": "pfp_thunder_roc",
+              "recipe": {
+                "background": {
+                  "description": "Thunder Roc realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "thunder roc-themed collar and shoulder armor with mythic beasts motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "thunder roc sigil hair ornament glowing at the temple",
+                  "secondary": "engraved thunder roc ear cuff with thematic crystal",
+                  "micro_details": "subtle thunder roc marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+                },
+                "vfx_sfx": {
+                  "description": "thunder roc aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating thunder roc spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Thunder Roc sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_venom_serpent",
+              "recipe": {
+                "background": {
+                  "description": "Venom Serpent realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "venom serpent-themed collar and shoulder armor with mythic beasts motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "venom serpent sigil hair ornament glowing at the temple",
+                  "secondary": "engraved venom serpent ear cuff with thematic crystal",
+                  "micro_details": "subtle venom serpent marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+                },
+                "vfx_sfx": {
+                  "description": "venom serpent aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating venom serpent spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Venom Serpent sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_frost_phoenix",
+              "recipe": {
+                "background": {
+                  "description": "Frost Phoenix realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "frost phoenix-themed collar and shoulder armor with mythic beasts motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "frost phoenix sigil hair ornament glowing at the temple",
+                  "secondary": "engraved frost phoenix ear cuff with thematic crystal",
+                  "micro_details": "subtle frost phoenix marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+                },
+                "vfx_sfx": {
+                  "description": "frost phoenix aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating frost phoenix spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Frost Phoenix sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_inferno_titan",
+              "recipe": {
+                "background": {
+                  "description": "Inferno Titan realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "inferno titan-themed collar and shoulder armor with mythic beasts motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "inferno titan sigil hair ornament glowing at the temple",
+                  "secondary": "engraved inferno titan ear cuff with thematic crystal",
+                  "micro_details": "subtle inferno titan marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+                },
+                "vfx_sfx": {
+                  "description": "inferno titan aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating inferno titan spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Inferno Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_arcane_beast",
+              "recipe": {
+                "background": {
+                  "description": "Arcane Beast realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "arcane beast-themed collar and shoulder armor with mythic beasts motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "arcane beast sigil hair ornament glowing at the temple",
+                  "secondary": "engraved arcane beast ear cuff with thematic crystal",
+                  "micro_details": "subtle arcane beast marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+                },
+                "vfx_sfx": {
+                  "description": "arcane beast aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating arcane beast spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Arcane Beast sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
             }
           ]
         },
@@ -321,6 +451,136 @@
                 },
                 "facial_expression": {
                   "description": "hypnotic singing poise, piercing sea-blue eyes, lips parted in haunting melody"
+                }
+              }
+            },
+            {
+              "id": "pfp_abyssal_serpent",
+              "recipe": {
+                "background": {
+                  "description": "Abyssal Serpent realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "abyssal serpent-themed collar and shoulder armor with abyssal depths motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "abyssal serpent sigil hair ornament glowing at the temple",
+                  "secondary": "engraved abyssal serpent ear cuff with thematic crystal",
+                  "micro_details": "subtle abyssal serpent marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+                },
+                "vfx_sfx": {
+                  "description": "abyssal serpent aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating abyssal serpent spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Abyssal Serpent sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_deep_sea_horror",
+              "recipe": {
+                "background": {
+                  "description": "Deep Sea Horror realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "deep sea horror-themed collar and shoulder armor with abyssal depths motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "deep sea horror sigil hair ornament glowing at the temple",
+                  "secondary": "engraved deep sea horror ear cuff with thematic crystal",
+                  "micro_details": "subtle deep sea horror marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+                },
+                "vfx_sfx": {
+                  "description": "deep sea horror aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating deep sea horror spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Deep Sea Horror sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_ocean_oracle",
+              "recipe": {
+                "background": {
+                  "description": "Ocean Oracle realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "ocean oracle-themed collar and shoulder armor with abyssal depths motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "ocean oracle sigil hair ornament glowing at the temple",
+                  "secondary": "engraved ocean oracle ear cuff with thematic crystal",
+                  "micro_details": "subtle ocean oracle marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+                },
+                "vfx_sfx": {
+                  "description": "ocean oracle aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating ocean oracle spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Ocean Oracle sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_sand_wraith",
+              "recipe": {
+                "background": {
+                  "description": "Sand Wraith realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "sand wraith-themed collar and shoulder armor with abyssal depths motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "sand wraith sigil hair ornament glowing at the temple",
+                  "secondary": "engraved sand wraith ear cuff with thematic crystal",
+                  "micro_details": "subtle sand wraith marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+                },
+                "vfx_sfx": {
+                  "description": "sand wraith aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating sand wraith spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Sand Wraith sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_storm_titan",
+              "recipe": {
+                "background": {
+                  "description": "Storm Titan realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "storm titan-themed collar and shoulder armor with abyssal depths motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "storm titan sigil hair ornament glowing at the temple",
+                  "secondary": "engraved storm titan ear cuff with thematic crystal",
+                  "micro_details": "subtle storm titan marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+                },
+                "vfx_sfx": {
+                  "description": "storm titan aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating storm titan spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Storm Titan sovereign presence, luminous thematic eyes, commanding fantasy calm"
                 }
               }
             }
@@ -506,6 +766,136 @@
                   "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
                 }
               }
+            },
+            {
+              "id": "pfp_ancient_treant",
+              "recipe": {
+                "background": {
+                  "description": "Ancient Treant realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "ancient treant-themed collar and shoulder armor with fae sylvan motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "ancient treant sigil hair ornament glowing at the temple",
+                  "secondary": "engraved ancient treant ear cuff with thematic crystal",
+                  "micro_details": "subtle ancient treant marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+                },
+                "vfx_sfx": {
+                  "description": "ancient treant aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating ancient treant spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Ancient Treant sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_spirit_deer",
+              "recipe": {
+                "background": {
+                  "description": "Spirit Deer realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "spirit deer-themed collar and shoulder armor with fae sylvan motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "spirit deer sigil hair ornament glowing at the temple",
+                  "secondary": "engraved spirit deer ear cuff with thematic crystal",
+                  "micro_details": "subtle spirit deer marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+                },
+                "vfx_sfx": {
+                  "description": "spirit deer aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating spirit deer spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Spirit Deer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_mystic_owl",
+              "recipe": {
+                "background": {
+                  "description": "Mystic Owl realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "mystic owl-themed collar and shoulder armor with fae sylvan motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "mystic owl sigil hair ornament glowing at the temple",
+                  "secondary": "engraved mystic owl ear cuff with thematic crystal",
+                  "micro_details": "subtle mystic owl marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+                },
+                "vfx_sfx": {
+                  "description": "mystic owl aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating mystic owl spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Mystic Owl sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_wisp_wanderer",
+              "recipe": {
+                "background": {
+                  "description": "Wisp Wanderer realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "wisp wanderer-themed collar and shoulder armor with fae sylvan motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "wisp wanderer sigil hair ornament glowing at the temple",
+                  "secondary": "engraved wisp wanderer ear cuff with thematic crystal",
+                  "micro_details": "subtle wisp wanderer marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+                },
+                "vfx_sfx": {
+                  "description": "wisp wanderer aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating wisp wanderer spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Wisp Wanderer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_dream_eater",
+              "recipe": {
+                "background": {
+                  "description": "Dream Eater realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "dream eater-themed collar and shoulder armor with fae sylvan motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "dream eater sigil hair ornament glowing at the temple",
+                  "secondary": "engraved dream eater ear cuff with thematic crystal",
+                  "micro_details": "subtle dream eater marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+                },
+                "vfx_sfx": {
+                  "description": "dream eater aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating dream eater spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Dream Eater sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
             }
           ]
         },
@@ -687,6 +1077,136 @@
                 },
                 "facial_expression": {
                   "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+                }
+              }
+            },
+            {
+              "id": "pfp_night_stalker",
+              "recipe": {
+                "background": {
+                  "description": "Night Stalker realm backdrop with cinematic wild frontier atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "night stalker-themed collar and shoulder armor with wild frontier motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "night stalker sigil hair ornament glowing at the temple",
+                  "secondary": "engraved night stalker ear cuff with thematic crystal",
+                  "micro_details": "subtle night stalker marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, wild frontier essence"
+                },
+                "vfx_sfx": {
+                  "description": "night stalker aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating night stalker spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Night Stalker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_moonfang_wolf",
+              "recipe": {
+                "background": {
+                  "description": "Moonfang Wolf realm backdrop with cinematic wild frontier atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "moonfang wolf-themed collar and shoulder armor with wild frontier motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "moonfang wolf sigil hair ornament glowing at the temple",
+                  "secondary": "engraved moonfang wolf ear cuff with thematic crystal",
+                  "micro_details": "subtle moonfang wolf marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, wild frontier essence"
+                },
+                "vfx_sfx": {
+                  "description": "moonfang wolf aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating moonfang wolf spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Moonfang Wolf sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_dread_pirate",
+              "recipe": {
+                "background": {
+                  "description": "Dread Pirate realm backdrop with cinematic wild frontier atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "dread pirate-themed collar and shoulder armor with wild frontier motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "dread pirate sigil hair ornament glowing at the temple",
+                  "secondary": "engraved dread pirate ear cuff with thematic crystal",
+                  "micro_details": "subtle dread pirate marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, wild frontier essence"
+                },
+                "vfx_sfx": {
+                  "description": "dread pirate aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating dread pirate spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Dread Pirate sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_shadow_beast",
+              "recipe": {
+                "background": {
+                  "description": "Shadow Beast realm backdrop with cinematic wild frontier atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "shadow beast-themed collar and shoulder armor with wild frontier motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "shadow beast sigil hair ornament glowing at the temple",
+                  "secondary": "engraved shadow beast ear cuff with thematic crystal",
+                  "micro_details": "subtle shadow beast marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, wild frontier essence"
+                },
+                "vfx_sfx": {
+                  "description": "shadow beast aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating shadow beast spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Shadow Beast sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_stormcaller",
+              "recipe": {
+                "background": {
+                  "description": "Stormcaller realm backdrop with cinematic wild frontier atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "stormcaller-themed collar and shoulder armor with wild frontier motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "stormcaller sigil hair ornament glowing at the temple",
+                  "secondary": "engraved stormcaller ear cuff with thematic crystal",
+                  "micro_details": "subtle stormcaller marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, wild frontier essence"
+                },
+                "vfx_sfx": {
+                  "description": "stormcaller aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating stormcaller spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Stormcaller sovereign presence, luminous thematic eyes, commanding fantasy calm"
                 }
               }
             }
@@ -872,6 +1392,136 @@
                   "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
                 }
               }
+            },
+            {
+              "id": "pfp_void_reaper",
+              "recipe": {
+                "background": {
+                  "description": "Void Reaper realm backdrop with cinematic undead legion atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "void reaper-themed collar and shoulder armor with undead legion motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "void reaper sigil hair ornament glowing at the temple",
+                  "secondary": "engraved void reaper ear cuff with thematic crystal",
+                  "micro_details": "subtle void reaper marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, undead legion essence"
+                },
+                "vfx_sfx": {
+                  "description": "void reaper aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating void reaper spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Void Reaper sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_bone_dragon",
+              "recipe": {
+                "background": {
+                  "description": "Bone Dragon realm backdrop with cinematic undead legion atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "bone dragon-themed collar and shoulder armor with undead legion motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "bone dragon sigil hair ornament glowing at the temple",
+                  "secondary": "engraved bone dragon ear cuff with thematic crystal",
+                  "micro_details": "subtle bone dragon marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, undead legion essence"
+                },
+                "vfx_sfx": {
+                  "description": "bone dragon aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating bone dragon spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Bone Dragon sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_plague_doctor",
+              "recipe": {
+                "background": {
+                  "description": "Plague Doctor realm backdrop with cinematic undead legion atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "plague doctor-themed collar and shoulder armor with undead legion motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "plague doctor sigil hair ornament glowing at the temple",
+                  "secondary": "engraved plague doctor ear cuff with thematic crystal",
+                  "micro_details": "subtle plague doctor marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, undead legion essence"
+                },
+                "vfx_sfx": {
+                  "description": "plague doctor aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating plague doctor spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Plague Doctor sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_ice_revenant",
+              "recipe": {
+                "background": {
+                  "description": "Ice Revenant realm backdrop with cinematic undead legion atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "ice revenant-themed collar and shoulder armor with undead legion motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "ice revenant sigil hair ornament glowing at the temple",
+                  "secondary": "engraved ice revenant ear cuff with thematic crystal",
+                  "micro_details": "subtle ice revenant marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, undead legion essence"
+                },
+                "vfx_sfx": {
+                  "description": "ice revenant aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating ice revenant spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Ice Revenant sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_hollow_king",
+              "recipe": {
+                "background": {
+                  "description": "Hollow King realm backdrop with cinematic undead legion atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "hollow king-themed collar and shoulder armor with undead legion motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "hollow king sigil hair ornament glowing at the temple",
+                  "secondary": "engraved hollow king ear cuff with thematic crystal",
+                  "micro_details": "subtle hollow king marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, undead legion essence"
+                },
+                "vfx_sfx": {
+                  "description": "hollow king aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating hollow king spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Hollow King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
             }
           ]
         },
@@ -1053,6 +1703,136 @@
                 },
                 "facial_expression": {
                   "description": "lethal quiet focus, one eye visible with cold steel-grey iris, lips pressed thin"
+                }
+              }
+            },
+            {
+              "id": "pfp_blood_knight",
+              "recipe": {
+                "background": {
+                  "description": "Blood Knight realm backdrop with cinematic dark arcane atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "blood knight-themed collar and shoulder armor with dark arcane motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "blood knight sigil hair ornament glowing at the temple",
+                  "secondary": "engraved blood knight ear cuff with thematic crystal",
+                  "micro_details": "subtle blood knight marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, dark arcane essence"
+                },
+                "vfx_sfx": {
+                  "description": "blood knight aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating blood knight spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Blood Knight sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_rune_mage",
+              "recipe": {
+                "background": {
+                  "description": "Rune Mage realm backdrop with cinematic dark arcane atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "rune mage-themed collar and shoulder armor with dark arcane motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "rune mage sigil hair ornament glowing at the temple",
+                  "secondary": "engraved rune mage ear cuff with thematic crystal",
+                  "micro_details": "subtle rune mage marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, dark arcane essence"
+                },
+                "vfx_sfx": {
+                  "description": "rune mage aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating rune mage spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Rune Mage sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_arcane_scholar",
+              "recipe": {
+                "background": {
+                  "description": "Arcane Scholar realm backdrop with cinematic dark arcane atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "arcane scholar-themed collar and shoulder armor with dark arcane motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "arcane scholar sigil hair ornament glowing at the temple",
+                  "secondary": "engraved arcane scholar ear cuff with thematic crystal",
+                  "micro_details": "subtle arcane scholar marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, dark arcane essence"
+                },
+                "vfx_sfx": {
+                  "description": "arcane scholar aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating arcane scholar spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Arcane Scholar sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_chaos_sorcerer",
+              "recipe": {
+                "background": {
+                  "description": "Chaos Sorcerer realm backdrop with cinematic dark arcane atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "chaos sorcerer-themed collar and shoulder armor with dark arcane motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "chaos sorcerer sigil hair ornament glowing at the temple",
+                  "secondary": "engraved chaos sorcerer ear cuff with thematic crystal",
+                  "micro_details": "subtle chaos sorcerer marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, dark arcane essence"
+                },
+                "vfx_sfx": {
+                  "description": "chaos sorcerer aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating chaos sorcerer spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Chaos Sorcerer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_cursed_puppet",
+              "recipe": {
+                "background": {
+                  "description": "Cursed Puppet realm backdrop with cinematic dark arcane atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "cursed puppet-themed collar and shoulder armor with dark arcane motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "cursed puppet sigil hair ornament glowing at the temple",
+                  "secondary": "engraved cursed puppet ear cuff with thematic crystal",
+                  "micro_details": "subtle cursed puppet marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, dark arcane essence"
+                },
+                "vfx_sfx": {
+                  "description": "cursed puppet aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating cursed puppet spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Cursed Puppet sovereign presence, luminous thematic eyes, commanding fantasy calm"
                 }
               }
             }
@@ -1238,6 +2018,136 @@
                   "description": "galactic honor and duty, nebula-swirled eyes, noble starlit determination"
                 }
               }
+            },
+            {
+              "id": "pfp_sun_priest",
+              "recipe": {
+                "background": {
+                  "description": "Sun Priest realm backdrop with cinematic celestial orders atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "sun priest-themed collar and shoulder armor with celestial orders motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "sun priest sigil hair ornament glowing at the temple",
+                  "secondary": "engraved sun priest ear cuff with thematic crystal",
+                  "micro_details": "subtle sun priest marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, celestial orders essence"
+                },
+                "vfx_sfx": {
+                  "description": "sun priest aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating sun priest spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Sun Priest sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_iron_valkyrie",
+              "recipe": {
+                "background": {
+                  "description": "Iron Valkyrie realm backdrop with cinematic celestial orders atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "iron valkyrie-themed collar and shoulder armor with celestial orders motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "iron valkyrie sigil hair ornament glowing at the temple",
+                  "secondary": "engraved iron valkyrie ear cuff with thematic crystal",
+                  "micro_details": "subtle iron valkyrie marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, celestial orders essence"
+                },
+                "vfx_sfx": {
+                  "description": "iron valkyrie aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating iron valkyrie spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Iron Valkyrie sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_astral_knight",
+              "recipe": {
+                "background": {
+                  "description": "Astral Knight realm backdrop with cinematic celestial orders atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "astral knight-themed collar and shoulder armor with celestial orders motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "astral knight sigil hair ornament glowing at the temple",
+                  "secondary": "engraved astral knight ear cuff with thematic crystal",
+                  "micro_details": "subtle astral knight marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, celestial orders essence"
+                },
+                "vfx_sfx": {
+                  "description": "astral knight aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating astral knight spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Astral Knight sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_rune_guardian",
+              "recipe": {
+                "background": {
+                  "description": "Rune Guardian realm backdrop with cinematic celestial orders atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "rune guardian-themed collar and shoulder armor with celestial orders motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "rune guardian sigil hair ornament glowing at the temple",
+                  "secondary": "engraved rune guardian ear cuff with thematic crystal",
+                  "micro_details": "subtle rune guardian marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, celestial orders essence"
+                },
+                "vfx_sfx": {
+                  "description": "rune guardian aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating rune guardian spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Rune Guardian sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_divine_sentinel",
+              "recipe": {
+                "background": {
+                  "description": "Divine Sentinel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "divine sentinel-themed collar and shoulder armor with celestial orders motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "divine sentinel sigil hair ornament glowing at the temple",
+                  "secondary": "engraved divine sentinel ear cuff with thematic crystal",
+                  "micro_details": "subtle divine sentinel marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, celestial orders essence"
+                },
+                "vfx_sfx": {
+                  "description": "divine sentinel aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating divine sentinel spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Divine Sentinel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
             }
           ]
         },
@@ -1419,6 +2329,136 @@
                 },
                 "facial_expression": {
                   "description": "infinite cosmic consciousness, eyes containing entire galaxies, serene omniscient expression"
+                }
+              }
+            },
+            {
+              "id": "pfp_frost_giant",
+              "recipe": {
+                "background": {
+                  "description": "Frost Giant realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "frost giant-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "frost giant sigil hair ornament glowing at the temple",
+                  "secondary": "engraved frost giant ear cuff with thematic crystal",
+                  "micro_details": "subtle frost giant marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+                },
+                "vfx_sfx": {
+                  "description": "frost giant aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating frost giant spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Frost Giant sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_starborn_traveler",
+              "recipe": {
+                "background": {
+                  "description": "Starborn Traveler realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "starborn traveler-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "starborn traveler sigil hair ornament glowing at the temple",
+                  "secondary": "engraved starborn traveler ear cuff with thematic crystal",
+                  "micro_details": "subtle starborn traveler marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+                },
+                "vfx_sfx": {
+                  "description": "starborn traveler aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating starborn traveler spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Starborn Traveler sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_flame_spirit",
+              "recipe": {
+                "background": {
+                  "description": "Flame Spirit realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "flame spirit-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "flame spirit sigil hair ornament glowing at the temple",
+                  "secondary": "engraved flame spirit ear cuff with thematic crystal",
+                  "micro_details": "subtle flame spirit marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+                },
+                "vfx_sfx": {
+                  "description": "flame spirit aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating flame spirit spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Flame Spirit sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_time_weaver",
+              "recipe": {
+                "background": {
+                  "description": "Time Weaver realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "time weaver-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "time weaver sigil hair ornament glowing at the temple",
+                  "secondary": "engraved time weaver ear cuff with thematic crystal",
+                  "micro_details": "subtle time weaver marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+                },
+                "vfx_sfx": {
+                  "description": "time weaver aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating time weaver spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Time Weaver sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_ether_drake",
+              "recipe": {
+                "background": {
+                  "description": "Ether Drake realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "ether drake-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "ether drake sigil hair ornament glowing at the temple",
+                  "secondary": "engraved ether drake ear cuff with thematic crystal",
+                  "micro_details": "subtle ether drake marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+                },
+                "vfx_sfx": {
+                  "description": "ether drake aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating ether drake spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Ether Drake sovereign presence, luminous thematic eyes, commanding fantasy calm"
                 }
               }
             }
@@ -1604,6 +2644,136 @@
                   "description": "anguished ethereal wail, pale luminous eyes, mouth open in mournful cry"
                 }
               }
+            },
+            {
+              "id": "pfp_ghost_samurai",
+              "recipe": {
+                "background": {
+                  "description": "Ghost Samurai realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "ghost samurai-themed collar and shoulder armor with eastern spirits motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "ghost samurai sigil hair ornament glowing at the temple",
+                  "secondary": "engraved ghost samurai ear cuff with thematic crystal",
+                  "micro_details": "subtle ghost samurai marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+                },
+                "vfx_sfx": {
+                  "description": "ghost samurai aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating ghost samurai spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Ghost Samurai sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_celestial_fox",
+              "recipe": {
+                "background": {
+                  "description": "Celestial Fox realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "celestial fox-themed collar and shoulder armor with eastern spirits motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "celestial fox sigil hair ornament glowing at the temple",
+                  "secondary": "engraved celestial fox ear cuff with thematic crystal",
+                  "micro_details": "subtle celestial fox marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+                },
+                "vfx_sfx": {
+                  "description": "celestial fox aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating celestial fox spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Celestial Fox sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_lunar_beast",
+              "recipe": {
+                "background": {
+                  "description": "Lunar Beast realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "lunar beast-themed collar and shoulder armor with eastern spirits motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "lunar beast sigil hair ornament glowing at the temple",
+                  "secondary": "engraved lunar beast ear cuff with thematic crystal",
+                  "micro_details": "subtle lunar beast marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+                },
+                "vfx_sfx": {
+                  "description": "lunar beast aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating lunar beast spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Lunar Beast sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_ember_witch",
+              "recipe": {
+                "background": {
+                  "description": "Ember Witch realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "ember witch-themed collar and shoulder armor with eastern spirits motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "ember witch sigil hair ornament glowing at the temple",
+                  "secondary": "engraved ember witch ear cuff with thematic crystal",
+                  "micro_details": "subtle ember witch marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+                },
+                "vfx_sfx": {
+                  "description": "ember witch aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating ember witch spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Ember Witch sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_black_knight",
+              "recipe": {
+                "background": {
+                  "description": "Black Knight realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "black knight-themed collar and shoulder armor with eastern spirits motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "black knight sigil hair ornament glowing at the temple",
+                  "secondary": "engraved black knight ear cuff with thematic crystal",
+                  "micro_details": "subtle black knight marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+                },
+                "vfx_sfx": {
+                  "description": "black knight aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating black knight spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Black Knight sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
             }
           ]
         },
@@ -1785,6 +2955,136 @@
                 },
                 "facial_expression": {
                   "description": "eternal stone vigilance, glowing ember eyes in carved sockets, stoic gothic grimace"
+                }
+              }
+            },
+            {
+              "id": "pfp_crystal_golem",
+              "recipe": {
+                "background": {
+                  "description": "Crystal Golem realm backdrop with cinematic brutish horde atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "crystal golem-themed collar and shoulder armor with brutish horde motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "crystal golem sigil hair ornament glowing at the temple",
+                  "secondary": "engraved crystal golem ear cuff with thematic crystal",
+                  "micro_details": "subtle crystal golem marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, brutish horde essence"
+                },
+                "vfx_sfx": {
+                  "description": "crystal golem aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating crystal golem spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Crystal Golem sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_obsidian_golem",
+              "recipe": {
+                "background": {
+                  "description": "Obsidian Golem realm backdrop with cinematic brutish horde atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "obsidian golem-themed collar and shoulder armor with brutish horde motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "obsidian golem sigil hair ornament glowing at the temple",
+                  "secondary": "engraved obsidian golem ear cuff with thematic crystal",
+                  "micro_details": "subtle obsidian golem marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, brutish horde essence"
+                },
+                "vfx_sfx": {
+                  "description": "obsidian golem aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating obsidian golem spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Obsidian Golem sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_infernal_hound",
+              "recipe": {
+                "background": {
+                  "description": "Infernal Hound realm backdrop with cinematic brutish horde atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "infernal hound-themed collar and shoulder armor with brutish horde motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "infernal hound sigil hair ornament glowing at the temple",
+                  "secondary": "engraved infernal hound ear cuff with thematic crystal",
+                  "micro_details": "subtle infernal hound marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, brutish horde essence"
+                },
+                "vfx_sfx": {
+                  "description": "infernal hound aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating infernal hound spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Infernal Hound sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_sun_eater",
+              "recipe": {
+                "background": {
+                  "description": "Sun Eater realm backdrop with cinematic brutish horde atmosphere and depth haze"
+                },
+                "costume_visible_region_only": {
+                  "description": "sun eater-themed collar and shoulder armor with brutish horde motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "sun eater sigil hair ornament glowing at the temple",
+                  "secondary": "engraved sun eater ear cuff with thematic crystal",
+                  "micro_details": "subtle sun eater marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, brutish horde essence"
+                },
+                "vfx_sfx": {
+                  "description": "sun eater aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating sun eater spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "Sun Eater sovereign presence, luminous thematic eyes, commanding fantasy calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_primordial_chaos",
+              "recipe": {
+                "background": {
+                  "description": "shattered reality void with swirling chaos rifts and unstable color fractures"
+                },
+                "costume_visible_region_only": {
+                  "description": "chaos entity-themed collar and shoulder armor with brutish horde motifs along neckline"
+                },
+                "accessories": {
+                  "primary": "chaos entity sigil hair ornament glowing at the temple",
+                  "secondary": "engraved chaos entity ear cuff with thematic crystal",
+                  "micro_details": "subtle chaos entity marking freckles along the cheekbones",
+                  "material_notes": "forged metal, arcane crystal, brutish horde essence"
+                },
+                "vfx_sfx": {
+                  "description": "chaos entity aura particles and prestige energy trails across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "floating chaos entity spirit-glyphs and motif echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "primordial chaos incarnate, multicolor fractal eyes, terrifying infinite hunger"
                 }
               }
             }
