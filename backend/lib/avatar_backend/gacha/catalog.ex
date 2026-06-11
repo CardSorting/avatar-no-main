@@ -15,6 +15,7 @@ defmodule AvatarBackend.Gacha.Catalog do
 
   @index_name "index.json"
   @character_glob "characters/**/*.json"
+  @variations_suffix ".variations.json"
 
   @type variation :: %{
           id: String.t(),
@@ -45,7 +46,7 @@ defmodule AvatarBackend.Gacha.Catalog do
 
   def min_variations_per_character, do: @min_variations_per_character
 
-  alias AvatarBackend.Gacha.{BoosterCase, Stock}
+  alias AvatarBackend.Gacha.{Blueprint, BoosterCase, Stock}
 
   @doc "Template key for a character + variation print run inside a case."
   def template_id(character_id, variation_id)
@@ -81,9 +82,15 @@ defmodule AvatarBackend.Gacha.Catalog do
   @doc "Loads a single character manifest plus its reference image data URL."
   def load_character(%{manifest_path: manifest_path} = meta) do
     with {:ok, json} <- read_json(manifest_path),
-         {:ok, index} <- load_index(),
+         {:ok, defaults} <- index_defaults(),
          {:ok, character} <-
-           normalize_character_entry(json, manifest_path, index.variations, index.booster_case),
+           normalize_character_entry(
+             json,
+             manifest_path,
+             defaults.variations,
+             defaults.booster_case,
+             full_variations: true
+           ),
          {:ok, reference_image} <- load_reference_image(character.image_path) do
       {:ok, Map.merge(meta, %{reference_image: reference_image})}
     end
@@ -209,6 +216,10 @@ defmodule AvatarBackend.Gacha.Catalog do
   def portrait_available?(_), do: false
 
   @doc "Absolute filesystem path for a character portrait, if present."
+  def portrait_path(%{image_path: path}) when is_binary(path) do
+    if File.exists?(path), do: {:ok, path}, else: {:error, :not_found}
+  end
+
   def portrait_path(character_id) when is_binary(character_id) do
     with {:ok, index} <- load_index(),
          %{image_path: path} <- Enum.find(index.characters, &(&1.id == character_id)),
@@ -216,6 +227,13 @@ defmodule AvatarBackend.Gacha.Catalog do
       {:ok, path}
     else
       _ -> {:error, :not_found}
+    end
+  end
+
+  defp index_defaults do
+    with {:ok, json} <- read_json(Path.join(gacha_dir(), @index_name)),
+         {:ok, index} <- normalize_index(json) do
+      {:ok, %{variations: index.variations, booster_case: index.booster_case}}
     end
   end
 
@@ -252,6 +270,7 @@ defmodule AvatarBackend.Gacha.Catalog do
     characters =
       pattern
       |> Path.wildcard()
+      |> Enum.filter(&manifest_path?/1)
       |> Enum.sort()
       |> Enum.reduce_while([], fn manifest_path, acc ->
         case read_json(manifest_path) do
@@ -273,7 +292,12 @@ defmodule AvatarBackend.Gacha.Catalog do
     end
   end
 
-  defp normalize_character_entry(json, manifest_path, index_variations, default_booster_case) do
+  defp manifest_path?(path) do
+    String.ends_with?(path, @variations_suffix) == false
+  end
+
+  defp normalize_character_entry(json, manifest_path, index_variations, default_booster_case, opts \\ []) do
+    full_variations? = Keyword.get(opts, :full_variations, false)
     id = Map.get(json, "id")
     name = Map.get(json, "name")
     category = Map.get(json, "category")
@@ -287,7 +311,14 @@ defmodule AvatarBackend.Gacha.Catalog do
     with true <- is_binary(id) and is_binary(name) and is_binary(category) and is_binary(image),
          manifest_dir = Path.dirname(manifest_path),
          image_path = Path.expand(image, manifest_dir),
-         {:ok, variations} <- resolve_character_variations(json, index_variations, booster_case),
+         {:ok, variations} <-
+           resolve_character_variations(
+             json,
+             manifest_path,
+             index_variations,
+             booster_case,
+             full_variations: full_variations?
+           ),
          :ok <- ensure_min_variations(variations, id) do
       {:ok,
        %{
@@ -305,16 +336,86 @@ defmodule AvatarBackend.Gacha.Catalog do
     end
   end
 
-  defp resolve_character_variations(json, index_variations, booster_case) do
+  defp resolve_character_variations(json, manifest_path, index_variations, booster_case, opts \\ []) do
+    full_variations? = Keyword.get(opts, :full_variations, false)
+
     cond do
       is_list(Map.get(json, "variations")) ->
         normalize_variations(Map.get(json, "variations"), booster_case)
+
+      is_binary(Map.get(json, "variationsFile")) and not full_variations? and
+          is_binary(Map.get(json, "variationBlueprint")) ->
+        stub_variations_from_blueprint(Map.get(json, "variationBlueprint"), Map.get(json, "name"), booster_case)
+
+      is_binary(Map.get(json, "variationsFile")) ->
+        load_variations_sidecar(manifest_path, Map.get(json, "variationsFile"), booster_case)
 
       is_list(Map.get(json, "variationIds")) ->
         lookup_variations(Map.get(json, "variationIds"), index_variations)
 
       true ->
         {:ok, index_variations}
+    end
+  end
+
+  defp stub_variations_from_blueprint(blueprint_id, character_name, booster_case) do
+    with {:ok, blueprint} <- fetch_blueprint(blueprint_id) do
+      variation_count = length(blueprint.slots)
+
+      variations =
+        Enum.map(blueprint.slots, fn slot ->
+          recipe = %{
+            "gachaTier" => slot.gacha_tier,
+            "variantKind" => slot.variant_kind,
+            "collectionTier" => slot.collection_tier,
+            "printRun" => %{"copiesPerCase" => slot.copies_per_case}
+          }
+
+          variation = %{
+            id: slot.id,
+            name: variation_name(character_name, slot.id),
+            recipe: recipe
+          }
+
+          copies = BoosterCase.copies_per_variation(variation, variation_count, booster_case)
+
+          Map.put(variation, :copies_per_case, copies)
+        end)
+
+      {:ok, variations}
+    end
+  end
+
+  defp fetch_blueprint(blueprint_id) do
+    cache_key = {__MODULE__, :blueprint, blueprint_id}
+
+    case :persistent_term.get(cache_key, :missing) do
+      :missing ->
+        case Blueprint.load(blueprint_id) do
+          {:ok, blueprint} = ok ->
+            :persistent_term.put(cache_key, blueprint)
+            ok
+
+          error ->
+            error
+        end
+
+      blueprint ->
+        {:ok, blueprint}
+    end
+  end
+
+  defp variation_name(character_name, "archetype"), do: character_name
+  defp variation_name(character_name, variation_id), do: "#{character_name} — #{variation_id}"
+
+  defp load_variations_sidecar(manifest_path, variations_file, booster_case) do
+    sidecar_path = Path.join(Path.dirname(manifest_path), variations_file)
+
+    with {:ok, json} <- read_json(sidecar_path),
+         variations when is_list(variations) <- Map.get(json, "variations") do
+      normalize_variations(variations, booster_case)
+    else
+      _ -> {:error, :invalid_catalog}
     end
   end
 

@@ -1,0 +1,34 @@
+{
+  "id": "the_hyperpop_oracle_of_nervous_system_collapse",
+  "name": "The Hyperpop Oracle Of Nervous System Collapse",
+  "category": "eastern_spirits",
+  "image": "../../media/the_hyperpop_oracle_of_nervous_system_collapse.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_the_hyperpop_oracle_of_nervous_system_collapse",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_hyperpop_oracle_of_nervous_system_collapse.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Hyperpop Oracle Of Nervous System Collapse realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the hyperpop oracle of nervous system collapse-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the hyperpop oracle of nervous system collapse sigil hair ornament glowing at the temple",
+      "secondary": "engraved the hyperpop oracle of nervous system collapse ear cuff with thematic crystal",
+      "micro_details": "subtle the hyperpop oracle of nervous system collapse marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "the hyperpop oracle of nervous system collapse aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the hyperpop oracle of nervous system collapse spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Hyperpop Oracle Of Nervous System Collapse sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

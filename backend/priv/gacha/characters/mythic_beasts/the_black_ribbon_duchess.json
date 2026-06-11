@@ -1,0 +1,34 @@
+{
+  "id": "the_black_ribbon_duchess",
+  "name": "The Black Ribbon Duchess",
+  "category": "mythic_beasts",
+  "image": "../../media/the_black_ribbon_duchess.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_the_black_ribbon_duchess",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_black_ribbon_duchess.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Black Ribbon Duchess realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the black ribbon duchess-themed collar and shoulder armor with mythic beasts motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the black ribbon duchess sigil hair ornament glowing at the temple",
+      "secondary": "engraved the black ribbon duchess ear cuff with thematic crystal",
+      "micro_details": "subtle the black ribbon duchess marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+    },
+    "vfx_sfx": {
+      "description": "the black ribbon duchess aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the black ribbon duchess spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Black Ribbon Duchess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

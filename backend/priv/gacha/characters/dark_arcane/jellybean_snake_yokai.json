@@ -1,0 +1,34 @@
+{
+  "id": "jellybean_snake_yokai",
+  "name": "Jellybean Snake Yokai",
+  "category": "dark_arcane",
+  "image": "../../media/jellybean_snake_yokai.png",
+  "collectionCategory": "dark_arcane",
+  "collectionRecipeId": "pfp_jellybean_snake_yokai",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "jellybean_snake_yokai.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Jellybean Snake Yokai realm backdrop with cinematic dark arcane atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "jellybean snake yokai-themed collar and shoulder armor with dark arcane motifs along neckline"
+    },
+    "accessories": {
+      "primary": "jellybean snake yokai sigil hair ornament glowing at the temple",
+      "secondary": "engraved jellybean snake yokai ear cuff with thematic crystal",
+      "micro_details": "subtle jellybean snake yokai marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, dark arcane essence"
+    },
+    "vfx_sfx": {
+      "description": "jellybean snake yokai aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating jellybean snake yokai spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Jellybean Snake Yokai sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

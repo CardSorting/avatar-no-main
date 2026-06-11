@@ -1,0 +1,34 @@
+{
+  "id": "the_oversaturated_prophet_of_nostalgia",
+  "name": "The Oversaturated Prophet Of Nostalgia",
+  "category": "wild_frontier",
+  "image": "../../media/the_oversaturated_prophet_of_nostalgia.png",
+  "collectionCategory": "wild_frontier",
+  "collectionRecipeId": "pfp_the_oversaturated_prophet_of_nostalgia",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_oversaturated_prophet_of_nostalgia.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Oversaturated Prophet Of Nostalgia realm backdrop with cinematic wild frontier atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the oversaturated prophet of nostalgia-themed collar and shoulder armor with wild frontier motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the oversaturated prophet of nostalgia sigil hair ornament glowing at the temple",
+      "secondary": "engraved the oversaturated prophet of nostalgia ear cuff with thematic crystal",
+      "micro_details": "subtle the oversaturated prophet of nostalgia marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, wild frontier essence"
+    },
+    "vfx_sfx": {
+      "description": "the oversaturated prophet of nostalgia aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the oversaturated prophet of nostalgia spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Oversaturated Prophet Of Nostalgia sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ashcloud_baby_chimera",
+  "name": "Ashcloud Baby Chimera",
+  "category": "mythic_beasts",
+  "image": "../../media/ashcloud_baby_chimera.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_ashcloud_baby_chimera",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "ashcloud_baby_chimera.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Ashcloud Baby Chimera realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "ashcloud baby chimera-themed collar and shoulder armor with mythic beasts motifs along neckline"
+    },
+    "accessories": {
+      "primary": "ashcloud baby chimera sigil hair ornament glowing at the temple",
+      "secondary": "engraved ashcloud baby chimera ear cuff with thematic crystal",
+      "micro_details": "subtle ashcloud baby chimera marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+    },
+    "vfx_sfx": {
+      "description": "ashcloud baby chimera aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating ashcloud baby chimera spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Ashcloud Baby Chimera sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

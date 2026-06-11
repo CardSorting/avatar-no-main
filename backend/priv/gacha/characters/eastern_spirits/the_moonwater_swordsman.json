@@ -1,0 +1,34 @@
+{
+  "id": "the_moonwater_swordsman",
+  "name": "The Moonwater Swordsman",
+  "category": "eastern_spirits",
+  "image": "../../media/the_moonwater_swordsman.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_the_moonwater_swordsman",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_moonwater_swordsman.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Moonwater Swordsman realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the moonwater swordsman-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the moonwater swordsman sigil hair ornament glowing at the temple",
+      "secondary": "engraved the moonwater swordsman ear cuff with thematic crystal",
+      "micro_details": "subtle the moonwater swordsman marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "the moonwater swordsman aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the moonwater swordsman spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Moonwater Swordsman sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

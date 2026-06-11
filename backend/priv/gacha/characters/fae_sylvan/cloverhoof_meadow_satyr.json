@@ -1,0 +1,34 @@
+{
+  "id": "cloverhoof_meadow_satyr",
+  "name": "Cloverhoof Meadow Satyr",
+  "category": "fae_sylvan",
+  "image": "../../media/cloverhoof_meadow_satyr.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_cloverhoof_meadow_satyr",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "cloverhoof_meadow_satyr.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Cloverhoof Meadow Satyr realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "cloverhoof meadow satyr-themed collar and shoulder armor with fae sylvan motifs along neckline"
+    },
+    "accessories": {
+      "primary": "cloverhoof meadow satyr sigil hair ornament glowing at the temple",
+      "secondary": "engraved cloverhoof meadow satyr ear cuff with thematic crystal",
+      "micro_details": "subtle cloverhoof meadow satyr marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+    },
+    "vfx_sfx": {
+      "description": "cloverhoof meadow satyr aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating cloverhoof meadow satyr spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Cloverhoof Meadow Satyr sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

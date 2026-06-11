@@ -1,0 +1,34 @@
+{
+  "id": "koi_pond_foxgirl",
+  "name": "Koi Pond Foxgirl",
+  "category": "eastern_spirits",
+  "image": "../../media/koi_pond_foxgirl.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_koi_pond_foxgirl",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "koi_pond_foxgirl.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Koi Pond Foxgirl realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "koi pond foxgirl-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "koi pond foxgirl sigil hair ornament glowing at the temple",
+      "secondary": "engraved koi pond foxgirl ear cuff with thematic crystal",
+      "micro_details": "subtle koi pond foxgirl marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "koi pond foxgirl aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating koi pond foxgirl spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Koi Pond Foxgirl sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

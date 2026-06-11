@@ -1,0 +1,34 @@
+{
+  "id": "girl_crying_quietly_in_a_luxury_streetwear_campaign",
+  "name": "Girl Crying Quietly In A Luxury Streetwear Campaign",
+  "category": "brutish_horde",
+  "image": "../../media/girl_crying_quietly_in_a_luxury_streetwear_campaign.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_girl_crying_quietly_in_a_luxury_streetwear_campaign",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_crying_quietly_in_a_luxury_streetwear_campaign.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl Crying Quietly In A Luxury Streetwear Campaign realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl crying quietly in a luxury streetwear campaign-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl crying quietly in a luxury streetwear campaign sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl crying quietly in a luxury streetwear campaign ear cuff with thematic crystal",
+      "micro_details": "subtle girl crying quietly in a luxury streetwear campaign marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "girl crying quietly in a luxury streetwear campaign aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl crying quietly in a luxury streetwear campaign spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl Crying Quietly In A Luxury Streetwear Campaign sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

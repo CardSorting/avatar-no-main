@@ -1,0 +1,34 @@
+{
+  "id": "ashfang_cat_demon",
+  "name": "Ashfang Cat Demon",
+  "category": "dark_arcane",
+  "image": "../../media/ashfang_cat_demon.png",
+  "collectionCategory": "dark_arcane",
+  "collectionRecipeId": "pfp_ashfang_cat_demon",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "ashfang_cat_demon.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Ashfang Cat Demon realm backdrop with cinematic dark arcane atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "ashfang cat demon-themed collar and shoulder armor with dark arcane motifs along neckline"
+    },
+    "accessories": {
+      "primary": "ashfang cat demon sigil hair ornament glowing at the temple",
+      "secondary": "engraved ashfang cat demon ear cuff with thematic crystal",
+      "micro_details": "subtle ashfang cat demon marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, dark arcane essence"
+    },
+    "vfx_sfx": {
+      "description": "ashfang cat demon aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating ashfang cat demon spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Ashfang Cat Demon sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

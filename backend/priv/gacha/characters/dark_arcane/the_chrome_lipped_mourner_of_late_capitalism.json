@@ -1,0 +1,34 @@
+{
+  "id": "the_chrome_lipped_mourner_of_late_capitalism",
+  "name": "The Chrome Lipped Mourner Of Late Capitalism",
+  "category": "dark_arcane",
+  "image": "../../media/the_chrome_lipped_mourner_of_late_capitalism.png",
+  "collectionCategory": "dark_arcane",
+  "collectionRecipeId": "pfp_the_chrome_lipped_mourner_of_late_capitalism",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_chrome_lipped_mourner_of_late_capitalism.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Chrome Lipped Mourner Of Late Capitalism realm backdrop with cinematic dark arcane atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the chrome lipped mourner of late capitalism-themed collar and shoulder armor with dark arcane motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the chrome lipped mourner of late capitalism sigil hair ornament glowing at the temple",
+      "secondary": "engraved the chrome lipped mourner of late capitalism ear cuff with thematic crystal",
+      "micro_details": "subtle the chrome lipped mourner of late capitalism marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, dark arcane essence"
+    },
+    "vfx_sfx": {
+      "description": "the chrome lipped mourner of late capitalism aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the chrome lipped mourner of late capitalism spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Chrome Lipped Mourner Of Late Capitalism sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

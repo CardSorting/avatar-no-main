@@ -1,0 +1,34 @@
+{
+  "id": "boy_wrapped_in_neon_confetti_static",
+  "name": "Boy Wrapped In Neon Confetti Static",
+  "category": "elemental_cosmic",
+  "image": "../../media/boy_wrapped_in_neon_confetti_static.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_boy_wrapped_in_neon_confetti_static",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "boy_wrapped_in_neon_confetti_static.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Boy Wrapped In Neon Confetti Static realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "boy wrapped in neon confetti static-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "boy wrapped in neon confetti static sigil hair ornament glowing at the temple",
+      "secondary": "engraved boy wrapped in neon confetti static ear cuff with thematic crystal",
+      "micro_details": "subtle boy wrapped in neon confetti static marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "boy wrapped in neon confetti static aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating boy wrapped in neon confetti static spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Boy Wrapped In Neon Confetti Static sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

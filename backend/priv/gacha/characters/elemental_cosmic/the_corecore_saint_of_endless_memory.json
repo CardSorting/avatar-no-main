@@ -1,0 +1,34 @@
+{
+  "id": "the_corecore_saint_of_endless_memory",
+  "name": "The Corecore Saint Of Endless Memory",
+  "category": "elemental_cosmic",
+  "image": "../../media/the_corecore_saint_of_endless_memory.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_the_corecore_saint_of_endless_memory",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_corecore_saint_of_endless_memory.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Corecore Saint Of Endless Memory realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the corecore saint of endless memory-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the corecore saint of endless memory sigil hair ornament glowing at the temple",
+      "secondary": "engraved the corecore saint of endless memory ear cuff with thematic crystal",
+      "micro_details": "subtle the corecore saint of endless memory marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "the corecore saint of endless memory aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the corecore saint of endless memory spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Corecore Saint Of Endless Memory sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

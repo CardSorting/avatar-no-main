@@ -1,0 +1,34 @@
+{
+  "id": "the_burnout_prince_of_infinite_color_noise",
+  "name": "The Burnout Prince Of Infinite Color Noise",
+  "category": "mythic_beasts",
+  "image": "../../media/the_burnout_prince_of_infinite_color_noise.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_the_burnout_prince_of_infinite_color_noise",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_burnout_prince_of_infinite_color_noise.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Burnout Prince Of Infinite Color Noise realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the burnout prince of infinite color noise-themed collar and shoulder armor with mythic beasts motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the burnout prince of infinite color noise sigil hair ornament glowing at the temple",
+      "secondary": "engraved the burnout prince of infinite color noise ear cuff with thematic crystal",
+      "micro_details": "subtle the burnout prince of infinite color noise marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+    },
+    "vfx_sfx": {
+      "description": "the burnout prince of infinite color noise aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the burnout prince of infinite color noise spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Burnout Prince Of Infinite Color Noise sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

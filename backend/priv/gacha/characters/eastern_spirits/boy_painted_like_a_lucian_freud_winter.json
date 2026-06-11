@@ -1,0 +1,34 @@
+{
+  "id": "boy_painted_like_a_lucian_freud_winter",
+  "name": "Boy Painted Like A Lucian Freud Winter",
+  "category": "eastern_spirits",
+  "image": "../../media/boy_painted_like_a_lucian_freud_winter.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_boy_painted_like_a_lucian_freud_winter",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "boy_painted_like_a_lucian_freud_winter.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Boy Painted Like A Lucian Freud Winter realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "boy painted like a lucian freud winter-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "boy painted like a lucian freud winter sigil hair ornament glowing at the temple",
+      "secondary": "engraved boy painted like a lucian freud winter ear cuff with thematic crystal",
+      "micro_details": "subtle boy painted like a lucian freud winter marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "boy painted like a lucian freud winter aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating boy painted like a lucian freud winter spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Boy Painted Like A Lucian Freud Winter sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

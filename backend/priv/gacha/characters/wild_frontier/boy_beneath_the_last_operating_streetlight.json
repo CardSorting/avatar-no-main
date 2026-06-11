@@ -1,0 +1,34 @@
+{
+  "id": "boy_beneath_the_last_operating_streetlight",
+  "name": "Boy Beneath The Last Operating Streetlight",
+  "category": "wild_frontier",
+  "image": "../../media/boy_beneath_the_last_operating_streetlight.png",
+  "collectionCategory": "wild_frontier",
+  "collectionRecipeId": "pfp_boy_beneath_the_last_operating_streetlight",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "boy_beneath_the_last_operating_streetlight.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Boy Beneath The Last Operating Streetlight realm backdrop with cinematic wild frontier atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "boy beneath the last operating streetlight-themed collar and shoulder armor with wild frontier motifs along neckline"
+    },
+    "accessories": {
+      "primary": "boy beneath the last operating streetlight sigil hair ornament glowing at the temple",
+      "secondary": "engraved boy beneath the last operating streetlight ear cuff with thematic crystal",
+      "micro_details": "subtle boy beneath the last operating streetlight marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, wild frontier essence"
+    },
+    "vfx_sfx": {
+      "description": "boy beneath the last operating streetlight aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating boy beneath the last operating streetlight spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Boy Beneath The Last Operating Streetlight sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

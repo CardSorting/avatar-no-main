@@ -1,0 +1,34 @@
+{
+  "id": "boy_drowning_in_artificial_blue_light_and_nostalgia",
+  "name": "Boy Drowning In Artificial Blue Light And Nostalgia",
+  "category": "abyssal_depths",
+  "image": "../../media/boy_drowning_in_artificial_blue_light_and_nostalgia.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_boy_drowning_in_artificial_blue_light_and_nostalgia",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "boy_drowning_in_artificial_blue_light_and_nostalgia.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Boy Drowning In Artificial Blue Light And Nostalgia realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "boy drowning in artificial blue light and nostalgia-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "boy drowning in artificial blue light and nostalgia sigil hair ornament glowing at the temple",
+      "secondary": "engraved boy drowning in artificial blue light and nostalgia ear cuff with thematic crystal",
+      "micro_details": "subtle boy drowning in artificial blue light and nostalgia marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "boy drowning in artificial blue light and nostalgia aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating boy drowning in artificial blue light and nostalgia spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Boy Drowning In Artificial Blue Light And Nostalgia sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

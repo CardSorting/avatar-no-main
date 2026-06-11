@@ -1,0 +1,34 @@
+{
+  "id": "girl_painted_in_static_and_gold",
+  "name": "Girl Painted In Static And Gold",
+  "category": "fae_sylvan",
+  "image": "../../media/girl_painted_in_static_and_gold.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_girl_painted_in_static_and_gold",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_painted_in_static_and_gold.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl Painted In Static And Gold realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl painted in static and gold-themed collar and shoulder armor with fae sylvan motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl painted in static and gold sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl painted in static and gold ear cuff with thematic crystal",
+      "micro_details": "subtle girl painted in static and gold marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+    },
+    "vfx_sfx": {
+      "description": "girl painted in static and gold aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl painted in static and gold spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl Painted In Static And Gold sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

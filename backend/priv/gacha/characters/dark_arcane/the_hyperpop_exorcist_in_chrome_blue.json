@@ -1,0 +1,34 @@
+{
+  "id": "the_hyperpop_exorcist_in_chrome_blue",
+  "name": "The Hyperpop Exorcist In Chrome Blue",
+  "category": "dark_arcane",
+  "image": "../../media/the_hyperpop_exorcist_in_chrome_blue.png",
+  "collectionCategory": "dark_arcane",
+  "collectionRecipeId": "pfp_the_hyperpop_exorcist_in_chrome_blue",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_hyperpop_exorcist_in_chrome_blue.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Hyperpop Exorcist In Chrome Blue realm backdrop with cinematic dark arcane atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the hyperpop exorcist in chrome blue-themed collar and shoulder armor with dark arcane motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the hyperpop exorcist in chrome blue sigil hair ornament glowing at the temple",
+      "secondary": "engraved the hyperpop exorcist in chrome blue ear cuff with thematic crystal",
+      "micro_details": "subtle the hyperpop exorcist in chrome blue marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, dark arcane essence"
+    },
+    "vfx_sfx": {
+      "description": "the hyperpop exorcist in chrome blue aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the hyperpop exorcist in chrome blue spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Hyperpop Exorcist In Chrome Blue sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "child_of_the_last_summer",
+  "name": "Child Of The Last Summer",
+  "category": "fae_sylvan",
+  "image": "../../media/child_of_the_last_summer.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_child_of_the_last_summer",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "child_of_the_last_summer.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Child Of The Last Summer realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "child of the last summer-themed collar and shoulder armor with fae sylvan motifs along neckline"
+    },
+    "accessories": {
+      "primary": "child of the last summer sigil hair ornament glowing at the temple",
+      "secondary": "engraved child of the last summer ear cuff with thematic crystal",
+      "micro_details": "subtle child of the last summer marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+    },
+    "vfx_sfx": {
+      "description": "child of the last summer aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating child of the last summer spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Child Of The Last Summer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

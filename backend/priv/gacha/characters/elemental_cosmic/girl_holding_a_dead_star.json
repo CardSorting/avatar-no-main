@@ -1,0 +1,34 @@
+{
+  "id": "girl_holding_a_dead_star",
+  "name": "Girl Holding A Dead Star",
+  "category": "elemental_cosmic",
+  "image": "../../media/girl_holding_a_dead_star.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_girl_holding_a_dead_star",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_holding_a_dead_star.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl Holding A Dead Star realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl holding a dead star-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl holding a dead star sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl holding a dead star ear cuff with thematic crystal",
+      "micro_details": "subtle girl holding a dead star marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "girl holding a dead star aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl holding a dead star spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl Holding A Dead Star sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

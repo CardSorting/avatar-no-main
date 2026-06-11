@@ -1,0 +1,34 @@
+{
+  "id": "girl_holding_a_richter_blur",
+  "name": "Girl Holding A Richter Blur",
+  "category": "elemental_cosmic",
+  "image": "../../media/girl_holding_a_richter_blur.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_girl_holding_a_richter_blur",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_holding_a_richter_blur.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl Holding A Richter Blur realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl holding a richter blur-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl holding a richter blur sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl holding a richter blur ear cuff with thematic crystal",
+      "micro_details": "subtle girl holding a richter blur marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "girl holding a richter blur aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl holding a richter blur spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl Holding A Richter Blur sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

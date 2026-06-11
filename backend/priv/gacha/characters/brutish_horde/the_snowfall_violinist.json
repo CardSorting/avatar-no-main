@@ -1,0 +1,34 @@
+{
+  "id": "the_snowfall_violinist",
+  "name": "The Snowfall Violinist",
+  "category": "brutish_horde",
+  "image": "../../media/the_snowfall_violinist.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_the_snowfall_violinist",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_snowfall_violinist.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Snowfall Violinist realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the snowfall violinist-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the snowfall violinist sigil hair ornament glowing at the temple",
+      "secondary": "engraved the snowfall violinist ear cuff with thematic crystal",
+      "micro_details": "subtle the snowfall violinist marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "the snowfall violinist aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the snowfall violinist spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Snowfall Violinist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

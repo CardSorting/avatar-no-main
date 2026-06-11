@@ -1,0 +1,34 @@
+{
+  "id": "cigarette_angel_in_blue_light",
+  "name": "Cigarette Angel In Blue Light",
+  "category": "celestial_orders",
+  "image": "../../media/cigarette_angel_in_blue_light.png",
+  "collectionCategory": "celestial_orders",
+  "collectionRecipeId": "pfp_cigarette_angel_in_blue_light",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "cigarette_angel_in_blue_light.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Cigarette Angel In Blue Light realm backdrop with cinematic celestial orders atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "cigarette angel in blue light-themed collar and shoulder armor with celestial orders motifs along neckline"
+    },
+    "accessories": {
+      "primary": "cigarette angel in blue light sigil hair ornament glowing at the temple",
+      "secondary": "engraved cigarette angel in blue light ear cuff with thematic crystal",
+      "micro_details": "subtle cigarette angel in blue light marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, celestial orders essence"
+    },
+    "vfx_sfx": {
+      "description": "cigarette angel in blue light aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating cigarette angel in blue light spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Cigarette Angel In Blue Light sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "the_bubblegum_apocalypse_choir_boy",
+  "name": "The Bubblegum Apocalypse Choir Boy",
+  "category": "abyssal_depths",
+  "image": "../../media/the_bubblegum_apocalypse_choir_boy.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_the_bubblegum_apocalypse_choir_boy",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_bubblegum_apocalypse_choir_boy.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Bubblegum Apocalypse Choir Boy realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the bubblegum apocalypse choir boy-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the bubblegum apocalypse choir boy sigil hair ornament glowing at the temple",
+      "secondary": "engraved the bubblegum apocalypse choir boy ear cuff with thematic crystal",
+      "micro_details": "subtle the bubblegum apocalypse choir boy marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "the bubblegum apocalypse choir boy aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the bubblegum apocalypse choir boy spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Bubblegum Apocalypse Choir Boy sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

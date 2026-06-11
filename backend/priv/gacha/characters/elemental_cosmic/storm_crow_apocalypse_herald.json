@@ -1,0 +1,34 @@
+{
+  "id": "storm_crow_apocalypse_herald",
+  "name": "Storm Crow Apocalypse Herald",
+  "category": "elemental_cosmic",
+  "image": "../../media/storm_crow_apocalypse_herald.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_storm_crow_apocalypse_herald",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "storm_crow_apocalypse_herald.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Storm Crow Apocalypse Herald realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "storm crow apocalypse herald-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "storm crow apocalypse herald sigil hair ornament glowing at the temple",
+      "secondary": "engraved storm crow apocalypse herald ear cuff with thematic crystal",
+      "micro_details": "subtle storm crow apocalypse herald marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "storm crow apocalypse herald aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating storm crow apocalypse herald spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Storm Crow Apocalypse Herald sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

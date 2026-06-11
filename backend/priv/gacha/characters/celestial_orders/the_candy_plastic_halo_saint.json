@@ -1,0 +1,34 @@
+{
+  "id": "the_candy_plastic_halo_saint",
+  "name": "The Candy Plastic Halo Saint",
+  "category": "celestial_orders",
+  "image": "../../media/the_candy_plastic_halo_saint.png",
+  "collectionCategory": "celestial_orders",
+  "collectionRecipeId": "pfp_the_candy_plastic_halo_saint",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_candy_plastic_halo_saint.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Candy Plastic Halo Saint realm backdrop with cinematic celestial orders atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the candy plastic halo saint-themed collar and shoulder armor with celestial orders motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the candy plastic halo saint sigil hair ornament glowing at the temple",
+      "secondary": "engraved the candy plastic halo saint ear cuff with thematic crystal",
+      "micro_details": "subtle the candy plastic halo saint marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, celestial orders essence"
+    },
+    "vfx_sfx": {
+      "description": "the candy plastic halo saint aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the candy plastic halo saint spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Candy Plastic Halo Saint sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

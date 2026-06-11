@@ -1,0 +1,34 @@
+{
+  "id": "girl_holding_a_dying_smartphone_like_a_prayer_candle",
+  "name": "Girl Holding A Dying Smartphone Like A Prayer Candle",
+  "category": "eastern_spirits",
+  "image": "../../media/girl_holding_a_dying_smartphone_like_a_prayer_candle.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_girl_holding_a_dying_smartphone_like_a_prayer_candle",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_holding_a_dying_smartphone_like_a_prayer_candle.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl Holding A Dying Smartphone Like A Prayer Candle realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl holding a dying smartphone like a prayer candle-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl holding a dying smartphone like a prayer candle sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl holding a dying smartphone like a prayer candle ear cuff with thematic crystal",
+      "micro_details": "subtle girl holding a dying smartphone like a prayer candle marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "girl holding a dying smartphone like a prayer candle aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl holding a dying smartphone like a prayer candle spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl Holding A Dying Smartphone Like A Prayer Candle sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

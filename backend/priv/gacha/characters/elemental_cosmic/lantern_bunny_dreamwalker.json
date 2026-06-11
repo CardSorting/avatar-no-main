@@ -1,0 +1,34 @@
+{
+  "id": "lantern_bunny_dreamwalker",
+  "name": "Lantern Bunny Dreamwalker",
+  "category": "elemental_cosmic",
+  "image": "../../media/lantern_bunny_dreamwalker.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_lantern_bunny_dreamwalker",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "lantern_bunny_dreamwalker.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Lantern Bunny Dreamwalker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "lantern bunny dreamwalker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "lantern bunny dreamwalker sigil hair ornament glowing at the temple",
+      "secondary": "engraved lantern bunny dreamwalker ear cuff with thematic crystal",
+      "micro_details": "subtle lantern bunny dreamwalker marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "lantern bunny dreamwalker aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating lantern bunny dreamwalker spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Lantern Bunny Dreamwalker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

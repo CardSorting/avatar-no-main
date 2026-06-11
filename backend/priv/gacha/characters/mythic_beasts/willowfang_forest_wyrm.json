@@ -1,0 +1,34 @@
+{
+  "id": "willowfang_forest_wyrm",
+  "name": "Willowfang Forest Wyrm",
+  "category": "mythic_beasts",
+  "image": "../../media/willowfang_forest_wyrm.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_willowfang_forest_wyrm",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "willowfang_forest_wyrm.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Willowfang Forest Wyrm realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "willowfang forest wyrm-themed collar and shoulder armor with mythic beasts motifs along neckline"
+    },
+    "accessories": {
+      "primary": "willowfang forest wyrm sigil hair ornament glowing at the temple",
+      "secondary": "engraved willowfang forest wyrm ear cuff with thematic crystal",
+      "micro_details": "subtle willowfang forest wyrm marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+    },
+    "vfx_sfx": {
+      "description": "willowfang forest wyrm aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating willowfang forest wyrm spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Willowfang Forest Wyrm sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

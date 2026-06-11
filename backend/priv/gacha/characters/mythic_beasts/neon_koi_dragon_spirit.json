@@ -1,0 +1,34 @@
+{
+  "id": "neon_koi_dragon_spirit",
+  "name": "Neon Koi Dragon Spirit",
+  "category": "mythic_beasts",
+  "image": "../../media/neon_koi_dragon_spirit.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_neon_koi_dragon_spirit",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "neon_koi_dragon_spirit.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Neon Koi Dragon Spirit realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "neon koi dragon spirit-themed collar and shoulder armor with mythic beasts motifs along neckline"
+    },
+    "accessories": {
+      "primary": "neon koi dragon spirit sigil hair ornament glowing at the temple",
+      "secondary": "engraved neon koi dragon spirit ear cuff with thematic crystal",
+      "micro_details": "subtle neon koi dragon spirit marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+    },
+    "vfx_sfx": {
+      "description": "neon koi dragon spirit aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating neon koi dragon spirit spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Neon Koi Dragon Spirit sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "the_chromatic_silk_wanderer",
+  "name": "The Chromatic Silk Wanderer",
+  "category": "wild_frontier",
+  "image": "../../media/the_chromatic_silk_wanderer.png",
+  "collectionCategory": "wild_frontier",
+  "collectionRecipeId": "pfp_the_chromatic_silk_wanderer",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_chromatic_silk_wanderer.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Chromatic Silk Wanderer realm backdrop with cinematic wild frontier atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the chromatic silk wanderer-themed collar and shoulder armor with wild frontier motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the chromatic silk wanderer sigil hair ornament glowing at the temple",
+      "secondary": "engraved the chromatic silk wanderer ear cuff with thematic crystal",
+      "micro_details": "subtle the chromatic silk wanderer marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, wild frontier essence"
+    },
+    "vfx_sfx": {
+      "description": "the chromatic silk wanderer aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the chromatic silk wanderer spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Chromatic Silk Wanderer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

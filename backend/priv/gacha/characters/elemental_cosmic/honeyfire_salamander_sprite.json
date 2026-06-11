@@ -1,0 +1,34 @@
+{
+  "id": "honeyfire_salamander_sprite",
+  "name": "Honeyfire Salamander Sprite",
+  "category": "elemental_cosmic",
+  "image": "../../media/honeyfire_salamander_sprite.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_honeyfire_salamander_sprite",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "honeyfire_salamander_sprite.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Honeyfire Salamander Sprite realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "honeyfire salamander sprite-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "honeyfire salamander sprite sigil hair ornament glowing at the temple",
+      "secondary": "engraved honeyfire salamander sprite ear cuff with thematic crystal",
+      "micro_details": "subtle honeyfire salamander sprite marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "honeyfire salamander sprite aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating honeyfire salamander sprite spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Honeyfire Salamander Sprite sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

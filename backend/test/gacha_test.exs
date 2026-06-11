@@ -25,7 +25,7 @@ defmodule AvatarBackend.GachaTest do
 
   test "index loads booster case defaults and character manifests" do
     assert {:ok, index} = Catalog.load_index()
-    assert length(index.characters) == 659
+    assert length(index.characters) == 1109
     assert length(index.variations) == 8
     assert length(index.categories) == 13
     assert index.booster_case.boxes_per_case == 6
@@ -65,7 +65,7 @@ defmodule AvatarBackend.GachaTest do
       assert Catalog.portrait_available?(character),
              "missing portrait for #{character.id}"
 
-      assert {:ok, path} = Catalog.portrait_path(character.id)
+      assert {:ok, path} = Catalog.portrait_path(character)
       assert Path.basename(path) == "#{character.id}.png"
 
       assert {:ok, loaded} = Catalog.load_character(character)

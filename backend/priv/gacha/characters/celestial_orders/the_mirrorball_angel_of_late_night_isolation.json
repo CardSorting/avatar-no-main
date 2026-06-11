@@ -1,0 +1,34 @@
+{
+  "id": "the_mirrorball_angel_of_late_night_isolation",
+  "name": "The Mirrorball Angel Of Late Night Isolation",
+  "category": "celestial_orders",
+  "image": "../../media/the_mirrorball_angel_of_late_night_isolation.png",
+  "collectionCategory": "celestial_orders",
+  "collectionRecipeId": "pfp_the_mirrorball_angel_of_late_night_isolation",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_mirrorball_angel_of_late_night_isolation.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Mirrorball Angel Of Late Night Isolation realm backdrop with cinematic celestial orders atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the mirrorball angel of late night isolation-themed collar and shoulder armor with celestial orders motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the mirrorball angel of late night isolation sigil hair ornament glowing at the temple",
+      "secondary": "engraved the mirrorball angel of late night isolation ear cuff with thematic crystal",
+      "micro_details": "subtle the mirrorball angel of late night isolation marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, celestial orders essence"
+    },
+    "vfx_sfx": {
+      "description": "the mirrorball angel of late night isolation aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the mirrorball angel of late night isolation spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Mirrorball Angel Of Late Night Isolation sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "starlight_hamster_mage",
+  "name": "Starlight Hamster Mage",
+  "category": "elemental_cosmic",
+  "image": "../../media/starlight_hamster_mage.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_starlight_hamster_mage",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "starlight_hamster_mage.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Starlight Hamster Mage realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "starlight hamster mage-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "starlight hamster mage sigil hair ornament glowing at the temple",
+      "secondary": "engraved starlight hamster mage ear cuff with thematic crystal",
+      "micro_details": "subtle starlight hamster mage marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "starlight hamster mage aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating starlight hamster mage spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Starlight Hamster Mage sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

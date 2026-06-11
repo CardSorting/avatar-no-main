@@ -1,0 +1,34 @@
+{
+  "id": "pocky_red_panda_ronin",
+  "name": "Pocky Red Panda Ronin",
+  "category": "eastern_spirits",
+  "image": "../../media/pocky_red_panda_ronin.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_pocky_red_panda_ronin",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "pocky_red_panda_ronin.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Pocky Red Panda Ronin realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "pocky red panda ronin-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "pocky red panda ronin sigil hair ornament glowing at the temple",
+      "secondary": "engraved pocky red panda ronin ear cuff with thematic crystal",
+      "micro_details": "subtle pocky red panda ronin marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "pocky red panda ronin aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating pocky red panda ronin spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Pocky Red Panda Ronin sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

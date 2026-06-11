@@ -1,0 +1,34 @@
+{
+  "id": "cathedral_snake_exorcist",
+  "name": "Cathedral Snake Exorcist",
+  "category": "celestial_orders",
+  "image": "../../media/cathedral_snake_exorcist.png",
+  "collectionCategory": "celestial_orders",
+  "collectionRecipeId": "pfp_cathedral_snake_exorcist",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "cathedral_snake_exorcist.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Cathedral Snake Exorcist realm backdrop with cinematic celestial orders atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "cathedral snake exorcist-themed collar and shoulder armor with celestial orders motifs along neckline"
+    },
+    "accessories": {
+      "primary": "cathedral snake exorcist sigil hair ornament glowing at the temple",
+      "secondary": "engraved cathedral snake exorcist ear cuff with thematic crystal",
+      "micro_details": "subtle cathedral snake exorcist marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, celestial orders essence"
+    },
+    "vfx_sfx": {
+      "description": "cathedral snake exorcist aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating cathedral snake exorcist spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Cathedral Snake Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

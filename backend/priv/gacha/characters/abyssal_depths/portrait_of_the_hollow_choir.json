@@ -1,0 +1,34 @@
+{
+  "id": "portrait_of_the_hollow_choir",
+  "name": "Portrait Of The Hollow Choir",
+  "category": "abyssal_depths",
+  "image": "../../media/portrait_of_the_hollow_choir.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_portrait_of_the_hollow_choir",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "portrait_of_the_hollow_choir.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Portrait Of The Hollow Choir realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "portrait of the hollow choir-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "portrait of the hollow choir sigil hair ornament glowing at the temple",
+      "secondary": "engraved portrait of the hollow choir ear cuff with thematic crystal",
+      "micro_details": "subtle portrait of the hollow choir marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "portrait of the hollow choir aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating portrait of the hollow choir spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Portrait Of The Hollow Choir sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

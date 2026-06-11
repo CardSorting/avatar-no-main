@@ -1,0 +1,34 @@
+{
+  "id": "abyssal_deer_spirit_prince",
+  "name": "Abyssal Deer Spirit Prince",
+  "category": "abyssal_depths",
+  "image": "../../media/abyssal_deer_spirit_prince.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_abyssal_deer_spirit_prince",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "abyssal_deer_spirit_prince.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Abyssal Deer Spirit Prince realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "abyssal deer spirit prince-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "abyssal deer spirit prince sigil hair ornament glowing at the temple",
+      "secondary": "engraved abyssal deer spirit prince ear cuff with thematic crystal",
+      "micro_details": "subtle abyssal deer spirit prince marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "abyssal deer spirit prince aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating abyssal deer spirit prince spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Abyssal Deer Spirit Prince sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

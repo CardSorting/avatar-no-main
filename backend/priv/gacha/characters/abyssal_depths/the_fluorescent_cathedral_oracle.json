@@ -1,0 +1,34 @@
+{
+  "id": "the_fluorescent_cathedral_oracle",
+  "name": "The Fluorescent Cathedral Oracle",
+  "category": "abyssal_depths",
+  "image": "../../media/the_fluorescent_cathedral_oracle.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_the_fluorescent_cathedral_oracle",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_fluorescent_cathedral_oracle.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Fluorescent Cathedral Oracle realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the fluorescent cathedral oracle-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the fluorescent cathedral oracle sigil hair ornament glowing at the temple",
+      "secondary": "engraved the fluorescent cathedral oracle ear cuff with thematic crystal",
+      "micro_details": "subtle the fluorescent cathedral oracle marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "the fluorescent cathedral oracle aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the fluorescent cathedral oracle spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Fluorescent Cathedral Oracle sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

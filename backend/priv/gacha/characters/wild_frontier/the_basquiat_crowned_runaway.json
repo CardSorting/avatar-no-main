@@ -1,0 +1,34 @@
+{
+  "id": "the_basquiat_crowned_runaway",
+  "name": "The Basquiat Crowned Runaway",
+  "category": "wild_frontier",
+  "image": "../../media/the_basquiat_crowned_runaway.png",
+  "collectionCategory": "wild_frontier",
+  "collectionRecipeId": "pfp_the_basquiat_crowned_runaway",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_basquiat_crowned_runaway.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Basquiat Crowned Runaway realm backdrop with cinematic wild frontier atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the basquiat crowned runaway-themed collar and shoulder armor with wild frontier motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the basquiat crowned runaway sigil hair ornament glowing at the temple",
+      "secondary": "engraved the basquiat crowned runaway ear cuff with thematic crystal",
+      "micro_details": "subtle the basquiat crowned runaway marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, wild frontier essence"
+    },
+    "vfx_sfx": {
+      "description": "the basquiat crowned runaway aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the basquiat crowned runaway spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Basquiat Crowned Runaway sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

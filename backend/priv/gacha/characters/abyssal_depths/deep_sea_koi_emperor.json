@@ -1,0 +1,34 @@
+{
+  "id": "deep_sea_koi_emperor",
+  "name": "Deep Sea Koi Emperor",
+  "category": "abyssal_depths",
+  "image": "../../media/deep_sea_koi_emperor.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_deep_sea_koi_emperor",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "deep_sea_koi_emperor.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Deep Sea Koi Emperor realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "deep sea koi emperor-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "deep sea koi emperor sigil hair ornament glowing at the temple",
+      "secondary": "engraved deep sea koi emperor ear cuff with thematic crystal",
+      "micro_details": "subtle deep sea koi emperor marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "deep sea koi emperor aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating deep sea koi emperor spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Deep Sea Koi Emperor sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

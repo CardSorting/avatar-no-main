@@ -1,0 +1,34 @@
+{
+  "id": "the_chrome_cathedral_mourner_of_modernity",
+  "name": "The Chrome Cathedral Mourner Of Modernity",
+  "category": "abyssal_depths",
+  "image": "../../media/the_chrome_cathedral_mourner_of_modernity.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_the_chrome_cathedral_mourner_of_modernity",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_chrome_cathedral_mourner_of_modernity.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Chrome Cathedral Mourner Of Modernity realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the chrome cathedral mourner of modernity-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the chrome cathedral mourner of modernity sigil hair ornament glowing at the temple",
+      "secondary": "engraved the chrome cathedral mourner of modernity ear cuff with thematic crystal",
+      "micro_details": "subtle the chrome cathedral mourner of modernity marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "the chrome cathedral mourner of modernity aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the chrome cathedral mourner of modernity spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Chrome Cathedral Mourner Of Modernity sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

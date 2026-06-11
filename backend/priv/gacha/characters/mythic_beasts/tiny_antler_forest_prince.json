@@ -1,0 +1,34 @@
+{
+  "id": "tiny_antler_forest_prince",
+  "name": "Tiny Antler Forest Prince",
+  "category": "mythic_beasts",
+  "image": "../../media/tiny_antler_forest_prince.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_tiny_antler_forest_prince",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "tiny_antler_forest_prince.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Tiny Antler Forest Prince realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "tiny antler forest prince-themed collar and shoulder armor with mythic beasts motifs along neckline"
+    },
+    "accessories": {
+      "primary": "tiny antler forest prince sigil hair ornament glowing at the temple",
+      "secondary": "engraved tiny antler forest prince ear cuff with thematic crystal",
+      "micro_details": "subtle tiny antler forest prince marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+    },
+    "vfx_sfx": {
+      "description": "tiny antler forest prince aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating tiny antler forest prince spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Tiny Antler Forest Prince sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

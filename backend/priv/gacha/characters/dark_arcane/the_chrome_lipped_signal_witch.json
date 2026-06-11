@@ -1,0 +1,34 @@
+{
+  "id": "the_chrome_lipped_signal_witch",
+  "name": "The Chrome Lipped Signal Witch",
+  "category": "dark_arcane",
+  "image": "../../media/the_chrome_lipped_signal_witch.png",
+  "collectionCategory": "dark_arcane",
+  "collectionRecipeId": "pfp_the_chrome_lipped_signal_witch",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_chrome_lipped_signal_witch.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Chrome Lipped Signal Witch realm backdrop with cinematic dark arcane atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the chrome lipped signal witch-themed collar and shoulder armor with dark arcane motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the chrome lipped signal witch sigil hair ornament glowing at the temple",
+      "secondary": "engraved the chrome lipped signal witch ear cuff with thematic crystal",
+      "micro_details": "subtle the chrome lipped signal witch marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, dark arcane essence"
+    },
+    "vfx_sfx": {
+      "description": "the chrome lipped signal witch aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the chrome lipped signal witch spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Chrome Lipped Signal Witch sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

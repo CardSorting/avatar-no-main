@@ -1,0 +1,34 @@
+{
+  "id": "manafin_river_serpent",
+  "name": "Manafin River Serpent",
+  "category": "abyssal_depths",
+  "image": "../../media/manafin_river_serpent.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_manafin_river_serpent",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "manafin_river_serpent.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Manafin River Serpent realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "manafin river serpent-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "manafin river serpent sigil hair ornament glowing at the temple",
+      "secondary": "engraved manafin river serpent ear cuff with thematic crystal",
+      "micro_details": "subtle manafin river serpent marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "manafin river serpent aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating manafin river serpent spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Manafin River Serpent sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

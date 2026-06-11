@@ -1,0 +1,34 @@
+{
+  "id": "broken_horn_demon_prince",
+  "name": "Broken Horn Demon Prince",
+  "category": "brutish_horde",
+  "image": "../../media/broken_horn_demon_prince.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_broken_horn_demon_prince",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "broken_horn_demon_prince.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Broken Horn Demon Prince realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "broken horn demon prince-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "broken horn demon prince sigil hair ornament glowing at the temple",
+      "secondary": "engraved broken horn demon prince ear cuff with thematic crystal",
+      "micro_details": "subtle broken horn demon prince marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "broken horn demon prince aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating broken horn demon prince spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Broken Horn Demon Prince sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

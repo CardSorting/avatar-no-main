@@ -1,0 +1,34 @@
+{
+  "id": "the_candy_glass_oracle",
+  "name": "The Candy Glass Oracle",
+  "category": "eastern_spirits",
+  "image": "../../media/the_candy_glass_oracle.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_the_candy_glass_oracle",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_candy_glass_oracle.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Candy Glass Oracle realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the candy glass oracle-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the candy glass oracle sigil hair ornament glowing at the temple",
+      "secondary": "engraved the candy glass oracle ear cuff with thematic crystal",
+      "micro_details": "subtle the candy glass oracle marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "the candy glass oracle aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the candy glass oracle spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Candy Glass Oracle sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

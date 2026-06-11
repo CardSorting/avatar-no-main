@@ -1,0 +1,34 @@
+{
+  "id": "crimson_mane_lion_ronin",
+  "name": "Crimson Mane Lion Ronin",
+  "category": "brutish_horde",
+  "image": "../../media/crimson_mane_lion_ronin.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_crimson_mane_lion_ronin",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "crimson_mane_lion_ronin.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Crimson Mane Lion Ronin realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "crimson mane lion ronin-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "crimson mane lion ronin sigil hair ornament glowing at the temple",
+      "secondary": "engraved crimson mane lion ronin ear cuff with thematic crystal",
+      "micro_details": "subtle crimson mane lion ronin marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "crimson mane lion ronin aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating crimson mane lion ronin spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Crimson Mane Lion Ronin sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

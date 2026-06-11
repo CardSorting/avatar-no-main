@@ -1,0 +1,34 @@
+{
+  "id": "the_neon_noise_dream_prophet",
+  "name": "The Neon Noise Dream Prophet",
+  "category": "brutish_horde",
+  "image": "../../media/the_neon_noise_dream_prophet.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_the_neon_noise_dream_prophet",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_neon_noise_dream_prophet.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Neon Noise Dream Prophet realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the neon noise dream prophet-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the neon noise dream prophet sigil hair ornament glowing at the temple",
+      "secondary": "engraved the neon noise dream prophet ear cuff with thematic crystal",
+      "micro_details": "subtle the neon noise dream prophet marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "the neon noise dream prophet aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the neon noise dream prophet spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Neon Noise Dream Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

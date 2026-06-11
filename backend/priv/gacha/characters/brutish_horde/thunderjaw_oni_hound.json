@@ -1,0 +1,34 @@
+{
+  "id": "thunderjaw_oni_hound",
+  "name": "Thunderjaw Oni Hound",
+  "category": "brutish_horde",
+  "image": "../../media/thunderjaw_oni_hound.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_thunderjaw_oni_hound",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "thunderjaw_oni_hound.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Thunderjaw Oni Hound realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "thunderjaw oni hound-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "thunderjaw oni hound sigil hair ornament glowing at the temple",
+      "secondary": "engraved thunderjaw oni hound ear cuff with thematic crystal",
+      "micro_details": "subtle thunderjaw oni hound marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "thunderjaw oni hound aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating thunderjaw oni hound spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Thunderjaw Oni Hound sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "the_red_string_oracle",
+  "name": "The Red String Oracle",
+  "category": "eastern_spirits",
+  "image": "../../media/the_red_string_oracle.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_the_red_string_oracle",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_red_string_oracle.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Red String Oracle realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the red string oracle-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the red string oracle sigil hair ornament glowing at the temple",
+      "secondary": "engraved the red string oracle ear cuff with thematic crystal",
+      "micro_details": "subtle the red string oracle marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "the red string oracle aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the red string oracle spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Red String Oracle sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

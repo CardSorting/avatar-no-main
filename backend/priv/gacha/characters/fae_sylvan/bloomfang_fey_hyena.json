@@ -1,0 +1,34 @@
+{
+  "id": "bloomfang_fey_hyena",
+  "name": "Bloomfang Fey Hyena",
+  "category": "fae_sylvan",
+  "image": "../../media/bloomfang_fey_hyena.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_bloomfang_fey_hyena",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "bloomfang_fey_hyena.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Bloomfang Fey Hyena realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "bloomfang fey hyena-themed collar and shoulder armor with fae sylvan motifs along neckline"
+    },
+    "accessories": {
+      "primary": "bloomfang fey hyena sigil hair ornament glowing at the temple",
+      "secondary": "engraved bloomfang fey hyena ear cuff with thematic crystal",
+      "micro_details": "subtle bloomfang fey hyena marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+    },
+    "vfx_sfx": {
+      "description": "bloomfang fey hyena aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating bloomfang fey hyena spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Bloomfang Fey Hyena sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

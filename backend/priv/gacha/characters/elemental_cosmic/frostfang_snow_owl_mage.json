@@ -1,0 +1,34 @@
+{
+  "id": "frostfang_snow_owl_mage",
+  "name": "Frostfang Snow Owl Mage",
+  "category": "elemental_cosmic",
+  "image": "../../media/frostfang_snow_owl_mage.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_frostfang_snow_owl_mage",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "frostfang_snow_owl_mage.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Frostfang Snow Owl Mage realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "frostfang snow owl mage-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "frostfang snow owl mage sigil hair ornament glowing at the temple",
+      "secondary": "engraved frostfang snow owl mage ear cuff with thematic crystal",
+      "micro_details": "subtle frostfang snow owl mage marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "frostfang snow owl mage aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating frostfang snow owl mage spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Frostfang Snow Owl Mage sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

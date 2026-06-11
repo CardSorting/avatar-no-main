@@ -1,0 +1,34 @@
+{
+  "id": "mothwing_candle_oracle",
+  "name": "Mothwing Candle Oracle",
+  "category": "celestial_orders",
+  "image": "../../media/mothwing_candle_oracle.png",
+  "collectionCategory": "celestial_orders",
+  "collectionRecipeId": "pfp_mothwing_candle_oracle",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "mothwing_candle_oracle.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Mothwing Candle Oracle realm backdrop with cinematic celestial orders atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "mothwing candle oracle-themed collar and shoulder armor with celestial orders motifs along neckline"
+    },
+    "accessories": {
+      "primary": "mothwing candle oracle sigil hair ornament glowing at the temple",
+      "secondary": "engraved mothwing candle oracle ear cuff with thematic crystal",
+      "micro_details": "subtle mothwing candle oracle marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, celestial orders essence"
+    },
+    "vfx_sfx": {
+      "description": "mothwing candle oracle aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating mothwing candle oracle spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Mothwing Candle Oracle sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

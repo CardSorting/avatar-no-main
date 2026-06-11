@@ -1,0 +1,34 @@
+{
+  "id": "glowmane_unicorn_cub",
+  "name": "Glowmane Unicorn Cub",
+  "category": "celestial_orders",
+  "image": "../../media/glowmane_unicorn_cub.png",
+  "collectionCategory": "celestial_orders",
+  "collectionRecipeId": "pfp_glowmane_unicorn_cub",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "glowmane_unicorn_cub.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Glowmane Unicorn Cub realm backdrop with cinematic celestial orders atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "glowmane unicorn cub-themed collar and shoulder armor with celestial orders motifs along neckline"
+    },
+    "accessories": {
+      "primary": "glowmane unicorn cub sigil hair ornament glowing at the temple",
+      "secondary": "engraved glowmane unicorn cub ear cuff with thematic crystal",
+      "micro_details": "subtle glowmane unicorn cub marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, celestial orders essence"
+    },
+    "vfx_sfx": {
+      "description": "glowmane unicorn cub aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating glowmane unicorn cub spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Glowmane Unicorn Cub sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "duskfang_alley_beast_king",
+  "name": "Duskfang Alley Beast King",
+  "category": "brutish_horde",
+  "image": "../../media/duskfang_alley_beast_king.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_duskfang_alley_beast_king",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "duskfang_alley_beast_king.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Duskfang Alley Beast King realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "duskfang alley beast king-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "duskfang alley beast king sigil hair ornament glowing at the temple",
+      "secondary": "engraved duskfang alley beast king ear cuff with thematic crystal",
+      "micro_details": "subtle duskfang alley beast king marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "duskfang alley beast king aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating duskfang alley beast king spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Duskfang Alley Beast King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

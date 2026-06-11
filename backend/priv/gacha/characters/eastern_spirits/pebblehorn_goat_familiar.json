@@ -1,0 +1,34 @@
+{
+  "id": "pebblehorn_goat_familiar",
+  "name": "Pebblehorn Goat Familiar",
+  "category": "eastern_spirits",
+  "image": "../../media/pebblehorn_goat_familiar.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_pebblehorn_goat_familiar",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "pebblehorn_goat_familiar.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Pebblehorn Goat Familiar realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "pebblehorn goat familiar-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "pebblehorn goat familiar sigil hair ornament glowing at the temple",
+      "secondary": "engraved pebblehorn goat familiar ear cuff with thematic crystal",
+      "micro_details": "subtle pebblehorn goat familiar marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "pebblehorn goat familiar aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating pebblehorn goat familiar spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Pebblehorn Goat Familiar sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "rainbell_slime_familiar",
+  "name": "Rainbell Slime Familiar",
+  "category": "elemental_cosmic",
+  "image": "../../media/rainbell_slime_familiar.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_rainbell_slime_familiar",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "rainbell_slime_familiar.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Rainbell Slime Familiar realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "rainbell slime familiar-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "rainbell slime familiar sigil hair ornament glowing at the temple",
+      "secondary": "engraved rainbell slime familiar ear cuff with thematic crystal",
+      "micro_details": "subtle rainbell slime familiar marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "rainbell slime familiar aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating rainbell slime familiar spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Rainbell Slime Familiar sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

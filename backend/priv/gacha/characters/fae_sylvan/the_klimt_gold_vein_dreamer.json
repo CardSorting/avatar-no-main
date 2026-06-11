@@ -1,0 +1,34 @@
+{
+  "id": "the_klimt_gold_vein_dreamer",
+  "name": "The Klimt Gold Vein Dreamer",
+  "category": "fae_sylvan",
+  "image": "../../media/the_klimt_gold_vein_dreamer.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_the_klimt_gold_vein_dreamer",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_klimt_gold_vein_dreamer.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Klimt Gold Vein Dreamer realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the klimt gold vein dreamer-themed collar and shoulder armor with fae sylvan motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the klimt gold vein dreamer sigil hair ornament glowing at the temple",
+      "secondary": "engraved the klimt gold vein dreamer ear cuff with thematic crystal",
+      "micro_details": "subtle the klimt gold vein dreamer marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+    },
+    "vfx_sfx": {
+      "description": "the klimt gold vein dreamer aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the klimt gold vein dreamer spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Klimt Gold Vein Dreamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

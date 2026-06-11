@@ -1,0 +1,34 @@
+{
+  "id": "vanilla_cream_alpaca_mage",
+  "name": "Vanilla Cream Alpaca Mage",
+  "category": "elemental_cosmic",
+  "image": "../../media/vanilla_cream_alpaca_mage.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_vanilla_cream_alpaca_mage",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "vanilla_cream_alpaca_mage.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Vanilla Cream Alpaca Mage realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "vanilla cream alpaca mage-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "vanilla cream alpaca mage sigil hair ornament glowing at the temple",
+      "secondary": "engraved vanilla cream alpaca mage ear cuff with thematic crystal",
+      "micro_details": "subtle vanilla cream alpaca mage marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "vanilla cream alpaca mage aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating vanilla cream alpaca mage spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Vanilla Cream Alpaca Mage sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

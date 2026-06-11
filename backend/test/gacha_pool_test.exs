@@ -49,7 +49,7 @@ defmodule AvatarBackend.Gacha.PoolTest do
     {:ok, index} = Catalog.load_index()
     dragon = Enum.find(index.characters, &(&1.id == "dragon"))
     assert dragon
-    assert length(dragon.variations) >= 100
+    assert length(dragon.variations) >= 150
 
     tiers =
       dragon.variations
@@ -74,6 +74,8 @@ defmodule AvatarBackend.Gacha.PoolTest do
     assert Map.has_key?(tiers, "dynasty_scale")
     assert Map.has_key?(tiers, "celestial_shard")
     assert Map.has_key?(tiers, "zephyr_trace")
+    assert Map.has_key?(tiers, "neon_static")
+    assert Map.has_key?(tiers, "dusk_chime")
   end
 
   test "signature chase boost favors spotlight character archetype when unowned" do

@@ -1,0 +1,34 @@
+{
+  "id": "girl_holding_a_dead_iphone_like_a_relic",
+  "name": "Girl Holding A Dead Iphone Like A Relic",
+  "category": "eastern_spirits",
+  "image": "../../media/girl_holding_a_dead_iphone_like_a_relic.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_girl_holding_a_dead_iphone_like_a_relic",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_holding_a_dead_iphone_like_a_relic.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl Holding A Dead Iphone Like A Relic realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl holding a dead iphone like a relic-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl holding a dead iphone like a relic sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl holding a dead iphone like a relic ear cuff with thematic crystal",
+      "micro_details": "subtle girl holding a dead iphone like a relic marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "girl holding a dead iphone like a relic aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl holding a dead iphone like a relic spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl Holding A Dead Iphone Like A Relic sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

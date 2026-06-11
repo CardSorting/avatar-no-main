@@ -1,0 +1,34 @@
+{
+  "id": "the_hyperconsumer_prince_of_empty_desire",
+  "name": "The Hyperconsumer Prince Of Empty Desire",
+  "category": "mythic_beasts",
+  "image": "../../media/the_hyperconsumer_prince_of_empty_desire.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_the_hyperconsumer_prince_of_empty_desire",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_hyperconsumer_prince_of_empty_desire.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Hyperconsumer Prince Of Empty Desire realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the hyperconsumer prince of empty desire-themed collar and shoulder armor with mythic beasts motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the hyperconsumer prince of empty desire sigil hair ornament glowing at the temple",
+      "secondary": "engraved the hyperconsumer prince of empty desire ear cuff with thematic crystal",
+      "micro_details": "subtle the hyperconsumer prince of empty desire marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+    },
+    "vfx_sfx": {
+      "description": "the hyperconsumer prince of empty desire aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the hyperconsumer prince of empty desire spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Hyperconsumer Prince Of Empty Desire sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

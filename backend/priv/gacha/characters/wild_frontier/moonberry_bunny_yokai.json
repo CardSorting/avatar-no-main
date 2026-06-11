@@ -1,0 +1,34 @@
+{
+  "id": "moonberry_bunny_yokai",
+  "name": "Moonberry Bunny Yokai",
+  "category": "wild_frontier",
+  "image": "../../media/moonberry_bunny_yokai.png",
+  "collectionCategory": "wild_frontier",
+  "collectionRecipeId": "pfp_moonberry_bunny_yokai",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "moonberry_bunny_yokai.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Moonberry Bunny Yokai realm backdrop with cinematic wild frontier atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "moonberry bunny yokai-themed collar and shoulder armor with wild frontier motifs along neckline"
+    },
+    "accessories": {
+      "primary": "moonberry bunny yokai sigil hair ornament glowing at the temple",
+      "secondary": "engraved moonberry bunny yokai ear cuff with thematic crystal",
+      "micro_details": "subtle moonberry bunny yokai marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, wild frontier essence"
+    },
+    "vfx_sfx": {
+      "description": "moonberry bunny yokai aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating moonberry bunny yokai spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Moonberry Bunny Yokai sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

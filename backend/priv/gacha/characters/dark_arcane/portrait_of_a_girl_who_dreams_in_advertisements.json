@@ -1,0 +1,34 @@
+{
+  "id": "portrait_of_a_girl_who_dreams_in_advertisements",
+  "name": "Portrait Of A Girl Who Dreams In Advertisements",
+  "category": "dark_arcane",
+  "image": "../../media/portrait_of_a_girl_who_dreams_in_advertisements.png",
+  "collectionCategory": "dark_arcane",
+  "collectionRecipeId": "pfp_portrait_of_a_girl_who_dreams_in_advertisements",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "portrait_of_a_girl_who_dreams_in_advertisements.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Portrait Of A Girl Who Dreams In Advertisements realm backdrop with cinematic dark arcane atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "portrait of a girl who dreams in advertisements-themed collar and shoulder armor with dark arcane motifs along neckline"
+    },
+    "accessories": {
+      "primary": "portrait of a girl who dreams in advertisements sigil hair ornament glowing at the temple",
+      "secondary": "engraved portrait of a girl who dreams in advertisements ear cuff with thematic crystal",
+      "micro_details": "subtle portrait of a girl who dreams in advertisements marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, dark arcane essence"
+    },
+    "vfx_sfx": {
+      "description": "portrait of a girl who dreams in advertisements aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating portrait of a girl who dreams in advertisements spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Portrait Of A Girl Who Dreams In Advertisements sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

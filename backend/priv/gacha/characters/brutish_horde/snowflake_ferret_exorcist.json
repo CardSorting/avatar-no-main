@@ -1,0 +1,34 @@
+{
+  "id": "snowflake_ferret_exorcist",
+  "name": "Snowflake Ferret Exorcist",
+  "category": "brutish_horde",
+  "image": "../../media/snowflake_ferret_exorcist.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_snowflake_ferret_exorcist",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "snowflake_ferret_exorcist.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Snowflake Ferret Exorcist realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "snowflake ferret exorcist-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "snowflake ferret exorcist sigil hair ornament glowing at the temple",
+      "secondary": "engraved snowflake ferret exorcist ear cuff with thematic crystal",
+      "micro_details": "subtle snowflake ferret exorcist marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "snowflake ferret exorcist aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating snowflake ferret exorcist spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Snowflake Ferret Exorcist sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

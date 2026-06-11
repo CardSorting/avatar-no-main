@@ -1,0 +1,34 @@
+{
+  "id": "storm_serpent_eclipse_vessel",
+  "name": "Storm Serpent Eclipse Vessel",
+  "category": "mythic_beasts",
+  "image": "../../media/storm_serpent_eclipse_vessel.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_storm_serpent_eclipse_vessel",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "storm_serpent_eclipse_vessel.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Storm Serpent Eclipse Vessel realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "storm serpent eclipse vessel-themed collar and shoulder armor with mythic beasts motifs along neckline"
+    },
+    "accessories": {
+      "primary": "storm serpent eclipse vessel sigil hair ornament glowing at the temple",
+      "secondary": "engraved storm serpent eclipse vessel ear cuff with thematic crystal",
+      "micro_details": "subtle storm serpent eclipse vessel marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+    },
+    "vfx_sfx": {
+      "description": "storm serpent eclipse vessel aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating storm serpent eclipse vessel spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Storm Serpent Eclipse Vessel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

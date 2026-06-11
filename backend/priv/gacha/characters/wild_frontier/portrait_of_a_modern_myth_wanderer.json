@@ -1,0 +1,34 @@
+{
+  "id": "portrait_of_a_modern_myth_wanderer",
+  "name": "Portrait Of A Modern Myth Wanderer",
+  "category": "wild_frontier",
+  "image": "../../media/portrait_of_a_modern_myth_wanderer.png",
+  "collectionCategory": "wild_frontier",
+  "collectionRecipeId": "pfp_portrait_of_a_modern_myth_wanderer",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "portrait_of_a_modern_myth_wanderer.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Portrait Of A Modern Myth Wanderer realm backdrop with cinematic wild frontier atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "portrait of a modern myth wanderer-themed collar and shoulder armor with wild frontier motifs along neckline"
+    },
+    "accessories": {
+      "primary": "portrait of a modern myth wanderer sigil hair ornament glowing at the temple",
+      "secondary": "engraved portrait of a modern myth wanderer ear cuff with thematic crystal",
+      "micro_details": "subtle portrait of a modern myth wanderer marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, wild frontier essence"
+    },
+    "vfx_sfx": {
+      "description": "portrait of a modern myth wanderer aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating portrait of a modern myth wanderer spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Portrait Of A Modern Myth Wanderer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

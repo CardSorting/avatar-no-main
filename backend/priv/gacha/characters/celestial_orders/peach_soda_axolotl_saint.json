@@ -1,0 +1,34 @@
+{
+  "id": "peach_soda_axolotl_saint",
+  "name": "Peach Soda Axolotl Saint",
+  "category": "celestial_orders",
+  "image": "../../media/peach_soda_axolotl_saint.png",
+  "collectionCategory": "celestial_orders",
+  "collectionRecipeId": "pfp_peach_soda_axolotl_saint",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "peach_soda_axolotl_saint.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Peach Soda Axolotl Saint realm backdrop with cinematic celestial orders atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "peach soda axolotl saint-themed collar and shoulder armor with celestial orders motifs along neckline"
+    },
+    "accessories": {
+      "primary": "peach soda axolotl saint sigil hair ornament glowing at the temple",
+      "secondary": "engraved peach soda axolotl saint ear cuff with thematic crystal",
+      "micro_details": "subtle peach soda axolotl saint marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, celestial orders essence"
+    },
+    "vfx_sfx": {
+      "description": "peach soda axolotl saint aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating peach soda axolotl saint spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Peach Soda Axolotl Saint sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "girl_with_a_velvet_francis_bacon_smile",
+  "name": "Girl With A Velvet Francis Bacon Smile",
+  "category": "brutish_horde",
+  "image": "../../media/girl_with_a_velvet_francis_bacon_smile.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_girl_with_a_velvet_francis_bacon_smile",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_with_a_velvet_francis_bacon_smile.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl With A Velvet Francis Bacon Smile realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl with a velvet francis bacon smile-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl with a velvet francis bacon smile sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl with a velvet francis bacon smile ear cuff with thematic crystal",
+      "micro_details": "subtle girl with a velvet francis bacon smile marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "girl with a velvet francis bacon smile aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl with a velvet francis bacon smile spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl With A Velvet Francis Bacon Smile sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "cathedral_window_dreamer",
+  "name": "Cathedral Window Dreamer",
+  "category": "abyssal_depths",
+  "image": "../../media/cathedral_window_dreamer.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_cathedral_window_dreamer",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "cathedral_window_dreamer.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Cathedral Window Dreamer realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "cathedral window dreamer-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "cathedral window dreamer sigil hair ornament glowing at the temple",
+      "secondary": "engraved cathedral window dreamer ear cuff with thematic crystal",
+      "micro_details": "subtle cathedral window dreamer marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "cathedral window dreamer aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating cathedral window dreamer spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Cathedral Window Dreamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "softscale_cave_basilisk",
+  "name": "Softscale Cave Basilisk",
+  "category": "abyssal_depths",
+  "image": "../../media/softscale_cave_basilisk.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_softscale_cave_basilisk",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "softscale_cave_basilisk.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Softscale Cave Basilisk realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "softscale cave basilisk-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "softscale cave basilisk sigil hair ornament glowing at the temple",
+      "secondary": "engraved softscale cave basilisk ear cuff with thematic crystal",
+      "micro_details": "subtle softscale cave basilisk marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "softscale cave basilisk aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating softscale cave basilisk spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Softscale Cave Basilisk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

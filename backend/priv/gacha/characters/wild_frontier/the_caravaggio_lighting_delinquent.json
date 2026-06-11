@@ -1,0 +1,34 @@
+{
+  "id": "the_caravaggio_lighting_delinquent",
+  "name": "The Caravaggio Lighting Delinquent",
+  "category": "wild_frontier",
+  "image": "../../media/the_caravaggio_lighting_delinquent.png",
+  "collectionCategory": "wild_frontier",
+  "collectionRecipeId": "pfp_the_caravaggio_lighting_delinquent",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_caravaggio_lighting_delinquent.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Caravaggio Lighting Delinquent realm backdrop with cinematic wild frontier atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the caravaggio lighting delinquent-themed collar and shoulder armor with wild frontier motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the caravaggio lighting delinquent sigil hair ornament glowing at the temple",
+      "secondary": "engraved the caravaggio lighting delinquent ear cuff with thematic crystal",
+      "micro_details": "subtle the caravaggio lighting delinquent marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, wild frontier essence"
+    },
+    "vfx_sfx": {
+      "description": "the caravaggio lighting delinquent aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the caravaggio lighting delinquent spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Caravaggio Lighting Delinquent sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

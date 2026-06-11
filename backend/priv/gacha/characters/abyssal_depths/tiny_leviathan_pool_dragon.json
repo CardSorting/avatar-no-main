@@ -1,0 +1,34 @@
+{
+  "id": "tiny_leviathan_pool_dragon",
+  "name": "Tiny Leviathan Pool Dragon",
+  "category": "abyssal_depths",
+  "image": "../../media/tiny_leviathan_pool_dragon.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_tiny_leviathan_pool_dragon",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "tiny_leviathan_pool_dragon.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Tiny Leviathan Pool Dragon realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "tiny leviathan pool dragon-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "tiny leviathan pool dragon sigil hair ornament glowing at the temple",
+      "secondary": "engraved tiny leviathan pool dragon ear cuff with thematic crystal",
+      "micro_details": "subtle tiny leviathan pool dragon marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "tiny leviathan pool dragon aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating tiny leviathan pool dragon spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Tiny Leviathan Pool Dragon sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

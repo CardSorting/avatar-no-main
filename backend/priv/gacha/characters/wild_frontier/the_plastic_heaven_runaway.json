@@ -1,0 +1,34 @@
+{
+  "id": "the_plastic_heaven_runaway",
+  "name": "The Plastic Heaven Runaway",
+  "category": "wild_frontier",
+  "image": "../../media/the_plastic_heaven_runaway.png",
+  "collectionCategory": "wild_frontier",
+  "collectionRecipeId": "pfp_the_plastic_heaven_runaway",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_plastic_heaven_runaway.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Plastic Heaven Runaway realm backdrop with cinematic wild frontier atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the plastic heaven runaway-themed collar and shoulder armor with wild frontier motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the plastic heaven runaway sigil hair ornament glowing at the temple",
+      "secondary": "engraved the plastic heaven runaway ear cuff with thematic crystal",
+      "micro_details": "subtle the plastic heaven runaway marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, wild frontier essence"
+    },
+    "vfx_sfx": {
+      "description": "the plastic heaven runaway aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the plastic heaven runaway spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Plastic Heaven Runaway sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

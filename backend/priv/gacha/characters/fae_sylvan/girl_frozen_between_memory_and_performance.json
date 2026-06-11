@@ -1,0 +1,34 @@
+{
+  "id": "girl_frozen_between_memory_and_performance",
+  "name": "Girl Frozen Between Memory And Performance",
+  "category": "fae_sylvan",
+  "image": "../../media/girl_frozen_between_memory_and_performance.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_girl_frozen_between_memory_and_performance",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_frozen_between_memory_and_performance.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl Frozen Between Memory And Performance realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl frozen between memory and performance-themed collar and shoulder armor with fae sylvan motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl frozen between memory and performance sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl frozen between memory and performance ear cuff with thematic crystal",
+      "micro_details": "subtle girl frozen between memory and performance marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+    },
+    "vfx_sfx": {
+      "description": "girl frozen between memory and performance aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl frozen between memory and performance spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl Frozen Between Memory And Performance sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "the_marble_staircase_vampire",
+  "name": "The Marble Staircase Vampire",
+  "category": "mythic_beasts",
+  "image": "../../media/the_marble_staircase_vampire.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_the_marble_staircase_vampire",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_marble_staircase_vampire.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Marble Staircase Vampire realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the marble staircase vampire-themed collar and shoulder armor with mythic beasts motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the marble staircase vampire sigil hair ornament glowing at the temple",
+      "secondary": "engraved the marble staircase vampire ear cuff with thematic crystal",
+      "micro_details": "subtle the marble staircase vampire marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+    },
+    "vfx_sfx": {
+      "description": "the marble staircase vampire aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the marble staircase vampire spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Marble Staircase Vampire sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

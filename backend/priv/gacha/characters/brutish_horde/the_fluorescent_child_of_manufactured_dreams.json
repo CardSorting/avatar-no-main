@@ -1,0 +1,34 @@
+{
+  "id": "the_fluorescent_child_of_manufactured_dreams",
+  "name": "The Fluorescent Child Of Manufactured Dreams",
+  "category": "brutish_horde",
+  "image": "../../media/the_fluorescent_child_of_manufactured_dreams.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_the_fluorescent_child_of_manufactured_dreams",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_fluorescent_child_of_manufactured_dreams.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Fluorescent Child Of Manufactured Dreams realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the fluorescent child of manufactured dreams-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the fluorescent child of manufactured dreams sigil hair ornament glowing at the temple",
+      "secondary": "engraved the fluorescent child of manufactured dreams ear cuff with thematic crystal",
+      "micro_details": "subtle the fluorescent child of manufactured dreams marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "the fluorescent child of manufactured dreams aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the fluorescent child of manufactured dreams spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Fluorescent Child Of Manufactured Dreams sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

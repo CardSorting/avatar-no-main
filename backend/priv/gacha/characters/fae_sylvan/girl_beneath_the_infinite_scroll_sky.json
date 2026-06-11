@@ -1,0 +1,34 @@
+{
+  "id": "girl_beneath_the_infinite_scroll_sky",
+  "name": "Girl Beneath The Infinite Scroll Sky",
+  "category": "fae_sylvan",
+  "image": "../../media/girl_beneath_the_infinite_scroll_sky.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_girl_beneath_the_infinite_scroll_sky",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_beneath_the_infinite_scroll_sky.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl Beneath The Infinite Scroll Sky realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl beneath the infinite scroll sky-themed collar and shoulder armor with fae sylvan motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl beneath the infinite scroll sky sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl beneath the infinite scroll sky ear cuff with thematic crystal",
+      "micro_details": "subtle girl beneath the infinite scroll sky marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+    },
+    "vfx_sfx": {
+      "description": "girl beneath the infinite scroll sky aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl beneath the infinite scroll sky spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl Beneath The Infinite Scroll Sky sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

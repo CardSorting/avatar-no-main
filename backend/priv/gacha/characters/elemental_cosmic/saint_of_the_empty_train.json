@@ -1,0 +1,34 @@
+{
+  "id": "saint_of_the_empty_train",
+  "name": "Saint Of The Empty Train",
+  "category": "elemental_cosmic",
+  "image": "../../media/saint_of_the_empty_train.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_saint_of_the_empty_train",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "saint_of_the_empty_train.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Saint Of The Empty Train realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "saint of the empty train-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "saint of the empty train sigil hair ornament glowing at the temple",
+      "secondary": "engraved saint of the empty train ear cuff with thematic crystal",
+      "micro_details": "subtle saint of the empty train marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "saint of the empty train aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating saint of the empty train spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Saint Of The Empty Train sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

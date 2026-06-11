@@ -1,0 +1,34 @@
+{
+  "id": "portrait_of_the_last_oracle",
+  "name": "Portrait Of The Last Oracle",
+  "category": "brutish_horde",
+  "image": "../../media/portrait_of_the_last_oracle.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_portrait_of_the_last_oracle",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "portrait_of_the_last_oracle.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Portrait Of The Last Oracle realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "portrait of the last oracle-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "portrait of the last oracle sigil hair ornament glowing at the temple",
+      "secondary": "engraved portrait of the last oracle ear cuff with thematic crystal",
+      "micro_details": "subtle portrait of the last oracle marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "portrait of the last oracle aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating portrait of the last oracle spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Portrait Of The Last Oracle sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

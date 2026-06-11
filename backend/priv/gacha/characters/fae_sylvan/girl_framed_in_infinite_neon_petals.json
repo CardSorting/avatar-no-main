@@ -1,0 +1,34 @@
+{
+  "id": "girl_framed_in_infinite_neon_petals",
+  "name": "Girl Framed In Infinite Neon Petals",
+  "category": "fae_sylvan",
+  "image": "../../media/girl_framed_in_infinite_neon_petals.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_girl_framed_in_infinite_neon_petals",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_framed_in_infinite_neon_petals.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl Framed In Infinite Neon Petals realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl framed in infinite neon petals-themed collar and shoulder armor with fae sylvan motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl framed in infinite neon petals sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl framed in infinite neon petals ear cuff with thematic crystal",
+      "micro_details": "subtle girl framed in infinite neon petals marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+    },
+    "vfx_sfx": {
+      "description": "girl framed in infinite neon petals aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl framed in infinite neon petals spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl Framed In Infinite Neon Petals sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

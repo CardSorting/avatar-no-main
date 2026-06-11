@@ -1,0 +1,34 @@
+{
+  "id": "lantern_tail_kitsune_pup",
+  "name": "Lantern Tail Kitsune Pup",
+  "category": "eastern_spirits",
+  "image": "../../media/lantern_tail_kitsune_pup.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_lantern_tail_kitsune_pup",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "lantern_tail_kitsune_pup.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Lantern Tail Kitsune Pup realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "lantern tail kitsune pup-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "lantern tail kitsune pup sigil hair ornament glowing at the temple",
+      "secondary": "engraved lantern tail kitsune pup ear cuff with thematic crystal",
+      "micro_details": "subtle lantern tail kitsune pup marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "lantern tail kitsune pup aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating lantern tail kitsune pup spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Lantern Tail Kitsune Pup sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

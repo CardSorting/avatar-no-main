@@ -1,0 +1,34 @@
+{
+  "id": "girl_beneath_the_last_signal_tower",
+  "name": "Girl Beneath The Last Signal Tower",
+  "category": "fae_sylvan",
+  "image": "../../media/girl_beneath_the_last_signal_tower.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_girl_beneath_the_last_signal_tower",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_beneath_the_last_signal_tower.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl Beneath The Last Signal Tower realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl beneath the last signal tower-themed collar and shoulder armor with fae sylvan motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl beneath the last signal tower sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl beneath the last signal tower ear cuff with thematic crystal",
+      "micro_details": "subtle girl beneath the last signal tower marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+    },
+    "vfx_sfx": {
+      "description": "girl beneath the last signal tower aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl beneath the last signal tower spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl Beneath The Last Signal Tower sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

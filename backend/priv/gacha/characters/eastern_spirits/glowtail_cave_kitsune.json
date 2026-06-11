@@ -1,0 +1,34 @@
+{
+  "id": "glowtail_cave_kitsune",
+  "name": "Glowtail Cave Kitsune",
+  "category": "eastern_spirits",
+  "image": "../../media/glowtail_cave_kitsune.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_glowtail_cave_kitsune",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "glowtail_cave_kitsune.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Glowtail Cave Kitsune realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "glowtail cave kitsune-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "glowtail cave kitsune sigil hair ornament glowing at the temple",
+      "secondary": "engraved glowtail cave kitsune ear cuff with thematic crystal",
+      "micro_details": "subtle glowtail cave kitsune marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "glowtail cave kitsune aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating glowtail cave kitsune spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Glowtail Cave Kitsune sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

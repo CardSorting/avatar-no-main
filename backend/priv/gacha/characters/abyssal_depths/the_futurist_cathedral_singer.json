@@ -1,0 +1,34 @@
+{
+  "id": "the_futurist_cathedral_singer",
+  "name": "The Futurist Cathedral Singer",
+  "category": "abyssal_depths",
+  "image": "../../media/the_futurist_cathedral_singer.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_the_futurist_cathedral_singer",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_futurist_cathedral_singer.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Futurist Cathedral Singer realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the futurist cathedral singer-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the futurist cathedral singer sigil hair ornament glowing at the temple",
+      "secondary": "engraved the futurist cathedral singer ear cuff with thematic crystal",
+      "micro_details": "subtle the futurist cathedral singer marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "the futurist cathedral singer aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the futurist cathedral singer spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Futurist Cathedral Singer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

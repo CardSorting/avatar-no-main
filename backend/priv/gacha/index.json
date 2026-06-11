@@ -216,5 +216,7 @@
         }
       }
     }
-  ]
+  ],
+  "collectionBlueprint": "collection-standard",
+  "expectedVariationsPerCharacter": 154
 }

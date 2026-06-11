@@ -1,0 +1,34 @@
+{
+  "id": "velvetscale_pocket_dragon",
+  "name": "Velvetscale Pocket Dragon",
+  "category": "mythic_beasts",
+  "image": "../../media/velvetscale_pocket_dragon.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_velvetscale_pocket_dragon",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "velvetscale_pocket_dragon.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Velvetscale Pocket Dragon realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "velvetscale pocket dragon-themed collar and shoulder armor with mythic beasts motifs along neckline"
+    },
+    "accessories": {
+      "primary": "velvetscale pocket dragon sigil hair ornament glowing at the temple",
+      "secondary": "engraved velvetscale pocket dragon ear cuff with thematic crystal",
+      "micro_details": "subtle velvetscale pocket dragon marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+    },
+    "vfx_sfx": {
+      "description": "velvetscale pocket dragon aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating velvetscale pocket dragon spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Velvetscale Pocket Dragon sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

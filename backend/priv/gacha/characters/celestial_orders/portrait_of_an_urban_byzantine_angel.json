@@ -1,0 +1,34 @@
+{
+  "id": "portrait_of_an_urban_byzantine_angel",
+  "name": "Portrait Of An Urban Byzantine Angel",
+  "category": "celestial_orders",
+  "image": "../../media/portrait_of_an_urban_byzantine_angel.png",
+  "collectionCategory": "celestial_orders",
+  "collectionRecipeId": "pfp_portrait_of_an_urban_byzantine_angel",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "portrait_of_an_urban_byzantine_angel.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Portrait Of An Urban Byzantine Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "portrait of an urban byzantine angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+    },
+    "accessories": {
+      "primary": "portrait of an urban byzantine angel sigil hair ornament glowing at the temple",
+      "secondary": "engraved portrait of an urban byzantine angel ear cuff with thematic crystal",
+      "micro_details": "subtle portrait of an urban byzantine angel marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, celestial orders essence"
+    },
+    "vfx_sfx": {
+      "description": "portrait of an urban byzantine angel aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating portrait of an urban byzantine angel spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Portrait Of An Urban Byzantine Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

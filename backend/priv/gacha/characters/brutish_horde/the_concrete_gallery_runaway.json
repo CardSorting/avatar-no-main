@@ -1,0 +1,34 @@
+{
+  "id": "the_concrete_gallery_runaway",
+  "name": "The Concrete Gallery Runaway",
+  "category": "brutish_horde",
+  "image": "../../media/the_concrete_gallery_runaway.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_the_concrete_gallery_runaway",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_concrete_gallery_runaway.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Concrete Gallery Runaway realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the concrete gallery runaway-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the concrete gallery runaway sigil hair ornament glowing at the temple",
+      "secondary": "engraved the concrete gallery runaway ear cuff with thematic crystal",
+      "micro_details": "subtle the concrete gallery runaway marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "the concrete gallery runaway aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the concrete gallery runaway spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Concrete Gallery Runaway sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

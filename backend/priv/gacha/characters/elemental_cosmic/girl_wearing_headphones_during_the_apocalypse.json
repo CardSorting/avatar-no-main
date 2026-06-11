@@ -1,0 +1,34 @@
+{
+  "id": "girl_wearing_headphones_during_the_apocalypse",
+  "name": "Girl Wearing Headphones During The Apocalypse",
+  "category": "elemental_cosmic",
+  "image": "../../media/girl_wearing_headphones_during_the_apocalypse.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_girl_wearing_headphones_during_the_apocalypse",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_wearing_headphones_during_the_apocalypse.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl Wearing Headphones During The Apocalypse realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl wearing headphones during the apocalypse-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl wearing headphones during the apocalypse sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl wearing headphones during the apocalypse ear cuff with thematic crystal",
+      "micro_details": "subtle girl wearing headphones during the apocalypse marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "girl wearing headphones during the apocalypse aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl wearing headphones during the apocalypse spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl Wearing Headphones During The Apocalypse sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,1092 @@
+{
+  "id": "collection-standard",
+  "version": 1,
+  "caseTotal": 2160,
+  "expectedVariationsPerCharacter": 154,
+  "tierCounts": {
+    "ur": 2,
+    "ssr": 2,
+    "sr": 34,
+    "r": 116
+  },
+  "slots": [
+    {
+      "id": "archetype",
+      "gachaTier": "ssr",
+      "variantKind": "signature",
+      "collectionTier": 1,
+      "copiesPerCase": 43
+    },
+    {
+      "id": "banner_sovereign",
+      "gachaTier": "ssr",
+      "variantKind": "spotlight",
+      "collectionTier": 1,
+      "copiesPerCase": 43
+    },
+    {
+      "id": "ascended",
+      "gachaTier": "ur",
+      "variantKind": "signature",
+      "collectionTier": 2,
+      "copiesPerCase": 22
+    },
+    {
+      "id": "mythic",
+      "gachaTier": "ur",
+      "variantKind": "masterwork",
+      "collectionTier": 3,
+      "copiesPerCase": 22
+    },
+    {
+      "id": "scale_sovereign",
+      "gachaTier": "sr",
+      "variantKind": "category_accent",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "skyfire_plume",
+      "gachaTier": "sr",
+      "variantKind": "category_accent",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "primordial_crown",
+      "gachaTier": "sr",
+      "variantKind": "category_accent",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "beastheart_flare",
+      "gachaTier": "sr",
+      "variantKind": "category_accent",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "wyrm_echo",
+      "gachaTier": "sr",
+      "variantKind": "category_accent",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "dynasty_scale",
+      "gachaTier": "sr",
+      "variantKind": "category_accent",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "radiant_finish",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "nocturne_veil",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "prismatic_halo",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "ember_crown",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "aurora_ribbon",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "stained_glass",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "molten_foil",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "eclipse_frame",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "hologram_sheen",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "sakura_petal",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "thunderframe",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "void_lattice",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "gilded_script",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "chronos_patina",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "crown_jewel",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "frostfire_veil",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "phantom_glow",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "sunspire_aura",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "lunar_foil",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "verdant_crest",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "storm_crown",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "oracle_gleam",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "void_petal",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "aether_weave",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "royal_enamel",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "starlit_veil",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "celestial_shard",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "inferno_lattice",
+      "gachaTier": "sr",
+      "variantKind": "sr_print",
+      "collectionTier": 1,
+      "copiesPerCase": 19
+    },
+    {
+      "id": "scale_dust",
+      "gachaTier": "r",
+      "variantKind": "category_r_accent",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "claw_mark",
+      "gachaTier": "r",
+      "variantKind": "category_r_accent",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "ember_pelt",
+      "gachaTier": "r",
+      "variantKind": "category_r_accent",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "arcane_sigil",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "battle_worn",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "jeweled_regalia",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "mythic_gaze",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "shadow_fracture",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "glacial_bloom",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "storm_mark",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "blood_moon",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "crystal_shard",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "void_whisper",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "dawn_chorus",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "dusk_ember",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "fey_trail",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "ruin_patina",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "starfall_dust",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "thunder_scar",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "velvet_night",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "wisp_lantern",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "ash_veil",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "copper_patina",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "frost_ribbon",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "honey_glow",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "moss_crown",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "sandstorm_trace",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "ember_ash",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "lunar_echo",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "pine_resin",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "silver_mist",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "mirage_haze",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "obsidian_dust",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "petal_fall",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "quartz_gleam",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "rust_tide",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "vapor_crown",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "cinder_trace",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "tide_pearl",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "gloom_wisp",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "iron_filings",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "prism_dust",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "sable_trim",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "crimson_wash",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "azure_wash",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "jade_wash",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "amethyst_wash",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "bronze_glint",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "coral_mist",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "graphite_smoke",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "lotus_dew",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "onyx_gleam",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "topaz_spark",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "pearl_haze",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "scarlet_thread",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "umbral_weft",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "zephyr_trace",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "amber_drizzle",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "basalt_grain",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "citrine_glow",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "dewfall_mist",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "ember_fleck",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "frost_lace",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "gilded_mist",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "hex_dust",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "ivory_bloom",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "neon_static",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "cathedral_glass",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "moonlit_patina",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "signal_bloom",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "velvet_smoke",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "chrome_tear",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "halo_dust",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "ink_fracture",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "rose_quartz",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "storm_veil",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "ember_lattice",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "silk_thread",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "ghost_gleam",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "prism_fog",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "bone_lantern",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "copper_bloom",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "frost_sigil",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "sunset_ash",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "jade_filament",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "void_petal_r",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "iron_weft",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "dawn_chime",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "sable_mist",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "aurora_dust",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "pearl_thread",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "oracle_mist",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "cinder_bloom",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "marble_haze",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "spirit_ribbon",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "obsidian_gleam",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "thunder_mist",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "lotus_ash",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "gilded_smoke",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "hex_bloom_r",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "tide_mist",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "bronze_weave",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "starlit_dew",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "ember_veil",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "crystal_wisp",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "moon_ribbon",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "vine_crown",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "sand_gleam",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "rune_mist",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "crimson_lace",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "azure_gleam",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "frost_halo",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "amber_veil",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "spirit_dust",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "iron_bloom",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    },
+    {
+      "id": "dusk_chime",
+      "gachaTier": "r",
+      "variantKind": "r_print",
+      "collectionTier": 1,
+      "copiesPerCase": 12
+    }
+  ]
+}

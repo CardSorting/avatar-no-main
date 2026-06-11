@@ -1,0 +1,34 @@
+{
+  "id": "boy_sitting_alone_beneath_infinite_neon_heaven",
+  "name": "Boy Sitting Alone Beneath Infinite Neon Heaven",
+  "category": "abyssal_depths",
+  "image": "../../media/boy_sitting_alone_beneath_infinite_neon_heaven.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_boy_sitting_alone_beneath_infinite_neon_heaven",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "boy_sitting_alone_beneath_infinite_neon_heaven.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Boy Sitting Alone Beneath Infinite Neon Heaven realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "boy sitting alone beneath infinite neon heaven-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "boy sitting alone beneath infinite neon heaven sigil hair ornament glowing at the temple",
+      "secondary": "engraved boy sitting alone beneath infinite neon heaven ear cuff with thematic crystal",
+      "micro_details": "subtle boy sitting alone beneath infinite neon heaven marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "boy sitting alone beneath infinite neon heaven aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating boy sitting alone beneath infinite neon heaven spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Boy Sitting Alone Beneath Infinite Neon Heaven sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

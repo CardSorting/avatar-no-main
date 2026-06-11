@@ -1,0 +1,34 @@
+{
+  "id": "the_artificial_angel_of_emotional_overstimulation",
+  "name": "The Artificial Angel Of Emotional Overstimulation",
+  "category": "elemental_cosmic",
+  "image": "../../media/the_artificial_angel_of_emotional_overstimulation.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_the_artificial_angel_of_emotional_overstimulation",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_artificial_angel_of_emotional_overstimulation.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Artificial Angel Of Emotional Overstimulation realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the artificial angel of emotional overstimulation-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the artificial angel of emotional overstimulation sigil hair ornament glowing at the temple",
+      "secondary": "engraved the artificial angel of emotional overstimulation ear cuff with thematic crystal",
+      "micro_details": "subtle the artificial angel of emotional overstimulation marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "the artificial angel of emotional overstimulation aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the artificial angel of emotional overstimulation spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Artificial Angel Of Emotional Overstimulation sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

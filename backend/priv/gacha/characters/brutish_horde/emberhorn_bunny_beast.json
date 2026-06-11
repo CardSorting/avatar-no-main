@@ -1,0 +1,34 @@
+{
+  "id": "emberhorn_bunny_beast",
+  "name": "Emberhorn Bunny Beast",
+  "category": "brutish_horde",
+  "image": "../../media/emberhorn_bunny_beast.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_emberhorn_bunny_beast",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "emberhorn_bunny_beast.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Emberhorn Bunny Beast realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "emberhorn bunny beast-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "emberhorn bunny beast sigil hair ornament glowing at the temple",
+      "secondary": "engraved emberhorn bunny beast ear cuff with thematic crystal",
+      "micro_details": "subtle emberhorn bunny beast marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "emberhorn bunny beast aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating emberhorn bunny beast spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Emberhorn Bunny Beast sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

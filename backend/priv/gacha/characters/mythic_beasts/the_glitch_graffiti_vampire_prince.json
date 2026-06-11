@@ -1,0 +1,34 @@
+{
+  "id": "the_glitch_graffiti_vampire_prince",
+  "name": "The Glitch Graffiti Vampire Prince",
+  "category": "mythic_beasts",
+  "image": "../../media/the_glitch_graffiti_vampire_prince.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_the_glitch_graffiti_vampire_prince",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_glitch_graffiti_vampire_prince.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Glitch Graffiti Vampire Prince realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the glitch graffiti vampire prince-themed collar and shoulder armor with mythic beasts motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the glitch graffiti vampire prince sigil hair ornament glowing at the temple",
+      "secondary": "engraved the glitch graffiti vampire prince ear cuff with thematic crystal",
+      "micro_details": "subtle the glitch graffiti vampire prince marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+    },
+    "vfx_sfx": {
+      "description": "the glitch graffiti vampire prince aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the glitch graffiti vampire prince spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Glitch Graffiti Vampire Prince sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "the_last_cathedral_singer_of_the_internet_age",
+  "name": "The Last Cathedral Singer Of The Internet Age",
+  "category": "abyssal_depths",
+  "image": "../../media/the_last_cathedral_singer_of_the_internet_age.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_the_last_cathedral_singer_of_the_internet_age",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_last_cathedral_singer_of_the_internet_age.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Last Cathedral Singer Of The Internet Age realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the last cathedral singer of the internet age-themed collar and shoulder armor with abyssal depths motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the last cathedral singer of the internet age sigil hair ornament glowing at the temple",
+      "secondary": "engraved the last cathedral singer of the internet age ear cuff with thematic crystal",
+      "micro_details": "subtle the last cathedral singer of the internet age marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+    },
+    "vfx_sfx": {
+      "description": "the last cathedral singer of the internet age aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the last cathedral singer of the internet age spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Last Cathedral Singer Of The Internet Age sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

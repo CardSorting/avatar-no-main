@@ -1,0 +1,34 @@
+{
+  "id": "cherry_blossom_otter_witch",
+  "name": "Cherry Blossom Otter Witch",
+  "category": "fae_sylvan",
+  "image": "../../media/cherry_blossom_otter_witch.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_cherry_blossom_otter_witch",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "cherry_blossom_otter_witch.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Cherry Blossom Otter Witch realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "cherry blossom otter witch-themed collar and shoulder armor with fae sylvan motifs along neckline"
+    },
+    "accessories": {
+      "primary": "cherry blossom otter witch sigil hair ornament glowing at the temple",
+      "secondary": "engraved cherry blossom otter witch ear cuff with thematic crystal",
+      "micro_details": "subtle cherry blossom otter witch marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+    },
+    "vfx_sfx": {
+      "description": "cherry blossom otter witch aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating cherry blossom otter witch spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Cherry Blossom Otter Witch sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

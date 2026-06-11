@@ -1,0 +1,34 @@
+{
+  "id": "the_dali_sleepwalker_in_silk",
+  "name": "The Dali Sleepwalker In Silk",
+  "category": "eastern_spirits",
+  "image": "../../media/the_dali_sleepwalker_in_silk.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_the_dali_sleepwalker_in_silk",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_dali_sleepwalker_in_silk.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Dali Sleepwalker In Silk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the dali sleepwalker in silk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the dali sleepwalker in silk sigil hair ornament glowing at the temple",
+      "secondary": "engraved the dali sleepwalker in silk ear cuff with thematic crystal",
+      "micro_details": "subtle the dali sleepwalker in silk marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "the dali sleepwalker in silk aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the dali sleepwalker in silk spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Dali Sleepwalker In Silk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

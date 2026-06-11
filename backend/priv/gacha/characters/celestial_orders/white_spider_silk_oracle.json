@@ -1,0 +1,34 @@
+{
+  "id": "white_spider_silk_oracle",
+  "name": "White Spider Silk Oracle",
+  "category": "celestial_orders",
+  "image": "../../media/white_spider_silk_oracle.png",
+  "collectionCategory": "celestial_orders",
+  "collectionRecipeId": "pfp_white_spider_silk_oracle",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "white_spider_silk_oracle.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "White Spider Silk Oracle realm backdrop with cinematic celestial orders atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "white spider silk oracle-themed collar and shoulder armor with celestial orders motifs along neckline"
+    },
+    "accessories": {
+      "primary": "white spider silk oracle sigil hair ornament glowing at the temple",
+      "secondary": "engraved white spider silk oracle ear cuff with thematic crystal",
+      "micro_details": "subtle white spider silk oracle marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, celestial orders essence"
+    },
+    "vfx_sfx": {
+      "description": "white spider silk oracle aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating white spider silk oracle spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "White Spider Silk Oracle sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

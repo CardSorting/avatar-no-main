@@ -1,0 +1,34 @@
+{
+  "id": "girl_with_a_kandinsky_mindstorm",
+  "name": "Girl With A Kandinsky Mindstorm",
+  "category": "elemental_cosmic",
+  "image": "../../media/girl_with_a_kandinsky_mindstorm.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_girl_with_a_kandinsky_mindstorm",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_with_a_kandinsky_mindstorm.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl With A Kandinsky Mindstorm realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl with a kandinsky mindstorm-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl with a kandinsky mindstorm sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl with a kandinsky mindstorm ear cuff with thematic crystal",
+      "micro_details": "subtle girl with a kandinsky mindstorm marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "girl with a kandinsky mindstorm aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl with a kandinsky mindstorm spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl With A Kandinsky Mindstorm sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

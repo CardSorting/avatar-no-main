@@ -1,0 +1,34 @@
+{
+  "id": "lanternfang_kobold_pup",
+  "name": "Lanternfang Kobold Pup",
+  "category": "brutish_horde",
+  "image": "../../media/lanternfang_kobold_pup.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_lanternfang_kobold_pup",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "lanternfang_kobold_pup.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Lanternfang Kobold Pup realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "lanternfang kobold pup-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "lanternfang kobold pup sigil hair ornament glowing at the temple",
+      "secondary": "engraved lanternfang kobold pup ear cuff with thematic crystal",
+      "micro_details": "subtle lanternfang kobold pup marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "lanternfang kobold pup aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating lanternfang kobold pup spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Lanternfang Kobold Pup sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

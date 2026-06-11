@@ -1,0 +1,34 @@
+{
+  "id": "portrait_of_a_holographic_dream_idol",
+  "name": "Portrait Of A Holographic Dream Idol",
+  "category": "brutish_horde",
+  "image": "../../media/portrait_of_a_holographic_dream_idol.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_portrait_of_a_holographic_dream_idol",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "portrait_of_a_holographic_dream_idol.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Portrait Of A Holographic Dream Idol realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "portrait of a holographic dream idol-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "portrait of a holographic dream idol sigil hair ornament glowing at the temple",
+      "secondary": "engraved portrait of a holographic dream idol ear cuff with thematic crystal",
+      "micro_details": "subtle portrait of a holographic dream idol marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "portrait of a holographic dream idol aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating portrait of a holographic dream idol spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Portrait Of A Holographic Dream Idol sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

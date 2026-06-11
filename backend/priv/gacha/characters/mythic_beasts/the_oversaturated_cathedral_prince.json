@@ -1,0 +1,34 @@
+{
+  "id": "the_oversaturated_cathedral_prince",
+  "name": "The Oversaturated Cathedral Prince",
+  "category": "mythic_beasts",
+  "image": "../../media/the_oversaturated_cathedral_prince.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_the_oversaturated_cathedral_prince",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "the_oversaturated_cathedral_prince.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "The Oversaturated Cathedral Prince realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "the oversaturated cathedral prince-themed collar and shoulder armor with mythic beasts motifs along neckline"
+    },
+    "accessories": {
+      "primary": "the oversaturated cathedral prince sigil hair ornament glowing at the temple",
+      "secondary": "engraved the oversaturated cathedral prince ear cuff with thematic crystal",
+      "micro_details": "subtle the oversaturated cathedral prince marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+    },
+    "vfx_sfx": {
+      "description": "the oversaturated cathedral prince aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating the oversaturated cathedral prince spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "The Oversaturated Cathedral Prince sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

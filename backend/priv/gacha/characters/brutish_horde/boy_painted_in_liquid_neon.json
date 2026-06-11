@@ -1,0 +1,34 @@
+{
+  "id": "boy_painted_in_liquid_neon",
+  "name": "Boy Painted In Liquid Neon",
+  "category": "brutish_horde",
+  "image": "../../media/boy_painted_in_liquid_neon.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_boy_painted_in_liquid_neon",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "boy_painted_in_liquid_neon.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Boy Painted In Liquid Neon realm backdrop with cinematic brutish horde atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "boy painted in liquid neon-themed collar and shoulder armor with brutish horde motifs along neckline"
+    },
+    "accessories": {
+      "primary": "boy painted in liquid neon sigil hair ornament glowing at the temple",
+      "secondary": "engraved boy painted in liquid neon ear cuff with thematic crystal",
+      "micro_details": "subtle boy painted in liquid neon marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, brutish horde essence"
+    },
+    "vfx_sfx": {
+      "description": "boy painted in liquid neon aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating boy painted in liquid neon spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Boy Painted In Liquid Neon sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

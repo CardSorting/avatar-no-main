@@ -1,0 +1,34 @@
+{
+  "id": "girl_with_a_digital_prism_heart",
+  "name": "Girl With A Digital Prism Heart",
+  "category": "eastern_spirits",
+  "image": "../../media/girl_with_a_digital_prism_heart.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_girl_with_a_digital_prism_heart",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "girl_with_a_digital_prism_heart.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Girl With A Digital Prism Heart realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "girl with a digital prism heart-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "girl with a digital prism heart sigil hair ornament glowing at the temple",
+      "secondary": "engraved girl with a digital prism heart ear cuff with thematic crystal",
+      "micro_details": "subtle girl with a digital prism heart marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "girl with a digital prism heart aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating girl with a digital prism heart spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Girl With A Digital Prism Heart sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "candletail_shrine_dragon",
+  "name": "Candletail Shrine Dragon",
+  "category": "eastern_spirits",
+  "image": "../../media/candletail_shrine_dragon.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_candletail_shrine_dragon",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "candletail_shrine_dragon.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Candletail Shrine Dragon realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "candletail shrine dragon-themed collar and shoulder armor with eastern spirits motifs along neckline"
+    },
+    "accessories": {
+      "primary": "candletail shrine dragon sigil hair ornament glowing at the temple",
+      "secondary": "engraved candletail shrine dragon ear cuff with thematic crystal",
+      "micro_details": "subtle candletail shrine dragon marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+    },
+    "vfx_sfx": {
+      "description": "candletail shrine dragon aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating candletail shrine dragon spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Candletail Shrine Dragon sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

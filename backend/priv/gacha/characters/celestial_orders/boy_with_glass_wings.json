@@ -1,0 +1,34 @@
+{
+  "id": "boy_with_glass_wings",
+  "name": "Boy With Glass Wings",
+  "category": "celestial_orders",
+  "image": "../../media/boy_with_glass_wings.png",
+  "collectionCategory": "celestial_orders",
+  "collectionRecipeId": "pfp_boy_with_glass_wings",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "boy_with_glass_wings.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Boy With Glass Wings realm backdrop with cinematic celestial orders atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "boy with glass wings-themed collar and shoulder armor with celestial orders motifs along neckline"
+    },
+    "accessories": {
+      "primary": "boy with glass wings sigil hair ornament glowing at the temple",
+      "secondary": "engraved boy with glass wings ear cuff with thematic crystal",
+      "micro_details": "subtle boy with glass wings marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, celestial orders essence"
+    },
+    "vfx_sfx": {
+      "description": "boy with glass wings aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating boy with glass wings spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Boy With Glass Wings sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

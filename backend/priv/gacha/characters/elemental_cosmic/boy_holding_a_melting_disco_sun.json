@@ -1,0 +1,34 @@
+{
+  "id": "boy_holding_a_melting_disco_sun",
+  "name": "Boy Holding A Melting Disco Sun",
+  "category": "elemental_cosmic",
+  "image": "../../media/boy_holding_a_melting_disco_sun.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_boy_holding_a_melting_disco_sun",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "boy_holding_a_melting_disco_sun.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Boy Holding A Melting Disco Sun realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "boy holding a melting disco sun-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+    },
+    "accessories": {
+      "primary": "boy holding a melting disco sun sigil hair ornament glowing at the temple",
+      "secondary": "engraved boy holding a melting disco sun ear cuff with thematic crystal",
+      "micro_details": "subtle boy holding a melting disco sun marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+    },
+    "vfx_sfx": {
+      "description": "boy holding a melting disco sun aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating boy holding a melting disco sun spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Boy Holding A Melting Disco Sun sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

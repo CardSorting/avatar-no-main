@@ -1,0 +1,34 @@
+{
+  "id": "crimson_moth_curse_witch",
+  "name": "Crimson Moth Curse Witch",
+  "category": "fae_sylvan",
+  "image": "../../media/crimson_moth_curse_witch.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_crimson_moth_curse_witch",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "crimson_moth_curse_witch.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Crimson Moth Curse Witch realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "crimson moth curse witch-themed collar and shoulder armor with fae sylvan motifs along neckline"
+    },
+    "accessories": {
+      "primary": "crimson moth curse witch sigil hair ornament glowing at the temple",
+      "secondary": "engraved crimson moth curse witch ear cuff with thematic crystal",
+      "micro_details": "subtle crimson moth curse witch marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+    },
+    "vfx_sfx": {
+      "description": "crimson moth curse witch aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating crimson moth curse witch spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Crimson Moth Curse Witch sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

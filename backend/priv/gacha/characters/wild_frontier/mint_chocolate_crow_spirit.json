@@ -1,0 +1,34 @@
+{
+  "id": "mint_chocolate_crow_spirit",
+  "name": "Mint Chocolate Crow Spirit",
+  "category": "wild_frontier",
+  "image": "../../media/mint_chocolate_crow_spirit.png",
+  "collectionCategory": "wild_frontier",
+  "collectionRecipeId": "pfp_mint_chocolate_crow_spirit",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "mint_chocolate_crow_spirit.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Mint Chocolate Crow Spirit realm backdrop with cinematic wild frontier atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "mint chocolate crow spirit-themed collar and shoulder armor with wild frontier motifs along neckline"
+    },
+    "accessories": {
+      "primary": "mint chocolate crow spirit sigil hair ornament glowing at the temple",
+      "secondary": "engraved mint chocolate crow spirit ear cuff with thematic crystal",
+      "micro_details": "subtle mint chocolate crow spirit marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, wild frontier essence"
+    },
+    "vfx_sfx": {
+      "description": "mint chocolate crow spirit aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating mint chocolate crow spirit spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Mint Chocolate Crow Spirit sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

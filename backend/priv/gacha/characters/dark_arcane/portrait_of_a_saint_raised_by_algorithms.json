@@ -1,0 +1,34 @@
+{
+  "id": "portrait_of_a_saint_raised_by_algorithms",
+  "name": "Portrait Of A Saint Raised By Algorithms",
+  "category": "dark_arcane",
+  "image": "../../media/portrait_of_a_saint_raised_by_algorithms.png",
+  "collectionCategory": "dark_arcane",
+  "collectionRecipeId": "pfp_portrait_of_a_saint_raised_by_algorithms",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "portrait_of_a_saint_raised_by_algorithms.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Portrait Of A Saint Raised By Algorithms realm backdrop with cinematic dark arcane atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "portrait of a saint raised by algorithms-themed collar and shoulder armor with dark arcane motifs along neckline"
+    },
+    "accessories": {
+      "primary": "portrait of a saint raised by algorithms sigil hair ornament glowing at the temple",
+      "secondary": "engraved portrait of a saint raised by algorithms ear cuff with thematic crystal",
+      "micro_details": "subtle portrait of a saint raised by algorithms marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, dark arcane essence"
+    },
+    "vfx_sfx": {
+      "description": "portrait of a saint raised by algorithms aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating portrait of a saint raised by algorithms spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Portrait Of A Saint Raised By Algorithms sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}

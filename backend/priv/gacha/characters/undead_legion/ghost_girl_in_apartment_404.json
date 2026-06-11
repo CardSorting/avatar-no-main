@@ -1,0 +1,34 @@
+{
+  "id": "ghost_girl_in_apartment_404",
+  "name": "Ghost Girl In Apartment 404",
+  "category": "undead_legion",
+  "image": "../../media/ghost_girl_in_apartment_404.png",
+  "collectionCategory": "undead_legion",
+  "collectionRecipeId": "pfp_ghost_girl_in_apartment_404",
+  "variationBlueprint": "collection-standard",
+  "variationsFile": "ghost_girl_in_apartment_404.variations.json",
+  "variationCount": 154,
+  "baseRecipe": {
+    "background": {
+      "description": "Ghost Girl In Apartment 404 realm backdrop with cinematic undead legion atmosphere and depth haze"
+    },
+    "costume_visible_region_only": {
+      "description": "ghost girl in apartment 404-themed collar and shoulder armor with undead legion motifs along neckline"
+    },
+    "accessories": {
+      "primary": "ghost girl in apartment 404 sigil hair ornament glowing at the temple",
+      "secondary": "engraved ghost girl in apartment 404 ear cuff with thematic crystal",
+      "micro_details": "subtle ghost girl in apartment 404 marking freckles along the cheekbones",
+      "material_notes": "forged metal, arcane crystal, undead legion essence"
+    },
+    "vfx_sfx": {
+      "description": "ghost girl in apartment 404 aura particles and prestige energy trails across the cheeks"
+    },
+    "additional_elements": {
+      "description": "floating ghost girl in apartment 404 spirit-glyphs and motif echoes framing the portrait"
+    },
+    "facial_expression": {
+      "description": "Ghost Girl In Apartment 404 sovereign presence, luminous thematic eyes, commanding fantasy calm"
+    }
+  }
+}
