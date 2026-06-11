@@ -4,7 +4,7 @@ The gacha is a sealed-case collector integrated into the Phoenix LiveView UI. Us
 
 Featured banner pulls use **weighted rarity rates**, **soft/hard pity**, **spark welfare**, **category + spotlight rate-up**, and **scarcity print runs** (industry-style sealed inventory).
 
-Collection characters ship **154 print variants** each (169,400 variants across 1,100 fantasy characters): signature SSR/UR tiers, category spotlight SSR, themed SR/R accents, universal SR finishes, and deep R alt-art abundance.
+Collection characters ship **254 print variants** each (279,400 variants across 1,100 fantasy characters): signature SSR/UR tiers, category spotlight SSR, themed SR/R accents, universal SR finishes, and deep R alt-art abundance.
 
 ## Core concepts
 
@@ -333,7 +333,7 @@ Watchlist response shape:
 | `gacha_signature_chase_boost` | `1.4` | Spotlight character signature chase rate-up |
 | `gacha_ascension_chase_boost` | `1.25` | Ascended/mythic chase when archetype owned |
 | `gacha_pity` | SSR 90 / UR 200 | Hard pity thresholds (soft starts at 75 / 180) |
-| `gacha_booster_case` | 6×36×10 | Test override: 1×1×154 in `config/test.exs` |
+| `gacha_booster_case` | 6×36×10 | Test override: 1×1×254 in `config/test.exs` |
 | `index.json` → `model` | `google/gemini-2.5-flash-image` | OpenRouter model |
 | `OPENROUTER_API_KEY` | — | Required for generation |
 
@@ -361,9 +361,9 @@ Synced from `scripts/variant-pools/` via `npm run sync:gacha`:
 | Category SR accents | 6 | SR | `scale_sovereign`, `dynasty_scale`, … |
 | Universal SR finishes | 28 | SR | `radiant_finish`, `inferno_lattice`, … |
 | Category R accents | 3 | R | `scale_dust`, `ember_pelt`, … |
-| Universal R alt-arts | 113 | R | `arcane_sigil`, `dusk_chime`, … |
+| Universal R alt-arts | 213 | R | `arcane_sigil`, `starlit_gleam`, … |
 
-**Total: 154 variations × 1,100 collection characters = 169,400 print variants** (+ legacy cyberpunk characters).
+**Total: 254 variations × 1,100 collection characters = 279,400 print variants** (+ legacy cyberpunk characters).
 
 ### Catalog layout
 
@@ -371,13 +371,14 @@ Generated manifests are split for easier management at scale:
 
 | Path | Purpose |
 |------|---------|
-| `backend/priv/gacha/characters/{category}/{id}.json` | Slim character manifest (`baseRecipe`, blueprint ref) |
-| `backend/priv/gacha/characters/{category}/{id}.variations.json` | Full 154-print sidecar per character |
+| `backend/priv/gacha/characters/{category}/{id}.json` | Slim manifest (`baseRecipe` + blueprint ref only) |
 | `backend/priv/gacha/categories/{category}.json` | Category roster (`characterIds`, counts) |
-| `backend/priv/gacha/blueprints/collection-standard.json` | Shared slot metadata + print-run copies |
+| `backend/priv/gacha/blueprints/collection-standard.json` | Shared accent catalog + layered slot templates per category |
 | `scripts/variant-pools/` | Modular SR/R/category variant pool definitions |
 
-`Catalog.load_index/0` stubs collection variations from the blueprint (fast). `Catalog.load_character/1` loads the sidecar when full recipes are needed. `Stock` seeds collection inventory from category indexes + blueprint without parsing every sidecar.
+SR/R prints now **mix 2+ accent layers** per slot (e.g. universal SR finish + category SR accent). Full recipes are expanded at runtime — no per-character variation sidecars.
+
+`Catalog.load_index/0` stubs slots from the category blueprint (fast). `Catalog.load_character/1` layers accents onto `baseRecipe` on demand. `Stock` seeds inventory from category indexes + blueprint without reading 1,100 sidecar files.
 
 Rate-up tiers on the active category banner:
 

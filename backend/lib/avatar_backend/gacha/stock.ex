@@ -5,8 +5,9 @@ defmodule AvatarBackend.Gacha.Stock do
   Characters remain pullable while any variation in their sealed case still has
   copies left — they do not vanish after a single opening.
 
-  Collection characters seed from a shared variation blueprint plus category
-  indexes so resets stay fast at large catalog sizes.
+  Collection characters seed from category aggregates plus blueprint templates.
+  Individual variation slots materialize on first access so large catalogs stay
+  fast to reset.
   """
   use GenServer
 
@@ -61,19 +62,13 @@ defmodule AvatarBackend.Gacha.Stock do
 
   @impl true
   def handle_call({:remaining, key}, _from, state) do
-    %{slots: slots} = state = ensure_ready(state)
-    {:reply, Map.get(slots, key, 0), state}
+    state = ensure_ready(state)
+    {:reply, slot_remaining(state, key), state}
   end
 
   def handle_call(:available_slots, _from, state) do
-    %{slots: slots} = state = ensure_ready(state)
-
-    available =
-      slots
-      |> Enum.filter(fn {_key, count} -> count > 0 end)
-      |> Enum.map(fn {key, _count} -> parse_slot_key(key) end)
-
-    {:reply, available, state}
+    state = ensure_ready(state)
+    {:reply, list_available_slots(state), state}
   end
 
   def handle_call({:character_remaining, character_id}, _from, state) do
@@ -87,19 +82,23 @@ defmodule AvatarBackend.Gacha.Stock do
   end
 
   def handle_call({:consume, character_id, variation_id}, _from, state) do
-    %{slots: slots} = state = ensure_ready(state)
+    state = ensure_ready(state)
     key = slot_key(character_id, variation_id)
 
-    case Map.get(slots, key, 0) do
+    case slot_remaining(state, key) do
       count when count > 0 ->
         next_count = count - 1
-        slots = Map.put(slots, key, next_count)
+        slot_cap = slot_capacity(state, key)
         character_remaining = Map.get(state.character_remaining, character_id, 0)
 
         state =
           state
-          |> Map.put(:slots, slots)
-          |> Map.put(:character_remaining, Map.put(state.character_remaining, character_id, max(character_remaining - 1, 0)))
+          |> Map.put(:slots, Map.put(state.slots, key, next_count))
+          |> Map.put(:slot_capacities, Map.put(state.slot_capacities, key, slot_cap))
+          |> Map.put(
+            :character_remaining,
+            Map.put(state.character_remaining, character_id, max(character_remaining - 1, 0))
+          )
           |> persist()
 
         {:reply, :ok, state}
@@ -110,18 +109,17 @@ defmodule AvatarBackend.Gacha.Stock do
   end
 
   def handle_call({:restore, character_id, variation_id}, _from, state) do
-    %{slots: slots, slot_capacities: slot_capacities} = state = ensure_ready(state)
+    state = ensure_ready(state)
     key = slot_key(character_id, variation_id)
-    current = Map.get(slots, key, 0)
-    slot_cap = Map.get(slot_capacities, key, 0)
-
-    restored_slots = Map.put(slots, key, min(current + 1, max(slot_cap, current + 1)))
+    current = slot_remaining(state, key)
+    slot_cap = slot_capacity(state, key)
     character_remaining = Map.get(state.character_remaining, character_id, 0)
     character_capacity = Map.get(state.capacities, character_id, 0)
 
     state =
       state
-      |> Map.put(:slots, restored_slots)
+      |> Map.put(:slots, Map.put(state.slots, key, min(current + 1, slot_cap)))
+      |> Map.put(:slot_capacities, Map.put(state.slot_capacities, key, slot_cap))
       |> Map.put(
         :character_remaining,
         Map.put(state.character_remaining, character_id, min(character_remaining + 1, character_capacity))
@@ -142,6 +140,8 @@ defmodule AvatarBackend.Gacha.Stock do
       capacities: %{},
       slot_capacities: %{},
       character_remaining: %{},
+      collection_characters: %{},
+      category_slot_copies: %{},
       ready: false
     }
   end
@@ -183,59 +183,94 @@ defmodule AvatarBackend.Gacha.Stock do
   end
 
   defp seed_collection_from_blueprint(state, case_config) do
-    with {:ok, blueprint} <- Blueprint.load("collection-standard"),
-         character_ids when character_ids != [] <- collection_character_ids() do
-      slot_copies = Blueprint.slot_copies(blueprint)
-      variation_count = length(blueprint.slots)
-      even_copies = BoosterCase.default_copies_per_variation(variation_count, case_config)
+    categories_dir = Path.join(Catalog.gacha_dir(), "categories")
 
-      Enum.reduce(character_ids, state, fn character_id, acc ->
-        {slots, slot_capacities, character_capacity} =
-          Enum.reduce(slot_copies, {%{}, %{}, 0}, fn {variation_id, blueprint_copies}, {slot_acc, cap_acc, total} ->
-            copies =
-              if even_print_run_in_tests?() do
-                even_copies
-              else
-                blueprint_copies
-              end
+    with {:ok, blueprint} <- Blueprint.load("collection-standard") do
+      categories_dir
+      |> Path.join("*.json")
+      |> Path.wildcard()
+      |> Enum.reduce(state, fn path, acc ->
+        case File.read(path) do
+          {:ok, body} ->
+            case Jason.decode(body) do
+              {:ok, %{"id" => category_id, "characterIds" => character_ids}}
+              when is_list(character_ids) and character_ids != [] ->
+                slot_copies = Blueprint.slot_copies(blueprint, category_id)
+                variation_count = map_size(slot_copies)
+                even_copies = BoosterCase.default_copies_per_variation(variation_count, case_config)
+                character_capacity = Blueprint.character_capacity(blueprint, category_id)
+                category_templates = build_category_slot_copies(slot_copies, even_copies)
 
-            key = slot_key(character_id, variation_id)
+                Enum.reduce(character_ids, acc, fn character_id, inner ->
+                  %{
+                    inner
+                    | collection_characters:
+                        Map.put(inner.collection_characters, character_id, category_id),
+                      category_slot_copies:
+                        Map.put_new(inner.category_slot_copies, category_id, category_templates),
+                      capacities: Map.put(inner.capacities, character_id, character_capacity),
+                      character_remaining:
+                        Map.put(inner.character_remaining, character_id, character_capacity)
+                  }
+                end)
 
-            {
-              Map.put(slot_acc, key, copies),
-              Map.put(cap_acc, key, copies),
-              total + copies
-            }
-          end)
+              _ ->
+                acc
+            end
 
-        %{
-          acc
-          | slots: Map.merge(acc.slots, slots),
-            slot_capacities: Map.merge(acc.slot_capacities, slot_capacities),
-            capacities: Map.put(acc.capacities, character_id, character_capacity),
-            character_remaining: Map.put(acc.character_remaining, character_id, character_capacity)
-        }
+          _ ->
+            acc
+        end
       end)
     else
       _ -> state
     end
   end
 
+  defp build_category_slot_copies(slot_copies, even_copies) do
+    Enum.into(slot_copies, %{}, fn {variation_id, blueprint_copies} ->
+      copies =
+        if even_print_run_in_tests?() do
+          even_copies
+        else
+          blueprint_copies
+        end
+
+      {variation_id, max(copies, 1)}
+    end)
+  end
+
   defp seed_legacy_characters(state, case_config) do
-    case Catalog.load_index() do
-      {:ok, index} ->
-        collection_ids = MapSet.new(collection_character_ids())
+    with {:ok, %{variations: index_variations}} <- Catalog.index_variation_defaults(),
+         {:ok, legacy_entries} <- legacy_index_entries() do
+      Enum.reduce(legacy_entries, state, fn entry, acc ->
+        character = %{
+          id: entry["id"],
+          variations: index_variations
+        }
 
-        Enum.reduce(index.characters, state, fn character, acc ->
-          if MapSet.member?(collection_ids, character.id) do
-            acc
-          else
-            seed_character_variations(acc, character, case_config)
-          end
-        end)
+        seed_character_variations(acc, character, case_config)
+      end)
+    else
+      _ -> state
+    end
+  end
 
-      _ ->
-        state
+  defp legacy_index_entries do
+    path = Path.join(Catalog.gacha_dir(), "character-index.json")
+
+    case File.read(path) do
+      {:ok, body} ->
+        case Jason.decode(body) do
+          {:ok, %{"characters" => entries}} when is_list(entries) ->
+            {:ok, Enum.filter(entries, &(Map.get(&1, "collection") != true))}
+
+          _ ->
+            {:error, :invalid_character_index}
+        end
+
+      {:error, reason} ->
+        {:error, reason}
     end
   end
 
@@ -263,25 +298,50 @@ defmodule AvatarBackend.Gacha.Stock do
     }
   end
 
-  defp collection_character_ids do
-    categories_dir = Path.join(Catalog.gacha_dir(), "categories")
+  defp slot_remaining(state, key) do
+    case Map.get(state.slots, key) do
+      count when is_integer(count) -> count
+      _ -> default_slot_copies(state, key)
+    end
+  end
 
-    categories_dir
-    |> Path.join("*.json")
-    |> Path.wildcard()
-    |> Enum.flat_map(fn path ->
-      case File.read(path) do
-        {:ok, body} ->
-          case Jason.decode(body) do
-            {:ok, %{"characterIds" => ids}} when is_list(ids) -> ids
-            _ -> []
-          end
+  defp slot_capacity(state, key) do
+    case Map.get(state.slot_capacities, key) do
+      cap when is_integer(cap) and cap > 0 -> cap
+      _ -> default_slot_copies(state, key)
+    end
+  end
 
-        _ ->
-          []
+  defp default_slot_copies(state, key) do
+    {character_id, variation_id} = parse_slot_key(key)
+
+    with category_id when is_binary(category_id) <- Map.get(state.collection_characters, character_id),
+         templates when is_map(templates) <- Map.get(state.category_slot_copies, category_id) do
+      Map.get(templates, variation_id, 0)
+    else
+      _ -> Map.get(state.slot_capacities, key, 0)
+    end
+  end
+
+  defp list_available_slots(state) do
+    legacy_available =
+      state.slots
+      |> Enum.filter(fn {key, count} ->
+        count > 0 and not Map.has_key?(state.collection_characters, elem(parse_slot_key(key), 0))
+      end)
+      |> Enum.map(fn {key, _count} -> parse_slot_key(key) end)
+
+    collection_available =
+      for {character_id, remaining} <- state.character_remaining,
+          remaining > 0,
+          category_id <- [Map.get(state.collection_characters, character_id)],
+          is_binary(category_id),
+          variation_id <- Map.keys(Map.get(state.category_slot_copies, category_id, %{})),
+          slot_remaining(state, slot_key(character_id, variation_id)) > 0 do
+        {character_id, variation_id}
       end
-    end)
-    |> Enum.uniq()
+
+    legacy_available ++ collection_available
   end
 
   defp slot_key(character_id, variation_id),
@@ -304,7 +364,15 @@ defmodule AvatarBackend.Gacha.Stock do
       Path.expand("tmp/gacha", Application.app_dir(:avatar_backend, ".."))
   end
 
-  defp persist(%{slots: slots, capacities: capacities, character_remaining: character_remaining} = state) do
+  defp persist(state) do
+    if Mix.env() == :test do
+      state
+    else
+      do_persist(state)
+    end
+  end
+
+  defp do_persist(%{slots: slots, capacities: capacities, character_remaining: character_remaining} = state) do
     path = persistence_path()
     File.mkdir_p!(Path.dirname(path))
 
@@ -340,7 +408,9 @@ defmodule AvatarBackend.Gacha.Stock do
                  slots: slots,
                  capacities: capacities,
                  slot_capacities: slots,
-                 character_remaining: character_remaining
+                 character_remaining: character_remaining,
+                 collection_characters: %{},
+                 category_slot_copies: %{}
                }}
 
             _ ->

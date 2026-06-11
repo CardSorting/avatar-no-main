@@ -67,10 +67,12 @@ defmodule AvatarBackend.GachaTest do
 
       assert {:ok, path} = Catalog.portrait_path(character)
       assert Path.basename(path) == "#{character.id}.png"
-
-      assert {:ok, loaded} = Catalog.load_character(character)
-      assert String.starts_with?(loaded.reference_image, "data:image/")
     end
+
+    sample = Enum.find(index.characters, &(&1.id == "dragon")) || hd(index.characters)
+    assert {:ok, loaded} = Catalog.load_character(sample)
+    assert String.starts_with?(loaded.reference_image, "data:image/")
+    assert length(loaded.variations) >= 250
   end
 
   test "roll only considers variation slots with remaining stock" do

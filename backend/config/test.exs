@@ -64,7 +64,7 @@ config :avatar_backend, :marketplace_auto_settle, false
 config :avatar_backend, :gacha_booster_case, %{
   boxes_per_case: 1,
   packs_per_box: 1,
-  cards_per_pack: 154
+  cards_per_pack: 254
 }
 
 config :avatar_backend, :gacha_rotation_duration_seconds, 60

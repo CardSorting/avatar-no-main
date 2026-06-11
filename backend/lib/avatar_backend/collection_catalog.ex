@@ -10,6 +10,8 @@ defmodule AvatarBackend.CollectionCatalog do
   """
 
   @recipes_name "collection-recipes.json"
+  @recipes_cache_key {__MODULE__, :recipes}
+  @recipe_map_cache_key {__MODULE__, :recipe_map}
 
   @type category :: %{
           id: String.t(),
@@ -27,6 +29,67 @@ defmodule AvatarBackend.CollectionCatalog do
 
   @doc "Returns parsed collection recipes, or `{:error, reason}`."
   def load do
+    case :persistent_term.get(@recipes_cache_key, :missing) do
+      recipes when is_map(recipes) ->
+        {:ok, recipes}
+
+      :missing ->
+        with {:ok, recipes} <- load_from_disk() do
+          :persistent_term.put(@recipes_cache_key, recipes)
+          {:ok, recipes}
+        end
+    end
+  end
+
+  @doc "Returns the tier-1 style edit recipe map for a collection recipe id."
+  def style_edit_recipe(recipe_id) when is_binary(recipe_id) do
+    case recipe_map() do
+      %{^recipe_id => recipe} -> {:ok, recipe}
+      _ -> {:error, :recipe_not_found}
+    end
+  end
+
+  defp recipe_map do
+    case :persistent_term.get(@recipe_map_cache_key, :missing) do
+      map when is_map(map) ->
+        map
+
+      :missing ->
+        map = build_recipe_map()
+        :persistent_term.put(@recipe_map_cache_key, map)
+        map
+    end
+  end
+
+  defp build_recipe_map do
+    case File.read(recipes_path()) do
+      {:ok, body} ->
+        with {:ok, %{"categories" => categories}} <- Jason.decode(body) do
+          categories
+          |> Enum.flat_map(fn category ->
+            tier_one =
+              (Map.get(category, "collectionTiers") || [])
+              |> Enum.find(&(Map.get(&1, "tier") == 1))
+
+            for edit <- Map.get(tier_one || %{}, "styleEdits", []),
+                recipe = Map.get(edit, "recipe"),
+                is_map(recipe),
+                id = Map.get(edit, "id"),
+                is_binary(id) do
+              {id, recipe}
+            end
+          end)
+          |> Map.new()
+        else
+          _ -> %{}
+        end
+
+      _ ->
+        %{}
+    end
+  end
+
+  defp load_from_disk do
     case File.read(recipes_path()) do
       {:ok, body} ->
         case Jason.decode(body) do
