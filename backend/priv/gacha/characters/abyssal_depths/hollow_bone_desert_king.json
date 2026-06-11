@@ -1,0 +1,3606 @@
+{
+  "id": "hollow_bone_desert_king",
+  "name": "Hollow Bone Desert King",
+  "category": "abyssal_depths",
+  "image": "../../media/hollow_bone_desert_king.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_hollow_bone_desert_king",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Hollow Bone Desert King",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "trench_herald",
+      "name": "Hollow Bone Desert King — Trench Herald",
+      "recipe": {
+        "background": {
+          "description": "trench herald pressure halo with crushing deep-current light pillars"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Hollow Bone Desert King",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks; bioluminescent depth glow with pressure mist, bubble trails, and tidal light caustics"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait; ancient abyssal currents and deep-sea leviathan shadows in the background"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm; primordial oceanic power, luminous deep-sea eyes, haunting abyssal calm"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Hollow Bone Desert King",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks; bioluminescent depth glow with pressure mist, bubble trails, and tidal light caustics; hadal pressure aura with crushing depth lightning and pearl foam crown"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait; ancient abyssal currents and deep-sea leviathan shadows in the background; leviathan spine silhouettes circling in the deep-current background"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm; primordial oceanic power, luminous deep-sea eyes, haunting abyssal calm; absolute abyssal dominion, trench-lantern eyes, silent oceanic god calm"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "tidal_crown",
+      "name": "Hollow Bone Desert King — Tidal Crown",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "tidal crown foam and bioluminescent depth streaks along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "abyssal_mirror",
+      "name": "Hollow Bone Desert King — Abyssal Mirror",
+      "recipe": {
+        "background": {
+          "description": "abyssal mirror reflections with crushing deep-sea pressure haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "pearl_abyss",
+      "name": "Hollow Bone Desert King — Pearl Abyss",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "pearl-lit abyssal eyes with bioluminescent tear-track glow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "kelp_wreath",
+      "name": "Hollow Bone Desert King — Kelp Wreath",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "kelp wreath strands and barnacle pearl charms woven at the temples"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "current_weave",
+      "name": "Hollow Bone Desert King — Current Weave",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "deep-current weave ribbons flowing along the jaw with pressure-bubble sparkle"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hadal_seal",
+      "name": "Hollow Bone Desert King — Hadal Seal",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hadal seal glyphs and trench-court crest rings orbiting the frame"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Hollow Bone Desert King — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Hollow Bone Desert King — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Hollow Bone Desert King — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Hollow Bone Desert King — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Hollow Bone Desert King — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Hollow Bone Desert King — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Hollow Bone Desert King — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Hollow Bone Desert King — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Hollow Bone Desert King — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Hollow Bone Desert King — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Hollow Bone Desert King — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Hollow Bone Desert King — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Hollow Bone Desert King — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Hollow Bone Desert King — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Hollow Bone Desert King — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Hollow Bone Desert King — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Hollow Bone Desert King — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Hollow Bone Desert King — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Hollow Bone Desert King — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Hollow Bone Desert King — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Hollow Bone Desert King — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Hollow Bone Desert King — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Hollow Bone Desert King — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Hollow Bone Desert King — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Hollow Bone Desert King — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Hollow Bone Desert King — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Hollow Bone Desert King — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Hollow Bone Desert King — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "brine_trace",
+      "name": "Hollow Bone Desert King — Brine Trace",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "salt brine trace streaks and sea-foam sparkle along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "depth_glimmer",
+      "name": "Hollow Bone Desert King — Depth Glimmer",
+      "recipe": {
+        "background": {
+          "description": "depth glimmer pinpoints like distant angler lights in dark water haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "salt_crown",
+      "name": "Hollow Bone Desert King — Salt Crown",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "salt crown crystals and sea-glass shard charms woven at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Hollow Bone Desert King — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Hollow Bone Desert King — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Hollow Bone Desert King — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Hollow Bone Desert King — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Hollow Bone Desert King — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Hollow Bone Desert King — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Hollow Bone Desert King — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Hollow Bone Desert King — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Hollow Bone Desert King — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Hollow Bone Desert King — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Hollow Bone Desert King — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Hollow Bone Desert King — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Hollow Bone Desert King — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Hollow Bone Desert King — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Hollow Bone Desert King — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Hollow Bone Desert King — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Hollow Bone Desert King — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Hollow Bone Desert King — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Hollow Bone Desert King — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Hollow Bone Desert King — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Hollow Bone Desert King — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Hollow Bone Desert King — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Hollow Bone Desert King — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Hollow Bone Desert King — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Hollow Bone Desert King — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Hollow Bone Desert King — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Hollow Bone Desert King — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Hollow Bone Desert King — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Hollow Bone Desert King — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Hollow Bone Desert King — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Hollow Bone Desert King — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Hollow Bone Desert King — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Hollow Bone Desert King — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Hollow Bone Desert King — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Hollow Bone Desert King — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Hollow Bone Desert King — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Hollow Bone Desert King — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Hollow Bone Desert King — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Hollow Bone Desert King — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Hollow Bone Desert King — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Hollow Bone Desert King — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Hollow Bone Desert King — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Hollow Bone Desert King — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Hollow Bone Desert King — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Hollow Bone Desert King — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Hollow Bone Desert King — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Hollow Bone Desert King — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Hollow Bone Desert King — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Hollow Bone Desert King — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Hollow Bone Desert King — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Hollow Bone Desert King — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Hollow Bone Desert King — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Hollow Bone Desert King — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Hollow Bone Desert King — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Hollow Bone Desert King — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Hollow Bone Desert King — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Hollow Bone Desert King — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Hollow Bone Desert King — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Hollow Bone Desert King — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Hollow Bone Desert King — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Hollow Bone Desert King — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Hollow Bone Desert King — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Hollow Bone Desert King sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Hollow Bone Desert King — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Hollow Bone Desert King realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "hollow bone desert king-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "hollow bone desert king sigil hair ornament glowing at the temple",
+          "secondary": "engraved hollow bone desert king ear cuff with thematic crystal",
+          "micro_details": "subtle hollow bone desert king marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "hollow bone desert king aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating hollow bone desert king spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_hollow_bone_desert_king",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}

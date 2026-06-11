@@ -1,0 +1,3609 @@
+{
+  "id": "red_ribbon_yokai_princess",
+  "name": "Red Ribbon Yokai Princess",
+  "category": "fae_sylvan",
+  "image": "../../media/red_ribbon_yokai_princess.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Red Ribbon Yokai Princess",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "court_enchantress",
+      "name": "Red Ribbon Yokai Princess — Court Enchantress",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "fae court enchantress sparkle with living pollen crown and moonlit glamour"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Red Ribbon Yokai Princess",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks; enchanted pollen sparkle, fairy dust trails, and soft woodland magic bloom"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait; blooming spirit flowers and arcane leaf spirals orbiting the temples"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm; timeless fae grace, luminous enchanted eyes, serene magical warmth"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Red Ribbon Yokai Princess",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks; enchanted pollen sparkle, fairy dust trails, and soft woodland magic bloom; fae court coronation sparkle with living vine light filaments"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait; blooming spirit flowers and arcane leaf spirals orbiting the temples; fae court flower mandala blooming behind the head"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm; timeless fae grace, luminous enchanted eyes, serene magical warmth; immortal sylvan majesty, enchanted starlight eyes, timeless regal warmth"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "pollen_court",
+      "name": "Red Ribbon Yokai Princess — Pollen Court",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "enchanted pollen court swirls and woodland spirit motes"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "moonpetal_veil",
+      "name": "Red Ribbon Yokai Princess — Moonpetal Veil",
+      "recipe": {
+        "background": {
+          "description": "moonpetal veil bokeh with firefly constellation lights"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thorn_glamour",
+      "name": "Red Ribbon Yokai Princess — Thorn Glamour",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "living thorn glamour vines curling along shoulders and collarbone"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "dew_spark",
+      "name": "Red Ribbon Yokai Princess — Dew Spark",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "morning dew sparkles crystallizing along lashes and cheek freckles"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "grove_whisper",
+      "name": "Red Ribbon Yokai Princess — Grove Whisper",
+      "recipe": {
+        "background": {
+          "description": "grove whisper canopy bokeh with ancient tree spirit light filtering through leaves"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "fae_dynasty",
+      "name": "Red Ribbon Yokai Princess — Fae Dynasty",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "fae dynasty circlet leaves and court pollen jewels at the temples"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Red Ribbon Yokai Princess — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Red Ribbon Yokai Princess — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Red Ribbon Yokai Princess — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Red Ribbon Yokai Princess — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Red Ribbon Yokai Princess — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Red Ribbon Yokai Princess — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Red Ribbon Yokai Princess — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Red Ribbon Yokai Princess — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Red Ribbon Yokai Princess — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Red Ribbon Yokai Princess — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Red Ribbon Yokai Princess — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Red Ribbon Yokai Princess — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Red Ribbon Yokai Princess — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Red Ribbon Yokai Princess — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Red Ribbon Yokai Princess — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Red Ribbon Yokai Princess — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Red Ribbon Yokai Princess — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Red Ribbon Yokai Princess — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Red Ribbon Yokai Princess — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Red Ribbon Yokai Princess — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Red Ribbon Yokai Princess — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Red Ribbon Yokai Princess — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Red Ribbon Yokai Princess — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Red Ribbon Yokai Princess — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Red Ribbon Yokai Princess — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Red Ribbon Yokai Princess — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Red Ribbon Yokai Princess — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Red Ribbon Yokai Princess — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "spore_drift",
+      "name": "Red Ribbon Yokai Princess — Spore Drift",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "enchanted spore drift and mushroom-lantern motes around the ears"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bark_whisper",
+      "name": "Red Ribbon Yokai Princess — Bark Whisper",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark whisper texture along shoulders with lichen freckles"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "spore_lantern",
+      "name": "Red Ribbon Yokai Princess — Spore Lantern",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "spore lantern motes and bioluminescent mushroom lights behind the ears"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Red Ribbon Yokai Princess — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Red Ribbon Yokai Princess — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Red Ribbon Yokai Princess — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Red Ribbon Yokai Princess — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Red Ribbon Yokai Princess — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Red Ribbon Yokai Princess — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Red Ribbon Yokai Princess — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Red Ribbon Yokai Princess — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Red Ribbon Yokai Princess — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Red Ribbon Yokai Princess — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Red Ribbon Yokai Princess — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Red Ribbon Yokai Princess — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Red Ribbon Yokai Princess — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Red Ribbon Yokai Princess — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Red Ribbon Yokai Princess — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Red Ribbon Yokai Princess — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Red Ribbon Yokai Princess — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Red Ribbon Yokai Princess — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Red Ribbon Yokai Princess — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Red Ribbon Yokai Princess — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Red Ribbon Yokai Princess — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Red Ribbon Yokai Princess — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Red Ribbon Yokai Princess — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Red Ribbon Yokai Princess — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Red Ribbon Yokai Princess — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Red Ribbon Yokai Princess — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Red Ribbon Yokai Princess — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Red Ribbon Yokai Princess — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Red Ribbon Yokai Princess — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Red Ribbon Yokai Princess — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Red Ribbon Yokai Princess — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Red Ribbon Yokai Princess — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Red Ribbon Yokai Princess — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Red Ribbon Yokai Princess — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Red Ribbon Yokai Princess — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Red Ribbon Yokai Princess — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Red Ribbon Yokai Princess — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Red Ribbon Yokai Princess — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Red Ribbon Yokai Princess — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Red Ribbon Yokai Princess — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Red Ribbon Yokai Princess — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Red Ribbon Yokai Princess — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Red Ribbon Yokai Princess — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Red Ribbon Yokai Princess — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Red Ribbon Yokai Princess — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Red Ribbon Yokai Princess — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Red Ribbon Yokai Princess — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Red Ribbon Yokai Princess — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Red Ribbon Yokai Princess — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Red Ribbon Yokai Princess — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Red Ribbon Yokai Princess — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Red Ribbon Yokai Princess — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Red Ribbon Yokai Princess — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Red Ribbon Yokai Princess — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Red Ribbon Yokai Princess — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Red Ribbon Yokai Princess — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Red Ribbon Yokai Princess — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Red Ribbon Yokai Princess — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Red Ribbon Yokai Princess — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Red Ribbon Yokai Princess — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Red Ribbon Yokai Princess — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Red Ribbon Yokai Princess — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Red Ribbon Yokai Princess sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Red Ribbon Yokai Princess — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Red Ribbon Yokai Princess realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "red ribbon yokai princess-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "red ribbon yokai princess sigil hair ornament glowing at the temple",
+          "secondary": "engraved red ribbon yokai princess ear cuff with thematic crystal",
+          "micro_details": "subtle red ribbon yokai princess marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "red ribbon yokai princess aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating red ribbon yokai princess spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_red_ribbon_yokai_princess",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}

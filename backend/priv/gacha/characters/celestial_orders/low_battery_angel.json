@@ -1,0 +1,3609 @@
+{
+  "id": "low_battery_angel",
+  "name": "Low Battery Angel",
+  "category": "celestial_orders",
+  "image": "../../media/low_battery_angel.png",
+  "collectionCategory": "celestial_orders",
+  "collectionRecipeId": "pfp_low_battery_angel",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Low Battery Angel",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "choir_herald",
+      "name": "Low Battery Angel — Choir Herald",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "choir herald light pillar with stacked feather halos and sanctified bloom"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Low Battery Angel",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks; holy radiance bloom, feather-light particles, and consecrated light beams"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait; halo fragments and choir-light pillars ascending behind the head"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm; divine consecrated resolve, radiant sanctified eyes, noble holy calm"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Low Battery Angel",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks; holy radiance bloom, feather-light particles, and consecrated light beams; seraphic ascension pillar with choir shockwave and feather nova"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait; halo fragments and choir-light pillars ascending behind the head; celestial choir halos stacking into a radiant crown of light"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm; divine consecrated resolve, radiant sanctified eyes, noble holy calm; sanctified apotheosis, sun-core eyes, divine judgment serenity"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "choirlight",
+      "name": "Low Battery Angel — Choirlight",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "choirlight rays and consecrated particle streams"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sanctum_dawn",
+      "name": "Low Battery Angel — Sanctum Dawn",
+      "recipe": {
+        "background": {
+          "description": "sanctum dawn backdrop with stained-glass color beams"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "reliquary_gleam",
+      "name": "Low Battery Angel — Reliquary Gleam",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "reliquary gleam halos and consecrated filigree at the temples"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "halo_fracture",
+      "name": "Low Battery Angel — Halo Fracture",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "fractured halo shards refracting sanctified light around the brow"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "vesper_chime",
+      "name": "Low Battery Angel — Vesper Chime",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "vesper chime light motes and faint choir bell ripple rings behind the ears"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sanctum_seal",
+      "name": "Low Battery Angel — Sanctum Seal",
+      "recipe": {
+        "background": {
+          "description": "sanctum seal stained-glass crest backdrop with choir dynasty rays"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Low Battery Angel — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Low Battery Angel — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Low Battery Angel — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Low Battery Angel — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Low Battery Angel — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Low Battery Angel — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Low Battery Angel — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Low Battery Angel — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Low Battery Angel — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Low Battery Angel — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Low Battery Angel — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Low Battery Angel — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Low Battery Angel — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Low Battery Angel — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Low Battery Angel — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Low Battery Angel — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Low Battery Angel — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Low Battery Angel — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Low Battery Angel — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Low Battery Angel — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Low Battery Angel — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Low Battery Angel — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Low Battery Angel — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Low Battery Angel — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Low Battery Angel — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Low Battery Angel — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Low Battery Angel — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Low Battery Angel — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "feather_drift",
+      "name": "Low Battery Angel — Feather Drift",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "drifting consecrated feather motes and soft choir-light particles"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_sigil",
+      "name": "Low Battery Angel — Dawn Sigil",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "dawn sigil halos and faint scripture rings behind the head"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "psalm_light",
+      "name": "Low Battery Angel — Psalm Light",
+      "recipe": {
+        "background": {
+          "description": "psalm light shafts and choir-loft dust motes in sanctified gold haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Low Battery Angel — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Low Battery Angel — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Low Battery Angel — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Low Battery Angel — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Low Battery Angel — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Low Battery Angel — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Low Battery Angel — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Low Battery Angel — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Low Battery Angel — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Low Battery Angel — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Low Battery Angel — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Low Battery Angel — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Low Battery Angel — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Low Battery Angel — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Low Battery Angel — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Low Battery Angel — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Low Battery Angel — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Low Battery Angel — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Low Battery Angel — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Low Battery Angel — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Low Battery Angel — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Low Battery Angel — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Low Battery Angel — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Low Battery Angel — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Low Battery Angel — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Low Battery Angel — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Low Battery Angel — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Low Battery Angel — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Low Battery Angel — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Low Battery Angel — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Low Battery Angel — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Low Battery Angel — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Low Battery Angel — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Low Battery Angel — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Low Battery Angel — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Low Battery Angel — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Low Battery Angel — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Low Battery Angel — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Low Battery Angel — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Low Battery Angel — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Low Battery Angel — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Low Battery Angel — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Low Battery Angel — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Low Battery Angel — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Low Battery Angel — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Low Battery Angel — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Low Battery Angel — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Low Battery Angel — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Low Battery Angel — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Low Battery Angel — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Low Battery Angel — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Low Battery Angel — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Low Battery Angel — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Low Battery Angel — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Low Battery Angel — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Low Battery Angel — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Low Battery Angel — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Low Battery Angel — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Low Battery Angel — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Low Battery Angel — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Low Battery Angel — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Low Battery Angel — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Low Battery Angel sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Low Battery Angel — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Low Battery Angel realm backdrop with cinematic celestial orders atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "low battery angel-themed collar and shoulder armor with celestial orders motifs along neckline"
+        },
+        "accessories": {
+          "primary": "low battery angel sigil hair ornament glowing at the temple",
+          "secondary": "engraved low battery angel ear cuff with thematic crystal",
+          "micro_details": "subtle low battery angel marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, celestial orders essence"
+        },
+        "vfx_sfx": {
+          "description": "low battery angel aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating low battery angel spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "celestial_orders",
+        "collectionRecipeId": "pfp_low_battery_angel",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3612 @@
+{
+  "id": "unpatched_reality_hacker",
+  "name": "Unpatched Reality Hacker",
+  "category": "elemental_cosmic",
+  "image": "../../media/unpatched_reality_hacker.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_unpatched_reality_hacker",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Unpatched Reality Hacker",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "cosmic_herald",
+      "name": "Unpatched Reality Hacker — Cosmic Herald",
+      "recipe": {
+        "background": {
+          "description": "cosmic herald singularity backdrop with gravitational lens crown"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Unpatched Reality Hacker",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks; elemental storm fusion, gravitational lens shimmer, and starburst particles"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait; orbiting micro-planets, spell-glyphs, and nebula halo rings"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm; cosmic elemental transcendence, galaxy-filled eyes, infinite calm power"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Unpatched Reality Hacker",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks; elemental storm fusion, gravitational lens shimmer, and starburst particles; elemental singularity swirl with gravitational lens sparks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait; orbiting micro-planets, spell-glyphs, and nebula halo rings; orbiting spell-planets and cosmic glyph ring behind the head"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm; cosmic elemental transcendence, galaxy-filled eyes, infinite calm power; cosmic archmage transcendence, galaxy-core eyes, infinite calm"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "astral_weave",
+      "name": "Unpatched Reality Hacker — Astral Weave",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "astral weave filaments and elemental particle fusion trails"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nebula_veil",
+      "name": "Unpatched Reality Hacker — Nebula Veil",
+      "recipe": {
+        "background": {
+          "description": "nebula veil backdrop with micro-starfield depth"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prism_core",
+      "name": "Unpatched Reality Hacker — Prism Core",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "prism-core eyes refracting elemental spectrum highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "comet_wake",
+      "name": "Unpatched Reality Hacker — Comet Wake",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "comet wake streaks and micro-meteor sparkle trails behind the shoulders"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "rift_spark",
+      "name": "Unpatched Reality Hacker — Rift Spark",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "dimensional rift sparks and elemental discharge filaments at the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "cosmic_dynasty",
+      "name": "Unpatched Reality Hacker — Cosmic Dynasty",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "cosmic dynasty glyph ring and spell-empire constellation map behind the head"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Unpatched Reality Hacker — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Unpatched Reality Hacker — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Unpatched Reality Hacker — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Unpatched Reality Hacker — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Unpatched Reality Hacker — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Unpatched Reality Hacker — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Unpatched Reality Hacker — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Unpatched Reality Hacker — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Unpatched Reality Hacker — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Unpatched Reality Hacker — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Unpatched Reality Hacker — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Unpatched Reality Hacker — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Unpatched Reality Hacker — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Unpatched Reality Hacker — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Unpatched Reality Hacker — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Unpatched Reality Hacker — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Unpatched Reality Hacker — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Unpatched Reality Hacker — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Unpatched Reality Hacker — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Unpatched Reality Hacker — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Unpatched Reality Hacker — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Unpatched Reality Hacker — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Unpatched Reality Hacker — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Unpatched Reality Hacker — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Unpatched Reality Hacker — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Unpatched Reality Hacker — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Unpatched Reality Hacker — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Unpatched Reality Hacker — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "mana_spark",
+      "name": "Unpatched Reality Hacker — Mana Spark",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "mana spark crackles and elemental motes fusing at the temples"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "orbit_dust",
+      "name": "Unpatched Reality Hacker — Orbit Dust",
+      "recipe": {
+        "background": {
+          "description": "orbit dust ring and micro-planet bokeh in cosmic depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "spell_ash",
+      "name": "Unpatched Reality Hacker — Spell Ash",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "spell ash glyphs dissolving into glittering arcane residue behind the head"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Unpatched Reality Hacker — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Unpatched Reality Hacker — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Unpatched Reality Hacker — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Unpatched Reality Hacker — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Unpatched Reality Hacker — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Unpatched Reality Hacker — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Unpatched Reality Hacker — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Unpatched Reality Hacker — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Unpatched Reality Hacker — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Unpatched Reality Hacker — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Unpatched Reality Hacker — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Unpatched Reality Hacker — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Unpatched Reality Hacker — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Unpatched Reality Hacker — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Unpatched Reality Hacker — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Unpatched Reality Hacker — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Unpatched Reality Hacker — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Unpatched Reality Hacker — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Unpatched Reality Hacker — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Unpatched Reality Hacker — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Unpatched Reality Hacker — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Unpatched Reality Hacker — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Unpatched Reality Hacker — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Unpatched Reality Hacker — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Unpatched Reality Hacker — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Unpatched Reality Hacker — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Unpatched Reality Hacker — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Unpatched Reality Hacker — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Unpatched Reality Hacker — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Unpatched Reality Hacker — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Unpatched Reality Hacker — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Unpatched Reality Hacker — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Unpatched Reality Hacker — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Unpatched Reality Hacker — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Unpatched Reality Hacker — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Unpatched Reality Hacker — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Unpatched Reality Hacker — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Unpatched Reality Hacker — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Unpatched Reality Hacker — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Unpatched Reality Hacker — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Unpatched Reality Hacker — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Unpatched Reality Hacker — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Unpatched Reality Hacker — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Unpatched Reality Hacker — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Unpatched Reality Hacker — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Unpatched Reality Hacker — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Unpatched Reality Hacker — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Unpatched Reality Hacker — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Unpatched Reality Hacker — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Unpatched Reality Hacker — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Unpatched Reality Hacker — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Unpatched Reality Hacker — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Unpatched Reality Hacker — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Unpatched Reality Hacker — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Unpatched Reality Hacker — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Unpatched Reality Hacker — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Unpatched Reality Hacker — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Unpatched Reality Hacker — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Unpatched Reality Hacker — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Unpatched Reality Hacker — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Unpatched Reality Hacker — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Unpatched Reality Hacker — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Unpatched Reality Hacker sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Unpatched Reality Hacker — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Unpatched Reality Hacker realm backdrop with cinematic elemental cosmic atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "unpatched reality hacker-themed collar and shoulder armor with elemental cosmic motifs along neckline"
+        },
+        "accessories": {
+          "primary": "unpatched reality hacker sigil hair ornament glowing at the temple",
+          "secondary": "engraved unpatched reality hacker ear cuff with thematic crystal",
+          "micro_details": "subtle unpatched reality hacker marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, elemental cosmic essence"
+        },
+        "vfx_sfx": {
+          "description": "unpatched reality hacker aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating unpatched reality hacker spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_unpatched_reality_hacker",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}

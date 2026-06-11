@@ -1,0 +1,3606 @@
+{
+  "id": "fast_food_napkin_prophet",
+  "name": "Fast Food Napkin Prophet",
+  "category": "abyssal_depths",
+  "image": "../../media/fast_food_napkin_prophet.png",
+  "collectionCategory": "abyssal_depths",
+  "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Fast Food Napkin Prophet",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "trench_herald",
+      "name": "Fast Food Napkin Prophet — Trench Herald",
+      "recipe": {
+        "background": {
+          "description": "trench herald pressure halo with crushing deep-current light pillars"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Fast Food Napkin Prophet",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks; bioluminescent depth glow with pressure mist, bubble trails, and tidal light caustics"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait; ancient abyssal currents and deep-sea leviathan shadows in the background"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm; primordial oceanic power, luminous deep-sea eyes, haunting abyssal calm"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Fast Food Napkin Prophet",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks; bioluminescent depth glow with pressure mist, bubble trails, and tidal light caustics; hadal pressure aura with crushing depth lightning and pearl foam crown"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait; ancient abyssal currents and deep-sea leviathan shadows in the background; leviathan spine silhouettes circling in the deep-current background"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm; primordial oceanic power, luminous deep-sea eyes, haunting abyssal calm; absolute abyssal dominion, trench-lantern eyes, silent oceanic god calm"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "tidal_crown",
+      "name": "Fast Food Napkin Prophet — Tidal Crown",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "tidal crown foam and bioluminescent depth streaks along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "abyssal_mirror",
+      "name": "Fast Food Napkin Prophet — Abyssal Mirror",
+      "recipe": {
+        "background": {
+          "description": "abyssal mirror reflections with crushing deep-sea pressure haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "pearl_abyss",
+      "name": "Fast Food Napkin Prophet — Pearl Abyss",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "pearl-lit abyssal eyes with bioluminescent tear-track glow"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "kelp_wreath",
+      "name": "Fast Food Napkin Prophet — Kelp Wreath",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "kelp wreath strands and barnacle pearl charms woven at the temples"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "current_weave",
+      "name": "Fast Food Napkin Prophet — Current Weave",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "deep-current weave ribbons flowing along the jaw with pressure-bubble sparkle"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hadal_seal",
+      "name": "Fast Food Napkin Prophet — Hadal Seal",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hadal seal glyphs and trench-court crest rings orbiting the frame"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Fast Food Napkin Prophet — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Fast Food Napkin Prophet — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Fast Food Napkin Prophet — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Fast Food Napkin Prophet — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Fast Food Napkin Prophet — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Fast Food Napkin Prophet — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Fast Food Napkin Prophet — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Fast Food Napkin Prophet — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Fast Food Napkin Prophet — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Fast Food Napkin Prophet — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Fast Food Napkin Prophet — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Fast Food Napkin Prophet — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Fast Food Napkin Prophet — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Fast Food Napkin Prophet — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Fast Food Napkin Prophet — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Fast Food Napkin Prophet — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Fast Food Napkin Prophet — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Fast Food Napkin Prophet — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Fast Food Napkin Prophet — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Fast Food Napkin Prophet — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Fast Food Napkin Prophet — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Fast Food Napkin Prophet — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Fast Food Napkin Prophet — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Fast Food Napkin Prophet — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Fast Food Napkin Prophet — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Fast Food Napkin Prophet — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Fast Food Napkin Prophet — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Fast Food Napkin Prophet — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "brine_trace",
+      "name": "Fast Food Napkin Prophet — Brine Trace",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "salt brine trace streaks and sea-foam sparkle along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "depth_glimmer",
+      "name": "Fast Food Napkin Prophet — Depth Glimmer",
+      "recipe": {
+        "background": {
+          "description": "depth glimmer pinpoints like distant angler lights in dark water haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "salt_crown",
+      "name": "Fast Food Napkin Prophet — Salt Crown",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "salt crown crystals and sea-glass shard charms woven at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Fast Food Napkin Prophet — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Fast Food Napkin Prophet — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Fast Food Napkin Prophet — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Fast Food Napkin Prophet — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Fast Food Napkin Prophet — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Fast Food Napkin Prophet — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Fast Food Napkin Prophet — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Fast Food Napkin Prophet — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Fast Food Napkin Prophet — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Fast Food Napkin Prophet — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Fast Food Napkin Prophet — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Fast Food Napkin Prophet — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Fast Food Napkin Prophet — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Fast Food Napkin Prophet — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Fast Food Napkin Prophet — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Fast Food Napkin Prophet — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Fast Food Napkin Prophet — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Fast Food Napkin Prophet — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Fast Food Napkin Prophet — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Fast Food Napkin Prophet — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Fast Food Napkin Prophet — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Fast Food Napkin Prophet — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Fast Food Napkin Prophet — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Fast Food Napkin Prophet — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Fast Food Napkin Prophet — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Fast Food Napkin Prophet — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Fast Food Napkin Prophet — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Fast Food Napkin Prophet — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Fast Food Napkin Prophet — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Fast Food Napkin Prophet — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Fast Food Napkin Prophet — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Fast Food Napkin Prophet — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Fast Food Napkin Prophet — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Fast Food Napkin Prophet — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Fast Food Napkin Prophet — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Fast Food Napkin Prophet — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Fast Food Napkin Prophet — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Fast Food Napkin Prophet — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Fast Food Napkin Prophet — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Fast Food Napkin Prophet — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Fast Food Napkin Prophet — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Fast Food Napkin Prophet — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Fast Food Napkin Prophet — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Fast Food Napkin Prophet — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Fast Food Napkin Prophet — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Fast Food Napkin Prophet — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Fast Food Napkin Prophet — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Fast Food Napkin Prophet — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Fast Food Napkin Prophet — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Fast Food Napkin Prophet — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Fast Food Napkin Prophet — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Fast Food Napkin Prophet — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Fast Food Napkin Prophet — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Fast Food Napkin Prophet — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Fast Food Napkin Prophet — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Fast Food Napkin Prophet — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Fast Food Napkin Prophet — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Fast Food Napkin Prophet — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Fast Food Napkin Prophet — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Fast Food Napkin Prophet — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Fast Food Napkin Prophet — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Fast Food Napkin Prophet — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Fast Food Napkin Prophet sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Fast Food Napkin Prophet — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Fast Food Napkin Prophet realm backdrop with cinematic abyssal depths atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fast food napkin prophet-themed collar and shoulder armor with abyssal depths motifs along neckline"
+        },
+        "accessories": {
+          "primary": "fast food napkin prophet sigil hair ornament glowing at the temple",
+          "secondary": "engraved fast food napkin prophet ear cuff with thematic crystal",
+          "micro_details": "subtle fast food napkin prophet marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, abyssal depths essence"
+        },
+        "vfx_sfx": {
+          "description": "fast food napkin prophet aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating fast food napkin prophet spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "abyssal_depths",
+        "collectionRecipeId": "pfp_fast_food_napkin_prophet",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}

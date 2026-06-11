@@ -1,0 +1,3606 @@
+{
+  "id": "infinite_draft_folder_ghost",
+  "name": "Infinite Draft Folder Ghost",
+  "category": "undead_legion",
+  "image": "../../media/infinite_draft_folder_ghost.png",
+  "collectionCategory": "undead_legion",
+  "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Infinite Draft Folder Ghost",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "grave_herald",
+      "name": "Infinite Draft Folder Ghost — Grave Herald",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "grave herald soul-flame coronet with tomb-mist procession trails"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Infinite Draft Folder Ghost",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks; soul-fire wisps, necrotic mist, and pale moonlit prestige glow"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait; grave mist spirits and bone crown fragments floating in the dark"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm; eternal undead dominion, soul-lit eyes, cold immortal authority"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Infinite Draft Folder Ghost",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks; soul-fire wisps, necrotic mist, and pale moonlit prestige glow; necropolis coronation mist with soul-crown fire and bone halo fragments"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait; grave mist spirits and bone crown fragments floating in the dark; grave legion banners dissolving into soul-ash behind the shoulders"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm; eternal undead dominion, soul-lit eyes, cold immortal authority; eternal lich-king poise, soul inferno eyes, deathless imperial calm"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "grave_court",
+      "name": "Infinite Draft Folder Ghost — Grave Court",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "grave court soul wisps and tomb-mist curls at the temples"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ossuary_glow",
+      "name": "Infinite Draft Folder Ghost — Ossuary Glow",
+      "recipe": {
+        "background": {
+          "description": "ossuary glow backdrop with pale bone lantern light"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "soul_chain",
+      "name": "Infinite Draft Folder Ghost — Soul Chain",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "spectral soul-chain ear loops and grave-iron temple studs"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "tomb_lantern",
+      "name": "Infinite Draft Folder Ghost — Tomb Lantern",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating tomb lantern motes and pale grave-candle halos behind the head"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crypt_chill",
+      "name": "Infinite Draft Folder Ghost — Crypt Chill",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "crypt chill breath mist and deathly pale blue eye luminescence"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "necro_dynasty",
+      "name": "Infinite Draft Folder Ghost — Necro Dynasty",
+      "recipe": {
+        "background": {
+          "description": "necro dynasty tomb fresco backdrop with legion crest skull mandala"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Infinite Draft Folder Ghost — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Infinite Draft Folder Ghost — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Infinite Draft Folder Ghost — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Infinite Draft Folder Ghost — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Infinite Draft Folder Ghost — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Infinite Draft Folder Ghost — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Infinite Draft Folder Ghost — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Infinite Draft Folder Ghost — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Infinite Draft Folder Ghost — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Infinite Draft Folder Ghost — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Infinite Draft Folder Ghost — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Infinite Draft Folder Ghost — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Infinite Draft Folder Ghost — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Infinite Draft Folder Ghost — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Infinite Draft Folder Ghost — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Infinite Draft Folder Ghost — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Infinite Draft Folder Ghost — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Infinite Draft Folder Ghost — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Infinite Draft Folder Ghost — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Infinite Draft Folder Ghost — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Infinite Draft Folder Ghost — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Infinite Draft Folder Ghost — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Infinite Draft Folder Ghost — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Infinite Draft Folder Ghost — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Infinite Draft Folder Ghost — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Infinite Draft Folder Ghost — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Infinite Draft Folder Ghost — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Infinite Draft Folder Ghost — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "bone_dust",
+      "name": "Infinite Draft Folder Ghost — Bone Dust",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "bone dust motes and pale grave-candle flicker along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shroud_mist",
+      "name": "Infinite Draft Folder Ghost — Shroud Mist",
+      "recipe": {
+        "background": {
+          "description": "shroud mist veil with tombstone silhouettes in cold grey fog"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "grave_ivy",
+      "name": "Infinite Draft Folder Ghost — Grave Ivy",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "grave ivy tendrils and wilted black rose pins at the temples"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Infinite Draft Folder Ghost — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Infinite Draft Folder Ghost — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Infinite Draft Folder Ghost — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Infinite Draft Folder Ghost — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Infinite Draft Folder Ghost — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Infinite Draft Folder Ghost — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Infinite Draft Folder Ghost — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Infinite Draft Folder Ghost — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Infinite Draft Folder Ghost — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Infinite Draft Folder Ghost — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Infinite Draft Folder Ghost — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Infinite Draft Folder Ghost — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Infinite Draft Folder Ghost — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Infinite Draft Folder Ghost — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Infinite Draft Folder Ghost — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Infinite Draft Folder Ghost — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Infinite Draft Folder Ghost — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Infinite Draft Folder Ghost — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Infinite Draft Folder Ghost — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Infinite Draft Folder Ghost — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Infinite Draft Folder Ghost — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Infinite Draft Folder Ghost — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Infinite Draft Folder Ghost — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Infinite Draft Folder Ghost — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Infinite Draft Folder Ghost — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Infinite Draft Folder Ghost — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Infinite Draft Folder Ghost — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Infinite Draft Folder Ghost — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Infinite Draft Folder Ghost — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Infinite Draft Folder Ghost — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Infinite Draft Folder Ghost — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Infinite Draft Folder Ghost — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Infinite Draft Folder Ghost — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Infinite Draft Folder Ghost — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Infinite Draft Folder Ghost — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Infinite Draft Folder Ghost — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Infinite Draft Folder Ghost — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Infinite Draft Folder Ghost — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Infinite Draft Folder Ghost — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Infinite Draft Folder Ghost — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Infinite Draft Folder Ghost — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Infinite Draft Folder Ghost — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Infinite Draft Folder Ghost — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Infinite Draft Folder Ghost — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Infinite Draft Folder Ghost — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Infinite Draft Folder Ghost — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Infinite Draft Folder Ghost — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Infinite Draft Folder Ghost — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Infinite Draft Folder Ghost — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Infinite Draft Folder Ghost — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Infinite Draft Folder Ghost — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Infinite Draft Folder Ghost — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Infinite Draft Folder Ghost — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Infinite Draft Folder Ghost — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Infinite Draft Folder Ghost — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Infinite Draft Folder Ghost — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Infinite Draft Folder Ghost — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Infinite Draft Folder Ghost — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Infinite Draft Folder Ghost — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Infinite Draft Folder Ghost — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Infinite Draft Folder Ghost — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Infinite Draft Folder Ghost — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Infinite Draft Folder Ghost sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Infinite Draft Folder Ghost — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Infinite Draft Folder Ghost realm backdrop with cinematic undead legion atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "infinite draft folder ghost-themed collar and shoulder armor with undead legion motifs along neckline"
+        },
+        "accessories": {
+          "primary": "infinite draft folder ghost sigil hair ornament glowing at the temple",
+          "secondary": "engraved infinite draft folder ghost ear cuff with thematic crystal",
+          "micro_details": "subtle infinite draft folder ghost marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, undead legion essence"
+        },
+        "vfx_sfx": {
+          "description": "infinite draft folder ghost aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating infinite draft folder ghost spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "undead_legion",
+        "collectionRecipeId": "pfp_infinite_draft_folder_ghost",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}

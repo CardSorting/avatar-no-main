@@ -1,0 +1,3606 @@
+{
+  "id": "neon_temple_graffiti_monk",
+  "name": "Neon Temple Graffiti Monk",
+  "category": "eastern_spirits",
+  "image": "../../media/neon_temple_graffiti_monk.png",
+  "collectionCategory": "eastern_spirits",
+  "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Neon Temple Graffiti Monk",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "spirit_herald",
+      "name": "Neon Temple Graffiti Monk — Spirit Herald",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "spirit herald fox-fire coronet with floating talisman nova ring"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Neon Temple Graffiti Monk",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks; spirit flame trails, paper-talisman sparks, and supernatural mist swirl"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait; torii silhouettes, floating ofuda, and spirit mask echoes in the fog"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm; otherworldly spirit charisma, supernatural glowing eyes, enigmatic poise"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Neon Temple Graffiti Monk",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks; spirit flame trails, paper-talisman sparks, and supernatural mist swirl; spirit realm ascension with fox-fire crown and floating ofuda nova"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait; torii silhouettes, floating ofuda, and spirit mask echoes in the fog; spirit procession silhouettes passing through shrine mist"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm; otherworldly spirit charisma, supernatural glowing eyes, enigmatic poise; yokai emperor poise, otherworldly lantern eyes, ancient playful menace"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "spirit_flame",
+      "name": "Neon Temple Graffiti Monk — Spirit Flame",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "spirit flame ribbons and paper-talisman sparks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "shrine_mist",
+      "name": "Neon Temple Graffiti Monk — Shrine Mist",
+      "recipe": {
+        "background": {
+          "description": "shrine mist atmosphere with lantern bokeh and torii silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ofuda_wreath",
+      "name": "Neon Temple Graffiti Monk — Ofuda Wreath",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating ofuda wreath charms and spirit seal paper flutter"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ink_wash",
+      "name": "Neon Temple Graffiti Monk — Ink Wash",
+      "recipe": {
+        "background": {
+          "description": "sumi ink wash backdrop with brushstroke mist and vermillion seal accents"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "moon_fox",
+      "name": "Neon Temple Graffiti Monk — Moon Fox",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "moon fox gaze with silver kitsune fire reflected in luminous pale eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "spirit_dynasty",
+      "name": "Neon Temple Graffiti Monk — Spirit Dynasty",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "spirit dynasty hair pins and shrine-court jade charms at the temples"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Neon Temple Graffiti Monk — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Neon Temple Graffiti Monk — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Neon Temple Graffiti Monk — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Neon Temple Graffiti Monk — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Neon Temple Graffiti Monk — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Neon Temple Graffiti Monk — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Neon Temple Graffiti Monk — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Neon Temple Graffiti Monk — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Neon Temple Graffiti Monk — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Neon Temple Graffiti Monk — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Neon Temple Graffiti Monk — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Neon Temple Graffiti Monk — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Neon Temple Graffiti Monk — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Neon Temple Graffiti Monk — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Neon Temple Graffiti Monk — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Neon Temple Graffiti Monk — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Neon Temple Graffiti Monk — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Neon Temple Graffiti Monk — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Neon Temple Graffiti Monk — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Neon Temple Graffiti Monk — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Neon Temple Graffiti Monk — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Neon Temple Graffiti Monk — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Neon Temple Graffiti Monk — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Neon Temple Graffiti Monk — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Neon Temple Graffiti Monk — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Neon Temple Graffiti Monk — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Neon Temple Graffiti Monk — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Neon Temple Graffiti Monk — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "talisman_ash",
+      "name": "Neon Temple Graffiti Monk — Talisman Ash",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "talisman ash motes and fox-fire cinders drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shrine_lantern",
+      "name": "Neon Temple Graffiti Monk — Shrine Lantern",
+      "recipe": {
+        "background": {
+          "description": "shrine lantern bokeh and torii-gate silhouettes in warm mist"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "spirit_bell",
+      "name": "Neon Temple Graffiti Monk — Spirit Bell",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny spirit bell charms and prayer bead loops glinting near the ears"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Neon Temple Graffiti Monk — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Neon Temple Graffiti Monk — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Neon Temple Graffiti Monk — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Neon Temple Graffiti Monk — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Neon Temple Graffiti Monk — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Neon Temple Graffiti Monk — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Neon Temple Graffiti Monk — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Neon Temple Graffiti Monk — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Neon Temple Graffiti Monk — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Neon Temple Graffiti Monk — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Neon Temple Graffiti Monk — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Neon Temple Graffiti Monk — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Neon Temple Graffiti Monk — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Neon Temple Graffiti Monk — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Neon Temple Graffiti Monk — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Neon Temple Graffiti Monk — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Neon Temple Graffiti Monk — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Neon Temple Graffiti Monk — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Neon Temple Graffiti Monk — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Neon Temple Graffiti Monk — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Neon Temple Graffiti Monk — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Neon Temple Graffiti Monk — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Neon Temple Graffiti Monk — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Neon Temple Graffiti Monk — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Neon Temple Graffiti Monk — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Neon Temple Graffiti Monk — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Neon Temple Graffiti Monk — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Neon Temple Graffiti Monk — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Neon Temple Graffiti Monk — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Neon Temple Graffiti Monk — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Neon Temple Graffiti Monk — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Neon Temple Graffiti Monk — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Neon Temple Graffiti Monk — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Neon Temple Graffiti Monk — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Neon Temple Graffiti Monk — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Neon Temple Graffiti Monk — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Neon Temple Graffiti Monk — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Neon Temple Graffiti Monk — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Neon Temple Graffiti Monk — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Neon Temple Graffiti Monk — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Neon Temple Graffiti Monk — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Neon Temple Graffiti Monk — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Neon Temple Graffiti Monk — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Neon Temple Graffiti Monk — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Neon Temple Graffiti Monk — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Neon Temple Graffiti Monk — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Neon Temple Graffiti Monk — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Neon Temple Graffiti Monk — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Neon Temple Graffiti Monk — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Neon Temple Graffiti Monk — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Neon Temple Graffiti Monk — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Neon Temple Graffiti Monk — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Neon Temple Graffiti Monk — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Neon Temple Graffiti Monk — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Neon Temple Graffiti Monk — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Neon Temple Graffiti Monk — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Neon Temple Graffiti Monk — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Neon Temple Graffiti Monk — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Neon Temple Graffiti Monk — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Neon Temple Graffiti Monk — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Neon Temple Graffiti Monk — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Neon Temple Graffiti Monk — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Neon Temple Graffiti Monk sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Neon Temple Graffiti Monk — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Neon Temple Graffiti Monk realm backdrop with cinematic eastern spirits atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "neon temple graffiti monk-themed collar and shoulder armor with eastern spirits motifs along neckline"
+        },
+        "accessories": {
+          "primary": "neon temple graffiti monk sigil hair ornament glowing at the temple",
+          "secondary": "engraved neon temple graffiti monk ear cuff with thematic crystal",
+          "micro_details": "subtle neon temple graffiti monk marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, eastern spirits essence"
+        },
+        "vfx_sfx": {
+          "description": "neon temple graffiti monk aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating neon temple graffiti monk spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "eastern_spirits",
+        "collectionRecipeId": "pfp_neon_temple_graffiti_monk",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}

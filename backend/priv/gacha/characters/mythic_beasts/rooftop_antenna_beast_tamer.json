@@ -1,0 +1,3609 @@
+{
+  "id": "rooftop_antenna_beast_tamer",
+  "name": "Rooftop Antenna Beast Tamer",
+  "category": "mythic_beasts",
+  "image": "../../media/rooftop_antenna_beast_tamer.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Rooftop Antenna Beast Tamer",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "banner_sovereign",
+      "name": "Rooftop Antenna Beast Tamer — Banner Sovereign",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "banner sovereign flare with ancient beast constellation crown and prestige ember wake"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Rooftop Antenna Beast Tamer",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks; mythic aura surge with particle embers, radiant scale glints, and heat-shimmer prestige glow"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait; floating rune sigils and legendary beast spirit echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm; apex mythic sovereignty, intensified eyes, commanding legendary presence"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Rooftop Antenna Beast Tamer",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks; mythic aura surge with particle embers, radiant scale glints, and heat-shimmer prestige glow; mythic transcendence flare with ancient scale constellation map across the skin"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait; floating rune sigils and legendary beast spirit echoes framing the portrait; primordial beast totems orbiting as golden spirit-glyphs"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm; apex mythic sovereignty, intensified eyes, commanding legendary presence; apex legendary transcendence, world-eater calm, divine predator poise"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "scale_sovereign",
+      "name": "Rooftop Antenna Beast Tamer — Scale Sovereign",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "dragon-scale shimmer and ancient beast-spirit embers across the face"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "skyfire_plume",
+      "name": "Rooftop Antenna Beast Tamer — Skyfire Plume",
+      "recipe": {
+        "background": {
+          "description": "skyfire plume backdrop with drifting feather-ash and thermal glow"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "primordial_crown",
+      "name": "Rooftop Antenna Beast Tamer — Primordial Crown",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "primordial beast horn crown fragments and ancient scale filigree"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "beastheart_flare",
+      "name": "Rooftop Antenna Beast Tamer — Beastheart Flare",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "beastheart flare eyes with primal gold ember pupils and apex calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "wyrm_echo",
+      "name": "Rooftop Antenna Beast Tamer — Wyrm Echo",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "wyrm echo spirit silhouette coiling behind the head in molten scale light"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "dynasty_scale",
+      "name": "Rooftop Antenna Beast Tamer — Dynasty Scale",
+      "recipe": {
+        "background": {
+          "description": "dynasty scale mural backdrop with ancient beast dynasty seal geometry"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Rooftop Antenna Beast Tamer — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Rooftop Antenna Beast Tamer — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Rooftop Antenna Beast Tamer — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Rooftop Antenna Beast Tamer — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Rooftop Antenna Beast Tamer — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Rooftop Antenna Beast Tamer — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Rooftop Antenna Beast Tamer — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Rooftop Antenna Beast Tamer — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Rooftop Antenna Beast Tamer — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Rooftop Antenna Beast Tamer — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Rooftop Antenna Beast Tamer — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Rooftop Antenna Beast Tamer — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Rooftop Antenna Beast Tamer — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Rooftop Antenna Beast Tamer — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Rooftop Antenna Beast Tamer — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Rooftop Antenna Beast Tamer — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Rooftop Antenna Beast Tamer — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Rooftop Antenna Beast Tamer — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Rooftop Antenna Beast Tamer — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Rooftop Antenna Beast Tamer — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Rooftop Antenna Beast Tamer — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Rooftop Antenna Beast Tamer — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Rooftop Antenna Beast Tamer — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Rooftop Antenna Beast Tamer — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Rooftop Antenna Beast Tamer — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Rooftop Antenna Beast Tamer — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Rooftop Antenna Beast Tamer — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Rooftop Antenna Beast Tamer — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "scale_dust",
+      "name": "Rooftop Antenna Beast Tamer — Scale Dust",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "fine scale dust motes catching torchlight across the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "claw_mark",
+      "name": "Rooftop Antenna Beast Tamer — Claw Mark",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "faint ritual claw-mark lines and feral gold eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_pelt",
+      "name": "Rooftop Antenna Beast Tamer — Ember Pelt",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ember pelt texture highlights and warm beast-fur glow along the shoulders"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Rooftop Antenna Beast Tamer — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Rooftop Antenna Beast Tamer — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Rooftop Antenna Beast Tamer — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Rooftop Antenna Beast Tamer — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Rooftop Antenna Beast Tamer — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Rooftop Antenna Beast Tamer — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Rooftop Antenna Beast Tamer — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Rooftop Antenna Beast Tamer — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Rooftop Antenna Beast Tamer — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Rooftop Antenna Beast Tamer — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Rooftop Antenna Beast Tamer — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Rooftop Antenna Beast Tamer — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Rooftop Antenna Beast Tamer — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Rooftop Antenna Beast Tamer — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Rooftop Antenna Beast Tamer — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Rooftop Antenna Beast Tamer — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Rooftop Antenna Beast Tamer — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Rooftop Antenna Beast Tamer — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Rooftop Antenna Beast Tamer — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Rooftop Antenna Beast Tamer — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Rooftop Antenna Beast Tamer — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Rooftop Antenna Beast Tamer — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Rooftop Antenna Beast Tamer — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Rooftop Antenna Beast Tamer — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Rooftop Antenna Beast Tamer — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Rooftop Antenna Beast Tamer — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Rooftop Antenna Beast Tamer — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Rooftop Antenna Beast Tamer — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Rooftop Antenna Beast Tamer — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Rooftop Antenna Beast Tamer — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Rooftop Antenna Beast Tamer — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Rooftop Antenna Beast Tamer — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Rooftop Antenna Beast Tamer — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Rooftop Antenna Beast Tamer — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Rooftop Antenna Beast Tamer — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Rooftop Antenna Beast Tamer — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Rooftop Antenna Beast Tamer — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Rooftop Antenna Beast Tamer — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Rooftop Antenna Beast Tamer — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Rooftop Antenna Beast Tamer — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Rooftop Antenna Beast Tamer — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Rooftop Antenna Beast Tamer — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Rooftop Antenna Beast Tamer — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Rooftop Antenna Beast Tamer — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Rooftop Antenna Beast Tamer — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Rooftop Antenna Beast Tamer — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Rooftop Antenna Beast Tamer — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Rooftop Antenna Beast Tamer — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Rooftop Antenna Beast Tamer — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Rooftop Antenna Beast Tamer — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Rooftop Antenna Beast Tamer — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Rooftop Antenna Beast Tamer — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Rooftop Antenna Beast Tamer — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Rooftop Antenna Beast Tamer — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Rooftop Antenna Beast Tamer — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Rooftop Antenna Beast Tamer — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Rooftop Antenna Beast Tamer — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Rooftop Antenna Beast Tamer — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Rooftop Antenna Beast Tamer — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Rooftop Antenna Beast Tamer — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Rooftop Antenna Beast Tamer — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Rooftop Antenna Beast Tamer — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Rooftop Antenna Beast Tamer sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Rooftop Antenna Beast Tamer — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Rooftop Antenna Beast Tamer realm backdrop with cinematic mythic beasts atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "rooftop antenna beast tamer-themed collar and shoulder armor with mythic beasts motifs along neckline"
+        },
+        "accessories": {
+          "primary": "rooftop antenna beast tamer sigil hair ornament glowing at the temple",
+          "secondary": "engraved rooftop antenna beast tamer ear cuff with thematic crystal",
+          "micro_details": "subtle rooftop antenna beast tamer marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, mythic beasts essence"
+        },
+        "vfx_sfx": {
+          "description": "rooftop antenna beast tamer aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating rooftop antenna beast tamer spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_rooftop_antenna_beast_tamer",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3609 @@
+{
+  "id": "cat_eyed_street_shrine_maiden",
+  "name": "Cat Eyed Street Shrine Maiden",
+  "category": "fae_sylvan",
+  "image": "../../media/cat_eyed_street_shrine_maiden.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+  "variationCount": 104,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Cat Eyed Street Shrine Maiden",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "court_enchantress",
+      "name": "Cat Eyed Street Shrine Maiden — Court Enchantress",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "fae court enchantress sparkle with living pollen crown and moonlit glamour"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Cat Eyed Street Shrine Maiden",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks; enchanted pollen sparkle, fairy dust trails, and soft woodland magic bloom"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait; blooming spirit flowers and arcane leaf spirals orbiting the temples"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm; timeless fae grace, luminous enchanted eyes, serene magical warmth"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Cat Eyed Street Shrine Maiden",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks; enchanted pollen sparkle, fairy dust trails, and soft woodland magic bloom; fae court coronation sparkle with living vine light filaments"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait; blooming spirit flowers and arcane leaf spirals orbiting the temples; fae court flower mandala blooming behind the head"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm; timeless fae grace, luminous enchanted eyes, serene magical warmth; immortal sylvan majesty, enchanted starlight eyes, timeless regal warmth"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "pollen_court",
+      "name": "Cat Eyed Street Shrine Maiden — Pollen Court",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "enchanted pollen court swirls and woodland spirit motes"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "moonpetal_veil",
+      "name": "Cat Eyed Street Shrine Maiden — Moonpetal Veil",
+      "recipe": {
+        "background": {
+          "description": "moonpetal veil bokeh with firefly constellation lights"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thorn_glamour",
+      "name": "Cat Eyed Street Shrine Maiden — Thorn Glamour",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "living thorn glamour vines curling along shoulders and collarbone"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "dew_spark",
+      "name": "Cat Eyed Street Shrine Maiden — Dew Spark",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "morning dew sparkles crystallizing along lashes and cheek freckles"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "grove_whisper",
+      "name": "Cat Eyed Street Shrine Maiden — Grove Whisper",
+      "recipe": {
+        "background": {
+          "description": "grove whisper canopy bokeh with ancient tree spirit light filtering through leaves"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "fae_dynasty",
+      "name": "Cat Eyed Street Shrine Maiden — Fae Dynasty",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "fae dynasty circlet leaves and court pollen jewels at the temples"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Cat Eyed Street Shrine Maiden — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Cat Eyed Street Shrine Maiden — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Cat Eyed Street Shrine Maiden — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Cat Eyed Street Shrine Maiden — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Cat Eyed Street Shrine Maiden — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Cat Eyed Street Shrine Maiden — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Cat Eyed Street Shrine Maiden — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Cat Eyed Street Shrine Maiden — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Cat Eyed Street Shrine Maiden — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Cat Eyed Street Shrine Maiden — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Cat Eyed Street Shrine Maiden — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Cat Eyed Street Shrine Maiden — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Cat Eyed Street Shrine Maiden — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Cat Eyed Street Shrine Maiden — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Cat Eyed Street Shrine Maiden — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Cat Eyed Street Shrine Maiden — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Cat Eyed Street Shrine Maiden — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Cat Eyed Street Shrine Maiden — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Cat Eyed Street Shrine Maiden — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Cat Eyed Street Shrine Maiden — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Cat Eyed Street Shrine Maiden — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Cat Eyed Street Shrine Maiden — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Cat Eyed Street Shrine Maiden — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Cat Eyed Street Shrine Maiden — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Cat Eyed Street Shrine Maiden — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Cat Eyed Street Shrine Maiden — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "celestial_shard",
+      "name": "Cat Eyed Street Shrine Maiden — Celestial Shard",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "celestial shard hair pins refracting starlight across the temples"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "inferno_lattice",
+      "name": "Cat Eyed Street Shrine Maiden — Inferno Lattice",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "inferno lattice heat grid glowing across the cheeks with prestige ember nodes"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 19
+        }
+      }
+    },
+    {
+      "id": "spore_drift",
+      "name": "Cat Eyed Street Shrine Maiden — Spore Drift",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "enchanted spore drift and mushroom-lantern motes around the ears"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bark_whisper",
+      "name": "Cat Eyed Street Shrine Maiden — Bark Whisper",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark whisper texture along shoulders with lichen freckles"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "spore_lantern",
+      "name": "Cat Eyed Street Shrine Maiden — Spore Lantern",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "spore lantern motes and bioluminescent mushroom lights behind the ears"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Cat Eyed Street Shrine Maiden — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Cat Eyed Street Shrine Maiden — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Cat Eyed Street Shrine Maiden — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Cat Eyed Street Shrine Maiden — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Cat Eyed Street Shrine Maiden — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Cat Eyed Street Shrine Maiden — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Cat Eyed Street Shrine Maiden — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Cat Eyed Street Shrine Maiden — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Cat Eyed Street Shrine Maiden — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Cat Eyed Street Shrine Maiden — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Cat Eyed Street Shrine Maiden — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Cat Eyed Street Shrine Maiden — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Cat Eyed Street Shrine Maiden — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Cat Eyed Street Shrine Maiden — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Cat Eyed Street Shrine Maiden — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Cat Eyed Street Shrine Maiden — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Cat Eyed Street Shrine Maiden — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Cat Eyed Street Shrine Maiden — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Cat Eyed Street Shrine Maiden — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Cat Eyed Street Shrine Maiden — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Cat Eyed Street Shrine Maiden — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Cat Eyed Street Shrine Maiden — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Cat Eyed Street Shrine Maiden — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Cat Eyed Street Shrine Maiden — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Cat Eyed Street Shrine Maiden — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Cat Eyed Street Shrine Maiden — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Cat Eyed Street Shrine Maiden — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Cat Eyed Street Shrine Maiden — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Cat Eyed Street Shrine Maiden — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Cat Eyed Street Shrine Maiden — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Cat Eyed Street Shrine Maiden — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Cat Eyed Street Shrine Maiden — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Cat Eyed Street Shrine Maiden — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Cat Eyed Street Shrine Maiden — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Cat Eyed Street Shrine Maiden — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Cat Eyed Street Shrine Maiden — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Cat Eyed Street Shrine Maiden — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Cat Eyed Street Shrine Maiden — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Cat Eyed Street Shrine Maiden — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Cat Eyed Street Shrine Maiden — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Cat Eyed Street Shrine Maiden — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Cat Eyed Street Shrine Maiden — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Cat Eyed Street Shrine Maiden — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Cat Eyed Street Shrine Maiden — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Cat Eyed Street Shrine Maiden — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Cat Eyed Street Shrine Maiden — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Cat Eyed Street Shrine Maiden — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Cat Eyed Street Shrine Maiden — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Cat Eyed Street Shrine Maiden — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Cat Eyed Street Shrine Maiden — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "pearl_haze",
+      "name": "Cat Eyed Street Shrine Maiden — Pearl Haze",
+      "recipe": {
+        "background": {
+          "description": "pearl haze iridescence with soft mother-of-pearl fog and nacre pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scarlet_thread",
+      "name": "Cat Eyed Street Shrine Maiden — Scarlet Thread",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "scarlet thread embroidery accents along collar with silk sheen highlights"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "umbral_weft",
+      "name": "Cat Eyed Street Shrine Maiden — Umbral Weft",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "umbral weft shadows stitching faint dark filaments across the brow"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "zephyr_trace",
+      "name": "Cat Eyed Street Shrine Maiden — Zephyr Trace",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "zephyr trace wind-kissed expression with airy sky-blue eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "amber_drizzle",
+      "name": "Cat Eyed Street Shrine Maiden — Amber Drizzle",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "amber drizzle droplets catching warm light along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "basalt_grain",
+      "name": "Cat Eyed Street Shrine Maiden — Basalt Grain",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "basalt grain texture freckles and volcanic stone dust along armor trim"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "citrine_glow",
+      "name": "Cat Eyed Street Shrine Maiden — Citrine Glow",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "description": "citrine glow ear beads and pale gold gem chips near the temples"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dewfall_mist",
+      "name": "Cat Eyed Street Shrine Maiden — Dewfall Mist",
+      "recipe": {
+        "background": {
+          "description": "dewfall mist morning haze with cool green bokeh and soft sun pins"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_fleck",
+      "name": "Cat Eyed Street Shrine Maiden — Ember Fleck",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "ember fleck sparks scattered across the temples like firefly ash"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frost_lace",
+      "name": "Cat Eyed Street Shrine Maiden — Frost Lace",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "frost lace filigree motes crystallizing in delicate patterns near the ears"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_mist",
+      "name": "Cat Eyed Street Shrine Maiden — Gilded Mist",
+      "recipe": {
+        "background": {
+          "description": "gilded mist veil with antique gold dust and soft imperial haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hex_dust",
+      "name": "Cat Eyed Street Shrine Maiden — Hex Dust",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "hex dust motes and tiny spell-grid particles orbiting the frame edges"
+        },
+        "facial_expression": {
+          "description": "Cat Eyed Street Shrine Maiden sovereign presence, luminous thematic eyes, commanding fantasy calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ivory_bloom",
+      "name": "Cat Eyed Street Shrine Maiden — Ivory Bloom",
+      "recipe": {
+        "background": {
+          "description": "Cat Eyed Street Shrine Maiden realm backdrop with cinematic fae sylvan atmosphere and depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "cat eyed street shrine maiden-themed collar and shoulder armor with fae sylvan motifs along neckline"
+        },
+        "accessories": {
+          "primary": "cat eyed street shrine maiden sigil hair ornament glowing at the temple",
+          "secondary": "engraved cat eyed street shrine maiden ear cuff with thematic crystal",
+          "micro_details": "subtle cat eyed street shrine maiden marking freckles along the cheekbones",
+          "material_notes": "forged metal, arcane crystal, fae sylvan essence"
+        },
+        "vfx_sfx": {
+          "description": "cat eyed street shrine maiden aura particles and prestige energy trails across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating cat eyed street shrine maiden spirit-glyphs and motif echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "ivory bloom complexion with porcelain-soft highlights and gentle poise"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_cat_eyed_street_shrine_maiden",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    }
+  ]
+}
