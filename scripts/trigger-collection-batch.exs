@@ -9,37 +9,6 @@ alias AvatarBackend.Batches
 alias AvatarBackend.CollectionCatalog
 
 defmodule CollectionRecipeSupport do
-  def recipe_to_prompt(id, recipe) do
-    lines =
-      [
-        "Transform this portrait into #{id} PFP style. Preserve face identity, bone structure, and pose from the base image.",
-        section("Background", recipe["background"]),
-        section("Costume", recipe["costume_visible_region_only"]),
-        section("Accessories", recipe["accessories"]),
-        section("VFX", recipe["vfx_sfx"]),
-        section("Additional elements", recipe["additional_elements"]),
-        section("Facial expression", recipe["facial_expression"])
-      ]
-      |> Enum.reject(&is_nil/1)
-
-    Enum.join(lines, " ")
-  end
-
-  defp section(_label, nil), do: nil
-  defp section(label, %{"description" => description}), do: "#{label}: #{description}"
-
-  defp section(label, map) when is_map(map) do
-    parts =
-      map
-      |> Enum.flat_map(fn
-        {_key, %{"description" => description}} when is_binary(description) -> [description]
-        {_key, value} when is_binary(value) -> [value]
-        _ -> []
-      end)
-
-    if parts == [], do: nil, else: "#{label}: #{Enum.join(parts, ", ")}"
-  end
-
   def load_recipes(path) do
     path |> File.read!() |> Jason.decode!()
   end
@@ -105,13 +74,13 @@ defmodule CollectionRecipeSupport do
         Map.put(spec, "collectionTiers", Enum.map(tiers, &normalize_tier/1))
 
       _ ->
-        Map.put(spec, "styleEdits", build_style_edits(category["styleEdits"] || []))
+        Map.put(spec, "styleEdits", build_style_edits(category["styleEdits"] || [], 1))
     end
   end
 
   defp normalize_tier(tier) do
     tier
-    |> Map.put("styleEdits", build_style_edits(Map.get(tier, "styleEdits", [])))
+    |> Map.put("styleEdits", build_style_edits(Map.get(tier, "styleEdits", []), Map.get(tier, "tier", 1)))
     |> Enum.reject(fn {_key, value} -> is_nil(value) end)
     |> Map.new()
   end
@@ -125,13 +94,21 @@ defmodule CollectionRecipeSupport do
     }
   end
 
-  defp build_style_edits(edits) do
+  defp build_style_edits(edits, tier \\ 1) do
     Enum.map(edits, fn
       %{"id" => id, "prompt" => prompt} ->
         %{"id" => id, "prompt" => prompt}
 
       %{"id" => id, "recipe" => recipe} ->
-        %{"id" => id, "prompt" => recipe_to_prompt(id, recipe)}
+        prompt =
+          if tier == 1 do
+            AvatarBackend.CollectionRecipes.collection_base_prompt(id, recipe)
+          else
+            name = AvatarBackend.CollectionRecipes.humanize_recipe_id(id)
+            AvatarBackend.CollectionRecipes.recipe_to_prompt(name, recipe, name)
+          end
+
+        %{"id" => id, "prompt" => prompt}
 
       %{"id" => id} ->
         %{"id" => id, "prompt" => "Apply #{id} styling while preserving face identity and pose"}

@@ -223,13 +223,29 @@ defmodule AvatarBackend.CollectionCatalog do
         Enum.map(Map.get(tier, "styleEdits", []), fn edit ->
           %{
             "id" => edit["id"],
-            "prompt" => CollectionRecipes.recipe_to_prompt(edit["id"], edit["recipe"])
+            "prompt" => collection_style_prompt(tier, edit)
           }
         end)
     }
     |> Enum.reject(fn {_key, value} -> is_nil(value) end)
     |> Map.new()
   end
+
+  defp collection_style_prompt(%{"tier" => 1}, %{"id" => id, "recipe" => recipe})
+       when is_binary(id) and is_map(recipe) do
+    CollectionRecipes.collection_base_prompt(id, recipe)
+  end
+
+  defp collection_style_prompt(_tier, %{"id" => id, "recipe" => recipe})
+       when is_binary(id) and is_map(recipe) do
+    name = CollectionRecipes.humanize_recipe_id(id)
+    CollectionRecipes.recipe_to_prompt(name, recipe, name)
+  end
+
+  defp collection_style_prompt(_tier, %{"id" => id, "prompt" => prompt}) when is_binary(id),
+    do: prompt
+
+  defp collection_style_prompt(_tier, _), do: nil
 
   defp matches_character?(character, subject) do
     character.id == subject or character.recipe_id == subject or

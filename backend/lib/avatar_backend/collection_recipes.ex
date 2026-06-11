@@ -4,6 +4,40 @@ defmodule AvatarBackend.CollectionRecipes do
   collection scripts, and batch automation.
   """
 
+  @collection_base_prefix "A close-up portrait of a"
+
+  @doc """
+  Prefix applied to tier-1 collection base-image prompts.
+  """
+  def collection_base_prefix, do: @collection_base_prefix
+
+  @doc """
+  Humanizes a collection recipe id such as `pfp_dragon` into `Dragon`.
+  """
+  def humanize_recipe_id(recipe_id) when is_binary(recipe_id) do
+    recipe_id
+    |> String.replace_prefix("pfp_", "")
+    |> String.split("_")
+    |> Enum.map_join(" ", &String.capitalize/1)
+  end
+
+  @doc """
+  Builds a tier-1 collection base-image prompt (text-to-image archetype generation).
+  """
+  def collection_base_prompt(recipe_id, recipe)
+      when is_binary(recipe_id) and is_map(recipe) do
+    subject = humanize_recipe_id(recipe_id) |> String.downcase()
+
+    recipe
+    |> Map.drop(["gachaTier", "collectionTier", "collectionCategory", "collectionRecipeId"])
+    |> recipe_sections()
+    |> then(fn sections ->
+      ([@collection_base_prefix <> " " <> subject <> "."] ++ sections)
+      |> Enum.reject(&is_nil/1)
+      |> Enum.join(" ")
+    end)
+  end
+
   @doc """
   Deep-merges overlay recipe sections onto a base recipe (used for ascended tiers).
   """
@@ -28,21 +62,28 @@ defmodule AvatarBackend.CollectionRecipes do
   """
   def recipe_to_prompt(style_name, recipe, character_name \\ "the character")
       when is_binary(style_name) and is_map(recipe) do
-    recipe = Map.drop(recipe, ["gachaTier", "collectionTier", "collectionCategory", "collectionRecipeId"])
-    lines =
+    recipe
+    |> Map.drop(["gachaTier", "collectionTier", "collectionCategory", "collectionRecipeId"])
+    |> then(fn cleaned ->
       [
         "Transform this portrait of #{character_name} into the #{style_name} look.",
-        "Preserve face identity, bone structure, and pose from the reference image.",
-        section("Background", recipe["background"] || recipe[:background]),
-        section("Costume", recipe["costume_visible_region_only"] || recipe[:costume_visible_region_only]),
-        section("Accessories", recipe["accessories"] || recipe[:accessories]),
-        section("VFX", recipe["vfx_sfx"] || recipe[:vfx_sfx]),
-        section("Additional elements", recipe["additional_elements"] || recipe[:additional_elements]),
-        section("Facial expression", recipe["facial_expression"] || recipe[:facial_expression])
+        "Preserve face identity, bone structure, and pose from the reference image."
+        | recipe_sections(cleaned)
       ]
       |> Enum.reject(&is_nil/1)
+      |> Enum.join(" ")
+    end)
+  end
 
-    Enum.join(lines, " ")
+  defp recipe_sections(recipe) do
+    [
+      section("Background", recipe["background"] || recipe[:background]),
+      section("Costume", recipe["costume_visible_region_only"] || recipe[:costume_visible_region_only]),
+      section("Accessories", recipe["accessories"] || recipe[:accessories]),
+      section("VFX", recipe["vfx_sfx"] || recipe[:vfx_sfx]),
+      section("Additional elements", recipe["additional_elements"] || recipe[:additional_elements]),
+      section("Facial expression", recipe["facial_expression"] || recipe[:facial_expression])
+    ]
   end
 
   defp section(_label, nil), do: nil

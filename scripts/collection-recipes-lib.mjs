@@ -1314,7 +1314,37 @@ export function section(label, value) {
   return parts.length ? `${label}: ${parts.join(', ')}` : null;
 }
 
-export function recipeToPrompt(id, recipe) {
+export const COLLECTION_BASE_PREFIX = 'A close-up portrait of a';
+
+export function humanizeRecipeId(recipeId) {
+  return recipeId
+    .replace(/^pfp_/, '')
+    .split('_')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
+
+export function collectionBasePrompt(recipeId, recipe) {
+  const subject = humanizeRecipeId(recipeId).toLowerCase();
+
+  return [
+    `${COLLECTION_BASE_PREFIX} ${subject}.`,
+    section('Background', recipe.background),
+    section('Costume', recipe.costume_visible_region_only),
+    section('Accessories', recipe.accessories),
+    section('VFX', recipe.vfx_sfx),
+    section('Additional elements', recipe.additional_elements),
+    section('Facial expression', recipe.facial_expression),
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
+export function recipeToPrompt(id, recipe, { mode = 'transform' } = {}) {
+  if (mode === 'base') {
+    return collectionBasePrompt(id, recipe);
+  }
+
   return [
     `Transform this portrait into ${id} PFP style. Preserve face identity, bone structure, and pose from the base image.`,
     section('Background', recipe.background),
@@ -1353,10 +1383,15 @@ export function listCategories(recipes) {
   });
 }
 
-function resolveStyleEdit(edit) {
+function resolveStyleEdit(edit, tier = 1) {
   if (edit.prompt) return edit;
   if (edit.recipe) {
-    return { id: edit.id, prompt: recipeToPrompt(edit.id, edit.recipe), recipe: edit.recipe };
+    const mode = tier === 1 ? 'base' : 'transform';
+    return {
+      id: edit.id,
+      prompt: recipeToPrompt(edit.id, edit.recipe, { mode }),
+      recipe: edit.recipe,
+    };
   }
   return edit;
 }
@@ -1381,12 +1416,12 @@ export function buildCategorySpec(recipes, categoryId) {
   if (Array.isArray(category.collectionTiers) && category.collectionTiers.length > 0) {
     spec.collectionTiers = category.collectionTiers.map((tier) => ({
       ...tier,
-      styleEdits: (tier.styleEdits || []).map(resolveStyleEdit),
+      styleEdits: (tier.styleEdits || []).map((edit) => resolveStyleEdit(edit, tier.tier)),
     }));
     return spec;
   }
 
-  spec.styleEdits = (category.styleEdits || []).map(resolveStyleEdit);
+  spec.styleEdits = (category.styleEdits || []).map((edit) => resolveStyleEdit(edit, 1));
   return spec;
 }
 
@@ -1397,7 +1432,7 @@ export function buildSpecs(recipes, { categoryId } = {}) {
       : (recipes.categories || []).map((category) => category.id);
 
   if (selected.length === 0) {
-    const legacyEdits = (recipes.styleEdits || []).map(resolveStyleEdit);
+    const legacyEdits = (recipes.styleEdits || []).map((edit) => resolveStyleEdit(edit, 1));
     if (legacyEdits.length === 0) return [];
     return [
       {

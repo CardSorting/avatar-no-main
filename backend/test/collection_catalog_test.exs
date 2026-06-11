@@ -1,7 +1,7 @@
 defmodule AvatarBackend.CollectionCatalogTest do
   use ExUnit.Case, async: true
 
-  alias AvatarBackend.CollectionCatalog
+  alias AvatarBackend.{CollectionCatalog, CollectionRecipes}
   alias AvatarBackend.Gacha.{Blueprint, Catalog}
 
   test "loads mirrored collection categories" do
@@ -16,6 +16,17 @@ defmodule AvatarBackend.CollectionCatalogTest do
     assert spec["category"] == "mythic_beasts"
     assert length(spec["collectionTiers"]) >= 2
     assert length(hd(spec["collectionTiers"])["styleEdits"]) == 110
+
+    tier_one = Enum.find(spec["collectionTiers"], &(&1["tier"] == 1))
+    dragon = Enum.find(tier_one["styleEdits"], &(&1["id"] == "pfp_dragon"))
+
+    assert String.starts_with?(dragon["prompt"], CollectionRecipes.collection_base_prefix())
+    assert dragon["prompt"] =~ "dragon"
+    refute String.starts_with?(dragon["prompt"], "Transform this portrait")
+
+    tier_two = Enum.find(spec["collectionTiers"], &(&1["tier"] == 2))
+    ascended = hd(tier_two["styleEdits"])
+    assert String.starts_with?(ascended["prompt"], "Transform this portrait")
   end
 
   test "gacha collection characters mirror collection recipe ids" do
