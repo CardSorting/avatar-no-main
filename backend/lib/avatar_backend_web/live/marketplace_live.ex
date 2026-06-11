@@ -1279,6 +1279,110 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     end
   end
 
+  @impl true
+  def handle_info(:refresh_recent_sales, socket) do
+    if socket.assigns[:poll_paused] do
+      Process.send_after(self(), :refresh_recent_sales, @poll_pause_retry_ms)
+      {:noreply, socket}
+    else
+      do_refresh_recent_sales(socket)
+    end
+  end
+
+  @impl true
+  def handle_info(:refresh_index, socket) do
+    if socket.assigns[:poll_paused] do
+      Process.send_after(self(), :refresh_index, @poll_pause_retry_ms)
+      {:noreply, socket}
+    else
+      do_refresh_index(socket)
+    end
+  end
+
+  @impl true
+  def handle_info(:refresh_ending_soon, socket) do
+    if socket.assigns[:poll_paused] do
+      Process.send_after(self(), :refresh_ending_soon, @poll_pause_retry_ms)
+      {:noreply, socket}
+    else
+      do_refresh_ending_soon(socket)
+    end
+  end
+
+  @impl true
+  def handle_info(:refresh_collection, socket) do
+    if socket.assigns[:poll_paused] do
+      Process.send_after(self(), :refresh_collection, @poll_pause_retry_ms)
+      {:noreply, socket}
+    else
+      do_refresh_collection(socket)
+    end
+  end
+
+  @impl true
+  def handle_info(:refresh_listing, socket) do
+    if socket.assigns[:poll_paused] do
+      Process.send_after(self(), :refresh_listing, @poll_pause_retry_ms)
+      {:noreply, socket}
+    else
+      do_refresh_listing(socket)
+    end
+  end
+
+  @impl true
+  def handle_info({:load_character_page, params}, socket) do
+    socket =
+      socket
+      |> apply_action(:character, params)
+      |> assign(:page_loading, false)
+      |> then(fn sock ->
+        if Phoenix.LiveView.connected?(sock) do
+          character_id = get_in(sock.assigns, [:character, "character", "id"])
+
+          if is_binary(character_id) do
+            MarketplaceLiveSync.subscribe_character(sock, character_id)
+          else
+            sock
+          end
+        else
+          sock
+        end
+      end)
+
+    if Phoenix.LiveView.connected?(socket) do
+      Process.send_after(self(), :refresh_collection, @collection_refresh_ms)
+    end
+
+    {:noreply, socket}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:auction:" <> _} = broadcast, socket) do
+    {:noreply, MarketplaceLiveSync.handle_auction_event(socket, broadcast)}
+  end
+
+  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:character:" <> _} = broadcast, socket) do
+    {:noreply, MarketplaceLiveSync.handle_auction_event(socket, broadcast)}
+  end
+
+  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:ending_soon"} = broadcast, socket) do
+    {:noreply, MarketplaceLiveSync.handle_auction_event(socket, broadcast)}
+  end
+
+  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:user:" <> _} = broadcast, socket) do
+    {:noreply, MarketplaceLiveSync.handle_user_event(socket, broadcast)}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_changed", payload: %{banner: banner}}, socket) do
+    {:noreply, assign(socket, :rotation_banner, banner)}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: payload}, socket) do
+    {:noreply, GachaLiveSync.handle_pull_collected(socket, payload)}
+  end
+
   defp do_refresh_activity(socket) do
     if socket.assigns.live_action == :my and is_binary(socket.assigns.user_id) do
       uid = socket.assigns.user_id
@@ -1351,16 +1455,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     end
   end
 
-  @impl true
-  def handle_info(:refresh_recent_sales, socket) do
-    if socket.assigns[:poll_paused] do
-      Process.send_after(self(), :refresh_recent_sales, @poll_pause_retry_ms)
-      {:noreply, socket}
-    else
-      do_refresh_recent_sales(socket)
-    end
-  end
-
   defp do_refresh_recent_sales(socket) do
     if socket.assigns.live_action == :recent_sales do
       socket =
@@ -1378,16 +1472,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       {:noreply, socket}
     else
       {:noreply, socket}
-    end
-  end
-
-  @impl true
-  def handle_info(:refresh_index, socket) do
-    if socket.assigns[:poll_paused] do
-      Process.send_after(self(), :refresh_index, @poll_pause_retry_ms)
-      {:noreply, socket}
-    else
-      do_refresh_index(socket)
     end
   end
 
@@ -1414,16 +1498,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     end
   end
 
-  @impl true
-  def handle_info(:refresh_ending_soon, socket) do
-    if socket.assigns[:poll_paused] do
-      Process.send_after(self(), :refresh_ending_soon, @poll_pause_retry_ms)
-      {:noreply, socket}
-    else
-      do_refresh_ending_soon(socket)
-    end
-  end
-
   defp do_refresh_ending_soon(socket) do
     if socket.assigns.live_action == :ending_soon do
       socket =
@@ -1442,16 +1516,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       {:noreply, socket}
     else
       {:noreply, socket}
-    end
-  end
-
-  @impl true
-  def handle_info(:refresh_collection, socket) do
-    if socket.assigns[:poll_paused] do
-      Process.send_after(self(), :refresh_collection, @poll_pause_retry_ms)
-      {:noreply, socket}
-    else
-      do_refresh_collection(socket)
     end
   end
 
@@ -1485,16 +1549,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       {:noreply, socket}
     else
       {:noreply, socket}
-    end
-  end
-
-  @impl true
-  def handle_info(:refresh_listing, socket) do
-    if socket.assigns[:poll_paused] do
-      Process.send_after(self(), :refresh_listing, @poll_pause_retry_ms)
-      {:noreply, socket}
-    else
-      do_refresh_listing(socket)
     end
   end
 
@@ -1545,60 +1599,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     else
       {:noreply, socket}
     end
-  end
-
-  @impl true
-  def handle_info({:load_character_page, params}, socket) do
-    socket =
-      socket
-      |> apply_action(:character, params)
-      |> assign(:page_loading, false)
-      |> then(fn sock ->
-        if Phoenix.LiveView.connected?(sock) do
-          character_id = get_in(sock.assigns, [:character, "character", "id"])
-
-          if is_binary(character_id) do
-            MarketplaceLiveSync.subscribe_character(sock, character_id)
-          else
-            sock
-          end
-        else
-          sock
-        end
-      end)
-
-    if Phoenix.LiveView.connected?(socket) do
-      Process.send_after(self(), :refresh_collection, @collection_refresh_ms)
-    end
-
-    {:noreply, socket}
-  end
-
-  @impl true
-  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:auction:" <> _} = broadcast, socket) do
-    {:noreply, MarketplaceLiveSync.handle_auction_event(socket, broadcast)}
-  end
-
-  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:character:" <> _} = broadcast, socket) do
-    {:noreply, MarketplaceLiveSync.handle_auction_event(socket, broadcast)}
-  end
-
-  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:ending_soon"} = broadcast, socket) do
-    {:noreply, MarketplaceLiveSync.handle_auction_event(socket, broadcast)}
-  end
-
-  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:user:" <> _} = broadcast, socket) do
-    {:noreply, MarketplaceLiveSync.handle_user_event(socket, broadcast)}
-  end
-
-  @impl true
-  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_changed", payload: %{banner: banner}}, socket) do
-    {:noreply, assign(socket, :rotation_banner, banner)}
-  end
-
-  @impl true
-  def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: payload}, socket) do
-    {:noreply, GachaLiveSync.handle_pull_collected(socket, payload)}
   end
 
   @impl true
