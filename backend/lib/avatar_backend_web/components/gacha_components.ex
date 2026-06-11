@@ -8,7 +8,7 @@ defmodule AvatarBackendWeb.GachaComponents do
   def nav_tabs(assigns) do
     ~H"""
     <nav class="gacha-tabs" aria-label="Forge sections">
-      <.tab_link label="Featured banner" to={~p"/forge"} active={@active == :featured} />
+      <.tab_link label="Open packs" to={~p"/forge"} active={@active == :featured} />
       <.tab_link label="All cases" to={~p"/forge/cases"} active={@active == :cases} />
       <.tab_link
         label={watchlist_tab_label(@watchlist_featured_count)}
@@ -45,7 +45,7 @@ defmodule AvatarBackendWeb.GachaComponents do
       phx-value-character-id={@character_id}
       class={["gacha-watch-btn", @watched && "gacha-watch-btn-active"]}
       aria-pressed={@watched}
-      title={if @watched, do: "Stop watching this collection", else: "Notify when this collection is featured"}
+      title={if @watched, do: "Stop watching this collection", else: "Save this collection to your watchlist"}
     >
       {if @watched, do: "★ Watching", else: "☆ Watch"}
     </button>
@@ -59,7 +59,7 @@ defmodule AvatarBackendWeb.GachaComponents do
     <section :if={@notifications != []} class="panel gacha-notification-banner" role="status">
       <div>
         <span class="gacha-label">Watchlist alert</span>
-        <h2>Watched collections are live</h2>
+        <h2>Watched collections have stock</h2>
         <ul class="gacha-notification-list">
           <li :for={note <- @notifications}>{note.message}</li>
         </ul>
@@ -76,7 +76,7 @@ defmodule AvatarBackendWeb.GachaComponents do
 
   attr :pulls, :list, required: true
   attr :title, :string, default: "Recent community pulls"
-  attr :subtitle, :string, default: "Latest avatars opened from featured banner packs."
+  attr :subtitle, :string, default: "Latest avatars opened from Forge packs."
   attr :feed_id, :string, default: "main"
   attr :limit, :integer, default: 8
 
@@ -140,7 +140,7 @@ defmodule AvatarBackendWeb.GachaComponents do
   def live_stats_strip(assigns) do
     ~H"""
     <div id="gacha-live-stats-strip" class="gacha-live-stats" data-gacha-live-stats>
-      <span><span data-stat="featured_live">{@stats.featured_live}</span> featured cases live</span>
+      <span><span data-stat="featured_live">{@stats.featured_live}</span> collections available</span>
       <span><span data-stat="cards_remaining">{@stats.cards_remaining}</span> cards remaining</span>
       <span><span data-stat="pulls_today">{@stats.pulls_today}</span> pulls in 24h</span>
     </div>
@@ -154,7 +154,7 @@ defmodule AvatarBackendWeb.GachaComponents do
     <section class="panel">
       <h1>Watchlist</h1>
       <p class="lead">
-        Save collections you care about. We highlight when they return to the featured banner.
+        Save collections you care about. We highlight when they still have stock available.
       </p>
 
       <div :if={@entries == []} class="gacha-empty">
@@ -177,7 +177,7 @@ defmodule AvatarBackendWeb.GachaComponents do
             <span class={["status-pill", entry.featured_now && "completed"]}>{entry.rotation_label}</span>
             <div class="watchlist-card-actions">
               <.watch_button character_id={entry.id} watched={true} />
-              <a :if={entry.featured_now} href={~p"/forge"} class="gacha-inline-link">Open featured pack</a>
+              <a :if={entry.featured_now} href={~p"/forge"} class="gacha-inline-link">Open a pack</a>
               <a href={~p"/marketplace/characters/#{entry.id}"} class="gacha-inline-link">Marketplace</a>
             </div>
           </div>
@@ -194,22 +194,20 @@ defmodule AvatarBackendWeb.GachaComponents do
     <section class="panel marketplace-banner-strip">
       <div class="marketplace-banner-strip-head">
         <div>
-          <span class="gacha-label">Featured forge banner</span>
+          <span class="gacha-label">Forge collections</span>
           <h2>{@banner.headline}</h2>
           <p class="gacha-hint">{@banner.pull_summary.status_label}</p>
         </div>
-        <.countdown_timer
-          time={@banner.time_remaining}
-          ends_at={@banner.ends_at}
-          starts_at={@banner.starts_at}
-          label="Banner ends"
-          suffix="strip"
-        />
       </div>
       <div class="marketplace-banner-strip-names">
-        <span :for={character <- @banner.characters} class="status-pill completed">{character.name}</span>
+        <span
+          :for={character <- @banner.characters}
+          class={["status-pill", character.status == "live" && "completed"]}
+        >
+          {character.name}
+        </span>
       </div>
-      <a href={~p"/forge"} class="gacha-inline-link">Open packs on featured banner →</a>
+      <a href={~p"/forge"} class="gacha-inline-link">Open packs in the Forge →</a>
     </section>
     """
   end
@@ -220,7 +218,7 @@ defmodule AvatarBackendWeb.GachaComponents do
     ~H"""
     <div :if={@stats} class="gacha-stats-strip">
       <article class="gacha-stat-card">
-        <span class="gacha-stat-label">Featured pool</span>
+        <span class="gacha-stat-label">Pool stock</span>
         <strong>{@stats.pool_summary.featured_slots_label}</strong>
       </article>
       <article class="gacha-stat-card">
@@ -245,19 +243,12 @@ defmodule AvatarBackendWeb.GachaComponents do
     <section class="panel rotation-hero">
       <div class="rotation-hero-top">
         <div>
-          <span class="gacha-label rotation-hero-badge">Limited time</span>
+          <span class="gacha-label rotation-hero-badge">All collections</span>
           <h1 class="rotation-hero-title">{@banner.headline}</h1>
           <p class="rotation-hero-lead">{@banner.subheadline}</p>
-          <p class="rotation-hero-meta">{@banner.cycle_label} · {@banner.roster_size} total collections</p>
+          <p class="rotation-hero-meta">{@banner.roster_size} total collections</p>
           <p :if={@banner.pull_summary.odds_label} class="rotation-odds-label">{@banner.pull_summary.odds_label}</p>
         </div>
-        <.countdown_timer
-          time={@banner.time_remaining}
-          ends_at={@banner.ends_at}
-          starts_at={@banner.starts_at}
-          label="Banner ends in"
-          suffix="hero"
-        />
       </div>
 
       <div class="rotation-banner-grid">
@@ -269,7 +260,7 @@ defmodule AvatarBackendWeb.GachaComponents do
       </div>
 
       <p class="gacha-hint rotation-banner-foot">
-        {@banner.pull_summary.status_label}. {@banner.upcoming_starts_label}.
+        {@banner.pull_summary.status_label}
       </p>
     </section>
     """
@@ -283,20 +274,13 @@ defmodule AvatarBackendWeb.GachaComponents do
     <section class="landing-banner-teaser landing-shell">
       <div class="landing-banner-teaser-head">
         <div>
-          <p class="landing-section-kicker">⏳ LIMITED-TIME BANNER</p>
+          <p class="landing-section-kicker">🎴 ALL COLLECTIONS</p>
           <h2 class="landing-banner-teaser-title">{@banner.headline}</h2>
           <p class="landing-banner-teaser-copy">{@banner.subheadline}</p>
         </div>
-        <.countdown_timer
-          time={@banner.time_remaining}
-          ends_at={@banner.ends_at}
-          starts_at={@banner.starts_at}
-          label="Ends in"
-          suffix="teaser"
-        />
       </div>
 
-      <div class="landing-banner-carousel" tabindex="0" aria-label="Featured collections carousel">
+      <div class="landing-banner-carousel" tabindex="0" aria-label="Collections carousel">
         <article :for={character <- @banner.characters} class="landing-banner-teaser-card">
           <div class="landing-banner-teaser-media">
             <img
@@ -322,7 +306,7 @@ defmodule AvatarBackendWeb.GachaComponents do
           href={if @authenticated, do: ~p"/forge", else: ~p"/login"}
           class="landing-btn-primary"
         >
-          {if @authenticated, do: "Open featured pack", else: "Sign in to pull"}
+          {if @authenticated, do: "Open a pack", else: "Sign in to pull"}
         </a>
         <a href={~p"/marketplace"} class="landing-btn-ghost">Browse marketplace</a>
       </div>
@@ -333,9 +317,9 @@ defmodule AvatarBackendWeb.GachaComponents do
   attr :banner, :map, required: true
   attr :avatars, :list, required: true
   attr :category_tabs, :list, required: true
-  attr :rotation_tabs, :list, required: true
+  attr :stock_tabs, :list, required: true
   attr :selected_category, :string, required: true
-  attr :selected_rotation, :string, required: true
+  attr :selected_stock, :string, required: true
   attr :stats, :map, default: nil
   attr :authenticated, :boolean, default: false
 
@@ -344,31 +328,24 @@ defmodule AvatarBackendWeb.GachaComponents do
     <section id="showroom-grid" class="landing-preview-banner landing-shell">
       <div class="landing-preview-banner-head">
         <div>
-          <p class="landing-section-kicker">⏳ LIMITED-TIME BANNER</p>
+          <p class="landing-section-kicker">🎴 ALL COLLECTIONS</p>
           <h2 class="landing-section-title">{@banner.headline}</h2>
           <p class="landing-section-copy">
-            {@banner.subheadline} Browse portrait previews from every collection in the current rotation cycle.
+            {@banner.subheadline} Browse portrait previews from every collection in the catalog.
           </p>
           <.live_stats_strip :if={@stats} stats={@stats} />
         </div>
-        <.countdown_timer
-          time={@banner.time_remaining}
-          ends_at={@banner.ends_at}
-          starts_at={@banner.starts_at}
-          label="Banner ends"
-          suffix="preview"
-        />
       </div>
 
-      <div class="landing-sort-tabs" role="tablist" aria-label="Filter by rotation status">
+      <div class="landing-sort-tabs" role="tablist" aria-label="Filter by stock status">
         <button
-          :for={{id, label} <- @rotation_tabs}
+          :for={{id, label} <- @stock_tabs}
           type="button"
-          phx-click="set_preview_rotation"
-          phx-value-rotation={id}
-          class={["landing-sort-tab", @selected_rotation == id && "active"]}
+          phx-click="set_preview_stock"
+          phx-value-stock={id}
+          class={["landing-sort-tab", @selected_stock == id && "active"]}
           role="tab"
-          aria-selected={@selected_rotation == id}
+          aria-selected={@selected_stock == id}
         >
           {label}
         </button>
@@ -392,7 +369,7 @@ defmodule AvatarBackendWeb.GachaComponents do
         <div class="landing-empty">
           <div class="landing-empty-icon">🎴</div>
           <h3>No Previews in This Filter</h3>
-          <p>Try another rotation stage or collection category to see portrait previews.</p>
+          <p>Try another stock filter or collection category to see portrait previews.</p>
           <button type="button" phx-click="reset_preview_filters" class="landing-reset-btn">
             Reset filters
           </button>
@@ -429,7 +406,7 @@ defmodule AvatarBackendWeb.GachaComponents do
           href={if @authenticated, do: ~p"/forge", else: ~p"/login"}
           class="landing-btn-primary"
         >
-          {if @authenticated, do: "Open featured pack", else: "Sign in to pull"}
+          {if @authenticated, do: "Open a pack", else: "Sign in to pull"}
         </a>
         <a href={~p"/forge/cases"} class="landing-btn-ghost">Browse all cases</a>
       </div>
@@ -460,9 +437,8 @@ defmodule AvatarBackendWeb.GachaComponents do
   defp case_filters do
     [
       {"all", "All cases"},
-      {"featured", "Featured now"},
-      {"upcoming", "Up next"},
-      {"waiting", "Later"}
+      {"available", "Available"},
+      {"sold_out", "Sold out"}
     ]
   end
 
@@ -554,7 +530,7 @@ defmodule AvatarBackendWeb.GachaComponents do
   end
 
   defp watchlist_tab_label(0), do: "Watchlist"
-  defp watchlist_tab_label(count), do: "Watchlist (#{count} live)"
+  defp watchlist_tab_label(count), do: "Watchlist (#{count} available)"
 
   attr :time, :map, required: true
   attr :ends_at, :string, default: nil
@@ -604,27 +580,22 @@ defmodule AvatarBackendWeb.GachaComponents do
   def how_it_works(assigns) do
     ~H"""
     <details class="panel gacha-faq">
-      <summary>How the featured banner works</summary>
+      <summary>How the Forge works</summary>
       <ol class="gacha-faq-list">
         <li>
-          <strong>Featured banner</strong> — Only 3 character collections are open for pack pulls at a time,
-          like a limited-time gacha banner.
+          <strong>All collections</strong> — Every character collection is always visible. Open packs from
+          any collection that still has stock.
         </li>
         <li>
           <strong>Sealed cases</strong> — Each character has a fixed number of cards in its case. Opening a
           pack uses one card from that case.
         </li>
         <li>
-          <strong>Timer</strong> — When the countdown ends, a new trio of collections becomes featured.
+          <strong>Sold out</strong> — When a case is fully opened, it stays in the catalog marked as sold out.
+          Browse <a href={~p"/forge/cases"}>All cases</a> to see what's still available.
         </li>
         <li>
-          <strong>Sold out</strong> — If every featured case empties before the timer, you cannot pull
-          until the next rotation — even when other collections still have sealed stock. Browse
-          <a href={~p"/forge/cases"}>All cases</a> to see what's left off-banner.
-        </li>
-        <li>
-          <strong>Watchlist</strong> — Tap ☆ Watch on any case to get alerted when it returns to the
-          featured banner.
+          <strong>Watchlist</strong> — Tap ☆ Watch on any case to save it to your watchlist.
         </li>
       </ol>
     </details>

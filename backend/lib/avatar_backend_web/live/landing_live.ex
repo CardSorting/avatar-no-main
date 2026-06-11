@@ -28,10 +28,10 @@ defmodule AvatarBackendWeb.LandingLive do
        recent_pulls_limit: 8,
        preview_avatars: PreviewAvatars.from_banner(banner),
        preview_category_tabs: PreviewAvatars.category_tabs(banner),
-       preview_rotation_tabs: PreviewAvatars.rotation_tabs(),
+       preview_stock_tabs: PreviewAvatars.stock_tabs(),
        preview_category: "all",
-       preview_rotation: "live",
-       visible_previews: preview_visible(banner, "all", "live"),
+       preview_stock: "all",
+       visible_previews: preview_visible(banner, "all", "all"),
        toast_message: nil
      )
 
@@ -95,21 +95,21 @@ defmodule AvatarBackendWeb.LandingLive do
               Limited avatar <span class="landing-title-accent">collections</span>, one open market.
             </h1>
             <p class="landing-lead">
-              Open sealed packs from the featured Forge banner to mint character avatars into your inventory.
+              Open sealed packs from any available collection to mint character avatars into your inventory.
               Every pull belongs to a collection hub — browse live auctions, bid with credits, and list the avatars
               you've collected when you're ready to trade.
             </p>
 
             <div class="landing-hero-actions">
               <a href={if @user_id, do: "/forge", else: "/login"} class="landing-btn-primary">
-                {if @user_id, do: "Open featured pack", else: "Sign in to pull"}
+                {if @user_id, do: "Open a pack", else: "Sign in to pull"}
               </a>
               <a href="/marketplace" class="landing-btn-ghost">Browse marketplace</a>
             </div>
 
             <div class="landing-stats">
               <div id="gacha-hero-stats" class="landing-stats-live" data-gacha-live-stats>
-                <span>🟢 <span data-stat="featured_live">{@gacha_live_stats.featured_live}</span> Collections Live</span>
+                <span>🟢 <span data-stat="featured_live">{@gacha_live_stats.featured_live}</span> Collections Available</span>
                 <span>📦 <span data-stat="cards_remaining">{@gacha_live_stats.cards_remaining}</span> Cards in Pool</span>
                 <span>🎴 <span data-stat="pulls_today">{@gacha_live_stats.pulls_today}</span> Pulls in 24h</span>
               </div>
@@ -131,9 +131,9 @@ defmodule AvatarBackendWeb.LandingLive do
         banner={@rotation_banner}
         avatars={@visible_previews}
         category_tabs={@preview_category_tabs}
-        rotation_tabs={@preview_rotation_tabs}
+        stock_tabs={@preview_stock_tabs}
         selected_category={@preview_category}
-        selected_rotation={@preview_rotation}
+        selected_stock={@preview_stock}
         stats={@gacha_live_stats}
         authenticated={@user_id != nil}
       />
@@ -143,7 +143,7 @@ defmodule AvatarBackendWeb.LandingLive do
           pulls={@recent_pulls}
           feed_id="landing"
           title="Live pull feed"
-          subtitle="See what the community is opening from the featured banner right now."
+          subtitle="See what the community is opening from the Forge right now."
         />
       </div>
 
@@ -157,12 +157,12 @@ defmodule AvatarBackendWeb.LandingLive do
     {:noreply, refresh_preview_filters(socket, preview_category: category)}
   end
 
-  def handle_event("set_preview_rotation", %{"rotation" => rotation}, socket) do
-    {:noreply, refresh_preview_filters(socket, preview_rotation: rotation)}
+  def handle_event("set_preview_stock", %{"stock" => stock}, socket) do
+    {:noreply, refresh_preview_filters(socket, preview_stock: stock)}
   end
 
   def handle_event("reset_preview_filters", _params, socket) do
-    {:noreply, refresh_preview_filters(socket, preview_category: "all", preview_rotation: "live")}
+    {:noreply, refresh_preview_filters(socket, preview_category: "all", preview_stock: "all")}
   end
 
   defp load_rotation_banner, do: LiveUiSync.unwrap_rotation_banner(Gacha.rotation_banner())
@@ -175,7 +175,7 @@ defmodule AvatarBackendWeb.LandingLive do
       preview_visible(
         socket.assigns.rotation_banner,
         socket.assigns.preview_category,
-        socket.assigns.preview_rotation
+        socket.assigns.preview_stock
       )
     )
   end
@@ -189,16 +189,16 @@ defmodule AvatarBackendWeb.LandingLive do
       preview_avatars: avatars,
       preview_category_tabs: PreviewAvatars.category_tabs(banner),
       visible_previews:
-        PreviewAvatars.filter(avatars, socket.assigns.preview_rotation, socket.assigns.preview_category)
+        PreviewAvatars.filter(avatars, socket.assigns.preview_stock, socket.assigns.preview_category)
     )
   end
 
-  defp preview_visible(nil, _category, _rotation), do: []
+  defp preview_visible(nil, _category, _stock), do: []
 
-  defp preview_visible(banner, category, rotation) do
+  defp preview_visible(banner, category, stock) do
     banner
     |> PreviewAvatars.from_banner()
-    |> PreviewAvatars.filter(rotation, category)
+    |> PreviewAvatars.filter(stock, category)
   end
 
   defp load_marketplace_overview do
@@ -243,7 +243,7 @@ defmodule AvatarBackendWeb.LandingLive do
           <span class="landing-hero-stock">{@character.remaining}/{@character.capacity}</span>
         </div>
         <p class="landing-hero-collection-blurb">
-          Mint from the featured banner or bid on avatars collectors have already listed in this hub.
+          Open packs from the Forge or bid on avatars collectors have already listed in this hub.
         </p>
         <span class="landing-hero-card-cta">View collection →</span>
       </div>
@@ -268,7 +268,7 @@ defmodule AvatarBackendWeb.LandingLive do
 
   defp hero_badge_label(%{exhausted: true}), do: "SOLD OUT"
   defp hero_badge_label(%{status_label: label}) when is_binary(label), do: String.upcase(label)
-  defp hero_badge_label(_), do: "LIVE ON BANNER"
+  defp hero_badge_label(_), do: "AVAILABLE"
 
   defp format_category(category) when is_binary(category) do
     category

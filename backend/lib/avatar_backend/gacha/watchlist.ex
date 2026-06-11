@@ -1,8 +1,6 @@
 defmodule AvatarBackend.Gacha.Watchlist do
   @moduledoc """
-  Per-user character watchlists for featured-banner alerts.
-
-  Mirrors familiar "notify me when this banner returns" patterns from gacha games.
+  Per-user character watchlists for saved collections.
   """
   use GenServer
 
@@ -28,12 +26,12 @@ defmodule AvatarBackend.Gacha.Watchlist do
     GenServer.call(__MODULE__, {:toggle, uid, character_id})
   end
 
-  @doc "Enriched watchlist entries with current rotation status labels."
+  @doc "Enriched watchlist entries with current stock status labels."
   def entries_for(uid) when is_binary(uid) do
     with {:ok, banner} <- Rotation.current_banner(),
          {:ok, index} <- Catalog.load_index() do
       character_map = Map.new(index.characters, &{&1.id, &1})
-      status_map = rotation_status_map(banner)
+      status_map = stock_status_map(banner)
 
       uid
       |> list()
@@ -54,7 +52,7 @@ defmodule AvatarBackend.Gacha.Watchlist do
                 rotation_status: status.status,
                 rotation_label: status.label,
                 featured_now: status.status == "live",
-                upcoming: status.status == "upcoming"
+                upcoming: false
               }
             ]
         end
@@ -64,14 +62,10 @@ defmodule AvatarBackend.Gacha.Watchlist do
     end
   end
 
-  @doc "Unread watchlist notifications for the current banner cycle."
-  def pending_notifications(uid, banner) when is_binary(uid) and is_map(banner) do
-    GenServer.call(__MODULE__, {:pending_notifications, uid, banner})
-  end
+  @doc "Unread watchlist notifications (unused without banner rotation)."
+  def pending_notifications(_uid, _banner), do: []
 
-  def pending_notifications(_, _), do: []
-
-  @doc "Characters on the watchlist that are on the featured banner."
+  @doc "Watched characters that still have stock available."
   def featured_alerts(uid, banner) when is_binary(uid) and is_map(banner) do
     active = MapSet.new(banner.active_character_ids)
 
@@ -84,7 +78,7 @@ defmodule AvatarBackend.Gacha.Watchlist do
       %{
         character_id: character_id,
         name: character && character.name,
-        message: "#{character_name(character)} is live on the featured banner"
+        message: "#{character_name(character)} has stock available"
       }
     end)
   end
@@ -140,67 +134,23 @@ defmodule AvatarBackend.Gacha.Watchlist do
   end
 
   @impl true
-  def handle_call({:pending_notifications, uid, banner}, _from, state) do
-    last_seen = Map.get(state.last_seen_cycle, uid)
-
-    notifications =
-      if last_seen != banner.cycle_index do
-        featured_alerts_from_state(state, uid, banner)
-      else
-        []
-      end
-
-    {:reply, notifications, state}
-  end
-
-  @impl true
   def handle_call(:reset, _from, _state) do
     File.rm(persistence_path())
     {:reply, :ok, %{by_user: %{}, last_seen_cycle: %{}}}
   end
 
-  defp featured_alerts_from_state(state, uid, banner) do
-    active = MapSet.new(banner.active_character_ids)
-
-    state.by_user
-    |> Map.get(uid, [])
-    |> Enum.filter(&MapSet.member?(active, &1))
-    |> Enum.map(fn character_id ->
-      character = Enum.find(banner.characters, &(&1.id == character_id))
-
-      %{
-        character_id: character_id,
-        name: character && character.name,
-        message: "#{character_name(character)} is live on the featured banner"
-      }
+  defp stock_status_map(banner) do
+    Map.new(banner.characters, fn character ->
+      {character.id,
+       %{
+         status: if(character.exhausted, do: "sold_out", else: "live"),
+         label: if(character.exhausted, do: "Sold out", else: "Available")
+       }}
     end)
   end
 
-  defp rotation_status_map(banner) do
-    featured =
-      Map.new(banner.characters, fn character ->
-        {character.id,
-         %{
-           status: if(character.exhausted, do: "sold_out", else: "live"),
-           label: if(character.exhausted, do: "Featured · sold out", else: "Featured · live now")
-         }}
-      end)
-
-    upcoming =
-      Map.new(banner.upcoming, fn character ->
-        {character.id, %{status: "upcoming", label: "Up next · #{banner.upcoming_starts_label}"}}
-      end)
-
-    waiting =
-      Map.new(banner.waiting, fn character ->
-        {character.id, %{status: "waiting", label: "Later rotation"}}
-      end)
-
-    featured |> Map.merge(upcoming) |> Map.merge(waiting)
-  end
-
   defp default_status do
-    %{status: "waiting", label: "Later rotation"}
+    %{status: "sold_out", label: "Sold out"}
   end
 
   defp character_name(%{name: name}), do: name

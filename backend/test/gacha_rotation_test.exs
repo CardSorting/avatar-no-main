@@ -14,74 +14,63 @@ defmodule AvatarBackend.GachaRotationTest do
     :ok
   end
 
-  test "banner features up to three characters from one category per cycle" do
+  test "banner lists all character collections" do
     assert {:ok, banner} = Rotation.current_banner()
-    assert length(banner.characters) in 1..3
-    assert banner.per_cycle == 3
-    assert banner.cycle_total >= 3
-    assert banner.seconds_remaining > 0
-    assert is_binary(banner.time_remaining_label)
+    assert {:ok, index} = Catalog.load_index()
+    assert length(banner.characters) == length(index.characters)
     assert length(banner.active_character_ids) == length(banner.characters)
-    assert banner.featured_category != nil
-    assert banner.headline == "Limited-Time Banner"
-    assert banner.cycle_label =~ "Banner"
+    assert banner.headline == "Character Collections"
+    assert banner.cycle_label == "All collections"
+    assert banner.upcoming == []
+    assert banner.waiting == []
+    assert banner.schedule == []
   end
 
-  test "banner includes countdown parts and upcoming preview" do
+  test "characters are marked live or sold out" do
     assert {:ok, banner} = Rotation.current_banner()
-    assert %{days: _, hours: _, minutes: _, seconds: _} = banner.time_remaining
-    assert length(banner.upcoming) in 1..3
-    assert Enum.all?(banner.upcoming, &(&1.status == "upcoming"))
-    assert length(banner.schedule) == banner.cycle_total
-    assert Enum.count(banner.schedule, & &1.active) == 1
+
+    assert Enum.all?(banner.characters, &(&1.status in ["live", "sold_out"]))
+
+    assert Enum.all?(banner.characters, fn character ->
+             case character.status do
+               "live" -> character.status_label == "Available"
+               "sold_out" -> character.status_label == "Sold out"
+             end
+           end)
   end
 
-  test "filter_available_slots limits pulls to the active rotation" do
-    assert {:ok, banner} = Rotation.current_banner()
-    active = MapSet.new(banner.active_character_ids)
+  test "filter_available_slots does not restrict pulls" do
+    all_slots = Stock.available_slots()
 
     filtered =
       Stock.available_slots()
       |> Rotation.filter_available_slots()
 
-    assert Enum.all?(filtered, fn {character_id, _} -> MapSet.member?(active, character_id) end)
+    assert filtered == all_slots
   end
 
-  test "pulls fail when featured rotation stock is gone but other cases remain" do
+  test "pulls work from any collection with stock" do
     assert {:ok, banner} = Rotation.current_banner()
-    off_rotation_id = off_rotation_character_id(banner)
-
-    exhaust_featured_pool()
-
-    if off_rotation_id do
-      assert Stock.character_remaining(off_rotation_id) > 0
-      assert {:error, :rotation_exhausted} = Gacha.create_pull("rotation-user")
-
-      assert {:ok, exhausted_banner} = Rotation.current_banner()
-      assert exhausted_banner.pull_summary.can_pull == false
-      assert exhausted_banner.pool_summary.off_rotation_slots > 0
-      assert exhausted_banner.pull_summary.status_label =~ "other collections"
-    end
+    assert length(banner.active_character_ids) > 0
+    assert {:ok, _} = Gacha.create_pull("catalog-user")
   end
 
-  test "rotation_banner exposes cycle expiry metadata and pull summary" do
+  test "rotation_banner exposes pull summary" do
     assert {:ok, banner} = Gacha.rotation_banner()
-    assert banner.ends_at
-    assert banner.starts_at
-    assert banner.cycle_index >= 0
     assert is_map(banner.pull_summary)
     assert is_boolean(banner.pull_summary.can_pull)
     assert is_binary(banner.pull_summary.odds_label)
-    assert is_binary(banner.upcoming_starts_label)
     assert banner.pool_summary.featured_slots >= 0
+    assert banner.pool_summary.off_rotation_slots == 0
   end
 
   test "presenter emits API-friendly keys" do
     assert {:ok, banner} = Gacha.rotation_banner()
     json = AvatarBackend.Gacha.Presenter.rotation_banner(banner)
-    assert json["cycleIndex"] == banner.cycle_index
+    assert json["cycleIndex"] == 0
     assert json["pullSummary"]["canPull"] == banner.pull_summary.can_pull
     assert json["poolSummary"]["featuredSlots"] == banner.pool_summary.featured_slots
+    assert json["poolSummary"]["offRotationSlots"] == 0
   end
 
   test "portrait_url returns path when image exists" do
@@ -91,48 +80,5 @@ defmodule AvatarBackend.GachaRotationTest do
       nil -> :ok
       meta -> assert Catalog.portrait_url(meta) =~ "/gacha/characters/"
     end
-  end
-
-  defp exhaust_featured_pool do
-    if Rotation.featured_pool_slots() > 0 do
-      assert {:ok, banner} = Rotation.current_banner()
-
-      for character_id <- banner.active_character_ids do
-        exhaust_character(character_id)
-      end
-
-      exhaust_featured_pool()
-    end
-  end
-
-  defp exhaust_character(character_id) do
-    {:ok, index} = Catalog.load_index()
-    character = Enum.find(index.characters, &(&1.id == character_id))
-
-    for variation <- character.variations do
-      exhaust_variation(character_id, character, variation)
-    end
-  end
-
-  defp exhaust_variation(character_id, character, variation) do
-    case Registry.claim_instance(character_id, variation.id, "exhaust-#{variation.id}", %{
-           display_name: "X",
-           character_name: character.name,
-           variation_name: variation.name
-         }) do
-      {:ok, _} -> exhaust_variation(character_id, character, variation)
-      {:error, :sold_out} -> :ok
-    end
-  end
-
-  defp off_rotation_character_id(banner) do
-    active = MapSet.new(banner.active_character_ids)
-
-    {:ok, index} = Catalog.load_index()
-
-    index.characters
-    |> Enum.map(& &1.id)
-    |> Enum.reject(&MapSet.member?(active, &1))
-    |> List.first()
   end
 end

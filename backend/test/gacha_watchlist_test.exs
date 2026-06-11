@@ -26,21 +26,20 @@ defmodule AvatarBackend.GachaWatchlistTest do
     assert is_boolean(hd(entries).featured_now)
   end
 
-  test "featured_alerts returns watched characters on the live banner" do
+  test "featured_alerts returns watched characters with stock" do
     assert {:ok, banner} = Rotation.current_banner()
-    featured_id = hd(banner.active_character_ids)
+    available_id = hd(banner.active_character_ids)
 
-    Watchlist.toggle("user-a", featured_id)
+    Watchlist.toggle("user-a", available_id)
     alerts = Watchlist.featured_alerts("user-a", banner)
 
     assert length(alerts) == 1
-    assert hd(alerts).character_id == featured_id
+    assert hd(alerts).character_id == available_id
   end
 
-  test "schedule includes starts_in_label for each cycle" do
+  test "banner has no rotation schedule" do
     assert {:ok, banner} = Gacha.rotation_banner()
-    assert Enum.all?(banner.schedule, &Map.has_key?(&1, :starts_in_label))
-    assert Enum.count(banner.schedule, & &1.active) == 1
+    assert banner.schedule == []
   end
 
   test "GET /api/gacha/watchlist requires auth", %{conn: conn} do

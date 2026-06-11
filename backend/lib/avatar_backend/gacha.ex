@@ -28,7 +28,7 @@ defmodule AvatarBackend.Gacha do
   @doc "Returns sealed-case pool stats for the UI."
   def stats, do: Catalog.stats()
 
-  @doc "Returns the active timed character banner cycle (3 collections per rotation)."
+  @doc "Returns the full character collection catalog with stock status."
   def rotation_banner, do: Rotation.current_banner()
 
   @doc "Loads forge page context in one pass (stats, banner, portrait urls)."
@@ -268,25 +268,18 @@ defmodule AvatarBackend.Gacha do
   end
 
   defp pick_pair(index, uid \\ nil) do
-    available =
-      Stock.available_slots()
-      |> Rotation.filter_available_slots()
+    available = Stock.available_slots()
 
-    cond do
-      available == [] and Stock.available_slots() != [] ->
-        {:error, :rotation_exhausted}
+    if available == [] do
+      {:error, :sold_out}
+    else
+      ctx = banner_context()
 
-      available == [] ->
-        {:error, :sold_out}
-
-      true ->
-        ctx = banner_context()
-
-        Pool.pick(index, available,
-          uid: uid,
-          featured_category: ctx.category,
-          spotlight_character_id: ctx.spotlight_id
-        )
+      Pool.pick(index, available,
+        uid: uid,
+        featured_category: ctx.category,
+        spotlight_character_id: ctx.spotlight_id
+      )
     end
   end
 

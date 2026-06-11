@@ -120,7 +120,7 @@ defmodule AvatarBackendWeb.ForgeLive do
       <div class="gacha-window">
         <span class="gacha-label">Open a pack</span>
         <p class="gacha-pool">
-          Pull from the featured banner — {@stats.booster_case.cards_per_pack} cards per pack
+          Pull from any available collection — {@stats.booster_case.cards_per_pack} cards per pack
         </p>
         <p class="gacha-hint">
           Each case holds {@stats.booster_case.total_cards} cards across
@@ -140,10 +140,6 @@ defmodule AvatarBackendWeb.ForgeLive do
       </div>
       <p :if={@banner} class="gacha-hint gacha-pull-note">{@banner.pull_summary.status_label}</p>
     </section>
-
-    <GachaComponents.upcoming_strip :if={@banner} characters={@banner.upcoming} />
-
-    <GachaComponents.rotation_schedule :if={@banner} schedule={@banner.schedule} />
 
     <GachaComponents.recent_pulls_feed pulls={@recent_pulls} feed_id="forge" limit={6} />
 
@@ -184,8 +180,8 @@ defmodule AvatarBackendWeb.ForgeLive do
     <section class="panel">
       <h1>All character cases</h1>
       <p class="lead">
-        Browse every sealed case in the catalog. Only featured collections (see
-        <a href={~p"/forge"}>Featured banner</a>) can be pulled right now.
+        Browse every sealed case in the catalog. Open packs from any collection with stock remaining on the
+        <a href={~p"/forge"}>Forge</a>.
       </p>
 
       <GachaComponents.case_filter_tabs active={@case_filter} />
@@ -199,7 +195,7 @@ defmodule AvatarBackendWeb.ForgeLive do
       </div>
 
       <p :if={@visible_characters == []} class="gacha-empty-inline">
-        No cases match this filter. Try another tab or check the featured banner.
+        No cases match this filter. Try another tab.
       </p>
 
       <div class="case-grid">
@@ -207,9 +203,7 @@ defmodule AvatarBackendWeb.ForgeLive do
           :for={character <- @visible_characters}
           class={[
             "case-card",
-            character.exhausted && "case-card-exhausted",
-            featured?(@banner, character.id) && "case-card-featured",
-            waiting?(@banner, character.id) && "case-card-waiting"
+            character.exhausted && "case-card-exhausted"
           ]}
         >
           <div class="case-card-media">
@@ -223,15 +217,8 @@ defmodule AvatarBackendWeb.ForgeLive do
           </div>
           <div class="case-card-head">
             <h3>{character.name}</h3>
-            <span :if={featured?(@banner, character.id)} class="status-pill completed">featured</span>
-            <span :if={upcoming?(@banner, character.id)} class="status-pill">up next</span>
-            <span :if={character.exhausted} class="status-pill cancelled">case empty</span>
-            <span
-              :if={not character.exhausted and not featured?(@banner, character.id) and not upcoming?(@banner, character.id)}
-              class="status-pill"
-            >
-              later rotation
-            </span>
+            <span :if={character.exhausted} class="status-pill cancelled">sold out</span>
+            <span :if={not character.exhausted} class="status-pill completed">available</span>
           </div>
           <p class="job-subtitle">{format_category(character.category)}</p>
           <p class="case-progress">
@@ -381,12 +368,6 @@ defmodule AvatarBackendWeb.ForgeLive do
          |> put_flash(:info, "Opened a pack — #{pull.display_name}")
          |> push_navigate(to: ~p"/batches/#{batch.id}")}
 
-      {:error, :rotation_exhausted} ->
-        {:noreply,
-         socket
-         |> assign_forge(pulling: false)
-         |> put_flash(:error, rotation_exhausted_message(socket.assigns.banner))}
-
       {:error, reason} ->
         {:noreply,
          socket
@@ -414,7 +395,7 @@ defmodule AvatarBackendWeb.ForgeLive do
         {:noreply,
          socket
          |> assign_forge()
-         |> put_flash(:info, "Watching this collection — we'll highlight it on the featured banner")}
+         |> put_flash(:info, "Watching this collection — saved to your watchlist")}
 
       {:ok, false} ->
         {:noreply,
@@ -444,17 +425,7 @@ defmodule AvatarBackendWeb.ForgeLive do
 
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_changed", payload: _payload}, socket) do
-    previous_cycle = socket.assigns.rotation_cycle_index
-    socket = assign_forge(socket)
-
-    socket =
-      if previous_cycle != nil and previous_cycle != socket.assigns.rotation_cycle_index do
-        put_flash(socket, :info, rotation_flash(socket.assigns.banner, socket.assigns.user_id))
-      else
-        socket
-      end
-
-    {:noreply, socket}
+    {:noreply, assign_forge(socket)}
   end
 
   defp assign_forge(socket, opts \\ []) do
@@ -502,17 +473,6 @@ defmodule AvatarBackendWeb.ForgeLive do
     assign_forge(socket)
   end
 
-  defp rotation_flash(banner, uid) do
-    alerts = Gacha.watchlist_featured_alerts(uid, banner)
-
-    if alerts != [] do
-      names = alerts |> Enum.map(& &1.name) |> Enum.join(", ")
-      "Featured banner rotated — #{names} from your watchlist are live"
-    else
-      "Featured banner rotated — new collections are live"
-    end
-  end
-
   defp cycle_index(%{cycle_index: index}), do: index
   defp cycle_index(_), do: nil
 
@@ -522,7 +482,7 @@ defmodule AvatarBackendWeb.ForgeLive do
   defp tab_active(:collection), do: :collection
   defp tab_active(_), do: :featured
 
-  defp page_title(:index), do: "Featured Banner · Forge"
+  defp page_title(:index), do: "Open Packs · Forge"
   defp page_title(:cases), do: "All Cases · Forge"
   defp page_title(:watchlist), do: "Watchlist · Forge"
   defp page_title(:collection), do: "My avatars · Forge"
@@ -530,18 +490,17 @@ defmodule AvatarBackendWeb.ForgeLive do
 
   defp breadcrumb_page(:cases), do: "All cases"
   defp breadcrumb_page(:watchlist), do: "Watchlist"
-  defp breadcrumb_page(:index), do: "Featured banner"
+  defp breadcrumb_page(:index), do: "Open packs"
   defp breadcrumb_page(_), do: "Forge"
 
   defp featured_stats(stats, banner) do
     Map.put(stats, :pool_summary, banner.pool_summary)
   end
 
-  defp filtered_characters(%{stats: %{characters: characters}, banner: banner, case_filter: filter}) do
+  defp filtered_characters(%{stats: %{characters: characters}, case_filter: filter}) do
     case filter do
-      "featured" -> Enum.filter(characters, &featured?(banner, &1.id))
-      "upcoming" -> Enum.filter(characters, &upcoming?(banner, &1.id))
-      "waiting" -> Enum.filter(characters, &waiting?(banner, &1.id))
+      "available" -> Enum.filter(characters, &(not &1.exhausted))
+      "sold_out" -> Enum.filter(characters, & &1.exhausted)
       _ -> characters
     end
   end
@@ -553,39 +512,15 @@ defmodule AvatarBackendWeb.ForgeLive do
 
   defp can_pull?(_, _), do: false
 
-  defp featured?(nil, _id), do: false
-  defp featured?(%{active_character_ids: ids}, id) when is_list(ids), do: id in ids
-
-  defp upcoming?(nil, _id), do: false
-
-  defp upcoming?(%{upcoming: upcoming}, id) when is_list(upcoming) do
-    Enum.any?(upcoming, &(&1.id == id))
-  end
-
-  defp waiting?(banner, id), do: not featured?(banner, id) and not upcoming?(banner, id)
-
   defp pull_label(true, _, _), do: "Opening pack…"
 
   defp pull_label(_, %{remaining_collectibles: 0}, _), do: "All cases empty"
 
-  defp pull_label(_, _, nil), do: "Open featured pack"
+  defp pull_label(_, _, nil), do: "Open a pack"
 
-  defp pull_label(_, _, %{pull_summary: %{can_pull: true}}), do: "Open featured pack"
+  defp pull_label(_, _, %{pull_summary: %{can_pull: true}}), do: "Open a pack"
 
-  defp pull_label(_, _, %{pool_summary: %{off_rotation_slots: slots}}) when slots > 0,
-    do: "Featured cases empty"
-
-  defp pull_label(_, _, _), do: "Featured banner sold out"
-
-  defp rotation_exhausted_message(%{pool_summary: %{off_rotation_slots: slots}}) when slots > 0 do
-    "Featured cases are empty — #{slots} cards remain in other collections. Browse All Cases or wait for the next banner."
-  end
-
-  defp rotation_exhausted_message(_),
-    do: "Featured banner cases are empty — try again when the next rotation starts"
-
-  defp pull_error(:rotation_exhausted),
-    do: rotation_exhausted_message(nil)
+  defp pull_label(_, _, _), do: "All collections sold out"
 
   defp pull_error(:sold_out), do: "Every sealed case has been fully opened"
   defp pull_error(:catalog_not_found), do: "Gacha catalog is missing"

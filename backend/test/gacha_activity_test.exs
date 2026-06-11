@@ -42,13 +42,13 @@ defmodule AvatarBackend.GachaActivityTest do
     assert is_integer(stats.pulls_today)
   end
 
-  test "watchlist notifications clear after acknowledge" do
+  test "watchlist notifications are unused without banner rotation" do
     assert {:ok, banner} = Gacha.rotation_banner()
-    featured_id = hd(banner.active_character_ids)
+    available_id = hd(banner.active_character_ids)
 
-    Watchlist.toggle("notify-user", featured_id)
+    Watchlist.toggle("notify-user", available_id)
 
-    assert length(Watchlist.pending_notifications("notify-user", banner)) > 0
+    assert Watchlist.pending_notifications("notify-user", banner) == []
     :ok = Watchlist.acknowledge_banner("notify-user", banner.cycle_index)
     assert Watchlist.pending_notifications("notify-user", banner) == []
   end

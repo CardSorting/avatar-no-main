@@ -62,7 +62,7 @@ defmodule AvatarBackend.Gacha.Activity do
   defp banner_featured_live(nil), do: 0
 
   defp banner_featured_live(%{characters: characters}) do
-    Enum.count(characters, &(not &1.exhausted))
+    Enum.count(characters, &(&1.status == "live"))
   end
 
   defp pulls_in_last_hours(hours) do
