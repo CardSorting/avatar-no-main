@@ -21,7 +21,7 @@ Rough sequencing for contributors — not hard release dates.
 | **M1** | Marketplace realtime & quality | PubSub bids, LiveView tests, client countdown hook | **Done** (12 LiveView tests) |
 | **M2** | Content completeness | All 9 character portraits; rotation exhaustion copy | **Done** |
 | **M3** | Integrator & ops | Marketplace OpenAPI, CI on PR, Firestore staging soak | In progress (CI + OpenAPI done) |
-| **M4** | Engagement & growth | Saved listings, email/push watchlist, price history | In progress (saved listings shipped) |
+| **M4** | Engagement & growth | Saved listings, email/push watchlist, price history | In progress (saved listings + price history shipped) |
 
 M1 and M2 can proceed in parallel (different skill sets: Elixir LiveView vs. art/catalog).
 
@@ -62,7 +62,7 @@ What the app does today — documented in detail in the linked guides.
 - Firebase auth (browser session + bearer API)
 - Draft legal pages at `/legal/terms`, `/legal/privacy`, `/legal/marketplace`
 - File-backed gacha registry/watchlist; in-memory dev marketplace/batches; Firestore prod path for batches, ledger, marketplace
-- **219** ExUnit tests; OpenAPI for batches and marketplace
+- **220+** ExUnit tests; OpenAPI for batches and marketplace
 
 → [Development](development.md), [Authentication](authentication.md), [Marketplace API](marketplace-api.md)
 

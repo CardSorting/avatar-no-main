@@ -71,7 +71,7 @@ defmodule AvatarBackend.GachaActivityTest do
 
     assert_receive %Phoenix.Socket.Broadcast{
       event: "pull_collected",
-      payload: %{pull: %{id: ^inst}}
+      payload: %{pull: %{id: ^inst, owner_uid: "user-broadcast"}}
     }
   end
 

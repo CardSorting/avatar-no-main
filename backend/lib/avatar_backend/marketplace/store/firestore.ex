@@ -222,6 +222,7 @@ defmodule AvatarBackend.Marketplace.Store.Firestore do
     |> maybe_status(Keyword.get(opts, :status))
     |> maybe_seller(Keyword.get(opts, :seller_uid))
     |> maybe_bidder(Keyword.get(opts, :bidder_uid))
+    |> maybe_buyer(Keyword.get(opts, :buyer_uid))
     |> maybe_ending_soon(Keyword.get(opts, :ending_soon, false))
     |> sort_auctions(Keyword.get(opts, :sort, :ending_soon))
   end
@@ -248,6 +249,9 @@ defmodule AvatarBackend.Marketplace.Store.Firestore do
 
   defp maybe_bidder(auctions, nil), do: auctions
   defp maybe_bidder(auctions, bidder_uid), do: Enum.filter(auctions, &(&1.highest_bidder_uid == bidder_uid))
+
+  defp maybe_buyer(auctions, nil), do: auctions
+  defp maybe_buyer(auctions, buyer_uid), do: Enum.filter(auctions, &(&1.buyer_uid == buyer_uid))
 
   defp maybe_ending_soon(auctions, false), do: auctions
 

@@ -67,8 +67,9 @@ Bids spend **ledger credits**, not on-chain tokens.
 | Action | Ledger effect |
 |--------|---------------|
 | Place bid | Debit bidder (escrow) |
-| Outbid | Refund previous high bidder |
-| Win at settle | Debit winner (final), credit seller |
+| Place bid | Debit bidder; escrow held in `sys:revenue` |
+| Outbid | Refund previous high bidder from escrow |
+| Win at settle | Transfer escrow to seller (no second buyer debit) |
 | Cancel (no bids) | No credit movement |
 
 Production requires `require_spend_request_id: true` for spend operations.
@@ -90,9 +91,13 @@ Production requires `require_spend_request_id: true` for spend operations.
 
 On successful settlement:
 
-1. Registry updates `owner_uid` on the `collectible_id`
-2. Auction marked `sold` with `buyer_uid`, `sold_at`
-3. Hub `total_sold` increments; `floor_price` may update
+1. Winning bid credits move from escrow (`sys:revenue`) to the seller
+2. Registry updates `owner_uid` on the `collectible_id` via `transfer_ownership/3`
+3. Auction marked `sold` with `buyer_uid`, `sold_at`
+4. Hub `total_sold` increments; `floor_price` may update
+5. PubSub notifies buyer (`collectible_acquired`) and seller (`collectible_sold`)
+
+**User inventory surfaces:** Forge **My avatars** (`Gacha.collection/1` / `Registry.list_inventory/1` — pending + collected), marketplace **Purchases** (won) and **Sales** (sold) tabs, plus `GET /api/marketplace/collection`. Pending pulls show `listingStatus: generating` with `batchPath` until the image is ready.
 
 Listing the same look again requires a new pull — instances are unique `inst_*` rows even when visuals match.
 

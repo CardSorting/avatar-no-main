@@ -4,7 +4,7 @@ defmodule AvatarBackendWeb.LiveUser do
   import Phoenix.LiveView
 
   def on_mount(:default, _params, session, socket) do
-    {:cont, assign_user(socket, session)}
+    {:cont, socket |> assign_user(session) |> assign_layout_defaults()}
   end
 
   def on_mount(:require_auth, _params, session, socket) do
@@ -14,7 +14,8 @@ defmodule AvatarBackendWeb.LiveUser do
          socket
          |> assign(:user_id, uid)
          |> assign(:firebase_uid, uid)
-         |> assign(:user_email, email)}
+         |> assign(:user_email, email)
+         |> assign_layout_defaults()}
 
       _ ->
         {:halt, redirect(socket, to: "/login")}
@@ -27,7 +28,7 @@ defmodule AvatarBackendWeb.LiveUser do
         {:halt, redirect(socket, to: "/forge")}
 
       _ ->
-        {:cont, assign_user(socket, session)}
+        {:cont, socket |> assign_user(session) |> assign_layout_defaults()}
     end
   end
 
@@ -38,6 +39,10 @@ defmodule AvatarBackendWeb.LiveUser do
     |> assign(:user_id, uid)
     |> assign(:firebase_uid, uid)
     |> assign(:user_email, email)
+  end
+
+  defp assign_layout_defaults(socket) do
+    assign_new(socket, :nav_active, fn -> nil end)
   end
 
   defp session_user(session) do

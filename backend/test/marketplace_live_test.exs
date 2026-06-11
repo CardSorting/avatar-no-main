@@ -41,7 +41,22 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
 
     {:ok, _view, html} = live(conn, "/marketplace/my")
 
-    assert html =~ "My activity" or html =~ "Selling" or html =~ "Winning"
+    assert html =~ "My activity"
+    assert html =~ "Selling"
+    assert html =~ "Purchases"
+    assert html =~ "Sales"
+    assert html =~ "My avatars"
+  end
+
+  test "signed-in marketplace home shows inventory quick bar when user owns avatars", %{conn: conn} do
+    uid = "lv-inventory"
+    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    {_seller, _collectible_id, _character} = seed_collected_avatar(uid)
+
+    {:ok, _view, html} = live(conn, "/marketplace")
+
+    assert html =~ "Your inventory"
+    assert html =~ "My avatars"
   end
 
   test "listing detail includes live countdown hook for active auction", %{conn: conn} do

@@ -1,6 +1,6 @@
 defmodule AvatarBackendWeb.LegalLive do
   @moduledoc """
-  Draft legal and policy pages — terms, privacy, marketplace rules.
+  Legal and policy pages — terms, privacy, marketplace rules.
   """
   use AvatarBackendWeb, :live_view
 
@@ -8,7 +8,7 @@ defmodule AvatarBackendWeb.LegalLive do
 
   @impl true
   def mount(_params, _session, socket) do
-    {:ok, assign(socket, :nav_active, nil)}
+    {:ok, socket}
   end
 
   @impl true

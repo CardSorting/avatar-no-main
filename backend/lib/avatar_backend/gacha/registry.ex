@@ -77,6 +77,11 @@ defmodule AvatarBackend.Gacha.Registry do
     GenServer.call(__MODULE__, {:list_collected, owner_uid})
   end
 
+  @doc "Returns every owned instance for a user (pending generation and collected)."
+  def list_inventory(owner_uid) when is_binary(owner_uid) do
+    GenServer.call(__MODULE__, {:list_inventory, owner_uid})
+  end
+
   @doc "Returns the newest collected items across all owners."
   def list_recent_collected(limit \\ 12) when is_integer(limit) and limit > 0 do
     GenServer.call(__MODULE__, {:list_recent_collected, limit})
@@ -290,6 +295,21 @@ defmodule AvatarBackend.Gacha.Registry do
         is_nil(owner_uid) or entry.owner_uid == owner_uid
       end)
       |> Enum.sort_by(& &1.collected_at, DateTime)
+
+    {:reply, entries, state}
+  end
+
+  def handle_call({:list_inventory, owner_uid}, _from, state) do
+    entries =
+      state.by_collectible
+      |> Map.values()
+      |> Enum.filter(&(&1.owner_uid == owner_uid))
+      |> Enum.sort_by(
+        fn entry ->
+          entry.collected_at || entry.claimed_at || ~U[1970-01-01 00:00:00Z]
+        end,
+        DateTime
+      )
 
     {:reply, entries, state}
   end

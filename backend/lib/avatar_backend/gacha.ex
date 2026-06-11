@@ -93,8 +93,52 @@ defmodule AvatarBackend.Gacha do
 
   @doc "Lists collectibles that have been successfully claimed."
   def collection(owner_uid \\ nil) do
-    Registry.list_collected(owner_uid)
+    case owner_uid do
+      uid when is_binary(uid) ->
+        case AvatarBackend.Marketplace.list_collection(uid) do
+          {:ok, entries} -> Enum.map(entries, &collection_entry/1)
+          _ -> Registry.list_collected(uid)
+        end
+
+      _ ->
+        Registry.list_collected(nil)
+    end
   end
+
+  defp collection_entry(%{} = entry) do
+    status = entry["listingStatus"] || "owned"
+
+    %{
+      collectible_id: entry["collectibleId"],
+      character_id: entry["characterId"],
+      variation_id: entry["variationId"],
+      display_name: entry["displayName"],
+      character_name: entry["characterName"],
+      variation_name: entry["variationName"],
+      image_url: entry["imageUrl"],
+      listing_status: listing_status(status),
+      listing_status_label: entry["listingStatusLabel"] || status,
+      action_label: entry["actionLabel"],
+      auction_id: entry["auctionId"],
+      listing_path: entry["listingPath"],
+      batch_id: entry["batchId"],
+      batch_path: entry["batchPath"],
+      collected_at: parse_collected_at(entry["collectedAt"])
+    }
+  end
+
+  defp listing_status("listed"), do: :listed
+  defp listing_status("generating"), do: :generating
+  defp listing_status(_), do: :owned
+
+  defp parse_collected_at(value) when is_binary(value) do
+    case DateTime.from_iso8601(value) do
+      {:ok, dt, _} -> dt
+      _ -> nil
+    end
+  end
+
+  defp parse_collected_at(_), do: nil
 
   @doc "Dry-run roll from remaining case stock without claiming."
   def roll do

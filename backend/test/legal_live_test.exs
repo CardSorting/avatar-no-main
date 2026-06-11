@@ -3,11 +3,11 @@ defmodule AvatarBackendWeb.LegalLiveTest do
 
   import Phoenix.LiveViewTest
 
-  test "terms page loads with draft notice", %{conn: conn} do
+  test "terms page loads with policy notice", %{conn: conn} do
     {:ok, _view, html} = live(conn, "/legal/terms")
 
     assert html =~ "Terms of service"
-    assert html =~ "Draft policy"
+    assert html =~ "Policy notice"
     assert html =~ "Virtual credits"
   end
 

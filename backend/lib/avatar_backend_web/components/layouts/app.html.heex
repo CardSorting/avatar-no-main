@@ -11,6 +11,13 @@
       >
         Marketplace
       </a>
+      <a
+        :if={@user_id}
+        href={~p"/forge/collection"}
+        class={["header-nav-link", @nav_active == :collection && "header-nav-link-active"]}
+      >
+        My avatars
+      </a>
     </nav>
     <div :if={@user_id} class="header-user">
       <span class="badge">{@user_email || truncate_uid(@user_id)}</span>

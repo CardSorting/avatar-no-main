@@ -48,7 +48,7 @@ Implementation: `AvatarBackendWeb.LegalLive` + `AvatarBackendWeb.LegalComponents
 ## Updating copy
 
 1. Edit sections in `backend/lib/avatar_backend_web/components/legal_components.ex`.
-2. Keep the draft notice visible until counsel review.
+2. Keep the policy notice visible until counsel review.
 3. Add or extend tests in `backend/test/legal_live_test.exs`.
 4. Update this file if routes or scope change.
 

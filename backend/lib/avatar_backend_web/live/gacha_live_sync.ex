@@ -2,10 +2,12 @@ defmodule AvatarBackendWeb.GachaLiveSync do
   @moduledoc false
 
   import Phoenix.Component, only: [assign: 3]
-  import Phoenix.LiveView, only: [connected?: 1]
+  import Phoenix.LiveView, only: [connected?: 1, put_flash: 3]
 
   alias AvatarBackend.Events
+  alias AvatarBackend.Gacha
   alias AvatarBackend.Gacha.Broadcasts
+  alias AvatarBackend.Marketplace
 
   @highlight_ms 4_000
 
@@ -27,6 +29,30 @@ defmodule AvatarBackendWeb.GachaLiveSync do
     |> sync_forge_stats(stats)
     |> assign(:highlight_pull_id, pull.id)
     |> schedule_highlight_clear()
+    |> maybe_refresh_owner_collection(pull)
+  end
+
+  defp maybe_refresh_owner_collection(socket, pull) do
+    uid = socket.assigns[:user_id]
+    owner_uid = Map.get(pull, :owner_uid)
+
+    if is_binary(uid) and owner_uid == uid do
+      name = Map.get(pull, :display_name) || "Your avatar"
+
+      socket
+      |> assign(:collection, Gacha.collection(uid))
+      |> assign_inventory_summary(uid)
+      |> put_flash(:info, "#{name} is ready — view it in My avatars or list it on the marketplace.")
+    else
+      socket
+    end
+  end
+
+  defp assign_inventory_summary(socket, uid) do
+    case Marketplace.collection_summary(uid) do
+      {:ok, summary} -> assign(socket, :inventory_summary, summary)
+      _ -> socket
+    end
   end
 
   defp sync_forge_stats(socket, stats) do

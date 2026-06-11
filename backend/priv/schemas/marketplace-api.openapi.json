@@ -326,6 +326,71 @@
         }
       }
     },
+    "/marketplace/characters/{characterId}/auctions/{auctionId}/saved": {
+      "post": {
+        "operationId": "toggleSavedListing",
+        "summary": "Bookmark or remove a saved listing",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "$ref": "#/components/parameters/characterId" },
+          { "$ref": "#/components/parameters/auctionId" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Toggle result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["saved"],
+                  "properties": {
+                    "saved": {
+                      "type": "boolean",
+                      "description": "true when bookmarked after toggle, false when removed"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+    "/marketplace/characters/{characterId}/price-history": {
+      "get": {
+        "operationId": "getCharacterPriceHistory",
+        "summary": "Persisted sale snapshots for a character collection",
+        "parameters": [
+          { "$ref": "#/components/parameters/characterId" },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 30 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Price history rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["characterId", "history"],
+                  "properties": {
+                    "characterId": { "type": "string" },
+                    "history": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/PriceHistoryRow" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/marketplace/my-auctions": {
       "get": {
         "operationId": "getMyAuctions",
@@ -362,6 +427,33 @@
         }
       }
     },
+    "/marketplace/my-saved": {
+      "get": {
+        "operationId": "getMySavedListings",
+        "summary": "Active listings you bookmarked",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Saved listings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["listings"],
+                  "properties": {
+                    "listings": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Auction" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
     "/marketplace/sellable": {
       "get": {
         "operationId": "getSellableCollectibles",
@@ -379,6 +471,103 @@
                     "items": {
                       "type": "array",
                       "items": { "$ref": "#/components/schemas/SellableItem" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+    "/marketplace/collection": {
+      "get": {
+        "operationId": "getMyCollection",
+        "summary": "Your owned avatars with marketplace listing state",
+        "description": "Full inventory (Forge My avatars). Items actively listed include auctionId and listingPath.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Owned collectibles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["items"],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/CollectionItem" }
+                    },
+                    "summary": { "$ref": "#/components/schemas/CollectionSummary" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+    "/marketplace/my-sales": {
+      "get": {
+        "operationId": "getMySales",
+        "summary": "Auctions you sold (sales history)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 20 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Completed sales",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["sales"],
+                  "properties": {
+                    "sales": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Auction" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+    "/marketplace/my-purchases": {
+      "get": {
+        "operationId": "getMyPurchases",
+        "summary": "Auctions you won (purchase history)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 20 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Completed purchases",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["purchases"],
+                  "properties": {
+                    "purchases": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Auction" }
                     }
                   }
                 }
@@ -613,11 +802,62 @@
       "SellableItem": {
         "type": "object",
         "properties": {
-          "id": { "type": "string" },
+          "collectibleId": { "type": "string" },
           "characterId": { "type": "string" },
           "characterName": { "type": "string" },
           "imageUrl": { "type": "string" },
-          "variationId": { "type": "string" }
+          "variationId": { "type": "string" },
+          "title": { "type": "string" }
+        }
+      },
+      "CollectionSummary": {
+        "type": "object",
+        "properties": {
+          "total": { "type": "integer", "minimum": 0 },
+          "ready": { "type": "integer", "minimum": 0 },
+          "owned": { "type": "integer", "minimum": 0 },
+          "listed": { "type": "integer", "minimum": 0 },
+          "generating": { "type": "integer", "minimum": 0 },
+          "summaryLabel": { "type": "string" }
+        }
+      },
+      "CollectionItem": {
+        "type": "object",
+        "required": ["collectibleId", "characterId", "listingStatus"],
+        "properties": {
+          "collectibleId": { "type": "string" },
+          "characterId": { "type": "string" },
+          "variationId": { "type": "string" },
+          "displayName": { "type": "string" },
+          "characterName": { "type": "string" },
+          "variationName": { "type": "string" },
+          "imageUrl": { "type": "string" },
+          "listingStatus": {
+            "type": "string",
+            "enum": ["owned", "listed", "generating"],
+            "description": "owned = ready in inventory; listed = active auction; generating = image still rendering"
+          },
+          "batchId": { "type": "string" },
+          "batchPath": { "type": "string" },
+          "listingStatusLabel": { "type": "string" },
+          "actionLabel": { "type": "string" },
+          "auctionId": { "type": "string" },
+          "listingPath": { "type": "string" },
+          "collectedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "PriceHistoryRow": {
+        "type": "object",
+        "properties": {
+          "characterId": { "type": "string" },
+          "auctionId": { "type": "string" },
+          "salePrice": { "type": "integer", "minimum": 0 },
+          "salePriceLabel": { "type": "string" },
+          "floorPrice": { "type": ["integer", "null"], "minimum": 0 },
+          "floorPriceLabel": { "type": "string" },
+          "title": { "type": "string" },
+          "soldAt": { "type": "string", "format": "date-time" },
+          "soldAtLabel": { "type": "string" }
         }
       }
     }

@@ -93,9 +93,14 @@ defmodule AvatarBackendWeb.Router do
 
     get "/marketplace/my-auctions", MarketplaceController, :my_auctions
     get "/marketplace/my-bids", MarketplaceController, :my_bids
+    get "/marketplace/my-purchases", MarketplaceController, :my_purchases
+    get "/marketplace/my-sales", MarketplaceController, :my_sales
+    get "/marketplace/my-saved", MarketplaceController, :my_saved
+    get "/marketplace/collection", MarketplaceController, :collection
     get "/marketplace/sellable", MarketplaceController, :sellable
     post "/marketplace/auctions", MarketplaceController, :create_auction
     post "/marketplace/characters/:character_id/auctions/:auction_id/bids", MarketplaceController, :place_bid
+    post "/marketplace/characters/:character_id/auctions/:auction_id/saved", MarketplaceController, :toggle_saved
     delete "/marketplace/characters/:character_id/auctions/:auction_id", MarketplaceController, :cancel_auction
     post "/marketplace/characters/:character_id/auctions/:auction_id/settle", MarketplaceController, :settle_auction
 

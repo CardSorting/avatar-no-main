@@ -110,7 +110,15 @@ defmodule AvatarBackend.Ledger.Entry do
   defp validate_tx_id(_), do: {:error, :invalid_tx_id}
 
   defp validate_type(type)
-       when type in ["grant", "spend", "refund", "adjustment", "transfer"],
+       when type in [
+              "grant",
+              "spend",
+              "refund",
+              "adjustment",
+              "transfer",
+              "marketplace_bid",
+              "marketplace_sale"
+            ],
        do: :ok
 
   defp validate_type(_), do: {:error, :invalid_type}

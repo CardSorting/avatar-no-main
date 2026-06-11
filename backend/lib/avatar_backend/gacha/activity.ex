@@ -32,6 +32,7 @@ defmodule AvatarBackend.Gacha.Activity do
   defp enrich_pull(entry, featured_ids) do
     %{
       id: entry.collectible_id,
+      owner_uid: entry.owner_uid,
       character_id: entry.character_id,
       variation_id: entry.variation_id,
       display_name: entry.display_name || "#{entry.character_name} — #{entry.variation_name}",

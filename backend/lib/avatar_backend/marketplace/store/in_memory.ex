@@ -164,6 +164,7 @@ defmodule AvatarBackend.Marketplace.Store.InMemory do
     status = Keyword.get(opts, :status)
     seller_uid = Keyword.get(opts, :seller_uid)
     bidder_uid = Keyword.get(opts, :bidder_uid)
+    buyer_uid = Keyword.get(opts, :buyer_uid)
     ending_soon = Keyword.get(opts, :ending_soon, false)
     sort = Keyword.get(opts, :sort, :ending_soon)
 
@@ -173,6 +174,7 @@ defmodule AvatarBackend.Marketplace.Store.InMemory do
     |> maybe_filter_status(status)
     |> maybe_filter_seller(seller_uid)
     |> maybe_filter_bidder(bidder_uid)
+    |> maybe_filter_buyer(buyer_uid)
     |> maybe_filter_ending_soon(ending_soon)
     |> sort_auctions(sort)
   end
@@ -193,6 +195,11 @@ defmodule AvatarBackend.Marketplace.Store.InMemory do
 
   defp maybe_filter_bidder(auctions, bidder_uid),
     do: Enum.filter(auctions, &(&1.highest_bidder_uid == bidder_uid))
+
+  defp maybe_filter_buyer(auctions, nil), do: auctions
+
+  defp maybe_filter_buyer(auctions, buyer_uid),
+    do: Enum.filter(auctions, &(&1.buyer_uid == buyer_uid))
 
   defp maybe_filter_ending_soon(auctions, false), do: auctions
 

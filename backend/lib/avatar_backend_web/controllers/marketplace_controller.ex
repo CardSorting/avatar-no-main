@@ -86,10 +86,46 @@ defmodule AvatarBackendWeb.MarketplaceController do
     json(conn, %{"auctions" => auctions})
   end
 
+  def my_saved(conn, _params) do
+    uid = conn.assigns.user_id
+    {:ok, listings} = Marketplace.list_saved_auctions(uid)
+    json(conn, %{"listings" => listings})
+  end
+
+  def toggle_saved(conn, %{"character_id" => character_id, "auction_id" => auction_id}) do
+    uid = conn.assigns.user_id
+
+    case Marketplace.toggle_saved_listing(uid, character_id, auction_id) do
+      {:ok, saved?} -> json(conn, %{"saved" => saved?})
+      {:error, reason} -> render_error(conn, reason)
+    end
+  end
+
   def sellable(conn, _params) do
     uid = conn.assigns.user_id
     {:ok, items} = Marketplace.list_sellable_collectibles(uid)
     json(conn, %{"items" => items})
+  end
+
+  def collection(conn, _params) do
+    uid = conn.assigns.user_id
+    {:ok, items} = Marketplace.list_collection(uid)
+    {:ok, summary} = Marketplace.collection_summary(uid)
+    json(conn, %{"items" => items, "summary" => summary})
+  end
+
+  def my_sales(conn, params) do
+    uid = conn.assigns.user_id
+    limit = parse_limit(params["limit"], 20)
+    {:ok, sales} = Marketplace.list_seller_sales(uid, limit)
+    json(conn, %{"sales" => sales})
+  end
+
+  def my_purchases(conn, params) do
+    uid = conn.assigns.user_id
+    limit = parse_limit(params["limit"], 20)
+    {:ok, purchases} = Marketplace.list_buyer_purchases(uid, limit)
+    json(conn, %{"purchases" => purchases})
   end
 
   def create_auction(conn, params) do

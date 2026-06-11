@@ -34,6 +34,24 @@ defmodule AvatarBackend.Marketplace.Presenter do
     |> Map.put("floorPriceLabel", floor_price_label(map["floorPrice"]))
   end
 
+  @doc "Plain-language inventory state for a user's owned avatar (Forge / collection API)."
+  def inventory_listing_status_label("listed"), do: "For sale"
+  def inventory_listing_status_label("owned"), do: "In your inventory"
+  def inventory_listing_status_label("generating"), do: "Generating image"
+  def inventory_listing_status_label(_), do: "In your inventory"
+
+  @doc "Primary action label on inventory cards — mirrors game-market item rows."
+  def inventory_action_label("listed"), do: "View your listing"
+  def inventory_action_label("owned"), do: "Sell on marketplace"
+  def inventory_action_label("generating"), do: "View progress"
+  def inventory_action_label(_), do: "View in marketplace"
+
+  @doc "Short pill copy for Forge collection cards."
+  def inventory_status_pill("listed"), do: "For sale"
+  def inventory_status_pill("owned"), do: "Yours"
+  def inventory_status_pill("generating"), do: "Generating"
+  def inventory_status_pill(_), do: "Yours"
+
   def status_label(%{"status" => "active"} = map) do
     cond do
       ended?(map) -> "Auction ended"
@@ -154,6 +172,16 @@ defmodule AvatarBackend.Marketplace.Presenter do
   end
 
   @doc "User-facing bid position on a live listing (eBay-style)."
+  def bid_position(user_id, %{"status" => "sold", "buyerUid" => buyer} = _listing)
+      when is_binary(user_id) and user_id != "" and buyer == user_id do
+    {:won, "You won — avatar added to your inventory"}
+  end
+
+  def bid_position(user_id, %{"status" => "sold", "sellerUid" => seller} = _listing)
+      when is_binary(user_id) and user_id != "" and seller == user_id do
+    {:sold_as_seller, "You sold this avatar"}
+  end
+
   def bid_position(user_id, %{"active" => true, "highestBidderUid" => bidder})
       when is_binary(user_id) and user_id != "" and bidder == user_id do
     {:winning, "You're the high bidder"}
@@ -166,6 +194,33 @@ defmodule AvatarBackend.Marketplace.Presenter do
 
   def bid_position(_user_id, %{"active" => true}), do: {:open, nil}
   def bid_position(_, _), do: {:closed, nil}
+
+  @doc "One-line inventory summary for My avatars header."
+  def inventory_summary_label(total, listed, generating \\ 0)
+      when is_integer(total) and is_integer(listed) and is_integer(generating) do
+    ready = total - listed - generating
+
+    cond do
+      total == 0 -> "No avatars yet"
+      generating > 0 and ready == 0 and listed == 0 ->
+        "#{generating} #{if generating == 1, do: "avatar", else: "avatars"} generating"
+
+      listed == 0 and generating == 0 ->
+        "#{total} #{if total == 1, do: "avatar", else: "avatars"} ready in your inventory"
+
+      true ->
+        parts =
+          []
+          |> maybe_summary_part(ready > 0, "#{ready} ready")
+          |> maybe_summary_part(generating > 0, "#{generating} generating")
+          |> maybe_summary_part(listed > 0, "#{listed} for sale")
+
+        "#{total} avatars · " <> Enum.join(parts, " · ")
+    end
+  end
+
+  defp maybe_summary_part(parts, true, label), do: parts ++ [label]
+  defp maybe_summary_part(parts, false, _label), do: parts
 
   def auction_duration_label do
     seconds = Auction.default_duration_seconds()

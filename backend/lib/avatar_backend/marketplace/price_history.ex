@@ -9,24 +9,26 @@ defmodule AvatarBackend.Marketplace.PriceHistory do
 
   alias AvatarBackend.Marketplace.Presenter
 
+  @call_timeout 5_000
+
   def start_link(opts) do
     GenServer.start_link(__MODULE__, opts, name: __MODULE__)
   end
 
   @doc "Records a completed sale and the collection floor after settlement."
   def record_sale(attrs) when is_map(attrs) do
-    GenServer.call(__MODULE__, {:record_sale, attrs})
+    GenServer.call(__MODULE__, {:record_sale, attrs}, @call_timeout)
   end
 
   @doc "Returns sale snapshots for a character, newest first."
   def list_for_character(character_id, limit \\ 30)
       when is_binary(character_id) and is_integer(limit) and limit > 0 do
-    GenServer.call(__MODULE__, {:list_for_character, character_id, limit})
+    GenServer.call(__MODULE__, {:list_for_character, character_id, limit}, @call_timeout)
   end
 
   @doc "Clears persisted history (tests)."
   def reset do
-    GenServer.call(__MODULE__, :reset)
+    GenServer.call(__MODULE__, :reset, @call_timeout)
   end
 
   @impl true

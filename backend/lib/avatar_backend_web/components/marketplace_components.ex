@@ -29,12 +29,21 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   attr :active, :atom, required: true
   attr :signed_in, :boolean, default: false
   attr :ending_soon_count, :integer, default: 0
+  attr :winning_count, :integer, default: 0
+  attr :inventory_total, :integer, default: 0
 
   def nav_tabs(assigns) do
     ~H"""
     <nav class="marketplace-tabs" aria-label="Marketplace sections">
       <div class="marketplace-tabs-scroll">
         <.tab_link label="Collections" to={~p"/marketplace"} active={@active == :browse} />
+        <.tab_link
+          :if={@signed_in}
+          label="My avatars"
+          to={~p"/forge/collection"}
+          active={false}
+          badge={@inventory_total}
+        />
         <.tab_link
           label="Closing soon"
           to={~p"/marketplace/ending-soon"}
@@ -43,9 +52,10 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         />
         <.tab_link
           :if={@signed_in}
-          label="My bids & listings"
+          label="My activity"
           to={~p"/marketplace/my"}
           active={@active == :my}
+          badge={@winning_count}
         />
         <.tab_link
           :if={@signed_in}
@@ -85,16 +95,20 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       </summary>
       <ol class="marketplace-steps">
         <li>
-          <strong>1. Collect an avatar</strong>
-          <span>Open packs in the Forge until your avatar image is ready.</span>
+          <strong>1. Collect in the Forge</strong>
+          <span>Open packs — your avatar appears in <a href={~p"/forge/collection"} class="marketplace-link">My avatars</a> when the image is ready.</span>
         </li>
         <li>
-          <strong>2. Browse & bid</strong>
-          <span>Find a listing you like and enter a bid in credits before time runs out.</span>
+          <strong>2. Sell or bid</strong>
+          <span>List from My avatars, or browse collections and bid in credits before time runs out.</span>
         </li>
         <li>
-          <strong>3. Win the auction</strong>
-          <span>The highest bid when the timer ends wins. Outbid? Your credits come back.</span>
+          <strong>3. Win or sell</strong>
+          <span>Highest bid wins. Outbid? Credits return instantly. Sold? Credits go to your balance.</span>
+        </li>
+        <li>
+          <strong>4. Track everything</strong>
+          <span>Wins land in My avatars and Purchases. Sales appear under Sales in My activity.</span>
         </li>
       </ol>
     </details>
@@ -106,7 +120,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     <div class="marketplace-guest-bar panel" role="region" aria-label="Sign in prompt">
       <div>
         <strong>Sign in to bid or sell</strong>
-        <p>Create a free account to place bids, track your listings, and list avatars from your collection.</p>
+        <p>Create a free account to bid, sell avatars from My avatars, and track purchases and sales.</p>
       </div>
       <div class="marketplace-guest-actions">
         <a href={~p"/login"} class="button">Sign in</a>
@@ -149,6 +163,26 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
             <span>Sign in and place a bid in credits</span>
           </a>
         </li>
+        <li>
+          <a href={~p"/forge/collection"} class="marketplace-quick-start-step">
+            <span class="marketplace-quick-start-num">4</span>
+            <span>Won avatars appear in My avatars</span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+    """
+  end
+
+  def activity_journey_map(assigns) do
+    ~H"""
+    <nav class="marketplace-journey-map panel" aria-label="How marketplace activity fits together">
+      <p class="marketplace-journey-label">Your marketplace journey</p>
+      <ol class="marketplace-journey-steps">
+        <li><a href={~p"/forge"}>Forge</a> <span aria-hidden="true">→</span></li>
+        <li><a href={~p"/forge/collection"}>My avatars</a> <span aria-hidden="true">→</span></li>
+        <li><a href={~p"/marketplace/sell"}>Sell</a> <span class="marketplace-journey-or">or</span> <a href={~p"/marketplace"}>Bid</a> <span aria-hidden="true">→</span></li>
+        <li><a href={~p"/marketplace/my?tab=purchases"}>Purchases</a> / <a href={~p"/marketplace/my?tab=sales"}>Sales</a></li>
       </ol>
     </nav>
     """
@@ -275,6 +309,8 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   attr :active, :atom, required: true
   attr :signed_in, :boolean, default: false
   attr :ending_soon_count, :integer, default: 0
+  attr :winning_count, :integer, default: 0
+  attr :inventory_total, :integer, default: 0
 
   def mobile_nav(assigns) do
     ~H"""
@@ -293,11 +329,21 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       </a>
       <a
         :if={@signed_in}
+        href={~p"/forge/collection"}
+        class="marketplace-mobile-nav-link"
+      >
+        <span class="marketplace-mobile-nav-icon" aria-hidden="true">🎒</span>
+        Avatars
+        <span :if={@inventory_total > 0} class="marketplace-mobile-nav-badge">{@inventory_total}</span>
+      </a>
+      <a
+        :if={@signed_in}
         href={~p"/marketplace/my"}
         class={["marketplace-mobile-nav-link", @active == :my && "marketplace-mobile-nav-active"]}
       >
         <span class="marketplace-mobile-nav-icon" aria-hidden="true">★</span>
-        My bids
+        Activity
+        <span :if={@winning_count > 0} class="marketplace-mobile-nav-badge">{@winning_count}</span>
       </a>
       <a
         :if={@signed_in}
@@ -451,9 +497,9 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   def purchase_trust_strip(assigns) do
     ~H"""
     <ul class="marketplace-trust-strip" aria-label="How bidding works">
-      <li>Credits refunded if outbid</li>
-      <li>Only charged if you win</li>
-      <li>Avatar transfers on win</li>
+      <li>Credits held when you bid</li>
+      <li>Refunded instantly if outbid</li>
+      <li>Avatar moves to My avatars when you win</li>
     </ul>
     """
   end
@@ -481,6 +527,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
             Closing soon ({@ending_soon_count})
           </a>
           <a href={~p"/forge"} class="marketplace-wallet-action">Get credits</a>
+          <a href={~p"/forge/collection"} class="marketplace-wallet-action">My avatars</a>
           <a href={~p"/marketplace/my"} class="marketplace-wallet-action">My activity</a>
           <a href={~p"/marketplace/sell"} class="marketplace-wallet-action marketplace-wallet-action-primary">Sell</a>
         </div>
@@ -506,6 +553,8 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
 
   attr :selling_count, :integer, default: 0
   attr :winning_count, :integer, default: 0
+  attr :sales_count, :integer, default: 0
+  attr :purchases_count, :integer, default: 0
   attr :credits, :integer, default: nil
   attr :ending_soon_count, :integer, default: 0
 
@@ -519,6 +568,14 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       <a href={~p"/marketplace/my?tab=winning"} class="marketplace-stat-card marketplace-stat-card-link">
         <span class="marketplace-stat-value">{@winning_count}</span>
         <span class="marketplace-stat-label">Winning →</span>
+      </a>
+      <a href={~p"/marketplace/my?tab=purchases"} class="marketplace-stat-card marketplace-stat-card-link">
+        <span class="marketplace-stat-value">{@purchases_count}</span>
+        <span class="marketplace-stat-label">Purchases →</span>
+      </a>
+      <a href={~p"/marketplace/my?tab=sales"} class="marketplace-stat-card marketplace-stat-card-link">
+        <span class="marketplace-stat-value">{@sales_count}</span>
+        <span class="marketplace-stat-label">Sales →</span>
       </a>
       <article :if={is_integer(@credits)} class="marketplace-stat-card">
         <span class="marketplace-stat-value">{@credits}</span>
@@ -644,6 +701,8 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
 
   attr :selling_count, :integer, default: 0
   attr :winning_count, :integer, default: 0
+  attr :sales_count, :integer, default: 0
+  attr :purchases_count, :integer, default: 0
   attr :saved_count, :integer, default: 0
   attr :active_tab, :atom, default: :selling
 
@@ -661,6 +720,18 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         to={~p"/marketplace/my?tab=winning"}
         active={@active_tab == :winning}
         count={@winning_count}
+      />
+      <.collection_tab_link
+        label="Purchases"
+        to={~p"/marketplace/my?tab=purchases"}
+        active={@active_tab == :purchases}
+        count={@purchases_count}
+      />
+      <.collection_tab_link
+        label="Sales"
+        to={~p"/marketplace/my?tab=sales"}
+        active={@active_tab == :sales}
+        count={@sales_count}
       />
       <.collection_tab_link
         label="Saved"
@@ -978,6 +1049,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       <a href={~p"/marketplace"} class="marketplace-subpage-footer-link">Browse collections</a>
       <a href={~p"/marketplace/ending-soon"} class="marketplace-subpage-footer-link">Closing soon</a>
       <a href={~p"/marketplace/recent-sales"} class="marketplace-subpage-footer-link">Recent sales</a>
+      <a :if={@signed_in} href={~p"/forge/collection"} class="marketplace-subpage-footer-link">My avatars</a>
       <a :if={@signed_in} href={~p"/marketplace/my"} class="marketplace-subpage-footer-link">My activity</a>
       <a :if={@signed_in} href={~p"/marketplace/sell"} class="marketplace-subpage-footer-link">Sell an avatar</a>
       <a href={~p"/legal/marketplace"} class="marketplace-subpage-footer-link">Marketplace rules</a>
@@ -1045,6 +1117,9 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       <p>{@message}</p>
       <div class="marketplace-empty-actions">
         <a :if={@signed_in} href={~p"/marketplace/sell"} class="button">List an avatar</a>
+        <a :if={@signed_in} href={~p"/forge/collection"} class="button marketplace-button-secondary">
+          My avatars
+        </a>
         <a :if={not @signed_in} href={~p"/login"} class="button">Sign in to list</a>
         <a href={~p"/forge"} class="marketplace-link">Open packs in the Forge</a>
       </div>
@@ -1140,7 +1215,8 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
 
   def listing_card(assigns) do
     character_id = assigns.character_id || assigns.listing["characterId"]
-    sold? = assigns.variant == "sold"
+    purchase? = assigns.variant == "purchase"
+    sold? = assigns.variant in ["sold", "purchase"] or assigns.listing["status"] == "sold"
     winning? = assigns.variant == "winning"
     collection_name = assigns.listing["characterName"]
     can_cancel? =
@@ -1155,14 +1231,21 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       assigns
       |> assign(:character_id, character_id)
       |> assign(:sold?, sold?)
+      |> assign(:purchase?, purchase?)
       |> assign(:winning?, winning?)
       |> assign(:owner?, owner?)
       |> assign(:high_bidder?, high_bidder?)
       |> assign(:collection_name, collection_name)
       |> assign(:can_cancel?, can_cancel?)
       |> assign(:price_label, listing_price_label(assigns.listing, sold?))
-      |> assign(:meta_label, listing_meta_label(assigns.listing, sold?))
-      |> assign(:cta_label, card_cta_label(assigns.listing, sold?, winning?))
+      |> assign(
+        :meta_label,
+        if(purchase?,
+          do: purchase_meta_label(assigns.listing),
+          else: listing_meta_label(assigns.listing, sold?)
+        )
+      )
+      |> assign(:cta_label, card_cta_label(assigns.listing, sold?, winning?, purchase?))
 
     ~H"""
     <article class={["marketplace-listing-card-wrap", @can_cancel? && "marketplace-listing-card-manage"]}>
@@ -1184,7 +1267,8 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           <span :if={@listing["endingSoon"] and not @sold?} class="marketplace-badge-ending">
           <.marketplace_countdown listing={@listing} suffix="card" />
         </span>
-          <span :if={@sold?} class="marketplace-badge-sold">Sold</span>
+          <span :if={@sold? and @purchase?} class="marketplace-badge-sold">You won</span>
+          <span :if={@sold? and not @purchase?} class="marketplace-badge-sold">Sold</span>
         </div>
         <div class="marketplace-card-body">
           <p class="marketplace-card-eyebrow">
@@ -1269,9 +1353,14 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     bid_position_class =
       case bid_position do
         :winning -> "marketplace-bid-status-winning"
+        :won -> "marketplace-bid-status-winning"
         :owner -> "marketplace-bid-status-owner"
+        :sold_as_seller -> "marketplace-bid-status-owner"
         _ -> nil
       end
+
+    won_listing? = bid_position == :won
+    sold_as_seller? = bid_position == :sold_as_seller
 
     credits_warning =
       if assigns.can_bid and is_integer(assigns.credits) do
@@ -1309,6 +1398,8 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       |> assign(:bid_increment, increment)
       |> assign(:can_submit_bid, can_submit_bid)
       |> assign(:can_cancel?, can_cancel?)
+      |> assign(:won_listing?, won_listing?)
+      |> assign(:sold_as_seller?, sold_as_seller?)
       |> assign(:auction_progress, Presenter.auction_progress(assigns.listing))
       |> assign(:refresh_interval_label, refresh_interval_label(assigns.listing))
 
@@ -1459,12 +1550,36 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
             </p>
           </div>
 
-          <p :if={@own_listing and not @listing["active"]} class="marketplace-purchase-note">This is your listing.</p>
-          <p :if={@signed_in and not @listing["active"] and not @own_listing} class="marketplace-purchase-note">
+          <div :if={@won_listing?} class="marketplace-purchase-signin marketplace-purchase-won">
+            <p class="marketplace-bid-hint">
+              Ownership transferred — this avatar is yours. Open My avatars to view or list it again.
+            </p>
+            <a href={~p"/forge/collection"} class="button">Open My avatars</a>
+            <a href={~p"/marketplace/my?tab=purchases"} class="marketplace-link">View in Purchases</a>
+          </div>
+
+          <div :if={@sold_as_seller?} class="marketplace-purchase-signin marketplace-purchase-sold">
+            <p class="marketplace-bid-hint">
+              Sale complete — {Presenter.sold_price_label(@listing)} credited to your balance.
+            </p>
+            <a href={~p"/marketplace/my?tab=sales"} class="button">View in Sales</a>
+            <a href={~p"/marketplace/sell"} class="marketplace-link">List another avatar</a>
+          </div>
+
+          <p :if={@own_listing and not @listing["active"] and not @sold_as_seller?} class="marketplace-purchase-note">
+            This is your listing.
+          </p>
+          <p
+            :if={@signed_in and not @listing["active"] and not @own_listing and not @won_listing?}
+            class="marketplace-purchase-note"
+          >
             This auction is closed and no longer accepting bids.
           </p>
 
-          <div :if={not @listing["active"] and not @own_listing} class="marketplace-closed-cta">
+          <div
+            :if={not @listing["active"] and not @own_listing and not @won_listing? and not @sold_as_seller?}
+            class="marketplace-closed-cta"
+          >
             <a href={~p"/marketplace/characters/#{@character["id"]}"} class="button">
               Browse {@character["name"]} collection
             </a>
@@ -1484,7 +1599,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
             <ol class="marketplace-help-list">
               <li>Your bid is held in credits until the auction ends or someone outbids you.</li>
               <li>If outbid, your credits return immediately — no action needed.</li>
-              <li>If you win, the avatar moves to your collection automatically.</li>
+              <li>If you win, the avatar moves to My avatars automatically.</li>
             </ol>
           </details>
         </aside>
@@ -1627,8 +1742,56 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   def winning_tip(assigns) do
     ~H"""
     <p class="marketplace-collection-tip" role="note">
-      You're the high bidder on these auctions. Check back before they end — someone may outbid you.
+      Live bids only — when an auction ends and you win, the avatar moves to
+      <a href={~p"/marketplace/my?tab=purchases"} class="marketplace-link">Purchases</a>
+      and
+      <a href={~p"/forge/collection"} class="marketplace-link">My avatars</a>.
+      Check back before time runs out — someone may outbid you.
     </p>
+    """
+  end
+
+  def purchases_tip(assigns) do
+    ~H"""
+    <p class="marketplace-collection-tip" role="note">
+      Avatars you won at auction. They also appear in
+      <a href={~p"/forge/collection"} class="marketplace-link">My avatars</a>
+      — ready to equip, trade again, or keep in your inventory.
+    </p>
+    """
+  end
+
+  def sales_tip(assigns) do
+    ~H"""
+    <p class="marketplace-collection-tip" role="note">
+      Completed sales from your listings. Credits were deposited when each auction settled.
+      Active listings are under the Selling tab.
+    </p>
+    """
+  end
+
+  attr :summary_label, :string, default: nil
+  attr :total, :integer, default: 0
+  attr :listed, :integer, default: 0
+
+  def inventory_quick_bar(assigns) do
+    ~H"""
+    <div :if={@total > 0} class="marketplace-inventory-bar panel">
+      <div>
+        <strong>Your inventory</strong>
+        <p class="marketplace-inventory-bar-meta">{@summary_label}</p>
+      </div>
+      <div class="marketplace-inventory-bar-actions">
+        <a href={~p"/forge/collection"} class="marketplace-wallet-action">My avatars</a>
+        <a
+          :if={@listed < @total}
+          href={~p"/marketplace/sell"}
+          class="marketplace-wallet-action marketplace-wallet-action-primary"
+        >
+          Sell
+        </a>
+      </div>
+    </div>
     """
   end
 
@@ -1767,9 +1930,10 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     "#{Presenter.bid_count_label(listing["bidCount"] || 0)} · #{listing["timeRemainingLabel"]}"
   end
 
-  defp card_cta_label(_listing, true, _), do: "View sale"
-  defp card_cta_label(_listing, _, true), do: "Increase bid →"
-  defp card_cta_label(listing, _, _), do: listing["cardActionLabel"] || "View item"
+  defp card_cta_label(_listing, true, _, true), do: "View purchase →"
+  defp card_cta_label(_listing, true, _, _), do: "View sale"
+  defp card_cta_label(_listing, _, true, _), do: "Increase bid →"
+  defp card_cta_label(listing, _, _, _), do: listing["cardActionLabel"] || "View item"
 
   defp refresh_interval_label(%{"endingSoon" => true}), do: "15 seconds"
   defp refresh_interval_label(_), do: "30 seconds"

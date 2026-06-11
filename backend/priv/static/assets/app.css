@@ -3052,7 +3052,8 @@ input[type="text"]:focus {
   margin-top: 0.25rem;
 }
 
-.marketplace-wallet-bar {
+.marketplace-wallet-bar,
+.marketplace-inventory-bar {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
@@ -3060,6 +3061,85 @@ input[type="text"]:focus {
   justify-content: space-between;
   margin-bottom: 1rem;
   padding: 0.75rem 1rem;
+}
+
+.marketplace-inventory-bar-meta {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 0.2rem 0 0;
+}
+
+.marketplace-inventory-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.marketplace-journey-map {
+  margin-bottom: 1rem;
+}
+
+.marketplace-journey-label {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin: 0 0 0.5rem;
+}
+
+.marketplace-journey-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.marketplace-journey-steps a {
+  font-weight: 600;
+}
+
+.marketplace-journey-or {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin: 0 0.15rem;
+}
+
+.gacha-inventory-summary {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 1rem;
+}
+
+.gacha-empty-hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0.5rem 0 1rem;
+  max-width: 36rem;
+}
+
+.gacha-inventory-journey {
+  margin: 0 0 1rem;
+}
+
+.gacha-inventory-journey-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.gacha-inventory-journey-steps a {
+  font-weight: 600;
+}
+
+.status-pill-pending {
+  background: rgba(255, 193, 7, 0.15);
+  color: #b8860b;
 }
 
 .marketplace-wallet-main {

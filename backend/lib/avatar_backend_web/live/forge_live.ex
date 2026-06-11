@@ -2,16 +2,25 @@ defmodule AvatarBackendWeb.ForgeLive do
   use AvatarBackendWeb, :live_view
 
   alias AvatarBackend.Gacha
-  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync}
+  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, MarketplaceLiveSync}
 
   @impl true
   def mount(_params, _session, socket) do
-    {:ok,
-     socket
-     |> assign(:case_filter, "all")
-     |> assign(:rotation_cycle_index, nil)
-     |> GachaLiveSync.subscribe()
-     |> assign_forge()}
+    socket =
+      socket
+      |> assign(:case_filter, "all")
+      |> assign(:rotation_cycle_index, nil)
+      |> GachaLiveSync.subscribe()
+      |> assign_forge()
+
+    socket =
+      if Phoenix.LiveView.connected?(socket) and is_binary(socket.assigns[:user_id]) do
+        MarketplaceLiveSync.subscribe_user(socket, socket.assigns.user_id)
+      else
+        socket
+      end
+
+    {:ok, socket}
   end
 
   @impl true
@@ -20,7 +29,7 @@ defmodule AvatarBackendWeb.ForgeLive do
 
     socket =
       socket
-      |> assign(:nav_active, :forge)
+      |> assign(:nav_active, if(socket.assigns.live_action == :collection, do: :collection, else: :forge))
       |> assign(:case_filter, case_filter)
       |> assign(:page_title, page_title(socket.assigns.live_action))
 
@@ -135,7 +144,7 @@ defmodule AvatarBackendWeb.ForgeLive do
 
     <section :if={@collection != []} class="panel gacha-recent-pulls">
       <div class="gacha-recent-head">
-        <h2>Recent pulls</h2>
+        <h2>Your avatars</h2>
         <a href={~p"/forge/collection"} class="gacha-inline-link">View all</a>
       </div>
       <div class="collection-list">
@@ -144,7 +153,13 @@ defmodule AvatarBackendWeb.ForgeLive do
             <p class="job-name">{entry.display_name || entry.character_name}</p>
             <p class="job-subtitle">{entry.character_name} · {entry.variation_name}</p>
           </div>
-          <span class="status-pill completed">collected</span>
+          <span class={[
+            "status-pill",
+            entry.listing_status == :listed && "status-pill-listed",
+            entry.listing_status != :listed && "completed"
+          ]}>
+            {entry.listing_status_label || if(entry.listing_status == :listed, do: "For sale", else: "Yours")}
+          </span>
         </article>
       </div>
     </section>
@@ -242,11 +257,30 @@ defmodule AvatarBackendWeb.ForgeLive do
   defp collection_tab(assigns) do
     ~H"""
     <section class="panel">
-      <h1>My pulls</h1>
-      <p class="lead">Avatars you have opened from featured banner packs.</p>
+      <h1>My avatars</h1>
+      <p class="lead">
+        Avatars you own from the Forge. Sell them on the marketplace or view active listings.
+      </p>
+
+      <p :if={@inventory_summary && @inventory_summary["total"] > 0} class="gacha-inventory-summary" role="status">
+        {@inventory_summary["summaryLabel"]}
+      </p>
 
       <div :if={@collection == []} class="gacha-empty">
-        <p>No pulls yet.</p>
+        <p>No avatars yet.</p>
+        <p class="gacha-empty-hint">
+          Open a pack in the Forge — your avatar shows up here when the image finishes generating.
+          You can then sell it on the marketplace or keep collecting.
+        </p>
+        <nav class="gacha-inventory-journey" aria-label="What to do next">
+          <ol class="gacha-inventory-journey-steps">
+            <li><a href={~p"/forge"}>Open a pack</a></li>
+            <li><span aria-hidden="true">→</span></li>
+            <li><span>Wait for image</span></li>
+            <li><span aria-hidden="true">→</span></li>
+            <li><a href={~p"/marketplace/sell"}>Sell on marketplace</a></li>
+          </ol>
+        </nav>
         <a href={~p"/forge"} class="btn-gacha-link">Open your first pack</a>
       </div>
 
@@ -275,13 +309,41 @@ defmodule AvatarBackendWeb.ForgeLive do
             <p class="job-name">{entry.display_name || entry.character_name}</p>
             <p class="job-subtitle">{entry.character_name} · {entry.variation_name}</p>
             <div class="collection-card-actions">
-              <span class="status-pill completed">collected</span>
+              <span class={[
+                "status-pill",
+                entry.listing_status == :listed && "status-pill-listed",
+                entry.listing_status == :generating && "status-pill-pending",
+                entry.listing_status == :owned && "completed"
+              ]}>
+                {entry.listing_status_label || "Yours"}
+              </span>
+              <a
+                :if={entry.listing_status == :generating and entry.batch_path}
+                href={entry.batch_path}
+                class="gacha-inline-link"
+              >
+                View generation progress
+              </a>
+              <a
+                :if={entry.listing_status == :listed and entry.listing_path}
+                href={entry.listing_path}
+                class="gacha-inline-link"
+              >
+                View your listing
+              </a>
+              <a
+                :if={entry.listing_status == :owned}
+                href={~p"/marketplace/sell?#{%{item: entry.collectible_id}}"}
+                class="gacha-inline-link"
+              >
+                Sell on marketplace
+              </a>
               <a
                 :if={entry.character_id}
                 href={~p"/marketplace/characters/#{entry.character_id}"}
                 class="gacha-inline-link"
               >
-                Trade on marketplace
+                Browse shop
               </a>
             </div>
           </div>
@@ -351,6 +413,11 @@ defmodule AvatarBackendWeb.ForgeLive do
   end
 
   @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:user:" <> _} = broadcast, socket) do
+    {:noreply, MarketplaceLiveSync.handle_user_event(socket, broadcast)}
+  end
+
+  @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: payload}, socket) do
     {:noreply, GachaLiveSync.handle_pull_collected(socket, payload)}
   end
@@ -385,16 +452,32 @@ defmodule AvatarBackendWeb.ForgeLive do
     uid = Map.get(socket.assigns, :user_id)
     context = Gacha.forge_context(uid)
 
+    inventory_summary =
+      case uid do
+        uid when is_binary(uid) ->
+          case AvatarBackend.Marketplace.collection_summary(uid) do
+            {:ok, summary} -> summary
+            _ -> nil
+          end
+
+        _ ->
+          nil
+      end
+
+    nav_active =
+      if socket.assigns[:live_action] == :collection, do: :collection, else: :forge
+
     socket
     |> assign(
       pulling: pulling,
       stats: context.stats,
       collection: Gacha.collection(uid),
+      inventory_summary: inventory_summary,
       banner: context.banner,
       portrait_urls: context.portrait_urls,
       watchlist: context.watchlist,
       recent_pulls: Gacha.recent_pulls(6),
-      nav_active: :forge,
+      nav_active: nav_active,
       rotation_cycle_index: cycle_index(context.banner)
     )
   end
@@ -432,7 +515,7 @@ defmodule AvatarBackendWeb.ForgeLive do
   defp page_title(:index), do: "Featured Banner · Forge"
   defp page_title(:cases), do: "All Cases · Forge"
   defp page_title(:watchlist), do: "Watchlist · Forge"
-  defp page_title(:collection), do: "My Pulls · Forge"
+  defp page_title(:collection), do: "My avatars · Forge"
   defp page_title(_), do: "Gacha Forge"
 
   defp featured_stats(stats, banner) do

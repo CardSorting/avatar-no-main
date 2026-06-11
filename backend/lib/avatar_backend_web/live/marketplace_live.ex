@@ -67,6 +67,9 @@ defmodule AvatarBackendWeb.MarketplaceLive do
      |> assign(:search_query, "")
      |> assign(:activity_tab, :selling)
      |> assign(:my_saved, [])
+     |> assign(:my_purchases, [])
+     |> assign(:my_sales, [])
+     |> assign(:inventory_summary, nil)
      |> assign(:listing_saved, false)
      |> assign(:related_listings, [])
      |> assign(:explore_characters, [])
@@ -74,7 +77,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
      |> assign(:browse_sort, "listings_desc")
      |> assign(:character_floors, %{})
      |> assign(:price_history, [])
-     |> assign(:ending_soon_count, ending_soon_count)}
+     |> assign(:ending_soon_count, ending_soon_count)
+     |> assign(:winning_count, 0)}
   end
 
   @impl true
@@ -94,6 +98,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> assign(:activity_tab, parse_activity_tab(params["tab"]))
       |> assign(:credits, user_credits(socket))
       |> assign(:ending_soon_count, ending_soon_count(socket))
+      |> assign_winning_count()
 
     action = socket.assigns.live_action
 
@@ -112,17 +117,40 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       end
 
     socket =
-      if Phoenix.LiveView.connected?(socket) and action == :listing and socket.assigns[:listing] do
-        auction_id = get_in(socket.assigns, [:listing, "listing", "id"])
+      if Phoenix.LiveView.connected?(socket) and action == :listing do
+        socket =
+          if socket.assigns[:listing] do
+            auction_id = get_in(socket.assigns, [:listing, "listing", "id"])
+            MarketplaceLiveSync.subscribe_listing(socket, auction_id)
+          else
+            socket
+          end
 
-        socket
-        |> MarketplaceLiveSync.subscribe_listing(auction_id)
+        if is_binary(socket.assigns.user_id) do
+          MarketplaceLiveSync.subscribe_user(socket, socket.assigns.user_id)
+        else
+          socket
+        end
       else
         socket
       end
 
     socket =
       if Phoenix.LiveView.connected?(socket) and action == :my and is_binary(socket.assigns.user_id) do
+        MarketplaceLiveSync.subscribe_user(socket, socket.assigns.user_id)
+      else
+        socket
+      end
+
+    socket =
+      if Phoenix.LiveView.connected?(socket) and action == :sell and is_binary(socket.assigns.user_id) do
+        MarketplaceLiveSync.subscribe_user(socket, socket.assigns.user_id)
+      else
+        socket
+      end
+
+    socket =
+      if Phoenix.LiveView.connected?(socket) and action == :index and is_binary(socket.assigns.user_id) do
         MarketplaceLiveSync.subscribe_user(socket, socket.assigns.user_id)
       else
         socket
@@ -195,6 +223,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> assign(:sellable, [])
       |> assign(:credits, user_credits(socket))
       |> assign(:ending_soon_count, overview["endingSoonCount"])
+      |> assign_inventory_summary()
     else
       _ -> socket |> put_flash(:error, "Marketplace is temporarily unavailable")
     end
@@ -317,12 +346,16 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       with {:ok, selling} <- Marketplace.list_seller_auctions(uid),
            {:ok, bidding} <- Marketplace.list_bidder_auctions(uid),
            {:ok, saved} <- Marketplace.list_saved_auctions(uid),
+           {:ok, purchases} <- Marketplace.list_buyer_purchases(uid),
+           {:ok, sales} <- Marketplace.list_seller_sales(uid),
            {:ok, overview} <- Marketplace.overview() do
         socket
         |> assign(:page_title, "My activity")
         |> assign(:my_selling, selling)
         |> assign(:my_bidding, bidding)
         |> assign(:my_saved, saved)
+        |> assign(:my_purchases, purchases)
+        |> assign(:my_sales, sales)
         |> assign(:characters, [])
         |> assign(:listings, [])
         |> assign(:character, nil)
@@ -336,11 +369,20 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     end)
   end
 
-  defp apply_action(socket, :sell, _params) do
+  defp apply_action(socket, :sell, params) do
     require_auth(socket, fn socket ->
       with {:ok, sellable} <- Marketplace.list_sellable_collectibles(socket.assigns.user_id),
            {:ok, characters} <- Marketplace.browse_characters() do
-        first = List.first(sellable)
+        preferred_id = params["item"]
+
+        first =
+          cond do
+            is_binary(preferred_id) and preferred_id != "" ->
+              Enum.find(sellable, &(&1["collectibleId"] == preferred_id)) || List.first(sellable)
+
+            true ->
+              List.first(sellable)
+          end
 
         floors =
           characters
@@ -378,6 +420,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         active={@nav_active}
         signed_in={is_binary(@user_id) and @user_id != ""}
         ending_soon_count={@ending_soon_count}
+        winning_count={@winning_count || 0}
+        inventory_total={get_in(@inventory_summary || %{}, ["total"]) || 0}
       />
 
       <MarketplaceComponents.guest_banner :if={is_nil(@user_id) or @user_id == ""} />
@@ -410,6 +454,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         active={@mobile_nav_active}
         signed_in={is_binary(@user_id) and @user_id != ""}
         ending_soon_count={@ending_soon_count}
+        winning_count={@winning_count || 0}
+        inventory_total={get_in(@inventory_summary || %{}, ["total"]) || 0}
       />
     </div>
     """
@@ -477,6 +523,13 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     <MarketplaceComponents.guest_quick_start
       :if={is_nil(@user_id) or @user_id == ""}
       ending_soon_count={@ending_soon_count}
+    />
+
+    <MarketplaceComponents.inventory_quick_bar
+      :if={@inventory_summary && @inventory_summary["total"] > 0}
+      summary_label={@inventory_summary["summaryLabel"]}
+      total={@inventory_summary["total"]}
+      listed={@inventory_summary["listed"]}
     />
 
     <MarketplaceComponents.index_section_nav
@@ -869,18 +922,24 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     <MarketplaceComponents.breadcrumbs
       segments={[
         {"All collections", ~p"/marketplace"},
-        {"My bids & listings", nil}
+        {"My activity", nil}
       ]}
     />
 
     <header class="marketplace-hero">
-      <h1>My bids & listings</h1>
-      <p class="lead">See avatars you're selling and auctions where you're the high bidder.</p>
+      <h1>My activity</h1>
+      <p class="lead">
+        Track what you're selling, what you're winning, and avatars you've purchased.
+        Won auctions appear under Purchases and in
+        <a href={~p"/forge/collection"} class="marketplace-link">My avatars</a>.
+      </p>
     </header>
 
     <MarketplaceComponents.activity_summary
       selling_count={length(@my_selling)}
       winning_count={length(@my_bidding)}
+      purchases_count={length(@my_purchases)}
+      sales_count={length(@my_sales)}
       credits={@credits}
       ending_soon_count={@ending_soon_count}
     />
@@ -888,9 +947,13 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     <MarketplaceComponents.activity_subnav
       selling_count={length(@my_selling)}
       winning_count={length(@my_bidding)}
+      purchases_count={length(@my_purchases)}
+      sales_count={length(@my_sales)}
       saved_count={length(@my_saved)}
       active_tab={@activity_tab}
     />
+
+    <MarketplaceComponents.activity_journey_map />
 
     <MarketplaceComponents.activity_refresh_note />
 
@@ -919,7 +982,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       <MarketplaceComponents.empty_listings
         :if={@my_selling == []}
         title="Nothing listed yet"
-        message="List a collected avatar to start selling. Only avatars with a finished image can be listed."
+        message="Choose an avatar from My avatars and list it here. Only avatars with a finished image can be sold."
         signed_in
       />
     </section>
@@ -956,6 +1019,71 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           >
             Closing soon ({@ending_soon_count})
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="purchases"
+      class={[
+        "panel",
+        "marketplace-activity-section",
+        @activity_tab != :purchases && "marketplace-activity-hidden"
+      ]}
+    >
+      <h2>Purchases</h2>
+      <p class="marketplace-section-lead">Avatars you won at auction — ownership is in your inventory.</p>
+      <MarketplaceComponents.purchases_tip :if={@my_purchases != []} />
+      <div :if={@my_purchases != []} class="marketplace-listing-grid">
+        <MarketplaceComponents.listing_card
+          :for={listing <- @my_purchases}
+          listing={listing}
+          show_collection
+          variant="purchase"
+          user_id={@user_id}
+        />
+      </div>
+      <div :if={@my_purchases == []} class="marketplace-empty-state marketplace-empty-state-compact">
+        <h3>No purchases yet</h3>
+        <p>
+          When you win an auction, the avatar appears here and in
+          <a href={~p"/forge/collection"} class="marketplace-link">My avatars</a>.
+        </p>
+        <div class="marketplace-empty-actions">
+          <a href={~p"/marketplace"} class="button">Browse collections</a>
+          <a href={~p"/marketplace/ending-soon"} class="button marketplace-button-secondary">
+            Closing soon
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="sales"
+      class={[
+        "panel",
+        "marketplace-activity-section",
+        @activity_tab != :sales && "marketplace-activity-hidden"
+      ]}
+    >
+      <h2>Sales</h2>
+      <p class="marketplace-section-lead">Avatars you sold — credits were deposited when each auction settled.</p>
+      <MarketplaceComponents.sales_tip :if={@my_sales != []} />
+      <div :if={@my_sales != []} class="marketplace-listing-grid">
+        <MarketplaceComponents.listing_card
+          :for={listing <- @my_sales}
+          listing={listing}
+          show_collection
+          variant="sold"
+          user_id={@user_id}
+        />
+      </div>
+      <div :if={@my_sales == []} class="marketplace-empty-state marketplace-empty-state-compact">
+        <h3>No completed sales yet</h3>
+        <p>List an avatar from My avatars to start selling. Sales appear here after an auction settles.</p>
+        <div class="marketplace-empty-actions">
+          <a href={~p"/marketplace/sell"} class="button">Sell an avatar</a>
+          <a href={~p"/forge/collection"} class="button marketplace-button-secondary">My avatars</a>
         </div>
       </div>
     </section>
@@ -1044,7 +1172,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       <MarketplaceComponents.empty_listings
         :if={@sellable == []}
         title="No avatars ready to sell"
-        message="Open packs in the Forge and wait for your avatar image to finish generating before you can list it."
+        message="Collect avatars in the Forge first. When an image finishes generating, it appears in My avatars and can be listed here."
         signed_in
       />
 
@@ -1109,7 +1237,9 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       socket =
         with {:ok, selling} <- Marketplace.list_seller_auctions(uid),
              {:ok, bidding} <- Marketplace.list_bidder_auctions(uid),
-             {:ok, saved} <- Marketplace.list_saved_auctions(uid) do
+             {:ok, saved} <- Marketplace.list_saved_auctions(uid),
+             {:ok, purchases} <- Marketplace.list_buyer_purchases(uid),
+             {:ok, sales} <- Marketplace.list_seller_sales(uid) do
           new_winning_ids = MapSet.new(Enum.map(bidding, & &1["id"]))
           lost = MapSet.difference(old_winning_ids, new_winning_ids)
 
@@ -1127,6 +1257,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
             |> assign(:my_selling, selling)
             |> assign(:my_bidding, bidding)
             |> assign(:my_saved, saved)
+            |> assign(:my_purchases, purchases)
+            |> assign(:my_sales, sales)
             |> assign(:credits, user_credits(socket))
 
           socket =
@@ -1201,6 +1333,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           |> assign(:characters, characters)
           |> assign(:ending_soon_count, overview["endingSoonCount"])
           |> assign(:credits, user_credits(socket))
+          |> assign_inventory_summary()
         else
           _ -> socket
         end
@@ -1711,8 +1844,36 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   defp parse_collection_tab(_), do: :for_sale
 
   defp parse_activity_tab("winning"), do: :winning
+  defp parse_activity_tab("purchases"), do: :purchases
+  defp parse_activity_tab("sales"), do: :sales
   defp parse_activity_tab("saved"), do: :saved
   defp parse_activity_tab(_), do: :selling
+
+  defp assign_inventory_summary(socket) do
+    case socket.assigns.user_id do
+      uid when is_binary(uid) and uid != "" ->
+        case Marketplace.collection_summary(uid) do
+          {:ok, summary} -> assign(socket, :inventory_summary, summary)
+          _ -> assign(socket, :inventory_summary, nil)
+        end
+
+      _ ->
+        assign(socket, :inventory_summary, nil)
+    end
+  end
+
+  defp assign_winning_count(socket) do
+    case socket.assigns.user_id do
+      uid when is_binary(uid) and uid != "" ->
+        case Marketplace.list_bidder_auctions(uid) do
+          {:ok, bidding} -> assign(socket, :winning_count, length(bidding))
+          _ -> assign(socket, :winning_count, 0)
+        end
+
+      _ ->
+        assign(socket, :winning_count, 0)
+    end
+  end
 
   defp listing_saved?(socket, character_id, auction_id) do
     case socket.assigns.user_id do

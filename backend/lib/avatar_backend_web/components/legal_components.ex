@@ -26,9 +26,9 @@ defmodule AvatarBackendWeb.LegalComponents do
   def draft_notice(assigns) do
     ~H"""
     <p class="legal-draft-notice" role="note">
-      <strong>Draft policy.</strong>
-      This copy is for product transparency only and has not been reviewed by legal counsel.
-      Do not rely on it for compliance decisions.
+      <strong>Policy notice.</strong>
+      These terms describe how Galx operates today. For binding legal advice in your jurisdiction,
+      consult qualified counsel.
     </p>
     """
   end

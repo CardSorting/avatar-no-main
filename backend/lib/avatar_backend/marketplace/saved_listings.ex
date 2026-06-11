@@ -7,18 +7,20 @@ defmodule AvatarBackend.Marketplace.SavedListings do
   """
   use GenServer
 
+  @call_timeout 5_000
+
   def start_link(opts) do
     GenServer.start_link(__MODULE__, opts, name: __MODULE__)
   end
 
   @doc "Returns saved listing keys for a user as `%{character_id, auction_id}` maps."
-  def list(uid) when is_binary(uid), do: GenServer.call(__MODULE__, {:list, uid})
+  def list(uid) when is_binary(uid), do: GenServer.call(__MODULE__, {:list, uid}, @call_timeout)
   def list(_), do: []
 
   @doc "Whether the user saved a specific listing."
   def saved?(uid, character_id, auction_id)
       when is_binary(uid) and is_binary(character_id) and is_binary(auction_id) do
-    GenServer.call(__MODULE__, {:saved?, uid, character_id, auction_id})
+    GenServer.call(__MODULE__, {:saved?, uid, character_id, auction_id}, @call_timeout)
   end
 
   def saved?(_, _, _), do: false
@@ -26,12 +28,12 @@ defmodule AvatarBackend.Marketplace.SavedListings do
   @doc "Adds or removes a listing from the user's saved list."
   def toggle(uid, character_id, auction_id)
       when is_binary(uid) and is_binary(character_id) and is_binary(auction_id) do
-    GenServer.call(__MODULE__, {:toggle, uid, character_id, auction_id})
+    GenServer.call(__MODULE__, {:toggle, uid, character_id, auction_id}, @call_timeout)
   end
 
   @doc "Clears persisted saved lists (tests)."
   def reset do
-    GenServer.call(__MODULE__, :reset)
+    GenServer.call(__MODULE__, :reset, @call_timeout)
   end
 
   @impl true

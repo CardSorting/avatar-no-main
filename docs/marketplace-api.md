@@ -119,11 +119,49 @@ Auctions where the caller is the high bidder.
 
 **Response:** `{ "auctions": [ … ] }`
 
+### `GET /api/marketplace/my-saved`
+
+Active listings the caller bookmarked (same data as LiveView My activity → Saved).
+
+**Response:** `{ "listings": [ … ] }`
+
+### `POST /api/marketplace/characters/:character_id/auctions/:auction_id/saved`
+
+Toggle bookmark on an active listing.
+
+**200** — `{ "saved": true }` when bookmarked, `{ "saved": false }` when removed
+
 ### `GET /api/marketplace/sellable`
 
 Collected instances the user can list (has image, not already listed).
 
 **Response:** `{ "items": [ … ] }`
+
+### `GET /api/marketplace/collection`
+
+Full owned inventory (Forge **My avatars**). Includes pending pulls still generating and collected avatars ready to sell.
+
+Each item includes `listingStatus`:
+
+| Value | Meaning |
+|-------|---------|
+| `generating` | Image still rendering — includes `batchId` and `batchPath` to track progress |
+| `owned` | Ready in inventory (not listed) |
+| `listed` | Active auction — includes `auctionId` and `listingPath` |
+
+**Response:** `{ "items": [ … ], "summary": { "total", "ready", "owned", "listed", "generating", "summaryLabel" } }` — see OpenAPI `CollectionItem` / `CollectionSummary` schemas.
+
+### `GET /api/marketplace/my-sales`
+
+Completed auctions the caller sold. Query: `limit` (default 20, max 50).
+
+**Response:** `{ "sales": [ … ] }` — sold auction maps with presenter labels.
+
+### `GET /api/marketplace/my-purchases`
+
+Completed auctions the caller won (purchase history). Query: `limit` (default 20, max 50).
+
+**Response:** `{ "purchases": [ … ] }` — sold auction maps with presenter labels.
 
 ### `POST /api/marketplace/auctions`
 

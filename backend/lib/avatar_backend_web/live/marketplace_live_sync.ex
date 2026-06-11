@@ -49,8 +49,17 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
   def handle_auction_event(socket, _broadcast), do: socket
 
   def handle_user_event(socket, %Phoenix.Socket.Broadcast{event: "outbid", payload: _payload}) do
-    if socket.assigns.live_action == :my and is_binary(socket.assigns.user_id) do
-      reload_my_activity(socket, put_flash(socket, :error, "You've been outbid — your credits were returned"))
+    if is_binary(socket.assigns.user_id) do
+      socket =
+        socket
+        |> assign_winning_count()
+        |> put_flash(:error, "You've been outbid — your credits were returned")
+
+      if socket.assigns.live_action == :my do
+        reload_my_activity(socket, socket)
+      else
+        socket
+      end
     else
       socket
     end
@@ -64,7 +73,84 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
     end
   end
 
+  def handle_user_event(socket, %Phoenix.Socket.Broadcast{event: "collectible_acquired", payload: payload}) do
+    if is_binary(socket.assigns.user_id) do
+      title = payload["title"] || "Avatar"
+
+      socket_with_flash =
+        socket
+        |> reload_inventory()
+        |> maybe_reload_won_listing(payload)
+        |> put_flash(:info, "#{title} is in My avatars — tap My avatars in the menu to view it.")
+
+      reload_my_activity(socket, socket_with_flash)
+    else
+      socket
+    end
+  end
+
+  def handle_user_event(socket, %Phoenix.Socket.Broadcast{event: "collectible_sold", payload: payload}) do
+    if is_binary(socket.assigns.user_id) do
+      title = payload["title"] || "Avatar"
+
+      socket_with_flash =
+        socket
+        |> reload_inventory()
+        |> put_flash(:info, "#{title} sold — ownership transferred to the buyer.")
+
+      reload_my_activity(socket, socket_with_flash)
+    else
+      socket
+    end
+  end
+
+  def handle_user_event(socket, %Phoenix.Socket.Broadcast{event: "listing_cancelled", payload: _payload}) do
+    if is_binary(socket.assigns.user_id) do
+      reload_my_activity(socket, reload_inventory(socket))
+    else
+      socket
+    end
+  end
+
   def handle_user_event(socket, _broadcast), do: socket
+
+  defp reload_inventory(socket) do
+    uid = socket.assigns.user_id
+
+    socket =
+      case socket.assigns.live_action do
+        :sell ->
+          case Marketplace.list_sellable_collectibles(uid) do
+            {:ok, sellable} -> assign(socket, :sellable, sellable)
+            _ -> socket
+          end
+
+        _ ->
+          socket
+      end
+
+    socket =
+      if Map.has_key?(socket.assigns, :collection) do
+        socket
+        |> assign(:collection, AvatarBackend.Gacha.collection(uid))
+        |> assign_inventory_summary(uid)
+      else
+        socket
+      end
+
+    if socket.assigns.live_action == :index do
+      assign_inventory_summary(socket, uid)
+    else
+      socket
+    end
+  end
+
+  defp assign_inventory_summary(socket, uid) do
+    case Marketplace.collection_summary(uid) do
+      {:ok, summary} -> assign(socket, :inventory_summary, summary)
+      _ -> socket
+    end
+  end
 
   defp reload_listing(socket, %{"auction" => auction}, reason) do
     current_id = get_in(socket.assigns, [:listing, "listing", "id"])
@@ -93,7 +179,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
               put_flash(socket, :error, "You've been outbid — your credits were returned")
 
             reason == :settled ->
-              put_flash(socket, :info, "This auction has ended")
+              settled_flash(socket, listing, user_id)
 
             reason == :cancelled ->
               put_flash(socket, :info, "This listing was removed")
@@ -113,14 +199,71 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
 
     with {:ok, selling} <- Marketplace.list_seller_auctions(uid),
          {:ok, bidding} <- Marketplace.list_bidder_auctions(uid),
-         {:ok, saved} <- Marketplace.list_saved_auctions(uid) do
+         {:ok, saved} <- Marketplace.list_saved_auctions(uid),
+         {:ok, purchases} <- Marketplace.list_buyer_purchases(uid),
+         {:ok, sales} <- Marketplace.list_seller_sales(uid) do
       socket_with_flash
       |> assign(:my_selling, selling)
       |> assign(:my_bidding, bidding)
       |> assign(:my_saved, saved)
+      |> assign(:my_purchases, purchases)
+      |> assign(:my_sales, sales)
+      |> assign(:winning_count, length(bidding))
       |> assign(:credits, credits_for(socket))
     else
       _ -> socket_with_flash
+    end
+  end
+
+  defp settled_flash(socket, %{"status" => "sold", "buyerUid" => buyer}, user_id)
+       when buyer == user_id do
+    put_flash(
+      socket,
+      :info,
+      "You won! Open My avatars to view it, or check Purchases in My activity."
+    )
+  end
+
+  defp settled_flash(socket, %{"status" => "sold", "sellerUid" => seller} = _listing, user_id)
+       when seller == user_id do
+    put_flash(
+      socket,
+      :info,
+      "Sale complete — credits added to your balance. See details under Sales in My activity."
+    )
+  end
+
+  defp settled_flash(socket, %{"status" => "expired"}, _user_id) do
+    put_flash(socket, :info, "This auction ended with no bids.")
+  end
+
+  defp settled_flash(socket, _listing, _user_id) do
+    put_flash(socket, :info, "This auction has ended.")
+  end
+
+  defp maybe_reload_won_listing(socket, %{"auctionId" => auction_id, "characterId" => character_id}) do
+    if socket.assigns.live_action == :listing and
+         get_in(socket.assigns, [:listing, "listing", "id"]) == auction_id do
+      case Marketplace.get_listing(character_id, auction_id) do
+        {:ok, payload} ->
+          socket
+          |> assign(:listing, payload)
+          |> assign(:bid_amount, payload["listing"]["minimumBid"])
+
+        _ ->
+          socket
+      end
+    else
+      socket
+    end
+  end
+
+  defp maybe_reload_won_listing(socket, _payload), do: socket
+
+  defp assign_winning_count(socket) do
+    case Marketplace.list_bidder_auctions(socket.assigns.user_id) do
+      {:ok, bidding} -> assign(socket, :winning_count, length(bidding))
+      _ -> assign(socket, :winning_count, 0)
     end
   end
 

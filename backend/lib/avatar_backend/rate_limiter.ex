@@ -1,6 +1,8 @@
 defmodule AvatarBackend.RateLimiter do
   use GenServer
 
+  @call_timeout 5_000
+
   @scopes %{
     default: %{window_ms: 60_000, max_requests: 30},
     bid: %{window_ms: 60_000, max_requests: 15}
@@ -17,12 +19,12 @@ defmodule AvatarBackend.RateLimiter do
   Returns :ok when the caller is under the per-UID request limit, otherwise {:error, :rate_limited}.
   """
   def allow(uid, scope \\ :default) when is_binary(uid) and is_atom(scope) do
-    GenServer.call(__MODULE__, {:allow, uid, scope})
+    GenServer.call(__MODULE__, {:allow, uid, scope}, @call_timeout)
   end
 
   @doc false
   def reset do
-    GenServer.call(__MODULE__, :reset)
+    GenServer.call(__MODULE__, :reset, @call_timeout)
   end
 
   @impl true

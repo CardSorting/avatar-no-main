@@ -25,19 +25,24 @@ The LiveView UI follows familiar patterns from **OpenSea** (collection browse), 
 | `/marketplace/recent-sales` | `:recent_sales` | Public | Completed sales across all collections |
 | `/marketplace/characters/:character_id` | `:character` | Public | Collection hub: for sale, recently sold, about |
 | `/marketplace/characters/:character_id/listings/:auction_id` | `:listing` | Public | Listing detail, bid/sell UI |
-| `/marketplace/my` | `:my` | Auth | Your listings, winning bids, and saved bookmarks (`?tab=selling\|winning\|saved`) |
+| `/marketplace/my` | `:my` | Auth | Your listings, winning bids, purchases, sales history, and saved bookmarks (`?tab=selling\|winning\|purchases\|sales\|saved`) |
 | `/marketplace/sell` | `:sell` | Auth | List a collected avatar |
 
 Implementation: `AvatarBackendWeb.MarketplaceLive` + `AvatarBackendWeb.MarketplaceComponents`.
 
 ## Navigation architecture
 
+Familiar patterns from game inventories and auction sites: **inventory first** (My avatars), **activity hub** (My activity tabs), and **collection browse** (character hubs).
+
 ```text
 ┌─────────────────────────────────────────────────────────────┐
-│  Top tabs: Collections | Closing soon (badge) | My | Sell    │
-│  Guest: single “Sign in” tab                                │
+│  Site header: Forge | Marketplace | My avatars (signed in)    │
 ├─────────────────────────────────────────────────────────────┤
-│  Wallet bar (signed in): balance, Closing soon, Get credits │
+│  Marketplace tabs: Collections | Closing soon | My avatars  │
+│                    | My activity | Sell  (guest: Sign in)   │
+├─────────────────────────────────────────────────────────────┤
+│  Wallet bar (signed in): balance + shortcuts                │
+│  Inventory bar (home, when you own avatars): My avatars/Sell│
 ├─────────────────────────────────────────────────────────────┤
 │  Page content                                               │
 ├─────────────────────────────────────────────────────────────┤
@@ -47,13 +52,27 @@ Implementation: `AvatarBackendWeb.MarketplaceLive` + `AvatarBackendWeb.Marketpla
 
 | Element | Role |
 |---------|------|
+| **Site header** | Global wayfinding — **My avatars** always one click away when signed in |
 | **Top tabs** | Primary section switcher; closing-soon tab shows live count badge |
+| **My avatars tab** | Shortcut to `/forge/collection` (inventory / sell-from-bag) |
 | **Mobile nav** | Thumb-friendly duplicate of top tabs on small screens |
 | **Breadcrumbs** | `All collections → …` on every sub-page |
 | **Subpage footer** | Quick links (Browse, Closing soon, Recent sales, My activity, Sell) on secondary pages |
 | **Index jump nav** | Anchor links: Closing soon · Browse · Recent sales |
 | **Wallet bar** | Credit balance + shortcuts (only when signed in) |
+| **Inventory quick bar** | On marketplace home when you own avatars — summary + My avatars / Sell; live-updates when you win or sell |
+| **Tab badges** | My avatars shows inventory count; My activity shows active winning-bid count (eBay-style) |
+| **Mobile bottom nav** | Browse · Soon · **Avatars** (bag) · Activity · Sell — thumb-friendly inventory access |
+| **Journey map** | On My activity — Forge → My avatars → Sell or Bid → Purchases / Sales |
 | **Guest banner** | Persistent sign-in prompt on all marketplace pages for guests |
+| **Live inventory** | My avatars refreshes when a pack image finishes generating or a won auction settles |
+
+**End-to-end journey** (mirrors OpenSea collection + eBay purchases/sales):
+
+```text
+Forge → My avatars → Sell / Bid → Win → Purchases + My avatars (buyer)
+                              → Sell → Sales + credits (seller)
+```
 
 Signed-in users also see the **featured forge banner** strip on the marketplace home (`GachaComponents.marketplace_banner_strip`) linking to `/forge`.
 
@@ -161,16 +180,37 @@ Query: `?tab=sold|about`, `?sort=…`, `?filter=all|ending_soon`
 
 **Auto-refresh:** every **30 seconds** ( **15 seconds** when `endingSoon`). Flashes on outbid or when the auction ends. Related listings update on refresh.
 
+### My avatars — `/forge/collection`
+
+Game-inventory style **bag** for everything you own. Updates live when generation completes (no manual refresh):
+
+| State | Pill | Action |
+|-------|------|--------|
+| Generating | Generating | View generation progress → batch page |
+| Ready | Yours | **Sell** → `/marketplace/sell` |
+| Listed | For sale | **View your listing** |
+
+Summary line at top (e.g. “3 avatars · 1 for sale”). Forge nav tab **My avatars** stays highlighted on this page.
+
 ### My activity — `/marketplace/my`
 
-**Stat row:** Selling count, Winning count, Credits available, Closing soon (when > 0).
+**Journey map** at top: Forge → My avatars → Sell or Bid → Purchases / Sales.
 
-**Tabs:** `?tab=selling|winning`
+**Stat row:** Selling count, Winning count, Purchases count, Credits available, Closing soon (when > 0).
+
+**Tabs:** `?tab=selling|winning|purchases|sales|saved`
 
 | Tab | Content |
 |-----|---------|
-| Selling | Your live listings; **Remove listing** on cards with zero bids; tip when listings have no bids yet |
-| Winning | Auctions where you are high bidder; tip to check back before end |
+| Selling | Your live listings; **Remove listing** on cards with zero bids |
+| Winning | Auctions where you are high bidder (live bids only) |
+| Purchases | Avatars you won — eBay-style purchase history; items also live in **My avatars** (`/forge/collection`) |
+| Sales | Avatars you sold — credits deposited at settlement |
+| Saved | Bookmarked active auctions |
+
+**Listing detail (sold):** winners see **Open My avatars** + **Purchases**; sellers see **View in Sales** + credit confirmation.
+
+**Wallet bar** (signed in): balance, Closing soon, Get credits, **My avatars**, My activity, Sell.
 
 **Auto-refresh:** every **60 seconds**. Flashes when:
 
@@ -481,10 +521,12 @@ These are intentional gaps in the current release. See [Roadmap](roadmap.md) for
 | Feature | Status | Roadmap |
 |---------|--------|---------|
 | Real-time bid PubSub | Shipped — LiveView subscribes; polling fallback on timers | [LiveView realtime](architecture/liveview-realtime.md) |
+| Saved listings (UI + API) | Shipped — LiveView toggle + `GET /my-saved` + `POST …/saved` | [Marketplace API](marketplace-api.md) |
 | Saved listing email/push alerts | Not implemented | [Roadmap — Saved listing alerts](roadmap.md#marketplace--next) |
-| Price history charts (visual) | Table shipped on About tab; charts planned | [Roadmap](roadmap.md#marketplace--next) |
+| Price history (table + API) | Shipped — About tab + `GET …/price-history` | [Marketplace API](marketplace-api.md) |
+| Price history charts (visual) | Table only; chart UI planned | [Roadmap](roadmap.md#marketplace--next) |
 | Client-side live countdown | Shipped — `MarketplaceCountdown` JS hook on listing detail | [LiveView realtime](architecture/liveview-realtime.md) |
-| LiveView tests | Shipped — 12 tests in `marketplace_live_test.exs` | [Contributing — Testing](contributing.md#testing) |
+| LiveView tests | Shipped — `marketplace_live_test.exs` + layout smoke tests | [Contributing — Testing](contributing.md#testing) |
 
 ## Related
 

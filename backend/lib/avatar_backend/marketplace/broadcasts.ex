@@ -39,12 +39,32 @@ defmodule AvatarBackend.Marketplace.Broadcasts do
   @doc "Broadcasts when an auction settles (sold or expired)."
   def settled(auction_map) when is_map(auction_map) do
     Events.broadcast(auction_topic(auction_map["id"]), "settled", %{"auction" => auction_map})
+
+    if auction_map["status"] == "sold" do
+      inventory_payload = %{
+        "auctionId" => auction_map["id"],
+        "characterId" => auction_map["characterId"],
+        "collectibleId" => auction_map["collectibleId"],
+        "salePrice" => auction_map["currentBid"],
+        "title" => auction_map["title"]
+      }
+
+      Events.broadcast(user_topic(auction_map["buyerUid"]), "collectible_acquired", inventory_payload)
+      Events.broadcast(user_topic(auction_map["sellerUid"]), "collectible_sold", inventory_payload)
+    end
+
     :ok
   end
 
   @doc "Broadcasts when a seller cancels before any bids."
   def cancelled(auction_map) when is_map(auction_map) do
     Events.broadcast(auction_topic(auction_map["id"]), "cancelled", %{"auction" => auction_map})
+
+    Events.broadcast(user_topic(auction_map["sellerUid"]), "listing_cancelled", %{
+      "auction" => auction_map,
+      "collectibleId" => auction_map["collectibleId"]
+    })
+
     :ok
   end
 end

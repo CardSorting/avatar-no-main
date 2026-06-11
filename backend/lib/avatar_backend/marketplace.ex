@@ -192,6 +192,60 @@ defmodule AvatarBackend.Marketplace do
     {:ok, auctions}
   end
 
+  @doc "Completed auctions the user won — eBay-style purchase history."
+  def list_buyer_purchases(buyer_uid, limit \\ 20)
+      when is_binary(buyer_uid) and is_integer(limit) and limit > 0 do
+    names = character_name_index()
+
+    purchases =
+      store().list_all_auctions(buyer_uid: buyer_uid, status: :sold, sort: :newest)
+      |> Enum.take(limit)
+      |> Enum.map(&Auction.to_map/1)
+      |> attach_character_names(names)
+
+    {:ok, purchases}
+  end
+
+  @doc "Collected avatars in the user's inventory, annotated with marketplace listing state."
+  def list_collection(owner_uid) when is_binary(owner_uid) do
+    items = owner_uid |> Registry.list_inventory() |> annotate_collection_entries()
+    {:ok, items}
+  end
+
+  @doc "Inventory counts for My avatars summary chips."
+  def collection_summary(owner_uid) when is_binary(owner_uid) do
+    with {:ok, items} <- list_collection(owner_uid) do
+      listed = Enum.count(items, &(&1["listingStatus"] == "listed"))
+      generating = Enum.count(items, &(&1["listingStatus"] == "generating"))
+      ready = length(items) - listed - generating
+
+      {:ok,
+       %{
+         "total" => length(items),
+         "ready" => ready,
+         "owned" => ready,
+         "listed" => listed,
+         "generating" => generating,
+         "summaryLabel" =>
+           Presenter.inventory_summary_label(length(items), listed, generating)
+       }}
+    end
+  end
+
+  @doc "Completed auctions the user sold — seller sales history."
+  def list_seller_sales(seller_uid, limit \\ 20)
+      when is_binary(seller_uid) and is_integer(limit) and limit > 0 do
+    names = character_name_index()
+
+    sales =
+      store().list_all_auctions(seller_uid: seller_uid, status: :sold, sort: :newest)
+      |> Enum.take(limit)
+      |> Enum.map(&Auction.to_map/1)
+      |> attach_character_names(names)
+
+    {:ok, sales}
+  end
+
   @doc "Avatars the user owns that can be listed (collected, not already on market)."
   def list_sellable_collectibles(owner_uid) when is_binary(owner_uid) do
     sellable =
@@ -244,6 +298,7 @@ defmodule AvatarBackend.Marketplace do
          :ok <- ensure_not_seller(auction, bidder_uid),
          :ok <- ensure_valid_bid(auction, amount),
          :ok <- ensure_sufficient_credits(bidder_uid, amount),
+         :ok <- escrow_bid(bidder_uid, amount, auction),
          {:ok, updated} <-
            store().update_auction(character_id, auction_id, %{
              current_bid: amount,
@@ -520,14 +575,46 @@ defmodule AvatarBackend.Marketplace do
   defp winning_bidder(%Auction{highest_bidder_uid: uid}) when is_binary(uid), do: {:ok, uid}
   defp winning_bidder(_), do: {:error, :invalid_auction_state}
 
-  defp transfer_sale_credits(buyer_uid, seller_uid, amount, auction_id) do
-    buyer = Accounts.user(buyer_uid)
-    seller = Accounts.user(seller_uid)
+  defp escrow_bid(bidder_uid, amount, %Auction{} = auction) do
+    previous_uid = auction.highest_bidder_uid
+    previous_bid = auction.current_bid
+    bid_seq = auction.bid_count + 1
+    tx_id = "marketplace_bid:#{auction.id}:#{bid_seq}"
+    revenue_delta = amount - previous_bid
 
+    postings =
+      [%{account: Accounts.user(bidder_uid), amount: -amount}]
+      |> maybe_refund_previous_bidder(previous_uid, previous_bid)
+      |> Kernel.++([%{account: Accounts.revenue(), amount: revenue_delta}])
+
+    metadata = %{
+      uid: bidder_uid,
+      auction_id: auction.id,
+      amount: amount,
+      previous_bidder_uid: previous_uid,
+      previous_bid: previous_bid
+    }
+
+    case Ledger.record(tx_id, "marketplace_bid", postings, metadata) do
+      {:ok, _} -> :ok
+      {:error, :duplicate_tx_id} -> :ok
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  defp maybe_refund_previous_bidder(postings, uid, amount)
+       when is_binary(uid) and uid != "" and is_integer(amount) and amount > 0 do
+    postings ++ [%{account: Accounts.user(uid), amount: amount}]
+  end
+
+  defp maybe_refund_previous_bidder(postings, _, _), do: postings
+
+  defp transfer_sale_credits(buyer_uid, seller_uid, amount, auction_id) do
+    seller = Accounts.user(seller_uid)
     tx_id = "marketplace_sale:#{auction_id}"
 
     postings = [
-      %{account: buyer, amount: -amount},
+      %{account: Accounts.revenue(), amount: -amount},
       %{account: seller, amount: amount}
     ]
 
@@ -538,12 +625,70 @@ defmodule AvatarBackend.Marketplace do
       auction_id: auction_id
     }
 
-    case Ledger.record(tx_id, "transfer", postings, metadata) do
+    case Ledger.record(tx_id, "marketplace_sale", postings, metadata) do
       {:ok, _} -> :ok
       {:error, :duplicate_tx_id} -> :ok
       {:error, reason} -> {:error, reason}
     end
   end
+
+  defp annotate_collection_entries(entries) when is_list(entries) do
+    Enum.map(entries, fn entry ->
+      base = %{
+        "collectibleId" => entry.collectible_id,
+        "characterId" => entry.character_id,
+        "variationId" => entry.variation_id,
+        "displayName" => entry.display_name,
+        "characterName" => entry.character_name,
+        "variationName" => entry.variation_name,
+        "imageUrl" => entry.image_url,
+        "batchId" => entry.batch_id,
+        "collectedAt" => datetime_to_iso(entry.collected_at)
+      }
+
+      cond do
+        entry.status == :pending ->
+          base
+          |> Map.put("listingStatus", "generating")
+          |> Map.put("listingStatusLabel", Presenter.inventory_listing_status_label("generating"))
+          |> Map.put("actionLabel", Presenter.inventory_action_label("generating"))
+          |> maybe_put_batch_path(entry.batch_id)
+
+        true ->
+          annotate_collected_entry(base, entry)
+      end
+    end)
+  end
+
+  defp annotate_collected_entry(base, entry) do
+    case store().find_active_auction_by_collectible(entry.collectible_id) do
+        {:ok, %Auction{id: auction_id, character_id: character_id}} ->
+          base
+          |> Map.put("listingStatus", "listed")
+          |> Map.put("listingStatusLabel", Presenter.inventory_listing_status_label("listed"))
+          |> Map.put("actionLabel", Presenter.inventory_action_label("listed"))
+          |> Map.put("auctionId", auction_id)
+          |> Map.put(
+            "listingPath",
+            "/marketplace/characters/#{character_id}/listings/#{auction_id}"
+          )
+
+        :error ->
+          base
+          |> Map.put("listingStatus", "owned")
+          |> Map.put("listingStatusLabel", Presenter.inventory_listing_status_label("owned"))
+          |> Map.put("actionLabel", Presenter.inventory_action_label("owned"))
+      end
+  end
+
+  defp maybe_put_batch_path(base, batch_id) when is_binary(batch_id) do
+    Map.put(base, "batchPath", "/batches/#{batch_id}")
+  end
+
+  defp maybe_put_batch_path(base, _), do: base
+
+  defp datetime_to_iso(%DateTime{} = dt), do: DateTime.to_iso8601(dt)
+  defp datetime_to_iso(_), do: nil
 
   defp hub_for_character(character) do
     %CharacterHub{
