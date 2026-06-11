@@ -11,7 +11,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   alias AvatarBackend.Gacha
   alias AvatarBackend.Marketplace
   alias AvatarBackend.Marketplace.Presenter
-  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, MarketplaceComponents, MarketplaceLiveSync}
+  alias AvatarBackendWeb.{GachaLiveSync, MarketplaceComponents, MarketplaceLiveSync}
 
   @sort_options [
     {"Closing soon", "ending_soon"},
@@ -73,7 +73,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
      |> assign(:collection_tab, :for_sale)
      |> assign(:listing_filter, "all")
      |> assign(:search_query, "")
-     |> assign(:activity_tab, :selling)
      |> assign(:my_saved, [])
      |> assign(:my_purchases, [])
      |> assign(:my_sales, [])
@@ -83,6 +82,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
      |> assign(:explore_characters, [])
      |> assign(:browse_view, "all")
      |> assign(:browse_sort, "listings_desc")
+     |> assign(:index_feed, "collections")
      |> assign(:character_floors, %{})
      |> assign(:price_history, [])
      |> assign(:ending_soon_count, ending_soon_count)
@@ -105,7 +105,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> assign(:browse_sort, params["browse_sort"] || "listings_desc")
       |> assign(:browse_sort_options, @browse_sort_options)
       |> assign(:sales_sort_options, @sales_sort_options)
-      |> assign(:activity_tab, parse_activity_tab(params["tab"]))
+      |> assign(:index_feed, index_feed_for(socket.assigns.live_action, params))
       |> assign(:credits, user_credits(socket))
       |> assign(:ending_soon_count, ending_soon_count(socket))
       |> assign_winning_count()
@@ -127,7 +127,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       end
 
     socket =
-      if Phoenix.LiveView.connected?(socket) and action == :ending_soon do
+      if Phoenix.LiveView.connected?(socket) and browse_feed?(action, socket.assigns.index_feed) do
         MarketplaceLiveSync.subscribe_ending_soon_feed(socket)
       else
         socket
@@ -181,7 +181,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       end
 
     socket =
-      if Phoenix.LiveView.connected?(socket) and action == :index do
+      if Phoenix.LiveView.connected?(socket) and action in [:index, :ending_soon, :recent_sales] do
         socket = MarketplaceLiveSync.subscribe_ending_soon_feed(socket)
 
         if is_binary(socket.assigns.user_id) do
@@ -218,7 +218,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       end
 
     socket =
-      if Phoenix.LiveView.connected?(socket) and action == :ending_soon do
+      if Phoenix.LiveView.connected?(socket) and soon_feed?(action, socket.assigns.index_feed) do
         Process.send_after(self(), :refresh_ending_soon, @ending_soon_refresh_ms)
         socket
       else
@@ -226,7 +226,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       end
 
     socket =
-      if Phoenix.LiveView.connected?(socket) and action == :index do
+      if Phoenix.LiveView.connected?(socket) and collections_feed?(action, socket.assigns.index_feed) do
         Process.send_after(self(), :refresh_index, @index_refresh_ms)
         socket
       else
@@ -234,7 +234,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       end
 
     socket =
-      if Phoenix.LiveView.connected?(socket) and action == :recent_sales do
+      if Phoenix.LiveView.connected?(socket) and sales_feed?(action, socket.assigns.index_feed) do
         Process.send_after(self(), :refresh_recent_sales, @recent_sales_refresh_ms)
         socket
       else
@@ -244,15 +244,17 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     {:noreply, socket}
   end
 
-  defp apply_action(socket, :index, _params) do
+  defp apply_action(socket, action, params) when action in [:index, :ending_soon, :recent_sales] do
+    feed = index_feed_for(action, params)
+
     with {:ok, overview} <- Marketplace.overview(),
          {:ok, characters} <- Marketplace.browse_characters(category: socket.assigns.category_filter) do
       socket
-      |> assign(:page_title, "Marketplace")
+      |> assign(:page_title, browse_page_title(feed))
+      |> assign(:index_feed, feed)
       |> assign(:rotation_banner, load_rotation_banner())
       |> assign(:overview, overview)
       |> assign(:characters, characters)
-      |> assign(:listings, [])
       |> assign(:character, nil)
       |> assign(:listing, nil)
       |> assign(:my_selling, [])
@@ -261,26 +263,9 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> assign(:credits, user_credits(socket))
       |> assign(:ending_soon_count, overview["endingSoonCount"])
       |> assign_inventory_summary()
+      |> load_browse_feed_listings(feed)
     else
       _ -> socket |> put_flash(:error, "Marketplace is temporarily unavailable")
-    end
-  end
-
-  defp apply_action(socket, :ending_soon, _params) do
-    with {:ok, listings} <-
-           Marketplace.discover_auctions(ending_soon: true, sort: socket.assigns.sort),
-         {:ok, overview} <- Marketplace.overview() do
-      socket
-      |> assign(:page_title, "Closing soon")
-      |> assign(:listings, listings)
-      |> assign(:characters, [])
-      |> assign(:character, nil)
-      |> assign(:listing, nil)
-      |> assign(:overview, nil)
-      |> assign(:credits, user_credits(socket))
-      |> assign(:ending_soon_count, overview["endingSoonCount"])
-    else
-      _ -> socket |> put_flash(:error, "Could not load listings")
     end
   end
 
@@ -321,23 +306,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
       _ ->
         socket |> put_flash(:error, "Could not load collection")
-    end
-  end
-
-  defp apply_action(socket, :recent_sales, _params) do
-    with {:ok, sales} <- Marketplace.recent_sales(24),
-         {:ok, overview} <- Marketplace.overview() do
-      socket
-      |> assign(:page_title, "Recent sales")
-      |> assign(:listings, sort_sales(sales, socket.assigns.sort))
-      |> assign(:characters, [])
-      |> assign(:character, nil)
-      |> assign(:listing, nil)
-      |> assign(:overview, nil)
-      |> assign(:credits, user_credits(socket))
-      |> assign(:ending_soon_count, overview["endingSoonCount"])
-    else
-      _ -> socket |> put_flash(:error, "Could not load recent sales")
     end
   end
 
@@ -461,22 +429,17 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         inventory_total={get_in(@inventory_summary || %{}, ["total"]) || 0}
       />
 
-      <MarketplaceComponents.guest_banner :if={is_nil(@user_id) or @user_id == ""} />
+      <MarketplaceComponents.guest_banner :if={show_guest_banner?(assigns)} />
 
       <MarketplaceComponents.wallet_bar
-        :if={is_binary(@user_id) and @user_id != ""}
+        :if={show_wallet_bar?(assigns)}
         credits={@credits}
         signed_in
-        ending_soon_count={@ending_soon_count}
       />
 
       <%= case @live_action do %>
-        <% :index -> %>
-          <.render_index {assigns} />
-        <% :ending_soon -> %>
-          <.render_ending_soon {assigns} />
-        <% :recent_sales -> %>
-          <.render_recent_sales {assigns} />
+        <% action when action in [:index, :ending_soon, :recent_sales] -> %>
+          <.render_browse {assigns} />
         <% :character -> %>
           <.render_character {assigns} />
         <% :listing -> %>
@@ -498,7 +461,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     """
   end
 
-  defp render_index(assigns) do
+  defp render_browse(assigns) do
     categories =
       assigns.characters
       |> Enum.map(& &1["category"])
@@ -511,284 +474,140 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> filter_browse_view(assigns.browse_view)
       |> sort_characters(assigns.browse_sort)
 
-    {active_collections, all_collections} =
-      Enum.split_with(visible_characters, & &1["hasListings"])
+    display_characters =
+      if assigns.browse_view == "listings" do
+        Enum.filter(visible_characters, & &1["hasListings"])
+      else
+        visible_characters
+      end
 
     assigns =
       assigns
       |> assign(:categories, categories)
-      |> assign(:active_collections, active_collections)
-      |> assign(:all_collections, all_collections)
-      |> assign(:visible_count, length(visible_characters))
-      |> assign(:visible_characters, visible_characters)
+      |> assign(:visible_count, length(display_characters))
+      |> assign(:display_characters, display_characters)
 
     ~H"""
-    <header class="marketplace-hero">
-      <h1>Avatar Marketplace</h1>
-      <p class="lead">
-        Browse character collections, place bids, and sell avatars you collected in the Forge.
-      </p>
-      <div :if={@overview} class="marketplace-stat-cards">
-        <MarketplaceComponents.stat_card
-          label="Items for sale"
-          value={@overview["activeListings"]}
-          href={if(@overview["activeListings"] > 0, do: ~p"/marketplace?view=listings", else: nil)}
-        />
-        <MarketplaceComponents.stat_card
-          label="Closing soon"
-          value={@overview["endingSoonCount"]}
-          href={~p"/marketplace/ending-soon"}
-        />
-        <MarketplaceComponents.stat_card
-          label="Active collections"
-          value={@overview["charactersWithListings"]}
-          href={~p"/marketplace?view=listings"}
-        />
-        <MarketplaceComponents.stat_card
-          :if={@overview["recentSalesCount"] > 0}
-          label="Recent sales"
-          value={@overview["recentSalesCount"]}
-          href={~p"/marketplace/recent-sales"}
-        />
-      </div>
+    <header class="marketplace-hero marketplace-hero-compact">
+      <h1>{browse_feed_title(@index_feed)}</h1>
+      <p class="lead">{browse_feed_lead(@index_feed)}</p>
     </header>
 
-    <MarketplaceComponents.marketplace_welcome
-      :if={@overview && @overview["activeListings"] == 0}
-    />
-
-    <MarketplaceComponents.guest_quick_start
-      :if={is_nil(@user_id) or @user_id == ""}
+    <MarketplaceComponents.marketplace_context_strip
+      signed_in={is_binary(@user_id) and @user_id != ""}
+      inventory_summary={@inventory_summary}
+      empty_marketplace={@overview && @overview["activeListings"] == 0}
       ending_soon_count={@ending_soon_count}
     />
 
-    <MarketplaceComponents.signed_in_getting_started
-      :if={is_binary(@user_id) and @user_id != "" and (@inventory_summary == nil or @inventory_summary["total"] == 0)}
+    <MarketplaceComponents.index_feed_tabs
+      active={@index_feed}
       ending_soon_count={@ending_soon_count}
+      recent_sales_count={if(@overview, do: @overview["recentSalesCount"], else: 0)}
+      active_listings={if(@overview, do: @overview["activeListings"], else: 0)}
+      category={@category_filter}
+      query={@search_query}
+      view={@browse_view}
+      browse_sort={@browse_sort}
     />
 
-    <MarketplaceComponents.inventory_quick_bar
-      :if={@inventory_summary && @inventory_summary["total"] > 0}
-      summary_label={@inventory_summary["summaryLabel"]}
-      total={@inventory_summary["total"]}
-      listed={@inventory_summary["listed"]}
-    />
+    <%= case @index_feed do %>
+      <% "soon" -> %>
+        <section class="panel marketplace-index-section">
+          <div class="marketplace-collection-toolbar">
+            <p class="marketplace-toolbar-count">
+              {Presenter.items_for_sale_label(length(@listings))}
+            </p>
+            <MarketplaceComponents.sort_select options={@sort_options} value={@sort} />
+          </div>
+          <MarketplaceComponents.listing_grid :if={@listings != []} sort={@sort}>
+            <MarketplaceComponents.listing_card
+              :for={listing <- @listings}
+              listing={listing}
+              show_collection
+              user_id={@user_id}
+            />
+          </MarketplaceComponents.listing_grid>
+          <MarketplaceComponents.empty_ending_soon :if={@listings == []} />
+        </section>
+      <% "sales" -> %>
+        <section class="panel marketplace-index-section">
+          <div class="marketplace-collection-toolbar">
+            <p class="marketplace-toolbar-count">
+              {sales_count_label(length(@listings))}
+            </p>
+            <MarketplaceComponents.sort_select
+              options={@sales_sort_options}
+              value={@sort}
+              name="sales_sort"
+            />
+          </div>
+          <div :if={@listings != []} class="marketplace-listing-grid">
+            <MarketplaceComponents.listing_card
+              :for={listing <- @listings}
+              listing={listing}
+              variant="sold"
+              show_collection
+              user_id={@user_id}
+            />
+          </div>
+          <MarketplaceComponents.empty_sales
+            :if={@listings == []}
+            message="When avatars sell on the marketplace, they'll show up here with the final price."
+            show_actions
+          />
+        </section>
+      <% _ -> %>
+        <MarketplaceComponents.search_bar
+          query={@search_query}
+          category={@category_filter}
+          view={@browse_view}
+          browse_sort={@browse_sort}
+        />
+        <MarketplaceComponents.active_filters
+          category={@category_filter}
+          query={@search_query}
+          view={@browse_view}
+          browse_sort={@browse_sort}
+        />
 
-    <MarketplaceComponents.index_section_nav
-      show_ending_soon={@overview && @overview["endingSoon"] != []}
-      show_browse
-      show_sales
-    />
+        <section id="browse-collections" class="panel marketplace-index-section">
+          <div class="marketplace-collection-toolbar">
+            <p class="marketplace-toolbar-count">
+              {collections_count_label(@visible_count, @browse_view)}
+            </p>
+            <MarketplaceComponents.browse_sort_select
+              options={@browse_sort_options}
+              value={@browse_sort}
+              event="browse_sort"
+            />
+          </div>
+          <MarketplaceComponents.browse_view_filter
+            active={@browse_view}
+            category={@category_filter}
+            query={@search_query}
+            browse_sort={@browse_sort}
+          />
+          <MarketplaceComponents.category_filter categories={@categories} active={@category_filter} />
+          <p :if={@search_query != "" and @visible_count == 0} class="marketplace-toolbar-count">
+            No collections match “{@search_query}”
+          </p>
+          <div class="marketplace-character-grid">
+            <MarketplaceComponents.character_card
+              :for={character <- @display_characters}
+              character={character}
+            />
+          </div>
+          <MarketplaceComponents.empty_browse
+            :if={@visible_count == 0}
+            category={@category_filter}
+            query={@search_query}
+            ending_soon_count={@ending_soon_count}
+          />
+        </section>
+    <% end %>
 
     <MarketplaceComponents.how_it_works />
-
-    <MarketplaceComponents.urgency_banner
-      :if={@overview && @overview["endingSoonCount"] > 0}
-      count={@overview["endingSoonCount"]}
-    />
-
-    <MarketplaceComponents.index_refresh_note :if={@overview && @overview["activeListings"] > 0} />
-
-    <MarketplaceComponents.search_bar
-      query={@search_query}
-      category={@category_filter}
-      view={@browse_view}
-      browse_sort={@browse_sort}
-    />
-    <MarketplaceComponents.active_filters
-      category={@category_filter}
-      query={@search_query}
-      view={@browse_view}
-      browse_sort={@browse_sort}
-    />
-
-    <MarketplaceComponents.browse_shortcuts
-      :if={@overview}
-      ending_soon_count={@overview["endingSoonCount"]}
-      recent_sales_count={@overview["recentSalesCount"]}
-    />
-
-    <GachaComponents.marketplace_banner_strip
-      :if={@rotation_banner && @user_id}
-      banner={@rotation_banner}
-    />
-
-    <section :if={@overview && @overview["endingSoon"] != []} id="closing-soon" class="panel marketplace-index-section">
-      <div class="marketplace-section-head">
-        <h2>Closing soon</h2>
-        <a href={~p"/marketplace/ending-soon"} class="marketplace-link">View all {@overview["endingSoonCount"]}</a>
-      </div>
-      <p class="marketplace-section-lead">These listings end within the next hour.</p>
-      <MarketplaceComponents.listing_grid sort="ending_soon">
-        <MarketplaceComponents.listing_card
-          :for={listing <- @overview["endingSoon"]}
-          listing={listing}
-          show_collection
-          user_id={@user_id}
-        />
-      </MarketplaceComponents.listing_grid>
-    </section>
-
-    <section :if={@active_collections != [] and @browse_view != "listings"} class="panel">
-      <div class="marketplace-section-head">
-        <h2>Collections with listings</h2>
-      </div>
-      <p class="marketplace-section-lead">Characters that currently have avatars for sale.</p>
-      <div class="marketplace-character-grid">
-        <MarketplaceComponents.character_card :for={character <- @active_collections} character={character} />
-      </div>
-    </section>
-
-    <section :if={@browse_view == "listings" or @all_collections != [] or @active_collections == []} id="browse-collections" class="panel marketplace-index-section">
-      <div class="marketplace-collection-toolbar">
-        <div>
-          <h2>
-            {cond do
-              @browse_view == "listings" -> "Collections with listings"
-              @active_collections == [] -> "Browse collections"
-              true -> "All characters"
-            end}
-          </h2>
-        </div>
-        <MarketplaceComponents.browse_sort_select
-          options={@browse_sort_options}
-          value={@browse_sort}
-          event="browse_sort"
-        />
-      </div>
-      <MarketplaceComponents.browse_view_filter
-        active={@browse_view}
-        category={@category_filter}
-        query={@search_query}
-        browse_sort={@browse_sort}
-      />
-      <MarketplaceComponents.category_filter categories={@categories} active={@category_filter} />
-      <p :if={@search_query != "" and @visible_count == 0} class="marketplace-toolbar-count">
-        No collections match “{@search_query}”
-      </p>
-      <p :if={@search_query != "" and @visible_count > 0} class="marketplace-toolbar-count">
-        {length(@visible_characters)} {if length(@visible_characters) == 1, do: "collection", else: "collections"} matching “{@search_query}”
-      </p>
-      <div class="marketplace-character-grid">
-        <MarketplaceComponents.character_card
-          :for={character <- if(@browse_view == "listings", do: @active_collections, else: @all_collections)}
-          character={character}
-        />
-      </div>
-      <MarketplaceComponents.empty_browse
-        :if={@visible_count == 0}
-        category={@category_filter}
-        query={@search_query}
-        ending_soon_count={@ending_soon_count}
-      />
-    </section>
-
-    <section :if={@overview && @overview["recentSales"] != []} id="recent-sales" class="panel marketplace-index-section">
-      <div class="marketplace-section-head">
-        <h2>Recent sales across the marketplace</h2>
-        <a href={~p"/marketplace/recent-sales"} class="marketplace-link">View all</a>
-      </div>
-      <p class="marketplace-section-lead">See what avatars sold for recently.</p>
-      <div class="marketplace-listing-grid">
-        <MarketplaceComponents.listing_card
-          :for={listing <- @overview["recentSales"]}
-          listing={listing}
-          variant="sold"
-          show_collection
-          user_id={@user_id}
-        />
-      </div>
-    </section>
-
-    <MarketplaceComponents.footer_help />
-    """
-  end
-
-  defp render_ending_soon(assigns) do
-    ~H"""
-    <header class="marketplace-hero">
-      <h1>Closing soon</h1>
-      <p class="lead">These auctions end within the next hour — place your bid before time runs out.</p>
-    </header>
-
-    <MarketplaceComponents.breadcrumbs
-      segments={[
-        {"All collections", ~p"/marketplace"},
-        {"Closing soon", nil}
-      ]}
-    />
-
-    <MarketplaceComponents.ending_soon_guest_cta :if={is_nil(@user_id) or @user_id == ""} />
-
-    <section class="panel">
-      <MarketplaceComponents.collection_tip />
-      <div class="marketplace-collection-toolbar">
-        <p class="marketplace-toolbar-count">
-          {Presenter.items_for_sale_label(length(@listings))}
-        </p>
-        <MarketplaceComponents.sort_select options={@sort_options} value={@sort} />
-      </div>
-      <MarketplaceComponents.ending_soon_refresh_note :if={@listings != []} />
-      <MarketplaceComponents.listing_grid :if={@listings != []} sort={@sort}>
-        <MarketplaceComponents.listing_card
-          :for={listing <- @listings}
-          listing={listing}
-          show_collection
-          user_id={@user_id}
-        />
-      </MarketplaceComponents.listing_grid>
-      <MarketplaceComponents.empty_ending_soon :if={@listings == []} />
-    </section>
-
-    <MarketplaceComponents.subpage_footer signed_in={is_binary(@user_id) and @user_id != ""} />
-    """
-  end
-
-  defp render_recent_sales(assigns) do
-    ~H"""
-    <header class="marketplace-hero">
-      <h1>Recent sales</h1>
-      <p class="lead">Completed auctions across all character collections — see what avatars sold for.</p>
-    </header>
-
-    <MarketplaceComponents.breadcrumbs
-      segments={[
-        {"All collections", ~p"/marketplace"},
-        {"Recent sales", nil}
-      ]}
-    />
-
-    <MarketplaceComponents.recent_sales_guest_cta :if={is_nil(@user_id) or @user_id == ""} />
-
-    <section class="panel">
-      <div class="marketplace-collection-toolbar">
-        <p class="marketplace-toolbar-count">
-          {sales_count_label(length(@listings))}
-        </p>
-        <MarketplaceComponents.sort_select
-          options={@sales_sort_options}
-          value={@sort}
-          name="sales_sort"
-        />
-      </div>
-      <MarketplaceComponents.recent_sales_refresh_note :if={@listings != []} />
-      <div :if={@listings != []} class="marketplace-listing-grid">
-        <MarketplaceComponents.listing_card
-          :for={listing <- @listings}
-          listing={listing}
-          variant="sold"
-          show_collection
-          user_id={@user_id}
-        />
-      </div>
-      <MarketplaceComponents.empty_sales
-        :if={@listings == []}
-        message="When avatars sell on the marketplace, they'll show up here with the final price."
-        show_actions
-      />
-    </section>
-
-    <MarketplaceComponents.subpage_footer signed_in={is_binary(@user_id) and @user_id != ""} />
     """
   end
 
@@ -836,11 +655,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         ending_soon_count={@ending_soon_in_collection}
       />
 
-      <MarketplaceComponents.collection_guest_cta
-        :if={is_nil(@user_id) or @user_id == ""}
-        character_name={@character["character"]["name"]}
-      />
-
       <MarketplaceComponents.collection_subnav
         character_id={@character_id}
         active_tab={@collection_tab}
@@ -861,8 +675,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
               sort={@sort}
               item_count={length(@filtered_listings)}
             />
-            <MarketplaceComponents.collection_tip :if={@filtered_listings != []} />
-            <MarketplaceComponents.collection_refresh_note :if={@filtered_listings != []} />
             <MarketplaceComponents.listing_grid :if={@filtered_listings != []} sort={@sort}>
               <MarketplaceComponents.listing_card
                 :for={listing <- @filtered_listings}
@@ -904,9 +716,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           />
       <% end %>
 
-      <MarketplaceComponents.explore_collections characters={@explore_characters} />
-
-      <MarketplaceComponents.subpage_footer signed_in={is_binary(@user_id) and @user_id != ""} />
     </div>
     """
   end
@@ -955,11 +764,19 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       listing_url={@listing_url}
     />
 
-    <MarketplaceComponents.subpage_footer signed_in={is_binary(@user_id) and @user_id != ""} />
     """
   end
 
   defp render_my(assigns) do
+    assigns =
+      assigns
+      |> assign(:selling_count, length(assigns.my_selling))
+      |> assign(:winning_count, length(assigns.my_bidding))
+      |> assign(:purchases_count, length(assigns.my_purchases))
+      |> assign(:sales_count, length(assigns.my_sales))
+      |> assign(:saved_count, length(assigns.my_saved))
+      |> assign(:activity_empty?, activity_empty?(assigns))
+
     ~H"""
     <MarketplaceComponents.breadcrumbs
       segments={[
@@ -968,206 +785,123 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       ]}
     />
 
-    <header class="marketplace-hero">
+    <header class="marketplace-hero marketplace-hero-compact">
       <h1>My activity</h1>
       <p class="lead">
-        Track what you're selling, what you're winning, and avatars you've purchased.
-        Won auctions appear under Purchases and in
+        One feed for bids, listings, and receipts — won avatars also appear in
         <a href={~p"/forge/collection"} class="marketplace-link">My avatars</a>.
       </p>
     </header>
 
-    <MarketplaceComponents.activity_summary
-      selling_count={length(@my_selling)}
-      winning_count={length(@my_bidding)}
-      purchases_count={length(@my_purchases)}
-      sales_count={length(@my_sales)}
-      credits={@credits}
-      ending_soon_count={@ending_soon_count}
+    <MarketplaceComponents.activity_jump_nav
+      selling_count={@selling_count}
+      winning_count={@winning_count}
+      purchases_count={@purchases_count}
+      sales_count={@sales_count}
+      saved_count={@saved_count}
     />
 
-    <MarketplaceComponents.activity_subnav
-      selling_count={length(@my_selling)}
-      winning_count={length(@my_bidding)}
-      purchases_count={length(@my_purchases)}
-      sales_count={length(@my_sales)}
-      saved_count={length(@my_saved)}
-      active_tab={@activity_tab}
-    />
-
-    <MarketplaceComponents.activity_journey_map />
-
-    <MarketplaceComponents.activity_refresh_note />
-
-    <section
-      id="selling"
-      class={[
-        "panel",
-        "marketplace-activity-section",
-        @activity_tab != :selling && "marketplace-activity-hidden"
-      ]}
-    >
-      <h2>What I'm selling</h2>
-      <p class="marketplace-section-lead">Live listings from your inventory across all collections.</p>
-      <MarketplaceComponents.selling_tip
-        :if={@my_selling != [] and Enum.any?(@my_selling, &(Map.get(&1, "bidCount", 0) == 0))}
-      />
-      <div :if={@my_selling != []} class="marketplace-listing-grid">
-        <MarketplaceComponents.listing_card
-          :for={listing <- @my_selling}
-          listing={listing}
-          show_collection
-          show_seller_actions
-          user_id={@user_id}
-        />
-      </div>
-      <MarketplaceComponents.empty_listings
-        :if={@my_selling == []}
-        title="Nothing listed yet"
-        message="Choose an avatar from My avatars and list it here. Only avatars with a finished image can be sold."
-        signed_in
-      />
-    </section>
-
-    <section
-      id="winning"
-      class={[
-        "panel",
-        "marketplace-activity-section",
-        @activity_tab != :winning && "marketplace-activity-hidden"
-      ]}
-    >
-      <h2>What I'm winning</h2>
-      <p class="marketplace-section-lead">Auctions where your bid is currently the highest.</p>
-      <MarketplaceComponents.winning_tip :if={@my_bidding != []} />
-      <div :if={@my_bidding != []} class="marketplace-listing-grid">
-        <MarketplaceComponents.listing_card
-          :for={listing <- @my_bidding}
-          listing={listing}
-          show_collection
-          variant="winning"
-          user_id={@user_id}
-        />
-      </div>
-      <div :if={@my_bidding == []} class="marketplace-empty-state marketplace-empty-state-compact">
-        <h3>No active winning bids</h3>
-        <p>You're not the high bidder on any live auctions right now. Browse collections to find something you like.</p>
+    <div class="marketplace-activity-feed">
+      <div :if={@activity_empty?} class="panel marketplace-activity-empty-all">
+        <h2>Nothing here yet</h2>
+        <p>Browse collections to bid, or list an avatar from My avatars to start selling.</p>
         <div class="marketplace-empty-actions">
           <a href={~p"/marketplace"} class="button">Browse collections</a>
-          <a
-            :if={@ending_soon_count > 0}
-            href={~p"/marketplace/ending-soon"}
-            class="button marketplace-button-secondary"
-          >
-            Closing soon ({@ending_soon_count})
-          </a>
+          <a href={~p"/marketplace/sell"} class="button marketplace-button-secondary">Sell an avatar</a>
         </div>
       </div>
-    </section>
 
-    <section
-      id="purchases"
-      class={[
-        "panel",
-        "marketplace-activity-section",
-        @activity_tab != :purchases && "marketplace-activity-hidden"
-      ]}
-    >
-      <h2>Purchases</h2>
-      <p class="marketplace-section-lead">Avatars you won at auction — ownership is in your inventory.</p>
-      <MarketplaceComponents.purchases_tip :if={@my_purchases != []} />
-      <div :if={@my_purchases != []} class="marketplace-listing-grid">
-        <MarketplaceComponents.listing_card
-          :for={listing <- @my_purchases}
-          listing={listing}
-          show_collection
-          variant="purchase"
-          user_id={@user_id}
+      <section id="winning" class="panel marketplace-activity-section">
+        <div class="marketplace-section-head">
+          <h2>Winning</h2>
+          <span :if={@winning_count > 0} class="marketplace-toolbar-count">{@winning_count} active</span>
+        </div>
+        <MarketplaceComponents.winning_tip :if={@my_bidding != []} />
+        <div :if={@my_bidding != []} class="marketplace-listing-grid">
+          <MarketplaceComponents.listing_card
+            :for={listing <- @my_bidding}
+            listing={listing}
+            show_collection
+            variant="winning"
+            user_id={@user_id}
+          />
+        </div>
+        <p :if={@my_bidding == []} class="marketplace-section-empty">No active winning bids.</p>
+      </section>
+
+      <section id="selling" class="panel marketplace-activity-section">
+        <div class="marketplace-section-head">
+          <h2>Selling</h2>
+          <span :if={@selling_count > 0} class="marketplace-toolbar-count">{@selling_count} listed</span>
+        </div>
+        <MarketplaceComponents.selling_tip
+          :if={@my_selling != [] and Enum.any?(@my_selling, &(Map.get(&1, "bidCount", 0) == 0))}
         />
-      </div>
-      <div :if={@my_purchases == []} class="marketplace-empty-state marketplace-empty-state-compact">
-        <h3>No purchases yet</h3>
-        <p>
-          When you win an auction, the avatar appears here and in
-          <a href={~p"/forge/collection"} class="marketplace-link">My avatars</a>.
-        </p>
-        <div class="marketplace-empty-actions">
-          <a href={~p"/marketplace"} class="button">Browse collections</a>
-          <a href={~p"/marketplace/ending-soon"} class="button marketplace-button-secondary">
-            Closing soon
-          </a>
+        <div :if={@my_selling != []} class="marketplace-listing-grid">
+          <MarketplaceComponents.listing_card
+            :for={listing <- @my_selling}
+            listing={listing}
+            show_collection
+            show_seller_actions
+            user_id={@user_id}
+          />
         </div>
-      </div>
-    </section>
+        <p :if={@my_selling == []} class="marketplace-section-empty">No live listings — sell from My avatars.</p>
+      </section>
 
-    <section
-      id="sales"
-      class={[
-        "panel",
-        "marketplace-activity-section",
-        @activity_tab != :sales && "marketplace-activity-hidden"
-      ]}
-    >
-      <h2>Sales</h2>
-      <p class="marketplace-section-lead">Avatars you sold — credits were deposited when each auction settled.</p>
-      <MarketplaceComponents.sales_tip :if={@my_sales != []} />
-      <div :if={@my_sales != []} class="marketplace-listing-grid">
-        <MarketplaceComponents.listing_card
-          :for={listing <- @my_sales}
-          listing={listing}
-          show_collection
-          variant="sold"
-          user_id={@user_id}
-        />
-      </div>
-      <div :if={@my_sales == []} class="marketplace-empty-state marketplace-empty-state-compact">
-        <h3>No completed sales yet</h3>
-        <p>List an avatar from My avatars to start selling. Sales appear here after an auction settles.</p>
-        <div class="marketplace-empty-actions">
-          <a href={~p"/marketplace/sell"} class="button">Sell an avatar</a>
-          <a href={~p"/forge/collection"} class="button marketplace-button-secondary">My avatars</a>
+      <section id="saved" class="panel marketplace-activity-section">
+        <div class="marketplace-section-head">
+          <h2>Saved</h2>
+          <span :if={@saved_count > 0} class="marketplace-toolbar-count">{@saved_count} saved</span>
         </div>
-      </div>
-    </section>
-
-    <section
-      id="saved"
-      class={[
-        "panel",
-        "marketplace-activity-section",
-        @activity_tab != :saved && "marketplace-activity-hidden"
-      ]}
-    >
-      <h2>Saved listings</h2>
-      <p class="marketplace-section-lead">
-        Auctions you bookmarked to track — bid when you're ready or watch for ending-soon deals.
-      </p>
-      <MarketplaceComponents.saved_listings_tip :if={@my_saved != []} />
-      <div :if={@my_saved != []} class="marketplace-listing-grid">
-        <MarketplaceComponents.listing_card
-          :for={listing <- @my_saved}
-          listing={listing}
-          show_collection
-          user_id={@user_id}
-        />
-      </div>
-      <div :if={@my_saved == []} class="marketplace-empty-state marketplace-empty-state-compact">
-        <h3>No saved listings yet</h3>
-        <p>Tap Save on any listing to bookmark it here. Great for auctions you want to watch before bidding.</p>
-        <div class="marketplace-empty-actions">
-          <a href={~p"/marketplace"} class="button">Browse collections</a>
-          <a
-            :if={@ending_soon_count > 0}
-            href={~p"/marketplace/ending-soon"}
-            class="button marketplace-button-secondary"
-          >
-            Closing soon ({@ending_soon_count})
-          </a>
+        <MarketplaceComponents.saved_listings_tip :if={@my_saved != []} />
+        <div :if={@my_saved != []} class="marketplace-listing-grid">
+          <MarketplaceComponents.listing_card
+            :for={listing <- @my_saved}
+            listing={listing}
+            show_collection
+            user_id={@user_id}
+          />
         </div>
-      </div>
-    </section>
+        <p :if={@my_saved == []} class="marketplace-section-empty">No saved listings — bookmark auctions to track them here.</p>
+      </section>
 
-    <MarketplaceComponents.subpage_footer signed_in />
+      <section id="purchases" class="panel marketplace-activity-section">
+        <div class="marketplace-section-head">
+          <h2>Purchases</h2>
+          <span :if={@purchases_count > 0} class="marketplace-toolbar-count">{@purchases_count} won</span>
+        </div>
+        <MarketplaceComponents.purchases_tip :if={@my_purchases != []} />
+        <div :if={@my_purchases != []} class="marketplace-listing-grid">
+          <MarketplaceComponents.listing_card
+            :for={listing <- @my_purchases}
+            listing={listing}
+            show_collection
+            variant="purchase"
+            user_id={@user_id}
+          />
+        </div>
+        <p :if={@my_purchases == []} class="marketplace-section-empty">No purchases yet — won auctions show up here.</p>
+      </section>
+
+      <section id="sales" class="panel marketplace-activity-section">
+        <div class="marketplace-section-head">
+          <h2>Sales</h2>
+          <span :if={@sales_count > 0} class="marketplace-toolbar-count">{@sales_count} completed</span>
+        </div>
+        <MarketplaceComponents.sales_tip :if={@my_sales != []} />
+        <div :if={@my_sales != []} class="marketplace-listing-grid">
+          <MarketplaceComponents.listing_card
+            :for={listing <- @my_sales}
+            listing={listing}
+            show_collection
+            variant="sold"
+            user_id={@user_id}
+          />
+        </div>
+        <p :if={@my_sales == []} class="marketplace-section-empty">No completed sales yet.</p>
+      </section>
+    </div>
     """
   end
 
@@ -1456,7 +1190,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   defp do_refresh_recent_sales(socket) do
-    if socket.assigns.live_action == :recent_sales do
+    if sales_feed?(socket.assigns.live_action, socket.assigns.index_feed) do
       socket =
         with {:ok, sales} <- Marketplace.recent_sales(24),
              {:ok, overview} <- Marketplace.overview() do
@@ -1476,7 +1210,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   defp do_refresh_index(socket) do
-    if socket.assigns.live_action == :index do
+    if collections_feed?(socket.assigns.live_action, socket.assigns.index_feed) do
       socket =
         with {:ok, overview} <- Marketplace.overview(),
              {:ok, characters} <-
@@ -1499,7 +1233,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   defp do_refresh_ending_soon(socket) do
-    if socket.assigns.live_action == :ending_soon do
+    if soon_feed?(socket.assigns.live_action, socket.assigns.index_feed) do
       socket =
         with {:ok, listings} <-
                Marketplace.discover_auctions(ending_soon: true, sort: socket.assigns.sort),
@@ -1765,7 +1499,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
             _ ->
               socket
               |> apply_action(:my, %{})
-              |> assign(:activity_tab, :selling)
               |> assign_inventory_summary()
           end
 
@@ -1779,11 +1512,15 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   def handle_event("sort", %{"sort" => sort}, socket) do
     path =
       case socket.assigns.live_action do
-        :ending_soon ->
-          ~p"/marketplace/ending-soon?sort=#{sort}"
+        action when action in [:ending_soon, :recent_sales] ->
+          browse_feed_path(socket.assigns.index_feed, socket, sort: sort)
 
-        :recent_sales ->
-          recent_sales_path(sort)
+        :index ->
+          case socket.assigns.index_feed do
+            "soon" -> browse_feed_path("soon", socket, sort: sort)
+            "sales" -> browse_feed_path("sales", socket, sort: sort)
+            _ -> ~p"/marketplace?sort=#{sort}"
+          end
 
         :character ->
           if socket.assigns.character do
@@ -1949,24 +1686,123 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   defp sales_count_label(count) when is_integer(count), do: "#{count} recent sales"
 
   defp nav_active_tab(:index), do: :browse
+  defp nav_active_tab(:ending_soon), do: :browse
   defp nav_active_tab(:recent_sales), do: :browse
   defp nav_active_tab(action), do: action
 
   defp mobile_nav_tab(:index), do: :browse
-  defp mobile_nav_tab(:ending_soon), do: :ending_soon
+  defp mobile_nav_tab(:ending_soon), do: :browse
+  defp mobile_nav_tab(:recent_sales), do: :browse
   defp mobile_nav_tab(:my), do: :my
   defp mobile_nav_tab(:sell), do: :sell
   defp mobile_nav_tab(_), do: :browse
+
+  defp show_guest_banner?(%{live_action: action, user_id: uid})
+       when action in [:listing, :sell],
+       do: is_nil(uid) or uid == ""
+
+  defp show_guest_banner?(_), do: false
+
+  defp show_wallet_bar?(%{live_action: action, user_id: uid})
+       when action in [:my, :sell, :listing],
+       do: is_binary(uid) and uid != ""
+
+  defp show_wallet_bar?(_), do: false
+
+  defp index_feed_for(:ending_soon, _params), do: "soon"
+  defp index_feed_for(:recent_sales, _params), do: "sales"
+
+  defp index_feed_for(:index, params) do
+    case params["feed"] do
+      "soon" -> "soon"
+      "sales" -> "sales"
+      _ -> "collections"
+    end
+  end
+
+  defp index_feed_for(_, _), do: "collections"
+
+  defp browse_page_title("soon"), do: "Closing soon"
+  defp browse_page_title("sales"), do: "Recent sales"
+  defp browse_page_title(_), do: "Marketplace"
+
+  defp browse_feed_title("soon"), do: "Closing soon"
+  defp browse_feed_title("sales"), do: "Recent sales"
+  defp browse_feed_title(_), do: "Browse collections"
+
+  defp browse_feed_lead("soon"),
+    do: "Auctions ending within the next hour — place your bid before time runs out."
+
+  defp browse_feed_lead("sales"),
+    do: "Completed auctions across all character collections."
+
+  defp browse_feed_lead(_),
+    do: "Each character has a collection hub. Open one to bid on listed avatars."
+
+  defp collections_count_label(0, _), do: "No collections match"
+  defp collections_count_label(1, _), do: "1 collection"
+  defp collections_count_label(count, "listings"), do: "#{count} collections with listings"
+  defp collections_count_label(count, _), do: "#{count} collections"
+
+  defp browse_feed?(action, feed), do: action in [:index, :ending_soon, :recent_sales] or feed in ["soon", "sales"]
+  defp soon_feed?(:ending_soon, _), do: true
+  defp soon_feed?(:index, "soon"), do: true
+  defp soon_feed?(_, _), do: false
+  defp sales_feed?(:recent_sales, _), do: true
+  defp sales_feed?(:index, "sales"), do: true
+  defp sales_feed?(_, _), do: false
+  defp collections_feed?(:index, feed) when feed in ["collections", nil, ""], do: true
+  defp collections_feed?(_, _), do: false
+
+  defp load_browse_feed_listings(socket, "soon") do
+    case Marketplace.discover_auctions(ending_soon: true, sort: socket.assigns.sort) do
+      {:ok, listings} -> assign(socket, :listings, listings)
+      _ -> assign(socket, :listings, [])
+    end
+  end
+
+  defp load_browse_feed_listings(socket, "sales") do
+    case Marketplace.recent_sales(24) do
+      {:ok, sales} -> assign(socket, :listings, sort_sales(sales, socket.assigns.sort))
+      _ -> assign(socket, :listings, [])
+    end
+  end
+
+  defp load_browse_feed_listings(socket, _), do: assign(socket, :listings, [])
+
+  defp browse_feed_path("soon", socket, opts) do
+    sort = Keyword.get(opts, :sort, socket.assigns.sort)
+
+    if socket.assigns.live_action == :ending_soon do
+      ~p"/marketplace/ending-soon?sort=#{sort}"
+    else
+      ~p"/marketplace?feed=soon&sort=#{sort}"
+    end
+  end
+
+  defp browse_feed_path("sales", socket, opts) do
+    sort = Keyword.get(opts, :sort, socket.assigns.sort)
+
+    if socket.assigns.live_action == :recent_sales do
+      recent_sales_path(sort)
+    else
+      ~p"/marketplace?feed=sales&sort=#{sort}"
+    end
+  end
+
+  defp browse_feed_path(_, _socket, opts), do: ~p"/marketplace?sort=#{Keyword.get(opts, :sort, "ending_soon")}"
 
   defp parse_collection_tab("sold"), do: :sold
   defp parse_collection_tab("about"), do: :about
   defp parse_collection_tab(_), do: :for_sale
 
-  defp parse_activity_tab("winning"), do: :winning
-  defp parse_activity_tab("purchases"), do: :purchases
-  defp parse_activity_tab("sales"), do: :sales
-  defp parse_activity_tab("saved"), do: :saved
-  defp parse_activity_tab(_), do: :selling
+  defp activity_empty?(assigns) do
+    assigns.my_selling == [] and
+      assigns.my_bidding == [] and
+      assigns.my_saved == [] and
+      assigns.my_purchases == [] and
+      assigns.my_sales == []
+  end
 
   defp assign_inventory_summary(socket) do
     case socket.assigns.user_id do

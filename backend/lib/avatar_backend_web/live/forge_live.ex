@@ -271,8 +271,8 @@ defmodule AvatarBackendWeb.ForgeLive do
         <a href={~p"/marketplace/sell"} class="gacha-collection-shortcut gacha-collection-shortcut-primary">
           Sell an avatar
         </a>
-        <a href={~p"/marketplace/my?tab=purchases"} class="gacha-collection-shortcut">Purchases</a>
-        <a href={~p"/marketplace/my?tab=sales"} class="gacha-collection-shortcut">Sales</a>
+        <a href={~p"/marketplace/my#purchases"} class="gacha-collection-shortcut">Purchases</a>
+        <a href={~p"/marketplace/my#sales"} class="gacha-collection-shortcut">Sales</a>
         <a href={~p"/marketplace/my"} class="gacha-collection-shortcut">My activity</a>
       </nav>
 
