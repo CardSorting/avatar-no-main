@@ -33,7 +33,7 @@ defmodule AvatarBackendWeb.LandingComponents do
         </a>
 
         <nav class="landing-nav-desktop" aria-label="Main navigation">
-          <a href="#showroom-grid" class="landing-nav-link">Discover</a>
+          <a href="/collections" class="landing-nav-link">Collections</a>
           <a href={if @authenticated, do: "/forge", else: "/login"} class="landing-nav-link">Create</a>
         </nav>
 
@@ -48,7 +48,7 @@ defmodule AvatarBackendWeb.LandingComponents do
       </div>
 
       <nav class="landing-nav-mobile" aria-label="Mobile navigation">
-        <a href="#showroom-grid" class="landing-pill">Discover</a>
+        <a href="/collections" class="landing-pill">Collections</a>
         <a href={if @authenticated, do: "/forge", else: "/login"} class="landing-pill">Create</a>
         <%= if @authenticated do %>
           <a href="/forge" class="landing-pill landing-pill-accent">Open Forge</a>

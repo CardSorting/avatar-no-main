@@ -345,15 +345,6 @@ defmodule AvatarBackend.Gacha.Registry do
     {:reply, ids, state}
   end
 
-  defp template_ids_for_user(state, owner_uid) do
-    state.by_collectible
-    |> Map.values()
-    |> Enum.filter(&(&1.owner_uid == owner_uid))
-    |> Enum.map(&Map.get(&1, :template_id))
-    |> Enum.reject(&is_nil/1)
-    |> MapSet.new()
-  end
-
   def handle_call({:list_recent_collected, limit}, _from, state) do
     entries =
       state.by_collectible
@@ -368,6 +359,15 @@ defmodule AvatarBackend.Gacha.Registry do
   def handle_call(:reset, _from, _state) do
     File.rm(persistence_path())
     {:reply, :ok, %{by_collectible: %{}, by_batch: %{}}}
+  end
+
+  defp template_ids_for_user(state, owner_uid) do
+    state.by_collectible
+    |> Map.values()
+    |> Enum.filter(&(&1.owner_uid == owner_uid))
+    |> Enum.map(&Map.get(&1, :template_id))
+    |> Enum.reject(&is_nil/1)
+    |> MapSet.new()
   end
 
   defp generate_instance_id do

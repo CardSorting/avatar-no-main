@@ -316,6 +316,8 @@ defmodule AvatarBackendWeb.GachaComponents do
 
   attr :banner, :map, required: true
   attr :avatars, :list, required: true
+  attr :filtered_count, :integer, default: 0
+  attr :display_limit, :integer, default: 6
   attr :category_tabs, :list, required: true
   attr :stock_tabs, :list, required: true
   attr :selected_category, :string, required: true
@@ -375,6 +377,11 @@ defmodule AvatarBackendWeb.GachaComponents do
           </button>
         </div>
       <% else %>
+        <p :if={@filtered_count > @display_limit} class="landing-preview-truncated" role="status">
+          Showing {@display_limit} of {@filtered_count} collections —
+          <a href={~p"/collections"} class="gacha-inline-link">browse all with pagination</a>.
+        </p>
+
         <div class="landing-preview-carousel" tabindex="0" aria-label="Avatar preview carousel">
           <article :for={avatar <- @avatars} class="landing-preview-card">
             <div class="landing-preview-media">
@@ -408,7 +415,7 @@ defmodule AvatarBackendWeb.GachaComponents do
         >
           {if @authenticated, do: "Open a pack", else: "Sign in to pull"}
         </a>
-        <a href={~p"/forge/cases"} class="landing-btn-ghost">Browse all cases</a>
+        <a href={~p"/collections"} class="landing-btn-ghost">Browse all collections</a>
       </div>
     </section>
     """

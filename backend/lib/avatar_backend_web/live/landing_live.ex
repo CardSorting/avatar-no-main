@@ -31,7 +31,8 @@ defmodule AvatarBackendWeb.LandingLive do
        preview_stock_tabs: PreviewAvatars.stock_tabs(),
        preview_category: "all",
        preview_stock: "all",
-       visible_previews: preview_visible(banner, "all", "all"),
+       preview_filtered: preview_filtered(banner, "all", "all"),
+       visible_previews: preview_display(banner, "all", "all"),
        toast_message: nil
      )
 
@@ -130,6 +131,8 @@ defmodule AvatarBackendWeb.LandingLive do
         :if={@rotation_banner}
         banner={@rotation_banner}
         avatars={@visible_previews}
+        filtered_count={length(@preview_filtered)}
+        display_limit={PreviewAvatars.display_limit()}
         category_tabs={@preview_category_tabs}
         stock_tabs={@preview_stock_tabs}
         selected_category={@preview_category}
@@ -170,13 +173,13 @@ defmodule AvatarBackendWeb.LandingLive do
   defp refresh_preview_filters(socket, overrides) do
     socket = assign(socket, overrides)
 
+    banner = socket.assigns.rotation_banner
+    category = socket.assigns.preview_category
+    stock = socket.assigns.preview_stock
+
     assign(socket,
-      :visible_previews,
-      preview_visible(
-        socket.assigns.rotation_banner,
-        socket.assigns.preview_category,
-        socket.assigns.preview_stock
-      )
+      preview_filtered: preview_filtered(banner, category, stock),
+      visible_previews: preview_display(banner, category, stock)
     )
   end
 
@@ -188,17 +191,26 @@ defmodule AvatarBackendWeb.LandingLive do
       rotation_banner: banner,
       preview_avatars: avatars,
       preview_category_tabs: PreviewAvatars.category_tabs(banner),
+      preview_filtered:
+        PreviewAvatars.filter(avatars, socket.assigns.preview_stock, socket.assigns.preview_category),
       visible_previews:
         PreviewAvatars.filter(avatars, socket.assigns.preview_stock, socket.assigns.preview_category)
+        |> PreviewAvatars.for_display()
     )
   end
 
-  defp preview_visible(nil, _category, _stock), do: []
+  defp preview_filtered(nil, _category, _stock), do: []
 
-  defp preview_visible(banner, category, stock) do
+  defp preview_filtered(banner, category, stock) do
     banner
     |> PreviewAvatars.from_banner()
     |> PreviewAvatars.filter(stock, category)
+  end
+
+  defp preview_display(banner, category, stock) do
+    banner
+    |> preview_filtered(category, stock)
+    |> PreviewAvatars.for_display()
   end
 
   defp load_marketplace_overview do
@@ -253,14 +265,14 @@ defmodule AvatarBackendWeb.LandingLive do
 
   def hero_collection_fallback(assigns) do
     ~H"""
-    <a href="/marketplace" class="landing-hero-card landing-hero-card-link">
+    <a href={~p"/collections"} class="landing-hero-card landing-hero-card-link">
       <div class="landing-hero-card-body landing-hero-card-body-fallback">
         <p class="landing-hero-collection-name">Character collection hubs</p>
         <p class="landing-hero-collection-blurb">
           Every base character has a shared marketplace window. Browse live listings, track closing auctions,
           and see what avatars sold for across the community.
         </p>
-        <span class="landing-hero-card-cta">Explore all collections →</span>
+        <span class="landing-hero-card-cta">Browse all collections →</span>
       </div>
     </a>
     """

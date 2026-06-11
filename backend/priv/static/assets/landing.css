@@ -610,6 +610,12 @@
   margin: 0 0 0.5rem;
 }
 
+.landing-preview-truncated {
+  color: #94a3b8;
+  font-size: 0.8125rem;
+  margin: 0 0 1rem;
+}
+
 .landing-preview-actions {
   display: flex;
   flex-wrap: wrap;
@@ -649,17 +655,92 @@
 }
 
 @media (min-width: 900px) {
-  .landing-preview-carousel {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    overflow: visible;
-    scroll-snap-type: none;
-  }
-
   .landing-preview-card {
-    flex: initial;
+    flex: 0 0 min(32%, 240px);
   }
+}
+
+/* Collections browse page */
+.collections-page .collections-hero {
+  padding: 3rem 1rem 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.collections-main {
+  padding: 0 1rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.collections-results-meta {
+  color: #94a3b8;
+  font-size: 0.8125rem;
+  margin: 0 0 1.25rem;
+}
+
+.collections-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  margin-bottom: 2rem;
+}
+
+.collections-grid-card {
+  flex: initial;
+}
+
+.collections-pagination {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.collections-page-btn {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--da-dark-border);
+  border-radius: 0.5rem;
+  color: #e2e8f0;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.85rem;
+}
+
+.collections-page-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.collections-page-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.collections-page-num {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--da-dark-border);
+  border-radius: 0.5rem;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  min-width: 2.25rem;
+  padding: 0.45rem 0.6rem;
+}
+
+.collections-page-num.active {
+  background: rgba(2, 44, 34, 0.92);
+  border-color: var(--da-green-bright);
+  color: var(--da-green-bright);
+}
+
+.collections-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 /* Showroom (legacy) */

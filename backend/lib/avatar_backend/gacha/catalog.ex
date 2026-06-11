@@ -495,7 +495,7 @@ defmodule AvatarBackend.Gacha.Catalog do
     end
   end
 
-  defp resolve_character_variations(json, manifest_path, index_variations, booster_case, opts \\ []) do
+  defp resolve_character_variations(json, manifest_path, index_variations, booster_case, opts) do
     full_variations? = Keyword.get(opts, :full_variations, false)
     blueprint_id = Map.get(json, "variationBlueprint")
     category_id = Map.get(json, "category")

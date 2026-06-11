@@ -1,6 +1,9 @@
 defmodule AvatarBackendWeb.Landing.PreviewAvatars do
   @moduledoc false
 
+  @display_limit 6
+  @per_page 6
+
   @stock_tabs [
     {"all", "All Collections"},
     {"available", "Available"},
@@ -25,10 +28,40 @@ defmodule AvatarBackendWeb.Landing.PreviewAvatars do
 
   def from_banner(banner), do: banner.characters
 
+  def display_limit, do: @display_limit
+  def per_page, do: @per_page
+
   def filter(avatars, stock, category) do
     avatars
     |> filter_stock(stock)
     |> filter_category(category)
+  end
+
+  def for_display(avatars) do
+    avatars
+    |> prioritize_available()
+    |> Enum.take(@display_limit)
+  end
+
+  def paginate(avatars, page, per_page \\ @per_page) do
+    avatars = prioritize_available(avatars)
+    total = length(avatars)
+    total_pages = max(div(total + per_page - 1, per_page), 1)
+    page = page |> max(1) |> min(total_pages)
+    offset = (page - 1) * per_page
+
+    %{
+      items: Enum.slice(avatars, offset, per_page),
+      page: page,
+      per_page: per_page,
+      total: total,
+      total_pages: total_pages
+    }
+  end
+
+  defp prioritize_available(avatars) do
+    {available, sold_out} = Enum.split_with(avatars, &(&1.status == "live"))
+    available ++ sold_out
   end
 
   defp filter_stock(avatars, "available"), do: Enum.filter(avatars, &(&1.status == "live"))
