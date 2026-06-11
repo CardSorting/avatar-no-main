@@ -147,7 +147,11 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
     socket =
       if Phoenix.LiveView.connected?(socket) and action == :my and is_binary(socket.assigns.user_id) do
-        MarketplaceLiveSync.subscribe_user(socket, socket.assigns.user_id)
+        my_listings = (socket.assigns[:my_bidding] || []) ++ (socket.assigns[:my_selling] || [])
+
+        socket
+        |> MarketplaceLiveSync.subscribe_user(socket.assigns.user_id)
+        |> MarketplaceLiveSync.subscribe_listings(my_listings)
       else
         socket
       end
@@ -2006,6 +2010,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> refresh_related_listings(character_id, auction_id)
       |> assign(:bid_amount, listing["minimumBid"])
       |> assign(:credits, user_credits(socket))
+      |> MarketplaceLiveSync.push_listing_updated(listing, :bid)
     else
       _ -> socket
     end

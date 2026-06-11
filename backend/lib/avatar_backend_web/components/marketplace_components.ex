@@ -1296,7 +1296,10 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       |> assign(:cta_label, card_cta_label(assigns.listing, sold?, winning?, purchase?))
 
     ~H"""
-    <article class={["marketplace-listing-card-wrap", @can_cancel? && "marketplace-listing-card-manage"]}>
+    <article
+      class={["marketplace-listing-card-wrap", @can_cancel? && "marketplace-listing-card-manage"]}
+      data-listing-card={@listing["id"]}
+    >
       <a
         href={
           ~p"/marketplace/characters/#{@character_id}/listings/#{@listing["id"]}"
@@ -1325,9 +1328,9 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
               else: if(@sold?, do: "Recent sale", else: @listing["statusLabel"])}
           </p>
           <h3 class="marketplace-card-title">{@listing["title"]}</h3>
-          <p class="marketplace-card-price">{@price_label}</p>
-          <p class="marketplace-card-meta">{@meta_label}</p>
-          <span class="marketplace-card-cta">{@cta_label}</span>
+          <p class="marketplace-card-price" data-listing-price>{@price_label}</p>
+          <p class="marketplace-card-meta" data-listing-meta>{@meta_label}</p>
+          <span class="marketplace-card-cta" data-listing-cta>{@cta_label}</span>
         </div>
       </a>
       <button
@@ -1493,15 +1496,21 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         </div>
         <p :if={@listing["description"]} class="lead">{@listing["description"]}</p>
 
-        <aside class="marketplace-purchase-box" data-marketplace-countdown-scope>
-          <p class="marketplace-purchase-price">
-            {if @listing["status"] == "sold",
-              do: Presenter.sold_price_label(@listing),
-              else: @listing["priceLabel"]}
-          </p>
-          <p class="marketplace-purchase-meta">
-            {purchase_meta_label(@listing)}
-          </p>
+        <aside
+          class="marketplace-purchase-box"
+          data-marketplace-countdown-scope
+          data-listing-detail={@listing["id"]}
+        >
+          <div id={"marketplace-listing-live-#{@listing["id"]}"} phx-update="ignore">
+            <p class="marketplace-purchase-price" data-listing-price>
+              {if @listing["status"] == "sold",
+                do: Presenter.sold_price_label(@listing),
+                else: @listing["priceLabel"]}
+            </p>
+            <p class="marketplace-purchase-meta" data-listing-meta>
+              {purchase_meta_label(@listing)}
+            </p>
+          </div>
           <div :if={@listing["active"] and @auction_progress != nil} class="marketplace-timer-bar" aria-hidden="true">
             <span
               id={"marketplace-timer-progress-#{@listing["id"]}"}
@@ -1519,7 +1528,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
             {@listing["endsAtLabel"]}
           </p>
           <p :if={@listing["active"]} class="marketplace-refresh-note" role="status">
-            Bids and prices refresh automatically every {@refresh_interval_label}.
+            Bids update live — page also refreshes every {@refresh_interval_label} as a fallback.
           </p>
 
           <.purchase_trust_strip :if={@listing["active"] and not @own_listing} />
@@ -1572,6 +1581,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
                 phx-click="quick_bid"
                 disabled={not @can_submit_bid}
                 phx-disable-with="Placing bid…"
+                data-listing-quick-bid
               >
                 Bid {@listing["minimumBidLabel"] || @listing["minimumBid"]} now
               </button>

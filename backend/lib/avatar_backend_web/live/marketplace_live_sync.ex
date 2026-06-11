@@ -2,11 +2,11 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
   @moduledoc false
 
   import Phoenix.Component, only: [assign: 3]
-  import Phoenix.LiveView, only: [connected?: 1, put_flash: 3]
+  import Phoenix.LiveView, only: [connected?: 1, put_flash: 3, push_event: 3]
 
   alias AvatarBackend.Credits
   alias AvatarBackend.Marketplace
-  alias AvatarBackend.Marketplace.Broadcasts
+  alias AvatarBackend.Marketplace.{Broadcasts, Presenter}
   alias AvatarBackend.Events
 
   def subscribe_listing(socket, auction_id) when is_binary(auction_id) do
@@ -54,12 +54,27 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
         socket
         |> reload_listing(payload, reason)
         |> patch_listing_collection(payload)
+        |> patch_related_listings(payload)
 
       action when action in [:character, :ending_soon] ->
         patch_listing_collection(socket, payload)
 
+      :my ->
+        patch_my_activity(socket, payload)
+
       _ ->
         socket
+    end
+  end
+
+  def push_listing_updated(socket, listing, reason) when is_map(listing) do
+    if connected?(socket) do
+      push_event(socket, "marketplace_listing_updated", %{
+        listing: Presenter.listing_event(listing, socket.assigns[:user_id]),
+        reason: to_string(reason)
+      })
+    else
+      socket
     end
   end
 
@@ -168,16 +183,43 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
   end
 
   defp patch_listing_collection(socket, %{"auction" => %{"id" => auction_id, "characterId" => character_id}}) do
-    listings = Map.get(socket.assigns, :listings) || []
+    patch_list_assign(socket, :listings, auction_id, character_id, :bid)
+  end
+
+  defp patch_listing_collection(socket, _payload), do: socket
+
+  defp patch_related_listings(socket, %{"auction" => %{"id" => auction_id, "characterId" => character_id}}) do
+    patch_list_assign(socket, :related_listings, auction_id, character_id, :bid)
+  end
+
+  defp patch_related_listings(socket, _payload), do: socket
+
+  defp patch_my_activity(socket, %{"auction" => %{"id" => auction_id, "characterId" => character_id} = auction}) do
+    socket
+    |> patch_list_assign(:my_bidding, auction_id, character_id, :bid)
+    |> then(fn sock ->
+      if sock.assigns[:user_id] == auction["sellerUid"] do
+        patch_list_assign(sock, :my_selling, auction_id, character_id, :bid)
+      else
+        sock
+      end
+    end)
+  end
+
+  defp patch_my_activity(socket, _payload), do: socket
+
+  defp patch_list_assign(socket, assign_key, auction_id, character_id, reason) do
+    listings = Map.get(socket.assigns, assign_key) || []
 
     if Enum.any?(listings, &(&1["id"] == auction_id)) do
       case Marketplace.get_listing(character_id, auction_id) do
         {:ok, %{"listing" => fresh}} ->
-          assign(
-            socket,
-            :listings,
+          socket
+          |> assign(
+            assign_key,
             Enum.map(listings, fn item -> if item["id"] == auction_id, do: fresh, else: item end)
           )
+          |> push_listing_updated(fresh, reason)
 
         _ ->
           socket
@@ -186,8 +228,6 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
       socket
     end
   end
-
-  defp patch_listing_collection(socket, _payload), do: socket
 
   defp reload_listing(socket, %{"auction" => auction}, reason) do
     current_id = get_in(socket.assigns, [:listing, "listing", "id"])
@@ -211,19 +251,22 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
             |> assign(:bid_amount, listing["minimumBid"])
             |> assign(:credits, credits_for(socket))
 
-          cond do
-            reason == :bid and was_winning and not now_winning and listing["active"] ->
-              put_flash(socket, :error, "You've been outbid — your credits were returned")
+          socket =
+            cond do
+              reason == :bid and was_winning and not now_winning and listing["active"] ->
+                put_flash(socket, :error, "You've been outbid — your credits were returned")
 
-            reason == :settled ->
-              settled_flash(socket, listing, user_id)
+              reason == :settled ->
+                settled_flash(socket, listing, user_id)
 
-            reason == :cancelled ->
-              put_flash(socket, :info, "This listing was removed")
+              reason == :cancelled ->
+                put_flash(socket, :info, "This listing was removed")
 
-            true ->
-              socket
-          end
+              true ->
+                socket
+            end
+
+          push_listing_updated(socket, listing, reason)
 
         _ ->
           socket

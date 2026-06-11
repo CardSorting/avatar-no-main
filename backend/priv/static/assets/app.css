@@ -2307,6 +2307,14 @@ input[type="text"]:focus {
   transition: color 0.16s ease;
 }
 
+[data-listing-price].is-ticking,
+[data-listing-meta].is-ticking,
+[data-listing-cta].is-ticking,
+[data-listing-quick-bid].is-ticking {
+  color: var(--color-accent, #7c5cff);
+  transition: color 0.16s ease;
+}
+
 .marketplace-mobile-bid-bar .marketplace-countdown {
   display: block;
   font-size: 0.85rem;

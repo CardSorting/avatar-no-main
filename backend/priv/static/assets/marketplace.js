@@ -209,4 +209,65 @@ MarketplaceHooks.MarketplaceCountdown = {
   },
 };
 
+function flashListingValue(el, value) {
+  if (!el || value == null || el.textContent === String(value)) {
+    return;
+  }
+
+  el.textContent = String(value);
+  el.classList.add("is-ticking");
+  window.setTimeout(() => el.classList.remove("is-ticking"), 320);
+}
+
+function patchListingCard(card, listing) {
+  flashListingValue(card.querySelector("[data-listing-price]"), listing.priceLabel);
+  flashListingValue(card.querySelector("[data-listing-meta]"), listing.cardMetaLabel);
+  flashListingValue(card.querySelector("[data-listing-cta]"), listing.cardActionLabel);
+
+  const link = card.querySelector(".marketplace-listing-card");
+
+  if (link) {
+    link.classList.toggle("marketplace-listing-card-winning", listing.viewerWinning === true);
+  }
+}
+
+function patchListingDetail(scope, listing) {
+  flashListingValue(scope.querySelector("[data-listing-price]"), listing.priceLabel);
+  flashListingValue(scope.querySelector("[data-listing-meta]"), listing.purchaseMetaLabel);
+
+  const input = scope.querySelector("#bid-amount-input");
+
+  if (input && listing.minimumBid != null) {
+    input.min = String(listing.minimumBid);
+    const current = Number.parseInt(input.value, 10);
+
+    if (Number.isNaN(current) || current < listing.minimumBid) {
+      input.value = String(listing.minimumBid);
+    }
+  }
+
+  const quickBid = scope.querySelector("[data-listing-quick-bid]");
+
+  if (quickBid) {
+    const label = listing.minimumBidLabel || listing.minimumBid;
+    flashListingValue(quickBid, `Bid ${label} now`);
+  }
+}
+
+window.addEventListener("phx:marketplace_listing_updated", (event) => {
+  const listing = event.detail?.listing;
+
+  if (!listing?.id) {
+    return;
+  }
+
+  document.querySelectorAll(`[data-listing-card="${listing.id}"]`).forEach((card) => {
+    patchListingCard(card, listing);
+  });
+
+  document.querySelectorAll(`[data-listing-detail="${listing.id}"]`).forEach((detail) => {
+    patchListingDetail(detail, listing);
+  });
+});
+
 window.AvatarHooks = Object.assign(window.AvatarHooks || {}, MarketplaceHooks);

@@ -365,4 +365,53 @@ defmodule AvatarBackend.Marketplace.Presenter do
       true -> "Sold on #{Calendar.strftime(dt, "%b %-d")}"
     end
   end
+
+  @doc "Compact listing payload for instant client-side marketplace patches."
+  def listing_event(listing, viewer_uid \\ nil) when is_map(listing) do
+    listing = if Map.has_key?(listing, "priceLabel"), do: listing, else: enrich_auction_map(listing)
+
+    %{
+      "id" => listing["id"],
+      "characterId" => listing["characterId"],
+      "priceLabel" => listing["priceLabel"],
+      "purchaseMetaLabel" => purchase_meta_label(listing),
+      "cardMetaLabel" => card_meta_label(listing),
+      "minimumBid" => listing["minimumBid"],
+      "minimumBidLabel" => listing["minimumBidLabel"],
+      "bidCount" => listing["bidCount"],
+      "currentBid" => listing["currentBid"],
+      "status" => listing["status"],
+      "statusLabel" => listing["statusLabel"],
+      "active" => listing["active"],
+      "endingSoon" => listing["endingSoon"],
+      "endsAt" => listing["endsAt"],
+      "startsAt" => listing["startsAt"],
+      "cardActionLabel" => listing["cardActionLabel"],
+      "bidActionLabel" => listing["bidActionLabel"],
+      "viewerWinning" => viewer_winning?(listing, viewer_uid),
+      "viewerOwner" => viewer_uid != nil and listing["sellerUid"] == viewer_uid
+    }
+  end
+
+  defp purchase_meta_label(%{"status" => "sold"} = listing) do
+    "#{bid_count_label(listing["bidCount"] || 0)} · #{listing["soldAtLabel"] || "Recently sold"}"
+  end
+
+  defp purchase_meta_label(listing) do
+    "#{bid_count_label(listing["bidCount"] || 0)} · #{listing["timeRemainingLabel"]}"
+  end
+
+  defp card_meta_label(%{"status" => "sold"} = listing) do
+    listing["soldAtLabel"] || "Recently sold"
+  end
+
+  defp card_meta_label(listing) do
+    "#{bid_count_label(listing["bidCount"] || 0)} · #{listing["timeRemainingLabel"]}"
+  end
+
+  defp viewer_winning?(listing, uid) when is_binary(uid) do
+    listing["active"] and listing["highestBidderUid"] == uid
+  end
+
+  defp viewer_winning?(_, _), do: false
 end
