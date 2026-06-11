@@ -3,7 +3,7 @@ defmodule AvatarBackendWeb.LandingLive do
 
   import AvatarBackendWeb.LandingComponents
 
-  alias AvatarBackend.Gacha
+  alias AvatarBackend.{Gacha, Marketplace}
   alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, Landing.PreviewAvatars}
 
   @impl true
@@ -11,14 +11,17 @@ defmodule AvatarBackendWeb.LandingLive do
     banner = load_rotation_banner()
     live_stats = Gacha.live_stats()
     recent_pulls = Gacha.recent_pulls(8)
+    marketplace_overview = load_marketplace_overview()
 
     {:ok,
      socket
      |> GachaLiveSync.subscribe()
      |> assign(
-       page_title: "galx.ai — Prompt-Led Avatar Persona Studio",
+       page_title: "galx.ai — Pull, Collect & Trade Avatar Collections",
        rotation_banner: banner,
        gacha_live_stats: live_stats,
+       marketplace_overview: marketplace_overview,
+       hero_character: hero_character(banner),
        recent_pulls: recent_pulls,
        preview_avatars: PreviewAvatars.from_banner(banner),
        preview_category_tabs: PreviewAvatars.category_tabs(banner),
@@ -26,9 +29,7 @@ defmodule AvatarBackendWeb.LandingLive do
        preview_category: "all",
        preview_rotation: "live",
        visible_previews: preview_visible(banner, "all", "live"),
-       toast_message: nil,
-       hero_liked: true,
-       hero_likes: 245
+       toast_message: nil
      )}
   end
 
@@ -43,6 +44,7 @@ defmodule AvatarBackendWeb.LandingLive do
      socket
      |> GachaLiveSync.handle_rotation_changed(%{banner: banner})
      |> assign(:gacha_live_stats, Gacha.live_stats())
+     |> assign(:hero_character, hero_character(banner))
      |> refresh_previews(banner)}
   end
 
@@ -60,64 +62,43 @@ defmodule AvatarBackendWeb.LandingLive do
       <section class="landing-hero landing-shell">
         <div class="landing-hero-grid">
           <div class="landing-hero-copy">
-            <p class="landing-eyebrow">🔥 PROMPT-TO-PERSONA CREATIVE STUDIO</p>
+            <p class="landing-eyebrow">🎴 PULL · COLLECT · TRADE</p>
             <h1 class="landing-title">
-              Shape a visual <span class="landing-title-accent">identity system</span> from a single seed.
+              Limited avatar <span class="landing-title-accent">collections</span>, one open market.
             </h1>
             <p class="landing-lead">
-              galx turns loose character ideas into reusable persona blueprints. Draft a prompt, study how other creators build style, remix the visual DNA, then refine the result into an avatar that carries a consistent mood, material language, and narrative presence.
+              Open sealed packs from the featured Forge banner to mint character avatars into your inventory.
+              Every pull belongs to a collection hub — browse live auctions, bid with credits, and list the avatars
+              you've collected when you're ready to trade.
             </p>
 
-            <div
-              id="gacha-hero-stats"
-              class="landing-stats"
-              phx-hook="GachaLiveStats"
-              data-gacha-live-stats
-            >
-              <span>🟢 <span data-stat="featured_live">{@gacha_live_stats.featured_live}</span> Featured Cases Live</span>
-              <span>📦 <span data-stat="cards_remaining">{@gacha_live_stats.cards_remaining}</span> Cards Remaining</span>
-              <span>🎴 <span data-stat="pulls_today">{@gacha_live_stats.pulls_today}</span> Pulls in 24h</span>
+            <div class="landing-hero-actions">
+              <a href={if @user_id, do: "/forge", else: "/login"} class="landing-btn-primary">
+                {if @user_id, do: "Open featured pack", else: "Sign in to pull"}
+              </a>
+              <a href="/marketplace" class="landing-btn-ghost">Browse marketplace</a>
+            </div>
+
+            <div class="landing-stats">
+              <div
+                id="gacha-hero-stats"
+                class="landing-stats-live"
+                phx-hook="GachaLiveStats"
+                data-gacha-live-stats
+              >
+                <span>🟢 <span data-stat="featured_live">{@gacha_live_stats.featured_live}</span> Collections Live</span>
+                <span>📦 <span data-stat="cards_remaining">{@gacha_live_stats.cards_remaining}</span> Cards in Pool</span>
+                <span>🎴 <span data-stat="pulls_today">{@gacha_live_stats.pulls_today}</span> Pulls in 24h</span>
+              </div>
+              <span :if={@marketplace_overview["activeListings"] > 0}>
+                🏷️ {@marketplace_overview["activeListings"]} Listings Open
+              </span>
             </div>
           </div>
 
           <div class="landing-hero-card-wrap">
-            <article class="landing-hero-card">
-              <div class="landing-hero-image-wrap">
-                <img
-                  src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?q=80&w=400&h=400&fit=crop"
-                  alt="Featured hero artwork"
-                  class="landing-hero-image"
-                  referrerpolicy="no-referrer"
-                />
-                <span class="landing-featured-badge">🏆 FEATURED SEED</span>
-              </div>
-              <div class="landing-hero-card-body">
-                <div class="landing-hero-card-top">
-                  <div class="da-creator">
-                    <img
-                      src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&h=150&fit=crop"
-                      alt="@neon_dreamer"
-                      class="da-creator-avatar da-creator-avatar-ring"
-                      referrerpolicy="no-referrer"
-                    />
-                    <div>
-                      <p class="da-creator-name">@neon_dreamer</p>
-                      <p class="da-creator-tier">CREATOR GUILD LEADER</p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    phx-click="hero_like"
-                    class={["da-stat-btn", @hero_liked && "liked"]}
-                  >
-                    ♥ <span>{@hero_likes}</span>
-                  </button>
-                </div>
-                <p class="da-card-prompt">
-                  "A classic 1980s retro anime manga print illustration, stylish cyberpunk ranger wearing huge glowing visor, high contrast dithered pixel shading"
-                </p>
-              </div>
-            </article>
+            <.hero_collection_card :if={@hero_character} character={@hero_character} />
+            <.hero_collection_fallback :if={is_nil(@hero_character)} />
           </div>
         </div>
       </section>
@@ -161,17 +142,6 @@ defmodule AvatarBackendWeb.LandingLive do
     {:noreply, refresh_preview_filters(socket, preview_category: "all", preview_rotation: "live")}
   end
 
-  def handle_event("hero_like", _params, socket) do
-    liked? = socket.assigns.hero_liked
-    delta = if liked?, do: -1, else: 1
-
-    {:noreply,
-     assign(socket,
-       hero_liked: !liked?,
-       hero_likes: socket.assigns.hero_likes + delta
-     )}
-  end
-
   defp load_rotation_banner do
     case Gacha.rotation_banner() do
       {:ok, banner} -> banner
@@ -212,5 +182,83 @@ defmodule AvatarBackendWeb.LandingLive do
     |> PreviewAvatars.from_banner()
     |> PreviewAvatars.filter(rotation, category)
   end
+
+  defp load_marketplace_overview do
+    case Marketplace.overview() do
+      {:ok, overview} -> overview
+      _ -> %{"activeListings" => 0}
+    end
+  end
+
+  defp hero_character(nil), do: nil
+
+  defp hero_character(%{characters: characters}) do
+    characters
+    |> Enum.find(&(not &1.exhausted))
+    |> case do
+      nil -> List.first(characters)
+      character -> character
+    end
+  end
+
+  attr :character, :map, required: true
+
+  def hero_collection_card(assigns) do
+    ~H"""
+    <a href={~p"/marketplace/characters/#{@character.id}"} class="landing-hero-card landing-hero-card-link">
+      <div class="landing-hero-image-wrap">
+        <img
+          src={@character.image_url}
+          alt={"#{@character.name} collection portrait"}
+          class="landing-hero-image"
+        />
+        <span class="landing-featured-badge">{hero_badge_label(@character)}</span>
+      </div>
+      <div class="landing-hero-card-body">
+        <div class="landing-hero-card-top">
+          <div>
+            <p class="landing-hero-collection-name">{@character.name}</p>
+            <p class="landing-hero-collection-meta">
+              {format_category(@character.category)} · {@character.stock_label}
+            </p>
+          </div>
+          <span class="landing-hero-stock">{@character.remaining}/{@character.capacity}</span>
+        </div>
+        <p class="landing-hero-collection-blurb">
+          Mint from the featured banner or bid on avatars collectors have already listed in this hub.
+        </p>
+        <span class="landing-hero-card-cta">View collection →</span>
+      </div>
+    </a>
+    """
+  end
+
+  def hero_collection_fallback(assigns) do
+    ~H"""
+    <a href="/marketplace" class="landing-hero-card landing-hero-card-link">
+      <div class="landing-hero-card-body landing-hero-card-body-fallback">
+        <p class="landing-hero-collection-name">Character collection hubs</p>
+        <p class="landing-hero-collection-blurb">
+          Every base character has a shared marketplace window. Browse live listings, track closing auctions,
+          and see what avatars sold for across the community.
+        </p>
+        <span class="landing-hero-card-cta">Explore all collections →</span>
+      </div>
+    </a>
+    """
+  end
+
+  defp hero_badge_label(%{exhausted: true}), do: "SOLD OUT"
+  defp hero_badge_label(%{status_label: label}) when is_binary(label), do: String.upcase(label)
+  defp hero_badge_label(_), do: "LIVE ON BANNER"
+
+  defp format_category(category) when is_binary(category) do
+    category
+    |> String.replace("_", " ")
+    |> String.split()
+    |> Enum.map_join(" ", &String.capitalize/1)
+  end
+
+  defp format_category(_), do: "Collection"
 
 end
