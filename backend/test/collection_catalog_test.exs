@@ -8,14 +8,14 @@ defmodule AvatarBackend.CollectionCatalogTest do
     assert {:ok, categories} = CollectionCatalog.categories()
     assert length(categories) == 10
     assert Enum.all?(categories, &(&1.id && &1.name))
-    assert Enum.sum(Enum.map(categories, &length(&1.characters))) == 100
+    assert Enum.sum(Enum.map(categories, &length(&1.characters))) == 250
   end
 
   test "builds batch spec for a collection category" do
     assert {:ok, spec} = CollectionCatalog.batch_spec("mythic_beasts")
     assert spec["category"] == "mythic_beasts"
     assert length(spec["collectionTiers"]) >= 2
-    assert length(hd(spec["collectionTiers"])["styleEdits"]) == 10
+    assert length(hd(spec["collectionTiers"])["styleEdits"]) == 25
   end
 
   test "gacha collection characters mirror collection recipe ids" do
@@ -37,7 +37,7 @@ defmodule AvatarBackend.CollectionCatalogTest do
           ]
       end)
 
-    assert length(collection_characters) == 100
+    assert length(collection_characters) == 250
 
     dragon = Enum.find(collection_characters, &(&1.id == "dragon"))
     assert dragon.name == "Dragon"
