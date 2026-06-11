@@ -24,6 +24,7 @@ defmodule AvatarBackendWeb.Router do
     live_session :public, on_mount: [{AvatarBackendWeb.LiveUser, :default}] do
       live "/", LandingLive, :index
       live "/collections", CollectionsLive, :index
+      live "/collections/*path", CollectionsLive, :index
       live "/marketplace", MarketplaceLive, :index
       live "/marketplace/ending-soon", MarketplaceLive, :ending_soon
       live "/marketplace/recent-sales", MarketplaceLive, :recent_sales

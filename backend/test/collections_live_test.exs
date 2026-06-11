@@ -3,44 +3,44 @@ defmodule AvatarBackendWeb.CollectionsLiveTest do
 
   import Phoenix.LiveViewTest
 
-  alias AvatarBackendWeb.Landing.PreviewAvatars
+  alias AvatarBackend.Gacha
+  alias AvatarBackendWeb.Landing.{CollectionsRoutes, PreviewAvatars}
 
   test "collections page loads with catalog grid", %{conn: conn} do
     {:ok, _view, html} = live(conn, "/collections")
 
-    assert html =~ "Browse all collections"
     assert html =~ "All Collections"
     assert html =~ "View collection"
   end
 
-  test "collections page paginates results", %{conn: conn} do
-    {:ok, view, html} = live(conn, "/collections")
+  test "canonical stock filter path loads", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/collections/stock/available")
 
-    if html =~ "Page 1 of 2" do
-      assert html =~ "Page 1 of 2"
-      assert has_element?(view, ".collections-pagination")
+    assert html =~ "Available Collections"
+    assert html =~ ~s(href="/collections/stock/available")
+  end
 
-      {:ok, _view, page2_html} =
-        view
-        |> element("button[phx-value-page='2']")
-        |> render_click()
-        |> then(fn _ -> live(conn, "/collections?page=2") end)
+  test "legacy query params redirect to canonical path", %{conn: conn} do
+    assert {:error, {:live_redirect, %{to: "/collections/stock/available/page/2"}}} =
+             live(conn, "/collections?stock=available&page=2")
+  end
 
-      assert elem(page2_html, 2) =~ "Page 2 of 2"
+  test "pagination uses canonical page paths", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/collections/page/2")
+
+    if html =~ "Page 2 of" do
+      assert html =~ ~s(href="/collections/page/2")
+      assert html =~ ~s(rel="prev")
     else
       assert html =~ "Showing"
     end
   end
 
-  test "stock filter updates results", %{conn: conn} do
-    {:ok, view, _html} = live(conn, "/collections")
+  test "stock filter links are crawlable anchors", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/collections")
 
-    html =
-      view
-      |> element("button[phx-value-stock='available']")
-      |> render_click()
-
-    assert html =~ "Available"
+    assert html =~ ~s(href="/collections/stock/available")
+    assert html =~ ~s(href="/collections/stock/sold-out")
   end
 
   test "preview avatars paginate helper clamps page", _ctx do
@@ -53,5 +53,14 @@ defmodule AvatarBackendWeb.CollectionsLiveTest do
     page_high = PreviewAvatars.paginate(avatars, 99, 3)
     assert page_high.page == 3
     assert length(page_high.items) == 2
+  end
+
+  test "routes build category paths from banner data" do
+    {:ok, banner} = Gacha.rotation_banner()
+    category = hd(banner.characters).category
+
+    path = CollectionsRoutes.to_path("all", category, 1)
+    assert path =~ "/collections/category/"
+    assert path =~ String.replace(category, "_", "-")
   end
 end

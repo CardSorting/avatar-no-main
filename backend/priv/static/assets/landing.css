@@ -705,8 +705,10 @@
   border-radius: 0.5rem;
   color: #e2e8f0;
   cursor: pointer;
+  display: inline-block;
   font-size: 0.8125rem;
   padding: 0.5rem 0.85rem;
+  text-decoration: none;
 }
 
 .collections-page-btn:disabled {
@@ -726,9 +728,12 @@
   border-radius: 0.5rem;
   color: #94a3b8;
   cursor: pointer;
+  display: inline-block;
   font-size: 0.8125rem;
   min-width: 2.25rem;
   padding: 0.45rem 0.6rem;
+  text-align: center;
+  text-decoration: none;
 }
 
 .collections-page-num.active {
@@ -812,6 +817,8 @@
   border: none;
   color: #64748b;
   cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
   font-family: ui-monospace, monospace;
   font-size: 0.6875rem;
   font-weight: 800;
@@ -854,6 +861,8 @@
   border-radius: 0.75rem;
   color: #94a3b8;
   cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
   font-family: ui-monospace, monospace;
   font-size: 0.6875rem;
   font-weight: 800;

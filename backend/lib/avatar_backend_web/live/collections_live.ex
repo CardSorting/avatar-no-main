@@ -5,7 +5,8 @@ defmodule AvatarBackendWeb.CollectionsLive do
   import AvatarBackendWeb.LandingComponents
 
   alias AvatarBackend.Gacha
-  alias AvatarBackendWeb.{GachaLiveSync, Landing.PreviewAvatars, LiveUiSync}
+  alias AvatarBackendWeb.Landing.{CollectionsRoutes, PreviewAvatars}
+  alias AvatarBackendWeb.{GachaLiveSync, LiveUiSync}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -24,41 +25,53 @@ defmodule AvatarBackendWeb.CollectionsLive do
        category_tabs: PreviewAvatars.category_tabs(banner),
        filtered_collections: [],
        page_collections: [],
-       pagination: %{page: 1, per_page: PreviewAvatars.per_page(), total: 0, total_pages: 1}
+       pagination: %{page: 1, per_page: PreviewAvatars.per_page(), total: 0, total_pages: 1},
+       canonical_path: "/collections"
      )}
   end
 
   @impl true
   def handle_params(params, _uri, socket) do
-    stock = valid_stock(params["stock"] || socket.assigns.stock)
-    category = valid_category(params["category"] || socket.assigns.category, socket.assigns.rotation_banner)
-    page = parse_page(params["page"])
+    banner = socket.assigns.rotation_banner
+    filters = CollectionsRoutes.parse(params, banner)
 
-    socket =
-      socket
-      |> assign(stock: stock, category: category, page: page)
-      |> refresh_collections()
+    if CollectionsRoutes.legacy_query?(params) do
+      {:noreply, push_patch(socket, to: CollectionsRoutes.to_path(filters.stock, filters.category, filters.page))}
+    else
+      canonical = CollectionsRoutes.to_path(filters.stock, filters.category, filters.page)
 
-    {:noreply, socket}
+      {:noreply,
+       socket
+       |> assign(filters)
+       |> assign(:canonical_path, canonical)
+       |> assign(:page_title, CollectionsRoutes.page_title(filters.stock, filters.category, banner) <> " · Galx")
+       |> refresh_collections()}
+    end
   end
 
   @impl true
   def handle_event("set_stock", %{"stock" => stock}, socket) do
-    {:noreply, push_patch(socket, to: collections_path(socket, stock: stock, category: socket.assigns.category, page: 1))}
+    {:noreply,
+     push_patch(socket,
+       to: CollectionsRoutes.to_path(stock, socket.assigns.category, 1)
+     )}
   end
 
   def handle_event("set_category", %{"category" => category}, socket) do
-    {:noreply, push_patch(socket, to: collections_path(socket, stock: socket.assigns.stock, category: category, page: 1))}
+    {:noreply,
+     push_patch(socket,
+       to: CollectionsRoutes.to_path(socket.assigns.stock, category, 1)
+     )}
   end
 
   def handle_event("goto_page", %{"page" => page}, socket) do
     {:noreply,
      push_patch(socket,
        to:
-         collections_path(socket,
-           stock: socket.assigns.stock,
-           category: socket.assigns.category,
-           page: parse_page(page)
+         CollectionsRoutes.to_path(
+           socket.assigns.stock,
+           socket.assigns.category,
+           parse_page(page)
          )
      )}
   end
@@ -98,40 +111,35 @@ defmodule AvatarBackendWeb.CollectionsLive do
 
       <section class="collections-hero landing-shell">
         <p class="landing-section-kicker">🎴 CHARACTER COLLECTIONS</p>
-        <h1 class="landing-section-title">Browse all collections</h1>
+        <h1 class="landing-section-title">{CollectionsRoutes.page_title(@stock, @category, @rotation_banner)}</h1>
         <p class="landing-section-copy">
-          Every sealed case in the catalog. Sold-out collections stay listed so you can still explore
-          their marketplace hubs.
+          {hero_copy(@stock, @category)}
         </p>
       </section>
 
       <section class="collections-main landing-shell">
         <div class="landing-sort-tabs" role="tablist" aria-label="Filter by stock status">
-          <button
+          <a
             :for={{id, label} <- @stock_tabs}
-            type="button"
-            phx-click="set_stock"
-            phx-value-stock={id}
+            href={CollectionsRoutes.to_path(id, @category, 1)}
             class={["landing-sort-tab", @stock == id && "active"]}
             role="tab"
             aria-selected={@stock == id}
           >
             {label}
-          </button>
+          </a>
         </div>
 
         <div class="landing-style-tabs" role="tablist" aria-label="Filter by collection category">
-          <button
+          <a
             :for={{id, label} <- @category_tabs}
-            type="button"
-            phx-click="set_category"
-            phx-value-category={id}
+            href={CollectionsRoutes.to_path(@stock, id, 1)}
             class={["landing-style-tab", @category == id && "active"]}
             role="tab"
             aria-selected={@category == id}
           >
             {label}
-          </button>
+          </a>
         </div>
 
         <p :if={@pagination.total > 0} class="collections-results-meta" role="status">
@@ -202,41 +210,37 @@ defmodule AvatarBackendWeb.CollectionsLive do
   defp pagination_controls(assigns) do
     ~H"""
     <nav class="collections-pagination" aria-label="Collection pages">
-      <button
-        type="button"
+      <a
+        :if={@pagination.page > 1}
+        href={CollectionsRoutes.to_path(@stock, @category, @pagination.page - 1)}
         class="collections-page-btn"
-        phx-click="goto_page"
-        phx-value-page={@pagination.page - 1}
-        disabled={@pagination.page <= 1}
         aria-label="Previous page"
+        rel="prev"
       >
         ← Previous
-      </button>
+      </a>
 
       <div class="collections-page-numbers" role="group" aria-label="Page numbers">
-        <button
+        <a
           :for={page_num <- 1..@pagination.total_pages}
-          type="button"
+          href={CollectionsRoutes.to_path(@stock, @category, page_num)}
           class={["collections-page-num", page_num == @pagination.page && "active"]}
-          phx-click="goto_page"
-          phx-value-page={page_num}
           aria-label={"Page #{page_num}"}
           aria-current={if page_num == @pagination.page, do: "page", else: false}
         >
           {page_num}
-        </button>
+        </a>
       </div>
 
-      <button
-        type="button"
+      <a
+        :if={@pagination.page < @pagination.total_pages}
+        href={CollectionsRoutes.to_path(@stock, @category, @pagination.page + 1)}
         class="collections-page-btn"
-        phx-click="goto_page"
-        phx-value-page={@pagination.page + 1}
-        disabled={@pagination.page >= @pagination.total_pages}
         aria-label="Next page"
+        rel="next"
       >
         Next →
-      </button>
+      </a>
     </nav>
     """
   end
@@ -259,17 +263,7 @@ defmodule AvatarBackendWeb.CollectionsLive do
     )
   end
 
-  defp collections_path(socket, overrides) do
-    stock = Keyword.get(overrides, :stock, socket.assigns.stock)
-    category = Keyword.get(overrides, :category, socket.assigns.category)
-    page = Keyword.get(overrides, :page, socket.assigns.page)
-
-    ~p"/collections?#{%{stock: stock, category: category, page: page}}"
-  end
-
   defp load_banner, do: LiveUiSync.unwrap_rotation_banner(Gacha.rotation_banner())
-
-  defp parse_page(nil), do: 1
 
   defp parse_page(page) when is_binary(page) do
     case Integer.parse(page) do
@@ -281,20 +275,20 @@ defmodule AvatarBackendWeb.CollectionsLive do
   defp parse_page(page) when is_integer(page) and page > 0, do: page
   defp parse_page(_), do: 1
 
-  defp valid_stock(stock) when stock in ["all", "available", "sold_out"], do: stock
-  defp valid_stock(_), do: "all"
+  defp hero_copy("available", "all"),
+    do: "Collections with sealed case stock remaining. Open packs from the Forge or explore their marketplace hubs."
 
-  defp valid_category(category, banner) when is_binary(category) do
-    valid_ids =
-      banner
-      |> PreviewAvatars.category_tabs()
-      |> Enum.map(fn {id, _} -> id end)
-      |> MapSet.new()
+  defp hero_copy("sold_out", "all"),
+    do: "Collections whose sealed cases are fully opened. Browse marketplace listings from collectors who already pulled."
 
-    if MapSet.member?(valid_ids, category), do: category, else: "all"
-  end
+  defp hero_copy("all", "all"),
+    do: "Every sealed case in the catalog. Sold-out collections stay listed so you can still explore their marketplace hubs."
 
-  defp valid_category(_, _), do: "all"
+  defp hero_copy(_stock, "all"),
+    do: "Filtered character collections in the Galx catalog. Open packs or browse marketplace listings."
+
+  defp hero_copy(_stock, _category),
+    do: "Browse collections in this category. Open packs from available cases or trade on the marketplace."
 
   defp results_label(%{total: 0}), do: "No collections"
 
