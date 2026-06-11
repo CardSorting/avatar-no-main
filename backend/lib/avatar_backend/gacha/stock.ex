@@ -129,11 +129,14 @@ defmodule AvatarBackend.Gacha.Stock do
   end
 
   defp copies_for_variation(variation, variation_count, case_config) do
-    if even_print_run_in_tests?() do
-      BoosterCase.default_copies_per_variation(variation_count, case_config)
-    else
-      BoosterCase.copies_per_variation(variation, variation_count, case_config)
-    end
+    copies =
+      if even_print_run_in_tests?() do
+        BoosterCase.default_copies_per_variation(variation_count, case_config)
+      else
+        BoosterCase.copies_per_variation(variation, variation_count, case_config)
+      end
+
+    max(copies, 1)
   end
 
   defp even_print_run_in_tests? do

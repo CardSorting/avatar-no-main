@@ -82,6 +82,20 @@ defmodule AvatarBackend.Gacha.Registry do
     GenServer.call(__MODULE__, {:list_inventory, owner_uid})
   end
 
+  @doc "Returns a set of owned `(character, variation)` template ids for novelty weighting."
+  def owned_template_ids(owner_uid) when is_binary(owner_uid) do
+    GenServer.call(__MODULE__, {:owned_template_ids, owner_uid})
+  end
+
+  def owned_template_ids(_), do: MapSet.new()
+
+  @doc "Returns character ids the user owns at least one variation of."
+  def owned_character_ids(owner_uid) when is_binary(owner_uid) do
+    GenServer.call(__MODULE__, {:owned_character_ids, owner_uid})
+  end
+
+  def owned_character_ids(_), do: MapSet.new()
+
   @doc "Returns the newest collected items across all owners."
   def list_recent_collected(limit \\ 12) when is_integer(limit) and limit > 0 do
     GenServer.call(__MODULE__, {:list_recent_collected, limit})
@@ -129,6 +143,7 @@ defmodule AvatarBackend.Gacha.Registry do
         display_name: Map.get(metadata, :display_name),
         character_name: Map.get(metadata, :character_name),
         variation_name: Map.get(metadata, :variation_name),
+        gacha_tier: Map.get(metadata, :gacha_tier),
         image_url: nil,
         claimed_at: now,
         collected_at: nil
@@ -312,6 +327,31 @@ defmodule AvatarBackend.Gacha.Registry do
       )
 
     {:reply, entries, state}
+  end
+
+  def handle_call({:owned_template_ids, owner_uid}, _from, state) do
+    {:reply, template_ids_for_user(state, owner_uid), state}
+  end
+
+  def handle_call({:owned_character_ids, owner_uid}, _from, state) do
+    ids =
+      state.by_collectible
+      |> Map.values()
+      |> Enum.filter(&(&1.owner_uid == owner_uid))
+      |> Enum.map(&Map.get(&1, :character_id))
+      |> Enum.reject(&is_nil/1)
+      |> MapSet.new()
+
+    {:reply, ids, state}
+  end
+
+  defp template_ids_for_user(state, owner_uid) do
+    state.by_collectible
+    |> Map.values()
+    |> Enum.filter(&(&1.owner_uid == owner_uid))
+    |> Enum.map(&Map.get(&1, :template_id))
+    |> Enum.reject(&is_nil/1)
+    |> MapSet.new()
   end
 
   def handle_call({:list_recent_collected, limit}, _from, state) do

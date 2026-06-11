@@ -1,43 +1,1836 @@
 {
-  "basePrompt": "A close-up portrait of a futuristic cyberpunk character, neon lighting, detailed digital art style, sharp focus on face, premium PFP composition",
+  "basePrompt": "A close-up portrait of a fantasy character, cinematic lighting, detailed digital art style, sharp focus on face, premium PFP composition",
   "model": "google/gemini-2.5-flash-image",
-  "styleEdits": [
+  "categories": [
     {
-      "id": "pfp_neon_arcade_runner",
-      "recipe": {
-        "background": {
-          "description": "dark navy gradient with faint pixel glow noise"
+      "id": "mythic_beasts",
+      "name": "Mythic Beasts",
+      "description": "Legendary creatures of flame, sky, and primal myth.",
+      "basePrompt": "A close-up portrait of a mythic beast-touched character, epic cinematic lighting, detailed digital art style, sharp focus on face, premium PFP composition",
+      "collectionTiers": [
+        {
+          "tier": 1,
+          "styleEdits": [
+            {
+              "id": "pfp_dragon",
+              "recipe": {
+                "background": {
+                  "description": "volcanic cavern glow with drifting ember ash and molten rock reflections"
+                },
+                "costume_visible_region_only": {
+                  "description": "scaled obsidian pauldrons and a high collar of burnished dragon-scale mail along neckline and shoulders"
+                },
+                "accessories": {
+                  "primary": "curved horn crown fragment resting against the temple",
+                  "secondary": "gold dragon-claw ear cuff clasping the ear rim",
+                  "micro_details": "faint scale pattern freckles along the cheekbones",
+                  "material_notes": "obsidian scale, molten gold, charred leather"
+                },
+                "vfx_sfx": {
+                  "description": "embers spiraling from the jawline with heat-shimmer distortion across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "a faint spectral dragon silhouette coiling in the background haze"
+                },
+                "facial_expression": {
+                  "description": "regal predatory calm, slit-pupil golden eyes, faint smoke curling from the nostrils"
+                }
+              }
+            },
+            {
+              "id": "pfp_phoenix",
+              "recipe": {
+                "background": {
+                  "description": "sunrise sky gradient bleeding from deep amber into rose gold with feather-light bokeh"
+                },
+                "costume_visible_region_only": {
+                  "description": "feathered flame collar with iridescent plume trim along shoulders and neckline"
+                },
+                "accessories": {
+                  "primary": "phoenix-feather hair pin glowing at the temple",
+                  "secondary": "flame-motif ear cuff with warm amber crystal",
+                  "micro_details": "golden ember freckles scattered across the cheeks",
+                  "material_notes": "iridescent feather, molten glass, warm gold"
+                },
+                "vfx_sfx": {
+                  "description": "soft rebirth flame aura washing across the face without obscuring features"
+                },
+                "additional_elements": {
+                  "description": "floating ash feathers dissolving into light near the temples"
+                },
+                "facial_expression": {
+                  "description": "serene reborn confidence, luminous amber eyes, gentle radiant smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_griffin",
+              "recipe": {
+                "background": {
+                  "description": "wind-swept mountain peak at golden hour with distant cloud sea"
+                },
+                "costume_visible_region_only": {
+                  "description": "bronze-feathered mantle collar with lion-mane trim along shoulders"
+                },
+                "accessories": {
+                  "primary": "eagle-talon brooch pinned near the temple",
+                  "secondary": "feathered ear wrap with bronze chain links",
+                  "micro_details": "subtle feather texture along the brow ridge",
+                  "material_notes": "bronze feather, tawny leather, polished talon"
+                },
+                "vfx_sfx": {
+                  "description": "wind-gust particle streaks sweeping across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "faint griffin wing silhouette cast in the background light"
+                },
+                "facial_expression": {
+                  "description": "noble vigilant gaze, sharp golden eyes, proud composed expression"
+                }
+              }
+            },
+            {
+              "id": "pfp_chimera",
+              "recipe": {
+                "background": {
+                  "description": "ancient ruins with three distinct lighting zones suggesting lion, goat, and serpent domains"
+                },
+                "costume_visible_region_only": {
+                  "description": "patchwork mantle collar combining fur, fleece, and scale textures along shoulders"
+                },
+                "accessories": {
+                  "primary": "lion mane fragment on one side and serpent scale on the other at the temples",
+                  "secondary": "goat-horn ear cuff on one ear and serpent fang on the other",
+                  "micro_details": "tri-color skin transition across the face in three distinct zones",
+                  "material_notes": "lion fur, goat horn, serpent scale"
+                },
+                "vfx_sfx": {
+                  "description": "three elemental auras — fire, earth, and venom — blending across the face"
+                },
+                "additional_elements": {
+                  "description": "three beast head silhouettes merged in the shadow behind the figure"
+                },
+                "facial_expression": {
+                  "description": "triple-natured ferocity, mismatched eyes of gold green and reptile slit, snarling fusion"
+                }
+              }
+            },
+            {
+              "id": "pfp_cyber_dragon",
+              "recipe": {
+                "background": {
+                  "description": "neon-drenched megacity skyline with holographic billboards and rain"
+                },
+                "costume_visible_region_only": {
+                  "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+                },
+                "accessories": {
+                  "primary": "holographic horn implant glowing at the temple",
+                  "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+                  "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+                  "material_notes": "chrome scale, LED acrylic, carbon fiber"
+                },
+                "vfx_sfx": {
+                  "description": "digital flame hologram washing across the face with glitch sparks"
+                },
+                "additional_elements": {
+                  "description": "wireframe dragon hologram coiling through the rain behind"
+                },
+                "facial_expression": {
+                  "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+                }
+              }
+            }
+          ]
         },
-        "costume_visible_region_only": {
-          "description": "cropped tech-jacket collar with neon piping along neckline and shoulders"
+        {
+          "tier": 2,
+          "parentTier": 1,
+          "styleEdits": [
+            {
+              "id": "mythic_beasts_ascended",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "mythic aura surge with particle embers, radiant scale glints, and heat-shimmer prestige glow"
+                },
+                "additional_elements": {
+                  "description": "floating rune sigils and legendary beast spirit echoes framing the portrait"
+                },
+                "facial_expression": {
+                  "description": "apex mythic sovereignty, intensified eyes, commanding legendary presence"
+                }
+              }
+            }
+          ]
         },
-        "accessories": {
-          "primary": "neon joystick hair clip near the temple",
-          "secondary": "D-pad ear cuff hugging the ear rim",
-          "micro_details": "LED pixel face stickers under each eye",
-          "material_notes": "chrome polymer, matte nylon, LED acrylic"
-        },
-        "vfx_sfx": {
-          "description": "soft RGB scanline glow washing across the cheeks"
-        },
-        "additional_elements": {
-          "description": "tiny holographic power-up icons floating near the temples"
-        },
-        "facial_expression": {
-          "description": "confident gamer grin, pixel-reflected pupils, electric blush under the eyes"
+        {
+          "tier": 3,
+          "parentTier": 2,
+          "styleEdits": [
+            {
+              "id": "mythic_beasts_mythic",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "category mythic transcendence aura for Mythic Beasts"
+                },
+                "additional_elements": {
+                  "description": "signature Mythic Beasts spirit motifs orbiting the portrait frame"
+                },
+                "facial_expression": {
+                  "description": "ultimate collection masterwork expression, transcendent prestige presence"
+                }
+              }
+            }
+          ]
         }
-      }
+      ]
     },
     {
-      "id": "pfp_crimson_samurai",
-      "recipe": {
-        "background": {
-          "description": "deep crimson fog with falling embers"
+      "id": "abyssal_depths",
+      "name": "Abyssal Depths",
+      "description": "Sea monsters, sirens, and creatures from the crushing deep.",
+      "basePrompt": "A close-up portrait of an abyssal sea-touched character, deep aquatic lighting, detailed digital art style, sharp focus on face, premium PFP composition",
+      "collectionTiers": [
+        {
+          "tier": 1,
+          "styleEdits": [
+            {
+              "id": "pfp_kraken",
+              "recipe": {
+                "background": {
+                  "description": "deep ocean abyss with bioluminescent creatures and crushing dark pressure"
+                },
+                "costume_visible_region_only": {
+                  "description": "tentacle-wrapped leather collar with barnacle studs along shoulders"
+                },
+                "accessories": {
+                  "primary": "sucker-cup tentacle hair wrap coiling at the temple",
+                  "secondary": "nautilus shell ear cuff with abyssal glow",
+                  "micro_details": "ink-stain markings trailing from the temple down the cheek",
+                  "material_notes": "wet leather, nautilus, bioluminescent ink"
+                },
+                "vfx_sfx": {
+                  "description": "bioluminescent ink clouds swirling around the jawline"
+                },
+                "additional_elements": {
+                  "description": "massive tentacle silhouettes rising through the dark water behind"
+                },
+                "facial_expression": {
+                  "description": "ancient abyssal intelligence, pale glowing eyes, cold predatory calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_leviathan",
+              "recipe": {
+                "background": {
+                  "description": "open ocean horizon during apocalyptic storm with towering waves and lightning"
+                },
+                "costume_visible_region_only": {
+                  "description": "scale-armored collar of deep-sea plates along shoulders and neckline"
+                },
+                "accessories": {
+                  "primary": "lightning-charged scale fragment at the temple",
+                  "secondary": "whale-bone ear cuff carved with wave runes",
+                  "micro_details": "salt-crystal deposits along the brow and cheekbones",
+                  "material_notes": "deep-sea scale, whale bone, storm crystal"
+                },
+                "vfx_sfx": {
+                  "description": "lightning reflection across the face with tidal mist spray"
+                },
+                "additional_elements": {
+                  "description": "colossal serpent body breaching the waves in the far background"
+                },
+                "facial_expression": {
+                  "description": "primordial oceanic wrath, storm-white eyes, commanding tidal presence"
+                }
+              }
+            },
+            {
+              "id": "pfp_hydra",
+              "recipe": {
+                "background": {
+                  "description": "poison swamp with multiple reflections and toxic green vapor rising"
+                },
+                "costume_visible_region_only": {
+                  "description": "multi-headed serpent scale collar with venom drip trim along shoulders"
+                },
+                "accessories": {
+                  "primary": "twin serpent hair clips facing opposite directions at the temples",
+                  "secondary": "venom vial ear drop on a bronze chain",
+                  "micro_details": "regenerating scar lines glowing faint green on the cheek",
+                  "material_notes": "serpent scale, venom glass, toxic bronze"
+                },
+                "vfx_sfx": {
+                  "description": "toxic green vapor wreathing the face with multi-reflection ghost images"
+                },
+                "additional_elements": {
+                  "description": "additional serpent heads as shadow silhouettes behind the main figure"
+                },
+                "facial_expression": {
+                  "description": "multi-minded cunning, reptilian slit eyes, serpentine knowing smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_mermaid",
+              "recipe": {
+                "background": {
+                  "description": "underwater reef scene with caustic light patterns and drifting bubbles"
+                },
+                "costume_visible_region_only": {
+                  "description": "pearlescent seashell collar with coral trim along shoulders and neckline"
+                },
+                "accessories": {
+                  "primary": "starfish hair clip nestled at the temple",
+                  "secondary": "pearl chain ear drape with tiny shell charms",
+                  "micro_details": "subtle scale shimmer along the temples and cheekbones",
+                  "material_notes": "mother-of-pearl, coral, sea glass"
+                },
+                "vfx_sfx": {
+                  "description": "underwater caustic light dancing across the face with rising bubble trails"
+                },
+                "additional_elements": {
+                  "description": "tropical fish silhouettes swimming through the background light"
+                },
+                "facial_expression": {
+                  "description": "enchanting oceanic gaze, sea-green eyes, serene alluring smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_siren",
+              "recipe": {
+                "background": {
+                  "description": "stormy sea cliff with crashing waves and moonlit spray mist"
+                },
+                "costume_visible_region_only": {
+                  "description": "dark seaweed-wrapped collar with shipwreck rope trim along shoulders"
+                },
+                "accessories": {
+                  "primary": "sharp coral shard hair pin at the temple",
+                  "secondary": "silver fishhook earring with dangling pearl",
+                  "micro_details": "salt-spray sheen on the skin with faint scale at the neck",
+                  "material_notes": "wet coral, tarnished silver, storm pearl"
+                },
+                "vfx_sfx": {
+                  "description": "sound-wave ripples emanating from the lips with sea spray particles"
+                },
+                "additional_elements": {
+                  "description": "ghostly ship silhouette wrecked on rocks in the distant background"
+                },
+                "facial_expression": {
+                  "description": "hypnotic singing poise, piercing sea-blue eyes, lips parted in haunting melody"
+                }
+              }
+            }
+          ]
         },
-        "facial_expression": {
-          "description": "stoic focused expression, golden eyes"
+        {
+          "tier": 2,
+          "parentTier": 1,
+          "styleEdits": [
+            {
+              "id": "abyssal_depths_ascended",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "bioluminescent depth glow with pressure mist, bubble trails, and tidal light caustics"
+                },
+                "additional_elements": {
+                  "description": "ancient abyssal currents and deep-sea leviathan shadows in the background"
+                },
+                "facial_expression": {
+                  "description": "primordial oceanic power, luminous deep-sea eyes, haunting abyssal calm"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "parentTier": 2,
+          "styleEdits": [
+            {
+              "id": "abyssal_depths_mythic",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "category mythic transcendence aura for Abyssal Depths"
+                },
+                "additional_elements": {
+                  "description": "signature Abyssal Depths spirit motifs orbiting the portrait frame"
+                },
+                "facial_expression": {
+                  "description": "ultimate collection masterwork expression, transcendent prestige presence"
+                }
+              }
+            }
+          ]
         }
-      }
+      ]
+    },
+    {
+      "id": "fae_sylvan",
+      "name": "Fae & Sylvan",
+      "description": "Elves, fairies, and enchanted forest folk.",
+      "basePrompt": "A close-up portrait of a fae sylvan character, enchanted forest lighting, detailed digital art style, sharp focus on face, premium PFP composition",
+      "collectionTiers": [
+        {
+          "tier": 1,
+          "styleEdits": [
+            {
+              "id": "pfp_elf",
+              "recipe": {
+                "background": {
+                  "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+                },
+                "costume_visible_region_only": {
+                  "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+                },
+                "accessories": {
+                  "primary": "delicate silver leaf hair clip at the temple",
+                  "secondary": "crystal dewdrop ear stud catching forest light",
+                  "micro_details": "subtle pointed ear tips with fine gold edging",
+                  "material_notes": "woven leaf, silver wire, dew-crystal"
+                },
+                "vfx_sfx": {
+                  "description": "soft bioluminescent pollen drifting across the cheeks"
+                },
+                "additional_elements": {
+                  "description": "tiny firefly lights orbiting near the temples"
+                },
+                "facial_expression": {
+                  "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_dark_elf",
+              "recipe": {
+                "background": {
+                  "description": "underdark cavern with bioluminescent fungi and violet crystal formations"
+                },
+                "costume_visible_region_only": {
+                  "description": "black spider-silk collar with purple rune stitching along shoulders"
+                },
+                "accessories": {
+                  "primary": "obsidian spider brooch pinned at the temple",
+                  "secondary": "chain ear cuff with dangling amethyst shard",
+                  "micro_details": "white hair streak contrasting against dark skin tones at the temples",
+                  "material_notes": "spider silk, obsidian, amethyst crystal"
+                },
+                "vfx_sfx": {
+                  "description": "violet shadow wisps curling along the jawline with faint poison glow"
+                },
+                "additional_elements": {
+                  "description": "faint web pattern reflected in the background crystal light"
+                },
+                "facial_expression": {
+                  "description": "cold calculating elegance, glowing violet eyes, subtle dangerous smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_fairy",
+              "recipe": {
+                "background": {
+                  "description": "magical meadow at twilight with oversized flowers and soft rainbow light"
+                },
+                "costume_visible_region_only": {
+                  "description": "petal-soft dress collar with dew-kissed lace along shoulders"
+                },
+                "accessories": {
+                  "primary": "flower crown with tiny glowing buds at the temples",
+                  "secondary": "iridescent dragonfly wing ear charm",
+                  "micro_details": "shimmer dust on the cheekbones and nose bridge",
+                  "material_notes": "flower petal, dew glass, iridescent wing membrane"
+                },
+                "vfx_sfx": {
+                  "description": "sparkle dust trail swirling from the temples with soft rainbow refraction"
+                },
+                "additional_elements": {
+                  "description": "translucent fairy wings with stained-glass color patterns behind the head"
+                },
+                "facial_expression": {
+                  "description": "joyful wonder, large luminous eyes, delighted open smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_pixie",
+              "recipe": {
+                "background": {
+                  "description": "mushroom ring clearing with bioluminescent spore clouds and starry night above"
+                },
+                "costume_visible_region_only": {
+                  "description": "acorn-cap shoulder pads with leaf-stitch trim along neckline"
+                },
+                "accessories": {
+                  "primary": "thimble hat tilted as a hair accessory at the temple",
+                  "secondary": "dandelion puff ear bob on a silver thread",
+                  "micro_details": "iridescent insect-wing pattern freckles on the cheeks",
+                  "material_notes": "acorn shell, leaf vein, silver thread"
+                },
+                "vfx_sfx": {
+                  "description": "pixie dust burst particles leaving glitter trails across the face"
+                },
+                "additional_elements": {
+                  "description": "tiny mushroom village silhouettes in the soft background bokeh"
+                },
+                "facial_expression": {
+                  "description": "impish playful grin, sparkling eyes, nose scrunch of delight"
+                }
+              }
+            },
+            {
+              "id": "pfp_dryad",
+              "recipe": {
+                "background": {
+                  "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+                },
+                "costume_visible_region_only": {
+                  "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+                },
+                "accessories": {
+                  "primary": "blooming branch hair ornament with tiny flowers at the temple",
+                  "secondary": "acorn cluster ear cuff woven from living vine",
+                  "micro_details": "bark texture blending into skin along the jaw and neck",
+                  "material_notes": "living bark, flowering vine, amber sap"
+                },
+                "vfx_sfx": {
+                  "description": "falling leaf particles with golden sap glow along the cheekbones"
+                },
+                "additional_elements": {
+                  "description": "tree spirit face faintly visible in the trunk pattern behind"
+                },
+                "facial_expression": {
+                  "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "parentTier": 1,
+          "styleEdits": [
+            {
+              "id": "fae_sylvan_ascended",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "enchanted pollen sparkle, fairy dust trails, and soft woodland magic bloom"
+                },
+                "additional_elements": {
+                  "description": "blooming spirit flowers and arcane leaf spirals orbiting the temples"
+                },
+                "facial_expression": {
+                  "description": "timeless fae grace, luminous enchanted eyes, serene magical warmth"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "parentTier": 2,
+          "styleEdits": [
+            {
+              "id": "fae_sylvan_mythic",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "category mythic transcendence aura for Fae & Sylvan"
+                },
+                "additional_elements": {
+                  "description": "signature Fae & Sylvan spirit motifs orbiting the portrait frame"
+                },
+                "facial_expression": {
+                  "description": "ultimate collection masterwork expression, transcendent prestige presence"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wild_frontier",
+      "name": "Wild Frontier",
+      "description": "Guardians, centaurs, and untamed wilderness spirits.",
+      "basePrompt": "A close-up portrait of a wild frontier character, golden-hour wilderness lighting, detailed digital art style, sharp focus on face, premium PFP composition",
+      "collectionTiers": [
+        {
+          "tier": 1,
+          "styleEdits": [
+            {
+              "id": "pfp_forest_guardian",
+              "recipe": {
+                "background": {
+                  "description": "primeval forest canopy with god-rays and ancient standing stones"
+                },
+                "costume_visible_region_only": {
+                  "description": "moss-and-bark armor collar with antler motif along shoulders"
+                },
+                "accessories": {
+                  "primary": "small antler crown fragment at the brow",
+                  "secondary": "acorn-and-leaf ear cuff with dew beads",
+                  "micro_details": "moss growing along the jawline with bark-texture skin patches",
+                  "material_notes": "living moss, antler, standing-stone rune"
+                },
+                "vfx_sfx": {
+                  "description": "pollen and spore particles glowing in the god-rays across the face"
+                },
+                "additional_elements": {
+                  "description": "deer and wolf spirit silhouettes merging in the forest mist behind"
+                },
+                "facial_expression": {
+                  "description": "ancient protective vigilance, deep forest-green eyes, stern gentle authority"
+                }
+              }
+            },
+            {
+              "id": "pfp_centaur",
+              "recipe": {
+                "background": {
+                  "description": "sunlit grassland plains with distant mountain range and wildflower scatter"
+                },
+                "costume_visible_region_only": {
+                  "description": "leather archer bracer collar with feathered trim along shoulders"
+                },
+                "accessories": {
+                  "primary": "laurel wreath crown resting in the hair",
+                  "secondary": "arrow-feather ear charm on a leather cord",
+                  "micro_details": "wind-tousled hair with fine equine ear tips at the temples",
+                  "material_notes": "laurel leaf, leather, goose feather"
+                },
+                "vfx_sfx": {
+                  "description": "wind streak particles sweeping across the face with golden hour warmth"
+                },
+                "additional_elements": {
+                  "description": "bow string vibration blur suggested in the background motion"
+                },
+                "facial_expression": {
+                  "description": "noble wild freedom, keen hazel eyes, confident open expression"
+                }
+              }
+            },
+            {
+              "id": "pfp_satyr",
+              "recipe": {
+                "background": {
+                  "description": "moonlit woodland grove with wine barrels and dancing fireflies"
+                },
+                "costume_visible_region_only": {
+                  "description": "open linen shirt collar with ivy vine draped along shoulders"
+                },
+                "accessories": {
+                  "primary": "small curved horn nubs at the temples",
+                  "secondary": "grapevine ear wrap with dangling grape cluster charm",
+                  "micro_details": "wine-stain flush on the cheeks and nose",
+                  "material_notes": "ivy vine, grape cluster, linen"
+                },
+                "vfx_sfx": {
+                  "description": "musical note particles drifting from the lips with warm firefly glow"
+                },
+                "additional_elements": {
+                  "description": "pan flute silhouette tucked behind the shoulder in soft focus"
+                },
+                "facial_expression": {
+                  "description": "roguish revelry, laughing eyes, playful intoxicated grin"
+                }
+              }
+            },
+            {
+              "id": "pfp_harpy",
+              "recipe": {
+                "background": {
+                  "description": "wind-battered coastal cliff with screaming gulls and turbulent grey sky"
+                },
+                "costume_visible_region_only": {
+                  "description": "tattered feather mantle collar with claw-torn edges along shoulders"
+                },
+                "accessories": {
+                  "primary": "sharp talon hair clip gripping strands at the temple",
+                  "secondary": "feather cluster ear cuff with bone bead",
+                  "micro_details": "feathered texture blending into skin along the cheekbones",
+                  "material_notes": "storm feather, bone bead, talon"
+                },
+                "vfx_sfx": {
+                  "description": "violent wind gust tearing feathers across the face"
+                },
+                "additional_elements": {
+                  "description": "harpy wing silhouettes beating in the storm clouds behind"
+                },
+                "facial_expression": {
+                  "description": "fierce predatory scream, wild yellow eyes, talon-framed intensity"
+                }
+              }
+            },
+            {
+              "id": "pfp_spirit_wolf",
+              "recipe": {
+                "background": {
+                  "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+                },
+                "costume_visible_region_only": {
+                  "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+                },
+                "accessories": {
+                  "primary": "spirit flame floating above the brow like a third eye",
+                  "secondary": "translucent wolf-ear silhouette emerging at the temples",
+                  "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+                  "material_notes": "spectral fur, spirit fire, mist silk"
+                },
+                "vfx_sfx": {
+                  "description": "spirit particle trail flowing from the chest up across the face"
+                },
+                "additional_elements": {
+                  "description": "full wolf spirit form translucent behind the figure"
+                },
+                "facial_expression": {
+                  "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "parentTier": 1,
+          "styleEdits": [
+            {
+              "id": "wild_frontier_ascended",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "wind-swept frontier dust, spirit-light motes, and wild aura streaks"
+                },
+                "additional_elements": {
+                  "description": "ancient standing stones and guardian spirit silhouettes in the mist"
+                },
+                "facial_expression": {
+                  "description": "untamed guardian resolve, fierce natural eyes, proud wilderness strength"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "parentTier": 2,
+          "styleEdits": [
+            {
+              "id": "wild_frontier_mythic",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "category mythic transcendence aura for Wild Frontier"
+                },
+                "additional_elements": {
+                  "description": "signature Wild Frontier spirit motifs orbiting the portrait frame"
+                },
+                "facial_expression": {
+                  "description": "ultimate collection masterwork expression, transcendent prestige presence"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undead_legion",
+      "name": "Undead Legion",
+      "description": "Vampires, liches, and rulers of the grave.",
+      "basePrompt": "A close-up portrait of an undead legion character, moonlit graveyard lighting, detailed digital art style, sharp focus on face, premium PFP composition",
+      "collectionTiers": [
+        {
+          "tier": 1,
+          "styleEdits": [
+            {
+              "id": "pfp_vampire",
+              "recipe": {
+                "background": {
+                  "description": "gothic cathedral interior with crimson candlelight and stained-glass reflections"
+                },
+                "costume_visible_region_only": {
+                  "description": "high Victorian collar with blood-red velvet lining along neckline and shoulders"
+                },
+                "accessories": {
+                  "primary": "ruby drop earring catching candlelight",
+                  "secondary": "silver cruciform hair pin tucked behind the ear",
+                  "micro_details": "faint vein tracing at the temple",
+                  "material_notes": "velvet, silver filigree, blood-ruby glass"
+                },
+                "vfx_sfx": {
+                  "description": "pale mist curling at the jawline with subtle crimson eye glow"
+                },
+                "additional_elements": {
+                  "description": "a single bat silhouette crossing the distant window light"
+                },
+                "facial_expression": {
+                  "description": "seductive aristocratic poise, faint fang glimpse, hypnotic crimson-tinted eyes"
+                }
+              }
+            },
+            {
+              "id": "pfp_werewolf",
+              "recipe": {
+                "background": {
+                  "description": "full-moon forest clearing with silver mist and bare winter branches"
+                },
+                "costume_visible_region_only": {
+                  "description": "fur-lined leather cloak collar with claw-fastened brooch at the shoulders"
+                },
+                "accessories": {
+                  "primary": "wolf-tooth pendant resting at the collarbone",
+                  "secondary": "braided leather ear wrap with silver studs",
+                  "micro_details": "subtle fur texture along the jawline and temples",
+                  "material_notes": "grey wolf fur, aged leather, tarnished silver"
+                },
+                "vfx_sfx": {
+                  "description": "moonbeam rim light sharpening the cheekbones with breath-frost mist"
+                },
+                "additional_elements": {
+                  "description": "distant wolf howl suggested by sound-wave ripples in the mist"
+                },
+                "facial_expression": {
+                  "description": "feral restrained intensity, amber lupine eyes, tense jaw with hint of fang"
+                }
+              }
+            },
+            {
+              "id": "pfp_lich",
+              "recipe": {
+                "background": {
+                  "description": "necropolis throne room with green soul-fire braziers and crumbling pillars"
+                },
+                "costume_visible_region_only": {
+                  "description": "tattered royal robe collar with phylactery chain along shoulders"
+                },
+                "accessories": {
+                  "primary": "crown of broken bone fragments resting on the brow",
+                  "secondary": "soul-gem ear stud pulsing with green light",
+                  "micro_details": "desiccated skin texture with exposed bone at the temple",
+                  "material_notes": "ancient bone, soul crystal, rotted velvet"
+                },
+                "vfx_sfx": {
+                  "description": "soul-fire wisps orbiting the skull with necrotic green aura"
+                },
+                "additional_elements": {
+                  "description": "floating skeletal hand silhouette reaching from the shadows behind"
+                },
+                "facial_expression": {
+                  "description": "ancient undead intellect, pinpoints of green soul-light in hollow eyes, cold supremacy"
+                }
+              }
+            },
+            {
+              "id": "pfp_skeleton_king",
+              "recipe": {
+                "background": {
+                  "description": "crumbling throne hall with green soul torches and fallen banners"
+                },
+                "costume_visible_region_only": {
+                  "description": "royal skeletal pauldron collar with tattered ermine trim along shoulders"
+                },
+                "accessories": {
+                  "primary": "crown of finger bones resting on the skull at the brow",
+                  "secondary": "chain ear cuff threaded through a jaw-hinge bone",
+                  "micro_details": "crack lines in the skull with soul-light seeping through",
+                  "material_notes": "aged bone, tarnished gold, rotted ermine"
+                },
+                "vfx_sfx": {
+                  "description": "green soul-flame crown aura flickering above the head"
+                },
+                "additional_elements": {
+                  "description": "army of skeleton silhouettes standing in ranks behind the throne"
+                },
+                "facial_expression": {
+                  "description": "undead monarch authority, soul-fire in empty eye sockets, jaw set in eternal command"
+                }
+              }
+            },
+            {
+              "id": "pfp_reaper",
+              "recipe": {
+                "background": {
+                  "description": "fog-choked graveyard with tombstones and pale moon filtering through mist"
+                },
+                "costume_visible_region_only": {
+                  "description": "tattered black hood collar with bone clasp along shoulders"
+                },
+                "accessories": {
+                  "primary": "shadowed hood framing the face with only eyes visible",
+                  "secondary": "hourglass charm ear drop on a black chain",
+                  "micro_details": "death-mark pale skin with faint skull contour shadow on the cheeks",
+                  "material_notes": "shadow cloth, bone clasp, sand glass"
+                },
+                "vfx_sfx": {
+                  "description": "soul mist wisps being drawn toward the hood from the surroundings"
+                },
+                "additional_elements": {
+                  "description": "scythe blade edge gleaming in the moonlight behind the shoulder"
+                },
+                "facial_expression": {
+                  "description": "inevitable solemn patience, hollow glowing eyes in shadow, neutral eternal gaze"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "parentTier": 1,
+          "styleEdits": [
+            {
+              "id": "undead_legion_ascended",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "soul-fire wisps, necrotic mist, and pale moonlit prestige glow"
+                },
+                "additional_elements": {
+                  "description": "grave mist spirits and bone crown fragments floating in the dark"
+                },
+                "facial_expression": {
+                  "description": "eternal undead dominion, soul-lit eyes, cold immortal authority"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "parentTier": 2,
+          "styleEdits": [
+            {
+              "id": "undead_legion_mythic",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "category mythic transcendence aura for Undead Legion"
+                },
+                "additional_elements": {
+                  "description": "signature Undead Legion spirit motifs orbiting the portrait frame"
+                },
+                "facial_expression": {
+                  "description": "ultimate collection masterwork expression, transcendent prestige presence"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dark_arcane",
+      "name": "Dark Arcane",
+      "description": "Demons, warlocks, and shadow magic wielders.",
+      "basePrompt": "A close-up portrait of a dark arcane character, occult rim lighting, detailed digital art style, sharp focus on face, premium PFP composition",
+      "collectionTiers": [
+        {
+          "tier": 1,
+          "styleEdits": [
+            {
+              "id": "pfp_demon",
+              "recipe": {
+                "background": {
+                  "description": "hellscape void with cracked magma veins and drifting sulfurous smoke"
+                },
+                "costume_visible_region_only": {
+                  "description": "spiked obsidian collar with infernal rune embroidery along shoulders"
+                },
+                "accessories": {
+                  "primary": "curved horn tip piercing through the hair at the temple",
+                  "secondary": "hellfire chain ear cuff with glowing links",
+                  "micro_details": "crackling rune tattoos glowing faintly on the cheek",
+                  "material_notes": "obsidian, hellsteel, molten brass"
+                },
+                "vfx_sfx": {
+                  "description": "hellfire aura licking the hairline without burning the face"
+                },
+                "additional_elements": {
+                  "description": "shadow wings folded as silhouettes behind the shoulders"
+                },
+                "facial_expression": {
+                  "description": "wicked confident smirk, glowing ember-red eyes, commanding infernal presence"
+                }
+              }
+            },
+            {
+              "id": "pfp_necromancer",
+              "recipe": {
+                "background": {
+                  "description": "ritual circle chamber with chalk sigils and candle smoke spirals"
+                },
+                "costume_visible_region_only": {
+                  "description": "hooded dark robe collar with bone-button trim along shoulders"
+                },
+                "accessories": {
+                  "primary": "skull-topped staff fragment visible as a hair pin at the temple",
+                  "secondary": "bone ear cuff linked by a chain to a nose stud",
+                  "micro_details": "glowing purple rune tattoos circling one eye",
+                  "material_notes": "aged bone, ritual chalk, dark wool"
+                },
+                "vfx_sfx": {
+                  "description": "purple necrotic energy spiraling from the hands toward the face"
+                },
+                "additional_elements": {
+                  "description": "spectral skull faces orbiting in the candle smoke behind"
+                },
+                "facial_expression": {
+                  "description": "calculating dark mastery, violet-glowing eyes, thin knowing smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_warlock",
+              "recipe": {
+                "background": {
+                  "description": "eldritch void portal with non-Euclidean geometry and purple energy cracks"
+                },
+                "costume_visible_region_only": {
+                  "description": "dark pact robe collar with eldritch symbol embroidery along shoulders"
+                },
+                "accessories": {
+                  "primary": "otherworldly eye talisman embedded in the forehead as a third-eye gem",
+                  "secondary": "chain ear cuff bound to a pact-brand scar",
+                  "micro_details": "eldritch tentacle-mark veins glowing purple at the temple",
+                  "material_notes": "void silk, pact iron, eldritch crystal"
+                },
+                "vfx_sfx": {
+                  "description": "eldritch energy tendrils writhing at the periphery without touching the face"
+                },
+                "additional_elements": {
+                  "description": "impossible geometric shapes floating in the portal light behind"
+                },
+                "facial_expression": {
+                  "description": "pact-bound intensity, void-purple eyes, strained power grin"
+                }
+              }
+            },
+            {
+              "id": "pfp_witch",
+              "recipe": {
+                "background": {
+                  "description": "candlelit cottage interior with herb bundles and bubbling cauldron glow"
+                },
+                "costume_visible_region_only": {
+                  "description": "high lace collar over dark velvet with potion-stain trim along shoulders"
+                },
+                "accessories": {
+                  "primary": "wide-brim hat shadow casting across the brow",
+                  "secondary": "crescent moon earring with dangling crystal",
+                  "micro_details": "freckles like tiny stars across the nose and cheeks",
+                  "material_notes": "velvet, lace, witch-crystal"
+                },
+                "vfx_sfx": {
+                  "description": "cauldron steam curling around the face with green potion sparkles"
+                },
+                "additional_elements": {
+                  "description": "black cat eyes glowing in the shadows behind the shoulders"
+                },
+                "facial_expression": {
+                  "description": "mysterious knowing smirk, heterochromatic green and amber eyes, arcane confidence"
+                }
+              }
+            },
+            {
+              "id": "pfp_shadow_assassin",
+              "recipe": {
+                "background": {
+                  "description": "moonless rooftop at night with city lights far below and drifting fog"
+                },
+                "costume_visible_region_only": {
+                  "description": "black hooded cowl collar with shadow-weave trim along shoulders"
+                },
+                "accessories": {
+                  "primary": "half-mask fragment pushed up revealing one eye",
+                  "secondary": "throwing knife ear charm on a dark chain",
+                  "micro_details": "smoke-dark eye makeup extending to the temples",
+                  "material_notes": "shadow silk, obsidian blade, smoke leather"
+                },
+                "vfx_sfx": {
+                  "description": "shadow tendrils dissolving from the edges of the face into darkness"
+                },
+                "additional_elements": {
+                  "description": "afterimage silhouettes suggesting multiple phantom positions behind"
+                },
+                "facial_expression": {
+                  "description": "lethal quiet focus, one eye visible with cold steel-grey iris, lips pressed thin"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "parentTier": 1,
+          "styleEdits": [
+            {
+              "id": "dark_arcane_ascended",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "arcane shadow flames, ritual sigil pulses, and void-energy crackle"
+                },
+                "additional_elements": {
+                  "description": "floating curse runes and pact-circle geometry behind the shoulders"
+                },
+                "facial_expression": {
+                  "description": "forbidden arcane mastery, glowing pact eyes, dangerous controlled power"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "parentTier": 2,
+          "styleEdits": [
+            {
+              "id": "dark_arcane_mythic",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "category mythic transcendence aura for Dark Arcane"
+                },
+                "additional_elements": {
+                  "description": "signature Dark Arcane spirit motifs orbiting the portrait frame"
+                },
+                "facial_expression": {
+                  "description": "ultimate collection masterwork expression, transcendent prestige presence"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "celestial_orders",
+      "name": "Celestial Orders",
+      "description": "Angels, paladins, and divine knights of light.",
+      "basePrompt": "A close-up portrait of a celestial order character, divine golden lighting, detailed digital art style, sharp focus on face, premium PFP composition",
+      "collectionTiers": [
+        {
+          "tier": 1,
+          "styleEdits": [
+            {
+              "id": "pfp_angel",
+              "recipe": {
+                "background": {
+                  "description": "ethereal cloudscape with divine golden rays breaking through soft white mist"
+                },
+                "costume_visible_region_only": {
+                  "description": "white silk robe collar with gold-thread celestial embroidery along shoulders"
+                },
+                "accessories": {
+                  "primary": "golden halo fragment resting above the brow as a hair circlet",
+                  "secondary": "pearl drop earring with feather charm",
+                  "micro_details": "faint luminous freckles like starlight on the cheeks",
+                  "material_notes": "white silk, polished gold, luminous pearl"
+                },
+                "vfx_sfx": {
+                  "description": "soft divine radiance blooming from behind the head with feather-light particles"
+                },
+                "additional_elements": {
+                  "description": "translucent feathered wing tips framing the background light"
+                },
+                "facial_expression": {
+                  "description": "serene compassionate gaze, luminous blue eyes, gentle benevolent smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_fallen_angel",
+              "recipe": {
+                "background": {
+                  "description": "storm-torn twilight sky with torn clouds and fading divine light"
+                },
+                "costume_visible_region_only": {
+                  "description": "tattered white-and-black robe collar with scorched gold trim along shoulders"
+                },
+                "accessories": {
+                  "primary": "cracked halo shard embedded in the hair at the temple",
+                  "secondary": "broken chain ear cuff dangling a dark feather",
+                  "micro_details": "single black tear track tattoo beneath one eye",
+                  "material_notes": "tattered silk, cracked gold, obsidian feather"
+                },
+                "vfx_sfx": {
+                  "description": "fading holy light on one cheek and shadow corruption on the other"
+                },
+                "additional_elements": {
+                  "description": "one dark feathered wing and one white wing folded behind the shoulders"
+                },
+                "facial_expression": {
+                  "description": "melancholic defiance, heterochromatic eyes of gold and void-black, bittersweet expression"
+                }
+              }
+            },
+            {
+              "id": "pfp_seraphim",
+              "recipe": {
+                "background": {
+                  "description": "heavenly throne room with blinding white-gold light and floating choirs"
+                },
+                "costume_visible_region_only": {
+                  "description": "six-wing motif robe collar with burnished gold thread along shoulders"
+                },
+                "accessories": {
+                  "primary": "flaming sword light reflection as a brow mark",
+                  "secondary": "gold seraph wing ear cuff with feather cascade",
+                  "micro_details": "multiple eye markings arranged symmetrically on the forehead",
+                  "material_notes": "white gold, seraph feather, holy flame"
+                },
+                "vfx_sfx": {
+                  "description": "holy fire wings creating a six-wing light pattern behind the head"
+                },
+                "additional_elements": {
+                  "description": "concentric rings of floating eyes in the divine light behind"
+                },
+                "facial_expression": {
+                  "description": "awe-inspiring divine presence, multi-eyed radiant gaze, expression of sacred terror and love"
+                }
+              }
+            },
+            {
+              "id": "pfp_paladin",
+              "recipe": {
+                "background": {
+                  "description": "sunlit cathedral nave with stained-glass light casting holy patterns"
+                },
+                "costume_visible_region_only": {
+                  "description": "polished plate armor collar with holy symbol tabard along shoulders"
+                },
+                "accessories": {
+                  "primary": "golden sunburst circlet at the brow",
+                  "secondary": "shield-motif ear cuff in polished silver",
+                  "micro_details": "battle scar healed with faint golden light along the cheek",
+                  "material_notes": "polished steel, gold leaf, white linen"
+                },
+                "vfx_sfx": {
+                  "description": "holy light beam illuminating the face with golden particle motes"
+                },
+                "additional_elements": {
+                  "description": "banner of the holy order hanging in soft focus behind"
+                },
+                "facial_expression": {
+                  "description": "righteous unwavering resolve, clear blue eyes, steadfast determined expression"
+                }
+              }
+            },
+            {
+              "id": "pfp_celestial_knight",
+              "recipe": {
+                "background": {
+                  "description": "astral battlefield with nebula clouds and falling star trails"
+                },
+                "costume_visible_region_only": {
+                  "description": "star-forged armor collar with constellation engraving along shoulders"
+                },
+                "accessories": {
+                  "primary": "nebula plume crest on a star-metal circlet at the brow",
+                  "secondary": "comet-tail ear drape with sapphire star gem",
+                  "micro_details": "starlight scar glowing along the temple like a constellation line",
+                  "material_notes": "star metal, nebula silk, sapphire"
+                },
+                "vfx_sfx": {
+                  "description": "stardust trail following the jawline with nebula color refraction"
+                },
+                "additional_elements": {
+                  "description": "celestial sword hilt glowing in the nebula light behind the shoulder"
+                },
+                "facial_expression": {
+                  "description": "galactic honor and duty, nebula-swirled eyes, noble starlit determination"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "parentTier": 1,
+          "styleEdits": [
+            {
+              "id": "celestial_orders_ascended",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "holy radiance bloom, feather-light particles, and consecrated light beams"
+                },
+                "additional_elements": {
+                  "description": "halo fragments and choir-light pillars ascending behind the head"
+                },
+                "facial_expression": {
+                  "description": "divine consecrated resolve, radiant sanctified eyes, noble holy calm"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "parentTier": 2,
+          "styleEdits": [
+            {
+              "id": "celestial_orders_mythic",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "category mythic transcendence aura for Celestial Orders"
+                },
+                "additional_elements": {
+                  "description": "signature Celestial Orders spirit motifs orbiting the portrait frame"
+                },
+                "facial_expression": {
+                  "description": "ultimate collection masterwork expression, transcendent prestige presence"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elemental_cosmic",
+      "name": "Elemental & Cosmic",
+      "description": "Mages, void walkers, and cosmic entities.",
+      "basePrompt": "A close-up portrait of an elemental cosmic character, prismatic astral lighting, detailed digital art style, sharp focus on face, premium PFP composition",
+      "collectionTiers": [
+        {
+          "tier": 1,
+          "styleEdits": [
+            {
+              "id": "pfp_ice_mage",
+              "recipe": {
+                "background": {
+                  "description": "frozen tundra with aurora borealis and crystalline ice formations"
+                },
+                "costume_visible_region_only": {
+                  "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+                },
+                "accessories": {
+                  "primary": "icicle hair pin crystallized at the temple",
+                  "secondary": "snowflake ear stud with frost halo",
+                  "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+                  "material_notes": "ice crystal, white fur, frost glass"
+                },
+                "vfx_sfx": {
+                  "description": "snowflake burst particles swirling with cold breath mist across the face"
+                },
+                "additional_elements": {
+                  "description": "frozen spell glyphs hovering as ice crystals near the temples"
+                },
+                "facial_expression": {
+                  "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+                }
+              }
+            },
+            {
+              "id": "pfp_fire_mage",
+              "recipe": {
+                "background": {
+                  "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+                },
+                "costume_visible_region_only": {
+                  "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+                },
+                "accessories": {
+                  "primary": "flame-shaped hair clip burning without scorching at the temple",
+                  "secondary": "lava-gem ear stud with heat shimmer",
+                  "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+                  "material_notes": "ember silk, lava glass, brass rune"
+                },
+                "vfx_sfx": {
+                  "description": "controlled flame orbiting the hands reflected as warm light on the face"
+                },
+                "additional_elements": {
+                  "description": "fire rune circle glowing on the forge floor behind"
+                },
+                "facial_expression": {
+                  "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_void_walker",
+              "recipe": {
+                "background": {
+                  "description": "starless void with fracturing reality cracks and distant dying stars"
+                },
+                "costume_visible_region_only": {
+                  "description": "void-touched cloak collar that seems to absorb light along shoulders"
+                },
+                "accessories": {
+                  "primary": "void rift hair ornament floating at the temple",
+                  "secondary": "anti-light ear cuff that casts a shadow halo",
+                  "micro_details": "constellation freckles that shift position on the cheeks",
+                  "material_notes": "void cloth, null crystal, star fragment"
+                },
+                "vfx_sfx": {
+                  "description": "reality tear particles dissolving at the edges of the silhouette"
+                },
+                "additional_elements": {
+                  "description": "duplicate void echoes of the face fading into nothing behind"
+                },
+                "facial_expression": {
+                  "description": "detached cosmic awareness, starfield eyes, serene unsettling calm"
+                }
+              }
+            },
+            {
+              "id": "pfp_moon_priestess",
+              "recipe": {
+                "background": {
+                  "description": "moonlit temple terrace with silver pillars and night-blooming flowers"
+                },
+                "costume_visible_region_only": {
+                  "description": "silver lunar robe collar with crescent moon embroidery along shoulders"
+                },
+                "accessories": {
+                  "primary": "crescent moon tiara resting in the hair at the brow",
+                  "secondary": "moonstone drop earring with silver chain",
+                  "micro_details": "silver luminescent markings tracing the cheekbones like lunar phases",
+                  "material_notes": "silver thread, moonstone, night silk"
+                },
+                "vfx_sfx": {
+                  "description": "soft moonbeam spotlight with floating silver dust motes"
+                },
+                "additional_elements": {
+                  "description": "full moon disc glowing directly behind the head as a halo"
+                },
+                "facial_expression": {
+                  "description": "tranquil lunar devotion, pale silver eyes, gentle meditative smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_cosmic_entity",
+              "recipe": {
+                "background": {
+                  "description": "deep space nebula with swirling galaxies, black holes, and cosmic dust clouds"
+                },
+                "costume_visible_region_only": {
+                  "description": "starfield-infused skin collar region with galaxy swirl patterns along shoulders"
+                },
+                "accessories": {
+                  "primary": "orbiting micro-planet hair ornaments at the temples",
+                  "secondary": "comet-ring ear halo with particle trail",
+                  "micro_details": "galaxy freckles and nebula vein patterns across the entire face",
+                  "material_notes": "cosmic dust, star fragment, void crystal"
+                },
+                "vfx_sfx": {
+                  "description": "gravitational lens distortion bending light around the silhouette"
+                },
+                "additional_elements": {
+                  "description": "spiral galaxy forming a halo directly behind the head"
+                },
+                "facial_expression": {
+                  "description": "infinite cosmic consciousness, eyes containing entire galaxies, serene omniscient expression"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "parentTier": 1,
+          "styleEdits": [
+            {
+              "id": "elemental_cosmic_ascended",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "elemental storm fusion, gravitational lens shimmer, and starburst particles"
+                },
+                "additional_elements": {
+                  "description": "orbiting micro-planets, spell-glyphs, and nebula halo rings"
+                },
+                "facial_expression": {
+                  "description": "cosmic elemental transcendence, galaxy-filled eyes, infinite calm power"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "parentTier": 2,
+          "styleEdits": [
+            {
+              "id": "elemental_cosmic_mythic",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "category mythic transcendence aura for Elemental & Cosmic"
+                },
+                "additional_elements": {
+                  "description": "signature Elemental & Cosmic spirit motifs orbiting the portrait frame"
+                },
+                "facial_expression": {
+                  "description": "ultimate collection masterwork expression, transcendent prestige presence"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eastern_spirits",
+      "name": "Eastern Spirits",
+      "description": "Kitsune, oni, yokai, and desert djinn.",
+      "basePrompt": "A close-up portrait of an eastern spirit character, lantern-lit twilight, detailed digital art style, sharp focus on face, premium PFP composition",
+      "collectionTiers": [
+        {
+          "tier": 1,
+          "styleEdits": [
+            {
+              "id": "pfp_kitsune",
+              "recipe": {
+                "background": {
+                  "description": "moonlit shrine garden with paper lantern glow and falling sakura petals"
+                },
+                "costume_visible_region_only": {
+                  "description": "embroidered silk kimono collar with fox-fire motif along neckline and shoulders"
+                },
+                "accessories": {
+                  "primary": "fox mask fragment hair ornament at the temple",
+                  "secondary": "golden bell ear charm on a red cord",
+                  "micro_details": "delicate whisker-line face paint at the cheeks",
+                  "material_notes": "lacquered wood, silk thread, polished gold"
+                },
+                "vfx_sfx": {
+                  "description": "soft fox-fire wisps orbiting the temples in pale blue-green light"
+                },
+                "additional_elements": {
+                  "description": "translucent fox tail tips fading into mist behind the shoulders"
+                },
+                "facial_expression": {
+                  "description": "mischievous knowing smile, fox-slit pupils, playful cunning eyes"
+                }
+              }
+            },
+            {
+              "id": "pfp_oni",
+              "recipe": {
+                "background": {
+                  "description": "torii gate at dusk with red lantern glow and falling cherry blossoms"
+                },
+                "costume_visible_region_only": {
+                  "description": "tiger-skin collar over iron armor plates along shoulders"
+                },
+                "accessories": {
+                  "primary": "single curved oni horn at the temple",
+                  "secondary": "iron kanabō spike ear cuff",
+                  "micro_details": "red oni skin tone with tribal scarification on the cheek",
+                  "material_notes": "oni horn, iron, tiger hide"
+                },
+                "vfx_sfx": {
+                  "description": "red demonic aura flaring from the shoulders with sakura petal swirl"
+                },
+                "additional_elements": {
+                  "description": "floating ofuda talismans burning in the air behind"
+                },
+                "facial_expression": {
+                  "description": "fierce oni rage, bulging golden eyes, tusked battle grin"
+                }
+              }
+            },
+            {
+              "id": "pfp_yokai",
+              "recipe": {
+                "background": {
+                  "description": "foggy Edo-period street at night with paper lanterns and supernatural mist"
+                },
+                "costume_visible_region_only": {
+                  "description": "traditional yukata collar with supernatural pattern embroidery along shoulders"
+                },
+                "accessories": {
+                  "primary": "fox or tanuki mask fragment as a hair ornament",
+                  "secondary": "paper lantern ear charm glowing warm orange",
+                  "micro_details": "shifting yokai features subtly morphing at the temples",
+                  "material_notes": "washi paper, lacquer, spirit thread"
+                },
+                "vfx_sfx": {
+                  "description": "supernatural transformation shimmer rippling across the face"
+                },
+                "additional_elements": {
+                  "description": "multiple yokai shadow forms overlapping in the fog behind"
+                },
+                "facial_expression": {
+                  "description": "enigmatic supernatural charm, shape-shifting eyes, knowing otherworldly smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_djinn",
+              "recipe": {
+                "background": {
+                  "description": "desert palace terrace at twilight with golden domes and swirling sand"
+                },
+                "costume_visible_region_only": {
+                  "description": "flowing silk vest collar with gold arabesque embroidery along shoulders"
+                },
+                "accessories": {
+                  "primary": "ornate lamp-chain hair ornament dangling at the temple",
+                  "secondary": "gold hoop earring with sapphire teardrop",
+                  "micro_details": "sand-particle skin shimmer along the cheekbones",
+                  "material_notes": "gold filigree, sapphire, desert silk"
+                },
+                "vfx_sfx": {
+                  "description": "smokeless magic flame swirling from the shoulders around the face"
+                },
+                "additional_elements": {
+                  "description": "genie smoke tail form dissolving into the sky behind"
+                },
+                "facial_expression": {
+                  "description": "ancient wish-granter charisma, glowing sapphire eyes, enigmatic power smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_banshee",
+              "recipe": {
+                "background": {
+                  "description": "haunted moor at midnight with spectral fog and dead tree silhouettes"
+                },
+                "costume_visible_region_only": {
+                  "description": "tattered grey shroud collar with grave-moss trim along shoulders"
+                },
+                "accessories": {
+                  "primary": "silver death-coin over one eye as a hair ornament",
+                  "secondary": "mourning veil fragment draped from a bone hair pin",
+                  "micro_details": "tear-track spectral glow running down both cheeks",
+                  "material_notes": "grave moss, silver coin, spectral linen"
+                },
+                "vfx_sfx": {
+                  "description": "wailing sound-wave distortion rippling outward from the mouth"
+                },
+                "additional_elements": {
+                  "description": "ghostly afterimages of the face trailing into the fog behind"
+                },
+                "facial_expression": {
+                  "description": "anguished ethereal wail, pale luminous eyes, mouth open in mournful cry"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "parentTier": 1,
+          "styleEdits": [
+            {
+              "id": "eastern_spirits_ascended",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "spirit flame trails, paper-talisman sparks, and supernatural mist swirl"
+                },
+                "additional_elements": {
+                  "description": "torii silhouettes, floating ofuda, and spirit mask echoes in the fog"
+                },
+                "facial_expression": {
+                  "description": "otherworldly spirit charisma, supernatural glowing eyes, enigmatic poise"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "parentTier": 2,
+          "styleEdits": [
+            {
+              "id": "eastern_spirits_mythic",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "category mythic transcendence aura for Eastern Spirits"
+                },
+                "additional_elements": {
+                  "description": "signature Eastern Spirits spirit motifs orbiting the portrait frame"
+                },
+                "facial_expression": {
+                  "description": "ultimate collection masterwork expression, transcendent prestige presence"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brutish_horde",
+      "name": "Brutish Horde",
+      "description": "Orcs, goblins, trolls, and stone gargoyles.",
+      "basePrompt": "A close-up portrait of a brutish horde character, harsh battle lighting, detailed digital art style, sharp focus on face, premium PFP composition",
+      "collectionTiers": [
+        {
+          "tier": 1,
+          "styleEdits": [
+            {
+              "id": "pfp_orc",
+              "recipe": {
+                "background": {
+                  "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+                },
+                "costume_visible_region_only": {
+                  "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+                },
+                "accessories": {
+                  "primary": "bone tusk ear plug through the earlobe",
+                  "secondary": "iron ring piercing at the brow",
+                  "micro_details": "ritual scar lines across the cheek and temple",
+                  "material_notes": "boar tusk, iron, war leather"
+                },
+                "vfx_sfx": {
+                  "description": "torch flicker casting warm battle-worn shadows across the face"
+                },
+                "additional_elements": {
+                  "description": "distant war drum pulse suggested by dust vibration in the air"
+                },
+                "facial_expression": {
+                  "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+                }
+              }
+            },
+            {
+              "id": "pfp_goblin",
+              "recipe": {
+                "background": {
+                  "description": "mossy cave hoard with scattered gold coins and dim green fungus light"
+                },
+                "costume_visible_region_only": {
+                  "description": "patched leather vest collar with mismatched button clasps along shoulders"
+                },
+                "accessories": {
+                  "primary": "oversized brass goggle pushed up on the forehead",
+                  "secondary": "mismatched gold coin earring",
+                  "micro_details": "grease smudge and a tiny scar across the nose bridge",
+                  "material_notes": "brass, scrap leather, tarnished copper"
+                },
+                "vfx_sfx": {
+                  "description": "green fungus glow reflecting off the cheeks with coin glint sparkles"
+                },
+                "additional_elements": {
+                  "description": "tiny stolen trinkets floating in the hoard clutter behind"
+                },
+                "facial_expression": {
+                  "description": "mischievous greedy grin, wide alert eyes, scheming raised brow"
+                }
+              }
+            },
+            {
+              "id": "pfp_troll",
+              "recipe": {
+                "background": {
+                  "description": "swamp bridge at foggy twilight with hanging moss and murky water reflections"
+                },
+                "costume_visible_region_only": {
+                  "description": "moss-covered stone pauldron fragments along thick shoulders and neckline"
+                },
+                "accessories": {
+                  "primary": "twisted root hair tie binding matted hair at the temple",
+                  "secondary": "fishbone ear charm on a hemp cord",
+                  "micro_details": "lichen patches and pebble-textured skin along the jaw",
+                  "material_notes": "river stone, wet moss, braided hemp"
+                },
+                "vfx_sfx": {
+                  "description": "swamp mist rolling across the face with water drip highlights"
+                },
+                "additional_elements": {
+                  "description": "fireflies trapped in the fog behind the shoulders"
+                },
+                "facial_expression": {
+                  "description": "slow ponderous stare, deep-set amber eyes, rumbling half-smile"
+                }
+              }
+            },
+            {
+              "id": "pfp_minotaur",
+              "recipe": {
+                "background": {
+                  "description": "stone labyrinth corridor with torchlight and ancient carved bull motifs"
+                },
+                "costume_visible_region_only": {
+                  "description": "bronze bull-ring pauldron collar with leather harness along shoulders"
+                },
+                "accessories": {
+                  "primary": "curved bull horn fragment crown at the brow",
+                  "secondary": "iron nose ring visible at the edge of frame",
+                  "micro_details": "labyrinth tattoo tracing from temple to jaw",
+                  "material_notes": "bronze, bull horn, aged iron"
+                },
+                "vfx_sfx": {
+                  "description": "dust particles kicked up by heavy footsteps swirling near the face"
+                },
+                "additional_elements": {
+                  "description": "maze pattern glowing faintly on the stone walls behind"
+                },
+                "facial_expression": {
+                  "description": "stoic labyrinth guardian intensity, dark deep-set eyes, bull-necked resolve"
+                }
+              }
+            },
+            {
+              "id": "pfp_gargoyle",
+              "recipe": {
+                "background": {
+                  "description": "gothic cathedral rooftop at stormy night with lightning and rain"
+                },
+                "costume_visible_region_only": {
+                  "description": "stone-textured mantle collar with carved gothic trim along shoulders"
+                },
+                "accessories": {
+                  "primary": "stone horn nubs at the brow with crack lines",
+                  "secondary": "gargoyle ear carving with rain channel grooves",
+                  "micro_details": "weathered stone skin texture with moss in the cracks on the cheeks",
+                  "material_notes": "cathedral stone, gothic marble, rain moss"
+                },
+                "vfx_sfx": {
+                  "description": "rain streaming down the stone face with lightning flash illumination"
+                },
+                "additional_elements": {
+                  "description": "gargoyle wing silhouettes spread against the lightning sky behind"
+                },
+                "facial_expression": {
+                  "description": "eternal stone vigilance, glowing ember eyes in carved sockets, stoic gothic grimace"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 2,
+          "parentTier": 1,
+          "styleEdits": [
+            {
+              "id": "brutish_horde_ascended",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "battle dust bursts, war paint glow, and iron-forged ember sparks"
+                },
+                "additional_elements": {
+                  "description": "cracked stone ruins and war-banner shadows in the background haze"
+                },
+                "facial_expression": {
+                  "description": "brutal warlord intensity, battle-hardened eyes, savage triumphant glare"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tier": 3,
+          "parentTier": 2,
+          "styleEdits": [
+            {
+              "id": "brutish_horde_mythic",
+              "recipe": {
+                "vfx_sfx": {
+                  "description": "category mythic transcendence aura for Brutish Horde"
+                },
+                "additional_elements": {
+                  "description": "signature Brutish Horde spirit motifs orbiting the portrait frame"
+                },
+                "facial_expression": {
+                  "description": "ultimate collection masterwork expression, transcendent prestige presence"
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

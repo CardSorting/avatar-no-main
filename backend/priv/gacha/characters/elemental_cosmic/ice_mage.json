@@ -1,0 +1,3058 @@
+{
+  "id": "ice_mage",
+  "name": "Ice Mage",
+  "category": "elemental_cosmic",
+  "image": "../../media/ice_mage.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_ice_mage",
+  "variationCount": 88,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Ice Mage",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "cosmic_herald",
+      "name": "Ice Mage — Cosmic Herald",
+      "recipe": {
+        "background": {
+          "description": "cosmic herald singularity backdrop with gravitational lens crown"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Ice Mage",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face; elemental storm fusion, gravitational lens shimmer, and starburst particles"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples; orbiting micro-planets, spell-glyphs, and nebula halo rings"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air; cosmic elemental transcendence, galaxy-filled eyes, infinite calm power"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Ice Mage",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face; elemental storm fusion, gravitational lens shimmer, and starburst particles; elemental singularity swirl with gravitational lens sparks"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples; orbiting micro-planets, spell-glyphs, and nebula halo rings; orbiting spell-planets and cosmic glyph ring behind the head"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air; cosmic elemental transcendence, galaxy-filled eyes, infinite calm power; cosmic archmage transcendence, galaxy-core eyes, infinite calm"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "astral_weave",
+      "name": "Ice Mage — Astral Weave",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "astral weave filaments and elemental particle fusion trails"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "nebula_veil",
+      "name": "Ice Mage — Nebula Veil",
+      "recipe": {
+        "background": {
+          "description": "nebula veil backdrop with micro-starfield depth"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_core",
+      "name": "Ice Mage — Prism Core",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "prism-core eyes refracting elemental spectrum highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "comet_wake",
+      "name": "Ice Mage — Comet Wake",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "comet wake streaks and micro-meteor sparkle trails behind the shoulders"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rift_spark",
+      "name": "Ice Mage — Rift Spark",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "dimensional rift sparks and elemental discharge filaments at the cheekbones"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Ice Mage — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Ice Mage — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Ice Mage — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Ice Mage — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Ice Mage — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Ice Mage — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Ice Mage — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Ice Mage — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Ice Mage — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Ice Mage — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Ice Mage — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Ice Mage — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Ice Mage — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Ice Mage — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Ice Mage — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Ice Mage — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Ice Mage — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Ice Mage — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Ice Mage — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Ice Mage — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Ice Mage — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Ice Mage — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Ice Mage — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Ice Mage — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Ice Mage — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Ice Mage — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mana_spark",
+      "name": "Ice Mage — Mana Spark",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "mana spark crackles and elemental motes fusing at the temples"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "orbit_dust",
+      "name": "Ice Mage — Orbit Dust",
+      "recipe": {
+        "background": {
+          "description": "orbit dust ring and micro-planet bokeh in cosmic depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "spell_ash",
+      "name": "Ice Mage — Spell Ash",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "spell ash glyphs dissolving into glittering arcane residue behind the head"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Ice Mage — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Ice Mage — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Ice Mage — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Ice Mage — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Ice Mage — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Ice Mage — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Ice Mage — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Ice Mage — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Ice Mage — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Ice Mage — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Ice Mage — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Ice Mage — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Ice Mage — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Ice Mage — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Ice Mage — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Ice Mage — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Ice Mage — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Ice Mage — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Ice Mage — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Ice Mage — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Ice Mage — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Ice Mage — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Ice Mage — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Ice Mage — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Ice Mage — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Ice Mage — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Ice Mage — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Ice Mage — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Ice Mage — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Ice Mage — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Ice Mage — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Ice Mage — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Ice Mage — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Ice Mage — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Ice Mage — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Ice Mage — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Ice Mage — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Ice Mage — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Ice Mage — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Ice Mage — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Ice Mage — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Ice Mage — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Ice Mage — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Ice Mage — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Ice Mage — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Ice Mage — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Ice Mage — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Ice Mage — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Ice Mage — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "frozen spell glyphs hovering as ice crystals near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Ice Mage — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "frozen tundra with aurora borealis and crystalline ice formations"
+        },
+        "costume_visible_region_only": {
+          "description": "fur-trimmed frost robe collar with ice crystal embroidery along shoulders"
+        },
+        "accessories": {
+          "primary": "icicle hair pin crystallized at the temple",
+          "secondary": "snowflake ear stud with frost halo",
+          "micro_details": "frost patterns creeping along the cheekbones like delicate lace",
+          "material_notes": "ice crystal, white fur, frost glass"
+        },
+        "vfx_sfx": {
+          "description": "snowflake burst particles swirling with cold breath mist across the face"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "cool composed mastery, ice-blue eyes, breath visible in frigid air"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_ice_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    }
+  ]
+}

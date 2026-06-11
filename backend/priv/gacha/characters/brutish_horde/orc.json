@@ -1,0 +1,3058 @@
+{
+  "id": "orc",
+  "name": "Orc",
+  "category": "brutish_horde",
+  "image": "../../media/orc.png",
+  "collectionCategory": "brutish_horde",
+  "collectionRecipeId": "pfp_orc",
+  "variationCount": 88,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Orc",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "war_herald",
+      "name": "Orc — War Herald",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "war herald battle-fury glare with ritual war-paint blaze and iron crown heat"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Orc",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face; battle dust bursts, war paint glow, and iron-forged ember sparks"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air; cracked stone ruins and war-banner shadows in the background haze"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes; brutal warlord intensity, battle-hardened eyes, savage triumphant glare"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Orc",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face; battle dust bursts, war paint glow, and iron-forged ember sparks; warlord ascension embers with iron crown heat-shimmer"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air; cracked stone ruins and war-banner shadows in the background haze; clan war banners and shattered coliseum stone rising in the smoke"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes; brutal warlord intensity, battle-hardened eyes, savage triumphant glare; horde king transcendence, ember-forged eyes, brutal triumphant dominance"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "war_paint",
+      "name": "Orc — War Paint",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "ritual war paint streaks and battle-fury glare"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_banner",
+      "name": "Orc — Iron Banner",
+      "recipe": {
+        "background": {
+          "description": "iron banner smoke and siege-camp ember haze"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "siege_brand",
+      "name": "Orc — Siege Brand",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "siege-brand heat shimmer and iron spark bursts along the jaw"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "blood_totem",
+      "name": "Orc — Blood Totem",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "blood totem carvings and clan sigil smoke curling at the frame edges"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rampart_ash",
+      "name": "Orc — Rampart Ash",
+      "recipe": {
+        "background": {
+          "description": "rampart ash fallout and siege smoke columns rising in war-torn backdrop haze"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Orc — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Orc — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Orc — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Orc — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Orc — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Orc — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Orc — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Orc — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Orc — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Orc — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Orc — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Orc — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Orc — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Orc — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Orc — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Orc — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Orc — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Orc — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Orc — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Orc — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Orc — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Orc — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Orc — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Orc — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Orc — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Orc — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "iron_spark",
+      "name": "Orc — Iron Spark",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "iron spark bursts and forge-heat flicker along the jawline"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "clan_scar",
+      "name": "Orc — Clan Scar",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "clan scar ritual lines and battle-hardened ember glare"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "anvil_smoke",
+      "name": "Orc — Anvil Smoke",
+      "recipe": {
+        "background": {
+          "description": "anvil smoke haze and forge-charcoal bokeh in war-camp night air"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Orc — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Orc — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Orc — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Orc — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Orc — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Orc — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Orc — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Orc — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Orc — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Orc — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Orc — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Orc — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Orc — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Orc — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Orc — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Orc — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Orc — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Orc — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Orc — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Orc — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Orc — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Orc — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Orc — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Orc — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Orc — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Orc — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Orc — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Orc — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Orc — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Orc — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Orc — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Orc — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Orc — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Orc — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Orc — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Orc — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Orc — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Orc — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Orc — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Orc — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Orc — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Orc — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Orc — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Orc — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Orc — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Orc — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Orc — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Orc — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Orc — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "distant war drum pulse suggested by dust vibration in the air"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Orc — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "war camp at dusk with torch smoke and battle-scarred banner silhouettes"
+        },
+        "costume_visible_region_only": {
+          "description": "heavy iron-studded leather collar with war paint streaks along shoulders"
+        },
+        "accessories": {
+          "primary": "bone tusk ear plug through the earlobe",
+          "secondary": "iron ring piercing at the brow",
+          "micro_details": "ritual scar lines across the cheek and temple",
+          "material_notes": "boar tusk, iron, war leather"
+        },
+        "vfx_sfx": {
+          "description": "torch flicker casting warm battle-worn shadows across the face"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "battle-hardened fierce pride, tusk-flanked jaw, burning amber eyes"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "brutish_horde",
+        "collectionRecipeId": "pfp_orc",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    }
+  ]
+}

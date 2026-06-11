@@ -1,0 +1,3058 @@
+{
+  "id": "spirit_wolf",
+  "name": "Spirit Wolf",
+  "category": "wild_frontier",
+  "image": "../../media/spirit_wolf.png",
+  "collectionCategory": "wild_frontier",
+  "collectionRecipeId": "pfp_spirit_wolf",
+  "variationCount": 88,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Spirit Wolf",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "frontier_legend",
+      "name": "Spirit Wolf — Frontier Legend",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "frontier legend spirit totems and hunter-star sigils framing the portrait"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Spirit Wolf",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face; wind-swept frontier dust, spirit-light motes, and wild aura streaks"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure; ancient standing stones and guardian spirit silhouettes in the mist"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze; untamed guardian resolve, fierce natural eyes, proud wilderness strength"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Spirit Wolf",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face; wind-swept frontier dust, spirit-light motes, and wild aura streaks; primal frontier storm aura with spirit-animal echo trails"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure; ancient standing stones and guardian spirit silhouettes in the mist; circle of ancient standing stones awakening with guardian runes"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze; untamed guardian resolve, fierce natural eyes, proud wilderness strength; alpha guardian transcendence, storm-lit eyes, untamed sovereign focus"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "gale_hunter",
+      "name": "Spirit Wolf — Gale Hunter",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "gale hunter wind streaks and dust-trail motion accents"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "stone_warden",
+      "name": "Spirit Wolf — Stone Warden",
+      "recipe": {
+        "background": {
+          "description": "ancient stone warden pillars emerging from frontier mist"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prairie_sigil",
+      "name": "Spirit Wolf — Prairie Sigil",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "prairie hunter sigils and spirit-track markings orbiting the frame"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "horizon_flame",
+      "name": "Spirit Wolf — Horizon Flame",
+      "recipe": {
+        "background": {
+          "description": "horizon flame sunset wash with dust-gold rim light across the silhouette"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "stampede_dust",
+      "name": "Spirit Wolf — Stampede Dust",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "stampede dust plumes and hoof-rumble vibration shimmer at the temples"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Spirit Wolf — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Spirit Wolf — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Spirit Wolf — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Spirit Wolf — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Spirit Wolf — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Spirit Wolf — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Spirit Wolf — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Spirit Wolf — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Spirit Wolf — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Spirit Wolf — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Spirit Wolf — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Spirit Wolf — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Spirit Wolf — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Spirit Wolf — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Spirit Wolf — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Spirit Wolf — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Spirit Wolf — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Spirit Wolf — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Spirit Wolf — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Spirit Wolf — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Spirit Wolf — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Spirit Wolf — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Spirit Wolf — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Spirit Wolf — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Spirit Wolf — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Spirit Wolf — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "trail_dust",
+      "name": "Spirit Wolf — Trail Dust",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "trail dust swirls and hoofbeat echo particles at the temples"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "campfire_ember",
+      "name": "Spirit Wolf — Campfire Ember",
+      "recipe": {
+        "background": {
+          "description": "campfire ember bokeh and smoke-washed frontier night backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ridge_wind",
+      "name": "Spirit Wolf — Ridge Wind",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "ridge wind streaks and highland grass pollen swept across the cheeks"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Spirit Wolf — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Spirit Wolf — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Spirit Wolf — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Spirit Wolf — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Spirit Wolf — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Spirit Wolf — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Spirit Wolf — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Spirit Wolf — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Spirit Wolf — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Spirit Wolf — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Spirit Wolf — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Spirit Wolf — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Spirit Wolf — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Spirit Wolf — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Spirit Wolf — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Spirit Wolf — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Spirit Wolf — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Spirit Wolf — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Spirit Wolf — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Spirit Wolf — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Spirit Wolf — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Spirit Wolf — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Spirit Wolf — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Spirit Wolf — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Spirit Wolf — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Spirit Wolf — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Spirit Wolf — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Spirit Wolf — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Spirit Wolf — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Spirit Wolf — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Spirit Wolf — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Spirit Wolf — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Spirit Wolf — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Spirit Wolf — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Spirit Wolf — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Spirit Wolf — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Spirit Wolf — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Spirit Wolf — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Spirit Wolf — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Spirit Wolf — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Spirit Wolf — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Spirit Wolf — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Spirit Wolf — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Spirit Wolf — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Spirit Wolf — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Spirit Wolf — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Spirit Wolf — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Spirit Wolf — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Spirit Wolf — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "full wolf spirit form translucent behind the figure"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Spirit Wolf — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "misty spirit realm with floating lanterns and aurora spirit lights"
+        },
+        "costume_visible_region_only": {
+          "description": "ethereal fur mantle collar that fades at the edges along shoulders"
+        },
+        "accessories": {
+          "primary": "spirit flame floating above the brow like a third eye",
+          "secondary": "translucent wolf-ear silhouette emerging at the temples",
+          "micro_details": "spirit-mark whisker lines glowing blue on the cheeks",
+          "material_notes": "spectral fur, spirit fire, mist silk"
+        },
+        "vfx_sfx": {
+          "description": "spirit particle trail flowing from the chest up across the face"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "loyal otherworldly wisdom, glowing pale blue eyes, peaceful guardian gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "wild_frontier",
+        "collectionRecipeId": "pfp_spirit_wolf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    }
+  ]
+}

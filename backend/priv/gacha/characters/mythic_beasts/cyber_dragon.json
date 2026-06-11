@@ -1,0 +1,3055 @@
+{
+  "id": "cyber_dragon",
+  "name": "Cyber Dragon",
+  "category": "mythic_beasts",
+  "image": "../../media/cyber_dragon.png",
+  "collectionCategory": "mythic_beasts",
+  "collectionRecipeId": "pfp_cyber_dragon",
+  "variationCount": 88,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Cyber Dragon",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "banner_sovereign",
+      "name": "Cyber Dragon — Banner Sovereign",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "banner sovereign flare with ancient beast constellation crown and prestige ember wake"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Cyber Dragon",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks; mythic aura surge with particle embers, radiant scale glints, and heat-shimmer prestige glow"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind; floating rune sigils and legendary beast spirit echoes framing the portrait"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk; apex mythic sovereignty, intensified eyes, commanding legendary presence"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Cyber Dragon",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks; mythic aura surge with particle embers, radiant scale glints, and heat-shimmer prestige glow; mythic transcendence flare with ancient scale constellation map across the skin"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind; floating rune sigils and legendary beast spirit echoes framing the portrait; primordial beast totems orbiting as golden spirit-glyphs"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk; apex mythic sovereignty, intensified eyes, commanding legendary presence; apex legendary transcendence, world-eater calm, divine predator poise"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "scale_sovereign",
+      "name": "Cyber Dragon — Scale Sovereign",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "dragon-scale shimmer and ancient beast-spirit embers across the face"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "skyfire_plume",
+      "name": "Cyber Dragon — Skyfire Plume",
+      "recipe": {
+        "background": {
+          "description": "skyfire plume backdrop with drifting feather-ash and thermal glow"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "primordial_crown",
+      "name": "Cyber Dragon — Primordial Crown",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "description": "primordial beast horn crown fragments and ancient scale filigree"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "beastheart_flare",
+      "name": "Cyber Dragon — Beastheart Flare",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "beastheart flare eyes with primal gold ember pupils and apex calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "wyrm_echo",
+      "name": "Cyber Dragon — Wyrm Echo",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wyrm echo spirit silhouette coiling behind the head in molten scale light"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Cyber Dragon — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Cyber Dragon — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Cyber Dragon — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Cyber Dragon — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Cyber Dragon — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Cyber Dragon — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Cyber Dragon — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Cyber Dragon — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Cyber Dragon — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Cyber Dragon — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Cyber Dragon — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Cyber Dragon — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Cyber Dragon — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Cyber Dragon — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Cyber Dragon — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Cyber Dragon — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Cyber Dragon — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Cyber Dragon — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Cyber Dragon — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Cyber Dragon — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Cyber Dragon — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Cyber Dragon — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Cyber Dragon — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Cyber Dragon — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Cyber Dragon — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Cyber Dragon — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "scale_dust",
+      "name": "Cyber Dragon — Scale Dust",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "fine scale dust motes catching torchlight across the cheekbones"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "claw_mark",
+      "name": "Cyber Dragon — Claw Mark",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "faint ritual claw-mark lines and feral gold eye highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ember_pelt",
+      "name": "Cyber Dragon — Ember Pelt",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "ember pelt texture highlights and warm beast-fur glow along the shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Cyber Dragon — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Cyber Dragon — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Cyber Dragon — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Cyber Dragon — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Cyber Dragon — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Cyber Dragon — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Cyber Dragon — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Cyber Dragon — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Cyber Dragon — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Cyber Dragon — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Cyber Dragon — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Cyber Dragon — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Cyber Dragon — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Cyber Dragon — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Cyber Dragon — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Cyber Dragon — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Cyber Dragon — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Cyber Dragon — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Cyber Dragon — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Cyber Dragon — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Cyber Dragon — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Cyber Dragon — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Cyber Dragon — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Cyber Dragon — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Cyber Dragon — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Cyber Dragon — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Cyber Dragon — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Cyber Dragon — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Cyber Dragon — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Cyber Dragon — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Cyber Dragon — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Cyber Dragon — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Cyber Dragon — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Cyber Dragon — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Cyber Dragon — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Cyber Dragon — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Cyber Dragon — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Cyber Dragon — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Cyber Dragon — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Cyber Dragon — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Cyber Dragon — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Cyber Dragon — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Cyber Dragon — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Cyber Dragon — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Cyber Dragon — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Cyber Dragon — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Cyber Dragon — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Cyber Dragon — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Cyber Dragon — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "wireframe dragon hologram coiling through the rain behind"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Cyber Dragon — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "neon-drenched megacity skyline with holographic billboards and rain"
+        },
+        "costume_visible_region_only": {
+          "description": "chrome dragon-scale collar with circuit-trace piping along shoulders"
+        },
+        "accessories": {
+          "primary": "holographic horn implant glowing at the temple",
+          "secondary": "LED dragon-claw ear cuff with pulsing nodes",
+          "micro_details": "circuit-scale pattern freckles with neon underglow on the cheeks",
+          "material_notes": "chrome scale, LED acrylic, carbon fiber"
+        },
+        "vfx_sfx": {
+          "description": "digital flame hologram washing across the face with glitch sparks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "cybernetic apex predator calm, LED slit-pupil eyes, chrome-reflected smirk"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "mythic_beasts",
+        "collectionRecipeId": "pfp_cyber_dragon",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    }
+  ]
+}

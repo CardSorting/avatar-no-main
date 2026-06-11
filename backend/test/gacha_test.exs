@@ -2,11 +2,14 @@ defmodule AvatarBackend.GachaTest do
   use ExUnit.Case, async: false
 
   alias AvatarBackend.Gacha
-  alias AvatarBackend.Gacha.{Catalog, Pulls, Registry, Stock}
+  alias AvatarBackend.Gacha.{Catalog, Pity, Pulls, Registry, Spark, SrFloor, Stock}
 
   setup do
     Stock.reset()
     Registry.reset()
+    Pity.reset()
+    Spark.reset()
+    SrFloor.reset()
     :ok
   end
 
@@ -22,19 +25,29 @@ defmodule AvatarBackend.GachaTest do
 
   test "index loads booster case defaults and character manifests" do
     assert {:ok, index} = Catalog.load_index()
-    assert length(index.characters) == 9
+    assert length(index.characters) == 59
     assert length(index.variations) == 8
-    assert length(index.categories) == 3
+    assert length(index.categories) == 13
     assert index.booster_case.boxes_per_case == 6
     assert index.booster_case.packs_per_box == 36
     assert index.booster_case.cards_per_pack == 10
     refute Map.has_key?(hd(index.characters), :reference_image)
   end
 
-  test "variations default to even print runs inside a case" do
+  test "legacy characters default to even print runs inside a case" do
     assert {:ok, index} = Catalog.load_index()
-    character = hd(index.characters)
-    assert Enum.all?(character.variations, &(&1.copies_per_case == 270))
+    character = Enum.find(index.characters, &(&1.id == "cipher_nine"))
+    expected = AvatarBackend.Gacha.BoosterCase.default_copies_per_variation(length(character.variations))
+    assert Enum.all?(character.variations, &(&1.copies_per_case == expected))
+  end
+
+  test "collection characters use scarcity-weighted print runs" do
+    assert {:ok, index} = Catalog.load_index()
+    dragon = Enum.find(index.characters, &(&1.id == "dragon"))
+    ascended = Enum.find(dragon.variations, &(&1.id == "ascended"))
+    archetype = Enum.find(dragon.variations, &(&1.id == "archetype"))
+
+    assert ascended.copies_per_case < archetype.copies_per_case
   end
 
   test "load_character loads reference image lazily" do
@@ -82,6 +95,8 @@ defmodule AvatarBackend.GachaTest do
     assert {:ok, %{batch: batch, pull: pull}} = Gacha.create_pull(uid)
     assert batch.total_jobs == 1
     assert is_binary(pull.display_name)
+    assert pull.gacha_tier in ["ur", "ssr", "sr", "r", nil]
+    assert is_map(pull.pity)
     assert String.starts_with?(pull.collectible_id, "inst_")
 
     stored = Pulls.get(batch.id)

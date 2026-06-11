@@ -1,0 +1,54 @@
+defmodule AvatarBackend.CollectionCatalogTest do
+  use ExUnit.Case, async: true
+
+  alias AvatarBackend.CollectionCatalog
+  alias AvatarBackend.Gacha.Catalog
+
+  test "loads mirrored collection categories" do
+    assert {:ok, categories} = CollectionCatalog.categories()
+    assert length(categories) == 10
+    assert Enum.all?(categories, &(&1.id && &1.name))
+    assert Enum.sum(Enum.map(categories, &length(&1.characters))) == 50
+  end
+
+  test "builds batch spec for a collection category" do
+    assert {:ok, spec} = CollectionCatalog.batch_spec("mythic_beasts")
+    assert spec["category"] == "mythic_beasts"
+    assert length(spec["collectionTiers"]) >= 2
+    assert length(hd(spec["collectionTiers"])["styleEdits"]) == 5
+  end
+
+  test "gacha collection characters mirror collection recipe ids" do
+    assert {:ok, index} = Catalog.load_index()
+
+    collection_characters =
+      Enum.filter(index.characters, fn character ->
+        String.starts_with?(character.category, "mythic_") or
+          character.category in [
+            "abyssal_depths",
+            "fae_sylvan",
+            "wild_frontier",
+            "undead_legion",
+            "dark_arcane",
+            "celestial_orders",
+            "elemental_cosmic",
+            "eastern_spirits",
+            "brutish_horde"
+          ]
+      end)
+
+    assert length(collection_characters) == 50
+
+    dragon = Enum.find(collection_characters, &(&1.id == "dragon"))
+    assert dragon.name == "Dragon"
+    assert length(dragon.variations) >= Catalog.min_variations_per_character()
+    assert Enum.any?(dragon.variations, &(&1.id == "archetype"))
+    assert Enum.any?(dragon.variations, &(&1.id == "ascended"))
+  end
+
+  test "finds characters by recipe id" do
+    assert {:ok, character} = CollectionCatalog.find_character("pfp_dragon")
+    assert character.id == "dragon"
+    assert character.category.id == "mythic_beasts"
+  end
+end

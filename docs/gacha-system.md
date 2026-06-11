@@ -2,7 +2,9 @@
 
 The gacha is a sealed-case collector integrated into the Phoenix LiveView UI. Users sign in, open packs from a **limited-time featured banner**, and receive uniquely minted avatar instances generated from `(base character, style variation)` pairs.
 
-There is **no rarity tiering** within the featured pool — every remaining card slot in the active banner has equal odds.
+Featured banner pulls use **weighted rarity rates**, **soft/hard pity**, **spark welfare**, **category + spotlight rate-up**, and **scarcity print runs** (industry-style sealed inventory).
+
+Collection characters ship **88 print variants** each (4,400 variants across 50 fantasy characters): signature SSR/UR tiers, category spotlight SSR, themed SR/R accents, universal SR finishes, and deep R alt-art abundance.
 
 ## Core concepts
 
@@ -13,7 +15,19 @@ There is **no rarity tiering** within the featured pool — every remaining card
 | **Booster case** | Sealed inventory per character. Default: 6 boxes × 36 packs × 10 cards = **2,160 pulls** per character. |
 | **Card slot** | One pull opportunity for a `(character_id, variation_id)` inside a case. Stock is depleted per slot, not per character removal. |
 | **Instance** | Unique owned avatar (`inst_*` id) minted when a pack opens. Multiple users can own the same look. |
-| **Featured banner** | 3 characters eligible for pulls during the current rotation cycle. |
+| **Featured banner** | Up to 3 characters from one collection category per rotation cycle. |
+| **Rarity pool** | UR / SSR / SR / R weighted selection with disclosed base rates. |
+| **Pity** | Soft pity ramps SSR/UR weights; hard pity guarantees SSR+ at 90 pulls, UR at 200 (configurable). |
+| **Spark** | Welfare track: every pull without SSR+ earns spark; at 10 pulls, next pull is guaranteed SSR+ (resets on SSR/UR). |
+| **SR floor** | Industry 10-pull SR guarantee: every pull without SR+ earns floor progress; at 10 pulls, next is guaranteed SR+. |
+| **SR drought** | After 20 pulls without SR+, SR/SSR weights increase until an SR+ is pulled (bad-luck relief). |
+| **Novelty boost** | Unowned `(character, variation)` templates get a weight boost to favor collection completion. |
+| **Character completion** | Featured characters you don't own yet get a weight boost to help roster completion. |
+| **Category roster boost** | First-time collectors on a category banner get a boost across all slots in that category. |
+| **Duplicate dampening** | Owned R-tier templates are slightly down-weighted to reduce duplicate fatigue. |
+| **Effective rates** | Banner API exposes computed tier odds after rate-up modifiers on featured stock. |
+| **Rate-up** | Archetype, ascended, mythic, spotlight, and category-accent prints on the active category banner get tiered boosts. |
+| **Spotlight** | Lead featured character gets an additional rate-up; pity/spark SSR+ pulls anchor 50% to spotlight character. |
 | **Watchlist** | Saved characters; alerts when they enter the featured banner. |
 
 ### Booster case math
@@ -27,7 +41,9 @@ default                     = 6 × 36 × 10 = 2,160
 
 Variations are **print runs** inside the case. Default split: `total_cards ÷ variation_count` copies each. Override per variation with `recipe.printRun.copiesPerCase`.
 
-Example with 8 variations and no overrides: 2,160 ÷ 8 = **270** copies per variation.
+Collection sync distributes print runs by tier (UR ~2%, SSR ~4%, SR ~30%, R ~64% of 2,160). A character with 33 variations might have ~43 UR copies split across ascended + mythic, ~86 SSR across archetype + spotlight, and hundreds of R/SR finish copies.
+
+Example with 8 variations and even split: 2,160 ÷ 8 = **270** copies per variation.
 
 ### Featured banner rotation
 
@@ -107,7 +123,12 @@ sequenceDiagram
 | `AvatarBackend.Gacha.Catalog` | Loads index + character manifests; portrait URLs |
 | `AvatarBackend.Gacha.BoosterCase` | Case dimensions, print-run copy math |
 | `AvatarBackend.Gacha.Stock` | Per `(character_id, variation_id)` stock; lazy seed from catalog |
-| `AvatarBackend.Gacha.Rotation` | Timed banner cycles, schedule, pool summaries |
+| `AvatarBackend.Gacha.Pool` | Weighted slot selection, rate table, featured/spotlight rate-up |
+| `AvatarBackend.Gacha.Pity` | Per-user soft/hard pity counters |
+| `AvatarBackend.Gacha.Spark` | Per-user spark welfare track (guaranteed SSR+ cadence) |
+| `AvatarBackend.Gacha.SrFloor` | Per-user SR+ floor track (10-pull SR guarantee) |
+| `AvatarBackend.Gacha.Rotation` | Timed category banner cycles, schedule, pool summaries |
+| `AvatarBackend.CollectionCatalog` | Collection category metadata mirrored from `collection-recipes.json` |
 | `AvatarBackend.Gacha.RotationTicker` | PubSub countdown + rotation change broadcasts |
 | `AvatarBackend.Gacha.Registry` | Instance ledger (GenServer + JSON) |
 | `AvatarBackend.Gacha.Watchlist` | Per-user saved characters + notification state |
@@ -239,6 +260,8 @@ Marketplace bids and ownership use separate `marketplace:*` topics — see [Live
 ```text
 GET /api/gacha/rotation
 GET /api/gacha/recent-pulls
+GET /api/gacha/pity
+GET /api/gacha/welfare
 GET /gacha/characters/:character_id/portrait
 ```
 
@@ -293,8 +316,20 @@ Watchlist response shape:
 |-------------------|---------|---------|
 | `GACHA_DATA_DIR` | `backend/tmp/gacha` | Registry + watchlist persistence |
 | `GACHA_ROTATION_DURATION_SECONDS` | `86400` | Banner cycle length (60s in test) |
-| `gacha_rotation_per_cycle` | `3` | Featured collections per cycle |
-| `gacha_booster_case` | 6×36×10 | Test override in `config/test.exs` |
+| `gacha_rotation_per_cycle` | `3` | Featured characters per category cycle |
+| `gacha_tier_weights` | UR 100 / SSR 400 / SR 1500 / R 8000 | Relative pull weights |
+| `gacha_featured_rate_up` | `2.0` | Signature print boost on active category |
+| `gacha_spotlight_rate_up` | `1.75` | Lead featured character boost |
+| `gacha_spotlight_pity_anchor` | `0.5` | Pity/spark SSR+ pulls favor spotlight character |
+| `gacha_novelty_boost` | `1.2` | Weight boost for unowned templates |
+| `gacha_drought` | threshold 20 | SR drought relief multipliers |
+| `gacha_spark` | threshold 10 / SSR guarantee | Spark welfare track |
+| `gacha_sr_floor` | threshold 10 / SR guarantee | SR+ floor welfare track |
+| `gacha_character_completion_boost` | `1.25` | Boost for unowned featured characters |
+| `gacha_category_roster_boost` | `1.15` | Boost when user owns no characters in active category |
+| `gacha_duplicate_dampening` | `0.85` | Weight multiplier for owned R-tier templates |
+| `gacha_pity` | SSR 90 / UR 200 | Hard pity thresholds (soft starts at 75 / 180) |
+| `gacha_booster_case` | 6×36×10 | Test override: 1×1×88 in `config/test.exs` |
 | `index.json` → `model` | `google/gemini-2.5-flash-image` | OpenRouter model |
 | `OPENROUTER_API_KEY` | — | Required for generation |
 
@@ -310,6 +345,30 @@ cd backend && mix test test/forge_live_test.exs
 ```
 
 Tests reset `Stock`, `Registry`, and `Watchlist` in setup to avoid cross-test leakage.
+
+## Collection print abundance
+
+Synced from `scripts/recipe-variant-pools.mjs` via `npm run sync:gacha`:
+
+| Layer | Count | Gacha tier | Examples |
+|-------|-------|------------|----------|
+| Signature | 3 | SSR + UR | `archetype`, `ascended`, `mythic` |
+| Category spotlight | 1 | SSR | `banner_sovereign`, `trench_herald`, … |
+| Category SR accents | 5 | SR | `scale_sovereign`, `wyrm_echo`, … |
+| Universal SR finishes | 23 | SR | `radiant_finish`, `oracle_gleam`, … |
+| Category R accents | 3 | R | `scale_dust`, `ember_pelt`, … |
+| Universal R alt-arts | 44 | R | `arcane_sigil`, `amethyst_wash`, … |
+
+**Total: 88 variations × 50 collection characters = 4,400 print variants** (+ legacy cyberpunk characters).
+
+Rate-up tiers on the active category banner:
+
+- **Mythic masterwork** — highest UR boost (×3.0 effective vs base)
+- **Signature SSR/UR** — archetype, ascended (×2.0)
+- **Spotlight SSR** — category herald print (×2.7)
+- **Category accent SR** — themed finish (×2.4)
+- **Other on-banner slots** — slight boost (×1.1)
+- **Spotlight character** — additional ×1.75 on all their slots
 
 ## Related
 

@@ -8,8 +8,22 @@ defmodule AvatarBackend.Gacha do
   """
 
   alias AvatarBackend.Batches
+  alias AvatarBackend.CollectionCatalog
   alias AvatarBackend.CollectionRecipes
-  alias AvatarBackend.Gacha.{Activity, Catalog, Collector, Pulls, Registry, Rotation, Stock, Watchlist}
+  alias AvatarBackend.Gacha.{
+    Activity,
+    Catalog,
+    Collector,
+    Pity,
+    Pool,
+    Spark,
+    SrFloor,
+    Pulls,
+    Registry,
+    Rotation,
+    Stock,
+    Watchlist
+  }
 
   @doc "Returns sealed-case pool stats for the UI."
   def stats, do: Catalog.stats()
@@ -27,6 +41,12 @@ defmodule AvatarBackend.Gacha do
       stats: stats,
       banner: banner,
       portrait_urls: portraits,
+      collection_catalog: CollectionCatalog.stats(),
+      rate_table: Pool.rate_table(),
+      pity: if(uid, do: Pity.summary(uid), else: nil),
+      spark: if(uid, do: Spark.summary(uid), else: nil),
+      sr_floor: if(uid, do: SrFloor.summary(uid), else: nil),
+      welfare: if(uid, do: welfare_summary(uid), else: nil),
       watchlist: watchlist_context(uid, banner)
     }
   end
@@ -55,6 +75,27 @@ defmodule AvatarBackend.Gacha do
 
   @doc "Live counters for landing and forge surfaces."
   def live_stats, do: Activity.live_stats()
+
+  @doc "Per-user pity summary for the featured banner."
+  def pity_summary(uid) when is_binary(uid), do: Pity.summary(uid)
+
+  @doc "Per-user spark welfare summary."
+  def spark_summary(uid) when is_binary(uid), do: Spark.summary(uid)
+
+  @doc "Per-user SR+ floor welfare summary."
+  def sr_floor_summary(uid) when is_binary(uid), do: SrFloor.summary(uid)
+
+  @doc "Combined welfare track (pity + spark + sr floor) for forge UI."
+  def welfare_summary(uid) when is_binary(uid) do
+    %{
+      pity: Pity.summary(uid),
+      spark: Spark.summary(uid),
+      sr_floor: SrFloor.summary(uid)
+    }
+  end
+
+  @doc "Normalized rarity rate table for UI disclosure."
+  def rate_table, do: Pool.rate_table()
 
   defp watchlist_context(nil, _banner), do: %{ids: [], entries: [], featured_count: 0, notifications: []}
 
@@ -143,7 +184,7 @@ defmodule AvatarBackend.Gacha do
   @doc "Dry-run roll from remaining case stock without claiming."
   def roll do
     with {:ok, index} <- Catalog.load_index(),
-         {:ok, character_meta, variation} <- pick_pair(index),
+         {:ok, character_meta, variation, _pull_meta} <- pick_pair(index),
          {:ok, character} <- Catalog.load_character(character_meta) do
       {:ok, build_pull(character, variation)}
     end
@@ -155,19 +196,27 @@ defmodule AvatarBackend.Gacha do
   """
   def create_pull(uid) when is_binary(uid) do
     with {:ok, index} <- Catalog.load_index(),
-         {:ok, character_meta, variation} <- pick_pair(index),
+         {:ok, character_meta, variation, pull_meta} <- pick_pair(index, uid),
          pull = build_pull_meta(character_meta, variation),
+         :ok <- Pity.record_pull(uid, pull_meta.tier),
+         _spark = Spark.record_pull(uid, pull_meta.tier),
+         _sr_floor = SrFloor.record_pull(uid, pull_meta.tier),
          {:ok, instance_id} <-
            Registry.claim_instance(character_meta.id, variation.id, uid, %{
              display_name: pull.display_name,
              character_name: character_meta.name,
-             variation_name: variation.name
+             variation_name: variation.name,
+             gacha_tier: pull_meta.tier
            }),
          {:ok, character} <- Catalog.load_character(character_meta),
          pull =
            pull
            |> Map.put(:character, character)
-           |> Map.put(:collectible_id, instance_id),
+           |> Map.put(:collectible_id, instance_id)
+           |> Map.put(:gacha_tier, pull_meta.tier)
+           |> Map.put(:pity, Pity.summary(uid))
+           |> Map.put(:spark, Spark.summary(uid))
+           |> Map.put(:sr_floor, SrFloor.summary(uid)),
          spec = job_spec(pull, index.model),
          limits = Batches.batch_limits_for_user(uid),
          {:ok, batch} <-
@@ -218,7 +267,7 @@ defmodule AvatarBackend.Gacha do
     end
   end
 
-  defp pick_pair(index) do
+  defp pick_pair(index, uid \\ nil) do
     available =
       Stock.available_slots()
       |> Rotation.filter_available_slots()
@@ -231,18 +280,26 @@ defmodule AvatarBackend.Gacha do
         {:error, :sold_out}
 
       true ->
-        pick_from_slots(index, available)
+        ctx = banner_context()
+
+        Pool.pick(index, available,
+          uid: uid,
+          featured_category: ctx.category,
+          spotlight_character_id: ctx.spotlight_id
+        )
     end
   end
 
-  defp pick_from_slots(index, available) do
-    {character_id, variation_id} = Enum.random(available)
+  defp banner_context do
+    case Rotation.current_banner() do
+      {:ok, banner} ->
+        %{
+          category: Map.get(banner, :featured_category),
+          spotlight_id: Map.get(banner, :spotlight_character_id)
+        }
 
-    with %{} = character_meta <- Enum.find(index.characters, &(&1.id == character_id)),
-         %{} = variation <- Enum.find(character_meta.variations, &(&1.id == variation_id)) do
-      {:ok, character_meta, variation}
-    else
-      _ -> {:error, :sold_out}
+      _ ->
+        %{category: nil, spotlight_id: nil}
     end
   end
 
@@ -265,13 +322,20 @@ defmodule AvatarBackend.Gacha do
   end
 
   defp job_spec(pull, model) do
+    recipe = CollectionRecipes.variation_recipe(pull.variation)
+
     prompt =
       CollectionRecipes.recipe_to_prompt(
         pull.variation.name,
-        pull.variation.recipe,
+        recipe,
         pull.character.name
       )
 
-    %{"prompt" => prompt, "model" => model}
+    spec = %{"prompt" => prompt, "model" => model}
+
+    case Map.get(recipe, "gachaTier") || Map.get(recipe, :gacha_tier) do
+      tier when is_binary(tier) -> Map.put(spec, "gachaTier", tier)
+      _ -> spec
+    end
   end
 end

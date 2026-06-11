@@ -1,0 +1,3058 @@
+{
+  "id": "fire_mage",
+  "name": "Fire Mage",
+  "category": "elemental_cosmic",
+  "image": "../../media/fire_mage.png",
+  "collectionCategory": "elemental_cosmic",
+  "collectionRecipeId": "pfp_fire_mage",
+  "variationCount": 88,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Fire Mage",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "cosmic_herald",
+      "name": "Fire Mage — Cosmic Herald",
+      "recipe": {
+        "background": {
+          "description": "cosmic herald singularity backdrop with gravitational lens crown"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Fire Mage",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face; elemental storm fusion, gravitational lens shimmer, and starburst particles"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind; orbiting micro-planets, spell-glyphs, and nebula halo rings"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile; cosmic elemental transcendence, galaxy-filled eyes, infinite calm power"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Fire Mage",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face; elemental storm fusion, gravitational lens shimmer, and starburst particles; elemental singularity swirl with gravitational lens sparks"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind; orbiting micro-planets, spell-glyphs, and nebula halo rings; orbiting spell-planets and cosmic glyph ring behind the head"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile; cosmic elemental transcendence, galaxy-filled eyes, infinite calm power; cosmic archmage transcendence, galaxy-core eyes, infinite calm"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "astral_weave",
+      "name": "Fire Mage — Astral Weave",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "astral weave filaments and elemental particle fusion trails"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "nebula_veil",
+      "name": "Fire Mage — Nebula Veil",
+      "recipe": {
+        "background": {
+          "description": "nebula veil backdrop with micro-starfield depth"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prism_core",
+      "name": "Fire Mage — Prism Core",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "prism-core eyes refracting elemental spectrum highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "comet_wake",
+      "name": "Fire Mage — Comet Wake",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "comet wake streaks and micro-meteor sparkle trails behind the shoulders"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "rift_spark",
+      "name": "Fire Mage — Rift Spark",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "dimensional rift sparks and elemental discharge filaments at the cheekbones"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Fire Mage — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Fire Mage — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Fire Mage — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Fire Mage — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Fire Mage — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Fire Mage — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Fire Mage — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Fire Mage — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Fire Mage — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Fire Mage — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Fire Mage — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Fire Mage — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Fire Mage — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Fire Mage — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Fire Mage — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Fire Mage — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Fire Mage — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Fire Mage — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Fire Mage — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Fire Mage — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Fire Mage — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Fire Mage — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Fire Mage — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Fire Mage — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Fire Mage — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Fire Mage — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "mana_spark",
+      "name": "Fire Mage — Mana Spark",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "mana spark crackles and elemental motes fusing at the temples"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "orbit_dust",
+      "name": "Fire Mage — Orbit Dust",
+      "recipe": {
+        "background": {
+          "description": "orbit dust ring and micro-planet bokeh in cosmic depth haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "spell_ash",
+      "name": "Fire Mage — Spell Ash",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "spell ash glyphs dissolving into glittering arcane residue behind the head"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Fire Mage — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Fire Mage — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Fire Mage — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Fire Mage — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Fire Mage — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Fire Mage — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Fire Mage — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Fire Mage — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Fire Mage — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Fire Mage — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Fire Mage — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Fire Mage — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Fire Mage — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Fire Mage — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Fire Mage — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Fire Mage — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Fire Mage — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Fire Mage — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Fire Mage — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Fire Mage — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Fire Mage — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Fire Mage — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Fire Mage — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Fire Mage — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Fire Mage — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Fire Mage — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Fire Mage — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Fire Mage — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Fire Mage — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Fire Mage — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Fire Mage — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Fire Mage — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Fire Mage — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Fire Mage — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Fire Mage — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Fire Mage — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Fire Mage — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Fire Mage — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Fire Mage — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Fire Mage — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Fire Mage — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Fire Mage — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Fire Mage — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Fire Mage — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Fire Mage — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Fire Mage — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Fire Mage — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Fire Mage — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Fire Mage — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "fire rune circle glowing on the forge floor behind"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Fire Mage — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "volcanic forge chamber with molten rivers and heat-distorted air"
+        },
+        "costume_visible_region_only": {
+          "description": "ember-trimmed mage robe collar with flame sigil along shoulders"
+        },
+        "accessories": {
+          "primary": "flame-shaped hair clip burning without scorching at the temple",
+          "secondary": "lava-gem ear stud with heat shimmer",
+          "micro_details": "heat-flush glow on the cheeks with faint ember freckles",
+          "material_notes": "ember silk, lava glass, brass rune"
+        },
+        "vfx_sfx": {
+          "description": "controlled flame orbiting the hands reflected as warm light on the face"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "passionate fierce focus, ember-orange eyes, confident flame-kissed smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "elemental_cosmic",
+        "collectionRecipeId": "pfp_fire_mage",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    }
+  ]
+}

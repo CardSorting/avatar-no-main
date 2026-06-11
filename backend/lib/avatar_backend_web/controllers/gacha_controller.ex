@@ -54,6 +54,16 @@ defmodule AvatarBackendWeb.GachaController do
     end
   end
 
+  def pity(conn, _params) do
+    uid = conn.assigns.user_id
+    json(conn, Presenter.pity_summary(Gacha.pity_summary(uid)))
+  end
+
+  def welfare(conn, _params) do
+    uid = conn.assigns.user_id
+    json(conn, Presenter.welfare_summary(Gacha.welfare_summary(uid)))
+  end
+
   def toggle_watch(conn, %{"character_id" => character_id}) do
     uid = conn.assigns.user_id
 

@@ -1,0 +1,3058 @@
+{
+  "id": "elf",
+  "name": "Elf",
+  "category": "fae_sylvan",
+  "image": "../../media/elf.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_elf",
+  "variationCount": 88,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Elf",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "court_enchantress",
+      "name": "Elf — Court Enchantress",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "fae court enchantress sparkle with living pollen crown and moonlit glamour"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Elf",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks; enchanted pollen sparkle, fairy dust trails, and soft woodland magic bloom"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples; blooming spirit flowers and arcane leaf spirals orbiting the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile; timeless fae grace, luminous enchanted eyes, serene magical warmth"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Elf",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks; enchanted pollen sparkle, fairy dust trails, and soft woodland magic bloom; fae court coronation sparkle with living vine light filaments"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples; blooming spirit flowers and arcane leaf spirals orbiting the temples; fae court flower mandala blooming behind the head"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile; timeless fae grace, luminous enchanted eyes, serene magical warmth; immortal sylvan majesty, enchanted starlight eyes, timeless regal warmth"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "pollen_court",
+      "name": "Elf — Pollen Court",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "enchanted pollen court swirls and woodland spirit motes"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moonpetal_veil",
+      "name": "Elf — Moonpetal Veil",
+      "recipe": {
+        "background": {
+          "description": "moonpetal veil bokeh with firefly constellation lights"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thorn_glamour",
+      "name": "Elf — Thorn Glamour",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "living thorn glamour vines curling along shoulders and collarbone"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dew_spark",
+      "name": "Elf — Dew Spark",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "morning dew sparkles crystallizing along lashes and cheek freckles"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "grove_whisper",
+      "name": "Elf — Grove Whisper",
+      "recipe": {
+        "background": {
+          "description": "grove whisper canopy bokeh with ancient tree spirit light filtering through leaves"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Elf — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Elf — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Elf — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Elf — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Elf — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Elf — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Elf — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Elf — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Elf — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Elf — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Elf — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Elf — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Elf — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Elf — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Elf — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Elf — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Elf — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Elf — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Elf — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Elf — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Elf — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Elf — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Elf — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Elf — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Elf — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Elf — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "spore_drift",
+      "name": "Elf — Spore Drift",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "enchanted spore drift and mushroom-lantern motes around the ears"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "bark_whisper",
+      "name": "Elf — Bark Whisper",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark whisper texture along shoulders with lichen freckles"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "spore_lantern",
+      "name": "Elf — Spore Lantern",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "spore lantern motes and bioluminescent mushroom lights behind the ears"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Elf — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Elf — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Elf — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Elf — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Elf — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Elf — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Elf — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Elf — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Elf — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Elf — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Elf — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Elf — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Elf — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Elf — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Elf — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Elf — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Elf — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Elf — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Elf — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Elf — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Elf — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Elf — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Elf — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Elf — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Elf — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Elf — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Elf — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Elf — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Elf — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Elf — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Elf — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Elf — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Elf — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Elf — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Elf — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Elf — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Elf — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Elf — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Elf — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Elf — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Elf — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Elf — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Elf — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Elf — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Elf — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Elf — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Elf — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Elf — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Elf — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "tiny firefly lights orbiting near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Elf — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "enchanted forest glade with dappled sunlight and floating pollen motes"
+        },
+        "costume_visible_region_only": {
+          "description": "leaf-woven tunic collar with silver vine embroidery along neckline and shoulders"
+        },
+        "accessories": {
+          "primary": "delicate silver leaf hair clip at the temple",
+          "secondary": "crystal dewdrop ear stud catching forest light",
+          "micro_details": "subtle pointed ear tips with fine gold edging",
+          "material_notes": "woven leaf, silver wire, dew-crystal"
+        },
+        "vfx_sfx": {
+          "description": "soft bioluminescent pollen drifting across the cheeks"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "timeless graceful calm, vivid green eyes, serene knowing smile"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_elf",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    }
+  ]
+}

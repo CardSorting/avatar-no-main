@@ -6,6 +6,26 @@ config :avatar_backend,
       System.tmp_dir!(),
       "avatar_gacha_test_registry_#{System.system_time(:millisecond)}.json"
     ),
+  gacha_stock_path:
+    Path.join(
+      System.tmp_dir!(),
+      "avatar_gacha_test_stock_#{System.system_time(:millisecond)}.json"
+    ),
+  gacha_pity_path:
+    Path.join(
+      System.tmp_dir!(),
+      "avatar_gacha_test_pity_#{System.system_time(:millisecond)}.json"
+    ),
+  gacha_spark_path:
+    Path.join(
+      System.tmp_dir!(),
+      "avatar_gacha_test_spark_#{System.system_time(:millisecond)}.json"
+    ),
+  gacha_sr_floor_path:
+    Path.join(
+      System.tmp_dir!(),
+      "avatar_gacha_test_sr_floor_#{System.system_time(:millisecond)}.json"
+    ),
   ledger_path:
     Path.join(
       System.tmp_dir!(),
@@ -44,10 +64,27 @@ config :avatar_backend, :marketplace_auto_settle, false
 config :avatar_backend, :gacha_booster_case, %{
   boxes_per_case: 1,
   packs_per_box: 1,
-  cards_per_pack: 8
+  cards_per_pack: 88
 }
 
 config :avatar_backend, :gacha_rotation_duration_seconds, 60
+
+config :avatar_backend, :gacha_pity, %{
+  hard_ssr: 10,
+  hard_ur: 20,
+  soft_ssr_start: 8,
+  soft_ur_start: 18
+}
+
+config :avatar_backend, :gacha_spark, %{threshold: 5, guarantee_tier: "ssr"}
+
+config :avatar_backend, :gacha_sr_floor, %{threshold: 5, guarantee_tier: "sr"}
+
+config :avatar_backend, :gacha_drought, %{
+  threshold: 8,
+  sr_multiplier: 2.5,
+  ssr_multiplier: 1.3
+}
 
 config :avatar_backend,
   marketplace_auction_duration_seconds: 3600

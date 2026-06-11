@@ -1,10 +1,14 @@
-# Creates a style-edit collection batch directly in the Elixir backend (no HTTP).
+# Creates style-edit collection batch(es) directly in the Elixir backend (no HTTP).
 # Run from repo root:
 #   cd backend && mix run ../scripts/trigger-collection-batch.exs
+#
+# Env:
+#   COLLECTION_CATEGORY — category id, or "all" for one batch per category (default: first category)
 
 alias AvatarBackend.Batches
+alias AvatarBackend.CollectionCatalog
 
-defmodule CollectionRecipes do
+defmodule CollectionRecipeSupport do
   def recipe_to_prompt(id, recipe) do
     lines =
       [
@@ -35,58 +39,155 @@ defmodule CollectionRecipes do
 
     if parts == [], do: nil, else: "#{label}: #{Enum.join(parts, ", ")}"
   end
-end
 
-uid = System.get_env("AVATAR_USER_ID") || "local"
-recipes_path = Path.expand("../scripts/collection-recipes.json", __DIR__)
+  def load_recipes(path) do
+    path |> File.read!() |> Jason.decode!()
+  end
 
-spec =
-  if File.exists?(recipes_path) do
-    recipes = recipes_path |> File.read!() |> Jason.decode!()
+  def resolve_category_id(recipes) do
+    case System.get_env("COLLECTION_CATEGORY") do
+      nil ->
+        case Map.get(recipes, "categories", []) do
+          [%{"id" => id} | _] -> id
+          _ -> nil
+        end
 
-    style_edits =
-      Enum.map(recipes["styleEdits"] || [], fn
-        %{"id" => id, "prompt" => prompt} ->
-          %{"id" => id, "prompt" => prompt}
+      category ->
+        category
+    end
+  end
 
-        %{"id" => id, "recipe" => recipe} ->
-          %{"id" => id, "prompt" => CollectionRecipes.recipe_to_prompt(id, recipe)}
-      end)
+  def build_specs(recipes) do
+    category_id = resolve_category_id(recipes)
 
+    cond do
+      is_list(Map.get(recipes, "categories")) and category_id == "all" ->
+        case CollectionCatalog.categories() do
+          {:ok, categories} ->
+            Enum.map(categories, fn category ->
+              {:ok, spec} = CollectionCatalog.batch_spec(category.id)
+              spec
+            end)
+
+          _ ->
+            Enum.map(recipes["categories"], &build_category_spec(recipes, &1))
+        end
+
+      is_list(Map.get(recipes, "categories")) and is_binary(category_id) ->
+        case CollectionCatalog.batch_spec(category_id) do
+          {:ok, spec} ->
+            [spec]
+
+          {:error, _} ->
+            case Enum.find(recipes["categories"], &(&1["id"] == category_id)) do
+              nil -> raise "Unknown collection category: #{category_id}"
+              category -> [build_category_spec(recipes, category)]
+            end
+        end
+
+      true ->
+        [legacy_spec(recipes)]
+    end
+  end
+
+  defp build_category_spec(recipes, category) do
+    spec = %{
+      "prompt" =>
+        System.get_env("COLLECTION_BASE_PROMPT") || category["basePrompt"] || recipes["basePrompt"],
+      "model" =>
+        System.get_env("BATCH_MODEL") || recipes["model"] || "google/gemini-2.5-flash-image",
+      "category" => category["id"],
+      "categoryName" => category["name"]
+    }
+
+    case Map.get(category, "collectionTiers") do
+      tiers when is_list(tiers) and tiers != [] ->
+        Map.put(spec, "collectionTiers", Enum.map(tiers, &normalize_tier/1))
+
+      _ ->
+        Map.put(spec, "styleEdits", build_style_edits(category["styleEdits"] || []))
+    end
+  end
+
+  defp normalize_tier(tier) do
+    tier
+    |> Map.put("styleEdits", build_style_edits(Map.get(tier, "styleEdits", [])))
+    |> Enum.reject(fn {_key, value} -> is_nil(value) end)
+    |> Map.new()
+  end
+
+  defp legacy_spec(recipes) do
     %{
       "prompt" => System.get_env("COLLECTION_BASE_PROMPT") || recipes["basePrompt"],
       "model" =>
         System.get_env("BATCH_MODEL") || recipes["model"] || "google/gemini-2.5-flash-image",
-      "styleEdits" => style_edits
-    }
-  else
-    %{
-      "prompt" =>
-        System.get_env("COLLECTION_BASE_PROMPT") ||
-          "A close-up portrait of a futuristic cyberpunk character, neon lighting, detailed digital art style",
-      "model" => System.get_env("BATCH_MODEL") || "google/gemini-2.5-flash-image",
-      "styleEdits" => []
+      "styleEdits" => build_style_edits(recipes["styleEdits"] || [])
     }
   end
 
-case Batches.create_batch(uid, [spec]) do
-  {:ok, batch} ->
-    jobs = Batches.list_jobs(batch.id)
-    base = Enum.find(jobs, &(&1.kind == :base))
-    edits = Enum.filter(jobs, &(&1.kind == :edit))
+  defp build_style_edits(edits) do
+    Enum.map(edits, fn
+      %{"id" => id, "prompt" => prompt} ->
+        %{"id" => id, "prompt" => prompt}
 
-    IO.puts("\n=== Collection batch created ===")
-    IO.puts("batch_id:       #{batch.id}")
-    IO.puts("total_jobs:     #{batch.total_jobs}")
-    IO.puts("collection_id:  #{base && base.collection_id}")
-    IO.puts("base_job_id:    #{base && base.id}")
-    IO.puts("style_edits:    #{length(edits)}")
+      %{"id" => id, "recipe" => recipe} ->
+        %{"id" => id, "prompt" => recipe_to_prompt(id, recipe)}
 
-    Enum.each(edits, fn job ->
-      IO.puts("  - #{job.style_id} parent=#{job.parent_job_id} collection=#{job.collection_id}")
+      %{"id" => id} ->
+        %{"id" => id, "prompt" => "Apply #{id} styling while preserving face identity and pose"}
     end)
+  end
 
-  {:error, reason} ->
-    IO.puts(:stderr, "Failed: #{inspect(reason)}")
-    System.halt(1)
+  def category_ids(recipes) do
+    recipes
+    |> Map.get("categories", [])
+    |> Enum.map(& &1["id"])
+  end
 end
+
+uid = System.get_env("AVATAR_USER_ID") || "local"
+recipes_path = Path.expand("../scripts/collection-recipes.json", __DIR__)
+recipes = CollectionRecipeSupport.load_recipes(recipes_path)
+specs = CollectionRecipeSupport.build_specs(recipes)
+
+if specs == [] do
+  IO.puts(:stderr, "No collection specs found")
+  System.halt(1)
+end
+
+category_id = CollectionRecipeSupport.resolve_category_id(recipes)
+
+if category_id == "all" do
+  IO.puts("Creating #{length(specs)} category collection batches...")
+else
+  IO.puts("Creating collection batch for category: #{category_id}")
+end
+
+Enum.with_index(specs, 1)
+|> Enum.each(fn {spec, index} ->
+  label = Map.get(spec, "categoryName") || Map.get(spec, "category") || "collection"
+
+  case Batches.create_batch(uid, [spec]) do
+    {:ok, batch} ->
+      jobs = Batches.list_jobs(batch.id)
+      base = Enum.find(jobs, &(&1.kind == :base))
+      edits = Enum.filter(jobs, &(&1.kind == :edit))
+
+      IO.puts("\n=== Collection batch created [#{index}/#{length(specs)}] #{label} ===")
+      IO.puts("batch_id:       #{batch.id}")
+      IO.puts("total_jobs:     #{batch.total_jobs}")
+      IO.puts("collection_id:  #{base && base.collection_id}")
+      IO.puts("base_job_id:    #{base && base.id}")
+      IO.puts("style_edits:    #{length(edits)}")
+
+      Enum.each(edits, fn job ->
+        IO.puts(
+          "  - #{job.style_id} tier=#{job.style_tier} parent=#{job.parent_job_id} collection=#{job.collection_id}"
+        )
+      end)
+
+    {:error, reason} ->
+      IO.puts(:stderr, "Failed for #{label}: #{inspect(reason)}")
+      System.halt(1)
+  end
+end)

@@ -2,23 +2,27 @@ defmodule AvatarBackend.GachaRotationTest do
   use ExUnit.Case, async: false
 
   alias AvatarBackend.Gacha
-  alias AvatarBackend.Gacha.{Catalog, Registry, Rotation, Stock, Watchlist}
+  alias AvatarBackend.Gacha.{Catalog, Pity, Registry, Rotation, Spark, SrFloor, Stock, Watchlist}
 
   setup do
     Stock.reset()
     Registry.reset()
+    Pity.reset()
+    Spark.reset()
+    SrFloor.reset()
     Watchlist.reset()
     :ok
   end
 
-  test "banner features exactly three characters per cycle" do
+  test "banner features up to three characters from one category per cycle" do
     assert {:ok, banner} = Rotation.current_banner()
-    assert length(banner.characters) == 3
+    assert length(banner.characters) in 1..3
     assert banner.per_cycle == 3
-    assert banner.cycle_total == 3
+    assert banner.cycle_total >= 3
     assert banner.seconds_remaining > 0
     assert is_binary(banner.time_remaining_label)
-    assert length(banner.active_character_ids) == 3
+    assert length(banner.active_character_ids) == length(banner.characters)
+    assert banner.featured_category != nil
     assert banner.headline == "Limited-Time Banner"
     assert banner.cycle_label =~ "Banner"
   end
@@ -26,7 +30,7 @@ defmodule AvatarBackend.GachaRotationTest do
   test "banner includes countdown parts and upcoming preview" do
     assert {:ok, banner} = Rotation.current_banner()
     assert %{days: _, hours: _, minutes: _, seconds: _} = banner.time_remaining
-    assert length(banner.upcoming) == 3
+    assert length(banner.upcoming) in 1..3
     assert Enum.all?(banner.upcoming, &(&1.status == "upcoming"))
     assert length(banner.schedule) == banner.cycle_total
     assert Enum.count(banner.schedule, & &1.active) == 1
@@ -96,14 +100,18 @@ defmodule AvatarBackend.GachaRotationTest do
     character = Enum.find(index.characters, &(&1.id == character_id))
 
     for variation <- character.variations do
-      case Registry.claim_instance(character_id, variation.id, "exhaust-#{variation.id}", %{
-             display_name: "X",
-             character_name: character.name,
-             variation_name: variation.name
-           }) do
-        {:ok, _} -> :ok
-        {:error, :sold_out} -> :ok
-      end
+      exhaust_variation(character_id, character, variation)
+    end
+  end
+
+  defp exhaust_variation(character_id, character, variation) do
+    case Registry.claim_instance(character_id, variation.id, "exhaust-#{variation.id}", %{
+           display_name: "X",
+           character_name: character.name,
+           variation_name: variation.name
+         }) do
+      {:ok, _} -> exhaust_variation(character_id, character, variation)
+      {:error, :sold_out} -> :ok
     end
   end
 

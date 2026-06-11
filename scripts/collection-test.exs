@@ -72,7 +72,11 @@ defmodule CollectionTestRunner do
 
     IO.puts("[collection-test] output -> #{@collection_dir}")
 
-    case Batches.create_batch(uid, [collection_spec()]) do
+    spec = collection_spec()
+    category = Map.get(spec, "categoryName") || Map.get(spec, "category") || "default"
+    IO.puts("[collection-test] category -> #{category}")
+
+    case Batches.create_batch(uid, [spec]) do
       {:ok, %Batch{} = batch} ->
         IO.puts("[collection-test] batch #{batch.id} (#{batch.total_jobs} jobs)")
         if mock?, do: complete_jobs_mock(batch.id)
@@ -113,12 +117,8 @@ defmodule CollectionTestRunner do
 
   defp collection_spec do
     recipes = load_recipes()
-
-    %{
-      "prompt" => System.get_env("COLLECTION_BASE_PROMPT") || recipes["basePrompt"],
-      "model" => System.get_env("BATCH_MODEL") || recipes["model"] || "google/gemini-2.5-flash-image",
-      "styleEdits" => build_style_edits(recipes)
-    }
+    [spec | _] = build_specs(recipes)
+    spec
   end
 
   defp load_recipes do
@@ -129,7 +129,71 @@ defmodule CollectionTestRunner do
     end
   end
 
-  defp build_style_edits(%{"styleEdits" => edits}) when is_list(edits) do
+  defp build_specs(recipes) do
+    category_id = resolve_category_id(recipes)
+
+    cond do
+      is_list(Map.get(recipes, "categories")) and category_id == "all" ->
+        Enum.map(recipes["categories"], &build_category_spec(recipes, &1))
+
+      is_list(Map.get(recipes, "categories")) and is_binary(category_id) ->
+        case Enum.find(recipes["categories"], &(&1["id"] == category_id)) do
+          nil -> raise "Unknown collection category: #{category_id}"
+          category -> [build_category_spec(recipes, category)]
+        end
+
+      true ->
+        [
+          %{
+            "prompt" => System.get_env("COLLECTION_BASE_PROMPT") || recipes["basePrompt"],
+            "model" =>
+              System.get_env("BATCH_MODEL") || recipes["model"] || "google/gemini-2.5-flash-image",
+            "styleEdits" => build_style_edits(recipes["styleEdits"] || [])
+          }
+        ]
+    end
+  end
+
+  defp resolve_category_id(recipes) do
+    case System.get_env("COLLECTION_CATEGORY") do
+      nil ->
+        case Map.get(recipes, "categories", []) do
+          [%{"id" => id} | _] -> id
+          _ -> nil
+        end
+
+      category ->
+        category
+    end
+  end
+
+  defp build_category_spec(recipes, category) do
+    spec = %{
+      "prompt" =>
+        System.get_env("COLLECTION_BASE_PROMPT") || category["basePrompt"] || recipes["basePrompt"],
+      "model" =>
+        System.get_env("BATCH_MODEL") || recipes["model"] || "google/gemini-2.5-flash-image",
+      "category" => category["id"],
+      "categoryName" => category["name"]
+    }
+
+    case Map.get(category, "collectionTiers") do
+      tiers when is_list(tiers) and tiers != [] ->
+        Map.put(spec, "collectionTiers", Enum.map(tiers, &normalize_tier/1))
+
+      _ ->
+        Map.put(spec, "styleEdits", build_style_edits(category["styleEdits"] || []))
+    end
+  end
+
+  defp normalize_tier(tier) do
+    tier
+    |> Map.put("styleEdits", build_style_edits(Map.get(tier, "styleEdits", [])))
+    |> Enum.reject(fn {_key, value} -> is_nil(value) end)
+    |> Map.new()
+  end
+
+  defp build_style_edits(edits) when is_list(edits) do
     Enum.map(edits, fn
       %{"id" => id, "prompt" => prompt} when is_binary(prompt) ->
         %{"id" => id, "prompt" => prompt}

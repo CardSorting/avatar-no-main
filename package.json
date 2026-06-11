@@ -8,8 +8,12 @@
     "build": "cd backend && mix compile",
     "start": "cd backend && mix run --no-halt",
     "clean": "node scripts/clean.mjs",
+    "expand:collection": "node scripts/expand-collection-recipes.mjs",
+    "sync:gacha": "node scripts/expand-collection-recipes.mjs && node scripts/sync-gacha-from-collections.mjs",
     "trigger:collection": "node scripts/trigger-collection-batch.mjs",
+    "trigger:collection:all": "COLLECTION_CATEGORY=all node scripts/trigger-collection-batch.mjs",
     "trigger:collection:backend": "cd backend && mix run ../scripts/trigger-collection-batch.exs",
+    "trigger:collection:backend:all": "cd backend && COLLECTION_CATEGORY=all mix run ../scripts/trigger-collection-batch.exs",
     "test:collection": "node scripts/collection-test.mjs",
     "test:collection:mock": "COLLECTION_TEST_MOCK=1 node scripts/collection-test.mjs"
   }

@@ -1,0 +1,3058 @@
+{
+  "id": "dryad",
+  "name": "Dryad",
+  "category": "fae_sylvan",
+  "image": "../../media/dryad.png",
+  "collectionCategory": "fae_sylvan",
+  "collectionRecipeId": "pfp_dryad",
+  "variationCount": 88,
+  "variations": [
+    {
+      "id": "archetype",
+      "name": "Dryad",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "ssr",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "court_enchantress",
+      "name": "Dryad — Court Enchantress",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "fae court enchantress sparkle with living pollen crown and moonlit glamour"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "ssr",
+        "variantKind": "spotlight",
+        "printRun": {
+          "copiesPerCase": 43
+        }
+      }
+    },
+    {
+      "id": "ascended",
+      "name": "Ascended Dryad",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones; enchanted pollen sparkle, fairy dust trails, and soft woodland magic bloom"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind; blooming spirit flowers and arcane leaf spirals orbiting the temples"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm; timeless fae grace, luminous enchanted eyes, serene magical warmth"
+        },
+        "collectionTier": 2,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "ur",
+        "variantKind": "signature",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic Dryad",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones; enchanted pollen sparkle, fairy dust trails, and soft woodland magic bloom; fae court coronation sparkle with living vine light filaments"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind; blooming spirit flowers and arcane leaf spirals orbiting the temples; fae court flower mandala blooming behind the head"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm; timeless fae grace, luminous enchanted eyes, serene magical warmth; immortal sylvan majesty, enchanted starlight eyes, timeless regal warmth"
+        },
+        "collectionTier": 3,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "ur",
+        "variantKind": "masterwork",
+        "printRun": {
+          "copiesPerCase": 22
+        }
+      }
+    },
+    {
+      "id": "pollen_court",
+      "name": "Dryad — Pollen Court",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "enchanted pollen court swirls and woodland spirit motes"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "moonpetal_veil",
+      "name": "Dryad — Moonpetal Veil",
+      "recipe": {
+        "background": {
+          "description": "moonpetal veil bokeh with firefly constellation lights"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thorn_glamour",
+      "name": "Dryad — Thorn Glamour",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living thorn glamour vines curling along shoulders and collarbone"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "dew_spark",
+      "name": "Dryad — Dew Spark",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "morning dew sparkles crystallizing along lashes and cheek freckles"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "grove_whisper",
+      "name": "Dryad — Grove Whisper",
+      "recipe": {
+        "background": {
+          "description": "grove whisper canopy bokeh with ancient tree spirit light filtering through leaves"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "category_accent",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "radiant_finish",
+      "name": "Dryad — Radiant Finish",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "intensified radiant particle bloom and prestige shine across the portrait"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "nocturne_veil",
+      "name": "Dryad — Nocturne Veil",
+      "recipe": {
+        "background": {
+          "description": "deeper nocturnal contrast with moody rim shadows in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "prismatic_halo",
+      "name": "Dryad — Prismatic Halo",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "prismatic light fracture halo refracting rainbow edges along the silhouette"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "ember_crown",
+      "name": "Dryad — Ember Crown",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "description": "floating ember crown motes and prestige sigil accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aurora_ribbon",
+      "name": "Dryad — Aurora Ribbon",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "aurora ribbon light trails weaving through hair and cheek highlights"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "stained_glass",
+      "name": "Dryad — Stained Glass",
+      "recipe": {
+        "background": {
+          "description": "cathedral stained-glass color shards refracting across the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "molten_foil",
+      "name": "Dryad — Molten Foil",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "molten foil heat-map accents along collar and shoulder plating"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "eclipse_frame",
+      "name": "Dryad — Eclipse Frame",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "solar eclipse corona framing the portrait with prestige ring geometry"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "hologram_sheen",
+      "name": "Dryad — Hologram Sheen",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "holographic foil sheen rippling across cheekbones and brow with prestige scanlines"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sakura_petal",
+      "name": "Dryad — Sakura Petal",
+      "recipe": {
+        "background": {
+          "description": "sakura petal storm bokeh with soft pink backlight diffusion"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "thunderframe",
+      "name": "Dryad — Thunderframe",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "thunderframe lightning brackets and charged prestige border geometry"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_lattice",
+      "name": "Dryad — Void Lattice",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "void lattice filaments weaving a prestige hex grid across the face"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "gilded_script",
+      "name": "Dryad — Gilded Script",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "description": "gilded script filigree tattoos glowing at temples and ear rims"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "chronos_patina",
+      "name": "Dryad — Chronos Patina",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "chronos patina age-wear with time-worn prestige bronze inlay accents"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "crown_jewel",
+      "name": "Dryad — Crown Jewel",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "description": "crown jewel forehead gem with refracted prestige light fans at the temples"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "frostfire_veil",
+      "name": "Dryad — Frostfire Veil",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "frostfire veil particles alternating icy blue and ember-orange along the cheeks"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "phantom_glow",
+      "name": "Dryad — Phantom Glow",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "phantom glow eyes with spectral afterimage shimmer and haunted prestige calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "sunspire_aura",
+      "name": "Dryad — Sunspire Aura",
+      "recipe": {
+        "background": {
+          "description": "sunspire aura pillar with golden god-rays piercing through cloud haze"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "lunar_foil",
+      "name": "Dryad — Lunar Foil",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "lunar foil shimmer with cool silver prestige scanlines across the portrait"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "verdant_crest",
+      "name": "Dryad — Verdant Crest",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "description": "verdant crest leaf filigree and living vine prestige accents at the temples"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "storm_crown",
+      "name": "Dryad — Storm Crown",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "storm crown lightning filaments framing the head with charged prestige geometry"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "oracle_gleam",
+      "name": "Dryad — Oracle Gleam",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "oracle gleam eyes with prophetic gold iris rings and prestige foresight calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "void_petal",
+      "name": "Dryad — Void Petal",
+      "recipe": {
+        "background": {
+          "description": "void petal fall bokeh with dark floral silhouettes and violet rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "aether_weave",
+      "name": "Dryad — Aether Weave",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "aether weave prestige filaments stitching light across the brow and cheeks"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "royal_enamel",
+      "name": "Dryad — Royal Enamel",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "royal enamel inlay lines and lacquered prestige trim along collar edges"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "starlit_veil",
+      "name": "Dryad — Starlit Veil",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "starlit veil constellation map softly orbiting behind the portrait frame"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "sr",
+        "variantKind": "sr_print",
+        "printRun": {
+          "copiesPerCase": 21
+        }
+      }
+    },
+    {
+      "id": "spore_drift",
+      "name": "Dryad — Spore Drift",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "enchanted spore drift and mushroom-lantern motes around the ears"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "bark_whisper",
+      "name": "Dryad — Bark Whisper",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark whisper texture along shoulders with lichen freckles"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "spore_lantern",
+      "name": "Dryad — Spore Lantern",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "spore lantern motes and bioluminescent mushroom lights behind the ears"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "category_r_accent",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "arcane_sigil",
+      "name": "Dryad — Arcane Sigil",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "floating arcane sigils and spell-glyphs accenting the frame"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "battle_worn",
+      "name": "Dryad — Battle Worn",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "weathered battle-worn detailing along collar and shoulders"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jeweled_regalia",
+      "name": "Dryad — Jeweled Regalia",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "description": "additional jeweled regalia accents at temples and ears"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mythic_gaze",
+      "name": "Dryad — Mythic Gaze",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "heightened mythic intensity in the eyes and expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "shadow_fracture",
+      "name": "Dryad — Shadow Fracture",
+      "recipe": {
+        "background": {
+          "description": "fractured shadow plane with dramatic split-light contrast"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "glacial_bloom",
+      "name": "Dryad — Glacial Bloom",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "frost bloom particles crystallizing along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "storm_mark",
+      "name": "Dryad — Storm Mark",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "storm-scar markings and wind-worn fabric texture at the shoulders"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "blood_moon",
+      "name": "Dryad — Blood Moon",
+      "recipe": {
+        "background": {
+          "description": "crimson moon backlight with eerie fog wash"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crystal_shard",
+      "name": "Dryad — Crystal Shard",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "description": "crystal shard hair pins and glass-facet ear charms"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "void_whisper",
+      "name": "Dryad — Void Whisper",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "subtle void-touched eyes and hushed otherworldly expression"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dawn_chorus",
+      "name": "Dryad — Dawn Chorus",
+      "recipe": {
+        "background": {
+          "description": "soft dawn chorus light with morning mist and gold rim haze"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "dusk_ember",
+      "name": "Dryad — Dusk Ember",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "dusk ember motes drifting upward from the jawline"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "fey_trail",
+      "name": "Dryad — Fey Trail",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "fey dust trail spiraling behind the ears like firefly script"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ruin_patina",
+      "name": "Dryad — Ruin Patina",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "ancient ruin patina weathering along armor edges and fabric folds"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "starfall_dust",
+      "name": "Dryad — Starfall Dust",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "micro starfall dust sparkling across the temples and brow"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "thunder_scar",
+      "name": "Dryad — Thunder Scar",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "storm-lit scar highlights and charged intensity in the gaze"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "velvet_night",
+      "name": "Dryad — Velvet Night",
+      "recipe": {
+        "background": {
+          "description": "velvet night backdrop with deep indigo fog and silver pinpoints"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "wisp_lantern",
+      "name": "Dryad — Wisp Lantern",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "description": "tiny wisp lantern charms dangling near the ear with warm glow"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ash_veil",
+      "name": "Dryad — Ash Veil",
+      "recipe": {
+        "background": {
+          "description": "soft ash veil haze with drifting ember flecks in muted grey-gold"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "copper_patina",
+      "name": "Dryad — Copper Patina",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "oxidized copper patina streaks along armor trim and fabric hems"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "frost_ribbon",
+      "name": "Dryad — Frost Ribbon",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "frost ribbon mist curling from the lips with icy breath sparkle"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "honey_glow",
+      "name": "Dryad — Honey Glow",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "warm honey-glow complexion with amber-lit gentle intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "moss_crown",
+      "name": "Dryad — Moss Crown",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "description": "moss crown sprouts and tiny woodland blooms at the hairline"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sandstorm_trace",
+      "name": "Dryad — Sandstorm Trace",
+      "recipe": {
+        "background": {
+          "description": "sandstorm trace particles and sun-bleached dust haze in the backdrop"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "ember_ash",
+      "name": "Dryad — Ember Ash",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "ember ash drift motes rising from the collar with soft heat shimmer"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lunar_echo",
+      "name": "Dryad — Lunar Echo",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "lunar echo eyes with pale silver catchlights and dreamlike calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "pine_resin",
+      "name": "Dryad — Pine Resin",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "pine resin gloss and forest sap sheen along leather and cloth edges"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "silver_mist",
+      "name": "Dryad — Silver Mist",
+      "recipe": {
+        "background": {
+          "description": "silver mist veil with cool moonlit fog and faint star pinpricks"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "mirage_haze",
+      "name": "Dryad — Mirage Haze",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "heat mirage haze rippling across the cheeks with desert shimmer distortion"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "obsidian_dust",
+      "name": "Dryad — Obsidian Dust",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "obsidian dust freckles and volcanic glass shard highlights on armor trim"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "petal_fall",
+      "name": "Dryad — Petal Fall",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "slow petal fall motes drifting past the ears in soft chromatic scatter"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "quartz_gleam",
+      "name": "Dryad — Quartz Gleam",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "description": "quartz gleam ear studs and crystal chip hair ornaments catching light"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "rust_tide",
+      "name": "Dryad — Rust Tide",
+      "recipe": {
+        "background": {
+          "description": "rust tide oxidation haze with weathered copper fog and patina bokeh"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "vapor_crown",
+      "name": "Dryad — Vapor Crown",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "vapor crown mist coiling from the shoulders up across the temples"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "cinder_trace",
+      "name": "Dryad — Cinder Trace",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "cinder trace embers leaving faint scorch-line highlights along the jaw"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "tide_pearl",
+      "name": "Dryad — Tide Pearl",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "description": "tide pearl droplet charms and sea-glass ear beads with soft glow"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "gloom_wisp",
+      "name": "Dryad — Gloom Wisp",
+      "recipe": {
+        "background": {
+          "description": "gloom wisp fog with faint will-o-wisp pinpoints in charcoal mist"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "iron_filings",
+      "name": "Dryad — Iron Filings",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "iron filings magnet-dust texture speckling collar and pauldron edges"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "prism_dust",
+      "name": "Dryad — Prism Dust",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "prism dust motes refracting micro-rainbows around the ears"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "sable_trim",
+      "name": "Dryad — Sable Trim",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "sable trim shadow lining the eyes with velvet-dark elegant intensity"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "crimson_wash",
+      "name": "Dryad — Crimson Wash",
+      "recipe": {
+        "background": {
+          "description": "crimson colorwash backdrop with warm scarlet fog and ember pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "azure_wash",
+      "name": "Dryad — Azure Wash",
+      "recipe": {
+        "background": {
+          "description": "azure colorwash backdrop with cool oceanic haze and cerulean rim glow"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "jade_wash",
+      "name": "Dryad — Jade Wash",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "jade colorwash particle veil with verdant mist along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "amethyst_wash",
+      "name": "Dryad — Amethyst Wash",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "amethyst colorwash shimmer with violet crystal dust at the temples"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "bronze_glint",
+      "name": "Dryad — Bronze Glint",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "description": "bronze glint studs and antique metal ear cuffs with warm patina glow"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "coral_mist",
+      "name": "Dryad — Coral Mist",
+      "recipe": {
+        "background": {
+          "description": "coral mist reef haze with soft tropical bokeh and sea spray pinlights"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "graphite_smoke",
+      "name": "Dryad — Graphite Smoke",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "graphite smoke curls and charcoal sketch-like shading along the jaw"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "lotus_dew",
+      "name": "Dryad — Lotus Dew",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "lotus dew skin luminance with serene petal-pink cheek highlights"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "onyx_gleam",
+      "name": "Dryad — Onyx Gleam",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "onyx gleam polish along armor edges with mirror-dark fabric sheen"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "tree spirit face faintly visible in the trunk pattern behind"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    },
+    {
+      "id": "topaz_spark",
+      "name": "Dryad — Topaz Spark",
+      "recipe": {
+        "background": {
+          "description": "ancient oak heartwood with glowing sap veins and canopy light filtering through"
+        },
+        "costume_visible_region_only": {
+          "description": "living bark collar merging with vine-wrapped shoulders and neckline"
+        },
+        "accessories": {
+          "primary": "blooming branch hair ornament with tiny flowers at the temple",
+          "secondary": "acorn cluster ear cuff woven from living vine",
+          "micro_details": "bark texture blending into skin along the jaw and neck",
+          "material_notes": "living bark, flowering vine, amber sap"
+        },
+        "vfx_sfx": {
+          "description": "falling leaf particles with golden sap glow along the cheekbones"
+        },
+        "additional_elements": {
+          "description": "topaz spark motes and golden gem dust floating near the temples"
+        },
+        "facial_expression": {
+          "description": "ancient gentle wisdom, moss-green eyes, peaceful rooted calm"
+        },
+        "collectionTier": 1,
+        "collectionCategory": "fae_sylvan",
+        "collectionRecipeId": "pfp_dryad",
+        "gachaTier": "r",
+        "variantKind": "r_print",
+        "printRun": {
+          "copiesPerCase": 26
+        }
+      }
+    }
+  ]
+}

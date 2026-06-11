@@ -155,6 +155,8 @@ defmodule AvatarBackend.Gacha.Catalog do
             %{
               id: category_id,
               name: category["name"] || category[:name],
+              description: category["description"] || category[:description],
+              collection: category["collection"] == true or category[:collection] == true,
               total: Enum.map(category_characters, & &1.capacity) |> Enum.sum(),
               remaining: Enum.map(category_characters, & &1.remaining) |> Enum.sum(),
               characters: length(category_characters),

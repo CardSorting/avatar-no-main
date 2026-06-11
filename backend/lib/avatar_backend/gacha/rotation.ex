@@ -3,10 +3,10 @@ defmodule AvatarBackend.Gacha.Rotation do
   Timed character collection banner cycles.
 
   Mirrors familiar gacha-shop patterns: a limited-time featured banner (default
-  3 collections), countdown to the next rotation, and a preview of upcoming
-  featured characters.
+  3 characters per cycle from the same collection category), countdown to the
+  next rotation, and a preview of upcoming featured characters.
   """
-  alias AvatarBackend.Gacha.{Catalog, Stock}
+  alias AvatarBackend.Gacha.{Catalog, Pool, Stock}
 
   @doc "Number of character collections featured per banner cycle."
   def per_cycle do
@@ -24,9 +24,10 @@ defmodule AvatarBackend.Gacha.Rotation do
       {:ok, index} ->
         now = DateTime.utc_now()
         roster = roster_characters(index.characters)
-        cycle = cycle_state(roster, now)
+        groups = category_rotation_groups(roster)
+        cycle = cycle_state(groups, now)
 
-        {:ok, build_banner_payload(roster, cycle)}
+        {:ok, build_banner_payload(roster, groups, cycle)}
 
       error ->
         error
@@ -95,10 +96,12 @@ defmodule AvatarBackend.Gacha.Rotation do
     }
   end
 
-  defp build_banner_payload(roster, cycle) do
+  defp build_banner_payload(roster, groups, cycle) do
     featured = enrich_characters(cycle.featured, :featured)
-    upcoming = upcoming_characters(roster, cycle)
-    waiting = waiting_characters(roster, cycle)
+    upcoming = upcoming_characters(groups, cycle)
+    waiting = waiting_characters(roster, groups, cycle)
+    featured_category = featured_category_label(cycle.featured)
+    spotlight_character_id = spotlight_character_id(cycle.featured)
 
     live_count = Enum.count(featured, &(not &1.exhausted))
     featured_ids = MapSet.new(cycle.featured, & &1.id)
@@ -107,7 +110,12 @@ defmodule AvatarBackend.Gacha.Rotation do
 
     %{
       headline: "Limited-Time Banner",
-      subheadline: "Open packs from featured collections only until the timer ends.",
+      subheadline:
+        "Open packs from featured collections only until the timer ends." <>
+          featured_category_subheadline(featured_category),
+      featured_category: featured_category,
+      spotlight_character_id: spotlight_character_id,
+      spotlight_character_name: spotlight_character_name(cycle.featured),
       cycle_index: cycle.index,
       cycle_total: cycle.total_cycles,
       cycle_label: "Banner #{cycle.index + 1} of #{cycle.total_cycles}",
@@ -123,7 +131,13 @@ defmodule AvatarBackend.Gacha.Rotation do
       upcoming: enrich_characters(upcoming, :upcoming),
       waiting: enrich_characters(waiting, :waiting),
       schedule:
-        build_schedule(roster, cycle.total_cycles, cycle.index, cycle.seconds_remaining, cycle_duration_seconds()),
+        build_schedule(
+          groups,
+          cycle.total_cycles,
+          cycle.index,
+          cycle.seconds_remaining,
+          cycle_duration_seconds()
+        ),
       pool_summary: %{
         featured_slots: featured_slots,
         featured_slots_label: pool_slots_label(featured_slots),
@@ -138,10 +152,13 @@ defmodule AvatarBackend.Gacha.Rotation do
         can_pull: live_count > 0 and featured_slots > 0,
         status_label:
           pull_status_label(live_count, length(featured), featured_slots, off_rotation_slots),
-        odds_label:
-          if(featured_slots > 0,
-            do: "Equal odds across #{featured_slots} remaining featured cards",
-            else: "No featured cards left in this banner"
+        odds_label: odds_label(featured_slots, featured_category, spotlight_character_id),
+        rate_table: Pool.rate_table(),
+        effective_rates:
+          banner_effective_rates(
+            featured_category,
+            spotlight_character_id,
+            featured_ids
           )
       },
       upcoming_starts_label:
@@ -155,6 +172,52 @@ defmodule AvatarBackend.Gacha.Rotation do
   defp pool_slots_label(0), do: "No cards left in featured pool"
   defp pool_slots_label(1), do: "1 card left in featured pool"
   defp pool_slots_label(n), do: "#{n} cards left in featured pool"
+
+  defp odds_label(featured_slots, _featured_category, _spotlight) when featured_slots <= 0,
+    do: "No featured cards left in this banner"
+
+  defp banner_effective_rates(featured_category, spotlight_character_id, featured_ids) do
+    case Catalog.load_index() do
+      {:ok, index} ->
+        slots =
+          Stock.available_slots()
+          |> Enum.filter(fn {character_id, _} ->
+            MapSet.member?(featured_ids, character_id)
+          end)
+
+        index
+        |> then(fn loaded ->
+          Pool.preview_slots(loaded, slots,
+            featured_category: featured_category,
+            spotlight_character_id: spotlight_character_id
+          )
+        end)
+        |> Pool.effective_rates()
+
+      _ ->
+        %{slot_count: 0}
+    end
+  end
+
+  defp odds_label(_featured_slots, featured_category, spotlight_character_id) do
+    rates = Pool.rate_table()
+    spotlight = spotlight_label(spotlight_character_id)
+
+    "Weighted rates: #{rates.label} · #{category_label(featured_category)} banner" <>
+      " · Spotlight rate-up on #{spotlight} · SR+ floor every 10 pulls · Spark SSR every 10 pulls"
+  end
+
+  defp spotlight_character_id([%{id: id} | _]), do: id
+  defp spotlight_character_id(_), do: nil
+
+  defp spotlight_character_name([%{name: name} | _]), do: name
+  defp spotlight_character_name(_), do: nil
+
+  defp spotlight_label(nil), do: "featured lead"
+  defp spotlight_label(id), do: String.replace(id, "_", " ") |> String.capitalize()
+
+  defp category_label(nil), do: "this banner"
+  defp category_label(category), do: category |> String.replace("_", " ") |> String.capitalize()
 
   defp off_rotation_slots_label(0), do: "No off-banner cards remain"
   defp off_rotation_slots_label(1), do: "1 card left in off-banner collections"
@@ -209,44 +272,42 @@ defmodule AvatarBackend.Gacha.Rotation do
     end)
   end
 
-  defp upcoming_characters(roster, cycle) do
+  defp upcoming_characters(groups, cycle) do
     next_index = rem(cycle.index + 1, cycle.total_cycles)
-
-    roster
-    |> Enum.drop(next_index * per_cycle())
-    |> Enum.take(per_cycle())
+    Enum.at(groups, next_index, [])
   end
 
-  defp waiting_characters(roster, cycle) do
+  defp waiting_characters(roster, groups, cycle) do
     active_ids =
       cycle.featured
       |> Enum.map(& &1.id)
       |> MapSet.new()
 
     upcoming_ids =
-      upcoming_characters(roster, cycle)
+      upcoming_characters(groups, cycle)
       |> Enum.map(& &1.id)
       |> MapSet.new()
 
+    scheduled_ids =
+      groups
+      |> Enum.flat_map(fn group -> Enum.map(group, & &1.id) end)
+      |> MapSet.new()
+
     Enum.reject(roster, fn character ->
-      MapSet.member?(active_ids, character.id) or MapSet.member?(upcoming_ids, character.id)
+      MapSet.member?(active_ids, character.id) or MapSet.member?(upcoming_ids, character.id) or
+        not MapSet.member?(scheduled_ids, character.id)
     end)
   end
 
-  defp build_schedule(roster, total_cycles, active_index, seconds_remaining, duration) do
-    per = per_cycle()
-
+  defp build_schedule(groups, total_cycles, active_index, seconds_remaining, duration) do
     for index <- 0..(total_cycles - 1) do
-      featured =
-        roster
-        |> Enum.drop(index * per)
-        |> Enum.take(per)
-
+      featured = Enum.at(groups, index, [])
       timing = schedule_timing(index, active_index, total_cycles, seconds_remaining, duration)
 
       %{
         cycle_index: index,
         cycle_label: "Banner #{index + 1}",
+        category: featured_category_label(featured),
         character_ids: Enum.map(featured, & &1.id),
         character_names: Enum.map(featured, & &1.name),
         active: index == active_index,
@@ -254,6 +315,31 @@ defmodule AvatarBackend.Gacha.Rotation do
         starts_in_label: timing.starts_in_label
       }
     end
+  end
+
+  defp category_rotation_groups(roster) do
+    roster
+    |> Enum.group_by(& &1.category)
+    |> Enum.sort_by(fn {category, _} -> category end)
+    |> Enum.flat_map(fn {_category, characters} ->
+      characters
+      |> Enum.sort_by(& &1.id)
+      |> chunk_characters(per_cycle())
+    end)
+  end
+
+  defp chunk_characters(characters, size) when length(characters) <= size, do: [characters]
+
+  defp chunk_characters(characters, size), do: Enum.chunk_every(characters, size)
+
+  defp featured_category_label([]), do: nil
+
+  defp featured_category_label([%{category: category} | _]), do: category
+
+  defp featured_category_subheadline(nil), do: ""
+
+  defp featured_category_subheadline(category) do
+    " Featured category: " <> (category |> String.replace("_", " ") |> String.capitalize()) <> "."
   end
 
   defp schedule_timing(index, active_index, total_cycles, seconds_remaining, duration) do
@@ -278,17 +364,12 @@ defmodule AvatarBackend.Gacha.Rotation do
     if index > active_index, do: index - active_index, else: total_cycles - active_index + index
   end
 
-  defp cycle_state(roster, %DateTime{} = now) do
-    per = per_cycle()
+  defp cycle_state(groups, %DateTime{} = now) do
     duration = cycle_duration_seconds()
-    total_cycles = max(div(length(roster) + per - 1, per), 1)
+    total_cycles = max(length(groups), 1)
     epoch = cycle_epoch(now, duration)
     index = rem(div(epoch, duration), total_cycles)
-
-    featured =
-      roster
-      |> Enum.drop(index * per)
-      |> Enum.take(per)
+    featured = Enum.at(groups, index, [])
 
     starts_at = DateTime.from_unix!(epoch, :second)
     ends_at = DateTime.add(starts_at, duration, :second)

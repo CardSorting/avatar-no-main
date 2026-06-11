@@ -104,6 +104,8 @@ defmodule AvatarBackendWeb.Router do
     delete "/marketplace/characters/:character_id/auctions/:auction_id", MarketplaceController, :cancel_auction
     post "/marketplace/characters/:character_id/auctions/:auction_id/settle", MarketplaceController, :settle_auction
 
+    get "/gacha/pity", GachaController, :pity
+    get "/gacha/welfare", GachaController, :welfare
     get "/gacha/watchlist", GachaController, :watchlist
     post "/gacha/watchlist/acknowledge", GachaController, :acknowledge_notifications
     post "/gacha/watchlist/:character_id/toggle", GachaController, :toggle_watch

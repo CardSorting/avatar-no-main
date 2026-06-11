@@ -7,6 +7,54 @@
   },
   "categories": [
     {
+      "id": "abyssal_depths",
+      "name": "Abyssal Depths",
+      "description": "Sea monsters, sirens, and creatures from the crushing deep.",
+      "collection": true
+    },
+    {
+      "id": "brutish_horde",
+      "name": "Brutish Horde",
+      "description": "Orcs, goblins, trolls, and stone gargoyles.",
+      "collection": true
+    },
+    {
+      "id": "celestial_orders",
+      "name": "Celestial Orders",
+      "description": "Angels, paladins, and divine knights of light.",
+      "collection": true
+    },
+    {
+      "id": "dark_arcane",
+      "name": "Dark Arcane",
+      "description": "Demons, warlocks, and shadow magic wielders.",
+      "collection": true
+    },
+    {
+      "id": "eastern_spirits",
+      "name": "Eastern Spirits",
+      "description": "Kitsune, oni, yokai, and desert djinn.",
+      "collection": true
+    },
+    {
+      "id": "elemental_cosmic",
+      "name": "Elemental & Cosmic",
+      "description": "Mages, void walkers, and cosmic entities.",
+      "collection": true
+    },
+    {
+      "id": "fae_sylvan",
+      "name": "Fae & Sylvan",
+      "description": "Elves, fairies, and enchanted forest folk.",
+      "collection": true
+    },
+    {
+      "id": "mythic_beasts",
+      "name": "Mythic Beasts",
+      "description": "Legendary creatures of flame, sky, and primal myth.",
+      "collection": true
+    },
+    {
       "id": "netrunners",
       "name": "Netrunners"
     },
@@ -15,8 +63,20 @@
       "name": "Ronin Line"
     },
     {
+      "id": "undead_legion",
+      "name": "Undead Legion",
+      "description": "Vampires, liches, and rulers of the grave.",
+      "collection": true
+    },
+    {
       "id": "voidseekers",
       "name": "Voidseekers"
+    },
+    {
+      "id": "wild_frontier",
+      "name": "Wild Frontier",
+      "description": "Guardians, centaurs, and untamed wilderness spirits.",
+      "collection": true
     }
   ],
   "variations": [

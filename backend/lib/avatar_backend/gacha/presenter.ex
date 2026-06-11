@@ -6,6 +6,10 @@ defmodule AvatarBackend.Gacha.Presenter do
     %{
       "headline" => banner.headline,
       "subheadline" => banner.subheadline,
+      "featuredCategory" => Map.get(banner, :featured_category),
+      "featuredCategoryLabel" => category_label(Map.get(banner, :featured_category)),
+      "spotlightCharacterId" => Map.get(banner, :spotlight_character_id),
+      "spotlightCharacterName" => Map.get(banner, :spotlight_character_name),
       "cycleIndex" => banner.cycle_index,
       "cycleTotal" => banner.cycle_total,
       "cycleLabel" => banner.cycle_label,
@@ -22,7 +26,8 @@ defmodule AvatarBackend.Gacha.Presenter do
       "waiting" => Enum.map(banner.waiting, &character/1),
       "schedule" => Enum.map(banner.schedule, &schedule_entry/1),
       "pullSummary" => pull_summary(banner.pull_summary),
-      "poolSummary" => pool_summary(banner)
+      "poolSummary" => pool_summary(banner),
+      "rateTable" => rate_table(Map.get(banner.pull_summary, :rate_table))
     }
   end
 
@@ -47,6 +52,8 @@ defmodule AvatarBackend.Gacha.Presenter do
     %{
       "cycleIndex" => entry.cycle_index,
       "cycleLabel" => entry.cycle_label,
+      "category" => Map.get(entry, :category),
+      "categoryLabel" => category_label(Map.get(entry, :category)),
       "characterIds" => entry.character_ids,
       "characterNames" => entry.character_names,
       "active" => entry.active,
@@ -106,7 +113,67 @@ defmodule AvatarBackend.Gacha.Presenter do
       "canPull" => summary.can_pull,
       "statusLabel" => summary.status_label,
       "oddsLabel" => Map.get(summary, :odds_label),
-      "offRotationSlots" => Map.get(summary, :off_rotation_slots, 0)
+      "offRotationSlots" => Map.get(summary, :off_rotation_slots, 0),
+      "rateTable" => Map.get(summary, :rate_table),
+      "effectiveRates" => Map.get(summary, :effective_rates)
+    }
+  end
+
+  def welfare_summary(%{pity: pity, spark: spark, sr_floor: sr_floor}) do
+    %{
+      "pity" => pity_summary(pity),
+      "spark" => spark_summary(spark),
+      "srFloor" => sr_floor_summary(sr_floor)
+    }
+  end
+
+  def sr_floor_summary(summary) when is_map(summary) do
+    %{
+      "points" => summary.points,
+      "threshold" => summary.threshold,
+      "pullsToFloor" => summary.pulls_to_floor,
+      "guaranteeReady" => summary.guarantee_ready,
+      "guaranteeTier" => summary.guarantee_tier,
+      "totalFloorTriggers" => summary.total_floor_triggers
+    }
+  end
+
+  def spark_summary(summary) when is_map(summary) do
+    %{
+      "points" => summary.points,
+      "threshold" => summary.threshold,
+      "pullsToSpark" => summary.pulls_to_spark,
+      "guaranteeReady" => summary.guarantee_ready,
+      "guaranteeTier" => summary.guarantee_tier,
+      "totalSparkTriggers" => summary.total_spark_triggers
+    }
+  end
+
+  def pity_summary(summary) when is_map(summary) do
+    %{
+      "pullsSinceSsr" => summary.pulls_since_ssr,
+      "pullsSinceUr" => summary.pulls_since_ur,
+      "totalPulls" => summary.total_pulls,
+      "hardSsrAt" => summary.hard_ssr_at,
+      "hardUrAt" => summary.hard_ur_at,
+      "softSsrStartsAt" => summary.soft_ssr_starts_at,
+      "softUrStartsAt" => summary.soft_ur_starts_at,
+      "nextHardPity" => summary.next_hard_pity,
+      "ssrProgressPercent" => summary.ssr_progress_percent,
+      "urProgressPercent" => summary.ur_progress_percent,
+      "forcedTier" => summary.forced_tier
+    }
+  end
+
+  defp rate_table(nil), do: nil
+
+  defp rate_table(table) when is_map(table) do
+    %{
+      "ur" => Map.get(table, "ur"),
+      "ssr" => Map.get(table, "ssr"),
+      "sr" => Map.get(table, "sr"),
+      "r" => Map.get(table, "r"),
+      "label" => Map.get(table, :label) || Map.get(table, "label")
     }
   end
 
