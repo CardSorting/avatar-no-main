@@ -2,8 +2,8 @@
 /**
  * Shared gacha catalog builders used by sync-gacha-from-collections.mjs.
  *
- * Collection characters share a category blueprint with layered accent slots
- * (2+ accent edits per SR/R print). Full recipes are expanded at runtime.
+ * Collection characters share a category blueprint with layered accent slots.
+ * Mix depth and accent pools are balanced per gacha tier (SSR/SR/R).
  */
 
 import {
@@ -21,6 +21,25 @@ import { categoryMeta } from './collection-recipes-lib.mjs';
 
 export const COLLECTION_BLUEPRINT_ID = 'collection-standard';
 export const BLUEPRINT_FORMAT = 'layer-blueprint-v2';
+
+/** Layer depth and accent-tier guardrails per gacha rarity. */
+export const MIX_TIER_POLICIES = {
+  ssr: {
+    minLayers: 3,
+    maxLayers: 4,
+    allowedTiers: ['ssr', 'sr'],
+  },
+  sr: {
+    minLayers: 4,
+    maxLayers: 4,
+    allowedTiers: ['sr'],
+  },
+  r: {
+    minLayers: 4,
+    maxLayers: 5,
+    allowedTiers: ['r'],
+  },
+};
 
 export function clone(value) {
   return structuredClone(value);
@@ -62,9 +81,83 @@ function categoryRAccentVariants(categoryId) {
   }));
 }
 
-function pairLayers(primaryId, secondaryId) {
-  if (!secondaryId || primaryId === secondaryId) return [primaryId];
-  return [primaryId, secondaryId];
+function accentTier(variant, accents) {
+  return accents[variant.id]?.gachaTier || variant.gachaTier || 'r';
+}
+
+function filterPool(pool, allowedTiers, accents) {
+  return (pool || []).filter((variant) => allowedTiers.includes(accentTier(variant, accents)));
+}
+
+function pickFromPool(pool, { used, sectionUsed, index, pass, preferNewSection = true }) {
+  const ranked = pool
+    .map((variant, i) => {
+      if (used.has(variant.id)) return null;
+
+      const sectionPenalty =
+        preferNewSection && variant.section && sectionUsed.has(variant.section) ? 100 : 0;
+      const order = (index + pass + i) % Math.max(pool.length, 1);
+
+      return { variant, order: sectionPenalty + order };
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.order - b.order);
+
+  return ranked[0]?.variant || null;
+}
+
+/**
+ * Balanced layer mixer:
+ * - tier-appropriate depth (SSR 3–4, SR 4, R 4–5)
+ * - only accents from allowed gacha tiers
+ * - alternates theme/finish pools
+ * - prefers unique recipe sections before repeating
+ */
+export function mixBalancedLayers({ primary, slotTier, poolDefs, index, accents }) {
+  const policy = MIX_TIER_POLICIES[slotTier] || MIX_TIER_POLICIES.r;
+  const span = policy.maxLayers - policy.minLayers + 1;
+  const target = policy.minLayers + (span > 1 ? index % span : 0);
+
+  const layers = [primary.id];
+  const used = new Set([primary.id]);
+  const sectionUsed = new Set(primary.section ? [primary.section] : []);
+
+  const activePools = poolDefs
+    .map((def) => ({
+      ...def,
+      pool: filterPool(def.pool, policy.allowedTiers, accents),
+    }))
+    .filter((def) => def.pool.length > 0);
+
+  if (activePools.length === 0) return layers;
+
+  let pass = 0;
+  while (layers.length < target && pass < 48) {
+    const def = activePools[pass % activePools.length];
+    let picked = pickFromPool(def.pool, { used, sectionUsed, index, pass });
+
+    if (!picked) {
+      picked = pickFromPool(def.pool, {
+        used,
+        sectionUsed,
+        index,
+        pass,
+        preferNewSection: false,
+      });
+    }
+
+    if (!picked) {
+      pass += 1;
+      continue;
+    }
+
+    layers.push(picked.id);
+    used.add(picked.id);
+    if (picked.section) sectionUsed.add(picked.section);
+    pass += 1;
+  }
+
+  return layers;
 }
 
 export function buildAccentCatalog() {
@@ -97,6 +190,7 @@ export function buildAccentCatalog() {
 }
 
 export function buildCategorySlots(category) {
+  const accents = buildAccentCatalog();
   const categoryAccents = categoryAccentVariants(category.id);
   const categoryRAccents = categoryRAccentVariants(category.id);
   const spotlightVariant = CATEGORY_SPOTLIGHT_VARIANTS[category.id];
@@ -108,7 +202,16 @@ export function buildCategorySlots(category) {
           gachaTier: 'ssr',
           collectionTier: 1,
           variantKind: 'mixed_spotlight',
-          layers: pairLayers(spotlightVariant.id, categoryAccents[0]?.id),
+          layers: mixBalancedLayers({
+            primary: spotlightVariant,
+            slotTier: 'ssr',
+            poolDefs: [
+              { role: 'theme', pool: categoryAccents },
+              { role: 'finish', pool: SR_PRINT_VARIANTS },
+            ],
+            index: 0,
+            accents,
+          }),
         },
       ]
     : [];
@@ -118,7 +221,16 @@ export function buildCategorySlots(category) {
     gachaTier: 'sr',
     collectionTier: 1,
     variantKind: 'mixed_category_accent',
-    layers: pairLayers(variant.id, SR_PRINT_VARIANTS[index % SR_PRINT_VARIANTS.length]?.id),
+    layers: mixBalancedLayers({
+      primary: variant,
+      slotTier: 'sr',
+      poolDefs: [
+        { role: 'finish', pool: SR_PRINT_VARIANTS },
+        { role: 'theme', pool: categoryAccents },
+      ],
+      index,
+      accents,
+    }),
   }));
 
   const srPrintSlots = SR_PRINT_VARIANTS.map((variant, index) => ({
@@ -126,7 +238,16 @@ export function buildCategorySlots(category) {
     gachaTier: variant.gachaTier,
     collectionTier: 1,
     variantKind: 'mixed_sr_print',
-    layers: pairLayers(variant.id, categoryAccents[index % categoryAccents.length]?.id),
+    layers: mixBalancedLayers({
+      primary: variant,
+      slotTier: 'sr',
+      poolDefs: [
+        { role: 'theme', pool: categoryAccents },
+        { role: 'finish', pool: SR_PRINT_VARIANTS },
+      ],
+      index: index + 11,
+      accents,
+    }),
   }));
 
   const categoryRSlots = categoryRAccents.map((variant, index) => ({
@@ -134,7 +255,16 @@ export function buildCategorySlots(category) {
     gachaTier: 'r',
     collectionTier: 1,
     variantKind: 'mixed_category_r_accent',
-    layers: pairLayers(variant.id, R_PRINT_VARIANTS[index % R_PRINT_VARIANTS.length]?.id),
+    layers: mixBalancedLayers({
+      primary: variant,
+      slotTier: 'r',
+      poolDefs: [
+        { role: 'finish', pool: R_PRINT_VARIANTS },
+        { role: 'theme', pool: categoryRAccents },
+      ],
+      index,
+      accents,
+    }),
   }));
 
   const rPrintSlots = R_PRINT_VARIANTS.map((variant, index) => ({
@@ -142,7 +272,16 @@ export function buildCategorySlots(category) {
     gachaTier: variant.gachaTier,
     collectionTier: 1,
     variantKind: 'mixed_r_print',
-    layers: pairLayers(variant.id, categoryRAccents[index % categoryRAccents.length]?.id),
+    layers: mixBalancedLayers({
+      primary: variant,
+      slotTier: 'r',
+      poolDefs: [
+        { role: 'theme', pool: categoryRAccents },
+        { role: 'finish', pool: R_PRINT_VARIANTS },
+      ],
+      index: index + 23,
+      accents,
+    }),
   }));
 
   const slots = [
@@ -218,6 +357,7 @@ export function buildCollectionBlueprint(recipes) {
     accents,
     categories,
     tierCounts: sample?.tierCounts || {},
+    mixTierPolicies: MIX_TIER_POLICIES,
   };
 }
 

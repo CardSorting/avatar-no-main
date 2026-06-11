@@ -2,7 +2,7 @@ defmodule AvatarBackend.CollectionCatalogTest do
   use ExUnit.Case, async: true
 
   alias AvatarBackend.CollectionCatalog
-  alias AvatarBackend.Gacha.Catalog
+  alias AvatarBackend.Gacha.{Blueprint, Catalog}
 
   test "loads mirrored collection categories" do
     assert {:ok, categories} = CollectionCatalog.categories()
@@ -44,6 +44,44 @@ defmodule AvatarBackend.CollectionCatalogTest do
     assert length(dragon.variations) >= Catalog.min_variations_per_character()
     assert Enum.any?(dragon.variations, &(&1.id == "archetype"))
     assert Enum.any?(dragon.variations, &(&1.id == "ascended"))
+  end
+
+  test "mixed variation slots use tier-balanced layer depth and accent pools" do
+    assert {:ok, blueprint} = Blueprint.load("collection-standard")
+    assert {:ok, category} = Blueprint.category_blueprint(blueprint, "mythic_beasts")
+
+    mixed =
+      Enum.filter(category.slots, fn slot ->
+        is_binary(slot.variant_kind) and String.starts_with?(slot.variant_kind, "mixed_")
+      end)
+
+    assert mixed != []
+
+    for slot <- mixed do
+      layer_tiers =
+        Enum.map(slot.layers, fn layer_id ->
+          case Map.get(blueprint.accents, layer_id) do
+            %{gacha_tier: tier} -> tier
+            _ -> nil
+          end
+        end)
+
+      assert Enum.all?(layer_tiers, &is_binary/1)
+
+      case slot.gacha_tier do
+        "ssr" ->
+          assert length(slot.layers) in 3..4
+          assert Enum.all?(layer_tiers, &(&1 in ["ssr", "sr"]))
+
+        "sr" ->
+          assert length(slot.layers) == 4
+          assert Enum.all?(layer_tiers, &(&1 == "sr"))
+
+        "r" ->
+          assert length(slot.layers) in 4..5
+          assert Enum.all?(layer_tiers, &(&1 == "r"))
+      end
+    end
   end
 
   test "finds characters by recipe id" do

@@ -376,7 +376,15 @@ Generated manifests are split for easier management at scale:
 | `backend/priv/gacha/blueprints/collection-standard.json` | Shared accent catalog + layered slot templates per category |
 | `scripts/variant-pools/` | Modular SR/R/category variant pool definitions |
 
-SR/R prints now **mix 2+ accent layers** per slot (e.g. universal SR finish + category SR accent). Full recipes are expanded at runtime — no per-character variation sidecars.
+Mixed prints use **tier-balanced layering** (depth and accent pools vary by rarity):
+
+| Gacha tier | Layer depth | Accent pools |
+|------------|-------------|--------------|
+| **SSR** spotlight | 3–4 | SSR spotlight + category SR themes + universal SR finishes |
+| **SR** | 4 | Category SR accents ↔ universal SR finishes (alternating) |
+| **R** | 4–5 | Category R accents ↔ universal R finishes (denser common mix) |
+
+Layers prefer **unique recipe sections** (background, vfx, accessories, etc.) before repeating. Full recipes expand at runtime — no per-character variation sidecars.
 
 `Catalog.load_index/0` stubs slots from the category blueprint (fast). `Catalog.load_character/1` layers accents onto `baseRecipe` on demand. `Stock` seeds inventory from category indexes + blueprint without reading 1,100 sidecar files.
 
