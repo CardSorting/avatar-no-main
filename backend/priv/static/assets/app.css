@@ -3137,6 +3137,41 @@ input[type="text"]:focus {
   font-weight: 600;
 }
 
+.gacha-collection-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.gacha-collection-shortcut {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  text-decoration: none;
+}
+
+.gacha-collection-shortcut-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.marketplace-signed-start {
+  border-color: rgba(76, 175, 80, 0.35);
+}
+
+.marketplace-card-inventory-link {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+  text-align: center;
+  width: 100%;
+}
+
 .status-pill-pending {
   background: rgba(255, 193, 7, 0.15);
   color: #b8860b;

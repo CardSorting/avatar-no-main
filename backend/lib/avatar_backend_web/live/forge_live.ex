@@ -55,7 +55,10 @@ defmodule AvatarBackendWeb.ForgeLive do
       <p class="gacha-breadcrumb">
         <a href={~p"/"}>Home</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Forge</span>
+        <a href={~p"/forge"}>Forge</a>
+        <span :if={@live_action == :collection} aria-hidden="true">/</span>
+        <span :if={@live_action == :collection} aria-current="page">My avatars</span>
+        <span :if={@live_action != :collection} aria-current="page">{breadcrumb_page(@live_action)}</span>
       </p>
 
       <%= case @live_action do %>
@@ -80,7 +83,11 @@ defmodule AvatarBackendWeb.ForgeLive do
         <% :watchlist -> %>
           <GachaComponents.watchlist_panel entries={@watchlist.entries} />
         <% :collection -> %>
-          <.collection_tab collection={@collection} portrait_urls={@portrait_urls} />
+          <.collection_tab
+            collection={@collection}
+            portrait_urls={@portrait_urls}
+            inventory_summary={@inventory_summary}
+          />
       <% end %>
     </div>
     """
@@ -253,14 +260,24 @@ defmodule AvatarBackendWeb.ForgeLive do
 
   attr :collection, :list, required: true
   attr :portrait_urls, :map, required: true
+  attr :inventory_summary, :map, default: nil
 
   defp collection_tab(assigns) do
     ~H"""
     <section class="panel">
       <h1>My avatars</h1>
       <p class="lead">
-        Avatars you own from the Forge. Sell them on the marketplace or view active listings.
+        Your inventory — like a game bag or collection shelf. Sell on the marketplace, track purchases and sales, or keep collecting.
       </p>
+
+      <nav class="gacha-collection-shortcuts" aria-label="Marketplace shortcuts">
+        <a href={~p"/marketplace/sell"} class="gacha-collection-shortcut gacha-collection-shortcut-primary">
+          Sell an avatar
+        </a>
+        <a href={~p"/marketplace/my?tab=purchases"} class="gacha-collection-shortcut">Purchases</a>
+        <a href={~p"/marketplace/my?tab=sales"} class="gacha-collection-shortcut">Sales</a>
+        <a href={~p"/marketplace/my"} class="gacha-collection-shortcut">My activity</a>
+      </nav>
 
       <p :if={@inventory_summary && @inventory_summary["total"] > 0} class="gacha-inventory-summary" role="status">
         {@inventory_summary["summaryLabel"]}
@@ -517,6 +534,11 @@ defmodule AvatarBackendWeb.ForgeLive do
   defp page_title(:watchlist), do: "Watchlist · Forge"
   defp page_title(:collection), do: "My avatars · Forge"
   defp page_title(_), do: "Gacha Forge"
+
+  defp breadcrumb_page(:cases), do: "All cases"
+  defp breadcrumb_page(:watchlist), do: "Watchlist"
+  defp breadcrumb_page(:index), do: "Featured banner"
+  defp breadcrumb_page(_), do: "Forge"
 
   defp featured_stats(stats, banner) do
     Map.put(stats, :pool_summary, banner.pool_summary)

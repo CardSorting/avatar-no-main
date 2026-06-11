@@ -133,6 +133,47 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
 
   attr :ending_soon_count, :integer, default: 0
 
+  def signed_in_getting_started(assigns) do
+    ~H"""
+    <nav class="marketplace-quick-start panel marketplace-signed-start" aria-label="Getting started">
+      <p class="marketplace-quick-start-label">Your first avatar — start here</p>
+      <ol class="marketplace-quick-start-steps">
+        <li>
+          <a href={~p"/forge"} class="marketplace-quick-start-step">
+            <span class="marketplace-quick-start-num">1</span>
+            <span>Open a pack in the Forge</span>
+          </a>
+        </li>
+        <li>
+          <a href={~p"/forge/collection"} class="marketplace-quick-start-step">
+            <span class="marketplace-quick-start-num">2</span>
+            <span>Wait for your image — it appears in My avatars</span>
+          </a>
+        </li>
+        <li>
+          <a href={~p"/marketplace/sell"} class="marketplace-quick-start-step">
+            <span class="marketplace-quick-start-num">3</span>
+            <span>List it for sale, or browse and bid on others</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href={if(@ending_soon_count > 0, do: ~p"/marketplace/ending-soon", else: ~p"/marketplace")}
+            class="marketplace-quick-start-step"
+          >
+            <span class="marketplace-quick-start-num">4</span>
+            <span>
+              {if @ending_soon_count > 0,
+                do: "Bid on #{@ending_soon_count} auctions closing soon",
+                else: "Browse collections to find avatars"}
+            </span>
+          </a>
+        </li>
+      </ol>
+    </nav>
+    """
+  end
+
   def guest_quick_start(assigns) do
     ~H"""
     <nav class="marketplace-quick-start panel" aria-label="Getting started">
@@ -1293,6 +1334,13 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       >
         Remove listing
       </button>
+      <a
+        :if={@purchase?}
+        href={~p"/forge/collection"}
+        class="marketplace-card-inventory-link"
+      >
+        Open in My avatars
+      </a>
     </article>
     """
   end
@@ -1930,7 +1978,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     "#{Presenter.bid_count_label(listing["bidCount"] || 0)} · #{listing["timeRemainingLabel"]}"
   end
 
-  defp card_cta_label(_listing, true, _, true), do: "View purchase →"
+  defp card_cta_label(_listing, true, _, true), do: "View auction details →"
   defp card_cta_label(_listing, true, _, _), do: "View sale"
   defp card_cta_label(_listing, _, true, _), do: "Increase bid →"
   defp card_cta_label(listing, _, _, _), do: listing["cardActionLabel"] || "View item"

@@ -182,7 +182,11 @@ Query: `?tab=sold|about`, `?sort=…`, `?filter=all|ending_soon`
 
 ### My avatars — `/forge/collection`
 
-Game-inventory style **bag** for everything you own. Updates live when generation completes (no manual refresh):
+Game-inventory style **bag** for everything you own. Updates live when generation completes (no manual refresh).
+
+**Shortcuts bar:** Sell an avatar · Purchases · Sales · My activity — mirrors game-inventory → marketplace flows.
+
+**Breadcrumbs:** `Home / Forge / My avatars`
 
 | State | Pill | Action |
 |-------|------|--------|

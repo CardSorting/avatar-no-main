@@ -525,6 +525,11 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       ending_soon_count={@ending_soon_count}
     />
 
+    <MarketplaceComponents.signed_in_getting_started
+      :if={is_binary(@user_id) and @user_id != "" and (@inventory_summary == nil or @inventory_summary["total"] == 0)}
+      ending_soon_count={@ending_soon_count}
+    />
+
     <MarketplaceComponents.inventory_quick_bar
       :if={@inventory_summary && @inventory_summary["total"] > 0}
       summary_label={@inventory_summary["summaryLabel"]}
@@ -1484,6 +1489,19 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: %{pull: pull}}, socket) do
+    uid = socket.assigns.user_id
+
+    socket =
+      if is_binary(uid) and Map.get(pull, :owner_uid) == uid do
+        socket |> assign_inventory_summary()
+      else
+        socket
+      end
+
+    {:noreply, socket}
+  end
+
   def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: _payload}, socket) do
     {:noreply, socket}
   end
@@ -1582,6 +1600,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         {:noreply,
          socket
          |> reload_listing_page(listing["characterId"], listing["id"])
+         |> assign_winning_count()
          |> put_flash(:info, "Bid placed — you're the high bidder at #{amount} credits")}
 
       {:error, :bid_too_low} ->
@@ -1650,6 +1669,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
               socket
               |> apply_action(:my, %{})
               |> assign(:activity_tab, :selling)
+              |> assign_inventory_summary()
           end
 
         {:noreply, socket}
@@ -1716,6 +1736,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       {:noreply,
        socket
        |> reload_listing_page(listing["characterId"], listing["id"])
+       |> assign_winning_count()
        |> put_flash(:info, "Bid placed — you're the high bidder at #{parsed} credits")}
     else
       {:error, :bid_too_low} ->

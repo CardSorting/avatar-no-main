@@ -48,6 +48,43 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
     assert html =~ "My avatars"
   end
 
+  test "signed-in user with no avatars sees getting started guide", %{conn: conn} do
+    uid = "lv-new-user"
+    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "new@example.com"})
+
+    {:ok, _view, html} = live(conn, "/marketplace")
+
+    assert html =~ "Your first avatar"
+    assert html =~ "Open a pack in the Forge"
+  end
+
+  test "placing a bid updates winning count badge on my activity tab", %{conn: conn} do
+    buyer = "lv-bid-badge"
+    {seller, collectible_id, character} = seed_collected_avatar("lv-bid-seller")
+
+    assert {:ok, auction} =
+             Marketplace.create_auction(seller, %{
+               "collectibleId" => collectible_id,
+               "startPrice" => 60
+             })
+
+    assert {:ok, _} = Credits.get_user_credits(buyer, nil)
+
+    conn =
+      conn
+      |> init_test_session(%{"firebase_uid" => buyer, "user_email" => "bidder@example.com"})
+
+    path = "/marketplace/characters/#{character.id}/listings/#{auction["id"]}"
+    {:ok, view, _html} = live(conn, path)
+
+    view
+    |> form("form[phx-submit='place_bid']", %{amount: "60"})
+    |> render_submit()
+
+    {:ok, _view, html} = live(conn, "/marketplace/my?tab=winning")
+    assert html =~ "Winning"
+  end
+
   test "signed-in marketplace home shows inventory quick bar when user owns avatars", %{conn: conn} do
     uid = "lv-inventory"
     conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
