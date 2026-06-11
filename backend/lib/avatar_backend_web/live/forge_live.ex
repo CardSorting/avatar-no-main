@@ -144,10 +144,7 @@ defmodule AvatarBackendWeb.ForgeLive do
 
     <GachaComponents.rotation_schedule :if={@banner} schedule={@banner.schedule} />
 
-    <GachaComponents.recent_pulls_feed
-      pulls={@recent_pulls}
-      highlight_pull_id={@highlight_pull_id}
-    />
+    <GachaComponents.recent_pulls_feed pulls={@recent_pulls} feed_id="forge" limit={6} />
 
     <section :if={@collection != []} class="panel gacha-recent-pulls">
       <div class="gacha-recent-head">
@@ -452,11 +449,6 @@ defmodule AvatarBackendWeb.ForgeLive do
       end
 
     {:noreply, socket}
-  end
-
-  @impl true
-  def handle_info(:clear_pull_highlight, socket) do
-    {:noreply, GachaLiveSync.clear_highlight(socket)}
   end
 
   defp assign_forge(socket, opts \\ []) do

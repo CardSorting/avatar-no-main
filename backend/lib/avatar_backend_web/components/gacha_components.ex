@@ -77,41 +77,62 @@ defmodule AvatarBackendWeb.GachaComponents do
   attr :pulls, :list, required: true
   attr :title, :string, default: "Recent community pulls"
   attr :subtitle, :string, default: "Latest avatars opened from featured banner packs."
-  attr :highlight_pull_id, :string, default: nil
+  attr :feed_id, :string, default: "main"
+  attr :limit, :integer, default: 8
 
   def recent_pulls_feed(assigns) do
     ~H"""
-    <section :if={@pulls != []} class="panel gacha-activity-feed">
+    <section
+      id={"gacha-pull-feed-#{@feed_id}"}
+      class="panel gacha-activity-feed"
+      phx-hook="GachaPullFeed"
+      data-pull-limit={@limit}
+    >
       <div class="gacha-recent-head">
         <div>
           <h2>{@title}</h2>
           <p class="gacha-hint">{@subtitle}</p>
         </div>
       </div>
-      <div class="gacha-activity-grid">
-        <article
-          :for={pull <- @pulls}
-          class={["gacha-activity-card", pull.id == @highlight_pull_id && "gacha-activity-card-new"]}
-        >
-          <div class="gacha-activity-media">
-            <img
-              :if={pull.image_url}
-              src={pull.image_url}
-              alt={pull.display_name}
-              loading="lazy"
-            />
-            <div :if={is_nil(pull.image_url)} class="rotation-card-placeholder" aria-hidden="true" />
-            <span :if={pull.featured_pull} class="rotation-card-badge rotation-card-badge-live">
-              Featured
-            </span>
-          </div>
-          <div class="gacha-activity-body">
-            <p class="job-name">{pull.display_name}</p>
-            <p class="job-subtitle">{pull.time_ago_label}</p>
-          </div>
-        </article>
+      <p :if={@pulls == []} class="gacha-hint gacha-activity-empty" data-pull-empty>
+        Waiting for the next community pull…
+      </p>
+      <div
+        id={"gacha-pull-feed-grid-#{@feed_id}"}
+        class={["gacha-activity-grid", @pulls == [] && "gacha-activity-grid-hidden"]}
+        phx-update="ignore"
+        data-pull-grid
+      >
+        <.pull_activity_card :for={pull <- @pulls} pull={pull} />
       </div>
     </section>
+    """
+  end
+
+  attr :pull, :map, required: true
+
+  defp pull_activity_card(assigns) do
+    ~H"""
+    <article class="gacha-activity-card" data-pull-id={@pull.id}>
+      <div class="gacha-activity-media">
+        <img
+          :if={@pull.image_url}
+          src={@pull.image_url}
+          alt={@pull.display_name}
+          loading="lazy"
+        />
+        <div :if={is_nil(@pull.image_url)} class="rotation-card-placeholder" aria-hidden="true" />
+        <span :if={@pull.featured_pull} class="rotation-card-badge rotation-card-badge-live">
+          Featured
+        </span>
+      </div>
+      <div class="gacha-activity-body">
+        <p class="job-name">{@pull.display_name}</p>
+        <p class="job-subtitle" data-pull-collected-at={@pull.collected_at}>
+          {@pull.time_ago_label}
+        </p>
+      </div>
+    </article>
     """
   end
 
@@ -119,10 +140,15 @@ defmodule AvatarBackendWeb.GachaComponents do
 
   def live_stats_strip(assigns) do
     ~H"""
-    <div class="gacha-live-stats">
-      <span>{@stats.featured_live} featured cases live</span>
-      <span>{@stats.cards_remaining} cards remaining</span>
-      <span>{@stats.pulls_today} pulls in 24h</span>
+    <div
+      id="gacha-live-stats-strip"
+      class="gacha-live-stats"
+      phx-hook="GachaLiveStats"
+      data-gacha-live-stats
+    >
+      <span><span data-stat="featured_live">{@stats.featured_live}</span> featured cases live</span>
+      <span><span data-stat="cards_remaining">{@stats.cards_remaining}</span> cards remaining</span>
+      <span><span data-stat="pulls_today">{@stats.pulls_today}</span> pulls in 24h</span>
     </div>
     """
   end

@@ -1024,10 +1024,28 @@ input[type="text"]:focus {
   gap: 0.5rem;
 }
 
+.gacha-activity-empty {
+  margin: 0 0 0.75rem;
+}
+
+.gacha-activity-grid-hidden {
+  display: none;
+}
+
 .gacha-activity-grid {
   display: grid;
   gap: 0.75rem;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.gacha-activity-body .job-subtitle.is-ticking {
+  color: var(--accent-hover);
+  transition: color 0.16s ease;
+}
+
+.gacha-live-stats [data-stat].is-ticking {
+  color: var(--accent-hover);
+  transition: color 0.16s ease;
 }
 
 .gacha-activity-card {

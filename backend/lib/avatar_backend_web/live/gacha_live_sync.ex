@@ -2,14 +2,12 @@ defmodule AvatarBackendWeb.GachaLiveSync do
   @moduledoc false
 
   import Phoenix.Component, only: [assign: 3]
-  import Phoenix.LiveView, only: [connected?: 1, put_flash: 3]
+  import Phoenix.LiveView, only: [connected?: 1, put_flash: 3, push_event: 3]
 
   alias AvatarBackend.Events
   alias AvatarBackend.Gacha
-  alias AvatarBackend.Gacha.Broadcasts
+  alias AvatarBackend.Gacha.{Broadcasts, Presenter}
   alias AvatarBackend.Marketplace
-
-  @highlight_ms 4_000
 
   def subscribe(socket) do
     if connected?(socket) do
@@ -17,7 +15,7 @@ defmodule AvatarBackendWeb.GachaLiveSync do
       Events.subscribe(Broadcasts.rotation_topic())
     end
 
-    assign(socket, :highlight_pull_id, nil)
+    socket
   end
 
   def handle_pull_collected(socket, %{pull: pull, stats: stats}) do
@@ -27,8 +25,7 @@ defmodule AvatarBackendWeb.GachaLiveSync do
     |> assign(:recent_pulls, recent_pulls)
     |> assign(:gacha_live_stats, stats)
     |> sync_forge_stats(stats)
-    |> assign(:highlight_pull_id, pull.id)
-    |> schedule_highlight_clear()
+    |> push_pull_events(pull, stats)
     |> maybe_refresh_owner_collection(pull)
   end
 
@@ -106,10 +103,18 @@ defmodule AvatarBackendWeb.GachaLiveSync do
     [pull | Enum.reject(pulls, &(&1.id == pull.id))] |> Enum.take(limit)
   end
 
-  defp schedule_highlight_clear(socket) do
-    Process.send_after(self(), :clear_pull_highlight, @highlight_ms)
-    socket
+  defp push_pull_events(socket, pull, stats) do
+    if connected?(socket) do
+      [pull_json] = Presenter.recent_pulls([pull])
+
+      push_event(socket, "gacha_pull_collected", %{
+        pull: pull_json,
+        stats: Presenter.live_stats(stats)
+      })
+    else
+      socket
+    end
   end
 
-  def clear_highlight(socket), do: assign(socket, :highlight_pull_id, nil)
+  def clear_highlight(socket), do: socket
 end

@@ -47,11 +47,6 @@ defmodule AvatarBackendWeb.LandingLive do
   end
 
   @impl true
-  def handle_info(:clear_pull_highlight, socket) do
-    {:noreply, GachaLiveSync.clear_highlight(socket)}
-  end
-
-  @impl true
   def render(assigns) do
     ~H"""
     <div class="landing-page">
@@ -73,10 +68,15 @@ defmodule AvatarBackendWeb.LandingLive do
               galx turns loose character ideas into reusable persona blueprints. Draft a prompt, study how other creators build style, remix the visual DNA, then refine the result into an avatar that carries a consistent mood, material language, and narrative presence.
             </p>
 
-            <div class="landing-stats">
-              <span>🟢 {@gacha_live_stats.featured_live} Featured Cases Live</span>
-              <span>📦 {@gacha_live_stats.cards_remaining} Cards Remaining</span>
-              <span>🎴 {@gacha_live_stats.pulls_today} Pulls in 24h</span>
+            <div
+              id="gacha-hero-stats"
+              class="landing-stats"
+              phx-hook="GachaLiveStats"
+              data-gacha-live-stats
+            >
+              <span>🟢 <span data-stat="featured_live">{@gacha_live_stats.featured_live}</span> Featured Cases Live</span>
+              <span>📦 <span data-stat="cards_remaining">{@gacha_live_stats.cards_remaining}</span> Cards Remaining</span>
+              <span>🎴 <span data-stat="pulls_today">{@gacha_live_stats.pulls_today}</span> Pulls in 24h</span>
             </div>
           </div>
 
@@ -137,7 +137,7 @@ defmodule AvatarBackendWeb.LandingLive do
       <div class="landing-shell">
         <GachaComponents.recent_pulls_feed
           pulls={@recent_pulls}
-          highlight_pull_id={@highlight_pull_id}
+          feed_id="landing"
           title="Live pull feed"
           subtitle="See what the community is opening from the featured banner right now."
         />

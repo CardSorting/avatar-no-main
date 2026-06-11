@@ -1502,26 +1502,8 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   @impl true
-  def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: %{pull: pull}}, socket) do
-    uid = socket.assigns.user_id
-
-    socket =
-      if is_binary(uid) and Map.get(pull, :owner_uid) == uid do
-        socket |> assign_inventory_summary()
-      else
-        socket
-      end
-
-    {:noreply, socket}
-  end
-
-  def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: _payload}, socket) do
-    {:noreply, socket}
-  end
-
-  @impl true
-  def handle_info(:clear_pull_highlight, socket) do
-    {:noreply, socket}
+  def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: payload}, socket) do
+    {:noreply, GachaLiveSync.handle_pull_collected(socket, payload)}
   end
 
   @impl true

@@ -1282,3 +1282,11 @@
   background: rgba(2, 6, 23, 0.85);
   border-color: var(--da-dark-border);
 }
+
+.landing-page .gacha-activity-body .job-subtitle.is-ticking {
+  color: var(--da-green-bright);
+}
+
+.landing-page .landing-stats [data-stat].is-ticking {
+  color: var(--da-green-bright);
+}
