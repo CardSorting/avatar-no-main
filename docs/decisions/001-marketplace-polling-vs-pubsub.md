@@ -22,6 +22,6 @@ Gacha PubSub remains limited to rotation banner sync on marketplace **home** via
 
 ## Follow-up
 
-~~**Next roadmap item:** add `Marketplace.Broadcasts`~~ — **Done.** `Marketplace.Broadcasts` + `MarketplaceLiveSync` subscribe on listing and my activity. Polling intervals unchanged as fallback.
+~~**Next roadmap item:** add `Marketplace.Broadcasts`~~ — **Done.** `Marketplace.Broadcasts` + `MarketplaceLiveSync` subscribe on listing, my activity, sell, marketplace home, and forge (user topic). Events include `bid_placed`, `outbid`, `settled`, `collectible_acquired`, `collectible_sold`, `listing_cancelled`. Polling intervals unchanged as fallback.
 
 See [LiveView realtime architecture](../architecture/liveview-realtime.md).

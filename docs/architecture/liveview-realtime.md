@@ -1,6 +1,6 @@
 # LiveView realtime architecture
 
-How Galx keeps browser UI fresh: **PubSub** for gacha feeds and marketplace bids, **polling** as fallback, and a **client countdown** hook for listing timers.
+How Galx keeps browser UI fresh: **PubSub** for gacha feeds, marketplace bids, and inventory/ownership events; **polling** as fallback; and a **client countdown** hook for listing timers.
 
 **Decision record:** [ADR 001 — polling vs PubSub](../decisions/001-marketplace-polling-vs-pubsub.md)
 
@@ -12,10 +12,11 @@ How Galx keeps browser UI fresh: **PubSub** for gacha feeds and marketplace bids
 |---------|-----------|-----------------|
 | Landing pull feed | PubSub | `gacha:activity` → `pull_collected` |
 | Forge + landing banner | PubSub | `gacha:rotation` → `rotation_tick`, `rotation_changed` |
-| Marketplace home banner | PubSub (via `GachaLiveSync`) | Same rotation topics |
-| Marketplace listings | Polling + PubSub + **client countdown** | Hook updates labels every second on listing detail |
+| **My avatars** (Forge collection) | PubSub | `pull_collected` (owner refresh), `marketplace:user:*` (win/sell) |
+| Marketplace home | PubSub + polling | Rotation banner; inventory bar on `user:*` + `pull_collected` |
+| Marketplace listings | PubSub + polling + **client countdown** | `marketplace:auction:*`; 30s/15s poll fallback |
+| My activity / Sell | PubSub + polling | `marketplace:user:*`; 60s poll fallback |
 | Batch reveal | PubSub | `batch:<id>` job progress |
-| Marketplace bids (future) | PubSub (planned) | `marketplace:auction:<id>` |
 
 ---
 
@@ -27,21 +28,15 @@ sequenceDiagram
   participant BC as Gacha.Broadcasts
   participant EV as Events
   participant PS as PubSub
-  participant LV as LiveView (Forge / Landing / Marketplace home)
+  participant LV as LiveView
   participant GLS as GachaLiveSync
 
   Domain->>BC: pull_collected(entry)
-  BC->>EV: broadcast("gacha:activity", "pull_collected", payload)
+  BC->>EV: broadcast("gacha:activity", "pull_collected", %{pull, stats})
   EV->>PS: publish
   PS->>LV: %Broadcast{}
   LV->>GLS: handle_pull_collected/2
-  GLS->>LV: update recent_pulls, stats, highlight
-
-  Domain->>BC: rotation_tick(banner)
-  BC->>EV: broadcast("gacha:rotation", "rotation_tick", payload)
-  PS->>LV: %Broadcast{}
-  LV->>GLS: handle_rotation_tick/2
-  GLS->>LV: update banner countdown
+  GLS->>LV: recent_pulls, stats, owner collection refresh + flash
 ```
 
 ### Key modules
@@ -49,8 +44,24 @@ sequenceDiagram
 | Module | Role |
 |--------|------|
 | `AvatarBackend.Events` | Thin PubSub wrapper; topic helpers |
-| `AvatarBackend.Gacha.Broadcasts` | Topic names + payload builders for gacha |
-| `AvatarBackendWeb.GachaLiveSync` | Subscribe on mount; handle events; update assigns |
+| `AvatarBackend.Gacha.Broadcasts` | `gacha:activity`, `gacha:rotation` |
+| `AvatarBackendWeb.GachaLiveSync` | Subscribe on mount; handle gacha events |
+
+### `pull_collected` payload
+
+```elixir
+%{
+  pull: %{
+    id: "inst_…",
+    owner_uid: "firebase-uid",
+    display_name: "…",
+    …
+  },
+  stats: %{cards_remaining: …, …}
+}
+```
+
+When `pull.owner_uid` matches the signed-in user, **Forge collection** and **marketplace inventory bar** reload without a full page refresh.
 
 ### Subscription (connected clients only)
 
@@ -62,52 +73,13 @@ if connected?(socket) do
 end
 ```
 
-`MarketplaceLive` calls `GachaLiveSync.subscribe/1` on mount for the **forge banner strip** only — not for auction state.
-
----
-
-## Marketplace polling (shipped)
-
-Listing and activity pages use `Process.send_after/3` in `MarketplaceLive` — no PubSub for bids yet.
-
-```mermaid
-sequenceDiagram
-  participant Browser
-  participant LV as MarketplaceLive
-  participant M as Marketplace domain
-  participant P as Presenter
-
-  Browser->>LV: mount / navigate
-  LV->>M: overview / get_auction / discover …
-  M->>P: enrich maps
-  M-->>LV: assigns
-  LV->>LV: Process.send_after(:refresh_*)
-  Note over LV: 90s index · 45s collection · 30s listing …
-  LV->>M: reload on :refresh_*
-  M-->>LV: updated assigns
-  LV->>Browser: re-render (outbid flash if changed)
-```
-
-### Refresh intervals
-
-Defined as module attributes in `MarketplaceLive`:
-
-| Message | Interval | Pages |
-|---------|----------|-------|
-| `:refresh_index` | 90s | `/marketplace` |
-| `:refresh_recent_sales` | 60s | `/marketplace/recent-sales` |
-| `:refresh_ending_soon` | 45s | `/marketplace/ending-soon` |
-| `:refresh_collection` | 45s | Character hub (for sale / sold) |
-| `:refresh_activity` | 60s | `/marketplace/my` |
-| `:refresh_listing` | 30s (15s if `endingSoon`) | Listing detail |
-
-Polling handlers preserve query params (sort, filter, tab) when reloading.
+`LandingLive`, `ForgeLive`, and `MarketplaceLive` call `GachaLiveSync.subscribe/1` on mount.
 
 ---
 
 ## Marketplace PubSub (shipped)
 
-Bid and settlement events broadcast from the domain layer; LiveView subscribes on listing detail and my activity. Polling timers remain as fallback.
+Bid, settlement, and ownership events broadcast from the domain layer. `MarketplaceLiveSync` subscribes on listing detail, my activity, sell, marketplace home, and forge (user topic).
 
 ```mermaid
 sequenceDiagram
@@ -115,48 +87,61 @@ sequenceDiagram
   participant BC as Marketplace.Broadcasts
   participant EV as Events
   participant PS as PubSub
-  participant LV as MarketplaceLive (listing)
-  participant Browser
+  participant LV as MarketplaceLive
+  participant MLS as MarketplaceLiveSync
 
-  Browser->>LV: phx-click "place_bid"
-  LV->>API: place_bid(uid, character_id, auction_id, amount)
-  API->>BC: bid_placed(auction_map)
+  API->>BC: bid_placed(auction, previous_bidder_uid: …)
   BC->>EV: broadcast("marketplace:auction:<id>", "bid_placed", …)
-  EV->>PS: publish
+  BC->>EV: broadcast("marketplace:user:<prev>", "outbid", …)
   PS->>LV: %Broadcast{}
-  LV->>API: optional reload for full map
-  LV->>Browser: updated price, badges, flash if outbid
+  LV->>MLS: handle_auction_event / handle_user_event
+  MLS->>LV: reload listing, flash, winning_count badge
 ```
 
-### Proposed events
+### Topics and events
 
-| Event | Trigger | Payload (minimal) |
-|-------|---------|-------------------|
-| `bid_placed` | Successful bid | `%{"auction" => map}` |
-| `outbid` | Previous high bidder displaced | `%{"auctionId" => id, "refundAmount" => n}` |
-| `settled` | Auction ended | `%{"auction" => map, "status" => "sold" \| "expired"}` |
+| Topic | Event | Trigger | Typical subscriber |
+|-------|-------|---------|-------------------|
+| `marketplace:auction:<id>` | `bid_placed` | Successful bid | Listing detail |
+| `marketplace:auction:<id>` | `settled` | Auction ended | Listing detail |
+| `marketplace:auction:<id>` | `cancelled` | Seller cancel | Listing detail |
+| `marketplace:user:<uid>` | `outbid` | Displaced as high bidder | My activity, any page with user subscribe |
+| `marketplace:user:<uid>` | `listing_first_bid` | First bid on seller's listing | My activity |
+| `marketplace:user:<uid>` | `collectible_acquired` | Won auction | Forge, My activity, Marketplace home |
+| `marketplace:user:<uid>` | `collectible_sold` | Sold auction | Forge, My activity, Marketplace home |
+| `marketplace:user:<uid>` | `listing_cancelled` | Cancelled before bids | My activity |
 
-### Proposed module layout
+### Key modules
 
-```text
-lib/avatar_backend/marketplace/broadcasts.ex   # topic + broadcast helpers
-lib/avatar_backend_web/live/marketplace_live_sync.ex   # optional, mirror GachaLiveSync
-```
+| Module | Role |
+|--------|------|
+| `AvatarBackend.Marketplace.Broadcasts` | Topic names + broadcast helpers |
+| `AvatarBackendWeb.MarketplaceLiveSync` | Subscribe + reload listing/activity/inventory |
 
-Subscribe in `apply_action(:listing, …)` when `connected?(socket)`:
+### Subscription points
 
-```elixir
-Events.subscribe(Marketplace.Broadcasts.auction_topic(auction_id))
-```
+| LiveView | Topics |
+|----------|--------|
+| `MarketplaceLive` `:listing` | `marketplace:auction:<id>`, `marketplace:user:<uid>` |
+| `MarketplaceLive` `:my`, `:sell`, `:index` | `marketplace:user:<uid>` |
+| `ForgeLive` (signed in) | `marketplace:user:<uid>` |
 
-Unsubscribe on leave or when navigating away.
+---
 
-### Migration strategy
+## Marketplace polling (fallback)
 
-1. Add broadcasts in domain layer after successful bid/settle — no LiveView change yet; verify with `Events.subscribe` in IEx.
-2. Subscribe listing + my-activity LiveViews; handle `%Phoenix.Socket.Broadcast{}`.
-3. Add LiveView tests for subscribe + event handling.
-4. Reduce or remove listing poll interval once PubSub path is reliable (keep slow poll as fallback optional).
+Listing and activity pages also use `Process.send_after/3` in `MarketplaceLive` when PubSub is missed or the client was disconnected.
+
+| Message | Interval | Pages |
+|---------|----------|-------|
+| `:refresh_index` | 90s | `/marketplace` |
+| `:refresh_recent_sales` | 60s | `/marketplace/recent-sales` |
+| `:refresh_ending_soon` | 45s | `/marketplace/ending-soon` |
+| `:refresh_collection` | 45s | Character hub |
+| `:refresh_activity` | 60s | `/marketplace/my` |
+| `:refresh_listing` | 30s (15s if `endingSoon`) | Listing detail |
+
+Polling handlers preserve query params (sort, filter, tab) when reloading.
 
 ---
 
@@ -170,7 +155,7 @@ The `marketplace_countdown/1` component sets `data-ends-at` / `data-starts-at` o
 
 ## Batch reveal PubSub
 
-Batch jobs use per-batch topics via `Events.batch_topic/1` (`"batch:" <> id`). `Collector` and reveal LiveView subscribe for job lifecycle — separate from gacha and marketplace.
+Batch jobs use per-batch topics via `Events.batch_topic/1` (`"batch:" <> id`). `Collector` and `BatchLive` subscribe for job lifecycle — separate from gacha rotation and marketplace bid topics.
 
 → [Batches API](../batches.md)
 
@@ -178,7 +163,8 @@ Batch jobs use per-batch topics via `Events.batch_topic/1` (`"batch:" <> id`). `
 
 ## Related
 
-- [Marketplace](../marketplace.md) — UX, routes, known limitations
+- [Marketplace](../marketplace.md) — UX, routes, user flows
 - [Gacha system](../gacha-system.md) — rotation and watchlist
-- [Roadmap — M1](../roadmap.md#milestones)
-- [Contributing — Example D](../contributing.md#example-d--pubsub-bid-broadcast-spike)
+- [Domain model](domain-model.md) — ownership transfer
+- [Roadmap](../roadmap.md)
+- [Contributing](../contributing.md)

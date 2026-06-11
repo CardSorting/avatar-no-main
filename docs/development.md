@@ -92,11 +92,12 @@ Targeted suites:
 cd backend && mix test test/gacha_test.exs test/gacha_rotation_test.exs
 cd backend && mix test test/gacha_watchlist_test.exs test/gacha_activity_test.exs
 cd backend && mix test test/gacha_controller_test.exs
-cd backend && mix test test/marketplace_test.exs   # domain: auctions, bids, browse
+cd backend && mix test test/marketplace_test.exs   # domain: auctions, bids, escrow, ownership
+cd backend && mix test test/marketplace_live_test.exs test/forge_live_test.exs
 cd backend && mix test test/firebase_auth_test.exs
 ```
 
-The full suite is **199 tests**. The same command runs in [CI](ci.md) on every pull request. Gacha tests reset `Stock`, `Registry`, and `Watchlist` in setup to avoid cross-test leakage.
+The full suite is **242+ tests**. The same command runs in [CI](ci.md) on every pull request. Gacha tests reset `Stock`, `Registry`, and `Watchlist` in setup to avoid cross-test leakage.
 
 ## Resetting local state
 
@@ -130,6 +131,7 @@ AvatarBackend.Gacha.rotation_banner()
 AvatarBackend.Gacha.roll()          # dry-run, no claim
 AvatarBackend.Gacha.create_pull("your-firebase-uid")
 AvatarBackend.Marketplace.overview()
+AvatarBackend.Marketplace.list_collection("your-firebase-uid")
 ```
 
 Inspect prompts:
@@ -176,26 +178,28 @@ Prod stores: Firestore for batches, ledger, and marketplace.
 
 ## Marketplace (LiveView)
 
-The browser marketplace is implemented in `AvatarBackendWeb.MarketplaceLive` with polling-based updates (listing detail refreshes every 30s, or 15s when closing soon). It does **not** use gacha PubSub for bid events.
+The browser marketplace is implemented in `AvatarBackendWeb.MarketplaceLive` with **PubSub** for bids, outbid, win/sell, and inventory events (`MarketplaceLiveSync`), plus **polling** as fallback (listing detail refreshes every 30s, or 15s when closing soon). **My avatars** lives at `/forge/collection` (`ForgeLive`); it shares inventory state with the marketplace via `Gacha.collection/1` and `Marketplace.list_collection/1`.
 
 For full navigation, query parameters, page-by-page UX, and API parity, see [Marketplace](marketplace.md).
 
 ### Manual QA checklist
 
-After marketplace LiveView changes, spot-check in the browser:
+After marketplace or inventory UX changes, spot-check in the browser:
 
 | Route | What to verify |
 |-------|----------------|
-| `/marketplace` | Stat cards, search, filter chips, guest banner, 90s refresh note |
+| `/marketplace` | Stat cards, guest banner, signed-in getting started, inventory bar, tab badges |
 | `/marketplace/ending-soon` | Sort, high-bidder badges, guest CTA |
 | `/marketplace/recent-sales` | Sold feed, sort |
-| `/marketplace/characters/:id` | Hero, tabs (for sale / sold / about), filters |
-| `/marketplace/characters/:id/listings/:id` | Bid form, Min/Max buttons, outbid flash, 30s/15s refresh |
-| `/marketplace/my` | Selling/winning tabs, cancel listing, outbid flash |
-| `/marketplace/sell` | Instance picker, price chips, floor match hint |
+| `/marketplace/characters/:id` | Hero, tabs (for sale / sold / about), price history |
+| `/marketplace/characters/:id/listings/:id` | Bid form, trust strip, win/sold CTAs, outbid flash |
+| `/marketplace/my` | Journey map, Purchases/Sales tabs, purchase card “Open in My avatars” |
+| `/marketplace/sell` | Instance picker, `?item=` preselect, price chips, floor match |
+| `/forge/collection` | Generating/owned/listed pills, shortcuts bar, live refresh after batch |
 
 ```sh
-cd backend && mix test test/marketplace_test.exs
+cd backend && mix test test/marketplace*
+cd backend && mix test test/forge_live_test.exs
 ```
 
 ## Related

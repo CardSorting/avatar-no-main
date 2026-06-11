@@ -59,7 +59,7 @@ flowchart TB
   Batches --> Gacha
 ```
 
-**Data flow in one sentence:** users sign in with Firebase; gacha pulls mint unique `inst_*` instances from sealed booster-case stock and queue a one-job image batch; finished avatars land in the registry and can be listed on character hub auctions paid with ledger credits.
+**Data flow in one sentence:** users sign in with Firebase; gacha pulls mint unique `inst_*` instances from sealed booster-case stock and queue a one-job image batch; finished avatars land in **My avatars**; they can be listed on character hub auctions; bids escrow credits; settlement transfers ownership to the buyer and credits the seller.
 
 ## Guides
 
@@ -86,14 +86,15 @@ flowchart TB
 |---------|-----|------|
 | Landing | `/` | Public — banner teaser, live stats, pull feed |
 | Sign in | `/login` | Guest only |
-| Gacha forge | `/forge`, `/forge/cases`, `/forge/watchlist`, `/forge/collection` | Required |
+| Gacha forge | `/forge`, `/forge/cases`, `/forge/watchlist` | Required |
+| **My avatars** | `/forge/collection` | Required — inventory bag (generating, owned, listed) |
 | Marketplace home | `/marketplace` | Public browse; bid/sell/my require sign-in |
 | Marketplace closing soon | `/marketplace/ending-soon` | Public |
 | Marketplace recent sales | `/marketplace/recent-sales` | Public |
 | Character collection | `/marketplace/characters/:id` | Public |
 | Listing detail | `/marketplace/characters/:id/listings/:id` | Public view; bid requires sign-in |
-| My activity | `/marketplace/my` | Required |
-| Sell | `/marketplace/sell` | Required |
+| My activity | `/marketplace/my` (`?tab=selling\|winning\|purchases\|sales\|saved`) | Required |
+| Sell | `/marketplace/sell` (`?item=<collectibleId>` optional) | Required |
 | Batch reveal | `/batches/:id` | Required |
 
 See [Marketplace](marketplace.md) for navigation patterns, query parameters, and auto-refresh behavior.
@@ -116,6 +117,7 @@ GET  /api/marketplace/characters
 GET  /api/marketplace/characters/:character_id
 GET  /api/marketplace/characters/:character_id/auctions
 GET  /api/marketplace/characters/:character_id/auctions/:auction_id
+GET  /api/marketplace/characters/:character_id/price-history
 ```
 
 ### Authenticated
@@ -136,11 +138,16 @@ GET  /api/gacha/watchlist
 POST /api/gacha/watchlist/:character_id/toggle
 POST /api/gacha/watchlist/acknowledge
 
+GET    /api/marketplace/collection
 GET    /api/marketplace/my-auctions
 GET    /api/marketplace/my-bids
+GET    /api/marketplace/my-purchases
+GET    /api/marketplace/my-sales
+GET    /api/marketplace/my-saved
 GET    /api/marketplace/sellable
 POST   /api/marketplace/auctions
 POST   /api/marketplace/characters/:character_id/auctions/:auction_id/bids
+POST   /api/marketplace/characters/:character_id/auctions/:auction_id/saved
 DELETE /api/marketplace/characters/:character_id/auctions/:auction_id
 POST   /api/marketplace/characters/:character_id/auctions/:auction_id/settle
 ```
@@ -175,6 +182,6 @@ Full route tables and examples live in the [root README](../README.md) and per-t
 cd backend && mix test
 ```
 
-199 tests cover gacha rotation, watchlist, activity feeds, marketplace domain logic, marketplace PubSub, LiveView smoke tests, batches, and Firebase auth helpers.
+242+ tests cover gacha rotation, watchlist, activity feeds, marketplace domain logic (bid escrow, ownership transfer, inventory), marketplace PubSub, LiveView tests (marketplace + forge collection), batches, and Firebase auth helpers.
 
 **Contributing:** see [contributing.md](contributing.md) for PR expectations and code conventions. **Planned work:** [roadmap.md](roadmap.md). **CI:** [ci.md](ci.md) (runs on every PR).

@@ -5,7 +5,7 @@ High-level design notes for Galx. Feature guides cover day-to-day usage; these d
 | Doc | Topic |
 |-----|--------|
 | [Domain model](domain-model.md) | Instances, credits, auctions, ownership transfer |
-| [LiveView realtime](liveview-realtime.md) | Gacha PubSub vs marketplace polling |
+| [LiveView realtime](liveview-realtime.md) | Gacha + marketplace PubSub, polling fallback, inventory events |
 | [ADR index](../decisions/README.md) | Architecture decision records |
 | [CI](../ci.md) | GitHub Actions workflow |
 
@@ -14,7 +14,7 @@ High-level design notes for Galx. Feature guides cover day-to-day usage; these d
 ```text
 ┌─────────────────────────────────────────────────────────────┐
 │  LiveView (MarketplaceLive, ForgeLive, LandingLive, …)     │
-│  Components + GachaLiveSync                                 │
+│  Components + GachaLiveSync + MarketplaceLiveSync         │
 ├─────────────────────────────────────────────────────────────┤
 │  Controllers (JSON API) + Plugs (Firebase session/bearer)   │
 ├─────────────────────────────────────────────────────────────┤

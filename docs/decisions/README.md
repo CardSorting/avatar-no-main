@@ -4,7 +4,7 @@ Lightweight notes on non-obvious design choices. When a decision affects contrib
 
 | ADR | Topic | Status |
 |-----|-------|--------|
-| [001](001-marketplace-polling-vs-pubsub.md) | Marketplace live updates: polling first, PubSub next | Accepted (interim) |
+| [001](001-marketplace-polling-vs-pubsub.md) | Marketplace live updates: polling + PubSub (polling fallback) | Accepted |
 | [002](002-character-centric-hubs.md) | Listings grouped by character hub, not seller profile | Accepted |
 | [003](003-credits-escrow-for-bids.md) | Bid amounts escrowed in ledger; outbid refunds | Accepted |
 

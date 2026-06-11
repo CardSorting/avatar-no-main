@@ -2,7 +2,7 @@
 
 Machine-oriented reference for JSON clients. LiveView routes mirror the same domain layer — see [Marketplace](marketplace.md) for browser UX.
 
-**OpenAPI document:** not shipped yet ([roadmap M3](roadmap.md#api--integrations--planned)). Batches API provides a pattern at `GET /api/batches/openapi`.
+**OpenAPI document:** `GET /api/marketplace/openapi` (public). Source: `backend/priv/schemas/marketplace-api.openapi.json`.
 
 All paths are prefixed with `/api`. Responses use **camelCase** keys unless noted.
 
@@ -235,6 +235,41 @@ Bid rules: [Marketplace — Bid rules](marketplace.md#bid-rules).
 
 ---
 
+## Collection item (`GET /api/marketplace/collection`)
+
+Each item in `items` (OpenAPI schema `CollectionItem`):
+
+| Field | Type | Notes |
+|-------|------|-------|
+| `collectibleId` | string | `inst_*` id |
+| `characterId` | string | Catalog slug |
+| `variationId` | string | Style variation |
+| `displayName` | string | Card title |
+| `characterName` | string | Hub name |
+| `variationName` | string | Style name |
+| `imageUrl` | string \| null | Null while generating |
+| `listingStatus` | string | `generating`, `owned`, or `listed` |
+| `listingStatusLabel` | string | Human label |
+| `actionLabel` | string | Suggested CTA copy |
+| `auctionId` | string | When `listed` |
+| `listingPath` | string | LiveView path when `listed` |
+| `batchId` | string | When `generating` |
+| `batchPath` | string | `/batches/:id` when `generating` |
+| `collectedAt` | ISO8601 \| null | When image finished |
+
+`summary` (`CollectionSummary`):
+
+| Field | Description |
+|-------|-------------|
+| `total` | All instances (pending + collected) |
+| `ready` | Finished images not listed |
+| `owned` | Same as ready (alias for clients) |
+| `listed` | Active auctions |
+| `generating` | Pending batch jobs |
+| `summaryLabel` | One-line human summary |
+
+---
+
 ## Error catalog
 
 Errors return JSON: `{ "error": "<message>" }`.
@@ -282,8 +317,21 @@ Mirrors the batches pattern: `GET /api/batches/openapi`.
 # Overview
 curl -s http://localhost:4000/api/marketplace | jq .
 
+# OpenAPI
+curl -s http://localhost:4000/api/marketplace/openapi | jq .info
+
 # Closing soon discover feed
 curl -s "http://localhost:4000/api/marketplace/discover?endingSoon=true&sort=ending_soon" | jq .
+
+# My avatars inventory (signed in)
+curl -s http://localhost:4000/api/marketplace/collection \
+  -H "Authorization: Bearer $TOKEN" | jq .
+
+# Purchase / sales history
+curl -s http://localhost:4000/api/marketplace/my-purchases \
+  -H "Authorization: Bearer $TOKEN" | jq .
+curl -s http://localhost:4000/api/marketplace/my-sales \
+  -H "Authorization: Bearer $TOKEN" | jq .
 
 # Create listing
 curl -s -X POST http://localhost:4000/api/marketplace/auctions \
@@ -296,6 +344,10 @@ curl -s -X POST http://localhost:4000/api/marketplace/characters/cipher_nine/auc
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"amount":150}' | jq .
+
+# Toggle saved bookmark
+curl -s -X POST http://localhost:4000/api/marketplace/characters/cipher_nine/auctions/auc_xyz/saved \
+  -H "Authorization: Bearer $TOKEN" | jq .
 ```
 
 ---

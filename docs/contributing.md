@@ -111,27 +111,17 @@ end
 
 Run `mix test test/marketplace_test.exs`. Reset helpers are already in `setup/1`.
 
-### Example C — LiveView test (new suite)
+### Example C — LiveView test
 
-No LiveView tests exist yet — adding `backend/test/marketplace_live_test.exs` is a welcome **Next** item.
-
-Skeleton:
+`backend/test/marketplace_live_test.exs` and `backend/test/forge_live_test.exs` cover marketplace navigation, inventory bar, my activity tabs, bid flow, and collection live refresh. Use `async: false` when tests touch marketplace in-memory store or registry.
 
 ```elixir
-defmodule AvatarBackendWeb.MarketplaceLiveTest do
-  use AvatarBackendWeb.ConnCase, async: false
-
-  import Phoenix.LiveViewTest
-
-  test "guest sees sign-in CTA on marketplace home", %{conn: conn} do
-    {:ok, view, html} = live(conn, ~p"/marketplace")
-    assert html =~ "Sign in"
-    assert has_element?(view, "a", "Closing soon")
-  end
+test "signed-in user with no avatars sees getting started guide", %{conn: conn} do
+  conn = conn |> init_test_session(%{"firebase_uid" => "uid", "user_email" => "a@b.com"})
+  {:ok, _view, html} = live(conn, "/marketplace")
+  assert html =~ "Your first avatar"
 end
 ```
-
-Use `async: false` if tests touch marketplace in-memory store. See [Contributing — Testing](#testing).
 
 ### Example D — PubSub bid broadcast (shipped)
 
@@ -206,16 +196,17 @@ docs/                           # You are here
 | Layer | Examples | Notes |
 |-------|----------|-------|
 | Domain | `marketplace_test.exs`, `gacha_test.exs`, `ledger_test.exs` | Preferred for business rules |
-| Controllers | `gacha_controller_test.exs`, `batch_controller_test.exs` | HTTP status + JSON shape |
+| LiveView | `marketplace_live_test.exs`, `forge_live_test.exs`, `live_layout_test.exs` | Navigation, inventory, bid UX |
+| Controllers | `marketplace_controller_test.exs`, `gacha_controller_test.exs` | HTTP status + JSON shape |
 | Auth | `firebase_auth_test.exs` | Token verification helpers |
 
-**199 tests** in the full suite (`cd backend && mix test`).
+**242+ tests** in the full suite (`cd backend && mix test`).
 
 ### What we want more of
 
-- **LiveView tests** for critical marketplace and forge flows (not yet present — good first contribution)
-- Presenter label coverage when adding new auction states
-- Edge cases around settlement, outbid refunds, and seller cancel
+- Presenter label coverage when adding new auction or inventory states
+- Edge cases around concurrent bids and settlement races
+- Saved-listing email/push alerts (domain not yet present)
 
 ### Test setup patterns
 

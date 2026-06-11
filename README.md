@@ -18,12 +18,13 @@ Open `http://localhost:4000`. See [docs/development.md](docs/development.md) for
 |---------|-----|-------------|
 | **Landing** | `/` | Persona grid, featured gacha banner teaser, live pull feed |
 | **Forge** | `/forge` | Open packs from the 3-collection featured rotation (sign-in required) |
-| **Marketplace** | `/marketplace` | Browse collections, closing soon, recent sales, bids (OpenSea/eBay-style UX) |
+| **My avatars** | `/forge/collection` | Your inventory bag — generating, owned, and listed avatars |
+| **Marketplace** | `/marketplace` | Browse, bid, sell, track Purchases/Sales (OpenSea/eBay/game-market UX) |
 | **Reveal** | `/batches/:id` | Live generation progress for a pull or batch |
 
 **Gacha:** each character has a sealed booster case (default 2,160 pulls). Only **3 characters** are pullable per rotation cycle. Watchlist alerts when saved collections return to the banner.
 
-**Marketplace:** list collected `inst_*` avatars on character hub auctions; bids spend ledger credits. LiveView UI supports browse/search, closing soon, recent sales, my activity, sell-from-inventory, and polling-based live updates. See [docs/marketplace.md](docs/marketplace.md).
+**Marketplace:** list collected `inst_*` avatars on character hub auctions; bids **escrow** ledger credits at bid time; settlement transfers ownership to the buyer. LiveView UI supports My avatars inventory, browse/search, closing soon, Purchases/Sales tabs, PubSub live updates, and polling fallback. See [docs/marketplace.md](docs/marketplace.md).
 
 ## Documentation
 
@@ -43,7 +44,7 @@ Open `http://localhost:4000`. See [docs/development.md](docs/development.md) for
 | [docs/decisions/](docs/decisions/README.md) | Architecture decision records |
 | [docs/architecture/](docs/architecture/README.md) | Domain model, LiveView realtime |
 | [docs/security.md](docs/security.md) | Auth, secrets, production hardening |
-| [docs/legal.md](docs/legal.md) | Legal pages outline (routes planned) |
+| [docs/legal.md](docs/legal.md) | Legal pages (terms, privacy, marketplace rules) |
 
 ## Authentication
 
@@ -61,14 +62,14 @@ Public: landing, marketplace browse (including closing soon, recent sales, listi
 | `/forge` | Auth | Featured banner, open packs |
 | `/forge/cases` | Auth | All character cases (filterable) |
 | `/forge/watchlist` | Auth | Watched collections + notifications |
-| `/forge/collection` | Auth | Your pulls |
+| `/forge/collection` | Auth | **My avatars** — inventory (generating / owned / listed) |
 | `/marketplace` | Public | Browse collections, search, stat cards, previews |
 | `/marketplace/ending-soon` | Public | Auctions closing within the hour |
 | `/marketplace/recent-sales` | Public | Completed sales across all collections |
 | `/marketplace/characters/:id` | Public | Character hub (for sale / sold / about) |
 | `/marketplace/characters/:id/listings/:id` | Public | Listing detail and bid UI |
-| `/marketplace/my` | Auth | Your bids and listings |
-| `/marketplace/sell` | Auth | List an owned avatar |
+| `/marketplace/my` | Auth | My activity — selling, winning, purchases, sales, saved |
+| `/marketplace/sell` | Auth | List an owned avatar (`?item=` optional) |
 | `/batches/:id` | Auth | Generation reveal |
 
 ## HTTP API
@@ -90,6 +91,7 @@ Public: landing, marketplace browse (including closing soon, recent sales, listi
 | GET | `/api/marketplace/characters/:id` | Character hub + active auctions |
 | GET | `/api/marketplace/characters/:id/auctions` | Listings for character |
 | GET | `/api/marketplace/characters/:id/auctions/:id` | Listing detail |
+| GET | `/api/marketplace/characters/:id/price-history` | Sale + floor snapshots |
 
 ### Authenticated (`Authorization: Bearer …`)
 
@@ -105,11 +107,16 @@ Public: landing, marketplace browse (including closing soon, recent sales, listi
 | GET | `/api/gacha/watchlist` | Your watchlist |
 | POST | `/api/gacha/watchlist/:character_id/toggle` | Watch / unwatch |
 | POST | `/api/gacha/watchlist/acknowledge` | Dismiss banner notifications |
+| GET | `/api/marketplace/collection` | Full inventory (My avatars) + summary |
 | GET | `/api/marketplace/my-auctions` | Your active listings |
-| GET | `/api/marketplace/my-bids` | Auctions you bid on |
+| GET | `/api/marketplace/my-bids` | Auctions you are winning |
+| GET | `/api/marketplace/my-purchases` | Won auctions (purchase history) |
+| GET | `/api/marketplace/my-sales` | Sold auctions (sales history) |
+| GET | `/api/marketplace/my-saved` | Bookmarked listings |
 | GET | `/api/marketplace/sellable` | Collected instances you can list |
 | POST | `/api/marketplace/auctions` | Create listing |
 | POST | `/api/marketplace/characters/:id/auctions/:id/bids` | Place bid |
+| POST | `/api/marketplace/characters/:id/auctions/:id/saved` | Toggle saved bookmark |
 | DELETE | `/api/marketplace/characters/:id/auctions/:id` | Cancel listing (no bids) |
 | POST | `/api/marketplace/characters/:id/auctions/:id/settle` | Manual settle |
 
@@ -153,7 +160,7 @@ npm run test:collection:mock     # placeholder PNGs
 LiveView UI ──► Gacha (rotation, stock, registry, watchlist)
             ──► Batches ──► OpenRouter (image gen)
             ──► Marketplace ──► Ledger (credits)
-            ──► PubSub (gacha:rotation, gacha:activity, batch:*)
+            ──► PubSub (gacha:rotation, gacha:activity, marketplace:*, batch:*)
 ```
 
 - **Catalog:** `backend/priv/gacha/` (content, no deploy needed for JSON-only changes)
@@ -184,11 +191,11 @@ App config: `gacha_rotation_per_cycle` = **3** featured collections per banner.
 
 ```sh
 npm run build
-cd backend && mix test    # 199 tests
+cd backend && mix test    # 242+ tests
 npm run clean
 ```
 
-See [docs/ci.md](docs/ci.md) for the GitHub Actions workflow (199 tests).
+See [docs/ci.md](docs/ci.md) for the GitHub Actions workflow.
 
 ## Production
 

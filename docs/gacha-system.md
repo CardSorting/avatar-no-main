@@ -146,7 +146,38 @@ sequenceDiagram
 
 Statuses: `pending` (generating), `collected` (finished).
 
+Key registry functions:
+
+| Function | Purpose |
+|----------|---------|
+| `claim_instance/4` | Mint `inst_*` on pull (pending) |
+| `finalize/2` | Attach `imageUrl`, status → collected |
+| `list_collected/1` | Finished instances for a user |
+| `list_inventory/1` | Pending + collected (My avatars source) |
+| `transfer_ownership/3` | Marketplace settlement → new buyer |
+
 Reset dev data: delete files under `GACHA_DATA_DIR` or call `Registry.reset/0` and `Stock.reset/0` in tests.
+
+## My avatars (`/forge/collection`)
+
+The **inventory bag** for everything you own — mirrors game-item inventory UIs.
+
+| UI state | Registry | Marketplace `listingStatus` |
+|----------|----------|----------------------------|
+| Image generating | `pending` | `generating` (+ `batchPath`) |
+| Ready to sell | `collected` | `owned` |
+| On auction | `collected` | `listed` (+ `listingPath`) |
+
+- **Site header** link: My avatars (when signed in)
+- **Shortcuts bar:** Sell · Purchases · Sales · My activity
+- **Breadcrumbs:** `Home / Forge / My avatars`
+- **Live refresh:** `pull_collected` on `gacha:activity` updates the page when your batch finishes; marketplace win/sell events also reload collection
+
+`Gacha.collection/1` delegates to `Marketplace.list_collection/1` for signed-in users (presenter labels + listing state). Guests see only collected instances via `list_collected/1`.
+
+Sell from a card: **Sell on marketplace** → `/marketplace/sell?item=<collectibleId>`.
+
+→ [Marketplace — My avatars](marketplace.md#my-avatars---forgecollection)
 
 ## Featured banner UI
 
@@ -157,7 +188,7 @@ Reset dev data: delete files under `GACHA_DATA_DIR` or call `Registry.reset/0` a
 | `/forge` | Featured banner — countdown, odds, open pack |
 | `/forge/cases` | All cases — filters: all / featured / up next / later |
 | `/forge/watchlist` | Saved collections + rotation status |
-| `/forge/collection` | Your collected instances |
+| `/forge/collection` | **My avatars** — full inventory bag (generating, owned, listed) |
 
 ### Landing (public)
 
@@ -176,9 +207,13 @@ Reset dev data: delete files under `GACHA_DATA_DIR` or call `Registry.reset/0` a
 | Topic | Events | Publisher |
 |-------|--------|-----------|
 | `gacha:rotation` | `rotation_tick`, `rotation_changed` | `RotationTicker` (1s) |
-| `gacha:activity` | `pull_collected` | `Collector` on finalize |
+| `gacha:activity` | `pull_collected` | `Collector` on finalize (includes `owner_uid` on pull) |
 
-`LandingLive`, `ForgeLive`, and `MarketplaceLive` subscribe via `GachaLiveSync` for **rotation banner** updates on marketplace and forge pages. Marketplace listing state uses server-side polling, not PubSub bid events — see [Marketplace](marketplace.md).
+`LandingLive`, `ForgeLive`, and `MarketplaceLive` subscribe via `GachaLiveSync` for rotation banner and community pull feed updates.
+
+When `pull_collected` is for the **current user**, `GachaLiveSync` reloads My avatars collection + inventory summary and shows a ready flash. Marketplace home reloads inventory summary on the same event.
+
+Marketplace bids and ownership use separate `marketplace:*` topics — see [LiveView realtime](architecture/liveview-realtime.md).
 
 ## Pull errors
 
@@ -271,6 +306,7 @@ cd backend && mix test test/gacha_rotation_test.exs
 cd backend && mix test test/gacha_watchlist_test.exs
 cd backend && mix test test/gacha_activity_test.exs
 cd backend && mix test test/gacha_controller_test.exs
+cd backend && mix test test/forge_live_test.exs
 ```
 
 Tests reset `Stock`, `Registry`, and `Watchlist` in setup to avoid cross-test leakage.

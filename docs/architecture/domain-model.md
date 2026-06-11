@@ -31,22 +31,28 @@ erDiagram
 ## Instance lifecycle
 
 ```text
-Pull (Forge) ──► inst_* minted in Registry
+Pull (Forge) ──► inst_* minted in Registry (status: pending)
               ──► Batch job generates imageUrl
-              ──► User owns collectible
+              ──► status: collected → appears in My avatars
+
+Inventory states (API listingStatus):
+  generating ──► pending, batch still running
+  owned      ──► collected, not on auction
+  listed     ──► active auction for this inst_*
 
 Sell ──► Auction created (collectible locked as listed)
      ──► Hub stats updated (active_auctions, floor_price)
 
-Bid ──► Credits escrowed from bidder ledger
+Bid ──► Credits escrowed from bidder ledger → sys:revenue
      ──► Previous high bidder refunded on outbid
 
-Settle ──► Winner: ownership transfers (registry)
-        ──► Seller credited
+Settle ──► Escrow transferred to seller (no second buyer debit)
+        ──► Registry.transfer_ownership/3 → buyer owns inst_*
+        ──► PubSub: collectible_acquired / collectible_sold
         ──► Or: no bids → expired listing
 ```
 
-Only **collected** instances with a finished **imageUrl** appear in `sellable` lists.
+Only **collected** instances with a finished **imageUrl** appear in `sellable` lists. **Inventory** (`list_inventory/1`) includes pending instances with `listingStatus: generating`.
 
 ## Character-centric hubs
 
@@ -62,17 +68,19 @@ Implications for contributors:
 
 ## Credits and escrow
 
-Bids spend **ledger credits**, not on-chain tokens.
+Bids spend **ledger credits**, not on-chain tokens. Credits are **escrowed when the bid is placed**, not when the auction settles.
 
 | Action | Ledger effect |
 |--------|---------------|
-| Place bid | Debit bidder (escrow) |
-| Place bid | Debit bidder; escrow held in `sys:revenue` |
+| Place bid | Debit bidder (`marketplace_bid`); credit held in `sys:revenue` |
 | Outbid | Refund previous high bidder from escrow |
-| Win at settle | Transfer escrow to seller (no second buyer debit) |
+| Win at settle | Transfer escrow to seller (`marketplace_sale`); **no second buyer debit** |
 | Cancel (no bids) | No credit movement |
+| Expire (no bids) | No credit movement |
 
 Production requires `require_spend_request_id: true` for spend operations.
+
+**Decision:** [ADR 003 — credits escrow for bids](../decisions/003-credits-escrow-for-bids.md)
 
 → [Marketplace — Bid rules](../marketplace.md#bid-rules)
 
@@ -91,22 +99,37 @@ Production requires `require_spend_request_id: true` for spend operations.
 
 On successful settlement:
 
-1. Winning bid credits move from escrow (`sys:revenue`) to the seller
-2. Registry updates `owner_uid` on the `collectible_id` via `transfer_ownership/3`
+1. Escrow (`sys:revenue`) credits the seller — buyer is not debited again
+2. `Registry.transfer_ownership/3` updates `owner_uid` on the `collectible_id`
 3. Auction marked `sold` with `buyer_uid`, `sold_at`
 4. Hub `total_sold` increments; `floor_price` may update
-5. PubSub notifies buyer (`collectible_acquired`) and seller (`collectible_sold`)
+5. `PriceHistory` records sale snapshot (if enabled)
+6. PubSub notifies buyer (`collectible_acquired`) and seller (`collectible_sold`)
 
-**User inventory surfaces:** Forge **My avatars** (`Gacha.collection/1` / `Registry.list_inventory/1` — pending + collected), marketplace **Purchases** (won) and **Sales** (sold) tabs, plus `GET /api/marketplace/collection`. Pending pulls show `listingStatus: generating` with `batchPath` until the image is ready.
+On cancel before first bid:
+
+- Auction `cancelled`; collectible returns to `owned` inventory
+- PubSub `listing_cancelled` to seller
+
+**User inventory surfaces:**
+
+| Surface | Route / API | Content |
+|---------|-------------|---------|
+| **My avatars** | `/forge/collection`, `Gacha.collection/1` | Bag: generating + owned + listed |
+| **Purchases** | `/marketplace/my?tab=purchases`, `GET /my-purchases` | Won auctions (receipts) |
+| **Sales** | `/marketplace/my?tab=sales`, `GET /my-sales` | Sold auctions (receipts) |
+| **Collection API** | `GET /api/marketplace/collection` | Full inventory + summary |
+
+Pending pulls show `listingStatus: generating` with `batchPath` until the image is ready.
 
 Listing the same look again requires a new pull — instances are unique `inst_*` rows even when visuals match.
 
 ## Store boundaries
 
 ```text
-AvatarBackend.Gacha.Registry     — who owns which inst_*
-AvatarBackend.Marketplace        — auctions + hub stats (Store behaviour)
-AvatarBackend.Credits / Ledger   — balances and journal
+AvatarBackend.Gacha.Registry     — who owns which inst_* (list_inventory, transfer_ownership)
+AvatarBackend.Marketplace        — auctions + hub stats + inventory annotation
+AvatarBackend.Credits / Ledger   — balances and journal (bid escrow, settlement)
 AvatarBackend.Batches            — image generation jobs
 ```
 

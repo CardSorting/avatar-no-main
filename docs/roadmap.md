@@ -18,7 +18,7 @@ Rough sequencing for contributors — not hard release dates.
 | Milestone | Theme | Key deliverables | Status |
 |-----------|-------|------------------|--------|
 | **M0** | Marketplace UX foundation | Browse, closing soon, recent sales, my activity, sell, polling, presenter labels | **Done** |
-| **M1** | Marketplace realtime & quality | PubSub bids, LiveView tests, client countdown hook | **Done** (12 LiveView tests) |
+| **M1** | Marketplace realtime & quality | PubSub bids, LiveView tests, client countdown hook | **Done** (17+ LiveView tests) |
 | **M2** | Content completeness | All 9 character portraits; rotation exhaustion copy | **Done** |
 | **M3** | Integrator & ops | Marketplace OpenAPI, CI on PR, Firestore staging soak | In progress (CI + OpenAPI done) |
 | **M4** | Engagement & growth | Saved listings, email/push watchlist, price history | In progress (saved listings + price history shipped) |
@@ -45,15 +45,21 @@ What the app does today — documented in detail in the linked guides.
 
 ### Marketplace
 
-- OpenSea-style collection browse, eBay-style closing soon / my activity, game-market sell-from-inventory
+- OpenSea-style collection browse, eBay-style closing soon / my activity, game-market **sell-from-inventory**
+- **My avatars** hub (`/forge/collection`) — generating, owned, listed states; live refresh on pack complete
+- **Inventory-first navigation** — site header, tab badges, mobile Avatars/Activity, journey map
+- **Purchases / Sales** tabs — eBay-style receipts; dual links to My avatars on purchase cards
+- **Bid escrow** — credits held at bid time; ownership transfers on settle via `Registry.transfer_ownership/3`
+- PubSub: bids, outbid, `collectible_acquired`, `collectible_sold`, `listing_cancelled`
 - Public browse: home, closing soon, recent sales, collection hubs, listing detail
-- Signed-in: bid with credits, my activity (selling / winning / **saved**), sell, seller cancel (zero bids)
-- **Saved listings** — bookmark active auctions from listing detail; review on My activity → Saved
-- Polling-based live refresh (90s / 60s / 45s / 30s / 15s by page)
+- Signed-in: bid with credits, my activity (selling / winning / purchases / sales / **saved**), sell, seller cancel
+- **Saved listings** — bookmark active auctions; My activity → Saved
+- Polling fallback (90s / 60s / 45s / 30s / 15s by page) + PubSub for instant updates
 - Presenter-enriched human labels across UI and JSON
-- Per-character **price history** (sale + floor snapshots) on collection About tab
+- Per-character **price history** on collection About tab + API
+- **Collection API** — `GET /api/marketplace/collection`, `/my-purchases`, `/my-sales`
 - **Bid rate limiting** (15 bids/min per user) on domain + API
-- Domain tests for auctions, bids, settlement, browse
+- Domain + LiveView tests for auctions, bids, escrow, settlement, ownership, inventory
 
 → [Marketplace](marketplace.md)
 
@@ -62,7 +68,7 @@ What the app does today — documented in detail in the linked guides.
 - Firebase auth (browser session + bearer API)
 - Draft legal pages at `/legal/terms`, `/legal/privacy`, `/legal/marketplace`
 - File-backed gacha registry/watchlist; in-memory dev marketplace/batches; Firestore prod path for batches, ledger, marketplace
-- **220+** ExUnit tests; OpenAPI for batches and marketplace
+- **242+** ExUnit tests; OpenAPI for batches and marketplace
 
 → [Development](development.md), [Authentication](authentication.md), [Marketplace API](marketplace-api.md)
 
@@ -78,7 +84,8 @@ These items directly extend the current UX strategy and are called out in [Known
 | **Client-side countdown timers** | Done | `MarketplaceCountdown` hook in `priv/static/assets/marketplace.js` |
 | **Saved listings / watchlist** | Done | `Marketplace.SavedListings` + Save button on listing detail; My activity → Saved tab |
 | **Saved listing alerts (email/push)** | Planned | Ending-soon / outbid push beyond in-app PubSub flashes |
-| **LiveView test suite** | Done | `test/marketplace_live_test.exs` (12 tests) + `test/marketplace_saved_listings_test.exs` (3) |
+| **LiveView test suite** | Done | `marketplace_live_test.exs`, `forge_live_test.exs`, layout smoke tests |
+| **Inventory / ownership UX** | Done | My avatars hub, bid escrow, settlement transfer, Purchases/Sales |
 | **Price history & charts** | Done (v1) | `PriceHistory` store + collection About tab table + `GET …/price-history` API |
 | **Buy-now / fixed price** | Exploring | Today is auction-only; evaluate vs. credits escrow model |
 | **Collection offers** | Exploring | Bulk bid or offer on any listing in a hub — not in domain model |
