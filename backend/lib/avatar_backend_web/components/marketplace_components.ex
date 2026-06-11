@@ -1570,7 +1570,6 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           id={"marketplace-bid-status-#{@listing["id"]}"}
           class={["marketplace-bid-status", @bid_position_class]}
           data-listing-bid-status={@listing["id"]}
-          phx-update="ignore"
         >
           {@bid_position_label}
         </p>
@@ -1600,7 +1599,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           data-marketplace-countdown-scope
           data-listing-detail={@listing["id"]}
         >
-          <div id={"marketplace-listing-live-#{@listing["id"]}"} phx-update="ignore">
+          <div id={"marketplace-listing-live-#{@listing["id"]}"}>
             <p class="marketplace-purchase-price" data-listing-price>
               {if @listing["status"] == "sold",
                 do: Presenter.sold_price_label(@listing),
@@ -1849,7 +1848,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     </section>
 
     <div :if={@can_bid} class="marketplace-mobile-bid-bar" data-listing-mobile={@listing["id"]}>
-      <div id={"marketplace-listing-mobile-#{@listing["id"]}"} phx-update="ignore">
+      <div id={"marketplace-listing-mobile-#{@listing["id"]}"}>
         <strong data-listing-price>{@listing["priceLabel"]}</strong>
         <.marketplace_countdown listing={@listing} suffix="mobile" />
       </div>

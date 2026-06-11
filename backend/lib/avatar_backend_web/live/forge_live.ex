@@ -10,6 +10,7 @@ defmodule AvatarBackendWeb.ForgeLive do
       socket
       |> assign(:case_filter, "all")
       |> assign(:rotation_cycle_index, nil)
+      |> assign(:recent_pulls_limit, 6)
       |> GachaLiveSync.subscribe()
       |> assign_forge()
 
@@ -434,6 +435,11 @@ defmodule AvatarBackendWeb.ForgeLive do
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: payload}, socket) do
     {:noreply, GachaLiveSync.handle_pull_collected(socket, payload)}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: payload}, socket) do
+    {:noreply, GachaLiveSync.handle_rotation_tick(socket, payload)}
   end
 
   @impl true

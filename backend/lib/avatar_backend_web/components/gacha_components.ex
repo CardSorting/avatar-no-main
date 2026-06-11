@@ -100,7 +100,6 @@ defmodule AvatarBackendWeb.GachaComponents do
       <div
         id={"gacha-pull-feed-grid-#{@feed_id}"}
         class={["gacha-activity-grid", @pulls == [] && "gacha-activity-grid-hidden"]}
-        phx-update="ignore"
         data-pull-grid
       >
         <.pull_activity_card :for={pull <- @pulls} pull={pull} />
@@ -140,12 +139,7 @@ defmodule AvatarBackendWeb.GachaComponents do
 
   def live_stats_strip(assigns) do
     ~H"""
-    <div
-      id="gacha-live-stats-strip"
-      class="gacha-live-stats"
-      phx-hook="GachaLiveStats"
-      data-gacha-live-stats
-    >
+    <div id="gacha-live-stats-strip" class="gacha-live-stats" data-gacha-live-stats>
       <span><span data-stat="featured_live">{@stats.featured_live}</span> featured cases live</span>
       <span><span data-stat="cards_remaining">{@stats.cards_remaining}</span> cards remaining</span>
       <span><span data-stat="pulls_today">{@stats.pulls_today}</span> pulls in 24h</span>

@@ -64,6 +64,19 @@ defmodule AvatarBackend.Marketplace.Broadcasts do
     :ok
   end
 
+  @doc "Broadcasts when a seller lists a new auction on a character hub."
+  def listing_created(auction_map) when is_map(auction_map) do
+    payload = %{"auction" => auction_map}
+
+    Events.broadcast(character_topic(auction_map["characterId"]), "listing_created", payload)
+
+    if Presenter.ending_soon?(auction_map) do
+      Events.broadcast(ending_soon_topic(), "listing_created", payload)
+    end
+
+    :ok
+  end
+
   @doc "Broadcasts when a seller cancels before any bids."
   def cancelled(auction_map) when is_map(auction_map) do
     fan_out_auction(auction_map, "cancelled", %{"auction" => auction_map})

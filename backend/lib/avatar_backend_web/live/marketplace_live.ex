@@ -1091,6 +1091,10 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "listing_created"} = broadcast, socket) do
+    {:noreply, MarketplaceLiveSync.handle_listing_created(socket, broadcast)}
+  end
+
   def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:auction:" <> _} = broadcast, socket) do
     {:noreply, MarketplaceLiveSync.handle_auction_event(socket, broadcast)}
   end
@@ -1109,7 +1113,12 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_changed", payload: %{banner: banner}}, socket) do
-    {:noreply, assign(socket, :rotation_banner, banner)}
+    {:noreply, GachaLiveSync.handle_rotation_changed(socket, %{banner: banner})}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: payload}, socket) do
+    {:noreply, GachaLiveSync.handle_rotation_tick(socket, payload)}
   end
 
   @impl true
@@ -1307,16 +1316,21 @@ defmodule AvatarBackendWeb.MarketplaceLive do
               |> assign(:credits, user_credits(socket))
               |> refresh_related_listings(character_id, auction_id)
 
-            cond do
-              was_winning and not now_winning and listing["active"] ->
-                put_flash(socket, :error, "You've been outbid — your credits were returned")
+            socket =
+              cond do
+                was_winning and not now_winning and listing["active"] ->
+                  put_flash(socket, :error, "You've been outbid — your credits were returned")
 
-              old_listing["active"] and not listing["active"] ->
-                put_flash(socket, :info, "This auction has ended")
+                old_listing["active"] and not listing["active"] ->
+                  put_flash(socket, :info, "This auction has ended")
 
-              true ->
-                socket
-            end
+                true ->
+                  socket
+              end
+
+            socket
+            |> assign(:last_live_sync_at, System.monotonic_time(:millisecond))
+            |> MarketplaceLiveSync.touch_live_sync()
 
           _ ->
             socket
@@ -1431,7 +1445,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
          socket
          |> reload_listing_page(listing["characterId"], listing["id"])
          |> assign_winning_count()
-         |> MarketplaceLiveSync.push_live_stats()
+         |> MarketplaceLiveSync.touch_live_sync()
          |> put_flash(:info, "Bid placed — you're the high bidder at #{amount} credits")}
 
       {:error, :bid_too_low} ->
@@ -1930,10 +1944,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   defp load_rotation_banner do
-    case Gacha.rotation_banner() do
-      {:ok, banner} -> banner
-      _ -> nil
-    end
+    AvatarBackendWeb.LiveUiSync.unwrap_rotation_banner(Gacha.rotation_banner())
   end
 
   defp reload_listing_page(socket, character_id, auction_id) do
@@ -1946,7 +1957,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> assign(:bid_amount, listing["minimumBid"])
       |> assign(:credits, user_credits(socket))
       |> assign(:last_live_sync_at, System.monotonic_time(:millisecond))
-      |> MarketplaceLiveSync.push_listing_updated(listing, :bid)
+      |> MarketplaceLiveSync.touch_live_sync()
     else
       _ -> socket
     end

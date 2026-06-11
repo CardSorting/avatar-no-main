@@ -284,7 +284,9 @@ defmodule AvatarBackend.Marketplace do
          {:ok, auction} <- build_auction(seller_uid, entry, character, attrs),
          :ok <- store().create_auction(auction),
          :ok <- refresh_character_hub(entry.character_id) do
-      {:ok, Auction.to_map(auction)}
+      map = Auction.to_map(auction)
+      Broadcasts.listing_created(map)
+      {:ok, map}
     end
   end
 

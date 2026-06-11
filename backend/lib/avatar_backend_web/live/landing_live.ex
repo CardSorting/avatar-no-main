@@ -4,7 +4,9 @@ defmodule AvatarBackendWeb.LandingLive do
   import AvatarBackendWeb.LandingComponents
 
   alias AvatarBackend.{Gacha, Marketplace}
-  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, Landing.PreviewAvatars}
+  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, Landing.PreviewAvatars, LiveUiSync}
+
+  @marketplace_overview_refresh_ms 90_000
 
   @impl true
   def mount(_params, _session, socket) do
@@ -13,16 +15,17 @@ defmodule AvatarBackendWeb.LandingLive do
     recent_pulls = Gacha.recent_pulls(8)
     marketplace_overview = load_marketplace_overview()
 
-    {:ok,
-     socket
-     |> GachaLiveSync.subscribe()
-     |> assign(
+    socket =
+      socket
+      |> GachaLiveSync.subscribe()
+      |> assign(
        page_title: "galx.ai — Pull, Collect & Trade Avatar Collections",
        rotation_banner: banner,
        gacha_live_stats: live_stats,
        marketplace_overview: marketplace_overview,
        hero_character: hero_character(banner),
        recent_pulls: recent_pulls,
+       recent_pulls_limit: 8,
        preview_avatars: PreviewAvatars.from_banner(banner),
        preview_category_tabs: PreviewAvatars.category_tabs(banner),
        preview_rotation_tabs: PreviewAvatars.rotation_tabs(),
@@ -30,12 +33,38 @@ defmodule AvatarBackendWeb.LandingLive do
        preview_rotation: "live",
        visible_previews: preview_visible(banner, "all", "live"),
        toast_message: nil
-     )}
+     )
+
+    if connected?(socket) do
+      Process.send_after(self(), :refresh_marketplace_overview, @marketplace_overview_refresh_ms)
+    end
+
+    {:ok, socket}
+  end
+
+  @impl true
+  def handle_info(:refresh_marketplace_overview, socket) do
+    if connected?(socket) do
+      Process.send_after(self(), :refresh_marketplace_overview, @marketplace_overview_refresh_ms)
+    end
+
+    {:noreply, assign(socket, :marketplace_overview, load_marketplace_overview())}
   end
 
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: payload}, socket) do
-    {:noreply, GachaLiveSync.handle_pull_collected(socket, payload)}
+    socket = GachaLiveSync.handle_pull_collected(socket, payload)
+    banner = socket.assigns.rotation_banner
+
+    {:noreply,
+     socket
+     |> assign(:hero_character, hero_character(banner))
+     |> refresh_previews(banner)}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: payload}, socket) do
+    {:noreply, GachaLiveSync.handle_rotation_tick(socket, payload)}
   end
 
   @impl true
@@ -43,7 +72,6 @@ defmodule AvatarBackendWeb.LandingLive do
     {:noreply,
      socket
      |> GachaLiveSync.handle_rotation_changed(%{banner: banner})
-     |> assign(:gacha_live_stats, Gacha.live_stats())
      |> assign(:hero_character, hero_character(banner))
      |> refresh_previews(banner)}
   end
@@ -80,12 +108,7 @@ defmodule AvatarBackendWeb.LandingLive do
             </div>
 
             <div class="landing-stats">
-              <div
-                id="gacha-hero-stats"
-                class="landing-stats-live"
-                phx-hook="GachaLiveStats"
-                data-gacha-live-stats
-              >
+              <div id="gacha-hero-stats" class="landing-stats-live" data-gacha-live-stats>
                 <span>🟢 <span data-stat="featured_live">{@gacha_live_stats.featured_live}</span> Collections Live</span>
                 <span>📦 <span data-stat="cards_remaining">{@gacha_live_stats.cards_remaining}</span> Cards in Pool</span>
                 <span>🎴 <span data-stat="pulls_today">{@gacha_live_stats.pulls_today}</span> Pulls in 24h</span>
@@ -142,12 +165,7 @@ defmodule AvatarBackendWeb.LandingLive do
     {:noreply, refresh_preview_filters(socket, preview_category: "all", preview_rotation: "live")}
   end
 
-  defp load_rotation_banner do
-    case Gacha.rotation_banner() do
-      {:ok, banner} -> banner
-      _ -> nil
-    end
-  end
+  defp load_rotation_banner, do: LiveUiSync.unwrap_rotation_banner(Gacha.rotation_banner())
 
   defp refresh_preview_filters(socket, overrides) do
     socket = assign(socket, overrides)

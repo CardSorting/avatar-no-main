@@ -1,13 +1,19 @@
 defmodule AvatarBackendWeb.GachaLiveSync do
-  @moduledoc false
+  @moduledoc """
+  PubSub → assign bridge for gacha discovery surfaces (landing, forge, marketplace).
+
+  Server assigns are the source of truth. Hooks only drive countdown timers on
+  `phx-update="ignore"` faces; pull feeds and stat strips render from `@assigns`.
+  """
 
   import Phoenix.Component, only: [assign: 3]
-  import Phoenix.LiveView, only: [connected?: 1, put_flash: 3, push_event: 3]
+  import Phoenix.LiveView, only: [connected?: 1, put_flash: 3]
 
   alias AvatarBackend.Events
   alias AvatarBackend.Gacha
-  alias AvatarBackend.Gacha.{Broadcasts, Presenter}
+  alias AvatarBackend.Gacha.Broadcasts
   alias AvatarBackend.Marketplace
+  alias AvatarBackendWeb.LiveUiSync
 
   def subscribe(socket) do
     if connected?(socket) do
@@ -19,13 +25,14 @@ defmodule AvatarBackendWeb.GachaLiveSync do
   end
 
   def handle_pull_collected(socket, %{pull: pull, stats: stats}) do
-    recent_pulls = prepend_pull(Map.get(socket.assigns, :recent_pulls, []), pull)
+    limit = LiveUiSync.recent_pulls_limit(socket.assigns)
+    recent_pulls = prepend_pull(Map.get(socket.assigns, :recent_pulls, []), pull, limit)
 
     socket
     |> assign(:recent_pulls, recent_pulls)
     |> assign(:gacha_live_stats, stats)
+    |> refresh_rotation_banner()
     |> sync_forge_stats(stats)
-    |> push_pull_events(pull, stats)
     |> maybe_refresh_owner_collection(pull)
   end
 
@@ -83,11 +90,11 @@ defmodule AvatarBackendWeb.GachaLiveSync do
   end
 
   def handle_rotation_changed(socket, %{banner: banner}) do
-    stats = Map.get(socket.assigns, :gacha_live_stats) || %{}
+    stats = Gacha.live_stats() |> Map.put(:featured_live, featured_live(banner))
 
     socket
     |> assign(banner_key(socket), banner)
-    |> assign(:gacha_live_stats, Map.put(stats, :featured_live, featured_live(banner)))
+    |> assign(:gacha_live_stats, stats)
   end
 
   defp banner_key(%{assigns: %{banner: _}}), do: :banner
@@ -99,21 +106,35 @@ defmodule AvatarBackendWeb.GachaLiveSync do
 
   defp featured_live(_), do: 0
 
-  defp prepend_pull(pulls, pull, limit \\ 8) do
-    [pull | Enum.reject(pulls, &(&1.id == pull.id))] |> Enum.take(limit)
-  end
+  defp refresh_rotation_banner(socket) do
+    if rotation_banner_assign?(socket) do
+      case LiveUiSync.unwrap_rotation_banner(Gacha.rotation_banner()) do
+        banner when is_map(banner) ->
+          stats =
+            case Map.get(socket.assigns, :gacha_live_stats) do
+              %{} = existing -> Map.put(existing, :featured_live, featured_live(banner))
+              _ -> Map.put(Gacha.live_stats(), :featured_live, featured_live(banner))
+            end
 
-  defp push_pull_events(socket, pull, stats) do
-    if connected?(socket) do
-      [pull_json] = Presenter.recent_pulls([pull])
+          socket
+          |> assign(banner_key(socket), banner)
+          |> assign(:gacha_live_stats, stats)
 
-      push_event(socket, "gacha_pull_collected", %{
-        pull: pull_json,
-        stats: Presenter.live_stats(stats)
-      })
+        nil ->
+          socket
+      end
     else
       socket
     end
+  end
+
+  defp rotation_banner_assign?(socket) do
+    assigns = socket.assigns
+    Map.has_key?(assigns, :banner) or Map.has_key?(assigns, :rotation_banner)
+  end
+
+  defp prepend_pull(pulls, pull, limit) do
+    [pull | Enum.reject(pulls, &(&1.id == pull.id))] |> Enum.take(limit)
   end
 
   def clear_highlight(socket), do: socket
