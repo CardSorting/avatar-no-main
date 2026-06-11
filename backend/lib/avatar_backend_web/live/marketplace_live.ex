@@ -34,11 +34,19 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   @listing_refresh_ms 30_000
   @listing_refresh_urgent_ms 15_000
+  @listing_refresh_idle_ms 60_000
+  @listing_refresh_urgent_idle_ms 30_000
   @collection_refresh_ms 45_000
+  @collection_refresh_idle_ms 90_000
   @activity_refresh_ms 60_000
+  @activity_refresh_idle_ms 120_000
   @ending_soon_refresh_ms 45_000
+  @ending_soon_refresh_idle_ms 90_000
   @index_refresh_ms 90_000
+  @index_refresh_idle_ms 180_000
   @recent_sales_refresh_ms 60_000
+  @live_sync_grace_ms 120_000
+  @poll_pause_retry_ms 5_000
 
   @impl true
   def mount(_params, _session, socket) do
@@ -78,7 +86,9 @@ defmodule AvatarBackendWeb.MarketplaceLive do
      |> assign(:character_floors, %{})
      |> assign(:price_history, [])
      |> assign(:ending_soon_count, ending_soon_count)
-     |> assign(:winning_count, 0)}
+     |> assign(:winning_count, 0)
+     |> assign(:last_live_sync_at, nil)
+     |> assign(:poll_paused, false)}
   end
 
   @impl true
@@ -118,7 +128,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
     socket =
       if Phoenix.LiveView.connected?(socket) and action == :ending_soon do
-        MarketplaceLiveSync.subscribe_listings(socket, socket.assigns.listings)
+        MarketplaceLiveSync.subscribe_ending_soon_feed(socket)
       else
         socket
       end
@@ -128,10 +138,17 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         socket =
           if socket.assigns[:listing] do
             auction_id = get_in(socket.assigns, [:listing, "listing", "id"])
+            character_id = get_in(socket.assigns, [:listing, "character", "id"])
 
             socket
             |> MarketplaceLiveSync.subscribe_listing(auction_id)
-            |> MarketplaceLiveSync.subscribe_listings(socket.assigns.related_listings || [])
+            |> then(fn sock ->
+              if is_binary(character_id) do
+                MarketplaceLiveSync.subscribe_character(sock, character_id)
+              else
+                sock
+              end
+            end)
           else
             socket
           end
@@ -164,8 +181,14 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       end
 
     socket =
-      if Phoenix.LiveView.connected?(socket) and action == :index and is_binary(socket.assigns.user_id) do
-        MarketplaceLiveSync.subscribe_user(socket, socket.assigns.user_id)
+      if Phoenix.LiveView.connected?(socket) and action == :index do
+        socket = MarketplaceLiveSync.subscribe_ending_soon_feed(socket)
+
+        if is_binary(socket.assigns.user_id) do
+          MarketplaceLiveSync.subscribe_user(socket, socket.assigns.user_id)
+        else
+          socket
+        end
       else
         socket
       end
@@ -429,7 +452,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> assign(:mobile_nav_active, mobile_nav_tab(assigns.live_action))
 
     ~H"""
-    <div class="marketplace">
+    <div class="marketplace" id="marketplace-live" phx-hook="MarketplaceLiveStats">
       <MarketplaceComponents.nav_tabs
         active={@nav_active}
         signed_in={is_binary(@user_id) and @user_id != ""}
@@ -596,14 +619,14 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         <a href={~p"/marketplace/ending-soon"} class="marketplace-link">View all {@overview["endingSoonCount"]}</a>
       </div>
       <p class="marketplace-section-lead">These listings end within the next hour.</p>
-      <div class="marketplace-listing-grid">
+      <MarketplaceComponents.listing_grid sort="ending_soon">
         <MarketplaceComponents.listing_card
           :for={listing <- @overview["endingSoon"]}
           listing={listing}
           show_collection
           user_id={@user_id}
         />
-      </div>
+      </MarketplaceComponents.listing_grid>
     </section>
 
     <section :if={@active_collections != [] and @browse_view != "listings"} class="panel">
@@ -706,14 +729,14 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         <MarketplaceComponents.sort_select options={@sort_options} value={@sort} />
       </div>
       <MarketplaceComponents.ending_soon_refresh_note :if={@listings != []} />
-      <div :if={@listings != []} class="marketplace-listing-grid">
+      <MarketplaceComponents.listing_grid :if={@listings != []} sort={@sort}>
         <MarketplaceComponents.listing_card
           :for={listing <- @listings}
           listing={listing}
           show_collection
           user_id={@user_id}
         />
-      </div>
+      </MarketplaceComponents.listing_grid>
       <MarketplaceComponents.empty_ending_soon :if={@listings == []} />
     </section>
 
@@ -840,14 +863,14 @@ defmodule AvatarBackendWeb.MarketplaceLive do
             />
             <MarketplaceComponents.collection_tip :if={@filtered_listings != []} />
             <MarketplaceComponents.collection_refresh_note :if={@filtered_listings != []} />
-            <div :if={@filtered_listings != []} class="marketplace-listing-grid">
+            <MarketplaceComponents.listing_grid :if={@filtered_listings != []} sort={@sort}>
               <MarketplaceComponents.listing_card
                 :for={listing <- @filtered_listings}
                 listing={listing}
                 character_id={@character_id}
                 user_id={@user_id}
               />
-            </div>
+            </MarketplaceComponents.listing_grid>
             <MarketplaceComponents.empty_listings
               :if={@filtered_listings == []}
               title={empty_listings_title(@listing_filter)}
@@ -1248,6 +1271,15 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   @impl true
   def handle_info(:refresh_activity, socket) do
+    if socket.assigns[:poll_paused] do
+      Process.send_after(self(), :refresh_activity, @poll_pause_retry_ms)
+      {:noreply, socket}
+    else
+      do_refresh_activity(socket)
+    end
+  end
+
+  defp do_refresh_activity(socket) do
     if socket.assigns.live_action == :my and is_binary(socket.assigns.user_id) do
       uid = socket.assigns.user_id
       old_winning_ids = MapSet.new(Enum.map(socket.assigns.my_bidding, & &1["id"]))
@@ -1312,7 +1344,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           _ -> socket
         end
 
-      Process.send_after(self(), :refresh_activity, @activity_refresh_ms)
+      Process.send_after(self(), :refresh_activity, poll_interval(@activity_refresh_ms, @activity_refresh_idle_ms, socket))
       {:noreply, socket}
     else
       {:noreply, socket}
@@ -1321,6 +1353,15 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   @impl true
   def handle_info(:refresh_recent_sales, socket) do
+    if socket.assigns[:poll_paused] do
+      Process.send_after(self(), :refresh_recent_sales, @poll_pause_retry_ms)
+      {:noreply, socket}
+    else
+      do_refresh_recent_sales(socket)
+    end
+  end
+
+  defp do_refresh_recent_sales(socket) do
     if socket.assigns.live_action == :recent_sales do
       socket =
         with {:ok, sales} <- Marketplace.recent_sales(24),
@@ -1342,6 +1383,15 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   @impl true
   def handle_info(:refresh_index, socket) do
+    if socket.assigns[:poll_paused] do
+      Process.send_after(self(), :refresh_index, @poll_pause_retry_ms)
+      {:noreply, socket}
+    else
+      do_refresh_index(socket)
+    end
+  end
+
+  defp do_refresh_index(socket) do
     if socket.assigns.live_action == :index do
       socket =
         with {:ok, overview} <- Marketplace.overview(),
@@ -1357,7 +1407,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           _ -> socket
         end
 
-      Process.send_after(self(), :refresh_index, @index_refresh_ms)
+      Process.send_after(self(), :refresh_index, poll_interval(@index_refresh_ms, @index_refresh_idle_ms, socket))
       {:noreply, socket}
     else
       {:noreply, socket}
@@ -1366,6 +1416,15 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   @impl true
   def handle_info(:refresh_ending_soon, socket) do
+    if socket.assigns[:poll_paused] do
+      Process.send_after(self(), :refresh_ending_soon, @poll_pause_retry_ms)
+      {:noreply, socket}
+    else
+      do_refresh_ending_soon(socket)
+    end
+  end
+
+  defp do_refresh_ending_soon(socket) do
     if socket.assigns.live_action == :ending_soon do
       socket =
         with {:ok, listings} <-
@@ -1379,7 +1438,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           _ -> socket
         end
 
-      Process.send_after(self(), :refresh_ending_soon, @ending_soon_refresh_ms)
+      Process.send_after(self(), :refresh_ending_soon, poll_interval(@ending_soon_refresh_ms, @ending_soon_refresh_idle_ms, socket))
       {:noreply, socket}
     else
       {:noreply, socket}
@@ -1388,6 +1447,15 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   @impl true
   def handle_info(:refresh_collection, socket) do
+    if socket.assigns[:poll_paused] do
+      Process.send_after(self(), :refresh_collection, @poll_pause_retry_ms)
+      {:noreply, socket}
+    else
+      do_refresh_collection(socket)
+    end
+  end
+
+  defp do_refresh_collection(socket) do
     if socket.assigns.live_action == :character and socket.assigns.character do
       character_id = socket.assigns.character["character"]["id"]
 
@@ -1413,7 +1481,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           socket
         end
 
-      Process.send_after(self(), :refresh_collection, @collection_refresh_ms)
+      Process.send_after(self(), :refresh_collection, poll_interval(@collection_refresh_ms, @collection_refresh_idle_ms, socket))
       {:noreply, socket}
     else
       {:noreply, socket}
@@ -1422,6 +1490,15 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   @impl true
   def handle_info(:refresh_listing, socket) do
+    if socket.assigns[:poll_paused] do
+      Process.send_after(self(), :refresh_listing, @poll_pause_retry_ms)
+      {:noreply, socket}
+    else
+      do_refresh_listing(socket)
+    end
+  end
+
+  defp do_refresh_listing(socket) do
     if socket.assigns.live_action == :listing and socket.assigns.listing do
       character_id = socket.assigns.listing["character"]["id"]
       auction_id = socket.assigns.listing["listing"]["id"]
@@ -1457,13 +1534,13 @@ defmodule AvatarBackendWeb.MarketplaceLive do
             socket
         end
 
-      refresh_ms =
+      {base_ms, idle_ms} =
         case socket.assigns.listing do
-          %{"listing" => %{"endingSoon" => true}} -> @listing_refresh_urgent_ms
-          _ -> @listing_refresh_ms
+          %{"listing" => %{"endingSoon" => true}} -> {@listing_refresh_urgent_ms, @listing_refresh_urgent_idle_ms}
+          _ -> {@listing_refresh_ms, @listing_refresh_idle_ms}
         end
 
-      Process.send_after(self(), :refresh_listing, refresh_ms)
+      Process.send_after(self(), :refresh_listing, poll_interval(base_ms, idle_ms, socket))
       {:noreply, socket}
     else
       {:noreply, socket}
@@ -1478,7 +1555,13 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> assign(:page_loading, false)
       |> then(fn sock ->
         if Phoenix.LiveView.connected?(sock) do
-          MarketplaceLiveSync.subscribe_listings(sock, sock.assigns.listings)
+          character_id = get_in(sock.assigns, [:character, "character", "id"])
+
+          if is_binary(character_id) do
+            MarketplaceLiveSync.subscribe_character(sock, character_id)
+          else
+            sock
+          end
         else
           sock
         end
@@ -1496,6 +1579,14 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     {:noreply, MarketplaceLiveSync.handle_auction_event(socket, broadcast)}
   end
 
+  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:character:" <> _} = broadcast, socket) do
+    {:noreply, MarketplaceLiveSync.handle_auction_event(socket, broadcast)}
+  end
+
+  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:ending_soon"} = broadcast, socket) do
+    {:noreply, MarketplaceLiveSync.handle_auction_event(socket, broadcast)}
+  end
+
   def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:user:" <> _} = broadcast, socket) do
     {:noreply, MarketplaceLiveSync.handle_user_event(socket, broadcast)}
   end
@@ -1508,6 +1599,12 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: payload}, socket) do
     {:noreply, GachaLiveSync.handle_pull_collected(socket, payload)}
+  end
+
+  @impl true
+  def handle_event("marketplace_visibility", %{"visible" => visible}, socket) do
+    paused = visible not in [true, "true"]
+    {:noreply, assign(socket, :poll_paused, paused)}
   end
 
   @impl true
@@ -1595,11 +1692,12 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     amount = listing["minimumBid"]
 
     case Marketplace.place_bid(uid, listing["characterId"], listing["id"], amount) do
-      {:ok, _} ->
+        {:ok, _} ->
         {:noreply,
          socket
          |> reload_listing_page(listing["characterId"], listing["id"])
          |> assign_winning_count()
+         |> MarketplaceLiveSync.push_live_stats()
          |> put_flash(:info, "Bid placed — you're the high bidder at #{amount} credits")}
 
       {:error, :bid_too_low} ->
@@ -1736,6 +1834,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
        socket
        |> reload_listing_page(listing["characterId"], listing["id"])
        |> assign_winning_count()
+       |> MarketplaceLiveSync.push_live_stats()
        |> put_flash(:info, "Bid placed — you're the high bidder at #{parsed} credits")}
     else
       {:error, :bid_too_low} ->
@@ -2010,9 +2109,20 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> refresh_related_listings(character_id, auction_id)
       |> assign(:bid_amount, listing["minimumBid"])
       |> assign(:credits, user_credits(socket))
+      |> assign(:last_live_sync_at, System.monotonic_time(:millisecond))
       |> MarketplaceLiveSync.push_listing_updated(listing, :bid)
     else
       _ -> socket
+    end
+  end
+
+  defp poll_interval(base_ms, idle_ms, socket) do
+    case socket.assigns[:last_live_sync_at] do
+      ts when is_integer(ts) ->
+        if System.monotonic_time(:millisecond) - ts < @live_sync_grace_ms, do: idle_ms, else: base_ms
+
+      _ ->
+        base_ms
     end
   end
 

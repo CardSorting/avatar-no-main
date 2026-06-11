@@ -231,9 +231,20 @@ function patchListingCard(card, listing) {
   }
 }
 
-function patchListingDetail(scope, listing) {
+function patchListingDetail(scope, listing, reason) {
   flashListingValue(scope.querySelector("[data-listing-price]"), listing.priceLabel);
   flashListingValue(scope.querySelector("[data-listing-meta]"), listing.purchaseMetaLabel);
+
+  const bidStatus = scope.closest(".marketplace-detail")?.querySelector(`[data-listing-bid-status="${listing.id}"]`);
+
+  if (bidStatus && listing.bidPositionLabel) {
+    flashListingValue(bidStatus, listing.bidPositionLabel);
+    bidStatus.hidden = listing.bidPositionLabel === "";
+    bidStatus.classList.toggle("marketplace-bid-status-winning", listing.bidPosition === "winning");
+    bidStatus.classList.toggle("marketplace-bid-status-owner", listing.bidPosition === "owner");
+  } else if (bidStatus && listing.bidPosition === "open") {
+    bidStatus.hidden = true;
+  }
 
   const input = scope.querySelector("#bid-amount-input");
 
@@ -252,22 +263,162 @@ function patchListingDetail(scope, listing) {
     const label = listing.minimumBidLabel || listing.minimumBid;
     flashListingValue(quickBid, `Bid ${label} now`);
   }
+
+  if (reason === "settled" || reason === "cancelled" || listing.active === false) {
+    scope.querySelector(".marketplace-bid-form")?.setAttribute("hidden", "hidden");
+  }
 }
 
-window.addEventListener("phx:marketplace_listing_updated", (event) => {
-  const listing = event.detail?.listing;
+function patchListingMobile(mobile, listing) {
+  flashListingValue(mobile.querySelector("[data-listing-price]"), listing.priceLabel);
 
-  if (!listing?.id) {
+  const mobileBid = mobile.querySelector("[data-listing-mobile-bid]");
+
+  if (mobileBid && listing.minimumBid != null) {
+    const label = listing.minimumBidLabel || listing.minimumBid;
+    flashListingValue(mobileBid, `Bid ${label}`);
+  }
+}
+
+function applyMarketplaceStat(root, key, value) {
+  if (value == null) {
     return;
   }
 
-  document.querySelectorAll(`[data-listing-card="${listing.id}"]`).forEach((card) => {
-    patchListingCard(card, listing);
+  root.querySelectorAll(`[data-marketplace-stat="${key}"]`).forEach((el) => {
+    const next =
+      key === "credits" && typeof value === "number"
+        ? `${value} ${value === 1 ? "credit" : "credits"} available`
+        : String(value);
+
+    if (el.textContent === next) {
+      return;
+    }
+
+    el.textContent = next;
+    el.classList.add("is-ticking");
+
+    if (key === "ending_soon_count" || key === "winning_count") {
+      el.hidden = Number(value) === 0;
+    }
+
+    window.setTimeout(() => el.classList.remove("is-ticking"), 320);
+  });
+}
+
+function patchListingLifecycle(card, listing, reason) {
+  const link = card.querySelector(".marketplace-listing-card");
+
+  if (reason === "settled" || reason === "cancelled" || listing.active === false) {
+    card.hidden = true;
+
+    if (link) {
+      link.classList.add("marketplace-listing-card-sold");
+      link.classList.remove("marketplace-listing-card-winning");
+    }
+
+    return;
+  }
+
+  if (!link) {
+    return;
+  }
+}
+
+function maybeReorderListingGrid(root, listing) {
+  const card = root.querySelector(`[data-listing-card="${listing.id}"]`);
+
+  if (!card) {
+    return;
+  }
+
+  if (listing.currentBid != null) {
+    card.dataset.listingBid = String(listing.currentBid);
+  }
+
+  const grid = card.closest("[data-listing-grid]");
+
+  if (!grid) {
+    return;
+  }
+
+  const sort = grid.dataset.listingSort;
+
+  if (sort !== "price_asc" && sort !== "price_desc") {
+    return;
+  }
+
+  const cards = [...grid.querySelectorAll("[data-listing-card]")];
+
+  cards.sort((a, b) => {
+    const aBid = Number(a.dataset.listingBid || 0);
+    const bBid = Number(b.dataset.listingBid || 0);
+    return sort === "price_asc" ? aBid - bBid : bBid - aBid;
   });
 
-  document.querySelectorAll(`[data-listing-detail="${listing.id}"]`).forEach((detail) => {
-    patchListingDetail(detail, listing);
-  });
-});
+  cards.forEach((entry) => grid.appendChild(entry));
+}
+
+MarketplaceHooks.MarketplaceLiveStats = {
+  mounted() {
+    this.syncVisibility = () => {
+      this.pushEvent("marketplace_visibility", {
+        visible: document.visibilityState === "visible",
+      });
+    };
+
+    document.addEventListener("visibilitychange", this.syncVisibility);
+    this.syncVisibility();
+
+    this.handleEvent("marketplace_live_stats", (stats) => {
+      this.applyStats(stats);
+    });
+
+    this.handleEvent("marketplace_listing_updated", ({ listing, reason }) => {
+      if (!listing?.id) {
+        return;
+      }
+
+      this.patchListing(listing, reason);
+    });
+  },
+
+  destroyed() {
+    document.removeEventListener("visibilitychange", this.syncVisibility);
+  },
+
+  applyStats(stats) {
+    if (!stats) {
+      return;
+    }
+
+    const values = {
+      credits: stats.credits,
+      winning_count: stats.winningCount,
+      ending_soon_count: stats.endingSoonCount,
+    };
+
+    Object.entries(values).forEach(([key, value]) => {
+      applyMarketplaceStat(this.el, key, value);
+    });
+  },
+
+  patchListing(listing, reason) {
+    this.el.querySelectorAll(`[data-listing-card="${listing.id}"]`).forEach((card) => {
+      patchListingCard(card, listing);
+      patchListingLifecycle(card, listing, reason);
+    });
+
+    this.el.querySelectorAll(`[data-listing-detail="${listing.id}"]`).forEach((detail) => {
+      patchListingDetail(detail, listing, reason);
+    });
+
+    this.el.querySelectorAll(`[data-listing-mobile="${listing.id}"]`).forEach((mobile) => {
+      patchListingMobile(mobile, listing);
+    });
+
+    maybeReorderListingGrid(this.el, listing);
+  },
+};
 
 window.AvatarHooks = Object.assign(window.AvatarHooks || {}, MarketplaceHooks);

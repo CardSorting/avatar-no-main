@@ -370,6 +370,8 @@ defmodule AvatarBackend.Marketplace.Presenter do
   def listing_event(listing, viewer_uid \\ nil) when is_map(listing) do
     listing = if Map.has_key?(listing, "priceLabel"), do: listing, else: enrich_auction_map(listing)
 
+    {bid_position, bid_position_label} = bid_position(viewer_uid, listing)
+
     %{
       "id" => listing["id"],
       "characterId" => listing["characterId"],
@@ -388,6 +390,8 @@ defmodule AvatarBackend.Marketplace.Presenter do
       "startsAt" => listing["startsAt"],
       "cardActionLabel" => listing["cardActionLabel"],
       "bidActionLabel" => listing["bidActionLabel"],
+      "bidPosition" => Atom.to_string(bid_position),
+      "bidPositionLabel" => bid_position_label,
       "viewerWinning" => viewer_winning?(listing, viewer_uid),
       "viewerOwner" => viewer_uid != nil and listing["sellerUid"] == viewer_uid
     }

@@ -3,8 +3,14 @@ defmodule AvatarBackend.Marketplace.Broadcasts do
   PubSub topics for live marketplace bid and settlement updates.
   """
   alias AvatarBackend.Events
+  alias AvatarBackend.Marketplace.Presenter
 
   def auction_topic(auction_id) when is_binary(auction_id), do: "marketplace:auction:" <> auction_id
+
+  def character_topic(character_id) when is_binary(character_id),
+    do: "marketplace:character:" <> character_id
+
+  def ending_soon_topic, do: "marketplace:ending_soon"
 
   def user_topic(uid) when is_binary(uid), do: "marketplace:user:" <> uid
 
@@ -13,11 +19,13 @@ defmodule AvatarBackend.Marketplace.Broadcasts do
     previous_uid = Keyword.get(opts, :previous_bidder_uid)
     previous_bid = Keyword.get(opts, :previous_bid, 0)
 
-    Events.broadcast(auction_topic(auction_map["id"]), "bid_placed", %{
+    payload = %{
       "auction" => auction_map,
       "previousHighestBidderUid" => previous_uid,
       "previousBid" => previous_bid
-    })
+    }
+
+    fan_out_auction(auction_map, "bid_placed", payload)
 
     if is_binary(previous_uid) and previous_uid != "" and previous_uid != auction_map["highestBidderUid"] do
       Events.broadcast(user_topic(previous_uid), "outbid", %{
@@ -38,7 +46,7 @@ defmodule AvatarBackend.Marketplace.Broadcasts do
 
   @doc "Broadcasts when an auction settles (sold or expired)."
   def settled(auction_map) when is_map(auction_map) do
-    Events.broadcast(auction_topic(auction_map["id"]), "settled", %{"auction" => auction_map})
+    fan_out_auction(auction_map, "settled", %{"auction" => auction_map})
 
     if auction_map["status"] == "sold" do
       inventory_payload = %{
@@ -58,12 +66,30 @@ defmodule AvatarBackend.Marketplace.Broadcasts do
 
   @doc "Broadcasts when a seller cancels before any bids."
   def cancelled(auction_map) when is_map(auction_map) do
-    Events.broadcast(auction_topic(auction_map["id"]), "cancelled", %{"auction" => auction_map})
+    fan_out_auction(auction_map, "cancelled", %{"auction" => auction_map})
 
     Events.broadcast(user_topic(auction_map["sellerUid"]), "listing_cancelled", %{
       "auction" => auction_map,
       "collectibleId" => auction_map["collectibleId"]
     })
+
+    :ok
+  end
+
+  defp fan_out_auction(auction_map, event, payload) when is_map(auction_map) do
+    Events.broadcast(auction_topic(auction_map["id"]), event, payload)
+    Events.broadcast(character_topic(auction_map["characterId"]), event, payload)
+
+    cond do
+      event in ["settled", "cancelled"] ->
+        Events.broadcast(ending_soon_topic(), event, payload)
+
+      event == "bid_placed" and Presenter.ending_soon?(auction_map) ->
+        Events.broadcast(ending_soon_topic(), event, payload)
+
+      true ->
+        :ok
+    end
 
     :ok
   end

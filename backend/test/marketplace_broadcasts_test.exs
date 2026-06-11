@@ -22,6 +22,8 @@ defmodule AvatarBackend.Marketplace.BroadcastsTest do
              Marketplace.create_auction(seller, %{"collectibleId" => collectible_id, "startPrice" => 40})
 
     Events.subscribe(Broadcasts.auction_topic(auction["id"]))
+    Events.subscribe(Broadcasts.character_topic(character.id))
+    Events.subscribe(Broadcasts.ending_soon_topic())
 
     assert {:ok, _} = Credits.get_user_credits(buyer, nil)
     assert {:ok, updated} = Marketplace.place_bid(buyer, character.id, auction["id"], 40)
@@ -33,6 +35,24 @@ defmodule AvatarBackend.Marketplace.BroadcastsTest do
     }
 
     assert topic == Broadcasts.auction_topic(auction["id"])
+
+    assert_receive %Phoenix.Socket.Broadcast{
+      topic: char_topic,
+      event: "bid_placed",
+      payload: %{"auction" => ^updated}
+    }
+
+    assert char_topic == Broadcasts.character_topic(character.id)
+
+    if updated["endingSoon"] do
+      ending_topic = Broadcasts.ending_soon_topic()
+
+      assert_receive %Phoenix.Socket.Broadcast{
+        topic: ^ending_topic,
+        event: "bid_placed",
+        payload: %{"auction" => ^updated}
+      }
+    end
   end
 
   test "outbid notifies previous high bidder on user topic" do
@@ -76,11 +96,29 @@ defmodule AvatarBackend.Marketplace.BroadcastsTest do
     Process.sleep(1100)
 
     Events.subscribe(Broadcasts.auction_topic(auction["id"]))
+    Events.subscribe(Broadcasts.character_topic(character.id))
+    Events.subscribe(Broadcasts.ending_soon_topic())
 
     assert {:ok, settled} = Marketplace.settle_auction(character.id, auction["id"])
     assert settled["status"] == "sold"
 
     assert_receive %Phoenix.Socket.Broadcast{event: "settled", payload: %{"auction" => ^settled}}
+
+    assert_receive %Phoenix.Socket.Broadcast{
+      topic: char_topic,
+      event: "settled",
+      payload: %{"auction" => ^settled}
+    }
+
+    assert char_topic == Broadcasts.character_topic(character.id)
+
+    ending_topic = Broadcasts.ending_soon_topic()
+
+    assert_receive %Phoenix.Socket.Broadcast{
+      topic: ^ending_topic,
+      event: "settled",
+      payload: %{"auction" => ^settled}
+    }
   end
 
   defp seed_collected_avatar(uid) do

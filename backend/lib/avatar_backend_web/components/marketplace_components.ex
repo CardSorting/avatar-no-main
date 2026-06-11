@@ -5,6 +5,22 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   alias AvatarBackend.Marketplace.Presenter
   alias AvatarBackendWeb.LegalComponents
 
+  attr :sort, :string, default: "ending_soon"
+  attr :class, :string, default: nil
+  slot :inner_block, required: true
+
+  def listing_grid(assigns) do
+    ~H"""
+    <div
+      class={["marketplace-listing-grid", @class]}
+      data-listing-grid
+      data-listing-sort={@sort}
+    >
+      {render_slot(@inner_block)}
+    </div>
+    """
+  end
+
   attr :listing, :map, required: true
   attr :class, :string, default: nil
   attr :suffix, :string, default: "main"
@@ -56,6 +72,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           to={~p"/marketplace/ending-soon"}
           active={@active == :ending_soon}
           badge={@ending_soon_count}
+          badge_stat="ending_soon_count"
         />
         <.tab_link
           :if={@signed_in}
@@ -63,6 +80,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           to={~p"/marketplace/my"}
           active={@active == :my}
           badge={@winning_count}
+          badge_stat="winning_count"
         />
         <.tab_link
           :if={@signed_in}
@@ -80,6 +98,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   attr :to, :string, required: true
   attr :active, :boolean, default: false
   attr :badge, :integer, default: 0
+  attr :badge_stat, :string, default: nil
 
   defp tab_link(assigns) do
     ~H"""
@@ -89,7 +108,14 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       aria-current={if @active, do: "page", else: false}
     >
       {@label}
-      <span :if={@badge > 0} class="marketplace-tab-badge">{@badge}</span>
+      <span
+        :if={@badge_stat || @badge > 0}
+        class="marketplace-tab-badge"
+        data-marketplace-stat={@badge_stat}
+        hidden={@badge == 0}
+      >
+        {@badge}
+      </span>
     </a>
     """
   end
@@ -373,7 +399,13 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       >
         <span class="marketplace-mobile-nav-icon" aria-hidden="true">⏱</span>
         Soon
-        <span :if={@ending_soon_count > 0} class="marketplace-mobile-nav-badge">{@ending_soon_count}</span>
+        <span
+          class="marketplace-mobile-nav-badge"
+          data-marketplace-stat="ending_soon_count"
+          hidden={@ending_soon_count == 0}
+        >
+          {@ending_soon_count}
+        </span>
       </a>
       <a
         :if={@signed_in}
@@ -391,7 +423,13 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       >
         <span class="marketplace-mobile-nav-icon" aria-hidden="true">★</span>
         Activity
-        <span :if={@winning_count > 0} class="marketplace-mobile-nav-badge">{@winning_count}</span>
+        <span
+          class="marketplace-mobile-nav-badge"
+          data-marketplace-stat="winning_count"
+          hidden={@winning_count == 0}
+        >
+          {@winning_count}
+        </span>
       </a>
       <a
         :if={@signed_in}
@@ -562,7 +600,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       <div class="marketplace-wallet-main">
         <div>
           <span class="marketplace-wallet-label">Your balance</span>
-          <strong class="marketplace-wallet-balance">
+          <strong class="marketplace-wallet-balance" data-marketplace-stat="credits">
             {if is_integer(@credits), do: Presenter.credits_balance_label(@credits), else: "Loading…"}
           </strong>
         </div>
@@ -1299,6 +1337,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     <article
       class={["marketplace-listing-card-wrap", @can_cancel? && "marketplace-listing-card-manage"]}
       data-listing-card={@listing["id"]}
+      data-listing-bid={@listing["currentBid"] || 0}
     >
       <a
         href={
@@ -1472,7 +1511,13 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
 
       <div class="marketplace-detail-body">
         <div class={["marketplace-status-banner", @status_class]}>{@listing["statusLabel"]}</div>
-        <p :if={@bid_position_label} class={["marketplace-bid-status", @bid_position_class]}>
+        <p
+          :if={@bid_position_label}
+          id={"marketplace-bid-status-#{@listing["id"]}"}
+          class={["marketplace-bid-status", @bid_position_class]}
+          data-listing-bid-status={@listing["id"]}
+          phx-update="ignore"
+        >
           {@bid_position_label}
         </p>
         <p :if={@bid_position == :winning} class="marketplace-bid-hint marketplace-winning-hint">
@@ -1749,13 +1794,20 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       </div>
     </section>
 
-    <div :if={@can_bid} class="marketplace-mobile-bid-bar">
-      <div>
-        <strong>{@listing["priceLabel"]}</strong>
+    <div :if={@can_bid} class="marketplace-mobile-bid-bar" data-listing-mobile={@listing["id"]}>
+      <div id={"marketplace-listing-mobile-#{@listing["id"]}"} phx-update="ignore">
+        <strong data-listing-price>{@listing["priceLabel"]}</strong>
         <.marketplace_countdown listing={@listing} suffix="mobile" />
       </div>
-      <button type="button" class="button" phx-click="quick_bid" disabled={not @can_submit_bid} phx-disable-with="…">
-        Bid {@listing["minimumBid"]}
+      <button
+        type="button"
+        class="button"
+        phx-click="quick_bid"
+        disabled={not @can_submit_bid}
+        phx-disable-with="…"
+        data-listing-mobile-bid
+      >
+        Bid {@listing["minimumBidLabel"] || @listing["minimumBid"]}
       </button>
     </div>
     """
