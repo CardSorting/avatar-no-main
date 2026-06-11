@@ -117,11 +117,21 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       end
 
     socket =
+      if Phoenix.LiveView.connected?(socket) and action == :ending_soon do
+        MarketplaceLiveSync.subscribe_listings(socket, socket.assigns.listings)
+      else
+        socket
+      end
+
+    socket =
       if Phoenix.LiveView.connected?(socket) and action == :listing do
         socket =
           if socket.assigns[:listing] do
             auction_id = get_in(socket.assigns, [:listing, "listing", "id"])
-            MarketplaceLiveSync.subscribe_listing(socket, auction_id)
+
+            socket
+            |> MarketplaceLiveSync.subscribe_listing(auction_id)
+            |> MarketplaceLiveSync.subscribe_listings(socket.assigns.related_listings || [])
           else
             socket
           end
@@ -1462,6 +1472,13 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       socket
       |> apply_action(:character, params)
       |> assign(:page_loading, false)
+      |> then(fn sock ->
+        if Phoenix.LiveView.connected?(sock) do
+          MarketplaceLiveSync.subscribe_listings(sock, sock.assigns.listings)
+        else
+          sock
+        end
+      end)
 
     if Phoenix.LiveView.connected?(socket) do
       Process.send_after(self(), :refresh_collection, @collection_refresh_ms)

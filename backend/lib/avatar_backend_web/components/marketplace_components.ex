@@ -21,7 +21,14 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       data-ended-label="Ended"
       aria-live="polite"
     >
-      {@listing["timeRemainingLabel"]}
+      <span
+        id={"marketplace-countdown-face-#{@listing["id"]}-#{@suffix}"}
+        data-countdown-face
+        phx-update="ignore"
+        class="marketplace-countdown-face"
+      >
+        {@listing["timeRemainingLabel"]}
+      </span>
     </span>
     """
   end
@@ -1497,8 +1504,11 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           </p>
           <div :if={@listing["active"] and @auction_progress != nil} class="marketplace-timer-bar" aria-hidden="true">
             <span
+              id={"marketplace-timer-progress-#{@listing["id"]}"}
               class="marketplace-timer-bar-fill"
-              style={"width: #{trunc(@auction_progress * 100)}%"}
+              data-countdown-part="progress"
+              phx-update="ignore"
+              style={"transform: scaleX(#{@auction_progress})"}
             />
           </div>
           <p :if={@listing["active"]} class="marketplace-purchase-countdown">

@@ -111,6 +111,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
 
     assert html =~ "phx-hook=\"MarketplaceCountdown\""
     assert html =~ "data-ends-at="
+    assert html =~ "data-countdown-face"
     assert html =~ "Time left:"
   end
 

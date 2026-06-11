@@ -17,6 +17,15 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
     socket
   end
 
+  def subscribe_listings(socket, listings) when is_list(listings) do
+    Enum.reduce(listings, socket, fn listing, acc ->
+      case listing do
+        %{"active" => true, "id" => id} when is_binary(id) -> subscribe_listing(acc, id)
+        _ -> acc
+      end
+    end)
+  end
+
   def subscribe_user(socket, user_id) when is_binary(user_id) do
     if connected?(socket) do
       Events.subscribe(Broadcasts.user_topic(user_id))
@@ -26,27 +35,33 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
   end
 
   def handle_auction_event(socket, %Phoenix.Socket.Broadcast{event: "bid_placed", payload: payload}) do
-    case socket.assigns.live_action do
-      :listing -> reload_listing(socket, payload, :bid)
-      _ -> socket
-    end
+    dispatch_auction_event(socket, payload, :bid)
   end
 
   def handle_auction_event(socket, %Phoenix.Socket.Broadcast{event: "settled", payload: payload}) do
-    case socket.assigns.live_action do
-      :listing -> reload_listing(socket, payload, :settled)
-      _ -> socket
-    end
+    dispatch_auction_event(socket, payload, :settled)
   end
 
   def handle_auction_event(socket, %Phoenix.Socket.Broadcast{event: "cancelled", payload: payload}) do
-    case socket.assigns.live_action do
-      :listing -> reload_listing(socket, payload, :cancelled)
-      _ -> socket
-    end
+    dispatch_auction_event(socket, payload, :cancelled)
   end
 
   def handle_auction_event(socket, _broadcast), do: socket
+
+  defp dispatch_auction_event(socket, payload, reason) do
+    case socket.assigns.live_action do
+      :listing ->
+        socket
+        |> reload_listing(payload, reason)
+        |> patch_listing_collection(payload)
+
+      action when action in [:character, :ending_soon] ->
+        patch_listing_collection(socket, payload)
+
+      _ ->
+        socket
+    end
+  end
 
   def handle_user_event(socket, %Phoenix.Socket.Broadcast{event: "outbid", payload: _payload}) do
     if is_binary(socket.assigns.user_id) do
@@ -151,6 +166,28 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
       _ -> socket
     end
   end
+
+  defp patch_listing_collection(socket, %{"auction" => %{"id" => auction_id, "characterId" => character_id}}) do
+    listings = Map.get(socket.assigns, :listings) || []
+
+    if Enum.any?(listings, &(&1["id"] == auction_id)) do
+      case Marketplace.get_listing(character_id, auction_id) do
+        {:ok, %{"listing" => fresh}} ->
+          assign(
+            socket,
+            :listings,
+            Enum.map(listings, fn item -> if item["id"] == auction_id, do: fresh, else: item end)
+          )
+
+        _ ->
+          socket
+      end
+    else
+      socket
+    end
+  end
+
+  defp patch_listing_collection(socket, _payload), do: socket
 
   defp reload_listing(socket, %{"auction" => auction}, reason) do
     current_id = get_in(socket.assigns, [:listing, "listing", "id"])
