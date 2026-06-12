@@ -29,6 +29,16 @@ defmodule AvatarBackend.LocalCredits do
 
   def refund_credits(_uid, _token, _amount, _request_id), do: {:ok, :noop}
 
+  def purchase_credits(uid, amount, _purchase_id, _opts)
+      when is_binary(uid) and is_integer(amount) and amount <= 0 do
+    {:error, :invalid_amount}
+  end
+
+  def purchase_credits(uid, amount, _purchase_id, _opts)
+      when is_binary(uid) and is_integer(amount) and amount > 0 do
+    GenServer.call(__MODULE__, {:purchase, uid, amount})
+  end
+
   @impl true
   def init(_) do
     {:ok, %{}}
@@ -61,6 +71,28 @@ defmodule AvatarBackend.LocalCredits do
     refunded = min(user.credits_limit, user.credits_remaining + amount)
     updated_user = %{user | credits_remaining: refunded}
     {:reply, {:ok, refunded}, Map.put(state, uid, updated_user)}
+  end
+
+  @impl true
+  def handle_call({:purchase, uid, amount}, _from, state) do
+    user = ensure_user(state, uid)
+    purchasable = min(user.credits_limit - user.credits_remaining, amount)
+
+    if purchasable <= 0 do
+      {:reply, {:error, :credit_limit_reached}, state}
+    else
+      balance = user.credits_remaining + purchasable
+      updated_user = %{user | credits_remaining: balance}
+
+      {:reply,
+       {:ok,
+        %{
+          credits_added: purchasable,
+          credits_remaining: balance,
+          credits_limit: user.credits_limit,
+          tier: user.tier
+        }}, Map.put(state, uid, updated_user)}
+    end
   end
 
   defp ensure_user(state, uid) do

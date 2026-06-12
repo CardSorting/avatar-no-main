@@ -17,6 +17,7 @@ defmodule AvatarBackendWeb.GachaComponents do
         badge={@watchlist_featured_count > 0}
       />
       <.tab_link label="My avatars" to={~p"/forge/collection"} active={@active == :collection} />
+      <.tab_link label="Credits" to={~p"/forge/credits"} active={@active == :credits} />
     </nav>
     """
   end

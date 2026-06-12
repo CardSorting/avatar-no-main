@@ -640,7 +640,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     <div :if={is_integer(@credits)} class="marketplace-sell-credits panel">
       <span class="marketplace-wallet-label">Your balance</span>
       <strong>{Presenter.credits_balance_label(@credits)}</strong>
-      <a href={~p"/forge"} class="marketplace-link">Get more credits →</a>
+      <a href={~p"/forge/credits"} class="marketplace-link">Get more credits →</a>
     </div>
     """
   end
@@ -684,7 +684,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           </strong>
         </div>
         <div :if={@signed_in} class="marketplace-wallet-actions">
-          <a href={~p"/forge"} class="marketplace-wallet-action">Get credits</a>
+          <a href={~p"/forge/credits"} class="marketplace-wallet-action">Get credits</a>
           <a href={~p"/forge/collection"} class="marketplace-wallet-action">My avatars</a>
         </div>
       </div>

@@ -46,6 +46,7 @@ defmodule AvatarBackendWeb.Router do
       live "/forge/cases", ForgeLive, :cases
       live "/forge/watchlist", ForgeLive, :watchlist
       live "/forge/collection", ForgeLive, :collection
+      live "/forge/credits", ForgeLive, :credits
       live "/batches/:id", BatchLive, :show
     end
 
@@ -82,6 +83,7 @@ defmodule AvatarBackendWeb.Router do
     get "/marketplace/characters/:character_id/auctions", MarketplaceController, :index_auctions
     get "/marketplace/characters/:character_id/auctions/:auction_id", MarketplaceController, :show_listing
     get "/marketplace/characters/:character_id/price-history", MarketplaceController, :price_history
+    get "/credits/bundles", CreditsController, :bundles
   end
 
   scope "/api", AvatarBackendWeb do
@@ -111,6 +113,12 @@ defmodule AvatarBackendWeb.Router do
     get "/gacha/watchlist", GachaController, :watchlist
     post "/gacha/watchlist/acknowledge", GachaController, :acknowledge_notifications
     post "/gacha/watchlist/:character_id/toggle", GachaController, :toggle_watch
+
+    post "/credits/checkout", CreditsController, :checkout
+  end
+
+  scope "/api/internal", AvatarBackendWeb do
+    post "/credits/stripe", CreditsController, :stripe_webhook
   end
 
   scope "/api/internal", AvatarBackendWeb do

@@ -48,7 +48,40 @@ config :avatar_backend,
   firebase_service_account_path: System.get_env("GOOGLE_APPLICATION_CREDENTIALS"),
   batch_webhook_secret: System.get_env("BATCH_WEBHOOK_SECRET"),
   batch_webhook_timeout_ms:
-    String.to_integer(System.get_env("BATCH_WEBHOOK_TIMEOUT_MS") || "10000")
+    String.to_integer(System.get_env("BATCH_WEBHOOK_TIMEOUT_MS") || "10000"),
+  stripe_secret_key: System.get_env("STRIPE_SECRET_KEY"),
+  stripe_webhook_secret: System.get_env("STRIPE_WEBHOOK_SECRET"),
+  stripe_checkout_success_url: System.get_env("STRIPE_CHECKOUT_SUCCESS_URL"),
+  stripe_checkout_cancel_url: System.get_env("STRIPE_CHECKOUT_CANCEL_URL"),
+  credit_bundles: [
+    %{
+      id: "top_off_10k",
+      name: "10K Credit Top-Off",
+      description: "Add 10,000 credits for marketplace bids and forge pulls.",
+      credits: 10_000,
+      price_cents: 499,
+      currency: "usd",
+      stripe_price_id: System.get_env("STRIPE_PRICE_TOP_OFF_10K")
+    },
+    %{
+      id: "top_off_50k",
+      name: "50K Credit Top-Off",
+      description: "Add 50,000 credits — best value for active traders.",
+      credits: 50_000,
+      price_cents: 1_999,
+      currency: "usd",
+      stripe_price_id: System.get_env("STRIPE_PRICE_TOP_OFF_50K")
+    },
+    %{
+      id: "top_off_200k",
+      name: "200K Credit Top-Off",
+      description: "Add 200,000 credits for power collectors.",
+      credits: 200_000,
+      price_cents: 6_999,
+      currency: "usd",
+      stripe_price_id: System.get_env("STRIPE_PRICE_TOP_OFF_200K")
+    }
+  ]
 
 listen_ip =
   case (System.get_env("LISTEN_HOST") || "0.0.0.0") |> to_charlist() |> :inet.parse_address() do

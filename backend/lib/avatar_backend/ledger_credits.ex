@@ -141,6 +141,85 @@ defmodule AvatarBackend.LedgerCredits do
 
   def refund_credits(_uid, _token, _amount, _request_id), do: {:ok, :noop}
 
+  def purchase_credits(uid, amount, purchase_id, opts \\ [])
+
+  def purchase_credits(uid, amount, _purchase_id, _opts)
+      when is_binary(uid) and is_integer(amount) and amount <= 0 do
+    {:error, :invalid_amount}
+  end
+
+  def purchase_credits(uid, amount, purchase_id, opts)
+      when is_binary(uid) and is_integer(amount) and amount > 0 and is_binary(purchase_id) and
+             purchase_id != "" do
+    with :ok <- ensure_account(uid) do
+      account = Accounts.user(uid)
+      current = Ledger.balance(account)
+      limit = resolved_credit_limit(uid)
+      purchasable = min(limit - current, amount)
+
+      cond do
+        purchasable <= 0 ->
+          {:error, :credit_limit_reached}
+
+        true ->
+          tx_id = purchase_tx_id(purchase_id)
+          bundle_id = Keyword.get(opts, :bundle_id)
+
+          case Ledger.get_entry(tx_id) do
+            %{} ->
+              balance = Ledger.balance(account)
+
+              {:ok,
+               %{
+                 credits_added: 0,
+                 credits_remaining: balance,
+                 credits_limit: limit,
+                 tier: resolved_tier(uid)
+               }}
+
+            nil ->
+              record_purchase(uid, account, purchasable, amount, purchase_id, bundle_id, limit)
+          end
+      end
+    end
+  end
+
+  defp record_purchase(uid, account, purchasable, requested_amount, purchase_id, bundle_id, limit) do
+    tx_id = purchase_tx_id(purchase_id)
+
+    postings = [
+      %{account: Accounts.issuance(), amount: -purchasable},
+      %{account: account, amount: purchasable}
+    ]
+
+    metadata =
+      %{
+        uid: uid,
+        amount: purchasable,
+        requested_amount: requested_amount,
+        purchase_id: purchase_id,
+        credits_limit: limit
+      }
+      |> maybe_put_bundle_id(bundle_id)
+
+    case Ledger.record(tx_id, "purchase", postings, metadata) do
+      {:ok, _entry} ->
+        balance = Ledger.balance(account)
+        mirror_user_balance(uid, balance)
+
+        {:ok,
+         %{
+           credits_added: purchasable,
+           credits_remaining: balance,
+           credits_limit: limit,
+           tier: resolved_tier(uid)
+         }}
+
+      {:error, reason} ->
+        {:error, map_ledger_error(reason)}
+    end
+  end
+
   defp ensure_account(uid) do
     account = Accounts.user(uid)
     tx_id = grant_tx_id(uid)
@@ -209,6 +288,14 @@ defmodule AvatarBackend.LedgerCredits do
   end
 
   defp grant_tx_id(uid), do: "grant:#{uid}"
+
+  defp purchase_tx_id(purchase_id), do: "purchase:#{purchase_id}"
+
+  defp maybe_put_bundle_id(metadata, bundle_id) when is_binary(bundle_id) and bundle_id != "" do
+    Map.put(metadata, :bundle_id, bundle_id)
+  end
+
+  defp maybe_put_bundle_id(metadata, _), do: metadata
 
   defp initial_grant_for(uid) do
     case UserSync.subscription_for(uid) do

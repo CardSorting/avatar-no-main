@@ -6,7 +6,7 @@ defmodule AvatarBackend.Ledger.Policy do
   alias AvatarBackend.Ledger.Accounts
 
   @spend_types ~w(spend)
-  @credit_types ~w(grant refund)
+  @credit_types ~w(grant purchase refund)
 
   def validate_append(state, entry) do
     with :ok <- validate_amounts(entry),
@@ -74,8 +74,8 @@ defmodule AvatarBackend.Ledger.Policy do
     end
   end
 
-  defp validate_type_rules(state, %{type: "refund"} = entry) do
-    case refund_exceeds_limit?(state, entry) do
+  defp validate_type_rules(state, %{type: type} = entry) when type in ["refund", "purchase"] do
+    case credit_addition_exceeds_limit?(state, entry) do
       true -> {:error, :credit_limit_exceeded}
       false -> :ok
     end
@@ -83,7 +83,7 @@ defmodule AvatarBackend.Ledger.Policy do
 
   defp validate_type_rules(_state, _entry), do: :ok
 
-  defp refund_exceeds_limit?(state, entry) do
+  defp credit_addition_exceeds_limit?(state, entry) do
     uid = metadata_value(entry.metadata, :uid)
     limit = metadata_value(entry.metadata, :credits_limit)
 

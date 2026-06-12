@@ -75,4 +75,25 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
 
     collectible_id
   end
+
+  test "credits page lists bundles and balance", %{conn: conn} do
+    uid = "forge-credits"
+    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+
+    {:ok, _view, html} = live(conn, "/forge/credits")
+
+    assert html =~ "Top up credits"
+    assert html =~ "10K Credit Top-Off"
+    assert html =~ "50K Credit Top-Off"
+    assert html =~ "Checkout unavailable"
+  end
+
+  test "credits page shows purchase confirmation flash", %{conn: conn} do
+    uid = "forge-credits-flash"
+    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+
+    {:ok, _view, html} = live(conn, "/forge/credits?credits=purchased")
+
+    assert html =~ "Payment received"
+  end
 end

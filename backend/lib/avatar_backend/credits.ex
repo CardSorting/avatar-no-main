@@ -12,5 +12,8 @@ defmodule AvatarBackend.Credits do
   def refund_credits(uid, token, amount, request_id \\ nil),
     do: impl().refund_credits(uid, token, amount, request_id)
 
+  def purchase_credits(uid, amount, purchase_id, opts \\ []),
+    do: impl().purchase_credits(uid, amount, purchase_id, opts)
+
   defp impl, do: Application.get_env(:avatar_backend, :credits_impl, AvatarBackend.LedgerCredits)
 end

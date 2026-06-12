@@ -27,6 +27,7 @@ defmodule AvatarBackendWeb.Endpoint do
   plug Plug.Parsers,
     parsers: [:json],
     pass: ["*/*"],
+    body_reader: {AvatarBackendWeb.Plugs.CacheBodyReader, :read_body, []},
     json_decoder: Jason,
     length: 12_000_000
 

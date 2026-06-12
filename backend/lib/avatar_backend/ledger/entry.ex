@@ -112,6 +112,7 @@ defmodule AvatarBackend.Ledger.Entry do
   defp validate_type(type)
        when type in [
               "grant",
+              "purchase",
               "spend",
               "refund",
               "adjustment",

@@ -1,8 +1,8 @@
 defmodule AvatarBackendWeb.ForgeLive do
   use AvatarBackendWeb, :live_view
 
-  alias AvatarBackend.Gacha
-  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, MarketplaceLiveSync}
+  alias AvatarBackend.{CreditBundles, CreditPurchases, Credits, Gacha, Payments.Stripe}
+  alias AvatarBackendWeb.{CreditsComponents, GachaComponents, GachaLiveSync, MarketplaceLiveSync}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -11,6 +11,7 @@ defmodule AvatarBackendWeb.ForgeLive do
       |> assign(:case_filter, "all")
       |> assign(:rotation_cycle_index, nil)
       |> assign(:recent_pulls_limit, 6)
+      |> assign(:checkout_busy, false)
       |> GachaLiveSync.subscribe()
       |> assign_forge()
 
@@ -30,9 +31,10 @@ defmodule AvatarBackendWeb.ForgeLive do
 
     socket =
       socket
-      |> assign(:nav_active, if(socket.assigns.live_action == :collection, do: :collection, else: :forge))
+      |> assign(:nav_active, nav_active(socket.assigns.live_action))
       |> assign(:case_filter, case_filter)
       |> assign(:page_title, page_title(socket.assigns.live_action))
+      |> maybe_credit_purchase_flash(params)
 
     socket =
       if socket.assigns.live_action == :watchlist do
@@ -89,6 +91,14 @@ defmodule AvatarBackendWeb.ForgeLive do
             portrait_urls={@portrait_urls}
             inventory_summary={@inventory_summary}
           />
+        <% :credits -> %>
+          <CreditsComponents.buy_credits_panel
+            credits={@credits}
+            credits_limit={@credits_limit}
+            bundles={@credit_bundles}
+            checkout_available={@checkout_available}
+            checkout_busy={@checkout_busy}
+          />
       <% end %>
     </div>
     """
@@ -105,6 +115,8 @@ defmodule AvatarBackendWeb.ForgeLive do
   defp featured_tab(assigns) do
     ~H"""
     <GachaComponents.notification_banner notifications={@notifications} />
+
+    <CreditsComponents.credits_strip credits={@credits} credits_limit={@credits_limit} />
 
     <GachaComponents.how_it_works />
 
@@ -377,6 +389,33 @@ defmodule AvatarBackendWeb.ForgeLive do
   end
 
   @impl true
+  def handle_event("buy_credits", %{"bundle-id" => bundle_id}, socket) do
+    uid = socket.assigns.user_id
+    success_url = url(~p"/forge/credits?credits=purchased")
+    cancel_url = url(~p"/forge/credits?credits=cancelled")
+
+    case CreditPurchases.create_checkout(uid, bundle_id,
+           success_url: success_url,
+           cancel_url: cancel_url
+         ) do
+      {:ok, %{"checkoutUrl" => checkout_url}} ->
+        {:noreply, redirect(socket, external: checkout_url)}
+
+      {:error, :bundle_not_found} ->
+        {:noreply, put_flash(socket, :error, "That credit bundle is no longer available")}
+
+      {:error, :payments_unavailable} ->
+        {:noreply, put_flash(socket, :error, "Card checkout is not configured yet")}
+
+      {:error, :checkout_failed} ->
+        {:noreply, put_flash(socket, :error, "Could not start checkout — try again")}
+
+      {:error, _} ->
+        {:noreply, put_flash(socket, :error, "Could not start checkout")}
+    end
+  end
+
+  @impl true
   def handle_event("filter_cases", %{"filter" => filter}, socket) do
     {:noreply, push_patch(socket, to: ~p"/forge/cases?#{%{filter: filter}}")}
   end
@@ -410,7 +449,7 @@ defmodule AvatarBackendWeb.ForgeLive do
 
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:user:" <> _} = broadcast, socket) do
-    {:noreply, MarketplaceLiveSync.handle_user_event(socket, broadcast)}
+    {:noreply, socket |> MarketplaceLiveSync.handle_user_event(broadcast) |> assign_forge()}
   end
 
   @impl true
@@ -446,7 +485,13 @@ defmodule AvatarBackendWeb.ForgeLive do
       end
 
     nav_active =
-      if socket.assigns[:live_action] == :collection, do: :collection, else: :forge
+      case socket.assigns[:live_action] do
+        :collection -> :collection
+        :credits -> :credits
+        _ -> :forge
+      end
+
+    {credits, credits_limit} = user_credit_balance(uid)
 
     socket
     |> assign(
@@ -459,9 +504,36 @@ defmodule AvatarBackendWeb.ForgeLive do
       watchlist: context.watchlist,
       recent_pulls: Gacha.recent_pulls(6),
       nav_active: nav_active,
-      rotation_cycle_index: cycle_index(context.banner)
+      rotation_cycle_index: cycle_index(context.banner),
+      credits: credits,
+      credits_limit: credits_limit,
+      credit_bundles: Enum.map(CreditBundles.list(), &CreditBundles.to_public_map/1),
+      checkout_available: Stripe.configured?()
     )
   end
+
+  defp user_credit_balance(uid) when is_binary(uid) and uid != "" do
+    case Credits.get_user_credits(uid, nil) do
+      {:ok, %{credits_remaining: balance, credits_limit: limit}} -> {balance, limit}
+      _ -> {nil, nil}
+    end
+  end
+
+  defp user_credit_balance(_), do: {nil, nil}
+
+  defp maybe_credit_purchase_flash(socket, %{"credits" => "purchased"}) do
+    put_flash(socket, :info, "Payment received — credits will appear on your balance shortly")
+  end
+
+  defp maybe_credit_purchase_flash(socket, %{"credits" => "cancelled"}) do
+    put_flash(socket, :info, "Checkout cancelled — no credits were charged")
+  end
+
+  defp maybe_credit_purchase_flash(socket, _params), do: socket
+
+  defp nav_active(:collection), do: :collection
+  defp nav_active(:credits), do: :credits
+  defp nav_active(_), do: :forge
 
   defp acknowledge_watchlist(socket) do
     uid = socket.assigns.user_id
@@ -480,16 +552,19 @@ defmodule AvatarBackendWeb.ForgeLive do
   defp tab_active(:cases), do: :cases
   defp tab_active(:watchlist), do: :watchlist
   defp tab_active(:collection), do: :collection
+  defp tab_active(:credits), do: :credits
   defp tab_active(_), do: :featured
 
   defp page_title(:index), do: "Open Packs · Forge"
   defp page_title(:cases), do: "All Cases · Forge"
   defp page_title(:watchlist), do: "Watchlist · Forge"
   defp page_title(:collection), do: "My avatars · Forge"
+  defp page_title(:credits), do: "Top up credits · Forge"
   defp page_title(_), do: "Gacha Forge"
 
   defp breadcrumb_page(:cases), do: "All cases"
   defp breadcrumb_page(:watchlist), do: "Watchlist"
+  defp breadcrumb_page(:credits), do: "Credits"
   defp breadcrumb_page(:index), do: "Open packs"
   defp breadcrumb_page(_), do: "Forge"
 
