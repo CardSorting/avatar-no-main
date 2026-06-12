@@ -1,5 +1,7 @@
 defmodule AvatarBackendWeb.BatchLive do
-  use AvatarBackendWeb, :live_view
+  use AvatarBackendWeb, :landing_live
+
+  import AvatarBackendWeb.LandingComponents
 
   alias AvatarBackend.Batches
   alias AvatarBackend.Batches.{AvatarJob, Batch}
@@ -51,71 +53,80 @@ defmodule AvatarBackendWeb.BatchLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <div>
-      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-        <h1 style="margin: 0;">
-          {if @pull, do: @pull.display_name, else: "Batch #{@batch_id}"}
-        </h1>
-        <span class={"status-pill #{@batch["status"]}"}>{@batch["status"]}</span>
+    <div class="landing-page forge-page batch-page">
+      <div class="landing-bg-radial"></div>
+      <div class="landing-bg-grid"></div>
+
+      <.landing_header authenticated={true} user_email={@user_email} />
+
+      <div class="batch-main landing-shell">
+        <div class="batch-head">
+          <h1 class="batch-title">
+            {if @pull, do: @pull.display_name, else: "Batch #{@batch_id}"}
+          </h1>
+          <span class={"status-pill #{@batch["status"]}"}>{@batch["status"]}</span>
+        </div>
+
+        <p :if={@pull} class="lead">
+          {@pull.character.name} styled as {pull_variation_name(@pull)}
+        </p>
+        <p :if={!@pull} class="lead">Live progress for queued avatar jobs.</p>
+
+        <section class="panel">
+          <div class="progress-bar" aria-label="Batch progress">
+            <div class="progress-fill" style={"width: #{progress_pct(@batch)}%"} />
+          </div>
+
+          <div class="stats">
+            <span>{@batch["completedJobs"]} completed</span>
+            <span>{@batch["failedJobs"]} failed</span>
+            <span>{@batch["cancelledJobs"]} cancelled</span>
+            <span>{@batch["totalJobs"]} total</span>
+          </div>
+
+          <div :if={terminal?(@batch)} class="actions">
+            <a href={~p"/forge"} class="btn btn-secondary">Pull again</a>
+          </div>
+
+          <div :if={!terminal?(@batch)} class="actions">
+            <.button
+              type="button"
+              class="btn-danger"
+              phx-click="cancel"
+              disabled={@cancelling or @batch["status"] == "cancelled"}
+            >
+              {if @cancelling, do: "Cancelling…", else: "Cancel pull"}
+            </.button>
+            <a href={~p"/forge"} class="btn btn-secondary">Back</a>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>{if @pull, do: "Reveal", else: "Jobs"}</h2>
+          <div :if={@jobs == []} class="empty">Waiting to start…</div>
+          <div :if={@jobs != []} class="job-grid">
+            <article :for={job <- @jobs} class="job-card" id={"job-#{job["id"]}"}>
+              <img
+                :if={job["imageUrl"]}
+                src={job["imageUrl"]}
+                alt={job_label(@pull, job)}
+                loading="lazy"
+              />
+              <div :if={!job["imageUrl"]} class="job-placeholder" />
+              <div class="job-meta">
+                <span class={"status-pill #{job["status"]}"}>{job["status"]}</span>
+                <p class="job-name">{job_label(@pull, job)}</p>
+                <p :if={@pull} class="job-subtitle">{@pull.character.name} · {pull_variation_name(@pull)}</p>
+                <p :if={job["error"]} class="error-text" style="margin-top: 0.35rem;">
+                  {job["error"]}
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
       </div>
 
-      <p :if={@pull} class="lead">
-        {@pull.character.name} styled as {pull_variation_name(@pull)}
-      </p>
-      <p :if={!@pull} class="lead">Live progress for queued avatar jobs.</p>
-
-      <section class="panel">
-        <div class="progress-bar" aria-label="Batch progress">
-          <div class="progress-fill" style={"width: #{progress_pct(@batch)}%"} />
-        </div>
-
-        <div class="stats">
-          <span>{@batch["completedJobs"]} completed</span>
-          <span>{@batch["failedJobs"]} failed</span>
-          <span>{@batch["cancelledJobs"]} cancelled</span>
-          <span>{@batch["totalJobs"]} total</span>
-        </div>
-
-        <div :if={terminal?(@batch)} class="actions">
-          <a href={~p"/forge"} class="btn btn-secondary">Pull again</a>
-        </div>
-
-        <div :if={!terminal?(@batch)} class="actions">
-          <.button
-            type="button"
-            class="btn-danger"
-            phx-click="cancel"
-            disabled={@cancelling or @batch["status"] == "cancelled"}
-          >
-            {if @cancelling, do: "Cancelling…", else: "Cancel pull"}
-          </.button>
-          <a href={~p"/forge"} class="btn btn-secondary">Back</a>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>{if @pull, do: "Reveal", else: "Jobs"}</h2>
-        <div :if={@jobs == []} class="empty">Waiting to start…</div>
-        <div :if={@jobs != []} class="job-grid">
-          <article :for={job <- @jobs} class="job-card" id={"job-#{job["id"]}"}>
-            <img
-              :if={job["imageUrl"]}
-              src={job["imageUrl"]}
-              alt={job_label(@pull, job)}
-              loading="lazy"
-            />
-            <div :if={!job["imageUrl"]} class="job-placeholder" />
-            <div class="job-meta">
-              <span class={"status-pill #{job["status"]}"}>{job["status"]}</span>
-              <p class="job-name">{job_label(@pull, job)}</p>
-              <p :if={@pull} class="job-subtitle">{@pull.character.name} · {pull_variation_name(@pull)}</p>
-              <p :if={job["error"]} class="error-text" style="margin-top: 0.35rem;">
-                {job["error"]}
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
+      <.landing_footer authenticated={true} />
     </div>
     """
   end

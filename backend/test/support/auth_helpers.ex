@@ -17,7 +17,8 @@ defmodule AvatarBackendWeb.AuthHelpers do
           "iss" => "https://securetoken.google.com/shopmore-1e34b",
           "aud" => "shopmore-1e34b",
           "sub" => uid,
-          "email_verified" => true
+          "email_verified" => true,
+          "firebase" => %{"sign_in_provider" => "google.com"}
         },
         overrides
       )

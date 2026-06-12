@@ -62,10 +62,8 @@ Hooks.FirebaseAuth = {
     }
 
     this.auth = window.firebase.auth();
-    this.emailForm = this.root.querySelector("#email-sign-in");
     this.googleButton = this.root.querySelector("#google-sign-in");
 
-    this.emailForm?.addEventListener("submit", (event) => this.handleEmailSignIn(event));
     this.googleButton?.addEventListener("click", () => this.handleGoogleSignIn());
 
     this.unsubscribe = this.auth.onAuthStateChanged(async (user) => {
@@ -81,27 +79,6 @@ Hooks.FirebaseAuth = {
         this.reportError(error.message || "Could not establish a session.");
       }
     });
-  },
-
-  async handleEmailSignIn(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const email = form.email.value.trim();
-    const password = form.password.value;
-
-    if (!email || !password) {
-      this.reportError("Email and password are required.");
-      return;
-    }
-
-    this.setBusy(true);
-
-    try {
-      await this.auth.signInWithEmailAndPassword(email, password);
-    } catch (error) {
-      this.reportError(this.humanizeError(error));
-      this.setBusy(false);
-    }
   },
 
   async handleGoogleSignIn() {
@@ -143,18 +120,16 @@ Hooks.FirebaseAuth = {
 
   humanizeError(error) {
     switch (error?.code) {
-      case "auth/invalid-email":
-        return "That email address is invalid.";
       case "auth/user-disabled":
         return "This account has been disabled.";
-      case "auth/user-not-found":
-      case "auth/wrong-password":
-      case "auth/invalid-credential":
-        return "Incorrect email or password.";
       case "auth/popup-closed-by-user":
         return "Google sign-in was cancelled.";
+      case "auth/popup-blocked":
+        return "Allow pop-ups for this site to sign in with Google.";
+      case "auth/account-exists-with-different-credential":
+        return "This email is linked to another sign-in method. Use Google to continue.";
       default:
-        return error?.message || "Sign-in failed.";
+        return error?.message || "Google sign-in failed.";
     }
   },
 };

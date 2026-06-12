@@ -86,7 +86,7 @@ defmodule AvatarBackendWeb.LandingLive do
 
       <p :if={@toast_message} class="landing-toast" role="status">{@toast_message}</p>
 
-      <.landing_header authenticated={@user_id != nil} />
+      <.landing_header authenticated={@user_id != nil} user_email={@user_email} />
 
       <section class="landing-hero landing-shell">
         <div class="landing-hero-grid">

@@ -9,6 +9,8 @@ defmodule AvatarBackendWeb.LegalLiveTest do
     assert html =~ "Terms of service"
     assert html =~ "Policy notice"
     assert html =~ "Virtual credits"
+    assert html =~ "landing-page legal-page"
+    assert html =~ "landing-header"
   end
 
   test "privacy page loads", %{conn: conn} do

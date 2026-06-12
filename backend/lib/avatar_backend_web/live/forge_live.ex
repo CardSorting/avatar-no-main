@@ -1,13 +1,14 @@
 defmodule AvatarBackendWeb.ForgeLive do
-  use AvatarBackendWeb, :live_view
+  use AvatarBackendWeb, :landing_live
+
+  import AvatarBackendWeb.LandingComponents
+  import AvatarBackendWeb.PaginationComponents
 
   alias AvatarBackend.{CreditBundles, CreditPurchases, Credits, Gacha, Payments.Stripe}
   alias AvatarBackendWeb.Forge.CollectionRoutes
   alias AvatarBackendWeb.Pagination
   alias AvatarBackendWeb.Pagination.Live, as: PaginationLive
   alias AvatarBackendWeb.{CreditsComponents, GachaComponents, GachaLiveSync, MarketplaceLiveSync}
-
-  import AvatarBackendWeb.PaginationComponents
 
   @impl true
   def mount(_params, _session, socket) do
@@ -64,59 +65,68 @@ defmodule AvatarBackendWeb.ForgeLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <div class="gacha">
-      <GachaComponents.nav_tabs
-        active={tab_active(@live_action)}
-        watchlist_featured_count={@watchlist.featured_count}
-      />
+    <div class="landing-page forge-page">
+      <div class="landing-bg-radial"></div>
+      <div class="landing-bg-grid"></div>
 
-      <p class="gacha-breadcrumb">
-        <a href={~p"/"}>Home</a>
-        <span aria-hidden="true">/</span>
-        <a href={~p"/forge"}>Forge</a>
-        <span :if={@live_action == :collection} aria-hidden="true">/</span>
-        <span :if={@live_action == :collection} aria-current="page">My avatars</span>
-        <span :if={@live_action != :collection} aria-current="page">{breadcrumb_page(@live_action)}</span>
-      </p>
+      <.landing_header authenticated={true} user_email={@user_email} />
 
-      <%= case @live_action do %>
-        <% :index -> %>
-          <.featured_tab
-            banner={@banner}
-            stats={@stats}
-            pulling={@pulling}
-            collection={@collection}
-            watched_ids={@watchlist.ids}
-            notifications={@watchlist.notifications}
-            recent_pulls={@recent_pulls}
-          />
-        <% :cases -> %>
-          <.cases_tab
-            banner={@banner}
-            stats={@stats}
-            portrait_urls={@portrait_urls}
-            case_filter={@case_filter}
-            watched_ids={@watchlist.ids}
-          />
-        <% :watchlist -> %>
-          <GachaComponents.watchlist_panel entries={@watchlist.entries} />
-        <% :collection -> %>
-          <.collection_tab
-            collection={@collection}
-            paginated_items={@paginated_items}
-            pagination={@pagination}
-            portrait_urls={@portrait_urls}
-            inventory_summary={@inventory_summary}
-          />
-        <% :credits -> %>
-          <CreditsComponents.buy_credits_panel
-            credits={@credits}
-            credits_limit={@credits_limit}
-            bundles={@credit_bundles}
-            checkout_available={@checkout_available}
-            checkout_busy={@checkout_busy}
-          />
-      <% end %>
+      <div class="gacha forge-main landing-shell">
+        <GachaComponents.nav_tabs
+          active={tab_active(@live_action)}
+          watchlist_featured_count={@watchlist.featured_count}
+        />
+
+        <p class="gacha-breadcrumb">
+          <a href={~p"/"}>Home</a>
+          <span aria-hidden="true">/</span>
+          <a href={~p"/forge"}>Forge</a>
+          <span :if={@live_action == :collection} aria-hidden="true">/</span>
+          <span :if={@live_action == :collection} aria-current="page">My avatars</span>
+          <span :if={@live_action != :collection} aria-current="page">{breadcrumb_page(@live_action)}</span>
+        </p>
+
+        <%= case @live_action do %>
+          <% :index -> %>
+            <.featured_tab
+              banner={@banner}
+              stats={@stats}
+              pulling={@pulling}
+              collection={@collection}
+              watched_ids={@watchlist.ids}
+              notifications={@watchlist.notifications}
+              recent_pulls={@recent_pulls}
+            />
+          <% :cases -> %>
+            <.cases_tab
+              banner={@banner}
+              stats={@stats}
+              portrait_urls={@portrait_urls}
+              case_filter={@case_filter}
+              watched_ids={@watchlist.ids}
+            />
+          <% :watchlist -> %>
+            <GachaComponents.watchlist_panel entries={@watchlist.entries} />
+          <% :collection -> %>
+            <.collection_tab
+              collection={@collection}
+              paginated_items={@paginated_items}
+              pagination={@pagination}
+              portrait_urls={@portrait_urls}
+              inventory_summary={@inventory_summary}
+            />
+          <% :credits -> %>
+            <CreditsComponents.buy_credits_panel
+              credits={@credits}
+              credits_limit={@credits_limit}
+              bundles={@credit_bundles}
+              checkout_available={@checkout_available}
+              checkout_busy={@checkout_busy}
+            />
+        <% end %>
+      </div>
+
+      <.landing_footer authenticated={true} />
     </div>
     """
   end

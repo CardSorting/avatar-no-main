@@ -1,5 +1,7 @@
 defmodule AvatarBackendWeb.LoginLive do
-  use AvatarBackendWeb, :live_view
+  use AvatarBackendWeb, :landing_live
+
+  import AvatarBackendWeb.LandingComponents
 
   alias AvatarBackend.FirebaseConfig
 
@@ -8,7 +10,7 @@ defmodule AvatarBackendWeb.LoginLive do
     if FirebaseConfig.configured?() do
       {:ok,
        assign(socket,
-         page_title: "Sign in",
+         page_title: "Sign in · Galx",
          firebase_config: FirebaseConfig.client_config(),
          auth_error: nil,
          busy: false
@@ -16,7 +18,7 @@ defmodule AvatarBackendWeb.LoginLive do
     else
       {:ok,
        assign(socket,
-         page_title: "Sign in",
+         page_title: "Sign in · Galx",
          firebase_config: %{},
          auth_error: "Firebase is not configured on the server.",
          busy: false
@@ -27,49 +29,50 @@ defmodule AvatarBackendWeb.LoginLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <div class="auth-page" id="firebase-auth-root" phx-hook="FirebaseAuth" data-config={Jason.encode!(@firebase_config)}>
-      <section class="panel auth-panel">
-        <h1>Sign in</h1>
-        <p class="lead">Use your Firebase account to access Gacha Forge.</p>
+    <div class="landing-page login-page">
+      <div class="landing-bg-radial"></div>
+      <div class="landing-bg-grid"></div>
 
-        <p :if={@auth_error} class="auth-error" role="alert">{@auth_error}</p>
+      <.landing_header authenticated={false} />
 
-        <form id="email-sign-in" class="auth-form" phx-submit="ignore">
-          <label>
-            <span>Email</span>
-            <input type="email" name="email" autocomplete="email" required disabled={@busy or @firebase_config == %{}} />
-          </label>
-          <label>
-            <span>Password</span>
-            <input type="password" name="password" autocomplete="current-password" required disabled={@busy or @firebase_config == %{}} />
-          </label>
-          <div class="actions">
-            <.button type="submit" class="btn-primary" disabled={@busy or @firebase_config == %{}}>
-              {if @busy, do: "Signing in…", else: "Sign in with email"}
-            </.button>
+      <section class="login-main landing-shell">
+        <div
+          class="login-card"
+          id="firebase-auth-root"
+          phx-hook="FirebaseAuth"
+          data-config={Jason.encode!(@firebase_config)}
+        >
+          <p class="landing-section-kicker">🔐 SIGN IN</p>
+          <h1 class="landing-section-title">Welcome back</h1>
+          <p class="landing-section-copy">
+            Sign in with Google to open packs, collect avatars, and trade on the marketplace.
+          </p>
+
+          <p :if={@auth_error} class="login-error" role="alert">{@auth_error}</p>
+
+          <div class="login-actions">
+            <button
+              type="button"
+              id="google-sign-in"
+              class="landing-btn-primary login-google-btn"
+              disabled={@busy or @firebase_config == %{}}
+            >
+              {if @busy, do: "Signing in…", else: "Continue with Google"}
+            </button>
           </div>
-        </form>
 
-        <div class="auth-divider"><span>or</span></div>
-
-        <div class="actions">
-          <.button type="button" id="google-sign-in" class="btn-secondary" disabled={@busy or @firebase_config == %{}}>
-            Continue with Google
-          </.button>
+          <p class="login-legal-links">
+            <a href={~p"/legal/terms"}>Terms</a>
+            ·
+            <a href={~p"/legal/privacy"}>Privacy</a>
+          </p>
         </div>
-
-        <p class="auth-legal-links">
-          <a href={~p"/legal/terms"}>Terms</a>
-          ·
-          <a href={~p"/legal/privacy"}>Privacy</a>
-        </p>
       </section>
+
+      <.landing_footer authenticated={false} />
     </div>
     """
   end
-
-  @impl true
-  def handle_event("ignore", _params, socket), do: {:noreply, socket}
 
   @impl true
   def handle_event("auth_error", %{"message" => message}, socket) do

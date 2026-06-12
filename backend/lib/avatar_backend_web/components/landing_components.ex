@@ -23,6 +23,7 @@ defmodule AvatarBackendWeb.LandingComponents do
   end
 
   attr :authenticated, :boolean, default: false
+  attr :user_email, :string, default: nil
 
   def landing_header(assigns) do
     ~H"""
@@ -35,12 +36,16 @@ defmodule AvatarBackendWeb.LandingComponents do
         <nav class="landing-nav-desktop" aria-label="Main navigation">
           <a href="/collections" class="landing-nav-link">Collections</a>
           <a href="/marketplace" class="landing-nav-link">Marketplace</a>
-          <a href={if @authenticated, do: "/forge", else: "/login"} class="landing-nav-link">Create</a>
+          <a href={forge_href(@authenticated)} class="landing-nav-link">Create</a>
         </nav>
 
         <div class="landing-header-actions">
           <%= if @authenticated do %>
+            <span :if={@user_email} class="landing-user-badge">{@user_email}</span>
             <a href="/forge" class="landing-btn-ghost">Open Forge</a>
+            <button type="button" id="landing-sign-out" class="landing-btn-ghost landing-sign-out" phx-hook="SignOut">
+              Sign out
+            </button>
           <% else %>
             <a href="/login" class="landing-btn-ghost">Log In</a>
             <a href="/login" class="landing-btn-primary">Get Started</a>
@@ -51,9 +56,12 @@ defmodule AvatarBackendWeb.LandingComponents do
       <nav class="landing-nav-mobile" aria-label="Mobile navigation">
         <a href="/collections" class="landing-pill">Collections</a>
         <a href="/marketplace" class="landing-pill">Marketplace</a>
-        <a href={if @authenticated, do: "/forge", else: "/login"} class="landing-pill">Create</a>
+        <a href={forge_href(@authenticated)} class="landing-pill">Create</a>
         <%= if @authenticated do %>
           <a href="/forge" class="landing-pill landing-pill-accent">Open Forge</a>
+          <button type="button" id="landing-sign-out-mobile" class="landing-pill landing-sign-out" phx-hook="SignOut">
+            Sign out
+          </button>
         <% else %>
           <a href="/login" class="landing-pill">Log In</a>
           <a href="/login" class="landing-pill landing-pill-accent">Get Started</a>

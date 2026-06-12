@@ -106,7 +106,7 @@ defmodule AvatarBackendWeb.CollectionsLive do
       <div class="landing-bg-radial"></div>
       <div class="landing-bg-grid"></div>
 
-      <.landing_header authenticated={@user_id != nil} />
+      <.landing_header authenticated={@user_id != nil} user_email={@user_email} />
 
       <section class="collections-hero landing-shell">
         <p class="landing-section-kicker">🎴 CHARACTER COLLECTIONS</p>

@@ -2,7 +2,9 @@ defmodule AvatarBackendWeb.LegalLive do
   @moduledoc """
   Legal and policy pages — terms, privacy, marketplace rules.
   """
-  use AvatarBackendWeb, :live_view
+  use AvatarBackendWeb, :landing_live
+
+  import AvatarBackendWeb.LandingComponents
 
   alias AvatarBackendWeb.LegalComponents
 
@@ -24,26 +26,35 @@ defmodule AvatarBackendWeb.LegalLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <div class="legal-page">
-      <LegalComponents.draft_notice />
-      <LegalComponents.nav active={@legal_active} />
+    <div class="landing-page legal-page">
+      <div class="landing-bg-radial"></div>
+      <div class="landing-bg-grid"></div>
 
-      <%= case @legal_active do %>
-        <% :terms -> %>
-          <LegalComponents.terms_content />
-        <% :privacy -> %>
-          <LegalComponents.privacy_content />
-        <% :marketplace -> %>
-          <LegalComponents.marketplace_rules_content />
-      <% end %>
+      <.landing_header authenticated={@user_id != nil} user_email={@user_email} />
 
-      <LegalComponents.footer_links />
+      <div class="legal-main landing-shell">
+        <LegalComponents.draft_notice />
+        <LegalComponents.nav active={@legal_active} />
+
+        <%= case @legal_active do %>
+          <% :terms -> %>
+            <LegalComponents.terms_content />
+          <% :privacy -> %>
+            <LegalComponents.privacy_content />
+          <% :marketplace -> %>
+            <LegalComponents.marketplace_rules_content />
+        <% end %>
+
+        <LegalComponents.footer_links />
+      </div>
+
+      <.landing_footer authenticated={@user_id != nil} />
     </div>
     """
   end
 
-  defp page_title(:terms), do: "Terms of service"
-  defp page_title(:privacy), do: "Privacy policy"
-  defp page_title(:marketplace), do: "Marketplace rules"
-  defp page_title(_), do: "Legal"
+  defp page_title(:terms), do: "Terms of service · Galx"
+  defp page_title(:privacy), do: "Privacy policy · Galx"
+  defp page_title(:marketplace), do: "Marketplace rules · Galx"
+  defp page_title(_), do: "Legal · Galx"
 end

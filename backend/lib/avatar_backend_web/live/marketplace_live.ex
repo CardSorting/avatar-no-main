@@ -440,7 +440,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       <div class="landing-bg-radial"></div>
       <div class="landing-bg-grid"></div>
 
-      <.landing_header authenticated={is_binary(@user_id) and @user_id != ""} />
+      <.landing_header authenticated={is_binary(@user_id) and @user_id != ""} user_email={@user_email} />
 
       <div class="marketplace" id="marketplace-live" phx-hook="MarketplaceLiveStats">
         <div class="marketplace-main landing-shell">

@@ -103,6 +103,9 @@ defmodule AvatarBackend.FirebaseAuth do
       get_in(payload, ["firebase", "sign_in_provider"]) == "anonymous" ->
         {:error, :anonymous_auth}
 
+      get_in(payload, ["firebase", "sign_in_provider"]) != "google.com" ->
+        {:error, :unsupported_auth_provider}
+
       Map.get(payload, "email_verified") == false ->
         {:error, :email_not_verified}
 

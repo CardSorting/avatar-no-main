@@ -1899,3 +1899,471 @@
   border-color: var(--da-green-bright);
   outline: 2px solid rgba(0, 229, 155, 0.25);
 }
+
+/* Header — authenticated user + sign out */
+.landing-user-badge {
+  border: 1px solid var(--da-dark-border);
+  border-radius: 999px;
+  color: #94a3b8;
+  display: none;
+  font-size: 0.6875rem;
+  max-width: 10rem;
+  overflow: hidden;
+  padding: 0.35rem 0.65rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.landing-sign-out {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.landing-nav-mobile .landing-sign-out {
+  background: #0f172a;
+  border: 1px solid var(--da-dark-border);
+}
+
+@media (min-width: 768px) {
+  .landing-user-badge {
+    display: inline-block;
+  }
+}
+
+/* Login */
+.login-main {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: calc(100vh - 12rem);
+  padding: 3rem 1rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.login-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--da-dark-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  max-width: 28rem;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  width: 100%;
+}
+
+.login-card .landing-section-kicker {
+  margin-bottom: 0.75rem;
+}
+
+.login-card .landing-section-title {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  margin-bottom: 0.75rem;
+}
+
+.login-card .landing-section-copy {
+  margin: 0 auto 1.5rem;
+  max-width: 22rem;
+}
+
+.login-error {
+  background: rgba(240, 113, 120, 0.12);
+  border: 1px solid rgba(240, 113, 120, 0.35);
+  border-radius: 0.75rem;
+  color: #ffb4b8;
+  font-size: 0.875rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.login-actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.login-google-btn {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  width: 100%;
+}
+
+.login-google-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.login-legal-links {
+  color: #64748b;
+  font-size: 0.8125rem;
+  margin: 1.25rem 0 0;
+}
+
+.login-legal-links a {
+  color: var(--da-green-bright);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-legal-links a:hover {
+  color: #34d399;
+}
+
+/* Legal */
+.legal-main {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 48rem;
+  padding: 2.5rem 1rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.legal-page .legal-draft-notice {
+  background: rgba(250, 204, 21, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 0.75rem;
+  color: #fde68a;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0.85rem 1rem;
+}
+
+.legal-page .legal-nav-link {
+  color: #94a3b8;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.legal-page .legal-nav-link:hover,
+.legal-page .legal-nav-link-active {
+  color: var(--da-green-bright);
+}
+
+.legal-page .legal-prose {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--da-dark-border);
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.legal-page .legal-prose h1 {
+  color: #f8fafc;
+  font-size: 1.6rem;
+  margin: 0 0 0.35rem;
+}
+
+.legal-page .legal-updated {
+  color: #64748b;
+  font-size: 0.85rem;
+  margin: 0 0 1.25rem;
+}
+
+.legal-page .legal-prose h2 {
+  color: #e2e8f0;
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+}
+
+.legal-page .legal-prose p,
+.legal-page .legal-prose li {
+  color: #94a3b8;
+  line-height: 1.6;
+  margin: 0.35rem 0;
+}
+
+.legal-page .legal-prose a {
+  color: var(--da-green-bright);
+}
+
+.legal-page .legal-footer-links a {
+  color: #94a3b8;
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.legal-page .legal-footer-links a:hover {
+  color: var(--da-green-bright);
+}
+
+/* Forge + batch — mirror landing visual language */
+.forge-page .forge-main,
+.forge-page .batch-main {
+  padding: 0 1rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.forge-page .batch-main {
+  max-width: 56rem;
+}
+
+.forge-page .batch-head {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.forge-page .batch-title {
+  color: #f8fafc;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  margin: 0;
+}
+
+.forge-page .panel {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--da-dark-border);
+  border-radius: 16px;
+  margin-bottom: 1.25rem;
+  padding: 1.25rem;
+}
+
+.forge-page .panel h2 {
+  color: #f8fafc;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.forge-page p.lead,
+.forge-page .empty,
+.forge-page .gacha-hint,
+.forge-page .gacha-empty,
+.forge-page .gacha-empty-inline {
+  color: #94a3b8;
+}
+
+.forge-page .gacha-breadcrumb {
+  color: #64748b;
+  font-size: 0.8125rem;
+  margin: 0 0 1.25rem;
+}
+
+.forge-page .gacha-breadcrumb a {
+  color: #94a3b8;
+  text-decoration: none;
+}
+
+.forge-page .gacha-breadcrumb a:hover {
+  color: var(--da-green-bright);
+}
+
+.forge-page .gacha-tabs {
+  border-bottom: 1px solid #0f172a;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+}
+
+.forge-page .gacha-tab {
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  color: #94a3b8;
+  font-family: ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 0.55rem 0.9rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.forge-page .gacha-tab:hover {
+  background: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+}
+
+.forge-page .gacha-tab-active {
+  background: var(--da-green-normal);
+  box-shadow: 0 4px 12px rgba(2, 44, 34, 0.2);
+  color: #000;
+}
+
+.forge-page .gacha-filter-tab {
+  background: #020617;
+  border: 1px solid var(--da-dark-border);
+  border-radius: 0.75rem;
+  color: #94a3b8;
+}
+
+.forge-page .gacha-filter-tab:hover,
+.forge-page .gacha-filter-tab-active {
+  background: rgba(0, 229, 155, 0.12);
+  border-color: rgba(0, 229, 155, 0.35);
+  color: var(--da-green-bright);
+}
+
+.forge-page .gacha-inline-link {
+  color: var(--da-green-bright);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.forge-page .gacha-inline-link:hover {
+  color: #34d399;
+}
+
+.forge-page .gacha-label {
+  color: var(--da-green-bright);
+}
+
+.forge-page .gacha-window {
+  background: linear-gradient(180deg, rgba(0, 229, 155, 0.08), transparent);
+  border-color: rgba(0, 229, 155, 0.25);
+}
+
+.forge-page .rotation-banner,
+.forge-page .rotation-hero {
+  background: linear-gradient(135deg, rgba(0, 229, 155, 0.1), rgba(15, 23, 42, 0.5));
+  border-color: rgba(0, 229, 155, 0.3);
+}
+
+.forge-page .rotation-timer-label,
+.forge-page .rotation-hero-lead,
+.forge-page .rotation-banner-foot,
+.forge-page .job-subtitle {
+  color: #94a3b8;
+}
+
+.forge-page .rotation-timer strong,
+.forge-page .rotation-countdown-part strong,
+.forge-page .gacha-stat-card strong,
+.forge-page .job-name {
+  color: #f8fafc;
+}
+
+.forge-page .gacha-stat-label {
+  color: #64748b;
+}
+
+.forge-page .gacha-stat-card {
+  background: rgba(2, 6, 23, 0.85);
+  border-color: var(--da-dark-border);
+}
+
+.forge-page .rotation-card-badge-live {
+  background: rgba(0, 229, 155, 0.15);
+  border-color: rgba(0, 229, 155, 0.35);
+  color: var(--da-green-bright);
+}
+
+.forge-page .btn,
+.forge-page .btn-gacha {
+  background: var(--da-green-normal);
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 24px rgba(2, 44, 34, 0.2);
+  color: #000;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.forge-page .btn:hover:not(:disabled),
+.forge-page .btn-gacha:hover:not(:disabled) {
+  background: var(--da-green-bright);
+}
+
+.forge-page .btn-secondary {
+  background: #020617;
+  border: 1px solid var(--da-dark-border);
+  box-shadow: none;
+  color: #e2e8f0;
+}
+
+.forge-page .btn-secondary:hover:not(:disabled) {
+  border-color: var(--da-green-bright);
+  color: var(--da-green-bright);
+}
+
+.forge-page .btn-danger {
+  background: rgba(240, 113, 120, 0.15);
+  border: 1px solid rgba(240, 113, 120, 0.35);
+  box-shadow: none;
+  color: #ffb4b8;
+}
+
+.forge-page .gacha-watch-btn {
+  background: #020617;
+  border: 1px solid var(--da-dark-border);
+  color: #94a3b8;
+}
+
+.forge-page .gacha-watch-btn:hover,
+.forge-page .gacha-watch-btn-active {
+  border-color: rgba(0, 229, 155, 0.45);
+  color: var(--da-green-bright);
+}
+
+.forge-page .gacha-notification-banner {
+  background: rgba(0, 229, 155, 0.08);
+  border-color: rgba(0, 229, 155, 0.3);
+}
+
+.forge-page .category-card,
+.forge-page .job-card {
+  background: rgba(2, 6, 23, 0.85);
+  border-color: var(--da-dark-border);
+}
+
+.forge-page .pagination-nav {
+  --pagination-bg: rgba(2, 6, 23, 0.85);
+  --pagination-border: var(--da-dark-border);
+  --pagination-text: #e2e8f0;
+  --pagination-muted: #94a3b8;
+  --pagination-active-bg: rgba(0, 229, 155, 0.12);
+  --pagination-active-border: rgba(0, 229, 155, 0.55);
+  --pagination-active-text: #f8fafc;
+  --pagination-focus: rgba(0, 229, 155, 0.85);
+}
+
+.forge-page .credits-strip,
+.forge-page .credits-buy-panel {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: var(--da-dark-border);
+}
+
+.forge-page .credits-strip strong,
+.forge-page .credits-bundle-price {
+  color: var(--da-green-bright);
+}
+
+.forge-page .progress-bar {
+  background: #020617;
+  border: 1px solid var(--da-dark-border);
+}
+
+.forge-page .progress-fill {
+  background: linear-gradient(90deg, var(--da-green-normal), var(--da-green-bright));
+}
+
+.forge-page .stats {
+  color: #94a3b8;
+}
+
+.forge-page .status-pill {
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--da-dark-border);
+  color: #cbd5e1;
+}
+
+.forge-page .status-pill.completed {
+  background: rgba(0, 229, 155, 0.12);
+  border-color: rgba(0, 229, 155, 0.35);
+  color: var(--da-green-bright);
+}
+
+.forge-page .status-pill.failed {
+  background: rgba(240, 113, 120, 0.12);
+  border-color: rgba(240, 113, 120, 0.35);
+  color: #ffb4b8;
+}
+

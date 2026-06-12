@@ -56,6 +56,15 @@ defmodule AvatarBackend.FirebaseAuthTest do
     assert FirebaseAuth.verify_token("Bearer #{token}") == {:error, :invalid_token}
   end
 
+  test "verify_token/1 rejects non-Google providers" do
+    token =
+      AuthHelpers.mock_firebase_token("test_user_123", %{
+        "firebase" => %{"sign_in_provider" => "password"}
+      })
+
+    assert FirebaseAuth.verify_token("Bearer #{token}") == {:error, :invalid_token}
+  end
+
   test "verify_token/1 rejects tokens without auth_time" do
     token =
       AuthHelpers.mock_firebase_token("test_user_123")
