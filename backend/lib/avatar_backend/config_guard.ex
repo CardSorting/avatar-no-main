@@ -92,6 +92,11 @@ defmodule AvatarBackend.ConfigGuard do
     json = Application.get_env(:avatar_backend, :firebase_service_account_json)
     path = Application.get_env(:avatar_backend, :firebase_service_account_path)
 
-    (is_binary(json) and json != "") or (is_binary(path) and path != "" and File.exists?(path))
+    (is_binary(json) and json != "") or
+      (is_binary(path) and path != "" and File.exists?(path)) or cloud_run?()
+  end
+
+  defp cloud_run? do
+    System.get_env("K_SERVICE") not in [nil, ""]
   end
 end

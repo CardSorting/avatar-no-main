@@ -79,9 +79,16 @@ defmodule AvatarBackend.FirebaseAdmin do
       path = System.get_env("GOOGLE_APPLICATION_CREDENTIALS") ->
         read_service_account_file(path)
 
+      cloud_run?() ->
+        {:ok, :metadata_server}
+
       true ->
         {:error, :service_account_unconfigured}
     end
+  end
+
+  defp cloud_run? do
+    System.get_env("K_SERVICE") not in [nil, ""]
   end
 
   defp read_service_account_file(path) when is_binary(path) and path != "" do
@@ -116,7 +123,36 @@ defmodule AvatarBackend.FirebaseAdmin do
     end
   end
 
-  defp fetch_access_token(credentials, scope) do
+  defp fetch_access_token(:metadata_server, scope), do: fetch_metadata_access_token(scope)
+
+  defp fetch_access_token(credentials, scope),
+    do: fetch_service_account_access_token(credentials, scope)
+
+  defp fetch_metadata_access_token(scope) do
+    url =
+      "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token?scopes=#{URI.encode_www_form(scope)}"
+
+    headers = [{"metadata-flavor", "Google"}]
+
+    case AvatarBackend.HttpClient.request(:get, url, headers, nil) do
+      {:ok, {{_, status, _}, _headers, response_body}} when status in 200..299 ->
+        case safe_decode_json(response_body) do
+          {:ok, %{"access_token" => token, "expires_in" => expires_in}} when is_binary(token) ->
+            {:ok, token, parse_expires_in(expires_in)}
+
+          _ ->
+            {:error, :invalid_metadata_token_response}
+        end
+
+      {:ok, {{_, status, _}, _headers, response_body}} ->
+        {:error, {:metadata_token_failed, status, response_body}}
+
+      {:error, reason} ->
+        {:error, {:metadata_token_unavailable, reason}}
+    end
+  end
+
+  defp fetch_service_account_access_token(credentials, scope) do
     %{client_email: client_email, private_key: private_key, token_uri: token_uri} = credentials
     now = System.system_time(:second)
 

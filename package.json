@@ -17,6 +17,7 @@
     "trigger:collection:backend": "cd backend && mix run ../scripts/trigger-collection-batch.exs",
     "trigger:collection:backend:all": "cd backend && COLLECTION_CATEGORY=all mix run ../scripts/trigger-collection-batch.exs",
     "test:collection": "node scripts/collection-test.mjs",
-    "test:collection:mock": "COLLECTION_TEST_MOCK=1 node scripts/collection-test.mjs"
+    "test:collection:mock": "COLLECTION_TEST_MOCK=1 node scripts/collection-test.mjs",
+    "deploy:firebase": "node scripts/deploy-firebase.mjs"
   }
 }

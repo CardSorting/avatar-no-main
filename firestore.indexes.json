@@ -12,37 +12,10 @@
     },
     {
       "collectionGroup": "auctions",
-      "queryScope": "COLLECTION",
-      "fields": [
-        { "fieldPath": "ends_at", "order": "ASCENDING" },
-        { "fieldPath": "__name__", "order": "ASCENDING" }
-      ],
-      "density": "SPARSE_ALL"
-    },
-    {
-      "collectionGroup": "auctions",
       "queryScope": "COLLECTION_GROUP",
       "fields": [
         { "fieldPath": "status", "order": "ASCENDING" },
         { "fieldPath": "sold_at", "order": "DESCENDING" },
-        { "fieldPath": "__name__", "order": "ASCENDING" }
-      ],
-      "density": "SPARSE_ALL"
-    },
-    {
-      "collectionGroup": "auctions",
-      "queryScope": "COLLECTION_GROUP",
-      "fields": [
-        { "fieldPath": "ends_at", "order": "ASCENDING" },
-        { "fieldPath": "__name__", "order": "ASCENDING" }
-      ],
-      "density": "SPARSE_ALL"
-    },
-    {
-      "collectionGroup": "ledger_entries",
-      "queryScope": "COLLECTION",
-      "fields": [
-        { "fieldPath": "seq", "order": "ASCENDING" },
         { "fieldPath": "__name__", "order": "ASCENDING" }
       ],
       "density": "SPARSE_ALL"
@@ -288,6 +261,13 @@
     }
   ],
   "fieldOverrides": [
+    {
+      "collectionGroup": "auctions",
+      "fieldPath": "ends_at",
+      "indexes": [
+        { "order": "ASCENDING", "queryScope": "COLLECTION_GROUP" }
+      ]
+    },
     {
       "collectionGroup": "avatars",
       "fieldPath": "createdAt",

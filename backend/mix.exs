@@ -8,6 +8,7 @@ defmodule AvatarBackend.MixProject do
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       elixirc_paths: elixirc_paths(Mix.env()),
+      releases: releases(),
       deps: deps()
     ]
   end
@@ -32,6 +33,15 @@ defmodule AvatarBackend.MixProject do
       {:plug, "~> 1.16"},
       {:jason, "~> 1.4"},
       {:lazy_html, ">= 0.1.0", only: :test}
+    ]
+  end
+
+  defp releases do
+    [
+      avatar_backend: [
+        include_executables_for: [:unix],
+        applications: [runtime_tools: :permanent]
+      ]
     ]
   end
 end

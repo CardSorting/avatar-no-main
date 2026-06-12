@@ -164,7 +164,7 @@ defmodule AvatarBackend.Gacha.Stock do
   end
 
   defp even_print_run_in_tests? do
-    Mix.env() == :test and Application.get_env(:avatar_backend, :gacha_booster_case) != nil
+    Application.get_env(:avatar_backend, :gacha_booster_case) != nil
   end
 
   defp load_or_seed(state) do
@@ -365,7 +365,7 @@ defmodule AvatarBackend.Gacha.Stock do
   end
 
   defp persist(state) do
-    if Mix.env() == :test do
+    if Application.get_env(:avatar_backend, :gacha_skip_stock_persist, false) do
       state
     else
       do_persist(state)

@@ -69,6 +69,8 @@ config :avatar_backend, :gacha_booster_case, %{
   cards_per_pack: 254
 }
 
+config :avatar_backend, :gacha_skip_stock_persist, true
+
 config :avatar_backend, :gacha_rotation_duration_seconds, 60
 
 config :avatar_backend, :gacha_pity, %{

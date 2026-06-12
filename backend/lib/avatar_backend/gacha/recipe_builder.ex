@@ -114,7 +114,7 @@ defmodule AvatarBackend.Gacha.RecipeBuilder do
   end
 
   defp even_print_run_in_tests? do
-    Mix.env() == :test and Application.get_env(:avatar_backend, :gacha_booster_case) != nil
+    Application.get_env(:avatar_backend, :gacha_booster_case) != nil
   end
 
   defp variation_name(character_name, "archetype"), do: character_name

@@ -53,12 +53,11 @@ defmodule AvatarBackend.Ledger.Store.Firestore do
 
   @impl true
   def reset do
-    if Mix.env() == :test do
-      :ok
-    else
+    unless Application.get_env(:avatar_backend, :allow_ledger_reset, false) do
       Logger.warning("Ledger Firestore reset is disabled outside tests")
-      :ok
     end
+
+    :ok
   end
 
   @doc "Returns the current ledger head pointer from Firestore."
