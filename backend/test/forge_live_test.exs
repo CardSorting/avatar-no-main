@@ -13,6 +13,27 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
     :ok
   end
 
+  test "collection page paginates large inventories", %{conn: conn} do
+    uid = "forge-collection-pages"
+    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    seed_collected_avatars(uid, 13)
+
+    {:ok, _view, html} = live(conn, "/forge/collection?page=2")
+
+    assert html =~ "Page 2 of"
+    assert html =~ ~s(<ul class="pagination-list">)
+    assert html =~ ~s(<link rel="canonical" href="/forge/collection?page=2")
+  end
+
+  test "out-of-range collection page redirects to canonical path", %{conn: conn} do
+    uid = "forge-collection-redirect"
+    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    seed_collected_avatar(uid)
+
+    assert {:error, {:live_redirect, %{to: "/forge/collection"}}} =
+             live(conn, "/forge/collection?page=9999")
+  end
+
   test "collection page shows inventory summary and marketplace shortcuts", %{conn: conn} do
     uid = "forge-collection"
     conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
@@ -57,11 +78,36 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
     refute html =~ "View generation progress"
   end
 
-  defp seed_collected_avatar(uid) do
+  defp seed_collected_avatars(uid, count) do
+    {:ok, index} = Catalog.load_index()
+
+    slots =
+      index.characters
+      |> Enum.flat_map(fn character ->
+        Enum.map(character.variations, fn variation -> {character, variation} end)
+      end)
+      |> Enum.take(count)
+
+    Enum.each(Enum.with_index(slots, 1), fn {{character, variation}, index} ->
+      batch_id = "batch_#{uid}_#{index}"
+
+      {:ok, collectible_id} =
+        Registry.claim_instance(character.id, variation.id, uid, %{
+          display_name: "#{character.name} — #{variation.name}",
+          character_name: character.name,
+          variation_name: variation.name
+        })
+
+      :ok = Registry.attach_batch(collectible_id, batch_id)
+      :ok = Registry.finalize(batch_id, "https://cdn.example.com/#{collectible_id}.png")
+    end)
+  end
+
+  defp seed_collected_avatar(uid, batch_id \\ nil) do
     {:ok, index} = Catalog.load_index()
     character = hd(index.characters)
     variation = hd(character.variations)
-    batch_id = "batch_#{uid}"
+    batch_id = batch_id || "batch_#{uid}"
 
     {:ok, collectible_id} =
       Registry.claim_instance(character.id, variation.id, uid, %{

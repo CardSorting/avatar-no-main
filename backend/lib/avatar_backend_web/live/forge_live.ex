@@ -2,7 +2,14 @@ defmodule AvatarBackendWeb.ForgeLive do
   use AvatarBackendWeb, :live_view
 
   alias AvatarBackend.{CreditBundles, CreditPurchases, Credits, Gacha, Payments.Stripe}
+  alias AvatarBackendWeb.Forge.CollectionRoutes
+  alias AvatarBackendWeb.Landing.Pagination
+  alias AvatarBackendWeb.Landing.PaginationSeo
   alias AvatarBackendWeb.{CreditsComponents, GachaComponents, GachaLiveSync, MarketplaceLiveSync}
+
+  import AvatarBackendWeb.PaginationComponents
+
+  @collection_per_page 12
 
   @impl true
   def mount(_params, _session, socket) do
@@ -12,6 +19,9 @@ defmodule AvatarBackendWeb.ForgeLive do
       |> assign(:rotation_cycle_index, nil)
       |> assign(:recent_pulls_limit, 6)
       |> assign(:checkout_busy, false)
+      |> assign(:collection_page, 1)
+      |> assign(:pagination, nil)
+      |> assign(:paginated_items, [])
       |> GachaLiveSync.subscribe()
       |> assign_forge()
 
@@ -43,7 +53,14 @@ defmodule AvatarBackendWeb.ForgeLive do
         socket
       end
 
-    {:noreply, socket}
+    if socket.assigns.live_action == :collection do
+      case finalize_collection_pagination(socket, params) do
+        {:redirect, to} -> {:noreply, push_patch(socket, to: to)}
+        {:ok, socket} -> {:noreply, socket}
+      end
+    else
+      {:noreply, socket}
+    end
   end
 
   @impl true
@@ -88,6 +105,8 @@ defmodule AvatarBackendWeb.ForgeLive do
         <% :collection -> %>
           <.collection_tab
             collection={@collection}
+            paginated_items={@paginated_items}
+            pagination={@pagination}
             portrait_urls={@portrait_urls}
             inventory_summary={@inventory_summary}
           />
@@ -256,12 +275,21 @@ defmodule AvatarBackendWeb.ForgeLive do
   end
 
   attr :collection, :list, required: true
+  attr :paginated_items, :list, required: true
+  attr :pagination, :map, default: nil
   attr :portrait_urls, :map, required: true
   attr :inventory_summary, :map, default: nil
 
   defp collection_tab(assigns) do
+    assigns = assign(assigns, :collection_page_path, &CollectionRoutes.collection_path/1)
+
     ~H"""
-    <section class="panel">
+    <section
+      id="forge-collection-results"
+      class="panel"
+      phx-hook="PaginationScroll"
+      data-page={@pagination && @pagination.page}
+    >
       <h1>My avatars</h1>
       <p class="lead">
         Your inventory — like a game bag or collection shelf. Sell on the marketplace, track purchases and sales, or keep collecting.
@@ -298,8 +326,18 @@ defmodule AvatarBackendWeb.ForgeLive do
         <a href={~p"/forge"} class="btn-gacha-link">Open your first pack</a>
       </div>
 
-      <div :if={@collection != []} class="collection-grid">
-        <article :for={entry <- Enum.reverse(@collection)} class="collection-card">
+      <p
+        :if={@pagination && @pagination.total > 0}
+        class="gacha-collection-results-meta"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {Pagination.summary(@pagination, "avatars")}
+      </p>
+
+      <div :if={@paginated_items != []} class="collection-grid">
+        <article :for={entry <- @paginated_items} class="collection-card">
           <div class="collection-card-media">
             <img
               :if={entry.image_url}
@@ -363,6 +401,16 @@ defmodule AvatarBackendWeb.ForgeLive do
           </div>
         </article>
       </div>
+
+      <.pagination_nav
+        :if={@pagination}
+        id="forge-collection-pagination"
+        page={@pagination.page}
+        total_pages={@pagination.total_pages}
+        page_path={@collection_page_path}
+        aria_label="My avatars pages"
+        show_first_last={@pagination.total_pages > 7}
+      />
     </section>
     """
   end
@@ -454,7 +502,10 @@ defmodule AvatarBackendWeb.ForgeLive do
 
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: payload}, socket) do
-    {:noreply, GachaLiveSync.handle_pull_collected(socket, payload)}
+    {:noreply,
+     socket
+     |> GachaLiveSync.handle_pull_collected(payload)
+     |> maybe_refresh_collection_pagination()}
   end
 
   @impl true
@@ -510,6 +561,49 @@ defmodule AvatarBackendWeb.ForgeLive do
       credit_bundles: Enum.map(CreditBundles.list(), &CreditBundles.to_public_map/1),
       checkout_available: Stripe.configured?()
     )
+    |> maybe_refresh_collection_pagination()
+  end
+
+  defp maybe_refresh_collection_pagination(socket) do
+    if socket.assigns[:live_action] == :collection do
+      refresh_collection_pagination(socket, socket.assigns[:collection_page] || 1)
+    else
+      socket
+    end
+  end
+
+  defp finalize_collection_pagination(socket, params) do
+    requested = CollectionRoutes.parse_page(params["page"])
+    pagination = collection_pagination(socket.assigns.collection, requested)
+
+    if Pagination.needs_redirect?(requested, pagination) do
+      {:redirect, CollectionRoutes.collection_path(pagination.page)}
+    else
+      {:ok, apply_collection_pagination(socket, pagination)}
+    end
+  end
+
+  defp refresh_collection_pagination(socket, page) do
+    pagination = collection_pagination(socket.assigns.collection, page)
+    apply_collection_pagination(socket, pagination)
+  end
+
+  defp apply_collection_pagination(socket, pagination) do
+    socket
+    |> assign(:collection_page, pagination.page)
+    |> assign(:pagination, pagination)
+    |> assign(:paginated_items, pagination.items)
+    |> PaginationSeo.assign_head(pagination, &CollectionRoutes.collection_path/1)
+  end
+
+  defp collection_pagination(collection, page) do
+    collection
+    |> collection_items_for_display()
+    |> Pagination.paginate(page, @collection_per_page)
+  end
+
+  defp collection_items_for_display(collection) do
+    Enum.reverse(collection)
   end
 
   defp user_credit_balance(uid) when is_binary(uid) and uid != "" do

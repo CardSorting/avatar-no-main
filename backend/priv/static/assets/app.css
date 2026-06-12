@@ -3487,6 +3487,123 @@ input[type="text"]:focus {
   margin: 0 0.15rem;
 }
 
+.gacha-collection-results-meta {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  margin: 0 0 1rem;
+}
+
+.gacha .pagination-nav {
+  margin-top: 1.5rem;
+}
+
+.gacha .pagination-list {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gacha .pagination-item {
+  display: inline-flex;
+}
+
+.gacha .pagination-item--control {
+  margin: 0 0.2rem;
+}
+
+.gacha .pagination-item--edge {
+  display: none;
+}
+
+.gacha .pagination-btn {
+  background: rgba(18, 22, 32, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-block;
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gacha .pagination-btn.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  user-select: none;
+}
+
+.gacha .pagination-btn:focus-visible,
+.gacha .pagination-num:focus-visible {
+  outline: 2px solid rgba(56, 189, 120, 0.85);
+  outline-offset: 2px;
+}
+
+.gacha .pagination-item--compact {
+  display: none;
+}
+
+.gacha .pagination-compact {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.45rem 0.35rem;
+}
+
+.gacha .pagination-num {
+  background: rgba(18, 22, 32, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-block;
+  font-size: 0.8125rem;
+  min-width: 2.25rem;
+  padding: 0.45rem 0.6rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.gacha .pagination-num.active {
+  background: rgba(56, 189, 120, 0.12);
+  border-color: rgba(56, 189, 120, 0.55);
+  color: var(--text);
+}
+
+.gacha .pagination-ellipsis {
+  color: var(--muted);
+  display: inline-block;
+  font-size: 0.8125rem;
+  min-width: 2.25rem;
+  padding: 0.45rem 0.6rem;
+  text-align: center;
+  user-select: none;
+}
+
+@media (max-width: 480px) {
+  .gacha .pagination-item--compact {
+    display: inline-flex;
+  }
+
+  .gacha .pagination-item--page:not(.is-active),
+  .gacha .pagination-item--gap,
+  .gacha .pagination-item--edge {
+    display: none;
+  }
+}
+
+@media (min-width: 481px) {
+  .gacha .pagination-item--edge {
+    display: inline-flex;
+  }
+}
+
 .gacha-inventory-summary {
   color: var(--muted);
   font-size: 0.95rem;
