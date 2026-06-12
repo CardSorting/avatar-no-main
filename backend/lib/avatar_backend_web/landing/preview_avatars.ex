@@ -44,19 +44,9 @@ defmodule AvatarBackendWeb.Landing.PreviewAvatars do
   end
 
   def paginate(avatars, page, per_page \\ @per_page) do
-    avatars = prioritize_available(avatars)
-    total = length(avatars)
-    total_pages = max(div(total + per_page - 1, per_page), 1)
-    page = page |> max(1) |> min(total_pages)
-    offset = (page - 1) * per_page
-
-    %{
-      items: Enum.slice(avatars, offset, per_page),
-      page: page,
-      per_page: per_page,
-      total: total,
-      total_pages: total_pages
-    }
+    avatars
+    |> prioritize_available()
+    |> AvatarBackendWeb.Landing.Pagination.paginate(page, per_page)
   end
 
   defp prioritize_available(avatars) do

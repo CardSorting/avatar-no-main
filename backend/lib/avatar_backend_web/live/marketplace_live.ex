@@ -11,7 +11,15 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   alias AvatarBackend.Gacha
   alias AvatarBackend.Marketplace
   alias AvatarBackend.Marketplace.Presenter
+  alias AvatarBackendWeb.Landing.Pagination
+  alias AvatarBackendWeb.Landing.PaginationSeo
+  alias AvatarBackendWeb.Marketplace.BrowseRoutes
   alias AvatarBackendWeb.{GachaLiveSync, MarketplaceComponents, MarketplaceLiveSync}
+
+  import AvatarBackendWeb.PaginationComponents
+
+  @characters_per_page 12
+  @listings_per_page 12
 
   @sort_options [
     {"Closing soon", "ending_soon"},
@@ -88,7 +96,10 @@ defmodule AvatarBackendWeb.MarketplaceLive do
      |> assign(:ending_soon_count, ending_soon_count)
      |> assign(:winning_count, 0)
      |> assign(:last_live_sync_at, nil)
-     |> assign(:poll_paused, false)}
+     |> assign(:poll_paused, false)
+     |> assign(:browse_page, 1)
+     |> assign(:pagination, nil)
+     |> assign(:paginated_items, [])}
   end
 
   @impl true
@@ -241,7 +252,10 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         socket
       end
 
-    {:noreply, socket}
+    case finalize_paginated_view(socket, action, params) do
+      {:redirect, to} -> {:noreply, push_patch(socket, to: to)}
+      {:ok, socket} -> {:noreply, socket}
+    end
   end
 
   defp apply_action(socket, action, params) when action in [:index, :ending_soon, :recent_sales] do
@@ -468,24 +482,11 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> Enum.uniq()
       |> Enum.sort()
 
-    visible_characters =
-      assigns.characters
-      |> filter_characters(assigns.search_query)
-      |> filter_browse_view(assigns.browse_view)
-      |> sort_characters(assigns.browse_sort)
-
-    display_characters =
-      if assigns.browse_view == "listings" do
-        Enum.filter(visible_characters, & &1["hasListings"])
-      else
-        visible_characters
-      end
-
     assigns =
       assigns
       |> assign(:categories, categories)
-      |> assign(:visible_count, length(display_characters))
-      |> assign(:display_characters, display_characters)
+      |> assign(:visible_count, assigns.pagination && assigns.pagination.total || 0)
+      |> assign(:browse_page_path, &browse_path_from_assigns(assigns, &1))
 
     ~H"""
     <header class="marketplace-hero marketplace-hero-compact">
@@ -513,28 +514,56 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
     <%= case @index_feed do %>
       <% "soon" -> %>
-        <section class="panel marketplace-index-section">
+        <section
+          id="marketplace-browse-results"
+          class="panel marketplace-index-section"
+          phx-hook="PaginationScroll"
+          data-page={@pagination && @pagination.page}
+        >
           <div class="marketplace-collection-toolbar">
             <p class="marketplace-toolbar-count">
-              {Presenter.items_for_sale_label(length(@listings))}
+              {Presenter.items_for_sale_label(@pagination && @pagination.total || 0)}
             </p>
             <MarketplaceComponents.sort_select options={@sort_options} value={@sort} />
           </div>
-          <MarketplaceComponents.listing_grid :if={@listings != []} sort={@sort}>
+          <p
+            :if={@pagination && @pagination.total > 0}
+            class="marketplace-results-meta"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {Pagination.summary(@pagination, "listings")}
+          </p>
+          <MarketplaceComponents.listing_grid :if={@paginated_items != []} sort={@sort}>
             <MarketplaceComponents.listing_card
-              :for={listing <- @listings}
+              :for={listing <- @paginated_items}
               listing={listing}
               show_collection
               user_id={@user_id}
             />
           </MarketplaceComponents.listing_grid>
-          <MarketplaceComponents.empty_ending_soon :if={@listings == []} />
+          <MarketplaceComponents.empty_ending_soon :if={@paginated_items == []} />
+          <.pagination_nav
+            :if={@pagination}
+            id="marketplace-pagination"
+            page={@pagination.page}
+            total_pages={@pagination.total_pages}
+            page_path={@browse_page_path}
+            aria_label="Closing soon pages"
+            show_first_last={@pagination.total_pages > 7}
+          />
         </section>
       <% "sales" -> %>
-        <section class="panel marketplace-index-section">
+        <section
+          id="marketplace-browse-results"
+          class="panel marketplace-index-section"
+          phx-hook="PaginationScroll"
+          data-page={@pagination && @pagination.page}
+        >
           <div class="marketplace-collection-toolbar">
             <p class="marketplace-toolbar-count">
-              {sales_count_label(length(@listings))}
+              {sales_count_label(@pagination && @pagination.total || 0)}
             </p>
             <MarketplaceComponents.sort_select
               options={@sales_sort_options}
@@ -542,9 +571,18 @@ defmodule AvatarBackendWeb.MarketplaceLive do
               name="sales_sort"
             />
           </div>
-          <div :if={@listings != []} class="marketplace-listing-grid">
+          <p
+            :if={@pagination && @pagination.total > 0}
+            class="marketplace-results-meta"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {Pagination.summary(@pagination, "sales")}
+          </p>
+          <div :if={@paginated_items != []} class="marketplace-listing-grid">
             <MarketplaceComponents.listing_card
-              :for={listing <- @listings}
+              :for={listing <- @paginated_items}
               listing={listing}
               variant="sold"
               show_collection
@@ -552,9 +590,18 @@ defmodule AvatarBackendWeb.MarketplaceLive do
             />
           </div>
           <MarketplaceComponents.empty_sales
-            :if={@listings == []}
+            :if={@paginated_items == []}
             message="When avatars sell on the marketplace, they'll show up here with the final price."
             show_actions
+          />
+          <.pagination_nav
+            :if={@pagination}
+            id="marketplace-pagination"
+            page={@pagination.page}
+            total_pages={@pagination.total_pages}
+            page_path={@browse_page_path}
+            aria_label="Recent sales pages"
+            show_first_last={@pagination.total_pages > 7}
           />
         </section>
       <% _ -> %>
@@ -571,7 +618,12 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           browse_sort={@browse_sort}
         />
 
-        <section id="browse-collections" class="panel marketplace-index-section">
+        <section
+          id="browse-collections"
+          class="panel marketplace-index-section"
+          phx-hook="PaginationScroll"
+          data-page={@pagination && @pagination.page}
+        >
           <div class="marketplace-collection-toolbar">
             <p class="marketplace-toolbar-count">
               {collections_count_label(@visible_count, @browse_view)}
@@ -592,9 +644,18 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           <p :if={@search_query != "" and @visible_count == 0} class="marketplace-toolbar-count">
             No collections match “{@search_query}”
           </p>
+          <p
+            :if={@pagination && @pagination.total > 0}
+            class="marketplace-results-meta"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {Pagination.summary(@pagination, "collections")}
+          </p>
           <div class="marketplace-character-grid">
             <MarketplaceComponents.character_card
-              :for={character <- @display_characters}
+              :for={character <- @paginated_items}
               character={character}
             />
           </div>
@@ -604,6 +665,15 @@ defmodule AvatarBackendWeb.MarketplaceLive do
             query={@search_query}
             ending_soon_count={@ending_soon_count}
           />
+          <.pagination_nav
+            :if={@pagination}
+            id="marketplace-pagination"
+            page={@pagination.page}
+            total_pages={@pagination.total_pages}
+            page_path={@browse_page_path}
+            aria_label="Marketplace collection pages"
+            show_first_last={@pagination.total_pages > 7}
+          />
         </section>
     <% end %>
 
@@ -612,13 +682,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   defp render_character(assigns) do
-    filtered_listings =
-      if assigns.character do
-        filter_listings(assigns.listings, assigns.listing_filter)
-      else
-        []
-      end
-
     character_id = assigns.character && assigns.character["character"]["id"]
     hub = assigns.character && assigns.character["hub"]
 
@@ -631,10 +694,10 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
     assigns =
       assigns
-      |> assign(:filtered_listings, filtered_listings)
       |> assign(:character_id, character_id)
       |> assign(:hub, hub)
       |> assign(:ending_soon_in_collection, ending_soon_in_collection)
+      |> assign(:character_page_path, &character_path_from_assigns(assigns, &1))
 
     ~H"""
     <MarketplaceComponents.collection_skeleton :if={@page_loading} />
@@ -665,7 +728,12 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
       <%= case @collection_tab do %>
         <% :for_sale -> %>
-          <section class="panel marketplace-collection-panel">
+          <section
+            id="marketplace-character-listings"
+            class="panel marketplace-collection-panel"
+            phx-hook="PaginationScroll"
+            data-page={@pagination && @pagination.page}
+          >
             <div class="marketplace-section-head">
               <h2>Items for sale</h2>
             </div>
@@ -673,21 +741,39 @@ defmodule AvatarBackendWeb.MarketplaceLive do
               active_filter={@listing_filter}
               sort_options={@sort_options}
               sort={@sort}
-              item_count={length(@filtered_listings)}
+              item_count={@pagination && @pagination.total || 0}
             />
-            <MarketplaceComponents.listing_grid :if={@filtered_listings != []} sort={@sort}>
+            <p
+              :if={@pagination && @pagination.total > 0}
+              class="marketplace-results-meta"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              {Pagination.summary(@pagination, "listings")}
+            </p>
+            <MarketplaceComponents.listing_grid :if={@paginated_items != []} sort={@sort}>
               <MarketplaceComponents.listing_card
-                :for={listing <- @filtered_listings}
+                :for={listing <- @paginated_items}
                 listing={listing}
                 character_id={@character_id}
                 user_id={@user_id}
               />
             </MarketplaceComponents.listing_grid>
             <MarketplaceComponents.empty_listings
-              :if={@filtered_listings == []}
+              :if={@paginated_items == []}
               title={empty_listings_title(@listing_filter)}
               message={empty_listings_message(@character["character"]["name"], @listing_filter)}
               signed_in={is_binary(@user_id) and @user_id != ""}
+            />
+            <.pagination_nav
+              :if={@pagination}
+              id="marketplace-character-pagination"
+              page={@pagination.page}
+              total_pages={@pagination.total_pages}
+              page_path={@character_page_path}
+              aria_label="Collection listing pages"
+              show_first_last={@pagination.total_pages > 7}
             />
           </section>
         <% :sold -> %>
@@ -1087,7 +1173,10 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       Process.send_after(self(), :refresh_collection, @collection_refresh_ms)
     end
 
-    {:noreply, socket}
+    case finalize_character_pagination(socket, params) do
+      {:redirect, to} -> {:noreply, push_patch(socket, to: to)}
+      {:ok, socket} -> {:noreply, socket}
+    end
   end
 
   @impl true
@@ -1212,7 +1301,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         end
 
       Process.send_after(self(), :refresh_recent_sales, @recent_sales_refresh_ms)
-      {:noreply, socket}
+      {:noreply, refresh_browse_pagination(socket)}
     else
       {:noreply, socket}
     end
@@ -1235,7 +1324,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         end
 
       Process.send_after(self(), :refresh_index, poll_interval(@index_refresh_ms, @index_refresh_idle_ms, socket))
-      {:noreply, socket}
+      {:noreply, refresh_browse_pagination(socket)}
     else
       {:noreply, socket}
     end
@@ -1256,7 +1345,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         end
 
       Process.send_after(self(), :refresh_ending_soon, poll_interval(@ending_soon_refresh_ms, @ending_soon_refresh_idle_ms, socket))
-      {:noreply, socket}
+      {:noreply, refresh_browse_pagination(socket)}
     else
       {:noreply, socket}
     end
@@ -1289,7 +1378,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         end
 
       Process.send_after(self(), :refresh_collection, poll_interval(@collection_refresh_ms, @collection_refresh_idle_ms, socket))
-      {:noreply, socket}
+      {:noreply, refresh_character_pagination(socket)}
     else
       {:noreply, socket}
     end
@@ -1679,14 +1768,6 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   defp default_sort(:recent_sales), do: "newest"
   defp default_sort(_), do: "ending_soon"
 
-  defp recent_sales_path(sort) do
-    if sort == "newest" do
-      ~p"/marketplace/recent-sales"
-    else
-      ~p"/marketplace/recent-sales?sort=#{sort}"
-    end
-  end
-
   defp sort_sales(sales, "price_desc"), do: Enum.sort_by(sales, &sale_price/1, :desc)
   defp sort_sales(sales, "price_asc"), do: Enum.sort_by(sales, &sale_price/1, :asc)
   defp sort_sales(sales, _), do: sales
@@ -1784,27 +1865,21 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   defp load_browse_feed_listings(socket, _), do: assign(socket, :listings, [])
 
-  defp browse_feed_path("soon", socket, opts) do
+  defp browse_feed_path(feed, socket, opts) do
     sort = Keyword.get(opts, :sort, socket.assigns.sort)
+    page = Keyword.get(opts, :page, socket.assigns[:browse_page] || 1)
 
-    if socket.assigns.live_action == :ending_soon do
-      ~p"/marketplace/ending-soon?sort=#{sort}"
-    else
-      ~p"/marketplace?feed=soon&sort=#{sort}"
-    end
+    BrowseRoutes.browse_path(
+      live_action: socket.assigns.live_action,
+      index_feed: feed,
+      category: socket.assigns.category_filter,
+      query: socket.assigns.search_query,
+      view: socket.assigns.browse_view,
+      browse_sort: socket.assigns.browse_sort,
+      sort: sort,
+      page: page
+    )
   end
-
-  defp browse_feed_path("sales", socket, opts) do
-    sort = Keyword.get(opts, :sort, socket.assigns.sort)
-
-    if socket.assigns.live_action == :recent_sales do
-      recent_sales_path(sort)
-    else
-      ~p"/marketplace?feed=sales&sort=#{sort}"
-    end
-  end
-
-  defp browse_feed_path(_, _socket, opts), do: ~p"/marketplace?sort=#{Keyword.get(opts, :sort, "ending_soon")}"
 
   defp parse_collection_tab("sold"), do: :sold
   defp parse_collection_tab("about"), do: :about
@@ -1888,19 +1963,15 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   defp index_path(category, query, view, browse_sort) do
-    params =
-      []
-      |> maybe_query_param("category", if(category != "", do: category, else: nil))
-      |> maybe_query_param("q", if(query != "", do: query, else: nil))
-      |> maybe_query_param("view", if(view != "all", do: view, else: nil))
-      |> maybe_query_param("browse_sort", if(browse_sort != "listings_desc", do: browse_sort, else: nil))
-
-    base = ~p"/marketplace"
-
-    case params do
-      [] -> base
-      _ -> base <> "?" <> URI.encode_query(params)
-    end
+    BrowseRoutes.browse_path(
+      live_action: :index,
+      index_feed: "collections",
+      category: category,
+      query: query,
+      view: view,
+      browse_sort: browse_sort,
+      page: 1
+    )
   end
 
   defp filter_listings(listings, "ending_soon") do
@@ -1909,28 +1980,9 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   defp filter_listings(listings, _), do: listings
 
-  defp character_path(character_id, tab, sort, filter) do
-    params =
-      []
-      |> maybe_query_param("tab", tab_query(tab))
-      |> maybe_query_param("sort", if(sort != "ending_soon", do: sort, else: nil))
-      |> maybe_query_param("filter", if(filter != "all", do: filter, else: nil))
-
-    base = ~p"/marketplace/characters/#{character_id}"
-
-    case params do
-      [] -> base
-      _ -> base <> "?" <> URI.encode_query(params)
-    end
+  defp character_path(character_id, tab, sort, filter, page \\ 1) do
+    BrowseRoutes.character_path(character_id, tab: tab, sort: sort, filter: filter, page: page)
   end
-
-  defp tab_query(:for_sale), do: nil
-  defp tab_query(:sold), do: "sold"
-  defp tab_query(:about), do: "about"
-
-  defp maybe_query_param(params, _key, nil), do: params
-  defp maybe_query_param(params, _key, ""), do: params
-  defp maybe_query_param(params, key, value), do: [{key, value} | params]
 
   defp empty_listings_title("ending_soon"), do: "Nothing closing soon"
   defp empty_listings_title(_), do: "Nothing for sale yet"
@@ -1971,6 +2023,149 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       _ ->
         base_ms
     end
+  end
+
+  defp finalize_paginated_view(socket, action, params) when action in [:index, :ending_soon, :recent_sales] do
+    requested = BrowseRoutes.parse_page(params["page"])
+
+    if Pagination.needs_redirect?(requested, browse_feed_pagination(socket, requested)) do
+      pagination = browse_feed_pagination(socket, requested)
+      {:redirect, browse_path_from_assigns(socket.assigns, pagination.page)}
+    else
+      {:ok, refresh_browse_pagination(socket, requested)}
+    end
+  end
+
+  defp finalize_paginated_view(socket, :character, params) do
+    finalize_character_pagination(socket, params)
+  end
+
+  defp finalize_paginated_view(socket, _, _params), do: {:ok, socket}
+
+  defp finalize_character_pagination(socket, params) do
+    cond do
+      socket.assigns.page_loading or is_nil(socket.assigns.character) ->
+        {:ok, socket |> assign(:pagination, nil) |> assign(:paginated_items, [])}
+
+      socket.assigns.collection_tab != :for_sale ->
+        {:ok, socket |> assign(:pagination, nil) |> assign(:paginated_items, [])}
+
+      true ->
+        requested = BrowseRoutes.parse_page(params["page"])
+        pagination = character_listings_pagination(socket, requested)
+
+        if Pagination.needs_redirect?(requested, pagination) do
+          {:redirect, character_path_from_assigns(socket.assigns, pagination.page)}
+        else
+          {:ok, apply_character_pagination(socket, pagination)}
+        end
+    end
+  end
+
+  defp refresh_browse_pagination(socket, page \\ nil) do
+    page = page || socket.assigns[:browse_page] || 1
+    pagination = browse_feed_pagination(socket, page)
+
+    socket
+    |> assign(:browse_page, pagination.page)
+    |> apply_browse_pagination(pagination)
+  end
+
+  defp refresh_character_pagination(socket) do
+    page = socket.assigns[:browse_page] || 1
+    pagination = character_listings_pagination(socket, page)
+
+    socket
+    |> assign(:browse_page, pagination.page)
+    |> apply_character_pagination(pagination)
+  end
+
+  defp apply_browse_pagination(socket, pagination) do
+    socket
+    |> assign(:pagination, pagination)
+    |> assign(:paginated_items, pagination.items)
+    |> then(&assign_seo_pagination(&1, pagination, :browse))
+  end
+
+  defp apply_character_pagination(socket, pagination) do
+    socket
+    |> assign(:pagination, pagination)
+    |> assign(:paginated_items, pagination.items)
+    |> then(&assign_seo_pagination(&1, pagination, :character))
+  end
+
+  defp browse_feed_pagination(socket, page) do
+    socket
+    |> browse_feed_items()
+    |> Pagination.paginate(page, per_page_for_feed(socket.assigns.index_feed))
+  end
+
+  defp character_listings_pagination(socket, page) do
+    socket.assigns.listings
+    |> filter_listings(socket.assigns.listing_filter)
+    |> Pagination.paginate(page, @listings_per_page)
+  end
+
+  defp browse_feed_items(socket) do
+    case socket.assigns.index_feed do
+      "soon" ->
+        socket.assigns.listings
+
+      "sales" ->
+        socket.assigns.listings
+
+      _ ->
+        socket.assigns.characters
+        |> filter_characters(socket.assigns.search_query)
+        |> filter_browse_view(socket.assigns.browse_view)
+        |> sort_characters(socket.assigns.browse_sort)
+        |> then(fn items ->
+          if socket.assigns.browse_view == "listings" do
+            Enum.filter(items, & &1["hasListings"])
+          else
+            items
+          end
+        end)
+    end
+  end
+
+  defp per_page_for_feed("soon"), do: @listings_per_page
+  defp per_page_for_feed("sales"), do: @listings_per_page
+  defp per_page_for_feed(_), do: @characters_per_page
+
+  defp browse_path_from_assigns(assigns, page) do
+    BrowseRoutes.browse_path(
+      live_action: assigns.live_action,
+      index_feed: assigns.index_feed,
+      category: assigns.category_filter,
+      query: assigns.search_query,
+      view: assigns.browse_view,
+      browse_sort: assigns.browse_sort,
+      sort: assigns.sort,
+      page: page
+    )
+  end
+
+  defp character_path_from_assigns(assigns, page) do
+    BrowseRoutes.character_path(
+      assigns.character["character"]["id"],
+      tab: assigns.collection_tab,
+      sort: assigns.sort,
+      filter: assigns.listing_filter,
+      page: page
+    )
+  end
+
+  defp assign_seo_pagination(socket, pagination, scope) do
+    assigns = socket.assigns
+
+    page_path =
+      case scope do
+        :character -> fn page -> character_path_from_assigns(assigns, page) end
+        _ -> fn page -> browse_path_from_assigns(assigns, page) end
+      end
+
+    PaginationSeo.assign_head(socket, pagination, page_path)
   end
 
   defp refresh_related_listings(socket, character_id, auction_id) do

@@ -2070,27 +2070,13 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   end
 
   defp collection_tab_url(character_id, tab, sort, filter \\ "all") do
-    base = ~p"/marketplace/characters/#{character_id}"
-
-    params =
-      []
-      |> maybe_param("tab", tab_param(tab))
-      |> maybe_param("sort", if(sort != "ending_soon", do: sort, else: nil))
-      |> maybe_param("filter", if(filter != "all", do: filter, else: nil))
-
-    case params do
-      [] -> base
-      _ -> base <> "?" <> URI.encode_query(params)
-    end
+    AvatarBackendWeb.Marketplace.BrowseRoutes.character_path(character_id,
+      tab: tab,
+      sort: sort,
+      filter: filter,
+      page: 1
+    )
   end
-
-  defp tab_param(:for_sale), do: nil
-  defp tab_param(:sold), do: "sold"
-  defp tab_param(:about), do: "about"
-
-  defp maybe_param(params, _key, nil), do: params
-  defp maybe_param(params, _key, ""), do: params
-  defp maybe_param(params, key, value), do: [{key, value} | params]
 
   defp listing_price_label(listing, true), do: Presenter.sold_price_label(listing)
   defp listing_price_label(listing, false), do: listing["priceLabel"]
@@ -2141,19 +2127,14 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   end
 
   defp browse_index_url(category, query, view, browse_sort, feed \\ "collections") do
-    params =
-      []
-      |> maybe_param("feed", if(feed != "collections", do: feed, else: nil))
-      |> maybe_param("category", if(category != "", do: category, else: nil))
-      |> maybe_param("q", if(query != "", do: query, else: nil))
-      |> maybe_param("view", if(view != "all", do: view, else: nil))
-      |> maybe_param("browse_sort", if(browse_sort != "listings_desc", do: browse_sort, else: nil))
-
-    base = ~p"/marketplace"
-
-    case params do
-      [] -> base
-      _ -> base <> "?" <> URI.encode_query(params)
-    end
+    AvatarBackendWeb.Marketplace.BrowseRoutes.browse_path(
+      live_action: :index,
+      index_feed: feed,
+      category: category,
+      query: query,
+      view: view,
+      browse_sort: browse_sort,
+      page: 1
+    )
   end
 end

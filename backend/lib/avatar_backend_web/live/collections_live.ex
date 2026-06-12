@@ -3,6 +3,7 @@ defmodule AvatarBackendWeb.CollectionsLive do
   use AvatarBackendWeb, :landing_live
 
   import AvatarBackendWeb.LandingComponents
+  import AvatarBackendWeb.PaginationComponents
 
   alias AvatarBackend.Gacha
   alias AvatarBackendWeb.Landing.{CollectionsRoutes, Pagination, PaginationSeo, PreviewAvatars}
@@ -153,7 +154,7 @@ defmodule AvatarBackendWeb.CollectionsLive do
           aria-live="polite"
           aria-atomic="true"
         >
-          {Pagination.summary(@pagination)}
+          {Pagination.summary(@pagination, "collections")}
         </p>
 
         <%= if @page_collections == [] do %>

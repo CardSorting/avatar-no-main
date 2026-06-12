@@ -66,14 +66,31 @@ defmodule AvatarBackendWeb.Landing.Pagination do
     requested_page != actual_page
   end
 
-  @doc "Human-readable range summary for paginated result sets."
-  @spec summary(map()) :: String.t()
-  def summary(%{total: 0}), do: "No collections"
+  @doc "Paginates an in-memory list."
+  @spec paginate(list(), pos_integer(), pos_integer()) :: map()
+  def paginate(items, page, per_page) do
+    total = length(items)
+    total_pages = max(div(total + per_page - 1, per_page), 1)
+    page = page |> max(1) |> min(total_pages)
+    offset = (page - 1) * per_page
 
-  def summary(%{total: total, page: page, per_page: per_page, total_pages: total_pages}) do
+    %{
+      items: Enum.slice(items, offset, per_page),
+      page: page,
+      per_page: per_page,
+      total: total,
+      total_pages: total_pages
+    }
+  end
+
+  @doc "Human-readable range summary for paginated result sets."
+  @spec summary(map(), String.t()) :: String.t()
+  def summary(%{total: 0}, noun), do: "No #{noun}"
+
+  def summary(%{total: total, page: page, per_page: per_page, total_pages: total_pages}, noun) do
     from = (page - 1) * per_page + 1
     to = min(page * per_page, total)
-    "Showing #{from}–#{to} of #{total} collections · Page #{page} of #{total_pages}"
+    "Showing #{from}–#{to} of #{total} #{noun} · Page #{page} of #{total_pages}"
   end
 
   defp clamp(value, min_v, max_v), do: value |> max(min_v) |> min(max_v)

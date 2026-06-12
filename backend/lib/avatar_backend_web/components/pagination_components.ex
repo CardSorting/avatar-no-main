@@ -1,0 +1,125 @@
+defmodule AvatarBackendWeb.PaginationComponents do
+  @moduledoc false
+  use Phoenix.Component
+
+  attr :page, :integer, required: true
+  attr :total_pages, :integer, required: true
+  attr :page_path, :any, required: true
+  attr :id, :string, default: nil
+  attr :class, :string, default: "pagination-nav"
+  attr :aria_label, :string, default: "Pagination"
+  attr :sibling_count, :integer, default: 1
+  attr :boundary_count, :integer, default: 1
+  attr :show_first_last, :boolean, default: false
+
+  def pagination_nav(assigns) do
+    assigns =
+      assign(
+        assigns,
+        :items,
+        AvatarBackendWeb.Landing.Pagination.page_items(
+          assigns.page,
+          assigns.total_pages,
+          sibling_count: assigns.sibling_count,
+          boundary_count: assigns.boundary_count
+        )
+      )
+
+    ~H"""
+    <nav :if={@total_pages > 1} id={@id} class={@class} aria-label={@aria_label}>
+      <ul class="pagination-list">
+        <li :if={@show_first_last} class="pagination-item pagination-item--edge">
+          <%= if @page > 1 do %>
+            <a href={@page_path.(1)} class="pagination-btn" aria-label="First page">
+              « First
+            </a>
+          <% else %>
+            <span class="pagination-btn is-disabled" aria-disabled="true" aria-label="First page (unavailable)">
+              « First
+            </span>
+          <% end %>
+        </li>
+
+        <li class="pagination-item pagination-item--control">
+          <%= if @page > 1 do %>
+            <a
+              href={@page_path.(@page - 1)}
+              class="pagination-btn"
+              aria-label={"Go to page #{@page - 1}"}
+              rel="prev"
+            >
+              ← Previous
+            </a>
+          <% else %>
+            <span class="pagination-btn is-disabled" aria-disabled="true" aria-label="Previous page (unavailable)">
+              ← Previous
+            </span>
+          <% end %>
+        </li>
+
+        <li class="pagination-item pagination-item--compact" aria-hidden="true">
+          <span class="pagination-compact">
+            {@page} / {@total_pages}
+          </span>
+        </li>
+
+        <%= for item <- @items do %>
+          <%= case item do %>
+            <% {:gap, from, to} -> %>
+              <li class="pagination-item pagination-item--gap">
+                <span class="pagination-ellipsis" aria-label={"Pages #{from} through #{to}"}>
+                  …
+                </span>
+              </li>
+            <% {:page, num} -> %>
+              <li class={["pagination-item", "pagination-item--page", num == @page && "is-active"]}>
+                <%= if num == @page do %>
+                  <span class="pagination-num active" aria-current="page" aria-label={"Page #{num}"}>
+                    {num}
+                  </span>
+                <% else %>
+                  <a href={@page_path.(num)} class="pagination-num" aria-label={"Go to page #{num}"}>
+                    {num}
+                  </a>
+                <% end %>
+              </li>
+          <% end %>
+        <% end %>
+
+        <li class="pagination-item pagination-item--control">
+          <%= if @page < @total_pages do %>
+            <a
+              href={@page_path.(@page + 1)}
+              class="pagination-btn"
+              aria-label={"Go to page #{@page + 1}"}
+              rel="next"
+            >
+              Next →
+            </a>
+          <% else %>
+            <span class="pagination-btn is-disabled" aria-disabled="true" aria-label="Next page (unavailable)">
+              Next →
+            </span>
+          <% end %>
+        </li>
+
+        <li :if={@show_first_last} class="pagination-item pagination-item--edge">
+          <%= if @page < @total_pages do %>
+            <a
+              href={@page_path.(@total_pages)}
+              class="pagination-btn"
+              aria-label={"Last page, page #{@total_pages}"}
+            >
+              Last »
+            </a>
+          <% else %>
+            <span class="pagination-btn is-disabled" aria-disabled="true" aria-label="Last page (unavailable)">
+              Last »
+            </span>
+          <% end %>
+        </li>
+      </ul>
+    </nav>
+    """
+  end
+end

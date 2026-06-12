@@ -690,11 +690,11 @@
   flex: initial;
 }
 
-.collections-pagination {
+.pagination-nav {
   margin-bottom: 2rem;
 }
 
-.collections-pagination-list {
+.pagination-list {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
@@ -705,19 +705,19 @@
   padding: 0;
 }
 
-.collections-pagination-item {
+.pagination-item {
   display: inline-flex;
 }
 
-.collections-pagination-item--control {
+.pagination-item--control {
   margin: 0 0.2rem;
 }
 
-.collections-pagination-item--edge {
+.pagination-item--edge {
   display: none;
 }
 
-.collections-page-btn {
+.pagination-btn {
   background: rgba(15, 23, 42, 0.9);
   border: 1px solid var(--da-dark-border);
   border-radius: 0.5rem;
@@ -730,30 +730,30 @@
   white-space: nowrap;
 }
 
-.collections-page-btn.is-disabled {
+.pagination-btn.is-disabled {
   cursor: not-allowed;
   opacity: 0.45;
   user-select: none;
 }
 
-.collections-page-btn:focus-visible,
-.collections-page-num:focus-visible {
+.pagination-btn:focus-visible,
+.pagination-num:focus-visible {
   outline: 2px solid var(--da-green-bright);
   outline-offset: 2px;
 }
 
-.collections-pagination-item--compact {
+.pagination-item--compact {
   display: none;
 }
 
-.collections-page-compact {
+.pagination-compact {
   color: #94a3b8;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   padding: 0.45rem 0.35rem;
 }
 
-.collections-page-num {
+.pagination-num {
   background: rgba(15, 23, 42, 0.9);
   border: 1px solid var(--da-dark-border);
   border-radius: 0.5rem;
@@ -767,13 +767,13 @@
   text-decoration: none;
 }
 
-.collections-page-num.active {
+.pagination-num.active {
   background: rgba(2, 44, 34, 0.92);
   border-color: var(--da-green-bright);
   color: var(--da-green-bright);
 }
 
-.collections-page-ellipsis {
+.pagination-ellipsis {
   color: #64748b;
   display: inline-block;
   font-size: 0.8125rem;
@@ -784,19 +784,19 @@
 }
 
 @media (max-width: 480px) {
-  .collections-pagination-item--compact {
+  .pagination-item--compact {
     display: inline-flex;
   }
 
-  .collections-pagination-item--page:not(.is-active),
-  .collections-pagination-item--gap,
-  .collections-pagination-item--edge {
+  .pagination-item--page:not(.is-active),
+  .pagination-item--gap,
+  .pagination-item--edge {
     display: none;
   }
 }
 
 @media (min-width: 481px) {
-  .collections-pagination-item--edge {
+  .pagination-item--edge {
     display: inline-flex;
   }
 }

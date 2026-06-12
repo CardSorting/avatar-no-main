@@ -49,9 +49,9 @@ defmodule AvatarBackendWeb.CollectionsLiveTest do
     if html =~ "Page 2 of" do
       assert html =~ ~s(aria-current="page")
       assert html =~ ~s(aria-label="Collection pages")
-      assert html =~ ~s(<ul class="collections-pagination-list">)
+      assert html =~ ~s(<ul class="pagination-list">)
       assert html =~ ~s(aria-live="polite")
-      assert html =~ ~s(<span class="collections-page-num active" aria-current="page" aria-label="Page 2">)
+      assert html =~ ~s(<span class="pagination-num active" aria-current="page" aria-label="Page 2">)
     end
   end
 

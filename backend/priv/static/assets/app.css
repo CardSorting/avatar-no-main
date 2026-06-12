@@ -2221,6 +2221,123 @@ input[type="text"]:focus {
   scroll-margin-top: 3.5rem;
 }
 
+.marketplace-results-meta {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  margin: 0 0 1rem;
+}
+
+.marketplace .pagination-nav {
+  margin: 1.5rem 0 0;
+}
+
+.marketplace .pagination-list {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.marketplace .pagination-item {
+  display: inline-flex;
+}
+
+.marketplace .pagination-item--control {
+  margin: 0 0.2rem;
+}
+
+.marketplace .pagination-item--edge {
+  display: none;
+}
+
+.marketplace .pagination-btn {
+  background: rgba(18, 22, 32, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-block;
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.marketplace .pagination-btn.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  user-select: none;
+}
+
+.marketplace .pagination-btn:focus-visible,
+.marketplace .pagination-num:focus-visible {
+  outline: 2px solid rgba(108, 140, 255, 0.85);
+  outline-offset: 2px;
+}
+
+.marketplace .pagination-item--compact {
+  display: none;
+}
+
+.marketplace .pagination-compact {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.45rem 0.35rem;
+}
+
+.marketplace .pagination-num {
+  background: rgba(18, 22, 32, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-block;
+  font-size: 0.8125rem;
+  min-width: 2.25rem;
+  padding: 0.45rem 0.6rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.marketplace .pagination-num.active {
+  background: rgba(108, 140, 255, 0.12);
+  border-color: rgba(108, 140, 255, 0.55);
+  color: var(--text);
+}
+
+.marketplace .pagination-ellipsis {
+  color: var(--muted);
+  display: inline-block;
+  font-size: 0.8125rem;
+  min-width: 2.25rem;
+  padding: 0.45rem 0.6rem;
+  text-align: center;
+  user-select: none;
+}
+
+@media (max-width: 480px) {
+  .marketplace .pagination-item--compact {
+    display: inline-flex;
+  }
+
+  .marketplace .pagination-item--page:not(.is-active),
+  .marketplace .pagination-item--gap,
+  .marketplace .pagination-item--edge {
+    display: none;
+  }
+}
+
+@media (min-width: 481px) {
+  .marketplace .pagination-item--edge {
+    display: inline-flex;
+  }
+}
+
 .marketplace-quick-start {
   margin-bottom: 1rem;
 }

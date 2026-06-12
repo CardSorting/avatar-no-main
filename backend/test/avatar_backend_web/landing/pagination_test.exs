@@ -107,11 +107,21 @@ defmodule AvatarBackendWeb.Landing.PaginationTest do
     end
 
     test "summary formats result ranges" do
-      assert Pagination.summary(%{total: 0, page: 1, per_page: 6, total_pages: 1}) ==
+      assert Pagination.summary(%{total: 0, page: 1, per_page: 6, total_pages: 1}, "collections") ==
                "No collections"
 
-      assert Pagination.summary(%{total: 14, page: 2, per_page: 6, total_pages: 3}) ==
-               "Showing 7–12 of 14 collections · Page 2 of 3"
+      assert Pagination.summary(%{total: 14, page: 2, per_page: 6, total_pages: 3}, "listings") ==
+               "Showing 7–12 of 14 listings · Page 2 of 3"
+    end
+
+    test "paginate slices in-memory lists" do
+      items = Enum.to_list(1..10)
+      page = Pagination.paginate(items, 2, 4)
+
+      assert page.items == [5, 6, 7, 8]
+      assert page.page == 2
+      assert page.total == 10
+      assert page.total_pages == 3
     end
 
     test "respects sibling and boundary options" do
