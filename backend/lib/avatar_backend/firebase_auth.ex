@@ -76,9 +76,12 @@ defmodule AvatarBackend.FirebaseAuth do
     aud = Map.get(payload, "aud")
     sub = Map.get(payload, "sub")
     project_id = project_id()
-    issuer = "https://securetoken.google.com/#{project_id}"
+    issuer = if project_id, do: "https://securetoken.google.com/#{project_id}", else: nil
 
     cond do
+      is_nil(project_id) ->
+        {:error, :missing_project_id}
+
       !is_integer(exp) or exp < now ->
         {:error, :token_expired}
 
@@ -109,6 +112,9 @@ defmodule AvatarBackend.FirebaseAuth do
       Map.get(payload, "email_verified") == false ->
         {:error, :email_not_verified}
 
+      not valid_email?(Map.get(payload, "email")) ->
+        {:error, :missing_email}
+
       !valid_uid?(sub) ->
         {:error, :invalid_subject}
 
@@ -122,6 +128,12 @@ defmodule AvatarBackend.FirebaseAuth do
   end
 
   defp valid_uid?(_), do: false
+
+  defp valid_email?(email) when is_binary(email) do
+    byte_size(email) > 0 and byte_size(email) <= 320 and String.match?(email, ~r/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
+  end
+
+  defp valid_email?(_), do: false
 
   defp verify_with_google(token, payload) do
     if Application.get_env(:avatar_backend, :verify_firebase_signature, true) do
@@ -183,7 +195,10 @@ defmodule AvatarBackend.FirebaseAuth do
   end
 
   defp project_id do
-    Application.get_env(:avatar_backend, :firebase_project_id, "shopmore-1e34b")
+    case Application.get_env(:avatar_backend, :firebase_project_id) do
+      id when is_binary(id) and id != "" -> id
+      _ -> nil
+    end
   end
 
   defp firebase_api_key do

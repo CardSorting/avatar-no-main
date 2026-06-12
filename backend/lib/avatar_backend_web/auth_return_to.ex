@@ -32,6 +32,13 @@ defmodule AvatarBackendWeb.AuthReturnTo do
     end
   end
 
+  @doc """
+  Builds a sign-in href for a protected destination (used in marketplace CTAs).
+  """
+  def sign_in_href(nil), do: "/login"
+  def sign_in_href(""), do: "/login"
+  def sign_in_href(path) when is_binary(path), do: login_path(sanitize(path))
+
   defp validate_path(path) do
     path_only = path |> URI.parse() |> Map.get(:path, path)
 

@@ -88,6 +88,25 @@ defmodule AvatarBackend.FirebaseAuthTest do
     assert FirebaseAuth.verify_token("Bearer #{token}") == {:error, :invalid_token}
   end
 
+  test "verify_token/1 rejects tokens without email" do
+    token =
+      AuthHelpers.mock_firebase_token("test_user_123")
+      |> then(fn full_token ->
+        [header, payload, signature] = String.split(full_token, ".")
+        decoded = payload |> Base.url_decode64!(padding: false) |> :json.decode()
+        updated =
+          decoded
+          |> Map.delete("email")
+          |> :json.encode()
+          |> IO.iodata_to_binary()
+          |> Base.url_encode64(padding: false)
+
+        "#{header}.#{updated}.#{signature}"
+      end)
+
+    assert FirebaseAuth.verify_token("Bearer #{token}") == {:error, :invalid_token}
+  end
+
   test "verify_token/1 accepts valid claims when signature checks are disabled" do
     token = AuthHelpers.mock_firebase_token("test_user_123")
 

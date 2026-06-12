@@ -6,6 +6,7 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
   alias AvatarBackend.Events
   alias AvatarBackend.Gacha.{Broadcasts, Catalog, Registry}
   alias AvatarBackend.Gacha.Stock
+  alias AvatarBackendWeb.AuthHelpers
 
   setup do
     Stock.reset()
@@ -15,7 +16,7 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
 
   test "collection page paginates large inventories", %{conn: conn} do
     uid = "forge-collection-pages"
-    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    conn = AuthHelpers.session_conn(conn, uid, email: "test@example.com")
     seed_collected_avatars(uid, 13)
 
     {:ok, _view, html} = live(conn, "/forge/collection?page=2")
@@ -27,7 +28,7 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
 
   test "redundant collection ?page=1 redirects to canonical path", %{conn: conn} do
     uid = "forge-collection-page-one"
-    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    conn = AuthHelpers.session_conn(conn, uid, email: "test@example.com")
     seed_collected_avatar(uid)
 
     assert {:error, {:live_redirect, %{to: "/forge/collection"}}} =
@@ -36,7 +37,7 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
 
   test "out-of-range collection page redirects to canonical path", %{conn: conn} do
     uid = "forge-collection-redirect"
-    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    conn = AuthHelpers.session_conn(conn, uid, email: "test@example.com")
     seed_collected_avatar(uid)
 
     assert {:error, {:live_redirect, %{to: "/forge/collection"}}} =
@@ -45,7 +46,7 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
 
   test "collection page shows inventory summary and marketplace shortcuts", %{conn: conn} do
     uid = "forge-collection"
-    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    conn = AuthHelpers.session_conn(conn, uid, email: "test@example.com")
     seed_collected_avatar(uid)
 
     {:ok, _view, html} = live(conn, "/forge/collection")
@@ -58,7 +59,7 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
 
   test "collection refreshes when owner's pull finishes generating", %{conn: conn} do
     uid = "forge-live-gen"
-    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    conn = AuthHelpers.session_conn(conn, uid, email: "test@example.com")
 
     {:ok, index} = Catalog.load_index()
     character = hd(index.characters)
@@ -133,7 +134,7 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
 
   test "credits page lists bundles and balance", %{conn: conn} do
     uid = "forge-credits"
-    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    conn = AuthHelpers.session_conn(conn, uid, email: "test@example.com")
 
     {:ok, _view, html} = live(conn, "/forge/credits")
 
@@ -145,7 +146,7 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
 
   test "credits page shows purchase confirmation flash", %{conn: conn} do
     uid = "forge-credits-flash"
-    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    conn = AuthHelpers.session_conn(conn, uid, email: "test@example.com")
 
     {:ok, _view, html} = live(conn, "/forge/credits?credits=purchased")
 

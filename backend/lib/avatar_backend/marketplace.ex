@@ -123,8 +123,7 @@ defmodule AvatarBackend.Marketplace do
   @doc "Returns a character hub and its active auctions."
   def get_character_marketplace(character_id) when is_binary(character_id) do
     with {:ok, character} <- Catalog.load_character(character_id),
-         hub <- hub_for_character(character),
-         :ok <- ensure_character_hub(hub),
+         hub <- load_character_hub(character),
          auctions <- store().list_auctions(character_id, status: :active) do
       {:ok,
        %{
@@ -137,6 +136,20 @@ defmodule AvatarBackend.Marketplace do
          },
          "auctions" => Enum.map(auctions, &Auction.to_map/1)
        }}
+    else
+      {:error, :character_not_found} -> {:error, :character_not_found}
+      error -> error
+    end
+  end
+
+  @doc """
+  Returns a single browse card for a character collection (used for live grid patches).
+  """
+  def browse_character_card(character_id) when is_binary(character_id) do
+    with {:ok, character} <- Catalog.load_character(character_id) do
+      hub = load_character_hub(character)
+      active = store().list_auctions(character_id, status: :active)
+      {:ok, CharacterHub.browse_map(character, hub, hub_stats(active))}
     else
       {:error, :character_not_found} -> {:error, :character_not_found}
       error -> error
@@ -692,6 +705,18 @@ defmodule AvatarBackend.Marketplace do
   defp datetime_to_iso(%DateTime{} = dt), do: DateTime.to_iso8601(dt)
   defp datetime_to_iso(_), do: nil
 
+  defp load_character_hub(character) do
+    case store().get_character_hub(character.id) do
+      {:ok, hub} ->
+        hub
+
+      :error ->
+        hub = hub_for_character(character)
+        :ok = store().upsert_character_hub(hub)
+        hub
+    end
+  end
+
   defp hub_for_character(character) do
     %CharacterHub{
       character_id: character.id,
@@ -703,13 +728,6 @@ defmodule AvatarBackend.Marketplace do
       preview_image_url: nil,
       updated_at: DateTime.utc_now()
     }
-  end
-
-  defp ensure_character_hub(%CharacterHub{} = hub) do
-    case store().get_character_hub(hub.character_id) do
-      {:ok, _} -> :ok
-      :error -> store().upsert_character_hub(hub)
-    end
   end
 
   defp refresh_character_hub(character_id, opts \\ []) do

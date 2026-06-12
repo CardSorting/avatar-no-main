@@ -100,6 +100,15 @@ defmodule AvatarBackendWeb.CollectionsLiveTest do
     assert length(page_high.items) == 2
   end
 
+  test "guest header links preserve collections filter path for sign-in", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/collections/stock/available")
+
+    return_to = URI.encode_www_form("/collections/stock/available")
+
+    assert html =~ ~s(href="/login?return_to=#{return_to}")
+    assert html =~ "Sign in to pull"
+  end
+
   test "routes build category paths from banner data" do
     {:ok, banner} = Gacha.rotation_banner()
     category = hd(banner.characters).category

@@ -7,6 +7,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
   alias AvatarBackend.Gacha.{Catalog, Registry, Stock}
   alias AvatarBackend.Marketplace
   alias AvatarBackend.Marketplace.Store.InMemory
+  alias AvatarBackendWeb.AuthHelpers
 
   setup do
     Stock.reset()
@@ -21,6 +22,51 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
 
     assert html =~ "Sign in to bid or sell"
     assert html =~ "Closing soon"
+    assert html =~ ~s(href="/login?return_to=#{URI.encode_www_form("/marketplace")}")
+  end
+
+  test "guest sell page redirects to login with return path", %{conn: conn} do
+    assert {:error, {:live_redirect, %{to: to, flash: flash}}} = live(conn, "/marketplace/sell")
+
+    assert to =~ "return_to="
+    assert to =~ URI.encode_www_form("/marketplace/sell")
+    assert flash["info"] =~ "Sign in with Google to continue."
+  end
+
+  test "stale session on sell redirects with expiry message", %{conn: conn} do
+    stale_at = System.system_time(:second) - 7200
+
+    conn =
+      conn
+      |> init_test_session(%{
+        "firebase_uid" => "stale-seller",
+        "user_email" => "stale@example.com",
+        "authenticated_at" => stale_at
+      })
+
+    assert {:error, {:live_redirect, %{to: to, flash: flash}}} = live(conn, "/marketplace/sell")
+
+    assert to =~ "return_to="
+    assert to =~ URI.encode_www_form("/marketplace/sell")
+    assert flash["info"] =~ "Your session expired. Sign in again with Google."
+  end
+
+  test "stale session on my activity redirects with expiry message", %{conn: conn} do
+    stale_at = System.system_time(:second) - 7200
+
+    conn =
+      conn
+      |> init_test_session(%{
+        "firebase_uid" => "stale-buyer",
+        "user_email" => "stale@example.com",
+        "authenticated_at" => stale_at
+      })
+
+    assert {:error, {:live_redirect, %{to: to, flash: flash}}} = live(conn, "/marketplace/my")
+
+    assert to =~ "return_to="
+    assert to =~ URI.encode_www_form("/marketplace/my")
+    assert flash["info"] =~ "Your session expired. Sign in again with Google."
   end
 
   test "guest listing detail shows bid sign-in CTA", %{conn: conn} do
@@ -37,7 +83,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
 
   test "signed-in user sees my activity tab content", %{conn: conn} do
     uid = "lv-my-user"
-    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    conn = AuthHelpers.session_conn(conn, uid, email: "test@example.com")
 
     {:ok, _view, html} = live(conn, "/marketplace/my")
 
@@ -50,7 +96,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
 
   test "signed-in user with no avatars sees getting started guide", %{conn: conn} do
     uid = "lv-new-user"
-    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "new@example.com"})
+    conn = AuthHelpers.session_conn(conn, uid, email: "new@example.com")
 
     {:ok, _view, html} = live(conn, "/marketplace")
 
@@ -70,9 +116,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
 
     assert {:ok, _} = Credits.get_user_credits(buyer, nil)
 
-    conn =
-      conn
-      |> init_test_session(%{"firebase_uid" => buyer, "user_email" => "bidder@example.com"})
+    conn = AuthHelpers.session_conn(conn, buyer, email: "bidder@example.com")
 
     path = "/marketplace/characters/#{character.id}/listings/#{auction["id"]}"
     {:ok, view, _html} = live(conn, path)
@@ -87,7 +131,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
 
   test "signed-in marketplace home shows inventory quick bar when user owns avatars", %{conn: conn} do
     uid = "lv-inventory"
-    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    conn = AuthHelpers.session_conn(conn, uid, email: "test@example.com")
     {_seller, _collectible_id, _character} = seed_collected_avatar(uid)
 
     {:ok, _view, html} = live(conn, "/marketplace")
@@ -133,9 +177,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
 
     assert {:ok, _} = Credits.get_user_credits(buyer, nil)
 
-    conn =
-      conn
-      |> init_test_session(%{"firebase_uid" => buyer, "user_email" => "bidder@example.com"})
+    conn = AuthHelpers.session_conn(conn, buyer, email: "bidder@example.com")
 
     path = "/marketplace/characters/#{character.id}/listings/#{auction["id"]}"
     {:ok, view, _html} = live(conn, path)
@@ -163,9 +205,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
     assert {:ok, _} = Credits.get_user_credits(buyer_b, nil)
     assert {:ok, _} = Marketplace.place_bid(buyer_a, character.id, auction["id"], start_price)
 
-    conn_a =
-      conn
-      |> init_test_session(%{"firebase_uid" => buyer_a, "user_email" => "a@example.com"})
+    conn_a = AuthHelpers.session_conn(conn, buyer_a, email: "a@example.com")
 
     path = "/marketplace/characters/#{character.id}/listings/#{auction["id"]}"
     {:ok, view, _html} = live(conn_a, path)
@@ -187,8 +227,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
     start_price = 85
 
     conn =
-      conn
-      |> init_test_session(%{"firebase_uid" => seller, "user_email" => "seller@example.com"})
+      AuthHelpers.session_conn(conn, seller, email: "seller@example.com")
 
     {:ok, view, html} = live(conn, "/marketplace/sell")
     assert html =~ "Sell an avatar"
@@ -219,9 +258,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
                "startPrice" => start_price
              })
 
-    conn_seller =
-      conn
-      |> init_test_session(%{"firebase_uid" => seller, "user_email" => "seller@example.com"})
+    conn_seller = AuthHelpers.session_conn(conn, seller, email: "seller@example.com")
 
     {:ok, view, _html} = live(conn_seller, "/marketplace/my?tab=selling")
 
@@ -248,9 +285,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
     assert {:ok, _} = Credits.get_user_credits(buyer_b, nil)
     assert {:ok, _} = Marketplace.place_bid(buyer_a, character.id, auction["id"], start_price)
 
-    conn_a =
-      conn
-      |> init_test_session(%{"firebase_uid" => buyer_a, "user_email" => "a@example.com"})
+    conn_a = AuthHelpers.session_conn(conn, buyer_a, email: "a@example.com")
 
     {:ok, view, _html} = live(conn_a, "/marketplace/my?tab=winning")
     assert {:ok, _} = Marketplace.place_bid(buyer_b, character.id, auction["id"], start_price + 1)
@@ -269,9 +304,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveTest do
                "startPrice" => 70
              })
 
-    conn =
-      conn
-      |> init_test_session(%{"firebase_uid" => watcher, "user_email" => "watch@example.com"})
+    conn = AuthHelpers.session_conn(conn, watcher, email: "watch@example.com")
 
     path = "/marketplace/characters/#{character.id}/listings/#{auction["id"]}"
     {:ok, view, _html} = live(conn, path)

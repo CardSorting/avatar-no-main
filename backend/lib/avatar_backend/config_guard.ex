@@ -8,8 +8,21 @@ defmodule AvatarBackend.ConfigGuard do
     strict? = Application.get_env(:avatar_backend, :strict_production_hardening, false)
 
     validate_openrouter!(strict?)
+    validate_firebase_web_auth!(strict?)
     validate_firebase_ledger!(strict?)
+    validate_stripe_checkout!(strict?)
     :ok
+  end
+
+  defp validate_firebase_web_auth!(strict?) do
+    if AvatarBackend.FirebaseConfig.configured?() do
+      :ok
+    else
+      message =
+        "Firebase web auth is not fully configured (apiKey, authDomain, projectId, appId). Google sign-in will not work."
+
+      if strict?, do: raise(message), else: Logger.warning(message)
+    end
   end
 
   defp validate_openrouter!(strict?) do
@@ -42,6 +55,17 @@ defmodule AvatarBackend.ConfigGuard do
         true ->
           :ok
       end
+    end
+  end
+
+  defp validate_stripe_checkout!(strict?) do
+    if AvatarBackend.Payments.Stripe.configured?() do
+      :ok
+    else
+      message =
+        "Stripe is not configured (STRIPE_SECRET_KEY). Credit bundle checkout will be unavailable."
+
+      if strict?, do: raise(message), else: Logger.warning(message)
     end
   end
 

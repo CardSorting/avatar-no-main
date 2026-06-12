@@ -35,4 +35,10 @@ defmodule AvatarBackendWeb.LegalLiveTest do
     assert html =~ "/legal/privacy"
     assert html =~ "/legal/marketplace"
   end
+
+  test "guest header preserves legal page for sign-in", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/legal/privacy")
+
+    assert html =~ ~s(href="/login?return_to=#{URI.encode_www_form("/legal/privacy")}")
+  end
 end

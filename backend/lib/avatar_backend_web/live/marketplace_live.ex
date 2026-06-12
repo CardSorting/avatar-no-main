@@ -17,7 +17,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   alias AvatarBackendWeb.Pagination.Live, as: PaginationLive
   alias AvatarBackendWeb.Marketplace.BrowseRoutes
   alias AvatarBackendWeb.Marketplace.CategoryNav
-  alias AvatarBackendWeb.{GachaLiveSync, MarketplaceComponents, MarketplaceLiveSync}
+  alias AvatarBackendWeb.{AuthReturnTo, GachaLiveSync, MarketplaceComponents, MarketplaceLiveSync}
 
   import AvatarBackendWeb.PaginationComponents
 
@@ -133,6 +133,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         |> assign(:page_loading, true)
         |> assign(:character, nil)
         |> assign(:listings, [])
+        |> MarketplaceLiveSync.subscribe_character(params["character_id"])
       else
         socket
         |> apply_action(action, params)
@@ -196,6 +197,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     socket =
       if Phoenix.LiveView.connected?(socket) and action in [:index, :ending_soon, :recent_sales] do
         socket = MarketplaceLiveSync.subscribe_ending_soon_feed(socket)
+        socket = MarketplaceLiveSync.subscribe_browse_feed(socket)
 
         if is_binary(socket.assigns.user_id) do
           MarketplaceLiveSync.subscribe_user(socket, socket.assigns.user_id)
@@ -434,13 +436,19 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       assigns
       |> assign(:nav_active, nav_active_tab(assigns.live_action))
       |> assign(:mobile_nav_active, mobile_nav_tab(assigns.live_action))
+      |> assign(:sign_in_href, marketplace_sign_in_href(assigns))
+      |> assign(:sign_in_return_to, marketplace_return_path(assigns))
 
     ~H"""
     <div class="landing-page marketplace-page">
       <div class="landing-bg-radial"></div>
       <div class="landing-bg-grid"></div>
 
-      <.landing_header authenticated={is_binary(@user_id) and @user_id != ""} user_email={@user_email} />
+      <.landing_header
+        authenticated={is_binary(@user_id) and @user_id != ""}
+        user_email={@user_email}
+        sign_in_return_to={@sign_in_return_to}
+      />
 
       <div class="marketplace" id="marketplace-live" phx-hook="MarketplaceLiveStats">
         <div class="marketplace-main landing-shell">
@@ -450,9 +458,10 @@ defmodule AvatarBackendWeb.MarketplaceLive do
             ending_soon_count={@ending_soon_count}
             winning_count={@winning_count || 0}
             inventory_total={get_in(@inventory_summary || %{}, ["total"]) || 0}
+            sign_in_href={@sign_in_href}
           />
 
-          <MarketplaceComponents.guest_banner :if={show_guest_banner?(assigns)} />
+          <MarketplaceComponents.guest_banner :if={show_guest_banner?(assigns)} sign_in_href={@sign_in_href} />
 
           <MarketplaceComponents.wallet_bar
             :if={show_wallet_bar?(assigns)}
@@ -480,6 +489,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
           ending_soon_count={@ending_soon_count}
           winning_count={@winning_count || 0}
           inventory_total={get_in(@inventory_summary || %{}, ["total"]) || 0}
+          sign_in_href={@sign_in_href}
         />
       </div>
 
@@ -518,6 +528,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       inventory_summary={@inventory_summary}
       empty_marketplace={@overview && @overview["activeListings"] == 0}
       ending_soon_count={@ending_soon_count}
+      sign_in_href={@sign_in_href}
     />
 
     <MarketplaceComponents.index_feed_tabs
@@ -750,6 +761,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         signed_in={is_binary(@user_id) and @user_id != ""}
         sort={@sort}
         ending_soon_count={@ending_soon_in_collection}
+        sign_in_href={@sign_in_href}
       />
 
       <MarketplaceComponents.collection_subnav
@@ -797,6 +809,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
               title={empty_listings_title(@listing_filter)}
               message={empty_listings_message(@character["character"]["name"], @listing_filter)}
               signed_in={is_binary(@user_id) and @user_id != ""}
+              sign_in_href={@sign_in_href}
             />
             <.pagination_nav
               :if={@pagination}
@@ -880,6 +893,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       user_id={@user_id}
       related_listings={@related_listings}
       listing_url={@listing_url}
+      sign_in_href={@sign_in_href}
     />
 
     """
@@ -1066,6 +1080,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         title="No avatars ready to sell"
         message="Collect avatars in the Forge first. When an image finishes generating, it appears in My avatars and can be listed here."
         signed_in
+        sign_in_href={@sign_in_href}
       />
 
       <form :if={@sellable != []} phx-submit="create_listing" phx-change="sell_form" class="marketplace-sell-form">
@@ -1211,7 +1226,12 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "listing_created"} = broadcast, socket) do
-    {:noreply, MarketplaceLiveSync.handle_listing_created(socket, broadcast)}
+    socket =
+      socket
+      |> MarketplaceLiveSync.handle_listing_created(broadcast)
+      |> refresh_live_listings_view()
+
+    {:noreply, socket}
   end
 
   def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:auction:" <> _} = broadcast, socket) do
@@ -1774,12 +1794,19 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   end
 
   defp require_auth(socket, fun) do
-    if is_binary(socket.assigns.user_id) and socket.assigns.user_id != "" do
-      fun.(socket)
-    else
-      socket
-      |> put_flash(:info, "Sign in to access this page")
-      |> push_navigate(to: "/login")
+    cond do
+      is_binary(socket.assigns.user_id) and socket.assigns.user_id != "" ->
+        fun.(socket)
+
+      Map.get(socket.assigns, :auth_session_stale) ->
+        socket
+        |> put_flash(:info, "Your session expired. Sign in again with Google.")
+        |> push_navigate(to: marketplace_sign_in_href(socket.assigns))
+
+      true ->
+        socket
+        |> put_flash(:info, "Sign in with Google to continue.")
+        |> push_navigate(to: marketplace_sign_in_href(socket.assigns))
     end
   end
 
@@ -1848,6 +1875,34 @@ defmodule AvatarBackendWeb.MarketplaceLive do
        do: is_nil(uid) or uid == ""
 
   defp show_guest_banner?(_), do: false
+
+  defp marketplace_sign_in_href(assigns) do
+    AuthReturnTo.sign_in_href(marketplace_return_path(assigns))
+  end
+
+  defp marketplace_return_path(%{live_action: :listing, listing: listing}) when is_map(listing) do
+    character_id = get_in(listing, ["character", "id"])
+    auction_id = listing["id"]
+
+    if is_binary(character_id) and is_binary(auction_id) do
+      "/marketplace/characters/#{character_id}/listings/#{auction_id}"
+    else
+      "/marketplace"
+    end
+  end
+
+  defp marketplace_return_path(%{live_action: :character, character: character}) when is_map(character) do
+    case get_in(character, ["character", "id"]) do
+      id when is_binary(id) -> "/marketplace/characters/#{id}"
+      _ -> "/marketplace"
+    end
+  end
+
+  defp marketplace_return_path(%{live_action: :sell}), do: "/marketplace/sell"
+  defp marketplace_return_path(%{live_action: :my}), do: "/marketplace/my"
+  defp marketplace_return_path(%{live_action: :ending_soon}), do: "/marketplace/ending-soon"
+  defp marketplace_return_path(%{live_action: :recent_sales}), do: "/marketplace/recent-sales"
+  defp marketplace_return_path(_), do: "/marketplace"
 
   defp show_wallet_bar?(%{live_action: action, user_id: uid})
        when action in [:my, :sell, :listing],
@@ -2141,6 +2196,19 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     socket
     |> assign(:browse_page, pagination.page)
     |> apply_character_pagination(pagination)
+  end
+
+  defp refresh_live_listings_view(socket) do
+    case socket.assigns.live_action do
+      :character when socket.assigns.collection_tab == :for_sale ->
+        refresh_character_pagination(socket)
+
+      action when action in [:index, :ending_soon] ->
+        refresh_browse_pagination(socket)
+
+      _ ->
+        socket
+    end
   end
 
   defp apply_browse_pagination(socket, pagination) do

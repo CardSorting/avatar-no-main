@@ -8,20 +8,33 @@ Hooks.FirebaseAuth = {
     this.csrfToken = document.querySelector("meta[name='csrf-token']")?.getAttribute("content");
     this.googleButton = this.root.querySelector("#google-sign-in");
     this.signInInFlight = false;
+    this.readySent = false;
+    this.onGoogleClick = () => this.handleGoogleSignIn();
 
     if (!this.config.apiKey) {
+      this.reportError("Google sign-in is not configured on this server.");
+      this.markReady();
       return;
     }
 
     this.loadFirebase()
       .then(() => this.initAuth())
-      .catch((error) => this.reportError(error.message || "Could not load Google sign-in. Refresh and try again."));
+      .catch((error) => {
+        this.reportError(error.message || "Could not load Google sign-in. Refresh and try again.");
+        this.markReady();
+      });
+  },
+
+  updated() {
+    this.googleButton = this.root.querySelector("#google-sign-in");
   },
 
   destroyed() {
     if (this.unsubscribe) {
       this.unsubscribe();
     }
+
+    this.googleButton?.removeEventListener("click", this.onGoogleClick);
   },
 
   async loadFirebase() {
@@ -31,19 +44,39 @@ Hooks.FirebaseAuth = {
 
     await this.loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
     await this.loadScript("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js");
+
+    if (!window.firebase?.auth) {
+      throw new Error("Google sign-in failed to initialize. Refresh and try again.");
+    }
   },
 
   loadScript(src) {
     return new Promise((resolve, reject) => {
       const existing = document.querySelector(`script[src="${src}"]`);
+
       if (existing) {
-        existing.addEventListener("load", () => resolve(), { once: true });
+        if (
+          existing.dataset.loaded === "true" ||
+          existing.readyState === "complete" ||
+          existing.readyState === "loaded" ||
+          this.scriptReady(src)
+        ) {
+          existing.dataset.loaded = "true";
+          resolve();
+          return;
+        }
+
+        existing.addEventListener(
+          "load",
+          () => {
+            existing.dataset.loaded = "true";
+            resolve();
+          },
+          { once: true }
+        );
         existing.addEventListener("error", () => reject(new Error(`Failed to load ${src}`)), {
           once: true,
         });
-        if (existing.dataset.loaded === "true") {
-          resolve();
-        }
         return;
       }
 
@@ -59,13 +92,26 @@ Hooks.FirebaseAuth = {
     });
   },
 
+  scriptReady(src) {
+    if (src.includes("firebase-auth-compat")) {
+      return Boolean(window.firebase?.auth);
+    }
+
+    if (src.includes("firebase-app-compat")) {
+      return Boolean(window.firebase?.apps);
+    }
+
+    return false;
+  },
+
   async initAuth() {
     if (!window.firebase.apps.length) {
       window.firebase.initializeApp(this.config);
     }
 
     this.auth = window.firebase.auth();
-    this.googleButton?.addEventListener("click", () => this.handleGoogleSignIn());
+    this.googleButton?.removeEventListener("click", this.onGoogleClick);
+    this.googleButton?.addEventListener("click", this.onGoogleClick);
 
     this.unsubscribe = this.auth.onAuthStateChanged(async (user) => {
       if (!user || user.isAnonymous) {
@@ -79,19 +125,48 @@ Hooks.FirebaseAuth = {
         await this.exchangeSession(idToken);
         window.location.assign(this.safeReturnTo());
       } catch (error) {
+        await this.clearClientAuth();
         this.reportError(error.message || "Could not finish sign-in. Please try again.");
         this.setBusy(false);
         this.signInInFlight = false;
       }
     });
 
+    this.markReady();
+
     try {
-      await this.auth.getRedirectResult();
+      await this.withTimeout(this.auth.getRedirectResult(), 10_000);
     } catch (error) {
-      this.reportError(this.humanizeError(error));
-      this.setBusy(false);
+      if (error?.code && error.code !== "auth/no-auth-event") {
+        this.reportError(this.humanizeError(error));
+      }
+    }
+  },
+
+  withTimeout(promise, ms) {
+    return new Promise((resolve, reject) => {
+      const timer = window.setTimeout(() => {
+        reject(Object.assign(new Error("Google sign-in timed out."), { code: "auth/timeout" }));
+      }, ms);
+
+      Promise.resolve(promise)
+        .then((value) => {
+          window.clearTimeout(timer);
+          resolve(value);
+        })
+        .catch((error) => {
+          window.clearTimeout(timer);
+          reject(error);
+        });
+    });
+  },
+
+  markReady() {
+    if (this.readySent) {
+      return;
     }
 
+    this.readySent = true;
     this.pushEvent("auth_ready", {});
     this.googleButton?.focus({ preventScroll: true });
   },
@@ -175,6 +250,18 @@ Hooks.FirebaseAuth = {
     }
   },
 
+  async clearClientAuth() {
+    if (!this.auth) {
+      return;
+    }
+
+    try {
+      await this.auth.signOut();
+    } catch (_error) {
+      // Server session is authoritative; ignore client cleanup errors.
+    }
+  },
+
   setBusy(busy) {
     this.root.classList.toggle("login-card-busy", busy);
     this.pushEvent("auth_busy", { busy: busy ? "true" : "false" });
@@ -201,6 +288,8 @@ Hooks.FirebaseAuth = {
         return "This email is already linked to another sign-in method. Continue with the Google account you used before.";
       case "auth/operation-not-allowed":
         return "Google sign-in is not enabled for this app yet. Please try again later.";
+      case "auth/timeout":
+        return "Google sign-in took too long to respond. Try the button again.";
       default:
         return error?.message || "Google sign-in did not complete. Please try again.";
     }
@@ -233,7 +322,7 @@ Hooks.SignOut = {
       }
     }
 
-    window.location.assign("/login");
+    window.location.assign("/");
   },
 };
 

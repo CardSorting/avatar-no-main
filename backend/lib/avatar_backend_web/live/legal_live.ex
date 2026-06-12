@@ -20,7 +20,8 @@ defmodule AvatarBackendWeb.LegalLive do
     {:noreply,
      socket
      |> assign(:page_title, page_title(action))
-     |> assign(:legal_active, action)}
+     |> assign(:legal_active, action)
+     |> assign(:sign_in_return_to, legal_return_path(action))}
   end
 
   @impl true
@@ -30,7 +31,11 @@ defmodule AvatarBackendWeb.LegalLive do
       <div class="landing-bg-radial"></div>
       <div class="landing-bg-grid"></div>
 
-      <.landing_header authenticated={@user_id != nil} user_email={@user_email} />
+      <.landing_header
+        authenticated={@user_id != nil}
+        user_email={@user_email}
+        sign_in_return_to={@sign_in_return_to}
+      />
 
       <div class="legal-main landing-shell">
         <LegalComponents.draft_notice />
@@ -57,4 +62,9 @@ defmodule AvatarBackendWeb.LegalLive do
   defp page_title(:privacy), do: "Privacy policy · Galx"
   defp page_title(:marketplace), do: "Marketplace rules · Galx"
   defp page_title(_), do: "Legal · Galx"
+
+  defp legal_return_path(:terms), do: "/legal/terms"
+  defp legal_return_path(:privacy), do: "/legal/privacy"
+  defp legal_return_path(:marketplace), do: "/legal/marketplace"
+  defp legal_return_path(_), do: "/legal/terms"
 end

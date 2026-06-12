@@ -3,6 +3,7 @@ defmodule AvatarBackendWeb.LandingComponents do
   use Phoenix.Component
 
   alias AvatarBackendWeb.LegalComponents
+  alias AvatarBackendWeb.AuthReturnTo
 
   attr :show_tagline, :boolean, default: false
 
@@ -25,6 +26,7 @@ defmodule AvatarBackendWeb.LandingComponents do
   attr :authenticated, :boolean, default: false
   attr :user_email, :string, default: nil
   attr :context, :atom, default: :default, values: [:default, :login]
+  attr :sign_in_return_to, :string, default: nil
 
   def landing_header(assigns) do
     ~H"""
@@ -51,8 +53,8 @@ defmodule AvatarBackendWeb.LandingComponents do
             <% @context == :login -> %>
               <a href="/" class="landing-btn-ghost landing-back-link">← Home</a>
             <% true -> %>
-              <a href="/login" class="landing-btn-ghost">Log In</a>
-              <a href="/login" class="landing-btn-primary">Get Started</a>
+              <a href={sign_in_href(@sign_in_return_to)} class="landing-btn-ghost">Log In</a>
+              <a href={sign_in_href(@sign_in_return_to)} class="landing-btn-primary">Get Started</a>
           <% end %>
         </div>
       </div>
@@ -70,8 +72,8 @@ defmodule AvatarBackendWeb.LandingComponents do
           <% @context == :login -> %>
             <a href="/" class="landing-pill">← Home</a>
           <% true -> %>
-            <a href="/login" class="landing-pill">Log In</a>
-            <a href="/login" class="landing-pill landing-pill-accent">Get Started</a>
+            <a href={sign_in_href(@sign_in_return_to)} class="landing-pill">Log In</a>
+            <a href={sign_in_href(@sign_in_return_to)} class="landing-pill landing-pill-accent">Get Started</a>
         <% end %>
       </nav>
     </header>
@@ -119,5 +121,7 @@ defmodule AvatarBackendWeb.LandingComponents do
   end
 
   defp forge_href(true), do: "/forge"
-  defp forge_href(false), do: "/login"
+  defp forge_href(false), do: sign_in_href(nil)
+  defp sign_in_href(nil), do: AuthReturnTo.sign_in_href("/forge")
+  defp sign_in_href(path) when is_binary(path), do: AuthReturnTo.sign_in_href(path)
 end

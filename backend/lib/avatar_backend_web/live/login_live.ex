@@ -7,20 +7,32 @@ defmodule AvatarBackendWeb.LoginLive do
   alias AvatarBackend.FirebaseConfig
   alias AvatarBackendWeb.AuthReturnTo
 
+  @bootstrap_timeout_ms 12_000
+
+  defp bootstrap_timeout_ms do
+    Application.get_env(:avatar_backend, :login_bootstrap_timeout_ms, @bootstrap_timeout_ms)
+  end
+
   @impl true
   def mount(_params, _session, socket) do
     configured? = FirebaseConfig.configured?()
 
-    {:ok,
-     assign(socket,
-       page_title: "Sign in · Galx",
-       firebase_config: if(configured?, do: FirebaseConfig.client_config(), else: %{}),
-       auth_error: if(configured?, do: nil, else: server_config_error()),
-       auth_ready: not configured?,
-       busy: false,
-       auth_status: if(configured?, do: "Preparing Google sign-in…", else: nil),
-       return_to: AuthReturnTo.sanitize(nil)
-     )}
+    socket =
+      assign(socket,
+        page_title: "Sign in · Galx",
+        firebase_config: if(configured?, do: FirebaseConfig.client_config(), else: %{}),
+        auth_error: if(configured?, do: nil, else: server_config_error()),
+        auth_ready: not configured?,
+        busy: false,
+        auth_status: if(configured?, do: "Preparing Google sign-in…", else: nil),
+        return_to: AuthReturnTo.sanitize(nil)
+      )
+
+    if connected?(socket) and configured? do
+      Process.send_after(self(), :auth_bootstrap_timeout, bootstrap_timeout_ms())
+    end
+
+    {:ok, socket}
   end
 
   @impl true
@@ -151,6 +163,21 @@ defmodule AvatarBackendWeb.LoginLive do
   end
 
   @impl true
+  def handle_info(:auth_bootstrap_timeout, socket) do
+    if socket.assigns.auth_ready do
+      {:noreply, socket}
+    else
+      {:noreply,
+       assign(socket,
+         auth_ready: true,
+         auth_status: nil,
+         auth_error:
+           "Google sign-in is taking longer than expected. Check your connection, allow scripts from Google, then try again."
+       )}
+    end
+  end
+
+  @impl true
   def handle_event("auth_ready", _params, socket) do
     {:noreply,
      assign(socket,
@@ -166,7 +193,8 @@ defmodule AvatarBackendWeb.LoginLive do
      assign(socket,
        auth_error: message,
        auth_status: nil,
-       busy: false
+       busy: false,
+       auth_ready: true
      )}
   end
 
@@ -213,8 +241,18 @@ defmodule AvatarBackendWeb.LoginLive do
       "/forge/collection" <> _ -> "Sign in to view your avatars"
       "/forge/credits" <> _ -> "Sign in to buy credits"
       "/forge/watchlist" <> _ -> "Sign in to view your watchlist"
+      "/forge/cases" <> _ -> "Sign in to browse all cases"
+      "/batches/" <> _ -> "Sign in to view your batch"
+      "/collections" <> _ -> "Sign in to browse collections"
+      "/" -> "Sign in to Galx"
       "/marketplace/my" <> _ -> "Sign in to view your marketplace activity"
       "/marketplace/sell" <> _ -> "Sign in to list avatars for sale"
+      "/marketplace/characters/" <> rest ->
+        if String.contains?(rest, "/listings/") do
+          "Sign in to place a bid"
+        else
+          "Sign in to bid or sell in this collection"
+        end
       _ -> "Sign in to Galx"
     end
   end
@@ -223,10 +261,21 @@ defmodule AvatarBackendWeb.LoginLive do
 
   defp login_context(return_to, true) do
     case path_only(return_to) do
-      "/forge" <> _ -> "You tried to open the Forge — sign in first to continue."
+      "/forge/collection" <> _ -> "Your avatars and pull history are saved to your Google account."
+      "/forge/credits" <> _ -> "Credits and purchases are tied to your signed-in account."
+      "/forge/watchlist" <> _ -> "Your watchlist syncs once you sign in with Google."
+      "/forge/cases" <> _ -> "Browse and open packs after signing in with Google."
+      "/forge" -> "You tried to open the Forge — sign in first to continue."
       "/marketplace/my" <> _ -> "Your bids, listings, and purchases live behind sign-in."
       "/marketplace/sell" <> _ -> "Listing avatars requires a signed-in Google account."
-      "/batches/" <> _ -> "Pick progress and reveals are saved to your account."
+      "/marketplace/characters/" <> rest ->
+        if String.contains?(rest, "/listings/") do
+          "Place bids with credits once you're signed in with Google."
+        else
+          "Browse freely — sign in when you're ready to bid or sell."
+        end
+      "/batches/" <> _ -> "Batch progress and reveals are saved to your account."
+      "/collections" <> _ -> "Browse collections freely — sign in when you're ready to pull from the Forge."
       _ -> nil
     end
   end

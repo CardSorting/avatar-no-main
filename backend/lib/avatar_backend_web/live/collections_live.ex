@@ -8,7 +8,7 @@ defmodule AvatarBackendWeb.CollectionsLive do
   alias AvatarBackend.Gacha
   alias AvatarBackendWeb.Landing.{CollectionsRoutes, PreviewAvatars}
   alias AvatarBackendWeb.Pagination.Live, as: PaginationLive
-  alias AvatarBackendWeb.{GachaLiveSync, LiveUiSync}
+  alias AvatarBackendWeb.{AuthReturnTo, GachaLiveSync, LiveUiSync}
 
   @impl true
   def mount(_params, _session, socket) do
@@ -106,7 +106,11 @@ defmodule AvatarBackendWeb.CollectionsLive do
       <div class="landing-bg-radial"></div>
       <div class="landing-bg-grid"></div>
 
-      <.landing_header authenticated={@user_id != nil} user_email={@user_email} />
+      <.landing_header
+        authenticated={@user_id != nil}
+        user_email={@user_email}
+        sign_in_return_to={CollectionsRoutes.to_path(@stock, @category, @page)}
+      />
 
       <section class="collections-hero landing-shell">
         <p class="landing-section-kicker">🎴 CHARACTER COLLECTIONS</p>
@@ -198,7 +202,7 @@ defmodule AvatarBackendWeb.CollectionsLive do
 
         <div class="collections-page-actions">
           <a
-            href={if @user_id, do: ~p"/forge", else: ~p"/login"}
+            href={if @user_id, do: ~p"/forge", else: AuthReturnTo.sign_in_href("/forge")}
             class="landing-btn-primary"
           >
             {if @user_id, do: "Open a pack", else: "Sign in to pull"}

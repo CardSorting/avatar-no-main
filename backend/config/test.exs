@@ -39,7 +39,9 @@ config :avatar_backend,
   verify_firebase_signature: false,
   subscription_tier: "studio",
   require_idempotency_key: false,
-  job_queue_manual_mode: true
+  job_queue_manual_mode: true,
+  allow_legacy_auth_sessions: true,
+  login_bootstrap_timeout_ms: 50
 
 config :avatar_backend, AvatarBackendWeb.Endpoint,
   http: [ip: {127, 0, 0, 1}, port: String.to_integer(System.get_env("TEST_PORT") || "4002")],

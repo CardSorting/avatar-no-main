@@ -15,10 +15,11 @@ defmodule AvatarBackend.Marketplace.BroadcastsTest do
     :ok
   end
 
-  test "listing_created broadcasts on character topic" do
+  test "listing_created broadcasts on character and browse topics" do
     {seller, collectible_id, character} = seed_collected_avatar("seller-created")
 
     Events.subscribe(Broadcasts.character_topic(character.id))
+    Events.subscribe(Broadcasts.browse_topic())
 
     assert {:ok, auction} =
              Marketplace.create_auction(seller, %{"collectibleId" => collectible_id, "startPrice" => 50})
@@ -30,6 +31,14 @@ defmodule AvatarBackend.Marketplace.BroadcastsTest do
     }
 
     assert topic == Broadcasts.character_topic(character.id)
+
+    assert_receive %Phoenix.Socket.Broadcast{
+      topic: browse_topic,
+      event: "listing_created",
+      payload: %{"auction" => ^auction}
+    }
+
+    assert browse_topic == Broadcasts.browse_topic()
   end
 
   test "bid_placed broadcasts on auction topic" do

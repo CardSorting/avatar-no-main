@@ -4,7 +4,7 @@ defmodule AvatarBackendWeb.LandingLive do
   import AvatarBackendWeb.LandingComponents
 
   alias AvatarBackend.{Gacha, Marketplace}
-  alias AvatarBackendWeb.{GachaComponents, GachaLiveSync, Landing.PreviewAvatars, LiveUiSync}
+  alias AvatarBackendWeb.{AuthReturnTo, GachaComponents, GachaLiveSync, Landing.PreviewAvatars, LiveUiSync, MarketplaceLiveSync}
 
   @marketplace_overview_refresh_ms 90_000
 
@@ -36,9 +36,13 @@ defmodule AvatarBackendWeb.LandingLive do
        toast_message: nil
      )
 
-    if connected?(socket) do
-      Process.send_after(self(), :refresh_marketplace_overview, @marketplace_overview_refresh_ms)
-    end
+    socket =
+      if connected?(socket) do
+        Process.send_after(self(), :refresh_marketplace_overview, @marketplace_overview_refresh_ms)
+        MarketplaceLiveSync.subscribe_browse_feed(socket)
+      else
+        socket
+      end
 
     {:ok, socket}
   end
@@ -49,7 +53,13 @@ defmodule AvatarBackendWeb.LandingLive do
       Process.send_after(self(), :refresh_marketplace_overview, @marketplace_overview_refresh_ms)
     end
 
-    {:noreply, assign(socket, :marketplace_overview, load_marketplace_overview())}
+    {:noreply, refresh_marketplace_overview(socket)}
+  end
+
+  @impl true
+  def handle_info(%Phoenix.Socket.Broadcast{topic: "marketplace:browse", event: event}, socket)
+      when event in ["listing_created", "settled", "cancelled"] do
+    {:noreply, refresh_marketplace_overview(socket)}
   end
 
   @impl true
@@ -86,7 +96,7 @@ defmodule AvatarBackendWeb.LandingLive do
 
       <p :if={@toast_message} class="landing-toast" role="status">{@toast_message}</p>
 
-      <.landing_header authenticated={@user_id != nil} user_email={@user_email} />
+      <.landing_header authenticated={@user_id != nil} user_email={@user_email} sign_in_return_to="/" />
 
       <section class="landing-hero landing-shell">
         <div class="landing-hero-grid">
@@ -102,7 +112,7 @@ defmodule AvatarBackendWeb.LandingLive do
             </p>
 
             <div class="landing-hero-actions">
-              <a href={if @user_id, do: "/forge", else: "/login"} class="landing-btn-primary">
+              <a href={if @user_id, do: "/forge", else: AuthReturnTo.sign_in_href("/forge")} class="landing-btn-primary">
                 {if @user_id, do: "Open a pack", else: "Sign in to pull"}
               </a>
               <a href="/marketplace" class="landing-btn-ghost">Browse marketplace</a>
@@ -149,7 +159,7 @@ defmodule AvatarBackendWeb.LandingLive do
           subtitle="Recent opens from the Forge"
           limit={4}
           variant={:compact}
-          cta_href={if @user_id, do: ~p"/forge", else: ~p"/login"}
+          cta_href={if @user_id, do: ~p"/forge", else: AuthReturnTo.sign_in_href("/forge")}
           cta_label={if @user_id, do: "Open packs →", else: "Sign in →"}
         />
       </div>
@@ -222,6 +232,10 @@ defmodule AvatarBackendWeb.LandingLive do
       {:ok, overview} -> overview
       _ -> %{"activeListings" => 0}
     end
+  end
+
+  defp refresh_marketplace_overview(socket) do
+    assign(socket, :marketplace_overview, load_marketplace_overview())
   end
 
   defp hero_character(nil), do: nil

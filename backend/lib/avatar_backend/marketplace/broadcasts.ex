@@ -12,6 +12,8 @@ defmodule AvatarBackend.Marketplace.Broadcasts do
 
   def ending_soon_topic, do: "marketplace:ending_soon"
 
+  def browse_topic, do: "marketplace:browse"
+
   def user_topic(uid) when is_binary(uid), do: "marketplace:user:" <> uid
 
   @doc "Broadcasts after a successful bid. Notifies previous high bidder when displaced."
@@ -69,6 +71,7 @@ defmodule AvatarBackend.Marketplace.Broadcasts do
     payload = %{"auction" => auction_map}
 
     Events.broadcast(character_topic(auction_map["characterId"]), "listing_created", payload)
+    Events.broadcast(browse_topic(), "listing_created", payload)
 
     if Presenter.ending_soon?(auction_map) do
       Events.broadcast(ending_soon_topic(), "listing_created", payload)
@@ -92,6 +95,7 @@ defmodule AvatarBackend.Marketplace.Broadcasts do
   defp fan_out_auction(auction_map, event, payload) when is_map(auction_map) do
     Events.broadcast(auction_topic(auction_map["id"]), event, payload)
     Events.broadcast(character_topic(auction_map["characterId"]), event, payload)
+    Events.broadcast(browse_topic(), event, payload)
 
     cond do
       event in ["settled", "cancelled"] ->

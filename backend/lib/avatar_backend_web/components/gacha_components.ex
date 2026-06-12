@@ -2,6 +2,8 @@ defmodule AvatarBackendWeb.GachaComponents do
   @moduledoc false
   use AvatarBackendWeb, :html
 
+  alias AvatarBackendWeb.AuthReturnTo
+
   attr :active, :atom, required: true
   attr :watchlist_featured_count, :integer, default: 0
 
@@ -383,7 +385,7 @@ defmodule AvatarBackendWeb.GachaComponents do
 
       <div class="landing-banner-teaser-actions">
         <a
-          href={if @authenticated, do: ~p"/forge", else: ~p"/login"}
+          href={if @authenticated, do: ~p"/forge", else: pull_cta_href()}
           class="landing-btn-primary"
         >
           {if @authenticated, do: "Open a pack", else: "Sign in to pull"}
@@ -490,7 +492,7 @@ defmodule AvatarBackendWeb.GachaComponents do
 
       <div class="landing-preview-actions">
         <a
-          href={if @authenticated, do: ~p"/forge", else: ~p"/login"}
+          href={if @authenticated, do: ~p"/forge", else: pull_cta_href()}
           class="landing-btn-primary"
         >
           {if @authenticated, do: "Open a pack", else: "Sign in to pull"}
@@ -706,4 +708,6 @@ defmodule AvatarBackendWeb.GachaComponents do
   defp format_category(category) when is_binary(category) do
     category |> String.replace("_", " ") |> String.capitalize()
   end
+
+  defp pull_cta_href, do: AuthReturnTo.sign_in_href("/forge")
 end

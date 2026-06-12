@@ -8,7 +8,7 @@ defmodule AvatarBackendWeb.LiveUiSyncTest do
   alias AvatarBackend.Gacha.{Broadcasts, Catalog, Registry, Stock}
   alias AvatarBackend.Marketplace
   alias AvatarBackend.Marketplace.Store.InMemory
-  alias AvatarBackendWeb.LiveUiSync
+  alias AvatarBackendWeb.{AuthHelpers, LiveUiSync}
 
   setup do
     Stock.reset()
@@ -78,9 +78,7 @@ defmodule AvatarBackendWeb.LiveUiSyncTest do
     assert {:ok, _} = Credits.get_user_credits(buyer_b, nil)
     assert {:ok, _} = Marketplace.place_bid(buyer_a, character.id, auction["id"], start_price)
 
-    conn_a =
-      conn
-      |> init_test_session(%{"firebase_uid" => buyer_a, "user_email" => "a@example.com"})
+    conn_a = AuthHelpers.session_conn(conn, buyer_a, email: "a@example.com")
 
     path = "/marketplace/characters/#{character.id}/listings/#{auction["id"]}"
     {:ok, view, _html} = live(conn_a, path)
@@ -107,6 +105,41 @@ defmodule AvatarBackendWeb.LiveUiSyncTest do
     html = render(watcher_view)
     assert html =~ auction["id"]
     assert html =~ "88"
+    refute html =~ "No items for sale"
+  end
+
+  test "marketplace browse grid updates listing count from listing_created broadcast", %{conn: conn} do
+    {seller, collectible_id, character} = seed_collected_avatar("sync-browse-grid")
+
+    {:ok, view, html} = live(conn, "/marketplace")
+    assert html =~ character.name
+    refute html =~ "1 for sale"
+
+    assert {:ok, _auction} =
+             Marketplace.create_auction(seller, %{
+               "collectibleId" => collectible_id,
+               "startPrice" => 120
+             })
+
+    html = render(view)
+    assert html =~ "1 for sale"
+    assert html =~ "120"
+  end
+
+  test "landing marketplace stats update from listing_created broadcast", %{conn: conn} do
+    {:ok, view, html} = live(conn, "/")
+    refute html =~ "Listings Open"
+
+    {seller, collectible_id, _character} = seed_collected_avatar("sync-landing-stats")
+
+    assert {:ok, _auction} =
+             Marketplace.create_auction(seller, %{
+               "collectibleId" => collectible_id,
+               "startPrice" => 95
+             })
+
+    html = render(view)
+    assert html =~ "Listings Open"
   end
 
   test "recent_pulls_limit assign caps feed length" do
@@ -125,9 +158,7 @@ defmodule AvatarBackendWeb.LiveUiSyncTest do
                "startPrice" => start_price
              })
 
-    watcher_conn =
-      conn
-      |> init_test_session(%{"firebase_uid" => watcher, "user_email" => "watch@example.com"})
+    watcher_conn = AuthHelpers.session_conn(conn, watcher, email: "watch@example.com")
 
     path = "/marketplace/characters/#{character.id}/listings/#{auction["id"]}"
     {:ok, view, _html} = live(watcher_conn, path)

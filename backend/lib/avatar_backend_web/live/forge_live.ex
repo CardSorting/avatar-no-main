@@ -448,6 +448,8 @@ defmodule AvatarBackendWeb.ForgeLive do
     success_url = url(~p"/forge/credits?credits=purchased")
     cancel_url = url(~p"/forge/credits?credits=cancelled")
 
+    socket = assign(socket, :checkout_busy, true)
+
     case CreditPurchases.create_checkout(uid, bundle_id,
            success_url: success_url,
            cancel_url: cancel_url
@@ -456,16 +458,28 @@ defmodule AvatarBackendWeb.ForgeLive do
         {:noreply, redirect(socket, external: checkout_url)}
 
       {:error, :bundle_not_found} ->
-        {:noreply, put_flash(socket, :error, "That credit bundle is no longer available")}
+        {:noreply,
+         socket
+         |> assign(:checkout_busy, false)
+         |> put_flash(:error, "That credit bundle is no longer available")}
 
       {:error, :payments_unavailable} ->
-        {:noreply, put_flash(socket, :error, "Card checkout is not configured yet")}
+        {:noreply,
+         socket
+         |> assign(:checkout_busy, false)
+         |> put_flash(:error, "Card checkout is not configured yet")}
 
       {:error, :checkout_failed} ->
-        {:noreply, put_flash(socket, :error, "Could not start checkout — try again")}
+        {:noreply,
+         socket
+         |> assign(:checkout_busy, false)
+         |> put_flash(:error, "Could not start checkout — try again")}
 
       {:error, _} ->
-        {:noreply, put_flash(socket, :error, "Could not start checkout")}
+        {:noreply,
+         socket
+         |> assign(:checkout_busy, false)
+         |> put_flash(:error, "Could not start checkout")}
     end
   end
 

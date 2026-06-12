@@ -39,6 +39,14 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
     socket
   end
 
+  def subscribe_browse_feed(socket) do
+    if connected?(socket) do
+      Events.subscribe(Broadcasts.browse_topic())
+    end
+
+    socket
+  end
+
   def subscribe_listing(socket, auction_id) when is_binary(auction_id) do
     if connected?(socket) do
       Events.subscribe(Broadcasts.auction_topic(auction_id))
@@ -109,7 +117,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
   defp dispatch_listing_created(socket, %{"auction" => auction}) do
     case socket.assigns.live_action do
       :character ->
-        maybe_prepend_listing(socket, :listings, auction)
+        refresh_character_marketplace(socket)
 
       :ending_soon ->
         maybe_prepend_listing(socket, :listings, auction)
@@ -118,6 +126,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
         socket
         |> maybe_prepend_listing_if(ending_soon_list?(socket), :listings, auction)
         |> prepend_index_preview(auction)
+        |> patch_browse_character(auction)
 
       _ ->
         socket
@@ -142,6 +151,7 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
         |> patch_index_listings(payload, reason)
         |> patch_index_sales(payload, reason)
         |> patch_index_preview(payload, reason)
+        |> patch_browse_character_from_payload(payload, reason)
 
       :my ->
         patch_my_activity(socket, payload, reason)
@@ -276,10 +286,42 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
   end
 
   defp patch_listing_collection(socket, %{"auction" => auction}, reason) do
-    patch_list_assign(socket, :listings, auction, reason)
+    socket
+    |> patch_list_assign(:listings, auction, reason)
+    |> maybe_refresh_character_hub(reason)
   end
 
   defp patch_listing_collection(socket, _payload, _reason), do: socket
+
+  defp maybe_refresh_character_hub(socket, reason) when reason in [:settled, :cancelled] do
+    refresh_character_marketplace(socket)
+  end
+
+  defp maybe_refresh_character_hub(socket, _reason), do: socket
+
+  defp refresh_character_marketplace(socket) do
+    character_id = get_in(socket.assigns, [:character, "character", "id"])
+
+    if socket.assigns.live_action == :character and is_binary(character_id) do
+      sort = parse_list_sort(socket.assigns[:sort])
+
+      with {:ok, marketplace} <- Marketplace.get_character_marketplace(character_id),
+           {:ok, listings} <- Marketplace.list_auctions(character_id, status: :active, sort: sort) do
+        socket
+        |> assign(:character, marketplace)
+        |> assign(:listings, listings)
+      else
+        _ -> socket
+      end
+    else
+      socket
+    end
+  end
+
+  defp parse_list_sort("newest"), do: :newest
+  defp parse_list_sort("price_asc"), do: :price_asc
+  defp parse_list_sort("price_desc"), do: :price_desc
+  defp parse_list_sort(_), do: :ending_soon
 
   defp patch_related_listings(socket, %{"auction" => auction}, reason) do
     patch_list_assign(socket, :related_listings, auction, reason)
@@ -363,6 +405,57 @@ defmodule AvatarBackendWeb.MarketplaceLiveSync do
       end
     else
       socket
+    end
+  end
+
+  defp patch_browse_character_from_payload(socket, %{"auction" => auction}, _reason) do
+    patch_browse_character(socket, auction)
+  end
+
+  defp patch_browse_character_from_payload(socket, _payload, _reason), do: socket
+
+  defp patch_browse_character(socket, %{"characterId" => character_id} = _auction)
+       when is_binary(character_id) do
+    if browse_collections_feed?(socket) do
+      case Marketplace.browse_character_card(character_id) do
+        {:ok, fresh} ->
+          characters = socket.assigns[:characters] || []
+
+          if Enum.any?(characters, &(&1["characterId"] == character_id)) do
+            assign(
+              socket,
+              :characters,
+              Enum.map(characters, fn card ->
+                if card["characterId"] == character_id, do: fresh, else: card
+              end)
+            )
+          else
+            reload_browse_characters(socket)
+          end
+
+        _ ->
+          socket
+      end
+    else
+      socket
+    end
+  end
+
+  defp patch_browse_character(socket, _auction), do: socket
+
+  defp browse_collections_feed?(socket) do
+    socket.assigns.live_action == :index and socket.assigns[:index_feed] not in ["soon", "sales"]
+  end
+
+  defp reload_browse_characters(socket) do
+    category = socket.assigns[:category_filter] || ""
+
+    opts =
+      if category != "", do: [category: category], else: []
+
+    case Marketplace.browse_characters(opts) do
+      {:ok, characters} -> assign(socket, :characters, characters)
+      _ -> socket
     end
   end
 

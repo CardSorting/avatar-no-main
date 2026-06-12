@@ -73,6 +73,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   attr :ending_soon_count, :integer, default: 0
   attr :winning_count, :integer, default: 0
   attr :inventory_total, :integer, default: 0
+  attr :sign_in_href, :string, default: "/login"
 
   def nav_tabs(assigns) do
     ~H"""
@@ -93,7 +94,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           to={~p"/marketplace/sell"}
           active={@active == :sell}
         />
-        <.tab_link :if={not @signed_in} label="Sign in" to={~p"/login"} active={false} />
+        <.tab_link :if={not @signed_in} label="Sign in" to={@sign_in_href} active={false} />
       </div>
     </nav>
     """
@@ -153,6 +154,8 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     """
   end
 
+  attr :sign_in_href, :string, default: "/login"
+
   def guest_banner(assigns) do
     ~H"""
     <div class="marketplace-guest-bar panel" role="region" aria-label="Sign in prompt">
@@ -160,7 +163,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         <strong>Sign in to bid or sell.</strong>
         Collect avatars in the Forge, then list them or place bids with credits.
       </p>
-      <a href={~p"/login"} class="button">Sign in</a>
+      <a href={@sign_in_href} class="button">Sign in</a>
     </div>
     """
   end
@@ -169,6 +172,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   attr :inventory_summary, :map, default: nil
   attr :empty_marketplace, :boolean, default: false
   attr :ending_soon_count, :integer, default: 0
+  attr :sign_in_href, :string, default: "/login"
 
   def marketplace_context_strip(assigns) do
     total = get_in(assigns.inventory_summary || %{}, ["total"]) || 0
@@ -216,7 +220,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
             Browse collections freely, or
             <a href={~p"/forge"} class="marketplace-link">collect in the Forge</a>
             first.
-            <a href={~p"/login"} class="marketplace-link">Sign in →</a>
+            <a href={@sign_in_href} class="marketplace-link">Sign in →</a>
           </p>
         <% @empty_marketplace -> %>
           <p class="marketplace-context-empty">
@@ -329,6 +333,9 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     """
   end
 
+  attr :ending_soon_count, :integer, default: 0
+  attr :sign_in_href, :string, default: "/login"
+
   def guest_quick_start(assigns) do
     ~H"""
     <nav class="marketplace-quick-start panel" aria-label="Getting started">
@@ -354,7 +361,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           </a>
         </li>
         <li>
-          <a href={~p"/login"} class="marketplace-quick-start-step">
+          <a href={@sign_in_href} class="marketplace-quick-start-step">
             <span class="marketplace-quick-start-num">3</span>
             <span>Sign in and place a bid in credits</span>
           </a>
@@ -520,6 +527,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   attr :ending_soon_count, :integer, default: 0
   attr :winning_count, :integer, default: 0
   attr :inventory_total, :integer, default: 0
+  attr :sign_in_href, :string, default: "/login"
 
   def mobile_nav(assigns) do
     ~H"""
@@ -551,13 +559,15 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         <span class="marketplace-mobile-nav-icon" aria-hidden="true">+</span>
         Sell
       </a>
-      <a :if={not @signed_in} href={~p"/login"} class="marketplace-mobile-nav-link">
+      <a :if={not @signed_in} href={@sign_in_href} class="marketplace-mobile-nav-link">
         <span class="marketplace-mobile-nav-icon" aria-hidden="true">→</span>
         Sign in
       </a>
     </nav>
     """
   end
+
+  attr :sign_in_href, :string, default: "/login"
 
   def marketplace_welcome(assigns) do
     ~H"""
@@ -566,11 +576,13 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
       <p>No avatars are listed yet — be the first seller, or collect one in the Forge and list it here.</p>
       <div class="marketplace-empty-actions">
         <a href={~p"/forge"} class="button">Open the Forge</a>
-        <a href={~p"/login"} class="marketplace-link">Sign in to sell</a>
+        <a href={@sign_in_href} class="marketplace-link">Sign in to sell</a>
       </div>
     </div>
     """
   end
+
+  attr :sign_in_href, :string, default: "/login"
 
   def ending_soon_guest_cta(assigns) do
     ~H"""
@@ -579,10 +591,12 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         <strong>Ready to bid before time runs out?</strong>
         <p>Sign in to place bids with credits. Outbid? Your credits come back automatically.</p>
       </div>
-      <a href={~p"/login"} class="button">Sign in to bid</a>
+      <a href={@sign_in_href} class="button">Sign in to bid</a>
     </div>
     """
   end
+
+  attr :sign_in_href, :string, default: "/login"
 
   def recent_sales_guest_cta(assigns) do
     ~H"""
@@ -591,7 +605,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         <strong>Want to bid on live auctions?</strong>
         <p>Sign in to browse collections and place bids. Recent sales show what avatars have sold for.</p>
       </div>
-      <a href={~p"/login"} class="button">Sign in</a>
+      <a href={@sign_in_href} class="button">Sign in</a>
     </div>
     """
   end
@@ -679,6 +693,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   end
 
   attr :character_name, :string, required: true
+  attr :sign_in_href, :string, default: "/login"
 
   def collection_guest_cta(assigns) do
     ~H"""
@@ -687,7 +702,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         <strong>Want to bid on {@character_name} avatars?</strong>
         <p>Sign in to place bids with credits. Outbid? Your credits come back automatically.</p>
       </div>
-      <a href={~p"/login"} class="button">Sign in to bid</a>
+      <a href={@sign_in_href} class="button">Sign in to bid</a>
     </div>
     """
   end
@@ -1063,6 +1078,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   attr :signed_in, :boolean, default: false
   attr :sort, :string, default: "ending_soon"
   attr :ending_soon_count, :integer, default: 0
+  attr :sign_in_href, :string, default: "/login"
 
   def collection_hero(assigns) do
     assigns =
@@ -1126,7 +1142,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
 
             <div class="marketplace-collection-actions">
               <a :if={@signed_in} href={~p"/marketplace/sell"} class="button">Sell an avatar</a>
-              <a :if={not @signed_in} href={~p"/login"} class="button">Sign in to sell</a>
+              <a :if={not @signed_in} href={@sign_in_href} class="button">Sign in to sell</a>
               <a href={~p"/forge"} class="marketplace-link">Get avatars from the Forge →</a>
             </div>
 
@@ -1334,6 +1350,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   attr :title, :string, default: "Nothing for sale yet"
   attr :message, :string, required: true
   attr :signed_in, :boolean, default: false
+  attr :sign_in_href, :string, default: "/login"
 
   def empty_listings(assigns) do
     ~H"""
@@ -1346,7 +1363,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
         <a :if={@signed_in} href={~p"/forge/collection"} class="button marketplace-button-secondary">
           My avatars
         </a>
-        <a :if={not @signed_in} href={~p"/login"} class="button">Sign in to list</a>
+        <a :if={not @signed_in} href={@sign_in_href} class="button">Sign in to list</a>
         <a href={~p"/forge"} class="marketplace-link">Open packs in the Forge</a>
       </div>
     </div>
@@ -1574,6 +1591,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   attr :listing_url, :string, default: nil
   attr :show_seller_cancel, :boolean, default: false
   attr :listing_saved, :boolean, default: false
+  attr :sign_in_href, :string, default: "/login"
 
   def listing_detail(assigns) do
     status_class =
@@ -1776,7 +1794,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           </form>
 
           <div :if={not @signed_in} class="marketplace-purchase-signin">
-            <a href={~p"/login"} class="button">Sign in to bid</a>
+            <a href={@sign_in_href} class="button">Sign in to bid</a>
             <a href={~p"/forge"} class="marketplace-link">Get credits in the Forge →</a>
             <p class="marketplace-bid-hint">You need an account and credits to participate.</p>
           </div>

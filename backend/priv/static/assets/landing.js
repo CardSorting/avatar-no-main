@@ -7,6 +7,7 @@ window.addEventListener("phx:copy_text", (event) => {
   }
 });
 
+(() => {
 const FINAL_MINUTE_MS = 60_000;
 const URGENT_PHASE_MS = 10_000;
 const FAST_TICK_MS = 50;
@@ -420,3 +421,4 @@ LandingHooks.GachaPullFeed = {
 };
 
 window.LandingHooks = LandingHooks;
+})();

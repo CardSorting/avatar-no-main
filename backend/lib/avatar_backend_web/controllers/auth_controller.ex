@@ -1,22 +1,22 @@
 defmodule AvatarBackendWeb.AuthController do
   use Phoenix.Controller, formats: [:json]
 
-  alias AvatarBackend.FirebaseAuth
+  alias AvatarBackendWeb.AuthSession
 
   def create(conn, %{"idToken" => token}) when is_binary(token) do
-    case FirebaseAuth.verify_token(token) do
-      {:ok, %{"sub" => uid} = claims} when is_binary(uid) ->
-        conn
-        |> configure_session(renew: true)
-        |> put_session(:firebase_uid, uid)
-        |> put_session(:id_token, String.trim(token))
-        |> put_session(:user_email, Map.get(claims, "email"))
-        |> json(%{"ok" => true, "uid" => uid})
+    case AuthSession.create(conn, token) do
+      {:ok, conn, %{uid: uid}} ->
+        json(conn, %{"ok" => true, "uid" => uid})
 
-      _ ->
+      {:error, :invalid_token} ->
         conn
         |> put_status(:unauthorized)
-        |> json(%{"error" => "Invalid or expired sign-in token"})
+        |> json(%{"error" => "Invalid or expired Google sign-in. Please try again."})
+
+      {:error, :provision_failed} ->
+        conn
+        |> put_status(:service_unavailable)
+        |> json(%{"error" => "Your account could not be set up. Please try again in a moment."})
     end
   end
 
@@ -27,8 +27,6 @@ defmodule AvatarBackendWeb.AuthController do
   end
 
   def delete(conn, _params) do
-    conn
-    |> configure_session(drop: true)
-    |> send_resp(:no_content, "")
+    AuthSession.delete(conn)
   end
 end
