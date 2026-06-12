@@ -4,6 +4,7 @@ Hooks.FirebaseAuth = {
   mounted() {
     this.root = this.el;
     this.config = JSON.parse(this.el.dataset.config || "{}");
+    this.returnTo = this.el.dataset.returnTo || "/forge";
     this.csrfToken = document.querySelector("meta[name='csrf-token']")?.getAttribute("content");
     this.googleButton = this.root.querySelector("#google-sign-in");
     this.signInInFlight = false;
@@ -76,7 +77,7 @@ Hooks.FirebaseAuth = {
       try {
         const idToken = await user.getIdToken(true);
         await this.exchangeSession(idToken);
-        window.location.assign("/forge");
+        window.location.assign(this.safeReturnTo());
       } catch (error) {
         this.reportError(error.message || "Could not finish sign-in. Please try again.");
         this.setBusy(false);
@@ -92,6 +93,21 @@ Hooks.FirebaseAuth = {
     }
 
     this.pushEvent("auth_ready", {});
+    this.googleButton?.focus({ preventScroll: true });
+  },
+
+  safeReturnTo() {
+    const value = (this.returnTo || "/forge").trim();
+
+    if (!value.startsWith("/") || value.startsWith("//")) {
+      return "/forge";
+    }
+
+    if (value.startsWith("/login") || value.startsWith("/auth/") || value.startsWith("/api/")) {
+      return "/forge";
+    }
+
+    return value;
   },
 
   prefersRedirect() {

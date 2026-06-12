@@ -3,6 +3,8 @@ defmodule AvatarBackendWeb.LiveUser do
   import Phoenix.Component
   import Phoenix.LiveView
 
+  alias AvatarBackendWeb.AuthReturnTo
+
   def on_mount(:default, _params, session, socket) do
     {:cont, socket |> assign_user(session) |> assign_layout_defaults()}
   end
@@ -18,14 +20,14 @@ defmodule AvatarBackendWeb.LiveUser do
          |> assign_layout_defaults()}
 
       _ ->
-        {:halt, redirect(socket, to: "/login")}
+        {:halt, redirect(socket, to: AuthReturnTo.login_path(return_path(socket)))}
     end
   end
 
-  def on_mount(:redirect_if_authenticated, _params, session, socket) do
+  def on_mount(:redirect_if_authenticated, params, session, socket) do
     case session_user(session) do
       {uid, _email} when is_binary(uid) and uid != "" ->
-        {:halt, redirect(socket, to: "/forge")}
+        {:halt, redirect(socket, to: AuthReturnTo.sanitize(params["return_to"]))}
 
       _ ->
         {:cont, socket |> assign_user(session) |> assign_layout_defaults()}
@@ -49,5 +51,15 @@ defmodule AvatarBackendWeb.LiveUser do
     uid = session["firebase_uid"]
     email = session["user_email"]
     {uid, email}
+  end
+
+  defp return_path(socket) do
+    case get_connect_info(socket, :uri) do
+      %URI{path: path} = uri when is_binary(path) and path != "" ->
+        if uri.query in [nil, ""], do: path, else: path <> "?" <> uri.query
+
+      _ ->
+        nil
+    end
   end
 end

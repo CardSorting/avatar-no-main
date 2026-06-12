@@ -1,6 +1,6 @@
 defmodule AvatarBackendWeb.LoginComponents do
   @moduledoc false
-  use Phoenix.Component
+  use AvatarBackendWeb, :html
 
   def google_icon(assigns) do
     ~H"""
@@ -25,22 +25,85 @@ defmodule AvatarBackendWeb.LoginComponents do
     """
   end
 
+  def gmail_requirement(assigns) do
+    ~H"""
+    <p class="login-gmail-note">
+      <span class="login-gmail-badge" aria-hidden="true">
+        <.google_icon />
+      </span>
+      <span>You&apos;ll need a <strong>Google account</strong> (Gmail or Google Workspace).</span>
+    </p>
+    """
+  end
+
+  def login_benefits(assigns) do
+    ~H"""
+    <ul class="login-benefits" aria-label="What you get after signing in">
+      <li>
+        <span class="login-benefit-icon" aria-hidden="true">🎴</span>
+        <span>Open sealed packs and collect avatar characters</span>
+      </li>
+      <li>
+        <span class="login-benefit-icon" aria-hidden="true">🏷️</span>
+        <span>Bid, buy, and sell on the character marketplace</span>
+      </li>
+      <li>
+        <span class="login-benefit-icon" aria-hidden="true">📦</span>
+        <span>Keep your inventory synced across every visit</span>
+      </li>
+    </ul>
+    """
+  end
+
   def login_steps(assigns) do
     ~H"""
     <ol class="login-steps" aria-label="How sign-in works">
       <li>
         <span class="login-step-num" aria-hidden="true">1</span>
-        <span>Tap <strong>Sign in with Google</strong> below</span>
+        <span>Tap <strong>Sign in with Google</strong></span>
       </li>
       <li>
         <span class="login-step-num" aria-hidden="true">2</span>
-        <span>Pick the Gmail account you want to use</span>
+        <span>Choose the Google account you want to use</span>
       </li>
       <li>
         <span class="login-step-num" aria-hidden="true">3</span>
-        <span>Come back here — you&apos;ll land in the Forge ready to pull</span>
+        <span>Return here — we&apos;ll take you to your destination</span>
       </li>
     </ol>
+    """
+  end
+
+  def login_help(assigns) do
+    ~H"""
+    <details class="login-help">
+      <summary>Need help signing in?</summary>
+      <div class="login-help-body">
+        <.login_steps />
+
+        <div class="login-faq">
+          <p><strong>Nothing happened when I clicked the button?</strong></p>
+          <p>
+            Your browser may have blocked the Google window. Allow pop-ups for this site, then try again.
+            On phones, you&apos;ll be sent to Google in the same tab — use your back button if you change your mind.
+          </p>
+
+          <p><strong>Picked the wrong Google account?</strong></p>
+          <p>
+            Tap <strong>Sign in with Google</strong> again. Google will let you choose a different account.
+          </p>
+
+          <p><strong>Don&apos;t have Google?</strong></p>
+          <p>
+            Galx only supports Google sign-in today. You can still
+            <a href={~p"/collections"}>browse collections</a>
+            and the
+            <a href={~p"/marketplace"}>marketplace</a>
+            without an account.
+          </p>
+        </div>
+      </div>
+    </details>
     """
   end
 end
