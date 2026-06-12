@@ -81,12 +81,21 @@ defmodule AvatarBackendWeb.GachaComponents do
   attr :feed_id, :string, default: "main"
   attr :limit, :integer, default: 8
   attr :variant, :atom, default: :default, values: [:default, :compact]
+  attr :cta_href, :string, default: nil
+  attr :cta_label, :string, default: "Open packs →"
 
   def recent_pulls_feed(assigns) do
+    visible_pulls = Enum.take(assigns.pulls, assigns.limit)
+    compact? = assigns.variant == :compact
+
     assigns =
       assigns
-      |> assign(:visible_pulls, Enum.take(assigns.pulls, assigns.limit))
-      |> assign(:compact?, assigns.variant == :compact)
+      |> assign(:visible_pulls, visible_pulls)
+      |> assign(:compact?, compact?)
+      |> assign(
+        :placeholder_count,
+        if(compact?, do: max(assigns.limit - length(visible_pulls), 0), else: 0)
+      )
 
     ~H"""
     <section
@@ -98,21 +107,31 @@ defmodule AvatarBackendWeb.GachaComponents do
       ]}
       phx-hook="GachaPullFeed"
       data-pull-limit={@limit}
+      aria-live="polite"
     >
       <%= if @compact? do %>
-        <div class="gacha-activity-inline">
-          <span class="gacha-activity-inline-label">{@title}</span>
-          <span :if={@visible_pulls == []} class="gacha-activity-inline-empty" data-pull-empty>
-            —
-          </span>
-          <div
-            id={"gacha-pull-feed-grid-#{@feed_id}"}
-            :if={@visible_pulls != []}
-            class="gacha-activity-inline-avatars"
-            data-pull-grid
-          >
-            <.pull_activity_card :for={pull <- @visible_pulls} pull={pull} compact />
+        <div class="gacha-recent-head gacha-recent-head-compact">
+          <div>
+            <h2>
+              <span class="gacha-activity-live-dot" aria-hidden="true" />
+              {@title}
+            </h2>
+            <p :if={@subtitle != ""} class="gacha-hint gacha-hint-compact">{@subtitle}</p>
           </div>
+          <a :if={@cta_href} href={@cta_href} class="gacha-inline-link gacha-activity-cta">
+            {@cta_label}
+          </a>
+        </div>
+        <p :if={@visible_pulls == []} class="gacha-hint gacha-activity-empty gacha-activity-empty-compact" data-pull-empty>
+          Waiting for the next pull…
+        </p>
+        <div
+          id={"gacha-pull-feed-grid-#{@feed_id}"}
+          class="gacha-activity-strip"
+          data-pull-grid
+        >
+          <.pull_activity_card :for={pull <- @visible_pulls} pull={pull} compact />
+          <.pull_activity_placeholder :for={_ <- 1..@placeholder_count} />
         </div>
       <% else %>
         <div class="gacha-recent-head">
@@ -141,14 +160,20 @@ defmodule AvatarBackendWeb.GachaComponents do
 
   defp pull_activity_card(%{compact: true} = assigns) do
     ~H"""
-    <article class="gacha-activity-chip" data-pull-id={@pull.id} title={@pull.display_name}>
-      <img
-        :if={@pull.image_url}
-        src={@pull.image_url}
-        alt={@pull.display_name}
-        loading="lazy"
-      />
-      <div :if={is_nil(@pull.image_url)} class="rotation-card-placeholder" aria-hidden="true" />
+    <article class="gacha-activity-mini" data-pull-id={@pull.id} title={@pull.display_name}>
+      <div class="gacha-activity-mini-media">
+        <img
+          :if={@pull.image_url}
+          src={@pull.image_url}
+          alt={@pull.display_name}
+          loading="lazy"
+        />
+        <div :if={is_nil(@pull.image_url)} class="rotation-card-placeholder" aria-hidden="true" />
+      </div>
+      <p class="gacha-activity-mini-name">{@pull.display_name}</p>
+      <p class="gacha-activity-mini-time job-subtitle" data-pull-collected-at={@pull.collected_at}>
+        {@pull.time_ago_label}
+      </p>
     </article>
     """
   end
@@ -174,6 +199,18 @@ defmodule AvatarBackendWeb.GachaComponents do
           {@pull.time_ago_label}
         </p>
       </div>
+    </article>
+    """
+  end
+
+  defp pull_activity_placeholder(assigns) do
+    ~H"""
+    <article class="gacha-activity-mini gacha-activity-mini-placeholder" aria-hidden="true">
+      <div class="gacha-activity-mini-media">
+        <span class="gacha-activity-placeholder-mark">🎴</span>
+      </div>
+      <p class="gacha-activity-mini-name gacha-activity-mini-name-muted">—</p>
+      <p class="gacha-activity-mini-time">—</p>
     </article>
     """
   end
