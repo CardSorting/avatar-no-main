@@ -10,6 +10,7 @@ defmodule AvatarBackendWeb.Pagination do
 
   @per_page_collections 6
   @per_page_grid 12
+  @first_last_threshold 7
 
   @type item ::
           {:page, pos_integer()}
@@ -18,19 +19,41 @@ defmodule AvatarBackendWeb.Pagination do
   def per_page(:collections), do: @per_page_collections
   def per_page(:grid), do: @per_page_grid
 
-  @doc "Parses a page query param, defaulting to 1."
-  @spec parse_page(term()) :: pos_integer()
-  def parse_page(nil), do: 1
+  @doc "Whether to show first/last jump controls (MUI `showFirstButton` / Gov.uk pattern)."
+  @spec show_first_last?(pos_integer()) :: boolean()
+  def show_first_last?(total_pages), do: total_pages > @first_last_threshold
 
-  def parse_page(page) when is_binary(page) do
+  @doc """
+  Strictly parses a page param.
+
+  Returns `{:ok, page}` for valid values, `:invalid` for malformed input.
+  """
+  @spec parse_page_request(term()) :: {:ok, pos_integer()} | :invalid
+  def parse_page_request(nil), do: {:ok, 1}
+
+  def parse_page_request(page) when is_binary(page) do
     case Integer.parse(page) do
-      {num, _} when num > 0 -> num
-      _ -> 1
+      {num, ""} when num > 0 -> {:ok, num}
+      _ -> :invalid
     end
   end
 
-  def parse_page(page) when is_integer(page) and page > 0, do: page
-  def parse_page(_), do: 1
+  def parse_page_request(page) when is_integer(page) and page > 0, do: {:ok, page}
+  def parse_page_request(_), do: :invalid
+
+  @doc "Parses a page query param, defaulting to 1."
+  @spec parse_page(term()) :: pos_integer()
+  def parse_page(param) do
+    case parse_page_request(param) do
+      {:ok, page} -> page
+      :invalid -> 1
+    end
+  end
+
+  @doc "True when `?page=1` should redirect to the canonical first-page URL."
+  @spec redundant_first_page_param?(term(), pos_integer()) :: boolean()
+  def redundant_first_page_param?(raw, 1) when raw in [1, "1"], do: true
+  def redundant_first_page_param?(_, _), do: false
 
   @spec page_items(pos_integer(), pos_integer(), keyword()) :: [item()]
   def page_items(current, total, opts \\ [])

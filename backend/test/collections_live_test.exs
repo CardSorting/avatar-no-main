@@ -48,7 +48,7 @@ defmodule AvatarBackendWeb.CollectionsLiveTest do
 
     if html =~ "Page 2 of" do
       assert html =~ ~s(aria-current="page")
-      assert html =~ ~s(aria-label="Collection pages")
+      assert html =~ ~s(aria-labelledby="collections-results-status")
       assert html =~ ~s(<ul class="pagination-list">)
       assert html =~ ~s(aria-live="polite")
       assert html =~ ~s(<span class="pagination-num active" aria-current="page" aria-label="Page 2">)
@@ -62,6 +62,11 @@ defmodule AvatarBackendWeb.CollectionsLiveTest do
       assert html =~ ~s|aria-label="Previous page (unavailable)"|
       assert html =~ ~s(aria-disabled="true")
     end
+  end
+
+  test "invalid page segment redirects to canonical path", %{conn: conn} do
+    assert {:error, {:live_redirect, %{to: path}}} = live(conn, "/collections/page/abc")
+    refute path =~ "abc"
   end
 
   test "out-of-range page redirects to canonical clamped path", %{conn: conn} do

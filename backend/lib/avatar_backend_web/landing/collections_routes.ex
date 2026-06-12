@@ -11,6 +11,7 @@ defmodule AvatarBackendWeb.Landing.CollectionsRoutes do
   Default filters (all stock, all categories, page 1) are omitted from the path.
   """
   alias AvatarBackendWeb.Landing.PreviewAvatars
+  alias AvatarBackendWeb.Pagination
 
   @doc "Builds the canonical collections path for the given filters."
   def to_path(stock, category, page) do
@@ -90,7 +91,13 @@ defmodule AvatarBackendWeb.Landing.CollectionsRoutes do
   defp parse_segments([], acc, _banner), do: acc
 
   defp parse_segments(["page", page | rest], acc, banner) do
-    parse_segments(rest, %{acc | page: parse_page(page)}, banner)
+    page =
+      case Pagination.parse_page_request(page) do
+        {:ok, n} -> n
+        :invalid -> :invalid
+      end
+
+    parse_segments(rest, %{acc | page: page}, banner)
   end
 
   defp parse_segments(["stock", stock | rest], acc, banner) do
@@ -158,17 +165,7 @@ defmodule AvatarBackendWeb.Landing.CollectionsRoutes do
     category |> String.replace("_", "-") |> String.downcase()
   end
 
-  defp parse_page(nil), do: 1
-
-  defp parse_page(page) when is_binary(page) do
-    case Integer.parse(page) do
-      {num, _} when num > 0 -> num
-      _ -> 1
-    end
-  end
-
-  defp parse_page(page) when is_integer(page) and page > 0, do: page
-  defp parse_page(_), do: 1
+  defp parse_page(param), do: Pagination.parse_page(param)
 
   defp maybe_stock_title(parts, "available"), do: parts ++ ["Available Collections"]
   defp maybe_stock_title(parts, "sold_out"), do: parts ++ ["Sold Out Collections"]

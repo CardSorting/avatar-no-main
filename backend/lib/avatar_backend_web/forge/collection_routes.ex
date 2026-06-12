@@ -1,17 +1,9 @@
 defmodule AvatarBackendWeb.Forge.CollectionRoutes do
   @moduledoc false
 
-  def parse_page(nil), do: 1
+  alias AvatarBackendWeb.Pagination
 
-  def parse_page(page) when is_binary(page) do
-    case Integer.parse(page) do
-      {num, _} when num > 0 -> num
-      _ -> 1
-    end
-  end
-
-  def parse_page(page) when is_integer(page) and page > 0, do: page
-  def parse_page(_), do: 1
+  defdelegate parse_page(param), to: Pagination
 
   def collection_path(page \\ 1)
 

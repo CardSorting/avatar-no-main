@@ -36,9 +36,11 @@ defmodule AvatarBackendWeb.CollectionsLive do
   def handle_params(params, _uri, socket) do
     banner = socket.assigns.rotation_banner
     filters = CollectionsRoutes.parse(params, banner)
+    page = if filters.page == :invalid, do: 1, else: filters.page
+    filters = %{filters | page: page}
 
     if CollectionsRoutes.legacy_query?(params) do
-      {:noreply, push_patch(socket, to: CollectionsRoutes.to_path(filters.stock, filters.category, filters.page))}
+      {:noreply, push_patch(socket, to: CollectionsRoutes.to_path(filters.stock, filters.category, page))}
     else
       socket =
         socket
@@ -49,7 +51,7 @@ defmodule AvatarBackendWeb.CollectionsLive do
       pagination = socket.assigns.pagination
       path_fn = &CollectionsRoutes.to_path(filters.stock, filters.category, &1)
 
-      case PaginationLive.finalize(socket, filters.page, pagination, path_fn) do
+      case PaginationLive.finalize(socket, raw_page_param(params), pagination, path_fn) do
         {:redirect, to} -> {:noreply, push_patch(socket, to: to)}
         {:ok, socket} -> {:noreply, socket}
       end
@@ -147,6 +149,7 @@ defmodule AvatarBackendWeb.CollectionsLive do
         <.pagination_summary
           pagination={@pagination}
           noun="collections"
+          summary_id="collections-results-status"
           summary_class="collections-results-meta"
         />
 
@@ -189,7 +192,7 @@ defmodule AvatarBackendWeb.CollectionsLive do
             total_pages={@pagination.total_pages}
             page_path={&CollectionsRoutes.to_path(@stock, @category, &1)}
             aria_label="Collection pages"
-            show_first_last={@pagination.total_pages > 7}
+            labelledby="collections-results-status"
           />
         <% end %>
 
@@ -234,6 +237,18 @@ defmodule AvatarBackendWeb.CollectionsLive do
       page: pagination.page
     )
   end
+
+  defp raw_page_param(%{"page" => page}), do: page
+
+  defp raw_page_param(%{"path" => path}) when is_binary(path) do
+    case String.split(path, "/", trim: true) do
+      ["page", page | _] -> page
+      _ -> nil
+    end
+  end
+
+  defp raw_page_param(%{"path" => ["page", page | _]}), do: page
+  defp raw_page_param(_), do: nil
 
   defp load_banner, do: LiveUiSync.unwrap_rotation_banner(Gacha.rotation_banner())
 

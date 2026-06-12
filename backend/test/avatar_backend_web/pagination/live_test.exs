@@ -10,7 +10,23 @@ defmodule AvatarBackendWeb.Pagination.LiveTest do
     pagination = %{page: 1, per_page: 6, total: 10, total_pages: 2, items: []}
 
     assert {:redirect, "/page/1"} =
-             PaginationLive.finalize(socket, 99, pagination, fn page -> "/page/#{page}" end)
+             PaginationLive.finalize(socket, "99", pagination, fn page -> "/page/#{page}" end)
+  end
+
+  test "finalize redirects on invalid page params" do
+    socket = %Phoenix.LiveView.Socket{assigns: %{__changed__: %{}, flash: %{}}}
+    pagination = %{page: 1, per_page: 6, total: 10, total_pages: 2, items: []}
+
+    assert {:redirect, "/page/1"} =
+             PaginationLive.finalize(socket, "abc", pagination, fn page -> "/page/#{page}" end)
+  end
+
+  test "finalize redirects redundant ?page=1 to canonical first page" do
+    socket = %Phoenix.LiveView.Socket{assigns: %{__changed__: %{}, flash: %{}}}
+    pagination = %{page: 1, per_page: 6, total: 10, total_pages: 2, items: []}
+
+    assert {:redirect, "/browse"} =
+             PaginationLive.finalize(socket, "1", pagination, fn 1 -> "/browse" end)
   end
 
   test "finalize assigns pagination view and SEO head links" do
@@ -25,7 +41,7 @@ defmodule AvatarBackendWeb.Pagination.LiveTest do
     }
 
     assert {:ok, socket} =
-             PaginationLive.finalize(socket, 2, pagination, fn page -> "/page/#{page}" end)
+             PaginationLive.finalize(socket, "2", pagination, fn page -> "/page/#{page}" end)
 
     assert socket.assigns.pagination == pagination
     assert socket.assigns.paginated_items == [1, 2]

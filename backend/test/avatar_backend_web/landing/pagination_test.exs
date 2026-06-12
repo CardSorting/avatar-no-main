@@ -101,6 +101,26 @@ defmodule AvatarBackendWeb.Landing.PaginationTest do
       end
     end
 
+    test "parse_page_request rejects malformed values" do
+      assert Pagination.parse_page_request(nil) == {:ok, 1}
+      assert Pagination.parse_page_request("2") == {:ok, 2}
+      assert Pagination.parse_page_request("abc") == :invalid
+      assert Pagination.parse_page_request("2abc") == :invalid
+      assert Pagination.parse_page_request("0") == :invalid
+    end
+
+    test "redundant_first_page_param? detects canonical cleanup" do
+      assert Pagination.redundant_first_page_param?("1", 1)
+      assert Pagination.redundant_first_page_param?(1, 1)
+      refute Pagination.redundant_first_page_param?(nil, 1)
+      refute Pagination.redundant_first_page_param?("2", 2)
+    end
+
+    test "show_first_last? follows the shared threshold" do
+      refute Pagination.show_first_last?(7)
+      assert Pagination.show_first_last?(8)
+    end
+
     test "needs_redirect? when requested page was clamped" do
       refute Pagination.needs_redirect?(2, %{page: 2})
       assert Pagination.needs_redirect?(99, %{page: 3})

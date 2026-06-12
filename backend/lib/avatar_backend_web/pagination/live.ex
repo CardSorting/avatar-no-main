@@ -10,15 +10,25 @@ defmodule AvatarBackendWeb.Pagination.Live do
           {:ok, Phoenix.LiveView.Socket.t()} | {:redirect, String.t()}
 
   @doc """
-  Redirects when `requested_page` was clamped, otherwise assigns pagination view state.
+  Redirects when the page param is invalid, redundant (`?page=1`), or out of range;
+  otherwise assigns pagination view state.
   """
-  @spec finalize(Phoenix.LiveView.Socket.t(), pos_integer(), map(), path_fn()) ::
-          finalize_result()
-  def finalize(socket, requested_page, pagination, path_fn) do
-    if Pagination.needs_redirect?(requested_page, pagination) do
-      {:redirect, path_fn.(pagination.page)}
-    else
-      {:ok, assign_view(socket, pagination, path_fn)}
+  @spec finalize(Phoenix.LiveView.Socket.t(), term(), map(), path_fn()) :: finalize_result()
+  def finalize(socket, raw_page, pagination, path_fn) do
+    canonical = path_fn.(pagination.page)
+
+    cond do
+      Pagination.parse_page_request(raw_page) == :invalid ->
+        {:redirect, canonical}
+
+      Pagination.redundant_first_page_param?(raw_page, pagination.page) ->
+        {:redirect, canonical}
+
+      Pagination.needs_redirect?(Pagination.parse_page(raw_page), pagination) ->
+        {:redirect, canonical}
+
+      true ->
+        {:ok, assign_view(socket, pagination, path_fn)}
     end
   end
 

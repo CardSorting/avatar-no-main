@@ -25,6 +25,15 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
     assert html =~ ~s(<link rel="canonical" href="/forge/collection?page=2")
   end
 
+  test "redundant collection ?page=1 redirects to canonical path", %{conn: conn} do
+    uid = "forge-collection-page-one"
+    conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})
+    seed_collected_avatar(uid)
+
+    assert {:error, {:live_redirect, %{to: "/forge/collection"}}} =
+             live(conn, "/forge/collection?page=1")
+  end
+
   test "out-of-range collection page redirects to canonical path", %{conn: conn} do
     uid = "forge-collection-redirect"
     conn = conn |> init_test_session(%{"firebase_uid" => uid, "user_email" => "test@example.com"})

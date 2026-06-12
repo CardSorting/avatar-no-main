@@ -25,6 +25,14 @@ defmodule AvatarBackendWeb.MarketplacePaginationTest do
     end
   end
 
+  test "redundant marketplace ?page=1 redirects to canonical browse path", %{conn: conn} do
+    assert {:error, {:live_redirect, %{to: "/marketplace"}}} = live(conn, "/marketplace?page=1")
+  end
+
+  test "invalid marketplace page param redirects to canonical path", %{conn: conn} do
+    assert {:error, {:live_redirect, %{to: "/marketplace"}}} = live(conn, "/marketplace?page=abc")
+  end
+
   test "out-of-range marketplace page redirects to canonical path", %{conn: conn} do
     {:ok, characters} = Marketplace.browse_characters()
     pagination = AvatarBackendWeb.Landing.Pagination.paginate(characters, 9999, 12)

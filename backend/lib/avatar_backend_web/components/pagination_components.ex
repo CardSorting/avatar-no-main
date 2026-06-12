@@ -7,11 +7,13 @@ defmodule AvatarBackendWeb.PaginationComponents do
   attr :pagination, :map, required: true
   attr :noun, :string, required: true
   attr :summary_class, :string, default: "pagination-results-meta"
+  attr :summary_id, :string, default: nil
 
   def pagination_summary(assigns) do
     ~H"""
     <p
       :if={@pagination && @pagination.total > 0}
+      id={@summary_id}
       class={@summary_class}
       role="status"
       aria-live="polite"
@@ -28,14 +30,16 @@ defmodule AvatarBackendWeb.PaginationComponents do
   attr :id, :string, default: nil
   attr :class, :string, default: "pagination-nav"
   attr :aria_label, :string, default: "Pagination"
+  attr :labelledby, :string, default: nil
   attr :sibling_count, :integer, default: 1
   attr :boundary_count, :integer, default: 1
-  attr :show_first_last, :boolean, default: false
+  attr :show_first_last, :boolean, default: nil
 
   def pagination_nav(assigns) do
     assigns =
-      assign(
-        assigns,
+      assigns
+      |> assign_new(:show_first_last, fn -> Pagination.show_first_last?(assigns.total_pages) end)
+      |> assign(
         :items,
         Pagination.page_items(
           assigns.page,
@@ -46,7 +50,13 @@ defmodule AvatarBackendWeb.PaginationComponents do
       )
 
     ~H"""
-    <nav :if={@total_pages > 1} id={@id} class={@class} aria-label={@aria_label}>
+    <nav
+      :if={@total_pages > 1}
+      id={@id}
+      class={@class}
+      aria-label={if(@labelledby, do: nil, else: @aria_label)}
+      aria-labelledby={@labelledby}
+    >
       <ul class="pagination-list">
         <li :if={@show_first_last} class="pagination-item pagination-item--edge">
           <%= if @page > 1 do %>
@@ -87,9 +97,8 @@ defmodule AvatarBackendWeb.PaginationComponents do
           <%= case item do %>
             <% {:gap, from, to} -> %>
               <li class="pagination-item pagination-item--gap">
-                <span class="pagination-ellipsis" aria-label={"Pages #{from} through #{to}"}>
-                  …
-                </span>
+                <span class="pagination-ellipsis" aria-hidden="true">…</span>
+                <span class="pagination-sr-only">Pages {from} through {to}</span>
               </li>
             <% {:page, num} -> %>
               <li class={["pagination-item", "pagination-item--page", num == @page && "is-active"]}>

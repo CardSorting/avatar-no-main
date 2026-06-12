@@ -9,7 +9,12 @@
 
       if (page && page !== this.page) {
         this.page = page;
-        this.el.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        this.el.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start",
+        });
       }
     },
   };

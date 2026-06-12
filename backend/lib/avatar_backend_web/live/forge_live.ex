@@ -9,8 +9,6 @@ defmodule AvatarBackendWeb.ForgeLive do
 
   import AvatarBackendWeb.PaginationComponents
 
-  @collection_per_page 12
-
   @impl true
   def mount(_params, _session, socket) do
     socket =
@@ -330,6 +328,7 @@ defmodule AvatarBackendWeb.ForgeLive do
         :if={@pagination}
         pagination={@pagination}
         noun="avatars"
+        summary_id="forge-collection-results-status"
         summary_class="gacha-collection-results-meta"
       />
 
@@ -406,7 +405,7 @@ defmodule AvatarBackendWeb.ForgeLive do
         total_pages={@pagination.total_pages}
         page_path={@collection_page_path}
         aria_label="My avatars pages"
-        show_first_last={@pagination.total_pages > 7}
+        labelledby="forge-collection-results-status"
       />
     </section>
     """
@@ -570,10 +569,9 @@ defmodule AvatarBackendWeb.ForgeLive do
   end
 
   defp finalize_collection_pagination(socket, params) do
-    requested = CollectionRoutes.parse_page(params["page"])
-    pagination = collection_pagination(socket.assigns.collection, requested)
+    pagination = collection_pagination(socket.assigns.collection, CollectionRoutes.parse_page(params["page"]))
 
-    PaginationLive.finalize(socket, requested, pagination, &CollectionRoutes.collection_path/1)
+    PaginationLive.finalize(socket, params["page"], pagination, &CollectionRoutes.collection_path/1)
     |> case do
       {:ok, socket} -> {:ok, assign(socket, :collection_page, pagination.page)}
       other -> other
@@ -591,7 +589,7 @@ defmodule AvatarBackendWeb.ForgeLive do
   defp collection_pagination(collection, page) do
     collection
     |> collection_items_for_display()
-    |> Pagination.paginate(page, @collection_per_page)
+    |> Pagination.paginate(page, Pagination.per_page(:grid))
   end
 
   defp collection_items_for_display(collection) do
