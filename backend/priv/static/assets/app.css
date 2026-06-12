@@ -1295,6 +1295,50 @@ input[type="text"]:focus {
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 }
 
+.gacha-activity-inline {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.gacha-activity-inline-label {
+  color: var(--muted);
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gacha-activity-inline-empty {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.gacha-activity-inline-avatars {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.gacha-activity-chip {
+  background: #12151d;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  flex-shrink: 0;
+  height: 1.75rem;
+  overflow: hidden;
+  width: 1.75rem;
+}
+
+.gacha-activity-chip img,
+.gacha-activity-chip .rotation-card-placeholder {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
 .gacha-activity-body .job-subtitle.is-ticking {
   color: var(--accent-hover);
   transition: color 0.16s ease;

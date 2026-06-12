@@ -1391,6 +1391,62 @@
   z-index: 1;
 }
 
+.landing-page .gacha-activity-feed-compact {
+  background: transparent;
+  border: none;
+  margin-bottom: 1rem;
+  padding: 0;
+}
+
+.landing-page .gacha-activity-inline {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.landing-page .gacha-activity-inline-label {
+  color: #64748b;
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.landing-page .gacha-activity-inline-empty {
+  color: #475569;
+  font-size: 0.75rem;
+}
+
+.landing-page .gacha-activity-inline-avatars {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.landing-page .gacha-activity-chip {
+  background: rgba(2, 6, 23, 0.85);
+  border: 1px solid var(--da-dark-border);
+  border-radius: 6px;
+  flex-shrink: 0;
+  height: 1.75rem;
+  overflow: hidden;
+  width: 1.75rem;
+}
+
+.landing-page .gacha-activity-chip img,
+.landing-page .gacha-activity-chip .rotation-card-placeholder {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.landing-page .gacha-activity-chip.gacha-activity-card-new {
+  border-color: rgba(56, 189, 120, 0.55);
+  box-shadow: 0 0 0 1px rgba(56, 189, 120, 0.25);
+}
+
 .landing-page .gacha-activity-feed h2 {
   color: #f8fafc;
 }

@@ -12,7 +12,7 @@ defmodule AvatarBackendWeb.LandingLive do
   def mount(_params, _session, socket) do
     banner = load_rotation_banner()
     live_stats = Gacha.live_stats()
-    recent_pulls = Gacha.recent_pulls(8)
+    recent_pulls = Gacha.recent_pulls(3)
     marketplace_overview = load_marketplace_overview()
 
     socket =
@@ -25,7 +25,7 @@ defmodule AvatarBackendWeb.LandingLive do
        marketplace_overview: marketplace_overview,
        hero_character: hero_character(banner),
        recent_pulls: recent_pulls,
-       recent_pulls_limit: 8,
+       recent_pulls_limit: 3,
        preview_avatars: PreviewAvatars.from_banner(banner),
        preview_category_tabs: PreviewAvatars.category_tabs(banner),
        preview_stock_tabs: PreviewAvatars.stock_tabs(),
@@ -145,8 +145,10 @@ defmodule AvatarBackendWeb.LandingLive do
         <GachaComponents.recent_pulls_feed
           pulls={@recent_pulls}
           feed_id="landing"
-          title="Live pull feed"
-          subtitle="See what the community is opening from the Forge right now."
+          title="Live"
+          subtitle=""
+          limit={3}
+          variant={:compact}
         />
       </div>
 

@@ -80,36 +80,78 @@ defmodule AvatarBackendWeb.GachaComponents do
   attr :subtitle, :string, default: "Latest avatars opened from Forge packs."
   attr :feed_id, :string, default: "main"
   attr :limit, :integer, default: 8
+  attr :variant, :atom, default: :default, values: [:default, :compact]
 
   def recent_pulls_feed(assigns) do
+    assigns =
+      assigns
+      |> assign(:visible_pulls, Enum.take(assigns.pulls, assigns.limit))
+      |> assign(:compact?, assigns.variant == :compact)
+
     ~H"""
     <section
       id={"gacha-pull-feed-#{@feed_id}"}
-      class="panel gacha-activity-feed"
+      class={[
+        "gacha-activity-feed",
+        !@compact? && "panel",
+        @compact? && "gacha-activity-feed-compact"
+      ]}
       phx-hook="GachaPullFeed"
       data-pull-limit={@limit}
     >
-      <div class="gacha-recent-head">
-        <div>
-          <h2>{@title}</h2>
-          <p class="gacha-hint">{@subtitle}</p>
+      <%= if @compact? do %>
+        <div class="gacha-activity-inline">
+          <span class="gacha-activity-inline-label">{@title}</span>
+          <span :if={@visible_pulls == []} class="gacha-activity-inline-empty" data-pull-empty>
+            —
+          </span>
+          <div
+            id={"gacha-pull-feed-grid-#{@feed_id}"}
+            :if={@visible_pulls != []}
+            class="gacha-activity-inline-avatars"
+            data-pull-grid
+          >
+            <.pull_activity_card :for={pull <- @visible_pulls} pull={pull} compact />
+          </div>
         </div>
-      </div>
-      <p :if={@pulls == []} class="gacha-hint gacha-activity-empty" data-pull-empty>
-        Waiting for the next community pull…
-      </p>
-      <div
-        id={"gacha-pull-feed-grid-#{@feed_id}"}
-        class={["gacha-activity-grid", @pulls == [] && "gacha-activity-grid-hidden"]}
-        data-pull-grid
-      >
-        <.pull_activity_card :for={pull <- @pulls} pull={pull} />
-      </div>
+      <% else %>
+        <div class="gacha-recent-head">
+          <div>
+            <h2>{@title}</h2>
+            <p :if={@subtitle != ""} class="gacha-hint">{@subtitle}</p>
+          </div>
+        </div>
+        <p :if={@visible_pulls == []} class="gacha-hint gacha-activity-empty" data-pull-empty>
+          Waiting for the next community pull…
+        </p>
+        <div
+          id={"gacha-pull-feed-grid-#{@feed_id}"}
+          class={["gacha-activity-grid", @visible_pulls == [] && "gacha-activity-grid-hidden"]}
+          data-pull-grid
+        >
+          <.pull_activity_card :for={pull <- @visible_pulls} pull={pull} />
+        </div>
+      <% end %>
     </section>
     """
   end
 
   attr :pull, :map, required: true
+  attr :compact, :boolean, default: false
+
+  defp pull_activity_card(%{compact: true} = assigns) do
+    ~H"""
+    <article class="gacha-activity-chip" data-pull-id={@pull.id} title={@pull.display_name}>
+      <img
+        :if={@pull.image_url}
+        src={@pull.image_url}
+        alt={@pull.display_name}
+        loading="lazy"
+      />
+      <div :if={is_nil(@pull.image_url)} class="rotation-card-placeholder" aria-hidden="true" />
+    </article>
+    """
+  end
 
   defp pull_activity_card(assigns) do
     ~H"""
