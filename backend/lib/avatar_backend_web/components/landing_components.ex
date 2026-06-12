@@ -24,10 +24,11 @@ defmodule AvatarBackendWeb.LandingComponents do
 
   attr :authenticated, :boolean, default: false
   attr :user_email, :string, default: nil
+  attr :context, :atom, default: :default, values: [:default, :login]
 
   def landing_header(assigns) do
     ~H"""
-    <header class="landing-header">
+    <header class={["landing-header", @context == :login && "landing-header-login"]}>
       <div class="landing-shell landing-header-inner">
         <a href="/" class="landing-brand">
           <.galx_logo />
@@ -36,19 +37,22 @@ defmodule AvatarBackendWeb.LandingComponents do
         <nav class="landing-nav-desktop" aria-label="Main navigation">
           <a href="/collections" class="landing-nav-link">Collections</a>
           <a href="/marketplace" class="landing-nav-link">Marketplace</a>
-          <a href={forge_href(@authenticated)} class="landing-nav-link">Create</a>
+          <a :if={@context != :login} href={forge_href(@authenticated)} class="landing-nav-link">Create</a>
         </nav>
 
         <div class="landing-header-actions">
-          <%= if @authenticated do %>
-            <span :if={@user_email} class="landing-user-badge">{@user_email}</span>
-            <a href="/forge" class="landing-btn-ghost">Open Forge</a>
-            <button type="button" id="landing-sign-out" class="landing-btn-ghost landing-sign-out" phx-hook="SignOut">
-              Sign out
-            </button>
-          <% else %>
-            <a href="/login" class="landing-btn-ghost">Log In</a>
-            <a href="/login" class="landing-btn-primary">Get Started</a>
+          <%= cond do %>
+            <% @authenticated -> %>
+              <span :if={@user_email} class="landing-user-badge">{@user_email}</span>
+              <a href="/forge" class="landing-btn-ghost">Open Forge</a>
+              <button type="button" id="landing-sign-out" class="landing-btn-ghost landing-sign-out" phx-hook="SignOut">
+                Sign out
+              </button>
+            <% @context == :login -> %>
+              <a href="/" class="landing-btn-ghost landing-back-link">← Home</a>
+            <% true -> %>
+              <a href="/login" class="landing-btn-ghost">Log In</a>
+              <a href="/login" class="landing-btn-primary">Get Started</a>
           <% end %>
         </div>
       </div>
@@ -56,15 +60,18 @@ defmodule AvatarBackendWeb.LandingComponents do
       <nav class="landing-nav-mobile" aria-label="Mobile navigation">
         <a href="/collections" class="landing-pill">Collections</a>
         <a href="/marketplace" class="landing-pill">Marketplace</a>
-        <a href={forge_href(@authenticated)} class="landing-pill">Create</a>
-        <%= if @authenticated do %>
-          <a href="/forge" class="landing-pill landing-pill-accent">Open Forge</a>
-          <button type="button" id="landing-sign-out-mobile" class="landing-pill landing-sign-out" phx-hook="SignOut">
-            Sign out
-          </button>
-        <% else %>
-          <a href="/login" class="landing-pill">Log In</a>
-          <a href="/login" class="landing-pill landing-pill-accent">Get Started</a>
+        <a :if={@context != :login} href={forge_href(@authenticated)} class="landing-pill">Create</a>
+        <%= cond do %>
+          <% @authenticated -> %>
+            <a href="/forge" class="landing-pill landing-pill-accent">Open Forge</a>
+            <button type="button" id="landing-sign-out-mobile" class="landing-pill landing-sign-out" phx-hook="SignOut">
+              Sign out
+            </button>
+          <% @context == :login -> %>
+            <a href="/" class="landing-pill">← Home</a>
+          <% true -> %>
+            <a href="/login" class="landing-pill">Log In</a>
+            <a href="/login" class="landing-pill landing-pill-accent">Get Started</a>
         <% end %>
       </nav>
     </header>
@@ -72,15 +79,16 @@ defmodule AvatarBackendWeb.LandingComponents do
   end
 
   attr :authenticated, :boolean, default: false
+  attr :context, :atom, default: :default, values: [:default, :minimal]
 
   def landing_footer(assigns) do
     ~H"""
-    <footer class="galx-footer">
-      <div class="galx-footer-glow"></div>
+    <footer class={["galx-footer", @context == :minimal && "galx-footer-minimal"]}>
+      <div :if={@context != :minimal} class="galx-footer-glow"></div>
       <div class="galx-footer-line"></div>
 
       <div class="galx-footer-container">
-        <div class="galx-footer-banner">
+        <div :if={@context != :minimal} class="galx-footer-banner">
           <div class="galx-footer-banner-copy">
             <a href="/" class="galx-footer-logo-container">
               <.galx_logo show_tagline />
