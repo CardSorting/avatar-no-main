@@ -54,6 +54,7 @@ defmodule AvatarBackendWeb.Marketplace.BrowseRoutes do
 
   defp collections_params(opts) do
     []
+    |> maybe_param("world", world_param(Keyword.get(opts, :world)))
     |> maybe_param("category", blank_to_nil(Keyword.get(opts, :category)))
     |> maybe_param("q", blank_to_nil(Keyword.get(opts, :query)))
     |> maybe_param("view", view_param(Keyword.get(opts, :view)))
@@ -66,6 +67,11 @@ defmodule AvatarBackendWeb.Marketplace.BrowseRoutes do
       sort -> [{"sort", sort}]
     end
   end
+
+  defp world_param("all"), do: nil
+  defp world_param(nil), do: nil
+  defp world_param(""), do: nil
+  defp world_param(world), do: world
 
   defp view_param("all"), do: nil
   defp view_param(nil), do: nil

@@ -4,6 +4,25 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
 
   alias AvatarBackend.Marketplace.Presenter
   alias AvatarBackendWeb.LegalComponents
+  alias AvatarBackendWeb.Marketplace.CategoryNav
+
+  attr :kicker, :string, default: "🏷️ MARKETPLACE"
+  attr :title, :string, required: true
+  attr :copy, :string, default: nil
+  slot :inner_block
+
+  def page_hero(assigns) do
+    ~H"""
+    <section class="marketplace-page-hero">
+      <p class="landing-section-kicker">{@kicker}</p>
+      <h1 class="landing-section-title">{@title}</h1>
+      <p :if={@copy} class="landing-section-copy">{@copy}</p>
+      <p :if={!@copy and @inner_block != []} class="landing-section-copy">
+        {render_slot(@inner_block)}
+      </p>
+    </section>
+    """
+  end
 
   attr :sort, :string, default: "ending_soon"
   attr :class, :string, default: nil
@@ -215,6 +234,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   attr :recent_sales_count, :integer, default: 0
   attr :active_listings, :integer, default: 0
   attr :category, :string, default: ""
+  attr :world, :string, default: "all"
   attr :query, :string, default: ""
   attr :view, :string, default: "all"
   attr :browse_sort, :string, default: "listings_desc"
@@ -223,7 +243,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     ~H"""
     <nav class="marketplace-feed-tabs" aria-label="Marketplace browse feeds">
       <a
-        href={browse_index_url(@category, @query, @view, @browse_sort, "collections")}
+        href={browse_index_url(@category, @query, @view, @browse_sort, world: @world, feed: "collections")}
         class={["marketplace-feed-tab", @active == "collections" && "marketplace-feed-tab-active"]}
         aria-current={if @active == "collections", do: "page", else: false}
       >
@@ -380,6 +400,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
 
   attr :query, :string, default: ""
   attr :category, :string, default: ""
+  attr :world, :string, default: "all"
   attr :view, :string, default: "all"
   attr :browse_sort, :string, default: "listings_desc"
 
@@ -400,7 +421,7 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
           />
           <a
             :if={@query != ""}
-            href={browse_index_url(@category, "", @view, @browse_sort)}
+            href={browse_index_url(@category, "", @view, @browse_sort, world: @world)}
             class="marketplace-search-clear"
             aria-label="Clear search"
           >
@@ -413,38 +434,50 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   end
 
   attr :category, :string, default: ""
+  attr :world, :string, default: "all"
   attr :query, :string, default: ""
   attr :view, :string, default: "all"
   attr :browse_sort, :string, default: "listings_desc"
 
   def active_filters(assigns) do
     ~H"""
-    <div :if={@category != "" or @query != "" or @view == "listings"} class="marketplace-active-filters" role="status">
+    <div
+      :if={@world not in ["", "all"] or @category != "" or @query != "" or @view == "listings"}
+      class="marketplace-active-filters"
+      role="status"
+    >
       <span class="marketplace-active-filters-label">Showing:</span>
       <a
+        :if={@world not in ["", "all"] and @category == ""}
+        href={browse_index_url("", @query, @view, @browse_sort, world: "all")}
+        class="marketplace-filter-chip"
+      >
+        {CategoryNav.world_label(@world)} ×
+      </a>
+      <a
         :if={@category != ""}
-        href={filter_clear_url(@category, @query, @view, @browse_sort, :category)}
+        href={filter_clear_url(@category, @query, @view, @browse_sort, @world, :category)}
         class="marketplace-filter-chip"
       >
         {format_category(@category)} ×
       </a>
       <a
         :if={@query != ""}
-        href={filter_clear_url(@category, @query, @view, @browse_sort, :query)}
+        href={filter_clear_url(@category, @query, @view, @browse_sort, @world, :query)}
         class="marketplace-filter-chip"
       >
         “{@query}” ×
       </a>
       <a
         :if={@view == "listings"}
-        href={browse_index_url(@category, @query, "all", @browse_sort)}
+        href={browse_index_url(@category, @query, "all", @browse_sort, world: @world)}
         class="marketplace-filter-chip"
       >
         With listings only ×
       </a>
       <a
-        :if={@category != "" and @query != ""}
-        href={browse_index_url("", "", @view, @browse_sort)}
+        :if={@category != "" or @query != "" or @view == "listings" or @world not in ["", "all"]}
+        href={browse_index_url("", "", "all", @browse_sort, world: "all")}
         class="marketplace-link"
       >
         Clear all
@@ -750,25 +783,78 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
 
   attr :active, :string, default: "all"
   attr :category, :string, default: ""
+  attr :world, :string, default: "all"
   attr :query, :string, default: ""
   attr :browse_sort, :string, default: "listings_desc"
 
-  def browse_view_filter(assigns) do
+  def browse_scope_select(assigns) do
     ~H"""
-    <div class="marketplace-toolbar-filters" role="group" aria-label="Show collections">
+    <label class="marketplace-sort marketplace-scope-select">
+      <span class="marketplace-sort-label">Show</span>
+      <select name="view" phx-change="browse_scope" aria-label="Filter collections by listings">
+        <option value="all" selected={@active == "all"}>All collections</option>
+        <option value="listings" selected={@active == "listings"}>With listings</option>
+      </select>
+    </label>
+    """
+  end
+
+  attr :world, :string, required: true
+  attr :category, :string, default: ""
+  attr :query, :string, default: ""
+  attr :view, :string, default: "all"
+  attr :browse_sort, :string, default: "listings_desc"
+  attr :world_tabs, :list, required: true
+
+  def browse_world_nav(assigns) do
+    ~H"""
+    <nav class="marketplace-world-nav landing-sort-tabs" role="tablist" aria-label="Browse by world">
       <a
-        href={browse_index_url(@category, @query, "all", @browse_sort)}
-        class={["marketplace-chip", @active == "all" && "marketplace-chip-active"]}
+        :for={{id, label} <- @world_tabs}
+        href={browse_index_url("", @query, @view, @browse_sort, world: id)}
+        class={["landing-sort-tab", @world == id && "active"]}
+        role="tab"
+        aria-selected={@world == id}
       >
-        All characters
+        {label}
+      </a>
+    </nav>
+    """
+  end
+
+  attr :world, :string, required: true
+  attr :category, :string, default: ""
+  attr :query, :string, default: ""
+  attr :view, :string, default: "all"
+  attr :browse_sort, :string, default: "listings_desc"
+  attr :category_tabs, :list, required: true
+
+  def browse_category_nav(assigns) do
+    ~H"""
+    <nav
+      :if={CategoryNav.show_category_tabs?(@world, @category_tabs)}
+      class="marketplace-category-nav landing-style-tabs"
+      role="tablist"
+      aria-label="Browse by collection category"
+    >
+      <a
+        href={browse_index_url("", @query, @view, @browse_sort, world: @world)}
+        class={["landing-style-tab", @category == "" && "active"]}
+        role="tab"
+        aria-selected={@category == ""}
+      >
+        All in {CategoryNav.world_label(@world)}
       </a>
       <a
-        href={browse_index_url(@category, @query, "listings", @browse_sort)}
-        class={["marketplace-chip", @active == "listings" && "marketplace-chip-active"]}
+        :for={{id, label} <- @category_tabs}
+        href={browse_index_url(id, @query, @view, @browse_sort, world: @world)}
+        class={["landing-style-tab", @category == id && "active"]}
+        role="tab"
+        aria-selected={@category == id}
       >
-        With listings only
+        {label}
       </a>
-    </div>
+    </nav>
     """
   end
 
@@ -2034,33 +2120,6 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
     """
   end
 
-  attr :categories, :list, required: true
-  attr :active, :string, default: ""
-
-  def category_filter(assigns) do
-    ~H"""
-    <div class="marketplace-filters" role="group" aria-label="Filter by category">
-      <button
-        type="button"
-        phx-click="filter_category"
-        phx-value-category=""
-        class={["marketplace-chip", @active == "" && "marketplace-chip-active"]}
-      >
-        All categories
-      </button>
-      <button
-        :for={category <- @categories}
-        type="button"
-        phx-click="filter_category"
-        phx-value-category={category}
-        class={["marketplace-chip", @active == category && "marketplace-chip-active"]}
-      >
-        {format_category(category)}
-      </button>
-    </div>
-    """
-  end
-
   defp card_image_url(character) do
     character["previewImageUrl"] || character["portraitUrl"]
   end
@@ -2118,18 +2177,22 @@ defmodule AvatarBackendWeb.MarketplaceComponents do
   defp format_category(nil), do: "Unknown"
   defp format_category(category), do: category |> String.replace("_", " ") |> String.capitalize()
 
-  defp filter_clear_url(_category, query, view, browse_sort, :category) do
-    browse_index_url("", query, view, browse_sort)
+  defp filter_clear_url(_category, query, view, browse_sort, world, :category) do
+    browse_index_url("", query, view, browse_sort, world: world)
   end
 
-  defp filter_clear_url(category, _query, view, browse_sort, :query) do
-    browse_index_url(category, "", view, browse_sort)
+  defp filter_clear_url(category, _query, view, browse_sort, world, :query) do
+    browse_index_url(category, "", view, browse_sort, world: world)
   end
 
-  defp browse_index_url(category, query, view, browse_sort, feed \\ "collections") do
+  defp browse_index_url(category, query, view, browse_sort, opts) do
+    feed = Keyword.get(opts, :feed, "collections")
+    world = Keyword.get(opts, :world, "all")
+
     AvatarBackendWeb.Marketplace.BrowseRoutes.browse_path(
       live_action: :index,
       index_feed: feed,
+      world: world,
       category: category,
       query: query,
       view: view,

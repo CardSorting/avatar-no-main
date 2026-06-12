@@ -5,7 +5,9 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   Mirrors patterns from OpenSea (collection browse), eBay (ending soon / my bids),
   and game item markets (sell from inventory).
   """
-  use AvatarBackendWeb, :live_view
+  use AvatarBackendWeb, :landing_live
+
+  import AvatarBackendWeb.LandingComponents
 
   alias AvatarBackend.Credits
   alias AvatarBackend.Gacha
@@ -14,6 +16,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
   alias AvatarBackendWeb.Pagination
   alias AvatarBackendWeb.Pagination.Live, as: PaginationLive
   alias AvatarBackendWeb.Marketplace.BrowseRoutes
+  alias AvatarBackendWeb.Marketplace.CategoryNav
   alias AvatarBackendWeb.{GachaLiveSync, MarketplaceComponents, MarketplaceLiveSync}
 
   import AvatarBackendWeb.PaginationComponents
@@ -68,6 +71,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
      |> assign(:page_title, "Marketplace")
      |> assign(:sort, "ending_soon")
      |> assign(:category_filter, "")
+     |> assign(:world_filter, "all")
      |> assign(:bid_amount, nil)
      |> assign(:sell_price, nil)
      |> assign(:sell_collectible_id, nil)
@@ -104,6 +108,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     socket =
       socket
       |> assign(:category_filter, params["category"] || "")
+      |> assign(:world_filter, CategoryNav.resolve_world(params["world"], params["category"] || ""))
       |> assign(:sort, params["sort"] || default_sort(socket.assigns.live_action))
       |> assign(:sort_options, @sort_options)
       |> assign(:collection_tab, parse_collection_tab(params["tab"]))
@@ -431,49 +436,60 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       |> assign(:mobile_nav_active, mobile_nav_tab(assigns.live_action))
 
     ~H"""
-    <div class="marketplace" id="marketplace-live" phx-hook="MarketplaceLiveStats">
-      <MarketplaceComponents.nav_tabs
-        active={@nav_active}
-        signed_in={is_binary(@user_id) and @user_id != ""}
-        ending_soon_count={@ending_soon_count}
-        winning_count={@winning_count || 0}
-        inventory_total={get_in(@inventory_summary || %{}, ["total"]) || 0}
-      />
+    <div class="landing-page marketplace-page">
+      <div class="landing-bg-radial"></div>
+      <div class="landing-bg-grid"></div>
 
-      <MarketplaceComponents.guest_banner :if={show_guest_banner?(assigns)} />
+      <.landing_header authenticated={is_binary(@user_id) and @user_id != ""} />
 
-      <MarketplaceComponents.wallet_bar
-        :if={show_wallet_bar?(assigns)}
-        credits={@credits}
-        signed_in
-      />
+      <div class="marketplace" id="marketplace-live" phx-hook="MarketplaceLiveStats">
+        <div class="marketplace-main landing-shell">
+          <MarketplaceComponents.nav_tabs
+            active={@nav_active}
+            signed_in={is_binary(@user_id) and @user_id != ""}
+            ending_soon_count={@ending_soon_count}
+            winning_count={@winning_count || 0}
+            inventory_total={get_in(@inventory_summary || %{}, ["total"]) || 0}
+          />
 
-      <%= case @live_action do %>
-        <% action when action in [:index, :ending_soon, :recent_sales] -> %>
-          <.render_browse {assigns} />
-        <% :character -> %>
-          <.render_character {assigns} />
-        <% :listing -> %>
-          <.render_listing {assigns} />
-        <% :my -> %>
-          <.render_my {assigns} />
-        <% :sell -> %>
-          <.render_sell {assigns} />
-      <% end %>
+          <MarketplaceComponents.guest_banner :if={show_guest_banner?(assigns)} />
 
-      <MarketplaceComponents.mobile_nav
-        active={@mobile_nav_active}
-        signed_in={is_binary(@user_id) and @user_id != ""}
-        ending_soon_count={@ending_soon_count}
-        winning_count={@winning_count || 0}
-        inventory_total={get_in(@inventory_summary || %{}, ["total"]) || 0}
-      />
+          <MarketplaceComponents.wallet_bar
+            :if={show_wallet_bar?(assigns)}
+            credits={@credits}
+            signed_in
+          />
+
+          <%= case @live_action do %>
+            <% action when action in [:index, :ending_soon, :recent_sales] -> %>
+              <.render_browse {assigns} />
+            <% :character -> %>
+              <.render_character {assigns} />
+            <% :listing -> %>
+              <.render_listing {assigns} />
+            <% :my -> %>
+              <.render_my {assigns} />
+            <% :sell -> %>
+              <.render_sell {assigns} />
+          <% end %>
+        </div>
+
+        <MarketplaceComponents.mobile_nav
+          active={@mobile_nav_active}
+          signed_in={is_binary(@user_id) and @user_id != ""}
+          ending_soon_count={@ending_soon_count}
+          winning_count={@winning_count || 0}
+          inventory_total={get_in(@inventory_summary || %{}, ["total"]) || 0}
+        />
+      </div>
+
+      <.landing_footer authenticated={is_binary(@user_id) and @user_id != ""} />
     </div>
     """
   end
 
   defp render_browse(assigns) do
-    categories =
+    available_categories =
       assigns.characters
       |> Enum.map(& &1["category"])
       |> Enum.uniq()
@@ -481,15 +497,21 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
     assigns =
       assigns
-      |> assign(:categories, categories)
+      |> assign(:available_categories, available_categories)
+      |> assign(:world_tabs, CategoryNav.world_tabs())
+      |> assign(
+        :browse_category_tabs,
+        CategoryNav.category_tabs(assigns.world_filter, available_categories)
+      )
       |> assign(:visible_count, assigns.pagination && assigns.pagination.total || 0)
       |> assign(:browse_page_path, &browse_path_from_assigns(assigns, &1))
 
     ~H"""
-    <header class="marketplace-hero marketplace-hero-compact">
-      <h1>{browse_feed_title(@index_feed)}</h1>
-      <p class="lead">{browse_feed_lead(@index_feed)}</p>
-    </header>
+    <MarketplaceComponents.page_hero
+      kicker="🏷️ MARKETPLACE"
+      title={browse_feed_title(@index_feed)}
+      copy={browse_feed_lead(@index_feed)}
+    />
 
     <MarketplaceComponents.marketplace_context_strip
       signed_in={is_binary(@user_id) and @user_id != ""}
@@ -504,6 +526,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       recent_sales_count={if(@overview, do: @overview["recentSalesCount"], else: 0)}
       active_listings={if(@overview, do: @overview["activeListings"], else: 0)}
       category={@category_filter}
+      world={@world_filter}
       query={@search_query}
       view={@browse_view}
       browse_sort={@browse_sort}
@@ -601,14 +624,32 @@ defmodule AvatarBackendWeb.MarketplaceLive do
         <MarketplaceComponents.search_bar
           query={@search_query}
           category={@category_filter}
+          world={@world_filter}
           view={@browse_view}
           browse_sort={@browse_sort}
         />
         <MarketplaceComponents.active_filters
           category={@category_filter}
+          world={@world_filter}
           query={@search_query}
           view={@browse_view}
           browse_sort={@browse_sort}
+        />
+        <MarketplaceComponents.browse_world_nav
+          world={@world_filter}
+          category={@category_filter}
+          query={@search_query}
+          view={@browse_view}
+          browse_sort={@browse_sort}
+          world_tabs={@world_tabs}
+        />
+        <MarketplaceComponents.browse_category_nav
+          world={@world_filter}
+          category={@category_filter}
+          query={@search_query}
+          view={@browse_view}
+          browse_sort={@browse_sort}
+          category_tabs={@browse_category_tabs}
         />
 
         <section
@@ -621,19 +662,21 @@ defmodule AvatarBackendWeb.MarketplaceLive do
             <p class="marketplace-toolbar-count">
               {collections_count_label(@visible_count, @browse_view)}
             </p>
-            <MarketplaceComponents.browse_sort_select
-              options={@browse_sort_options}
-              value={@browse_sort}
-              event="browse_sort"
-            />
+            <div class="marketplace-toolbar-actions">
+              <MarketplaceComponents.browse_scope_select
+                active={@browse_view}
+                category={@category_filter}
+                world={@world_filter}
+                query={@search_query}
+                browse_sort={@browse_sort}
+              />
+              <MarketplaceComponents.browse_sort_select
+                options={@browse_sort_options}
+                value={@browse_sort}
+                event="browse_sort"
+              />
+            </div>
           </div>
-          <MarketplaceComponents.browse_view_filter
-            active={@browse_view}
-            category={@category_filter}
-            query={@search_query}
-            browse_sort={@browse_sort}
-          />
-          <MarketplaceComponents.category_filter categories={@categories} active={@category_filter} />
           <p :if={@search_query != "" and @visible_count == 0} class="marketplace-toolbar-count">
             No collections match “{@search_query}”
           </p>
@@ -860,13 +903,10 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       ]}
     />
 
-    <header class="marketplace-hero marketplace-hero-compact">
-      <h1>My activity</h1>
-      <p class="lead">
-        One feed for bids, listings, and receipts — won avatars also appear in
-        <a href={~p"/forge/collection"} class="marketplace-link">My avatars</a>.
-      </p>
-    </header>
+    <MarketplaceComponents.page_hero kicker="🏷️ MY ACTIVITY" title="My activity">
+      One feed for bids, listings, and receipts — won avatars also appear in
+      <a href={~p"/forge/collection"} class="marketplace-link">My avatars</a>.
+    </MarketplaceComponents.page_hero>
 
     <MarketplaceComponents.activity_jump_nav
       selling_count={@selling_count}
@@ -1003,10 +1043,11 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       ]}
     />
 
-    <header class="marketplace-hero">
-      <h1>Sell an avatar</h1>
-      <p class="lead">Pick a collected avatar from your inventory and choose a starting price in credits.</p>
-    </header>
+    <MarketplaceComponents.page_hero
+      kicker="🏷️ SELL"
+      title="Sell an avatar"
+      copy="Pick a collected avatar from your inventory and choose a starting price in credits."
+    />
 
     <MarketplaceComponents.sell_credits_hint credits={@credits} />
 
@@ -1435,7 +1476,14 @@ defmodule AvatarBackendWeb.MarketplaceLive do
 
   @impl true
   def handle_event("browse_sort", %{"browse_sort" => sort}, socket) do
-    path = index_path(socket.assigns.category_filter, socket.assigns.search_query, socket.assigns.browse_view, sort)
+    path =
+      index_path(
+        socket.assigns.category_filter,
+        socket.assigns.search_query,
+        socket.assigns.browse_view,
+        sort,
+        socket.assigns.world_filter
+      )
     {:noreply, socket |> assign(:browse_sort, sort) |> push_patch(to: path)}
   end
 
@@ -1455,14 +1503,28 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     {:noreply, assign(socket, :bid_amount, next)}
   end
 
-  def handle_event("filter_category", %{"category" => category}, socket) do
-    path = index_path(category, socket.assigns.search_query, socket.assigns.browse_view, socket.assigns.browse_sort)
+  def handle_event("browse_scope", %{"view" => view}, socket) do
+    path =
+      index_path(
+        socket.assigns.category_filter,
+        socket.assigns.search_query,
+        view,
+        socket.assigns.browse_sort,
+        socket.assigns.world_filter
+      )
 
-    {:noreply, socket |> assign(:category_filter, category) |> push_patch(to: path)}
+    {:noreply, socket |> assign(:browse_view, view) |> push_patch(to: path)}
   end
 
   def handle_event("search", %{"q" => query}, socket) do
-    path = index_path(socket.assigns.category_filter, query, socket.assigns.browse_view, socket.assigns.browse_sort)
+    path =
+      index_path(
+        socket.assigns.category_filter,
+        query,
+        socket.assigns.browse_view,
+        socket.assigns.browse_sort,
+        socket.assigns.world_filter
+      )
 
     {:noreply, socket |> assign(:search_query, query) |> push_patch(to: path)}
   end
@@ -1861,6 +1923,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     BrowseRoutes.browse_path(
       live_action: socket.assigns.live_action,
       index_feed: feed,
+      world: socket.assigns.world_filter,
       category: socket.assigns.category_filter,
       query: socket.assigns.search_query,
       view: socket.assigns.browse_view,
@@ -1932,6 +1995,9 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     end)
   end
 
+  defp filter_browse_world(characters, _world, category) when category != "", do: characters
+  defp filter_browse_world(characters, world, _category), do: CategoryNav.filter_characters(characters, world)
+
   defp filter_browse_view(characters, "listings"), do: Enum.filter(characters, & &1["hasListings"])
   defp filter_browse_view(characters, _), do: characters
 
@@ -1951,10 +2017,11 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     end)
   end
 
-  defp index_path(category, query, view, browse_sort) do
+  defp index_path(category, query, view, browse_sort, world) do
     BrowseRoutes.browse_path(
       live_action: :index,
       index_feed: "collections",
+      world: world,
       category: category,
       query: query,
       view: view,
@@ -2115,6 +2182,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
       _ ->
         socket.assigns.characters
         |> filter_characters(socket.assigns.search_query)
+        |> filter_browse_world(socket.assigns.world_filter, socket.assigns.category_filter)
         |> filter_browse_view(socket.assigns.browse_view)
         |> sort_characters(socket.assigns.browse_sort)
         |> then(fn items ->
@@ -2133,6 +2201,7 @@ defmodule AvatarBackendWeb.MarketplaceLive do
     BrowseRoutes.browse_path(
       live_action: assigns.live_action,
       index_feed: assigns.index_feed,
+      world: assigns.world_filter,
       category: assigns.category_filter,
       query: assigns.search_query,
       view: assigns.browse_view,

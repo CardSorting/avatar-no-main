@@ -20,6 +20,7 @@ import {
   recipeIdToName,
 } from './gacha-catalog-lib.mjs';
 import { EXPECTED_VARIATIONS_PER_CHARACTER } from './variant-pools/index.mjs';
+import { mysteryPlaceholderFor } from './mystery-placeholders.mjs';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const gachaDir = path.join(rootDir, 'backend/priv/gacha');
@@ -28,15 +29,10 @@ const characterIndexPath = path.join(gachaDir, 'character-index.json');
 const categoriesDir = path.join(gachaDir, 'categories');
 const blueprintsDir = path.join(gachaDir, 'blueprints');
 const mediaDir = path.join(gachaDir, 'media');
-const placeholderSource = path.join(mediaDir, 'cipher_nine.png');
-
 function ensurePortrait(characterId) {
   const target = path.join(mediaDir, `${characterId}.png`);
   if (!fs.existsSync(target)) {
-    if (!fs.existsSync(placeholderSource)) {
-      throw new Error(`Missing placeholder portrait at ${placeholderSource}`);
-    }
-    fs.copyFileSync(placeholderSource, target);
+    fs.copyFileSync(mysteryPlaceholderFor(characterId, mediaDir), target);
   }
 }
 
