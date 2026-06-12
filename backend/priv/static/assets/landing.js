@@ -419,19 +419,4 @@ LandingHooks.GachaPullFeed = {
   },
 };
 
-LandingHooks.PaginationScroll = {
-  mounted() {
-    this.page = this.el.dataset.page;
-  },
-
-  updated() {
-    const page = this.el.dataset.page;
-
-    if (page && page !== this.page) {
-      this.page = page;
-      this.el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  },
-};
-
 window.LandingHooks = LandingHooks;

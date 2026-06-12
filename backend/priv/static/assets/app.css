@@ -13,6 +13,132 @@
   font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
 }
 
+/* Shared pagination (marketplace + forge defaults) */
+.pagination-nav {
+  --pagination-bg: rgba(18, 22, 32, 0.95);
+  --pagination-border: var(--border);
+  --pagination-text: var(--text);
+  --pagination-muted: var(--muted);
+  --pagination-active-bg: rgba(108, 140, 255, 0.12);
+  --pagination-active-border: rgba(108, 140, 255, 0.55);
+  --pagination-active-text: var(--text);
+  --pagination-focus: rgba(108, 140, 255, 0.85);
+  margin: 1.5rem 0 0;
+}
+
+.gacha .pagination-nav {
+  --pagination-active-bg: rgba(56, 189, 120, 0.12);
+  --pagination-active-border: rgba(56, 189, 120, 0.55);
+  --pagination-focus: rgba(56, 189, 120, 0.85);
+}
+
+.pagination-list {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pagination-item {
+  display: inline-flex;
+}
+
+.pagination-item--control {
+  margin: 0 0.2rem;
+}
+
+.pagination-item--edge {
+  display: none;
+}
+
+.pagination-btn {
+  background: var(--pagination-bg);
+  border: 1px solid var(--pagination-border);
+  border-radius: 0.5rem;
+  color: var(--pagination-text);
+  cursor: pointer;
+  display: inline-block;
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pagination-btn.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  user-select: none;
+}
+
+.pagination-btn:focus-visible,
+.pagination-num:focus-visible {
+  outline: 2px solid var(--pagination-focus);
+  outline-offset: 2px;
+}
+
+.pagination-item--compact {
+  display: none;
+}
+
+.pagination-compact {
+  color: var(--pagination-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.45rem 0.35rem;
+}
+
+.pagination-num {
+  background: var(--pagination-bg);
+  border: 1px solid var(--pagination-border);
+  border-radius: 0.5rem;
+  color: var(--pagination-muted);
+  cursor: pointer;
+  display: inline-block;
+  font-size: 0.8125rem;
+  min-width: 2.25rem;
+  padding: 0.45rem 0.6rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.pagination-num.active {
+  background: var(--pagination-active-bg);
+  border-color: var(--pagination-active-border);
+  color: var(--pagination-active-text);
+}
+
+.pagination-ellipsis {
+  color: var(--pagination-muted);
+  display: inline-block;
+  font-size: 0.8125rem;
+  min-width: 2.25rem;
+  padding: 0.45rem 0.6rem;
+  text-align: center;
+  user-select: none;
+}
+
+@media (max-width: 480px) {
+  .pagination-item--compact {
+    display: inline-flex;
+  }
+
+  .pagination-item--page:not(.is-active),
+  .pagination-item--gap,
+  .pagination-item--edge {
+    display: none;
+  }
+}
+
+@media (min-width: 481px) {
+  .pagination-item--edge {
+    display: inline-flex;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -2227,117 +2353,6 @@ input[type="text"]:focus {
   margin: 0 0 1rem;
 }
 
-.marketplace .pagination-nav {
-  margin: 1.5rem 0 0;
-}
-
-.marketplace .pagination-list {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  justify-content: center;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.marketplace .pagination-item {
-  display: inline-flex;
-}
-
-.marketplace .pagination-item--control {
-  margin: 0 0.2rem;
-}
-
-.marketplace .pagination-item--edge {
-  display: none;
-}
-
-.marketplace .pagination-btn {
-  background: rgba(18, 22, 32, 0.95);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  color: var(--text);
-  cursor: pointer;
-  display: inline-block;
-  font-size: 0.8125rem;
-  padding: 0.5rem 0.85rem;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.marketplace .pagination-btn.is-disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-  user-select: none;
-}
-
-.marketplace .pagination-btn:focus-visible,
-.marketplace .pagination-num:focus-visible {
-  outline: 2px solid rgba(108, 140, 255, 0.85);
-  outline-offset: 2px;
-}
-
-.marketplace .pagination-item--compact {
-  display: none;
-}
-
-.marketplace .pagination-compact {
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  padding: 0.45rem 0.35rem;
-}
-
-.marketplace .pagination-num {
-  background: rgba(18, 22, 32, 0.95);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  color: var(--muted);
-  cursor: pointer;
-  display: inline-block;
-  font-size: 0.8125rem;
-  min-width: 2.25rem;
-  padding: 0.45rem 0.6rem;
-  text-align: center;
-  text-decoration: none;
-}
-
-.marketplace .pagination-num.active {
-  background: rgba(108, 140, 255, 0.12);
-  border-color: rgba(108, 140, 255, 0.55);
-  color: var(--text);
-}
-
-.marketplace .pagination-ellipsis {
-  color: var(--muted);
-  display: inline-block;
-  font-size: 0.8125rem;
-  min-width: 2.25rem;
-  padding: 0.45rem 0.6rem;
-  text-align: center;
-  user-select: none;
-}
-
-@media (max-width: 480px) {
-  .marketplace .pagination-item--compact {
-    display: inline-flex;
-  }
-
-  .marketplace .pagination-item--page:not(.is-active),
-  .marketplace .pagination-item--gap,
-  .marketplace .pagination-item--edge {
-    display: none;
-  }
-}
-
-@media (min-width: 481px) {
-  .marketplace .pagination-item--edge {
-    display: inline-flex;
-  }
-}
-
 .marketplace-quick-start {
   margin-bottom: 1rem;
 }
@@ -3491,117 +3506,6 @@ input[type="text"]:focus {
   color: var(--muted);
   font-size: 0.8125rem;
   margin: 0 0 1rem;
-}
-
-.gacha .pagination-nav {
-  margin-top: 1.5rem;
-}
-
-.gacha .pagination-list {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  justify-content: center;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.gacha .pagination-item {
-  display: inline-flex;
-}
-
-.gacha .pagination-item--control {
-  margin: 0 0.2rem;
-}
-
-.gacha .pagination-item--edge {
-  display: none;
-}
-
-.gacha .pagination-btn {
-  background: rgba(18, 22, 32, 0.95);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  color: var(--text);
-  cursor: pointer;
-  display: inline-block;
-  font-size: 0.8125rem;
-  padding: 0.5rem 0.85rem;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.gacha .pagination-btn.is-disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-  user-select: none;
-}
-
-.gacha .pagination-btn:focus-visible,
-.gacha .pagination-num:focus-visible {
-  outline: 2px solid rgba(56, 189, 120, 0.85);
-  outline-offset: 2px;
-}
-
-.gacha .pagination-item--compact {
-  display: none;
-}
-
-.gacha .pagination-compact {
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  padding: 0.45rem 0.35rem;
-}
-
-.gacha .pagination-num {
-  background: rgba(18, 22, 32, 0.95);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  color: var(--muted);
-  cursor: pointer;
-  display: inline-block;
-  font-size: 0.8125rem;
-  min-width: 2.25rem;
-  padding: 0.45rem 0.6rem;
-  text-align: center;
-  text-decoration: none;
-}
-
-.gacha .pagination-num.active {
-  background: rgba(56, 189, 120, 0.12);
-  border-color: rgba(56, 189, 120, 0.55);
-  color: var(--text);
-}
-
-.gacha .pagination-ellipsis {
-  color: var(--muted);
-  display: inline-block;
-  font-size: 0.8125rem;
-  min-width: 2.25rem;
-  padding: 0.45rem 0.6rem;
-  text-align: center;
-  user-select: none;
-}
-
-@media (max-width: 480px) {
-  .gacha .pagination-item--compact {
-    display: inline-flex;
-  }
-
-  .gacha .pagination-item--page:not(.is-active),
-  .gacha .pagination-item--gap,
-  .gacha .pagination-item--edge {
-    display: none;
-  }
-}
-
-@media (min-width: 481px) {
-  .gacha .pagination-item--edge {
-    display: inline-flex;
-  }
 }
 
 .gacha-inventory-summary {

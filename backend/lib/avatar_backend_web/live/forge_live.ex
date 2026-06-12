@@ -3,8 +3,8 @@ defmodule AvatarBackendWeb.ForgeLive do
 
   alias AvatarBackend.{CreditBundles, CreditPurchases, Credits, Gacha, Payments.Stripe}
   alias AvatarBackendWeb.Forge.CollectionRoutes
-  alias AvatarBackendWeb.Landing.Pagination
-  alias AvatarBackendWeb.Landing.PaginationSeo
+  alias AvatarBackendWeb.Pagination
+  alias AvatarBackendWeb.Pagination.Live, as: PaginationLive
   alias AvatarBackendWeb.{CreditsComponents, GachaComponents, GachaLiveSync, MarketplaceLiveSync}
 
   import AvatarBackendWeb.PaginationComponents
@@ -59,7 +59,7 @@ defmodule AvatarBackendWeb.ForgeLive do
         {:ok, socket} -> {:noreply, socket}
       end
     else
-      {:noreply, socket}
+      {:noreply, PaginationLive.clear(socket)}
     end
   end
 
@@ -326,15 +326,12 @@ defmodule AvatarBackendWeb.ForgeLive do
         <a href={~p"/forge"} class="btn-gacha-link">Open your first pack</a>
       </div>
 
-      <p
-        :if={@pagination && @pagination.total > 0}
-        class="gacha-collection-results-meta"
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        {Pagination.summary(@pagination, "avatars")}
-      </p>
+      <.pagination_summary
+        :if={@pagination}
+        pagination={@pagination}
+        noun="avatars"
+        summary_class="gacha-collection-results-meta"
+      />
 
       <div :if={@paginated_items != []} class="collection-grid">
         <article :for={entry <- @paginated_items} class="collection-card">
@@ -576,24 +573,19 @@ defmodule AvatarBackendWeb.ForgeLive do
     requested = CollectionRoutes.parse_page(params["page"])
     pagination = collection_pagination(socket.assigns.collection, requested)
 
-    if Pagination.needs_redirect?(requested, pagination) do
-      {:redirect, CollectionRoutes.collection_path(pagination.page)}
-    else
-      {:ok, apply_collection_pagination(socket, pagination)}
+    PaginationLive.finalize(socket, requested, pagination, &CollectionRoutes.collection_path/1)
+    |> case do
+      {:ok, socket} -> {:ok, assign(socket, :collection_page, pagination.page)}
+      other -> other
     end
   end
 
   defp refresh_collection_pagination(socket, page) do
     pagination = collection_pagination(socket.assigns.collection, page)
-    apply_collection_pagination(socket, pagination)
-  end
 
-  defp apply_collection_pagination(socket, pagination) do
     socket
     |> assign(:collection_page, pagination.page)
-    |> assign(:pagination, pagination)
-    |> assign(:paginated_items, pagination.items)
-    |> PaginationSeo.assign_head(pagination, &CollectionRoutes.collection_path/1)
+    |> PaginationLive.assign_view(pagination, &CollectionRoutes.collection_path/1)
   end
 
   defp collection_pagination(collection, page) do

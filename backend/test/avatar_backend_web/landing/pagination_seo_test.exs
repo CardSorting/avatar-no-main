@@ -24,4 +24,12 @@ defmodule AvatarBackendWeb.Landing.PaginationSeoTest do
              pagination_next_path: nil
            }
   end
+
+  test "single page has canonical only" do
+    assert PaginationSeo.head_assigns(%{page: 1, total_pages: 1}, fn _ -> "/collections" end) == %{
+             canonical_path: "/collections",
+             pagination_prev_path: nil,
+             pagination_next_path: nil
+           }
+  end
 end

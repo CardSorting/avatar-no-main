@@ -6,7 +6,8 @@ defmodule AvatarBackendWeb.CollectionsLive do
   import AvatarBackendWeb.PaginationComponents
 
   alias AvatarBackend.Gacha
-  alias AvatarBackendWeb.Landing.{CollectionsRoutes, Pagination, PaginationSeo, PreviewAvatars}
+  alias AvatarBackendWeb.Landing.{CollectionsRoutes, PreviewAvatars}
+  alias AvatarBackendWeb.Pagination.Live, as: PaginationLive
   alias AvatarBackendWeb.{GachaLiveSync, LiveUiSync}
 
   @impl true
@@ -46,14 +47,11 @@ defmodule AvatarBackendWeb.CollectionsLive do
         |> refresh_collections()
 
       pagination = socket.assigns.pagination
-      canonical = CollectionsRoutes.to_path(filters.stock, filters.category, pagination.page)
+      path_fn = &CollectionsRoutes.to_path(filters.stock, filters.category, &1)
 
-      cond do
-        Pagination.needs_redirect?(filters.page, pagination) ->
-          {:noreply, push_patch(socket, to: canonical)}
-
-        true ->
-          {:noreply, assign_seo_pagination(socket)}
+      case PaginationLive.finalize(socket, filters.page, pagination, path_fn) do
+        {:redirect, to} -> {:noreply, push_patch(socket, to: to)}
+        {:ok, socket} -> {:noreply, socket}
       end
     end
   end
@@ -83,7 +81,7 @@ defmodule AvatarBackendWeb.CollectionsLive do
      |> assign(:rotation_banner, banner)
      |> assign(:category_tabs, PreviewAvatars.category_tabs(banner))
      |> refresh_collections()
-     |> assign_seo_pagination()}
+     |> then(&assign_pagination_seo/1)}
   end
 
   def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_changed", payload: %{banner: banner}}, socket) do
@@ -92,7 +90,7 @@ defmodule AvatarBackendWeb.CollectionsLive do
      |> assign(:rotation_banner, banner)
      |> assign(:category_tabs, PreviewAvatars.category_tabs(banner))
      |> refresh_collections()
-     |> assign_seo_pagination()}
+     |> then(&assign_pagination_seo/1)}
   end
 
   def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: _payload}, socket) do
@@ -146,16 +144,11 @@ defmodule AvatarBackendWeb.CollectionsLive do
           </a>
         </div>
 
-        <p
-          :if={@pagination.total > 0}
-          id="collections-results-status"
-          class="collections-results-meta"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          {Pagination.summary(@pagination, "collections")}
-        </p>
+        <.pagination_summary
+          pagination={@pagination}
+          noun="collections"
+          summary_class="collections-results-meta"
+        />
 
         <%= if @page_collections == [] do %>
           <div class="landing-empty">
@@ -216,8 +209,8 @@ defmodule AvatarBackendWeb.CollectionsLive do
     """
   end
 
-  defp assign_seo_pagination(socket) do
-    PaginationSeo.assign_head(
+  defp assign_pagination_seo(socket) do
+    PaginationLive.assign_view(
       socket,
       socket.assigns.pagination,
       &CollectionsRoutes.to_path(socket.assigns.stock, socket.assigns.category, &1)

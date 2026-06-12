@@ -2,6 +2,26 @@ defmodule AvatarBackendWeb.PaginationComponents do
   @moduledoc false
   use Phoenix.Component
 
+  alias AvatarBackendWeb.Pagination
+
+  attr :pagination, :map, required: true
+  attr :noun, :string, required: true
+  attr :summary_class, :string, default: "pagination-results-meta"
+
+  def pagination_summary(assigns) do
+    ~H"""
+    <p
+      :if={@pagination && @pagination.total > 0}
+      class={@summary_class}
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      {Pagination.summary(@pagination, @noun)}
+    </p>
+    """
+  end
+
   attr :page, :integer, required: true
   attr :total_pages, :integer, required: true
   attr :page_path, :any, required: true
@@ -17,7 +37,7 @@ defmodule AvatarBackendWeb.PaginationComponents do
       assign(
         assigns,
         :items,
-        AvatarBackendWeb.Landing.Pagination.page_items(
+        Pagination.page_items(
           assigns.page,
           assigns.total_pages,
           sibling_count: assigns.sibling_count,
@@ -57,8 +77,8 @@ defmodule AvatarBackendWeb.PaginationComponents do
           <% end %>
         </li>
 
-        <li class="pagination-item pagination-item--compact" aria-hidden="true">
-          <span class="pagination-compact">
+        <li class="pagination-item pagination-item--compact">
+          <span class="pagination-compact" aria-label={"Page #{@page} of #{@total_pages}"}>
             {@page} / {@total_pages}
           </span>
         </li>
