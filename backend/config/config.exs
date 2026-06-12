@@ -51,6 +51,8 @@ config :avatar_backend,
     String.to_integer(System.get_env("BATCH_WEBHOOK_TIMEOUT_MS") || "10000"),
   stripe_secret_key: System.get_env("STRIPE_SECRET_KEY"),
   stripe_webhook_secret: System.get_env("STRIPE_WEBHOOK_SECRET"),
+  stripe_publishable_key:
+    System.get_env("STRIPE_PUBLISHABLE_KEY") || System.get_env("NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY"),
   stripe_checkout_success_url: System.get_env("STRIPE_CHECKOUT_SUCCESS_URL"),
   stripe_checkout_cancel_url: System.get_env("STRIPE_CHECKOUT_CANCEL_URL"),
   credit_bundles: [
@@ -60,8 +62,7 @@ config :avatar_backend,
       description: "Add 10,000 credits for marketplace bids and forge pulls.",
       credits: 10_000,
       price_cents: 499,
-      currency: "usd",
-      stripe_price_id: System.get_env("STRIPE_PRICE_TOP_OFF_10K")
+      currency: "usd"
     },
     %{
       id: "top_off_50k",
@@ -69,8 +70,7 @@ config :avatar_backend,
       description: "Add 50,000 credits — best value for active traders.",
       credits: 50_000,
       price_cents: 1_999,
-      currency: "usd",
-      stripe_price_id: System.get_env("STRIPE_PRICE_TOP_OFF_50K")
+      currency: "usd"
     },
     %{
       id: "top_off_200k",
@@ -78,8 +78,7 @@ config :avatar_backend,
       description: "Add 200,000 credits for power collectors.",
       credits: 200_000,
       price_cents: 6_999,
-      currency: "usd",
-      stripe_price_id: System.get_env("STRIPE_PRICE_TOP_OFF_200K")
+      currency: "usd"
     }
   ]
 

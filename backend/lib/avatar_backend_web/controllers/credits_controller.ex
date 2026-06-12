@@ -7,7 +7,11 @@ defmodule AvatarBackendWeb.CreditsController do
   @doc "GET /api/credits/bundles — public catalog of credit top-off bundles."
   def bundles(conn, _params) do
     bundles = CreditBundles.list() |> Enum.map(&CreditBundles.to_public_map/1)
-    json(conn, %{"bundles" => bundles})
+
+    json(conn, %{
+      "bundles" => bundles,
+      "checkoutAvailable" => Stripe.configured?()
+    })
   end
 
   @doc "POST /api/credits/checkout — create a Stripe Checkout session for a bundle."

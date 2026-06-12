@@ -100,6 +100,131 @@ defmodule AvatarBackendWeb.LandingComponents do
     """
   end
 
+  attr :page, :integer, required: true
+  attr :total_pages, :integer, required: true
+  attr :page_path, :any, required: true
+  attr :id, :string, default: nil
+  attr :class, :string, default: "collections-pagination"
+  attr :aria_label, :string, default: "Pagination"
+  attr :sibling_count, :integer, default: 1
+  attr :boundary_count, :integer, default: 1
+  attr :show_first_last, :boolean, default: false
+
+  def pagination_nav(assigns) do
+    assigns =
+      assign(
+        assigns,
+        :items,
+        AvatarBackendWeb.Landing.Pagination.page_items(
+          assigns.page,
+          assigns.total_pages,
+          sibling_count: assigns.sibling_count,
+          boundary_count: assigns.boundary_count
+        )
+      )
+
+    ~H"""
+    <nav :if={@total_pages > 1} id={@id} class={@class} aria-label={@aria_label}>
+      <ul class="collections-pagination-list">
+        <li :if={@show_first_last} class="collections-pagination-item collections-pagination-item--edge">
+          <%= if @page > 1 do %>
+            <a href={@page_path.(1)} class="collections-page-btn" aria-label="First page">
+              « First
+            </a>
+          <% else %>
+            <span class="collections-page-btn is-disabled" aria-disabled="true" aria-label="First page (unavailable)">
+              « First
+            </span>
+          <% end %>
+        </li>
+
+        <li class="collections-pagination-item collections-pagination-item--control">
+          <%= if @page > 1 do %>
+            <a
+              href={@page_path.(@page - 1)}
+              class="collections-page-btn"
+              aria-label={"Go to page #{@page - 1}"}
+              rel="prev"
+            >
+              ← Previous
+            </a>
+          <% else %>
+            <span class="collections-page-btn is-disabled" aria-disabled="true" aria-label="Previous page (unavailable)">
+              ← Previous
+            </span>
+          <% end %>
+        </li>
+
+        <li class="collections-pagination-item collections-pagination-item--compact" aria-hidden="true">
+          <span class="collections-page-compact">
+            {@page} / {@total_pages}
+          </span>
+        </li>
+
+        <%= for item <- @items do %>
+          <%= case item do %>
+            <% {:gap, from, to} -> %>
+              <li class="collections-pagination-item collections-pagination-item--gap">
+                <span class="collections-page-ellipsis" aria-label={"Pages #{from} through #{to}"}>
+                  …
+                </span>
+              </li>
+            <% {:page, num} -> %>
+              <li class={[
+                "collections-pagination-item",
+                "collections-pagination-item--page",
+                num == @page && "is-active"
+              ]}>
+                <%= if num == @page do %>
+                  <span class="collections-page-num active" aria-current="page" aria-label={"Page #{num}"}>
+                    {num}
+                  </span>
+                <% else %>
+                  <a href={@page_path.(num)} class="collections-page-num" aria-label={"Go to page #{num}"}>
+                    {num}
+                  </a>
+                <% end %>
+              </li>
+          <% end %>
+        <% end %>
+
+        <li class="collections-pagination-item collections-pagination-item--control">
+          <%= if @page < @total_pages do %>
+            <a
+              href={@page_path.(@page + 1)}
+              class="collections-page-btn"
+              aria-label={"Go to page #{@page + 1}"}
+              rel="next"
+            >
+              Next →
+            </a>
+          <% else %>
+            <span class="collections-page-btn is-disabled" aria-disabled="true" aria-label="Next page (unavailable)">
+              Next →
+            </span>
+          <% end %>
+        </li>
+
+        <li :if={@show_first_last} class="collections-pagination-item collections-pagination-item--edge">
+          <%= if @page < @total_pages do %>
+            <a
+              href={@page_path.(@total_pages)}
+              class="collections-page-btn"
+              aria-label={"Last page, page #{@total_pages}"}
+            >
+              Last »
+            </a>
+          <% else %>
+            <span class="collections-page-btn is-disabled" aria-disabled="true" aria-label="Last page (unavailable)">
+              Last »
+            </span>
+          <% end %>
+        </li>
+      </ul>
+    </nav>
+    """
+  end
+
   defp forge_href(true), do: "/forge"
   defp forge_href(false), do: "/login"
 end

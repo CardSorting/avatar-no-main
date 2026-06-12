@@ -11,6 +11,9 @@
     <.live_title default="Avatar Forge">
       {assigns[:page_title]}
     </.live_title>
+    <link :if={assigns[:canonical_path]} rel="canonical" href={@canonical_path} />
+    <link :if={assigns[:pagination_prev_path]} rel="prev" href={@pagination_prev_path} />
+    <link :if={assigns[:pagination_next_path]} rel="next" href={@pagination_next_path} />
     <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
     <link phx-track-static rel="stylesheet" href={~p"/assets/landing.css"} />
     <script

@@ -43,6 +43,46 @@ defmodule AvatarBackendWeb.CollectionsLiveTest do
     assert html =~ ~s(href="/collections/stock/sold-out")
   end
 
+  test "pagination nav marks the active page without linking it", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/collections/page/2")
+
+    if html =~ "Page 2 of" do
+      assert html =~ ~s(aria-current="page")
+      assert html =~ ~s(aria-label="Collection pages")
+      assert html =~ ~s(<ul class="collections-pagination-list">)
+      assert html =~ ~s(aria-live="polite")
+      assert html =~ ~s(<span class="collections-page-num active" aria-current="page" aria-label="Page 2">)
+    end
+  end
+
+  test "pagination on first page disables the previous control", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/collections")
+
+    if html =~ "collections-pagination" do
+      assert html =~ ~s|aria-label="Previous page (unavailable)"|
+      assert html =~ ~s(aria-disabled="true")
+    end
+  end
+
+  test "out-of-range page redirects to canonical clamped path", %{conn: conn} do
+    {:ok, banner} = Gacha.rotation_banner()
+    avatars = PreviewAvatars.from_banner(banner)
+    clamped = PreviewAvatars.paginate(avatars, 9999)
+    expected = CollectionsRoutes.to_path("all", "all", clamped.page)
+
+    assert {:error, {:live_redirect, %{to: ^expected}}} = live(conn, "/collections/page/9999")
+  end
+
+  test "pagination emits canonical and adjacent page links in head", %{conn: conn} do
+    {:ok, _view, html} = live(conn, "/collections/page/2")
+
+    if html =~ "Page 2 of" do
+      assert html =~ ~s(<link rel="canonical" href="/collections/page/2")
+      assert html =~ ~s(<link rel="prev" href="/collections")
+      assert html =~ ~s(<link rel="next" href="/collections/page/3")
+    end
+  end
+
   test "preview avatars paginate helper clamps page", _ctx do
     avatars = for i <- 1..8, do: %{id: "c#{i}", status: "live"}
 

@@ -5,7 +5,7 @@ defmodule AvatarBackendWeb.CollectionsLive do
   import AvatarBackendWeb.LandingComponents
 
   alias AvatarBackend.Gacha
-  alias AvatarBackendWeb.Landing.{CollectionsRoutes, PreviewAvatars}
+  alias AvatarBackendWeb.Landing.{CollectionsRoutes, Pagination, PaginationSeo, PreviewAvatars}
   alias AvatarBackendWeb.{GachaLiveSync, LiveUiSync}
 
   @impl true
@@ -38,14 +38,22 @@ defmodule AvatarBackendWeb.CollectionsLive do
     if CollectionsRoutes.legacy_query?(params) do
       {:noreply, push_patch(socket, to: CollectionsRoutes.to_path(filters.stock, filters.category, filters.page))}
     else
-      canonical = CollectionsRoutes.to_path(filters.stock, filters.category, filters.page)
+      socket =
+        socket
+        |> assign(filters)
+        |> assign(:page_title, CollectionsRoutes.page_title(filters.stock, filters.category, banner) <> " · Galx")
+        |> refresh_collections()
 
-      {:noreply,
-       socket
-       |> assign(filters)
-       |> assign(:canonical_path, canonical)
-       |> assign(:page_title, CollectionsRoutes.page_title(filters.stock, filters.category, banner) <> " · Galx")
-       |> refresh_collections()}
+      pagination = socket.assigns.pagination
+      canonical = CollectionsRoutes.to_path(filters.stock, filters.category, pagination.page)
+
+      cond do
+        Pagination.needs_redirect?(filters.page, pagination) ->
+          {:noreply, push_patch(socket, to: canonical)}
+
+        true ->
+          {:noreply, assign_seo_pagination(socket)}
+      end
     end
   end
 
@@ -64,18 +72,6 @@ defmodule AvatarBackendWeb.CollectionsLive do
      )}
   end
 
-  def handle_event("goto_page", %{"page" => page}, socket) do
-    {:noreply,
-     push_patch(socket,
-       to:
-         CollectionsRoutes.to_path(
-           socket.assigns.stock,
-           socket.assigns.category,
-           parse_page(page)
-         )
-     )}
-  end
-
   @impl true
   def handle_info(%Phoenix.Socket.Broadcast{event: "pull_collected", payload: payload}, socket) do
     socket = GachaLiveSync.handle_pull_collected(socket, payload)
@@ -85,7 +81,8 @@ defmodule AvatarBackendWeb.CollectionsLive do
      socket
      |> assign(:rotation_banner, banner)
      |> assign(:category_tabs, PreviewAvatars.category_tabs(banner))
-     |> refresh_collections()}
+     |> refresh_collections()
+     |> assign_seo_pagination()}
   end
 
   def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_changed", payload: %{banner: banner}}, socket) do
@@ -93,7 +90,8 @@ defmodule AvatarBackendWeb.CollectionsLive do
      socket
      |> assign(:rotation_banner, banner)
      |> assign(:category_tabs, PreviewAvatars.category_tabs(banner))
-     |> refresh_collections()}
+     |> refresh_collections()
+     |> assign_seo_pagination()}
   end
 
   def handle_info(%Phoenix.Socket.Broadcast{event: "rotation_tick", payload: _payload}, socket) do
@@ -117,7 +115,12 @@ defmodule AvatarBackendWeb.CollectionsLive do
         </p>
       </section>
 
-      <section class="collections-main landing-shell">
+      <section
+        id="collections-results"
+        class="collections-main landing-shell"
+        phx-hook="PaginationScroll"
+        data-page={@pagination.page}
+      >
         <div class="landing-sort-tabs" role="tablist" aria-label="Filter by stock status">
           <a
             :for={{id, label} <- @stock_tabs}
@@ -142,8 +145,15 @@ defmodule AvatarBackendWeb.CollectionsLive do
           </a>
         </div>
 
-        <p :if={@pagination.total > 0} class="collections-results-meta" role="status">
-          {results_label(@pagination)}
+        <p
+          :if={@pagination.total > 0}
+          id="collections-results-status"
+          class="collections-results-meta"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {Pagination.summary(@pagination)}
         </p>
 
         <%= if @page_collections == [] do %>
@@ -179,11 +189,13 @@ defmodule AvatarBackendWeb.CollectionsLive do
             </article>
           </div>
 
-          <.pagination_controls
-            :if={@pagination.total_pages > 1}
-            pagination={@pagination}
-            stock={@stock}
-            category={@category}
+          <.pagination_nav
+            id="collections-pagination"
+            page={@pagination.page}
+            total_pages={@pagination.total_pages}
+            page_path={&CollectionsRoutes.to_path(@stock, @category, &1)}
+            aria_label="Collection pages"
+            show_first_last={@pagination.total_pages > 7}
           />
         <% end %>
 
@@ -203,46 +215,12 @@ defmodule AvatarBackendWeb.CollectionsLive do
     """
   end
 
-  attr :pagination, :map, required: true
-  attr :stock, :string, required: true
-  attr :category, :string, required: true
-
-  defp pagination_controls(assigns) do
-    ~H"""
-    <nav class="collections-pagination" aria-label="Collection pages">
-      <a
-        :if={@pagination.page > 1}
-        href={CollectionsRoutes.to_path(@stock, @category, @pagination.page - 1)}
-        class="collections-page-btn"
-        aria-label="Previous page"
-        rel="prev"
-      >
-        ← Previous
-      </a>
-
-      <div class="collections-page-numbers" role="group" aria-label="Page numbers">
-        <a
-          :for={page_num <- 1..@pagination.total_pages}
-          href={CollectionsRoutes.to_path(@stock, @category, page_num)}
-          class={["collections-page-num", page_num == @pagination.page && "active"]}
-          aria-label={"Page #{page_num}"}
-          aria-current={if page_num == @pagination.page, do: "page", else: false}
-        >
-          {page_num}
-        </a>
-      </div>
-
-      <a
-        :if={@pagination.page < @pagination.total_pages}
-        href={CollectionsRoutes.to_path(@stock, @category, @pagination.page + 1)}
-        class="collections-page-btn"
-        aria-label="Next page"
-        rel="next"
-      >
-        Next →
-      </a>
-    </nav>
-    """
+  defp assign_seo_pagination(socket) do
+    PaginationSeo.assign_head(
+      socket,
+      socket.assigns.pagination,
+      &CollectionsRoutes.to_path(socket.assigns.stock, socket.assigns.category, &1)
+    )
   end
 
   defp refresh_collections(socket) do
@@ -265,16 +243,6 @@ defmodule AvatarBackendWeb.CollectionsLive do
 
   defp load_banner, do: LiveUiSync.unwrap_rotation_banner(Gacha.rotation_banner())
 
-  defp parse_page(page) when is_binary(page) do
-    case Integer.parse(page) do
-      {num, _} when num > 0 -> num
-      _ -> 1
-    end
-  end
-
-  defp parse_page(page) when is_integer(page) and page > 0, do: page
-  defp parse_page(_), do: 1
-
   defp hero_copy("available", "all"),
     do: "Collections with sealed case stock remaining. Open packs from the Forge or explore their marketplace hubs."
 
@@ -289,14 +257,6 @@ defmodule AvatarBackendWeb.CollectionsLive do
 
   defp hero_copy(_stock, _category),
     do: "Browse collections in this category. Open packs from available cases or trade on the marketplace."
-
-  defp results_label(%{total: 0}), do: "No collections"
-
-  defp results_label(%{total: total, page: page, per_page: per_page, total_pages: total_pages}) do
-    from = (page - 1) * per_page + 1
-    to = min(page * per_page, total)
-    "Showing #{from}–#{to} of #{total} collections · Page #{page} of #{total_pages}"
-  end
 
   defp preview_badge_class(%{status: "live"}), do: "landing-preview-badge-live"
   defp preview_badge_class(%{status: "sold_out"}), do: "landing-preview-badge-sold"
