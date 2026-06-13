@@ -20,19 +20,9 @@
     <link :if={assigns[:pagination_next_path]} rel="next" href={@pagination_next_path} />
     <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
     <link phx-track-static rel="stylesheet" href={~p"/assets/landing.css"} />
-    <script
-      defer
-      phx-track-static
-      type="text/javascript"
-      src="https://cdn.jsdelivr.net/npm/phoenix@1.7.21/priv/static/phoenix.min.js"
-    >
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/phoenix.min.js"}>
     </script>
-    <script
-      defer
-      phx-track-static
-      type="text/javascript"
-      src="https://cdn.jsdelivr.net/npm/phoenix_live_view@1.0.18/priv/static/phoenix_live_view.min.js"
-    >
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/phoenix_live_view.min.js"}>
     </script>
     <script defer phx-track-static type="text/javascript" src={~p"/assets/firebase_auth.js"}>
     </script>
@@ -47,7 +37,7 @@
         const csrfToken = document
           .querySelector("meta[name='csrf-token']")
           .getAttribute("content");
-        const liveSocket = new LiveSocket("/live", Socket, {
+        const liveSocket = new LiveView.LiveSocket("/live", Phoenix.Socket, {
           params: { _csrf_token: csrfToken },
           hooks: Object.assign({}, window.AvatarHooks || {}, window.LandingHooks || {}),
         });

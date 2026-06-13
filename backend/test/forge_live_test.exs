@@ -132,6 +132,15 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
     collectible_id
   end
 
+  test "forge index renders open packs UI", %{conn: conn} do
+    conn = AuthHelpers.session_conn(conn, "forge-index", email: "test@example.com")
+
+    {:ok, _view, html} = live(conn, "/forge")
+
+    assert html =~ "Open a pack"
+    refute html =~ "Internal Server Error"
+  end
+
   test "credits page lists bundles and balance", %{conn: conn} do
     uid = "forge-credits"
     conn = AuthHelpers.session_conn(conn, uid, email: "test@example.com")

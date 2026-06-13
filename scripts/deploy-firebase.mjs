@@ -11,6 +11,10 @@ const PROJECT_ID = process.env.GCP_PROJECT_ID || process.env.FIREBASE_PROJECT_ID
 const REGION = process.env.GCP_REGION || 'us-central1';
 const SERVICE = process.env.CLOUD_RUN_SERVICE || 'galx-backend';
 const PHX_HOST = process.env.PHX_HOST || 'galx.ai';
+const CUSTOM_DOMAINS = (process.env.CLOUD_RUN_DOMAINS || `${PHX_HOST},www.${PHX_HOST}`)
+  .split(',')
+  .map((domain) => domain.trim())
+  .filter(Boolean);
 const CLOUD_RUN_RESERVED_ENV = new Set(['PORT', 'K_SERVICE', 'K_REVISION', 'K_CONFIGURATION']);
 
 function loadEnvFile(filePath) {
@@ -38,14 +42,17 @@ function loadEnvFile(filePath) {
 
 function run(command, args, options = {}) {
   const result = spawnSync(command, args, {
-    stdio: 'inherit',
+    stdio: options.stdio || 'inherit',
     cwd: options.cwd || rootDir,
     env: { ...process.env, ...options.env },
+    encoding: options.encoding,
   });
 
-  if (result.status !== 0) {
+  if (result.status !== 0 && !options.allowFailure) {
     process.exit(result.status ?? 1);
   }
+
+  return result;
 }
 
 function requireEnv(name, hint) {
@@ -123,6 +130,122 @@ function writeEnvVarsFile(entries) {
   return filePath;
 }
 
+function listDomainMappings() {
+  const result = run(
+    'gcloud',
+    ['beta', 'run', 'domain-mappings', 'list', '--project', PROJECT_ID, '--region', REGION, '--format', 'json'],
+    { stdio: 'pipe', encoding: 'utf8', allowFailure: true }
+  );
+
+  if (result.status !== 0) {
+    return [];
+  }
+
+  try {
+    return JSON.parse(result.stdout || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function ensureDomainMapping(domain) {
+  const existing = listDomainMappings();
+  const mapped = existing.some((entry) => entry.metadata?.name === domain);
+
+  if (mapped) {
+    console.log(`Domain mapping already exists for ${domain}`);
+    return true;
+  }
+
+  console.log(`Creating Cloud Run domain mapping for ${domain}...`);
+  const result = run(
+    'gcloud',
+    [
+      'beta',
+      'run',
+      'domain-mappings',
+      'create',
+      '--service',
+      SERVICE,
+      '--domain',
+      domain,
+      '--project',
+      PROJECT_ID,
+      '--region',
+      REGION,
+      '--quiet',
+    ],
+    { allowFailure: true }
+  );
+
+  if (result.status !== 0) {
+    console.error(`Could not map ${domain} yet. Verify domain ownership in Google Cloud first:`);
+    console.error(`  https://console.cloud.google.com/run/domains?project=${PROJECT_ID}`);
+    console.error('Add the TXT verification record at your DNS provider, then re-run deploy.');
+    return false;
+  }
+
+  return true;
+}
+
+function describeDomainMapping(domain) {
+  const result = run(
+    'gcloud',
+    [
+      'beta',
+      'run',
+      'domain-mappings',
+      'describe',
+      '--domain',
+      domain,
+      '--project',
+      PROJECT_ID,
+      '--region',
+      REGION,
+      '--format',
+      'json',
+    ],
+    { stdio: 'pipe', encoding: 'utf8', allowFailure: true }
+  );
+
+  if (result.status !== 0) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(result.stdout || '{}');
+  } catch {
+    return null;
+  }
+}
+
+function printDnsInstructions() {
+  console.log('');
+  console.log('DNS setup for Cloud Run custom domains:');
+
+  for (const domain of CUSTOM_DOMAINS) {
+    const mapping = describeDomainMapping(domain);
+
+    if (!mapping?.status?.resourceRecords?.length) {
+      console.log(`- ${domain}: mapping pending or unavailable yet. Re-run:`);
+      console.log(
+        `  gcloud beta run domain-mappings describe --domain ${domain} --region ${REGION} --project ${PROJECT_ID}`
+      );
+      continue;
+    }
+
+    console.log(`- ${domain}:`);
+    for (const record of mapping.status.resourceRecords) {
+      console.log(`    ${record.type} ${record.name} -> ${record.rrdata}`);
+    }
+  }
+
+  console.log('');
+  console.log('Point galx.ai at Cloud Run (not Firebase Hosting).');
+  console.log('If you use Cloudflare, set SSL mode to Full and keep WebSockets enabled.');
+  console.log('Remove any Firebase Hosting A/CNAME records for this domain.');
+}
+
 loadEnvFile(path.join(rootDir, '.env'));
 
 console.log(`Deploying ${SERVICE} to Cloud Run (${PROJECT_ID}/${REGION})...`);
@@ -154,19 +277,42 @@ run('gcloud', [
   '--max-instances',
   '10',
   '--timeout',
-  '300',
+  '3600',
+  '--session-affinity',
   '--env-vars-file',
   envVarsFile,
 ]);
 
 fs.unlinkSync(envVarsFile);
 
-console.log('Deploying Firebase Hosting + Firestore...');
-run('firebase', ['deploy', '--only', 'hosting,firestore', '--project', PROJECT_ID]);
+for (const domain of CUSTOM_DOMAINS) {
+  ensureDomainMapping(domain);
+}
+
+console.log('Deploying Firestore rules and indexes...');
+run('firebase', ['deploy', '--only', 'firestore', '--project', PROJECT_ID]);
+
+const serviceUrl = run(
+  'gcloud',
+  [
+    'run',
+    'services',
+    'describe',
+    SERVICE,
+    '--project',
+    PROJECT_ID,
+    '--region',
+    REGION,
+    '--format',
+    'value(status.url)',
+  ],
+  { stdio: 'pipe', encoding: 'utf8' }
+).stdout.trim();
 
 console.log('');
 console.log('Deploy complete.');
-console.log(`App: https://${PHX_HOST}`);
-console.log(`Fallback URL: https://${PROJECT_ID}.web.app`);
+console.log(`Primary domain: https://${PHX_HOST}`);
+console.log(`Cloud Run URL: ${serviceUrl}`);
+printDnsInstructions();
 console.log('');
 console.log('If Firestore writes fail, grant the Cloud Run service account the Cloud Datastore User role.');

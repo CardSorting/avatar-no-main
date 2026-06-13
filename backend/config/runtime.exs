@@ -34,6 +34,7 @@ if config_env() == :prod do
       "https://#{host}",
       "https://www.#{host}",
       "https://shopmore-1e34b.web.app",
-      "https://shopmore-1e34b.firebaseapp.com"
+      "https://shopmore-1e34b.firebaseapp.com",
+      "//*.run.app"
     ]
 end

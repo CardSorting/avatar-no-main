@@ -211,62 +211,49 @@ defmodule AvatarBackend.Ledger.Store.Firestore do
   defp account_projection_writes(entry) do
     uid = entry_uid(entry)
 
-    Enum.flat_map(entry.postings, fn %{account: account, amount: amount} ->
-      transforms = [
-        %{
-          "fieldPath" => "balance",
-          "increment" => %{"integerValue" => Integer.to_string(amount)}
+    Enum.map(entry.postings, fn %{account: account, amount: amount} ->
+      metadata =
+        %{account_id: account, updated_at: DateTime.utc_now()}
+        |> maybe_put_user_account_metadata(account, entry, uid)
+
+      field_paths = metadata |> Map.keys() |> Enum.map(&Atom.to_string/1)
+
+      %{
+        "update" => %{
+          "name" => Rest.document_name(@accounts, account),
+          "fields" => Rest.encode_attrs(metadata)
         },
-        %{
-          "fieldPath" => "account_id",
-          "set" => %{"stringValue" => account}
-        },
-        %{
-          "fieldPath" => "updated_at",
-          "set" => %{"timestampValue" => DateTime.utc_now() |> DateTime.to_iso8601()}
-        }
-      ]
-
-      transforms =
-        if Accounts.user?(account) and is_binary(uid) do
-          transforms = transforms ++ [%{"fieldPath" => "uid", "set" => %{"stringValue" => uid}}]
-
-          transforms =
-            case entry_metadata_int(entry, :credits_limit) do
-              limit when is_integer(limit) ->
-                transforms ++
-                  [
-                    %{
-                      "fieldPath" => "credits_limit",
-                      "set" => %{"integerValue" => Integer.to_string(limit)}
-                    }
-                  ]
-
-              _ ->
-                transforms
-            end
-
-          case entry_metadata_string(entry, :tier) do
-            tier when is_binary(tier) ->
-              transforms ++ [%{"fieldPath" => "tier", "set" => %{"stringValue" => tier}}]
-
-            _ ->
-              transforms
-          end
-        else
-          transforms
-        end
-
-      [
-        %{
-          "transform" => %{
-            "document" => Rest.document_name(@accounts, account),
-            "fieldTransforms" => transforms
+        "updateMask" => %{"fieldPaths" => field_paths},
+        "updateTransforms" => [
+          %{
+            "fieldPath" => "balance",
+            "increment" => %{"integerValue" => Integer.to_string(amount)}
           }
-        }
-      ]
+        ]
+      }
     end)
   end
+
+  defp maybe_put_user_account_metadata(metadata, account, entry, uid) do
+    if Accounts.user?(account) and is_binary(uid) do
+      metadata
+      |> Map.put(:uid, uid)
+      |> maybe_put_metadata_int(:credits_limit, entry_metadata_int(entry, :credits_limit))
+      |> maybe_put_metadata_string(:tier, entry_metadata_string(entry, :tier))
+    else
+      metadata
+    end
+  end
+
+  defp maybe_put_metadata_int(metadata, key, value) when is_integer(value),
+    do: Map.put(metadata, key, value)
+
+  defp maybe_put_metadata_int(metadata, _key, _value), do: metadata
+
+  defp maybe_put_metadata_string(metadata, key, value) when is_binary(value),
+    do: Map.put(metadata, key, value)
+
+  defp maybe_put_metadata_string(metadata, _key, _value), do: metadata
 
   defp validate_chain_continuation(entry, %{seq: seq, hash: hash}) do
     cond do
@@ -340,21 +327,12 @@ defmodule AvatarBackend.Ledger.Store.Firestore do
   end
 
   defp decode_entry(fields) do
-    with json when is_binary(json) <- Rest.str(fields, "postings_json"),
-         {:ok, decoded} <- Entry.from_jsonl(json) do
-      {:ok,
-       %{
-         decoded
-         | seq: Rest.int(fields, "seq") || decoded.seq,
-           prev_hash: Rest.str(fields, "prev_hash") || decoded.prev_hash,
-           tx_id: Rest.str(fields, "tx_id") || decoded.tx_id,
-           timestamp: Rest.str(fields, "timestamp") || decoded.timestamp,
-           type: Rest.str(fields, "type") || decoded.type,
-           hash: Rest.str(fields, "hash") || decoded.hash,
-           metadata: merge_metadata(decoded.metadata, Rest.map_value(fields, "metadata"))
-       }}
-    else
-      _ -> {:error, :invalid_entry}
+    case Rest.str(fields, "postings_json") do
+      json when is_binary(json) ->
+        Entry.from_jsonl(json)
+
+      _ ->
+        {:error, :invalid_entry}
     end
   end
 
@@ -406,11 +384,6 @@ defmodule AvatarBackend.Ledger.Store.Firestore do
       other -> log_error("create #{collection}/#{id}", other)
     end
   end
-
-  defp merge_metadata(left, right) when is_map(left) and is_map(right), do: Map.merge(left, right)
-  defp merge_metadata(left, _) when is_map(left), do: left
-  defp merge_metadata(_, right) when is_map(right), do: right
-  defp merge_metadata(_, _), do: %{}
 
   defp entry_uid(entry) do
     Map.get(entry.metadata, :uid) || Map.get(entry.metadata, "uid")

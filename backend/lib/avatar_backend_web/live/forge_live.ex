@@ -96,6 +96,8 @@ defmodule AvatarBackendWeb.ForgeLive do
               watched_ids={@watchlist.ids}
               notifications={@watchlist.notifications}
               recent_pulls={@recent_pulls}
+              credits={@credits}
+              credits_limit={@credits_limit}
             />
           <% :cases -> %>
             <.cases_tab
@@ -138,6 +140,8 @@ defmodule AvatarBackendWeb.ForgeLive do
   attr :watched_ids, :list, required: true
   attr :notifications, :list, required: true
   attr :recent_pulls, :list, required: true
+  attr :credits, :integer, default: nil
+  attr :credits_limit, :integer, default: nil
 
   defp featured_tab(assigns) do
     ~H"""
