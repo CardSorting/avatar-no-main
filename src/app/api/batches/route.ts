@@ -1,14 +1,15 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
-import { createBatch, createCollectionBatch } from "@/lib/batches/orchestration";
+import { createBatch, createCollectionBatch, createProgrammaticBatch } from "@/lib/batches/orchestration";
 
 /**
  * POST /api/batches
  * Port of AvatarBackendWeb.BatchController.create/2 (authenticated).
- * Creates a multi-job batch and starts orchestration. Two shapes:
+ * Creates a multi-job batch and starts orchestration. Three shapes:
  *
  *   { "jobs": [{ "prompt": "...", "model": "..." }, ...] }            — flat batch
  *   { "collection": { "basePrompt": "...", "tiers": [{ "edits": [...] }] } } — tiered
+ *   { "program": { "promptTemplate": "...", "variables": {...}, ... } } — programmatic
  *
  * Optional top-level "webhookUrl" delivers signed terminal/tier webhooks.
  */
@@ -28,7 +29,9 @@ export async function POST(req: Request) {
   const webhookUrl = typeof body.webhookUrl === "string" ? body.webhookUrl : null;
 
   let result;
-  if (body.collection && typeof body.collection === "object") {
+  if (body.program !== undefined) {
+    result = createProgrammaticBatch(auth.user.uid, body.program, { webhookUrl });
+  } else if (body.collection && typeof body.collection === "object") {
     const c = body.collection as Record<string, unknown>;
     result = createCollectionBatch(auth.user.uid, {
       basePrompt: String(c.basePrompt ?? ""),

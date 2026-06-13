@@ -5,6 +5,7 @@ import { ensureMarketplaceHydrated, flushMarketplace } from "./marketplace/store
 import { ensurePriceHistoryHydrated, flushPriceHistory } from "./marketplace/price-history";
 import { ensureSavedListingsHydrated, flushSavedListings } from "./marketplace/saved-listings";
 import { ensureWelfareHydrated, flushWelfare } from "./gacha/welfare";
+import { recoverActiveBatches, flushBatches } from "./batches/orchestration";
 import { storeBackend } from "./firestore/admin";
 
 /**
@@ -15,20 +16,22 @@ import { storeBackend } from "./firestore/admin";
  * routes:
  *
  *   - ensureHydrated(): load durable state from Firestore on cold start (no-op
- *     in file mode). Call at the top of any route that reads/writes domain state.
+ *     in file mode), then run one-shot batch crash recovery (BOTH backends —
+ *     batches persist to file or Firestore and are replayed after a restart).
+ *     Call at the top of any route that reads/writes domain state.
  *   - flushStores(): await all pending Firestore write-throughs (no-op in file
  *     mode). Call before responding to a MUTATION so the change is durable
  *     before it is acknowledged.
  *
- * In file mode both are effectively free, so calling them unconditionally keeps
- * the route code identical across environments.
+ * In file mode the Firestore hydration is free; batch recovery still runs so a
+ * dev/server restart resumes unfinished batches from batches.json.
  */
 
 let hydrateOnce: Promise<void> | null = null;
+let recoverOnce: Promise<void> | null = null;
 
 export async function ensureHydrated(): Promise<void> {
-  if (storeBackend() !== "firestore") return;
-  if (!hydrateOnce) {
+  if (storeBackend() === "firestore" && !hydrateOnce) {
     hydrateOnce = Promise.all([
       ensureLedgerHydrated(),
       ensureRegistryHydrated(),
@@ -39,7 +42,20 @@ export async function ensureHydrated(): Promise<void> {
       ensureWelfareHydrated(),
     ]).then(() => undefined);
   }
-  await hydrateOnce;
+  if (hydrateOnce) await hydrateOnce;
+
+  // Batch crash recovery runs once per process, in both backends, after any
+  // Firestore hydration so persisted batches/jobs are present.
+  if (!recoverOnce) {
+    recoverOnce = recoverActiveBatches()
+      .then((stats) => {
+        if (stats.recovered || stats.finalized) {
+          console.info(`[recovery] batches recovered=${stats.recovered} finalized=${stats.finalized}`);
+        }
+      })
+      .catch((e) => console.error("[recovery] batch recovery failed:", e));
+  }
+  await recoverOnce;
 }
 
 export async function flushStores(): Promise<void> {
@@ -52,6 +68,7 @@ export async function flushStores(): Promise<void> {
     flushPriceHistory(),
     flushSavedListings(),
     flushWelfare(),
+    flushBatches(),
   ]);
 }
 

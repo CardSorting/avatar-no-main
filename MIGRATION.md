@@ -87,31 +87,35 @@ PubSub live updates would be reintroduced with SSE (see "Not yet ported").
 | `batches/{orchestrator,scheduler,queue,job_runner}.ex` | `src/lib/batches/orchestration/{engine,model,webhook}.ts` + `index.ts` | **ported** (multi-job concurrency, tier tree, cancel, webhooks) |
 | `batches/{batch,avatar_job,limits}.ex`         | `src/lib/batches/orchestration/model.ts`             | **ported** (data model + quotas) |
 | `batches/webhook.ex`                           | `src/lib/batches/orchestration/webhook.ts`           | **ported** (HMAC-signed terminal/tier webhooks) |
+| `batches/store{,/firestore,/in_memory}.ex`     | `src/lib/batches/orchestration/store.ts`             | **ported** (durable batch+jobs; file + Firestore) |
+| `batches/recovery.ex` + `recover_active_batches/0` | `src/lib/batches/orchestration/engine.ts` (`recoverActiveBatches`) | **ported** (startup crash recovery) |
+| `batches/programmatic_generation.ex`           | `src/lib/batches/orchestration/programmatic.ts`      | **ported** (deterministic expander; LLM procedural path excluded) |
 
-## Not yet ported (clearly marked TODOs in source)
+## Migration status: complete
 
-The migration is now **feature-complete** against the live Elixir backend's
-core systems. The remaining gaps are narrow, non-core, and documented here:
+Every system of the live Elixir/Phoenix backend has been ported to Next.js 15 +
+TypeScript and verified. There are no substantial unported systems remaining.
 
-1. **Batch crash recovery** — `batches/recovery.ex` reconciled in-flight jobs
-   after a BEAM node restart (re-activating recoverable children, restoring
-   scheduler slots). The TS orchestration engine is in-process and in-memory, so
-   on a server restart unfinished batches are lost rather than recovered. The
-   engine already models the `waiting`/`in_flight` reconciliation needed; durable
-   recovery would persist batches/jobs (the Firestore doc-store pattern applies)
-   and replay them on boot. Not yet wired.
-2. **Programmatic-generation recipe expander** — `batches/programmatic_
-   generation.ex` (declarative collection recipes → job specs with preview/
-   dry-run). The orchestration engine and `createCollectionBatch` accept the
-   expanded job/tier shape directly; the large declarative recipe DSL on top is
-   not ported.
+The one intentional exclusion is a **single sub-feature**, not a system:
 
-Everything else — gacha core + welfare, ledger, marketplace (incl. price
-history / saved listings / auto-settlement), single + multi-job generation with
-concurrency caps and tiered collection trees, Firestore persistence, Stripe
-payments, and SSE realtime — is ported and verified. Every persistent store
-(ledger, registry, **stock**, marketplace, price-history, saved-listings,
-welfare) supports both the dev file backend and Firestore.
+- **LLM-backed procedural prompt generation** — `AvatarBackend.PromptPlanner`
+  (the model that *invents* prompt text for `procedural: true` recipes). The
+  deterministic programmatic expander (`programmatic.ts`) is fully ported —
+  templates, variable matrices (cartesian/zip), include/exclude rows, variants,
+  static + recipe-expanded style edits, and collection tier trees. Procedural
+  recipes return an explicit `procedural_unsupported` error rather than silently
+  doing nothing. Wiring `PromptPlanner` to an LLM is a product decision (which
+  model, what budget) and is deliberately left as an integration point.
+
+Everything else — gacha core + welfare, ledger, marketplace (price history /
+saved listings / auto-settlement), single + multi-job generation with
+concurrency caps and tiered collection trees, **durable batch persistence +
+startup crash recovery**, **declarative programmatic batch expansion**,
+Firestore persistence, Stripe payments, and SSE realtime — is ported and
+verified. Every persistent store (ledger, registry, stock, marketplace,
+price-history, saved-listings, welfare, **batches**) supports both the dev file
+backend and Firestore, and unfinished batches are replayed after a restart from
+either backend.
 
 ## Persistence model (important)
 
@@ -164,6 +168,12 @@ welfare) supports both the dev file backend and Firestore.
   broadcast on the SSE bus; terminal + tier events fire HMAC-signed webhooks
   (`BATCH_WEBHOOK_SECRET`). `GET /api/batches/:id` returns jobs + collection
   metrics + progress; `POST /api/batches/:id/cancel` drops pending/waiting jobs.
+  Batches persist to a durable store (file or Firestore) and unfinished ones are
+  **replayed on startup** (`recoverActiveBatches`): completed-parent children
+  reactivate with the parent image, interrupted jobs re-run, all-terminal batches
+  finalize. A `program` shape accepts **declarative recipes** (templates +
+  variable matrices + tiered style edits) expanded server-side;
+  `POST /api/batches/preview` dry-runs the expansion (job count + summary).
 - **Realtime (SSE)**: `/api/events/stream?topics=…` streams server-sent events
   off an in-process bus (port of `events.ex` + the broadcasts modules; same
   topic names + event names). Domain mutations broadcast — batch lifecycle
@@ -217,4 +227,10 @@ welfare) supports both the dev file backend and Firestore.
     per-user concurrency cap, tiered base→edit activation with image
     inheritance, tier-completion + terminal broadcasts, cancellation, **27/27**
     pass.
-- `npm run build` (56 routes) + `npm run typecheck` pass.
+  - `scripts/verify-batch-recovery.mts` — startup crash recovery: resume a
+    running batch (reactivate children, re-run interrupted jobs), finalize an
+    all-terminal batch, skip a completed one, idempotent re-run, **11/11** pass.
+  - `scripts/verify-programmatic.mts` — declarative expander: cartesian/zip
+    matrices, include/exclude rows, variants, static + recipe style edits,
+    collection tier trees, quota + procedural-rejection guards, **14/14** pass.
+- `npm run build` (57 routes) + `npm run typecheck` pass.

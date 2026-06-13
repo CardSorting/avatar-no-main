@@ -1,5 +1,6 @@
 import { startBatch, type JobSpec, type StartBatchResult } from "./engine";
 import { batchLimits } from "./model";
+import { expand, type ProgramJobSpec, type ExpandOpts } from "./programmatic";
 
 /**
  * Public batch-construction API.
@@ -104,5 +105,101 @@ export function createCollectionBatch(userId: string, input: CollectionBatchInpu
   return startBatch(userId, specs, { webhookUrl: input.webhookUrl ?? null });
 }
 
-export { getBatch, listJobs, batchDetail, cancelBatch, report, schedulerStats } from "./engine";
+// ---- programmatic generation (Batches.create_programmatic_batch / preview) ----
+
+function expandOptsFromLimits(): ExpandOpts {
+  const l = batchLimits();
+  return {
+    maxJobs: l.maxJobsPerBatch,
+    maxPromptChars: l.maxPromptChars,
+    maxCollectionTiers: l.maxCollectionTiers,
+    maxEditsPerTier: l.maxEditsPerTier,
+  };
+}
+
+/**
+ * Converts expanded program specs (a base prompt + flat style edits carrying
+ * tier/parentStyleId) into engine JobSpecs with ref/parentRef links so the
+ * orchestration tier tree activates correctly. Each base render is one job;
+ * each style edit becomes a child whose parent is either the base (tier 1 / no
+ * parent) or another edit referenced by its style id.
+ */
+function programSpecsToJobSpecs(specs: ProgramJobSpec[]): JobSpec[] {
+  const jobSpecs: JobSpec[] = [];
+  specs.forEach((spec, i) => {
+    const baseRef = `base_${i}`;
+    jobSpecs.push({ ref: baseRef, prompt: spec.prompt, model: spec.model, kind: "base", referenceImage: spec.referenceImage });
+    for (const edit of spec.styleEdits) {
+      // A child edit's parent is its parentStyleId (namespaced to this avatar)
+      // when set, else the base render for this avatar.
+      const parentRef = edit.parentStyleId ? `edit_${i}_${edit.parentStyleId}` : baseRef;
+      jobSpecs.push({
+        ref: `edit_${i}_${edit.id}`,
+        prompt: edit.prompt,
+        model: edit.model,
+        kind: "edit",
+        parentRef,
+        styleId: edit.id,
+        styleTier: edit.tier ?? 1,
+      });
+    }
+  });
+  return jobSpecs;
+}
+
+/**
+ * Expands a declarative generation program and starts a batch
+ * (Batches.create_programmatic_batch/3). Returns the expander error verbatim on
+ * invalid programs. Procedural (LLM-backed) recipes return procedural_unsupported.
+ */
+export function createProgrammaticBatch(
+  userId: string,
+  program: unknown,
+  opts: { webhookUrl?: string | null } = {},
+): CreateResult {
+  const expanded = expand(program, expandOptsFromLimits());
+  if (!expanded.ok) return { ok: false, error: expanded.error };
+  const jobSpecs = programSpecsToJobSpecs(expanded.specs);
+  if (jobSpecs.length === 0) return { ok: false, error: "empty_batch" };
+  return startBatch(userId, jobSpecs, opts);
+}
+
+/**
+ * Dry-run expansion without dispatching (Batches.preview_programmatic_batch).
+ * Returns the total job count, a collection summary, and a sample of specs.
+ */
+export function previewProgrammaticBatch(
+  program: unknown,
+  sampleLimit = 10,
+): { ok: true; totalJobs: number; collectionSummary: Record<string, unknown>; sampleJobs: ProgramJobSpec[] } | { ok: false; error: string } {
+  const expanded = expand(program, expandOptsFromLimits());
+  if (!expanded.ok) return { ok: false, error: expanded.error };
+  const specs = expanded.specs;
+  const totalJobs = specs.reduce((acc, s) => acc + 1 + s.styleEdits.length, 0);
+
+  const tierCounts: Record<number, number> = {};
+  let totalEdits = 0;
+  let maxEditsPerAvatar = 0;
+  for (const s of specs) {
+    maxEditsPerAvatar = Math.max(maxEditsPerAvatar, s.styleEdits.length);
+    for (const e of s.styleEdits) {
+      totalEdits++;
+      const t = e.tier ?? 1;
+      tierCounts[t] = (tierCounts[t] ?? 0) + 1;
+    }
+  }
+  const collectionSummary = {
+    totalEdits,
+    maxTier: Math.max(0, ...Object.keys(tierCounts).map(Number)),
+    tiers: tierCounts,
+    editsPerAvatar: maxEditsPerAvatar,
+    jobsPerAvatar: 1 + maxEditsPerAvatar,
+  };
+
+  return { ok: true, totalJobs, collectionSummary, sampleJobs: specs.slice(0, Math.max(sampleLimit, 0)) };
+}
+
+export { getBatch, listJobs, batchDetail, cancelBatch, report, schedulerStats, recoverActiveBatches, resetEngine } from "./engine";
+export { flushBatches } from "./store";
 export { batchLimits } from "./model";
+export { expand } from "./programmatic";

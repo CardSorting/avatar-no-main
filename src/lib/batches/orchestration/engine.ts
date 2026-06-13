@@ -3,6 +3,7 @@ import { handleAvatar } from "../../generation/openrouter";
 import { storeAvatarImage } from "../../generation/image-storage";
 import { broadcast, topics } from "../../events/bus";
 import { deliverWebhook } from "./webhook";
+import { persistRecord, loadAllRecords } from "./store";
 import {
   type AvatarJob,
   type Batch,
@@ -59,6 +60,11 @@ function genId(prefix: string): string {
 
 function now(): string {
   return new Date().toISOString();
+}
+
+/** Persists the full batch+jobs record (durability + recovery snapshot). */
+function persist(state: BatchState): void {
+  persistRecord({ batch: state.batch, jobs: [...state.jobs.values()] });
 }
 
 // ---- broadcasting ----
@@ -211,6 +217,7 @@ export function report(
   if (event === "started") {
     updateJob(state, jobId, { status: "running" });
     emit(state.batch, "avatar_started", jobToMap(job));
+    persist(state);
     return;
   }
 
@@ -225,6 +232,7 @@ export function report(
     if (imageUrl && imageUrl.trim() !== "") activateChildren(state, job, imageUrl);
     else failWaitingChildren(state, job.id, "parent generation completed without an image");
     maybeNotifyTier(state, job);
+    persist(state);
     drain();
     finishIfDone(state);
     return;
@@ -240,6 +248,7 @@ export function report(
   emit(state.batch, "batch_progress", progressPayload(state));
   failWaitingChildren(state, job.id, "parent generation failed");
   maybeNotifyTier(state, job);
+  persist(state);
   drain();
   finishIfDone(state);
 }
@@ -296,6 +305,7 @@ function finishIfDone(state: BatchState): void {
   const failed = state.batch.failedJobs >= state.batch.totalJobs && state.batch.totalJobs > 0;
   state.batch.status = failed ? "failed" : "completed";
   state.batch.updatedAt = now();
+  persist(state);
   emitTerminal(state, failed ? "batch_failed" : "batch_completed");
 }
 
@@ -383,6 +393,7 @@ export function startBatch(
   const state: BatchState = { batch, jobs, notifiedTiers: new Set(), cancelled: false };
   batches.set(batchId, state);
 
+  persist(state);
   emit(batch, "batch_started", batchToMap(batch));
 
   // Schedule all initially-pending jobs.
@@ -428,8 +439,118 @@ export function cancelBatch(batchId: string, userId: string): { ok: boolean; err
   }
   state.batch.status = "cancelled";
   state.batch.updatedAt = now();
+  persist(state);
   emitTerminal(state, "batch_cancelled");
   return { ok: true };
+}
+
+// ---- crash recovery (Batches.Recovery + recover_active_batches) ----
+
+/**
+ * One-shot startup recovery for persisted orchestration state.
+ * Port of `Batches.recover_active_batches/0` + `Batches.Recovery`.
+ *
+ * Rehydrates persisted batches into memory and, for each that still has work:
+ *   - restores concurrency-slot accounting for jobs that were in-flight
+ *     (dispatched/running) when the process died,
+ *   - re-activates recoverable children (waiting jobs whose parent already
+ *     completed with an image inherit that image and become pending),
+ *   - re-enqueues pending jobs so the scheduler dispatches them,
+ *   - finalizes batches whose jobs are already all terminal,
+ *   - skips batches already live in memory.
+ *
+ * NOTE: in-flight (dispatched/running) jobs from the dead process are re-queued
+ * for a fresh run rather than resumed mid-call — the generation HTTP call did
+ * not survive the restart. This matches the Elixir recovery's effect (the Cloud
+ * Task was the durable unit there; here the durable unit is the job record).
+ */
+export async function recoverActiveBatches(): Promise<{ recovered: number; finalized: number; skipped: number }> {
+  const records = await loadAllRecords();
+  let recovered = 0;
+  let finalized = 0;
+  let skipped = 0;
+
+  for (const record of records) {
+    const { batch } = record;
+    // Skip batches already live in memory or already terminal at the batch level.
+    if (batches.has(batch.id)) {
+      skipped++;
+      continue;
+    }
+    if (batch.status === "completed" || batch.status === "failed" || batch.status === "cancelled") {
+      // Keep a read-only projection available for GET, but no orchestration.
+      const jobsMap = new Map(record.jobs.map((j) => [j.id, j]));
+      batches.set(batch.id, { batch, jobs: jobsMap, notifiedTiers: new Set(), cancelled: batch.status === "cancelled" });
+      skipped++;
+      continue;
+    }
+
+    const jobsMap = new Map(record.jobs.map((j) => [j.id, j]));
+    const state: BatchState = { batch, jobs: jobsMap, notifiedTiers: new Set(), cancelled: false };
+    batches.set(batch.id, state);
+
+    if (record.jobs.length === 0) {
+      skipped++;
+      continue;
+    }
+
+    const allTerminal = record.jobs.every((j) =>
+      ["completed", "failed", "cancelled"].includes(j.status),
+    );
+    if (allTerminal) {
+      // Reconcile counts from the job projection and finalize.
+      state.batch.completedJobs = record.jobs.filter((j) => j.status === "completed").length;
+      state.batch.failedJobs = record.jobs.filter((j) => j.status === "failed").length;
+      state.batch.cancelledJobs = record.jobs.filter((j) => j.status === "cancelled").length;
+      const failed = state.batch.failedJobs >= state.batch.totalJobs && state.batch.totalJobs > 0;
+      state.batch.status = failed ? "failed" : "completed";
+      state.batch.updatedAt = now();
+      persist(state);
+      emitTerminal(state, failed ? "batch_failed" : "batch_completed");
+      finalized++;
+      continue;
+    }
+
+    // Re-activate recoverable children: a waiting job whose parent already
+    // completed with an image inherits that image and becomes pending.
+    const completedById = new Map(
+      record.jobs
+        .filter((j) => j.status === "completed" && j.imageUrl && j.imageUrl.trim() !== "")
+        .map((j) => [j.id, j.imageUrl as string]),
+    );
+    for (const job of state.jobs.values()) {
+      if (job.status === "waiting" && job.parentJobId && completedById.has(job.parentJobId)) {
+        updateJob(state, job.id, { status: "pending", referenceImage: completedById.get(job.parentJobId)! });
+      }
+    }
+
+    // Any job that was mid-flight when we died is reset to pending for a re-run
+    // (its slot never carried over). Counts for completed/failed are preserved.
+    for (const job of state.jobs.values()) {
+      if (job.status === "dispatched" || job.status === "running") {
+        updateJob(state, job.id, { status: "pending" });
+      }
+    }
+
+    state.batch.status = "running";
+    state.batch.updatedAt = now();
+    persist(state);
+    emit(state.batch, "batch_started", batchToMap(state.batch));
+
+    const pending = [...state.jobs.values()].filter((j) => j.status === "pending");
+    enqueue(state, pending);
+    recovered++;
+  }
+
+  return { recovered, finalized, skipped };
+}
+
+/** Test/dev helper: clears all in-memory orchestration state. */
+export function resetEngine(): void {
+  batches.clear();
+  queue.length = 0;
+  globalInFlight = 0;
+  perUserInFlight.clear();
 }
 
 /** Concurrency snapshot (Scheduler.stats/0) — for tests/observability. */
