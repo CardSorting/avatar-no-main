@@ -168,7 +168,94 @@ defmodule AvatarBackend.Marketplace.Presenter do
   def credits_balance_label(nil), do: nil
 
   def credits_balance_label(balance) when is_integer(balance) do
-    "#{balance} #{if balance == 1, do: "credit", else: "credits"} available"
+    "#{format_credit_amount(balance)} #{if balance == 1, do: "credit", else: "credits"} available"
+  end
+
+  @doc "Comma-formatted credit amount without the unit suffix."
+  def format_credit_amount(amount) when is_integer(amount) and amount >= 0 do
+    amount
+    |> Integer.to_string()
+    |> add_thousands_separator()
+  end
+
+  @doc "Short label for forge pack pricing."
+  def pack_open_cost_label(cost) when is_integer(cost) and cost > 0 do
+    "#{format_credit_amount(cost)} credits per pack"
+  end
+
+  @doc "Compact price tag for buttons and badges."
+  def pack_price_tag(cost) when is_integer(cost) and cost > 0 do
+    "#{format_credit_amount(cost)} credits"
+  end
+
+  @doc "How many packs the current balance can afford."
+  def packs_affordable_label(balance, pack_cost)
+      when is_integer(balance) and is_integer(pack_cost) and pack_cost > 0 do
+    packs = div(balance, pack_cost)
+    "#{format_credit_amount(packs)} #{if packs == 1, do: "pack", else: "packs"} ready to open"
+  end
+
+  @doc "Percent of account credit limit currently in use (0–100)."
+  def credit_limit_percent(balance, limit)
+      when is_integer(balance) and is_integer(limit) and limit > 0 do
+    balance |> min(limit) |> Kernel.*(100) |> div(limit) |> min(100)
+  end
+
+  def credit_limit_percent(_, _), do: 0
+
+  @doc "Plain-language limit line for wallet bars."
+  def credit_limit_label(balance, limit)
+      when is_integer(balance) and is_integer(limit) and limit > 0 do
+    "#{format_credit_amount(balance)} of #{format_credit_amount(limit)} credit limit"
+  end
+
+  def credit_limit_label(_, _), do: nil
+
+  @doc "Warning when balance is below pack cost (mirrors marketplace bid warnings)."
+  def forge_low_balance_message(balance, pack_cost)
+      when is_integer(balance) and is_integer(pack_cost) and pack_cost > 0 and balance < pack_cost do
+    "You need #{format_credits(pack_cost)} to open a pack — you have #{format_credits(balance)}."
+  end
+
+  def forge_low_balance_message(_, _), do: nil
+
+  @doc "Bundle value expressed as pack opens."
+  def bundle_pack_equivalent(credits, pack_cost)
+      when is_integer(credits) and is_integer(pack_cost) and pack_cost > 0 do
+    packs = div(credits, pack_cost)
+    "≈ #{format_credit_amount(packs)} #{if packs == 1, do: "pack", else: "packs"} at #{format_credit_amount(pack_cost)} credits each"
+  end
+
+  @doc "Plain-language stock status for case cards."
+  def case_stock_status(%{exhausted: true}), do: "Sold out"
+
+  def case_stock_status(%{packs_remaining: remaining, packs_total: total})
+      when is_integer(remaining) and remaining > 0 do
+    "#{remaining} of #{total} packs left"
+  end
+
+  def case_stock_status(_), do: "Unavailable"
+
+  @doc "Secondary stock detail for case cards."
+  def case_stock_detail(%{remaining: remaining, capacity: capacity, exhausted: false})
+      when is_integer(remaining) and is_integer(capacity) do
+    "#{format_credit_amount(remaining)} cards remaining in this case"
+  end
+
+  def case_stock_detail(%{exhausted: true}), do: "This case has been fully opened"
+  def case_stock_detail(_), do: nil
+
+  @doc "Secondary forge wallet line: pack price, affordable packs, and account cap."
+  def forge_wallet_meta(balance, limit, pack_cost)
+      when is_integer(balance) and is_integer(limit) and is_integer(pack_cost) and pack_cost > 0 do
+    packs = div(balance, pack_cost)
+
+    [
+      pack_open_cost_label(pack_cost),
+      "#{format_credit_amount(packs)} #{if packs == 1, do: "pack", else: "packs"} you can open",
+      "Limit #{format_credit_amount(limit)} credits"
+    ]
+    |> Enum.join(" · ")
   end
 
   @doc "User-facing bid position on a live listing (eBay-style)."
@@ -332,7 +419,17 @@ defmodule AvatarBackend.Marketplace.Presenter do
   def ends_at_label(_, _), do: "—"
 
   def format_credits(amount) when is_integer(amount) do
-    "#{amount} #{if amount == 1, do: "credit", else: "credits"}"
+    "#{format_credit_amount(amount)} #{if amount == 1, do: "credit", else: "credits"}"
+  end
+
+  defp add_thousands_separator(str) do
+    str
+    |> String.graphemes()
+    |> Enum.reverse()
+    |> Enum.chunk_every(3)
+    |> Enum.map(&Enum.join/1)
+    |> Enum.join(",")
+    |> String.reverse()
   end
 
   defp format_duration(seconds) when seconds < 60, do: "#{seconds}s left"

@@ -7,7 +7,7 @@ defmodule AvatarBackend.Gacha do
   stock — the character stays in the pool until the case is exhausted.
   """
 
-  alias AvatarBackend.Batches
+  alias AvatarBackend.{Avatar, Batches}
   alias AvatarBackend.CollectionCatalog
   alias AvatarBackend.CollectionRecipes
   alias AvatarBackend.Gacha.{
@@ -27,6 +27,14 @@ defmodule AvatarBackend.Gacha do
 
   @doc "Returns sealed-case pool stats for the UI."
   def stats, do: Catalog.stats()
+
+  @doc "Credit cost to open one forge pack (matches the catalog generation model)."
+  def pack_cost do
+    case Catalog.load_index() do
+      {:ok, index} -> Avatar.credit_cost("generate", index.model)
+      _ -> Avatar.credit_cost("generate", nil)
+    end
+  end
 
   @doc "Returns the full character collection catalog with stock status."
   def rotation_banner, do: Rotation.current_banner()

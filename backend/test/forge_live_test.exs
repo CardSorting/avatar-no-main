@@ -132,24 +132,44 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
     collectible_id
   end
 
-  test "forge index renders open packs UI", %{conn: conn} do
+  test "forge index renders open packs UI with pagination and pack cost", %{conn: conn} do
     conn = AuthHelpers.session_conn(conn, "forge-index", email: "test@example.com")
 
     {:ok, _view, html} = live(conn, "/forge")
 
     assert html =~ "Open a pack"
+    assert html =~ "Pack price"
+    assert html =~ "Ready to open"
+    assert html =~ "10 credits"
+    assert html =~ ~s(<ul class="pagination-list">)
+    assert html =~ "Showing 1–6 of"
+    assert html =~ "New here?"
+    assert html =~ "Common questions"
+    assert html =~ ~s(aria-label="Breadcrumb")
+    assert html =~ ~s(aria-label="Forge quick navigation")
     refute html =~ "Internal Server Error"
+    refute html =~ "Featured collections"
   end
 
-  test "credits page lists bundles and balance", %{conn: conn} do
+  test "forge cases tab paginates filtered collections", %{conn: conn} do
+    conn = AuthHelpers.session_conn(conn, "forge-cases-pages", email: "test@example.com")
+
+    {:ok, _view, html} = live(conn, "/forge/cases?page=2")
+
+    assert html =~ "Page 2 of"
+    assert html =~ "In stock ("
+    assert html =~ ~s(<link rel="canonical" href="/forge/cases?page=2")
+  end
+
+  test "credits page lists bundles with pack equivalents", %{conn: conn} do
     uid = "forge-credits"
     conn = AuthHelpers.session_conn(conn, uid, email: "test@example.com")
 
     {:ok, _view, html} = live(conn, "/forge/credits")
 
-    assert html =~ "Top up credits"
+    assert html =~ "Get credits"
+    assert html =~ "10 credits per pack"
     assert html =~ "10K Credit Top-Off"
-    assert html =~ "50K Credit Top-Off"
     assert html =~ "Checkout unavailable"
   end
 

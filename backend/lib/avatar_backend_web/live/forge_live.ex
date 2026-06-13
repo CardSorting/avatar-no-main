@@ -6,9 +6,11 @@ defmodule AvatarBackendWeb.ForgeLive do
 
   alias AvatarBackend.{CreditBundles, CreditPurchases, Credits, Gacha, Payments.Stripe}
   alias AvatarBackendWeb.Forge.CollectionRoutes
+  alias AvatarBackendWeb.Forge.Routes, as: ForgeRoutes
   alias AvatarBackendWeb.Pagination
   alias AvatarBackendWeb.Pagination.Live, as: PaginationLive
-  alias AvatarBackendWeb.{CreditsComponents, GachaComponents, GachaLiveSync, MarketplaceLiveSync}
+  alias AvatarBackendWeb.{CreditsComponents, GachaComponents, GachaLiveSync, MarketplaceComponents, MarketplaceLiveSync}
+  alias AvatarBackend.Marketplace.Presenter
 
   @impl true
   def mount(_params, _session, socket) do
@@ -19,6 +21,7 @@ defmodule AvatarBackendWeb.ForgeLive do
       |> assign(:recent_pulls_limit, 6)
       |> assign(:checkout_busy, false)
       |> assign(:collection_page, 1)
+      |> assign(:cases_page, 1)
       |> assign(:pagination, nil)
       |> assign(:paginated_items, [])
       |> GachaLiveSync.subscribe()
@@ -52,13 +55,21 @@ defmodule AvatarBackendWeb.ForgeLive do
         socket
       end
 
-    if socket.assigns.live_action == :collection do
-      case finalize_collection_pagination(socket, params) do
-        {:redirect, to} -> {:noreply, push_patch(socket, to: to)}
-        {:ok, socket} -> {:noreply, socket}
+    result =
+      cond do
+        socket.assigns.live_action == :collection ->
+          finalize_collection_pagination(socket, params)
+
+        socket.assigns.live_action in [:index, :cases] ->
+          finalize_cases_pagination(socket, params)
+
+        true ->
+          {:ok, PaginationLive.clear(socket)}
       end
-    else
-      {:noreply, PaginationLive.clear(socket)}
+
+    case result do
+      {:redirect, to} -> {:noreply, push_patch(socket, to: to)}
+      {:ok, socket} -> {:noreply, socket}
     end
   end
 
@@ -71,20 +82,32 @@ defmodule AvatarBackendWeb.ForgeLive do
 
       <.landing_header authenticated={true} user_email={@user_email} />
 
-      <div class="gacha forge-main landing-shell">
+      <div class="gacha forge-main landing-shell forge-shell">
         <GachaComponents.nav_tabs
           active={tab_active(@live_action)}
           watchlist_featured_count={@watchlist.featured_count}
+          inventory_total={inventory_total(@inventory_summary)}
         />
 
-        <p class="gacha-breadcrumb">
-          <a href={~p"/"}>Home</a>
-          <span aria-hidden="true">/</span>
-          <a href={~p"/forge"}>Forge</a>
-          <span :if={@live_action == :collection} aria-hidden="true">/</span>
-          <span :if={@live_action == :collection} aria-current="page">My avatars</span>
-          <span :if={@live_action != :collection} aria-current="page">{breadcrumb_page(@live_action)}</span>
-        </p>
+        <MarketplaceComponents.breadcrumbs segments={forge_breadcrumb_segments(@live_action)} />
+
+        <CreditsComponents.forge_wallet_bar
+          credits={@credits}
+          credits_limit={@credits_limit}
+          pack_cost={@pack_cost}
+          active_action={wallet_active_action(@live_action)}
+          variant={wallet_variant(@live_action)}
+        />
+
+        <GachaComponents.page_hero live_action={@live_action} />
+
+        <GachaComponents.context_strip
+          live_action={@live_action}
+          credits={@credits}
+          pack_cost={@pack_cost}
+          inventory_summary={@inventory_summary}
+          watchlist_count={length(@watchlist.entries)}
+        />
 
         <%= case @live_action do %>
           <% :index -> %>
@@ -98,6 +121,10 @@ defmodule AvatarBackendWeb.ForgeLive do
               recent_pulls={@recent_pulls}
               credits={@credits}
               credits_limit={@credits_limit}
+              pack_cost={@pack_cost}
+              portrait_urls={@portrait_urls}
+              pagination={@pagination}
+              paginated_items={@paginated_items}
             />
           <% :cases -> %>
             <.cases_tab
@@ -106,6 +133,9 @@ defmodule AvatarBackendWeb.ForgeLive do
               portrait_urls={@portrait_urls}
               case_filter={@case_filter}
               watched_ids={@watchlist.ids}
+              pack_cost={@pack_cost}
+              pagination={@pagination}
+              paginated_items={@paginated_items}
             />
           <% :watchlist -> %>
             <GachaComponents.watchlist_panel entries={@watchlist.entries} />
@@ -121,12 +151,21 @@ defmodule AvatarBackendWeb.ForgeLive do
             <CreditsComponents.buy_credits_panel
               credits={@credits}
               credits_limit={@credits_limit}
+              pack_cost={@pack_cost}
               bundles={@credit_bundles}
               checkout_available={@checkout_available}
               checkout_busy={@checkout_busy}
             />
         <% end %>
+
+        <GachaComponents.footer_help />
       </div>
+
+      <GachaComponents.mobile_nav
+        active={tab_active(@live_action)}
+        inventory_total={inventory_total(@inventory_summary)}
+        watchlist_featured_count={@watchlist.featured_count}
+      />
 
       <.landing_footer authenticated={true} />
     </div>
@@ -142,47 +181,61 @@ defmodule AvatarBackendWeb.ForgeLive do
   attr :recent_pulls, :list, required: true
   attr :credits, :integer, default: nil
   attr :credits_limit, :integer, default: nil
+  attr :pack_cost, :integer, default: nil
+  attr :portrait_urls, :map, required: true
+  attr :pagination, :map, default: nil
+  attr :paginated_items, :list, default: []
 
   defp featured_tab(assigns) do
+    assigns = assign(assigns, :cases_page_path, &ForgeRoutes.index_path/1)
+
     ~H"""
     <GachaComponents.notification_banner notifications={@notifications} />
 
-    <CreditsComponents.credits_strip credits={@credits} credits_limit={@credits_limit} />
-
-    <GachaComponents.how_it_works />
-
-    <GachaComponents.featured_hero
-      :if={@banner}
-      banner={@banner}
-      watched_ids={@watched_ids}
-    />
-
-    <GachaComponents.stats_strip :if={@banner} stats={featured_stats(@stats, @banner)} />
-
-    <section class="panel gacha-machine">
+    <section class="panel gacha-machine" id="forge-open-pack">
       <div class="gacha-window">
-        <span class="gacha-label">Open a pack</span>
+        <span class="gacha-label">Step 2 · Open a pack</span>
+        <h2 class="gacha-machine-title">Get a random avatar</h2>
         <p class="gacha-pool">
-          Pull from any available collection — {@stats.booster_case.cards_per_pack} cards per pack
+          Pull from any collection that still has stock — {@stats.booster_case.cards_per_pack} cards per pack.
         </p>
-        <p class="gacha-hint">
-          Each case holds {@stats.booster_case.total_cards} cards across
-          {@stats.booster_case.total_packs} packs.
+        <p :if={is_integer(@pack_cost)} class="forge-pack-price-tag">
+          {Presenter.pack_price_tag(@pack_cost)}
         </p>
       </div>
+
+      <GachaComponents.pack_trust_strip pack_cost={@pack_cost} />
 
       <div class="actions">
         <.button
           type="button"
           phx-click="pull"
-          disabled={@pulling or not can_pull?(@stats, @banner)}
+          disabled={@pulling or not can_pull?(@stats, @banner, @credits, @pack_cost)}
           class="btn-gacha"
         >
-          {pull_label(@pulling, @stats, @banner)}
+          {pull_label(@pulling, @stats, @banner, @credits, @pack_cost)}
         </.button>
       </div>
+
       <p :if={@banner} class="gacha-hint gacha-pull-note">{@banner.pull_summary.status_label}</p>
     </section>
+
+    <GachaComponents.stats_strip :if={@banner} stats={featured_stats(@stats, @banner)} />
+
+    <.paginated_cases_section
+      :if={@banner}
+      id="forge-collections"
+      title={@banner.headline}
+      lead="Browse collections below, or open a pack above for a random pull from any in-stock case."
+      pagination={@pagination}
+      paginated_items={@paginated_items}
+      portrait_urls={@portrait_urls}
+      watched_ids={@watched_ids}
+      pack_cost={@pack_cost}
+      cases_page_path={@cases_page_path}
+      footer_link={~p"/forge/cases"}
+      footer_label={"Browse all #{@stats.total_characters} cases →"}
+    />
 
     <GachaComponents.recent_pulls_feed pulls={@recent_pulls} feed_id="forge" limit={6} />
 
@@ -215,74 +268,175 @@ defmodule AvatarBackendWeb.ForgeLive do
   attr :portrait_urls, :map, required: true
   attr :case_filter, :string, required: true
   attr :watched_ids, :list, required: true
+  attr :pack_cost, :integer, default: nil
+  attr :pagination, :map, default: nil
+  attr :paginated_items, :list, default: []
 
   defp cases_tab(assigns) do
-    assigns = assign(assigns, :visible_characters, filtered_characters(assigns))
+    assigns =
+      assign(assigns, :cases_page_path, fn page ->
+        ForgeRoutes.cases_path(page, assigns.case_filter)
+      end)
 
     ~H"""
-    <section class="panel">
-      <h1>All character cases</h1>
-      <p class="lead">
-        Browse every sealed case in the catalog. Open packs from any collection with stock remaining on the
-        <a href={~p"/forge"}>Forge</a>.
-      </p>
-
-      <GachaComponents.case_filter_tabs active={@case_filter} />
+    <section class="panel forge-cases-intro">
+      <GachaComponents.case_filter_tabs active={@case_filter} stats={@stats} />
 
       <div :if={@stats.categories != []} class="category-grid">
         <article :for={category <- @stats.categories} class="category-card">
           <h3>{category.name}</h3>
-          <p>{category.remaining} / {category.total} cards left</p>
-          <p class="job-subtitle">{category.characters} cases · {category.variations_per_character} print runs</p>
+          <p>{category.remaining} cards left of {category.total}</p>
+          <p class="job-subtitle">{category.characters} collections</p>
         </article>
       </div>
 
-      <p :if={@visible_characters == []} class="gacha-empty-inline">
-        No cases match this filter. Try another tab.
+      <p class="marketplace-collection-tip" role="note">
+        Tap ☆ Watch to save a collection. When you're ready,
+        <a href={~p"/forge"} class="marketplace-link">open a pack</a>
+        on the Open tab — each pack pulls from any in-stock collection.
+      </p>
+    </section>
+
+    <.paginated_cases_section
+      id="forge-cases"
+      title="All character cases"
+      pagination={@pagination}
+      paginated_items={@paginated_items}
+      portrait_urls={@portrait_urls}
+      watched_ids={@watched_ids}
+      pack_cost={@pack_cost}
+      cases_page_path={@cases_page_path}
+      empty_message="No cases match this filter. Try In stock or All."
+    />
+    """
+  end
+
+  attr :id, :string, required: true
+  attr :title, :string, required: true
+  attr :lead, :string, default: nil
+  attr :pagination, :map, default: nil
+  attr :paginated_items, :list, default: []
+  attr :portrait_urls, :map, required: true
+  attr :watched_ids, :list, required: true
+  attr :cases_page_path, :any, required: true
+  attr :pack_cost, :integer, default: nil
+  attr :empty_message, :string, default: nil
+  attr :footer_link, :string, default: nil
+  attr :footer_label, :string, default: nil
+
+  defp paginated_cases_section(assigns) do
+    ~H"""
+    <section
+      id={@id}
+      class="panel marketplace-index-section"
+      phx-hook="PaginationScroll"
+      data-page={@pagination && @pagination.page}
+    >
+      <div class="marketplace-collection-toolbar">
+        <div>
+          <span class="gacha-label">Collections</span>
+          <h2 class="rotation-hero-title">{@title}</h2>
+          <p :if={@lead} class="rotation-hero-lead">{@lead}</p>
+        </div>
+        <p :if={@pagination} class="marketplace-toolbar-count">
+          {@pagination.total} collections
+        </p>
+      </div>
+
+      <.pagination_summary
+        :if={@pagination}
+        pagination={@pagination}
+        noun="collections"
+        summary_id={"#{@id}-status"}
+        summary_class="marketplace-results-meta"
+      />
+
+      <p class="marketplace-collection-tip" role="note">
+        Each collection is a sealed case with limited packs. Sold-out cases stay visible but can't be opened.
+        <span :if={is_integer(@pack_cost)}> Opening a pack costs {Presenter.pack_price_tag(@pack_cost)}.</span>
       </p>
 
-      <div class="case-grid">
-        <article
-          :for={character <- @visible_characters}
-          class={[
-            "case-card",
-            character.exhausted && "case-card-exhausted"
-          ]}
-        >
-          <div class="case-card-media">
-            <img
-              :if={@portrait_urls[character.id]}
-              src={@portrait_urls[character.id]}
-              alt={character.name}
-              loading="lazy"
-            />
-            <div :if={is_nil(@portrait_urls[character.id])} class="rotation-card-placeholder" aria-hidden="true" />
-          </div>
-          <div class="case-card-head">
-            <h3>{character.name}</h3>
-            <span :if={character.exhausted} class="status-pill cancelled">sold out</span>
-            <span :if={not character.exhausted} class="status-pill completed">available</span>
-          </div>
-          <p class="job-subtitle">{format_category(character.category)}</p>
-          <p class="case-progress">
-            {character.remaining} / {character.capacity} cards ·
-            {character.packs_remaining} / {character.packs_total} packs left
-          </p>
-          <div class="progress-bar" aria-hidden="true">
-            <div class="progress-fill" style={"width: #{case_progress_percent(character)}%"} />
-          </div>
-          <div class="rotation-card-actions">
-            <a href={~p"/marketplace/characters/#{character.id}"} class="gacha-inline-link">
-              Marketplace listings
-            </a>
-            <GachaComponents.watch_button
-              character_id={character.id}
-              watched={character.id in @watched_ids}
-            />
-          </div>
-        </article>
+      <p :if={@paginated_items == [] and @empty_message} class="gacha-empty-inline">
+        {@empty_message}
+      </p>
+
+      <div :if={@paginated_items != []} class="case-grid">
+        <.case_card
+          :for={character <- @paginated_items}
+          character={character}
+          portrait_urls={@portrait_urls}
+          watched_ids={@watched_ids}
+          pack_cost={@pack_cost}
+        />
       </div>
+
+      <.pagination_nav
+        :if={@pagination}
+        id={"#{@id}-pagination"}
+        page={@pagination.page}
+        total_pages={@pagination.total_pages}
+        page_path={@cases_page_path}
+        aria_label="Collection pages"
+        labelledby={"#{@id}-status"}
+      />
+
+      <p :if={@footer_link && @footer_label} class="rotation-banner-foot">
+        <a href={@footer_link} class="gacha-inline-link">{@footer_label}</a>
+      </p>
     </section>
+    """
+  end
+
+  attr :character, :map, required: true
+  attr :portrait_urls, :map, required: true
+  attr :watched_ids, :list, required: true
+  attr :pack_cost, :integer, default: nil
+
+  defp case_card(assigns) do
+    ~H"""
+    <article class={["case-card", @character.exhausted && "case-card-exhausted"]}>
+      <div class="case-card-media">
+        <img
+          :if={@portrait_urls[@character.id]}
+          src={@portrait_urls[@character.id]}
+          alt={@character.name}
+          loading="lazy"
+        />
+        <div :if={is_nil(@portrait_urls[@character.id])} class="rotation-card-placeholder" aria-hidden="true" />
+        <span :if={is_integer(@pack_cost) and not @character.exhausted} class="forge-case-price-badge">
+          {Presenter.pack_price_tag(@pack_cost)}
+        </span>
+      </div>
+      <div class="case-card-head">
+        <h3>{@character.name}</h3>
+        <span :if={@character.exhausted} class="status-pill cancelled">Sold out</span>
+        <span :if={not @character.exhausted} class="status-pill completed">In stock</span>
+      </div>
+      <p class="job-subtitle">{format_category(@character.category)}</p>
+      <p class="case-progress">{Presenter.case_stock_status(@character)}</p>
+      <p :if={Presenter.case_stock_detail(@character)} class="gacha-hint">
+        {Presenter.case_stock_detail(@character)}
+      </p>
+      <div class="progress-bar" aria-hidden="true">
+        <div class="progress-fill" style={"width: #{case_progress_percent(@character)}%"} />
+      </div>
+      <div class="rotation-card-actions">
+        <a
+          :if={not @character.exhausted}
+          href={~p"/forge"}
+          class="gacha-inline-link"
+        >
+          Open packs
+        </a>
+        <a href={~p"/marketplace/characters/#{@character.id}"} class="gacha-inline-link">
+          Shop listings
+        </a>
+        <GachaComponents.watch_button
+          character_id={@character.id}
+          watched={@character.id in @watched_ids}
+        />
+      </div>
+    </article>
     """
   end
 
@@ -296,30 +450,19 @@ defmodule AvatarBackendWeb.ForgeLive do
     assigns = assign(assigns, :collection_page_path, &CollectionRoutes.collection_path/1)
 
     ~H"""
+    <MarketplaceComponents.inventory_quick_bar
+      :if={@inventory_summary && @inventory_summary["total"] > 0}
+      total={@inventory_summary["total"]}
+      listed={@inventory_summary["listed"] || 0}
+      summary_label={@inventory_summary["summaryLabel"]}
+    />
+
     <section
       id="forge-collection-results"
       class="panel"
       phx-hook="PaginationScroll"
       data-page={@pagination && @pagination.page}
     >
-      <h1>My avatars</h1>
-      <p class="lead">
-        Your inventory — like a game bag or collection shelf. Sell on the marketplace, track purchases and sales, or keep collecting.
-      </p>
-
-      <nav class="gacha-collection-shortcuts" aria-label="Marketplace shortcuts">
-        <a href={~p"/marketplace/sell"} class="gacha-collection-shortcut gacha-collection-shortcut-primary">
-          Sell an avatar
-        </a>
-        <a href={~p"/marketplace/my#purchases"} class="gacha-collection-shortcut">Purchases</a>
-        <a href={~p"/marketplace/my#sales"} class="gacha-collection-shortcut">Sales</a>
-        <a href={~p"/marketplace/my"} class="gacha-collection-shortcut">My activity</a>
-      </nav>
-
-      <p :if={@inventory_summary && @inventory_summary["total"] > 0} class="gacha-inventory-summary" role="status">
-        {@inventory_summary["summaryLabel"]}
-      </p>
-
       <div :if={@collection == []} class="gacha-empty">
         <p>No avatars yet.</p>
         <p class="gacha-empty-hint">
@@ -337,6 +480,15 @@ defmodule AvatarBackendWeb.ForgeLive do
         </nav>
         <a href={~p"/forge"} class="btn-gacha-link">Open your first pack</a>
       </div>
+
+      <nav :if={@collection != []} class="gacha-collection-shortcuts" aria-label="Marketplace shortcuts">
+        <a href={~p"/marketplace/sell"} class="gacha-collection-shortcut gacha-collection-shortcut-primary">
+          Sell an avatar
+        </a>
+        <a href={~p"/marketplace/my#purchases"} class="gacha-collection-shortcut">Purchases</a>
+        <a href={~p"/marketplace/my#sales"} class="gacha-collection-shortcut">Sales</a>
+        <a href={~p"/marketplace/my"} class="gacha-collection-shortcut">My activity</a>
+      </nav>
 
       <.pagination_summary
         :if={@pagination}
@@ -582,10 +734,73 @@ defmodule AvatarBackendWeb.ForgeLive do
       rotation_cycle_index: cycle_index(context.banner),
       credits: credits,
       credits_limit: credits_limit,
+      pack_cost: Gacha.pack_cost(),
       credit_bundles: Enum.map(CreditBundles.list(), &CreditBundles.to_public_map/1),
       checkout_available: Stripe.configured?()
     )
     |> maybe_refresh_collection_pagination()
+    |> maybe_refresh_cases_pagination()
+  end
+
+  defp maybe_refresh_cases_pagination(socket) do
+    if socket.assigns.live_action in [:index, :cases] do
+      refresh_cases_pagination(socket, socket.assigns[:cases_page] || 1)
+    else
+      socket
+    end
+  end
+
+  defp finalize_cases_pagination(socket, params) do
+    pagination = cases_pagination(socket, Pagination.parse_page(params["page"]))
+
+    path_fn =
+      case socket.assigns.live_action do
+        :index -> &ForgeRoutes.index_path/1
+        :cases -> fn page -> ForgeRoutes.cases_path(page, socket.assigns.case_filter) end
+      end
+
+    PaginationLive.finalize(socket, params["page"], pagination, path_fn)
+    |> case do
+      {:ok, socket} -> {:ok, assign(socket, :cases_page, pagination.page)}
+      other -> other
+    end
+  end
+
+  defp refresh_cases_pagination(socket, page) do
+    pagination = cases_pagination(socket, page)
+
+    path_fn =
+      case socket.assigns.live_action do
+        :index -> &ForgeRoutes.index_path/1
+        :cases -> fn p -> ForgeRoutes.cases_path(p, socket.assigns.case_filter) end
+      end
+
+    socket
+    |> assign(:cases_page, pagination.page)
+    |> PaginationLive.assign_view(pagination, path_fn)
+  end
+
+  defp cases_pagination(socket, page) do
+    socket
+    |> cases_feed()
+    |> Pagination.paginate(page, Pagination.per_page(:collections))
+  end
+
+  defp cases_feed(socket) do
+    characters = socket.assigns.stats.characters
+
+    case socket.assigns.live_action do
+      :cases ->
+        filtered_characters(%{stats: %{characters: characters}, case_filter: socket.assigns.case_filter})
+
+      :index ->
+        prioritize_characters(characters)
+    end
+  end
+
+  defp prioritize_characters(characters) do
+    {available, sold_out} = Enum.split_with(characters, &(not &1.exhausted))
+    available ++ sold_out
   end
 
   defp maybe_refresh_collection_pagination(socket) do
@@ -668,17 +883,39 @@ defmodule AvatarBackendWeb.ForgeLive do
   defp tab_active(_), do: :featured
 
   defp page_title(:index), do: "Open Packs · Forge"
-  defp page_title(:cases), do: "All Cases · Forge"
+  defp page_title(:cases), do: "Browse Cases · Forge"
   defp page_title(:watchlist), do: "Watchlist · Forge"
-  defp page_title(:collection), do: "My avatars · Forge"
-  defp page_title(:credits), do: "Top up credits · Forge"
+  defp page_title(:collection), do: "My Avatars · Forge"
+  defp page_title(:credits), do: "Get Credits · Forge"
   defp page_title(_), do: "Gacha Forge"
 
-  defp breadcrumb_page(:cases), do: "All cases"
-  defp breadcrumb_page(:watchlist), do: "Watchlist"
-  defp breadcrumb_page(:credits), do: "Credits"
-  defp breadcrumb_page(:index), do: "Open packs"
-  defp breadcrumb_page(_), do: "Forge"
+  defp forge_breadcrumb_segments(:index),
+    do: [{"Home", ~p"/"}, {"Forge", ~p"/forge"}, {"Open packs", nil}]
+
+  defp forge_breadcrumb_segments(:cases),
+    do: [{"Home", ~p"/"}, {"Forge", ~p"/forge"}, {"Browse cases", nil}]
+
+  defp forge_breadcrumb_segments(:watchlist),
+    do: [{"Home", ~p"/"}, {"Forge", ~p"/forge"}, {"Watchlist", nil}]
+
+  defp forge_breadcrumb_segments(:collection),
+    do: [{"Home", ~p"/"}, {"Forge", ~p"/forge"}, {"My avatars", nil}]
+
+  defp forge_breadcrumb_segments(:credits),
+    do: [{"Home", ~p"/"}, {"Forge", ~p"/forge"}, {"Get credits", nil}]
+
+  defp forge_breadcrumb_segments(_),
+    do: [{"Home", ~p"/"}, {"Forge", ~p"/forge"}]
+
+  defp inventory_total(%{"total" => total}) when is_integer(total), do: total
+  defp inventory_total(_), do: 0
+
+  defp wallet_active_action(:credits), do: :credits
+  defp wallet_active_action(:collection), do: :collection
+  defp wallet_active_action(_), do: nil
+
+  defp wallet_variant(:credits), do: :compact
+  defp wallet_variant(_), do: :full
 
   defp featured_stats(stats, banner) do
     Map.put(stats, :pool_summary, banner.pool_summary)
@@ -692,22 +929,32 @@ defmodule AvatarBackendWeb.ForgeLive do
     end
   end
 
-  defp can_pull?(%{remaining_collectibles: remaining}, banner)
+  defp can_pull?(%{remaining_collectibles: remaining}, banner, credits, pack_cost)
        when is_integer(remaining) and remaining > 0 do
-    banner != nil and banner.pull_summary.can_pull
+    can_afford =
+      not is_integer(credits) or not is_integer(pack_cost) or credits >= pack_cost
+
+    banner != nil and banner.pull_summary.can_pull and can_afford
   end
 
-  defp can_pull?(_, _), do: false
+  defp can_pull?(_, _, _, _), do: false
 
-  defp pull_label(true, _, _), do: "Opening pack…"
+  defp pull_label(true, _, _, _, _), do: "Opening pack…"
 
-  defp pull_label(_, %{remaining_collectibles: 0}, _), do: "All cases empty"
+  defp pull_label(_, %{remaining_collectibles: 0}, _, _, _), do: "All cases empty"
 
-  defp pull_label(_, _, nil), do: "Open a pack"
+  defp pull_label(_, _, _, credits, pack_cost)
+       when is_integer(credits) and is_integer(pack_cost) and credits < pack_cost do
+    "Need #{Presenter.format_credits(pack_cost)}"
+  end
 
-  defp pull_label(_, _, %{pull_summary: %{can_pull: true}}), do: "Open a pack"
+  defp pull_label(_, _, nil, _, pack_cost) when is_integer(pack_cost),
+    do: "Open a pack · #{Presenter.format_credits(pack_cost)}"
 
-  defp pull_label(_, _, _), do: "All collections sold out"
+  defp pull_label(_, _, %{pull_summary: %{can_pull: true}}, _, pack_cost) when is_integer(pack_cost),
+    do: "Open a pack · #{Presenter.format_credits(pack_cost)}"
+
+  defp pull_label(_, _, _, _, _), do: "All collections sold out"
 
   defp pull_error(:sold_out), do: "Every sealed case has been fully opened"
   defp pull_error(:catalog_not_found), do: "Gacha catalog is missing"

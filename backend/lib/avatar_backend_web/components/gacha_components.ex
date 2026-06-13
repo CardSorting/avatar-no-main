@@ -3,23 +3,35 @@ defmodule AvatarBackendWeb.GachaComponents do
   use AvatarBackendWeb, :html
 
   alias AvatarBackendWeb.AuthReturnTo
+  alias AvatarBackendWeb.LegalComponents
+  alias AvatarBackend.Marketplace.Presenter
+
+  @featured_display_limit 6
 
   attr :active, :atom, required: true
   attr :watchlist_featured_count, :integer, default: 0
+  attr :inventory_total, :integer, default: 0
 
   def nav_tabs(assigns) do
     ~H"""
-    <nav class="gacha-tabs" aria-label="Forge sections">
-      <.tab_link label="Open packs" to={~p"/forge"} active={@active == :featured} />
-      <.tab_link label="All cases" to={~p"/forge/cases"} active={@active == :cases} />
-      <.tab_link
-        label={watchlist_tab_label(@watchlist_featured_count)}
-        to={~p"/forge/watchlist"}
-        active={@active == :watchlist}
-        badge={@watchlist_featured_count > 0}
-      />
-      <.tab_link label="My avatars" to={~p"/forge/collection"} active={@active == :collection} />
-      <.tab_link label="Credits" to={~p"/forge/credits"} active={@active == :credits} />
+    <nav class="gacha-tabs marketplace-tabs" aria-label="Forge sections">
+      <div class="marketplace-tabs-scroll">
+        <.tab_link label="Open packs" to={~p"/forge"} active={@active == :featured} />
+        <.tab_link label="Browse cases" to={~p"/forge/cases"} active={@active == :cases} />
+        <.tab_link
+          label={watchlist_tab_label(@watchlist_featured_count)}
+          to={~p"/forge/watchlist"}
+          active={@active == :watchlist}
+          badge={@watchlist_featured_count}
+        />
+        <.tab_link
+          label="My avatars"
+          to={~p"/forge/collection"}
+          active={@active == :collection}
+          badge={@inventory_total}
+        />
+        <.tab_link label="Get credits" to={~p"/forge/credits"} active={@active == :credits} />
+      </div>
     </nav>
     """
   end
@@ -27,15 +39,234 @@ defmodule AvatarBackendWeb.GachaComponents do
   attr :label, :string, required: true
   attr :to, :string, required: true
   attr :active, :boolean, default: false
-  attr :badge, :boolean, default: false
+  attr :badge, :integer, default: 0
 
   defp tab_link(assigns) do
     ~H"""
-    <a href={@to} class={["gacha-tab", @active && "gacha-tab-active", @badge && "gacha-tab-badge"]}>
+    <a
+      href={@to}
+      class={["gacha-tab", @active && "gacha-tab-active", @badge > 0 && "gacha-tab-badge"]}
+      aria-current={if @active, do: "page", else: false}
+    >
       {@label}
+      <span :if={@badge > 0} class="marketplace-tab-badge">{@badge}</span>
     </a>
     """
   end
+
+  attr :live_action, :atom, required: true
+
+  def page_hero(assigns) do
+    {kicker, title, copy} = forge_page_hero_copy(assigns.live_action)
+    assigns = assigns |> assign(:kicker, kicker) |> assign(:title, title) |> assign(:copy, copy)
+
+    ~H"""
+    <section class="marketplace-page-hero forge-page-hero">
+      <p class="landing-section-kicker">{@kicker}</p>
+      <h1 class="landing-section-title">{@title}</h1>
+      <p :if={@copy} class="landing-section-copy">{@copy}</p>
+    </section>
+    """
+  end
+
+  attr :live_action, :atom, required: true
+  attr :credits, :integer, default: nil
+  attr :pack_cost, :integer, default: nil
+  attr :inventory_summary, :map, default: nil
+  attr :watchlist_count, :integer, default: 0
+
+  def context_strip(assigns) do
+    total = get_in(assigns.inventory_summary || %{}, ["total"]) || 0
+    listed = get_in(assigns.inventory_summary || %{}, ["listed"]) || 0
+    summary_label = get_in(assigns.inventory_summary || %{}, ["summaryLabel"])
+    low_balance? = low_balance?(assigns.credits, assigns.pack_cost)
+
+    assigns =
+      assigns
+      |> assign(:inventory_total, total)
+      |> assign(:inventory_listed, listed)
+      |> assign(:summary_label, summary_label)
+      |> assign(:low_balance?, low_balance?)
+
+    ~H"""
+    <div :if={show_context_strip?(assigns)} class="marketplace-context panel forge-context" role="status">
+      <%= cond do %>
+        <% @live_action == :credits -> %>
+          <p class="forge-context-copy">
+            Choose a bundle below. Credits pay for pack opens and marketplace bids — outbid? Credits return instantly.
+          </p>
+        <% @live_action == :watchlist and @watchlist_count == 0 -> %>
+          <details class="marketplace-context-details" open>
+            <summary>Save collections you like</summary>
+            <ol class="marketplace-context-steps">
+              <li><a href={~p"/forge/cases"}>Browse cases</a> and tap ☆ Watch on any collection</li>
+              <li>We highlight watched collections when they still have packs left</li>
+              <li><a href={~p"/forge"}>Open a pack</a> when you're ready</li>
+            </ol>
+          </details>
+        <% @inventory_total > 0 -> %>
+          <div class="marketplace-context-row">
+            <div>
+              <strong>Your avatars</strong>
+              <p class="marketplace-context-meta">{@summary_label}</p>
+            </div>
+            <div class="marketplace-context-actions">
+              <a href={~p"/forge/collection"} class="marketplace-link">View all</a>
+              <a
+                :if={@inventory_listed < @inventory_total}
+                href={~p"/marketplace/sell"}
+                class="marketplace-link"
+              >
+                Sell on marketplace
+              </a>
+            </div>
+          </div>
+        <% @low_balance? -> %>
+          <div class="marketplace-context-row">
+            <div>
+              <strong>Need more credits?</strong>
+              <p class="marketplace-context-meta">
+                {Presenter.forge_low_balance_message(@credits, @pack_cost)}
+              </p>
+            </div>
+            <a href={~p"/forge/credits"} class="marketplace-wallet-action marketplace-wallet-action-primary">
+              Add credits
+            </a>
+          </div>
+        <% @live_action == :index -> %>
+          <details class="marketplace-context-details" open>
+            <summary>New here? Start in 3 steps</summary>
+            <ol class="marketplace-context-steps">
+              <li><a href={~p"/forge/credits"}>Add credits</a> to your balance</li>
+              <li><a href={~p"/forge"}>Open a pack</a> for a random avatar</li>
+              <li><a href={~p"/forge/collection"}>Check My avatars</a> when the image is ready</li>
+            </ol>
+          </details>
+      <% end %>
+    </div>
+    """
+  end
+
+  attr :active, :atom, required: true
+  attr :inventory_total, :integer, default: 0
+  attr :watchlist_featured_count, :integer, default: 0
+
+  def mobile_nav(assigns) do
+    ~H"""
+    <nav class="marketplace-mobile-nav forge-mobile-nav" aria-label="Forge quick navigation">
+      <a
+        href={~p"/forge"}
+        class={["marketplace-mobile-nav-link", @active == :featured && "marketplace-mobile-nav-active"]}
+      >
+        <span class="marketplace-mobile-nav-icon" aria-hidden="true">🎴</span>
+        Open
+      </a>
+      <a
+        href={~p"/forge/cases"}
+        class={["marketplace-mobile-nav-link", @active == :cases && "marketplace-mobile-nav-active"]}
+      >
+        <span class="marketplace-mobile-nav-icon" aria-hidden="true">▦</span>
+        Browse
+      </a>
+      <a
+        href={~p"/forge/collection"}
+        class={["marketplace-mobile-nav-link", @active == :collection && "marketplace-mobile-nav-active"]}
+      >
+        <span class="marketplace-mobile-nav-icon" aria-hidden="true">★</span>
+        Avatars
+        <span class="marketplace-mobile-nav-badge" hidden={@inventory_total == 0}>{@inventory_total}</span>
+      </a>
+      <a
+        href={~p"/forge/credits"}
+        class={["marketplace-mobile-nav-link", @active == :credits && "marketplace-mobile-nav-active"]}
+      >
+        <span class="marketplace-mobile-nav-icon" aria-hidden="true">+</span>
+        Credits
+      </a>
+    </nav>
+    """
+  end
+
+  def footer_help(assigns) do
+    ~H"""
+    <footer class="marketplace-footer-help panel forge-footer-help">
+      <h2>Common questions</h2>
+      <details class="marketplace-help-details">
+        <summary>What are credits?</summary>
+        <p>
+          Credits are the in-app currency. You spend them to open packs in the Forge and to bid on marketplace auctions.
+          If you're outbid, credits return to your balance automatically.
+        </p>
+      </details>
+      <details class="marketplace-help-details">
+        <summary>How much does a pack cost?</summary>
+        <p>
+          Each pack costs a fixed number of credits (shown on the Open packs tab). One pack gives you one random avatar
+          from any collection that still has stock.
+        </p>
+      </details>
+      <details class="marketplace-help-details">
+        <summary>Where does my avatar go?</summary>
+        <p>
+          After opening a pack, your avatar appears in
+          <a href={~p"/forge/collection"} class="marketplace-link">My avatars</a>
+          while the image generates. You can sell it on the
+          <a href={~p"/marketplace/sell"} class="marketplace-link">marketplace</a> anytime.
+        </p>
+      </details>
+      <details class="marketplace-help-details">
+        <summary>What's the difference between Open packs and Browse cases?</summary>
+        <p>
+          <strong>Open packs</strong> gives you a random pull from the full catalog.
+          <strong>Browse cases</strong> lets you explore each collection's stock before you open.
+        </p>
+      </details>
+      <LegalComponents.footer_links />
+    </footer>
+    """
+  end
+
+  defp forge_page_hero_copy(:index) do
+    {"🎴 FORGE", "Open a pack",
+     "Spend credits to reveal a random avatar from any collection that still has stock."}
+  end
+
+  defp forge_page_hero_copy(:cases) do
+    {"🎴 FORGE", "Browse cases",
+     "Explore every character collection, filter by stock, and watch the ones you care about."}
+  end
+
+  defp forge_page_hero_copy(:watchlist) do
+    {"🎴 FORGE", "Watchlist", "Saved collections — we'll highlight when they still have packs to open."}
+  end
+
+  defp forge_page_hero_copy(:collection) do
+    {"🎴 FORGE", "My avatars",
+     "Your inventory. Sell on the marketplace, track listings, or keep collecting."}
+  end
+
+  defp forge_page_hero_copy(:credits) do
+    {"🎴 FORGE", "Get credits",
+     "Top up your balance for pack opens and marketplace bids."}
+  end
+
+  defp forge_page_hero_copy(_), do: {"🎴 FORGE", "Forge", nil}
+
+  defp show_context_strip?(%{live_action: :cases}), do: false
+  defp show_context_strip?(%{live_action: :collection}), do: false
+
+  defp show_context_strip?(%{live_action: :credits}), do: true
+  defp show_context_strip?(%{live_action: :watchlist, watchlist_count: 0}), do: true
+  defp show_context_strip?(%{inventory_total: total}) when total > 0, do: true
+  defp show_context_strip?(%{low_balance?: true}), do: true
+  defp show_context_strip?(%{live_action: :index}), do: true
+  defp show_context_strip?(_), do: false
+
+  defp low_balance?(credits, pack_cost)
+       when is_integer(credits) and is_integer(pack_cost),
+       do: credits < pack_cost
+
+  defp low_balance?(_, _), do: false
 
   attr :character_id, :string, required: true
   attr :watched, :boolean, default: false
@@ -234,14 +465,10 @@ defmodule AvatarBackendWeb.GachaComponents do
   def watchlist_panel(assigns) do
     ~H"""
     <section class="panel">
-      <h1>Watchlist</h1>
-      <p class="lead">
-        Save collections you care about. We highlight when they still have stock available.
-      </p>
-
       <div :if={@entries == []} class="gacha-empty">
         <p>No watched collections yet.</p>
-        <a href={~p"/forge/cases"} class="btn-gacha-link">Browse all cases</a>
+        <p class="gacha-empty-hint">Browse cases and tap ☆ Watch on collections you want to track.</p>
+        <a href={~p"/forge/cases"} class="btn-gacha-link">Browse cases</a>
       </div>
 
       <div :if={@entries != []} class="watchlist-grid">
@@ -300,20 +527,31 @@ defmodule AvatarBackendWeb.GachaComponents do
     ~H"""
     <div :if={@stats} class="gacha-stats-strip">
       <article class="gacha-stat-card">
-        <span class="gacha-stat-label">Pool stock</span>
+        <span class="gacha-stat-label">Featured now</span>
         <strong>{@stats.pool_summary.featured_slots_label}</strong>
       </article>
       <article class="gacha-stat-card">
-        <span class="gacha-stat-label">Global stock</span>
+        <span class="gacha-stat-label">Cards left</span>
         <strong>{@stats.remaining_collectibles} / {@stats.total_collectibles}</strong>
       </article>
       <article class="gacha-stat-card">
-        <span class="gacha-stat-label">Case format</span>
-        <strong>
-          {@stats.booster_case.boxes_per_case}×{@stats.booster_case.packs_per_box}×{@stats.booster_case.cards_per_pack}
-        </strong>
+        <span class="gacha-stat-label">Cards per pack</span>
+        <strong>{@stats.booster_case.cards_per_pack}</strong>
       </article>
     </div>
+    """
+  end
+
+  attr :pack_cost, :integer, default: nil
+
+  def pack_trust_strip(assigns) do
+    ~H"""
+    <ul class="marketplace-trust-strip" aria-label="What happens when you open a pack">
+      <li :if={is_integer(@pack_cost)}>{Presenter.pack_open_cost_label(@pack_cost)}</li>
+      <li>Random avatar from any in-stock collection</li>
+      <li>Added to My avatars when the image finishes</li>
+      <li>Sell on the marketplace anytime</li>
+    </ul>
     """
   end
 
@@ -321,25 +559,43 @@ defmodule AvatarBackendWeb.GachaComponents do
   attr :watched_ids, :list, default: []
 
   def featured_hero(assigns) do
+    visible_characters = featured_display_characters(assigns.banner.characters)
+    total_characters = length(assigns.banner.characters)
+
+    assigns =
+      assigns
+      |> assign(:visible_characters, visible_characters)
+      |> assign(:total_characters, total_characters)
+
     ~H"""
     <section class="panel rotation-hero">
       <div class="rotation-hero-top">
         <div>
-          <span class="gacha-label rotation-hero-badge">All collections</span>
+          <span class="gacha-label rotation-hero-badge">Featured collections</span>
           <h1 class="rotation-hero-title">{@banner.headline}</h1>
-          <p class="rotation-hero-lead">{@banner.subheadline}</p>
-          <p class="rotation-hero-meta">{@banner.roster_size} total collections</p>
+          <p class="rotation-hero-lead">
+            Open packs from any collection with stock. Pulls draw from the full catalog — these are highlights to explore first.
+          </p>
+          <p class="rotation-hero-meta">
+            Showing {length(@visible_characters)} of {@total_characters} collections
+          </p>
           <p :if={@banner.pull_summary.odds_label} class="rotation-odds-label">{@banner.pull_summary.odds_label}</p>
         </div>
       </div>
 
       <div class="rotation-banner-grid">
         <.featured_card
-          :for={character <- @banner.characters}
+          :for={character <- @visible_characters}
           character={character}
           watched={character.id in @watched_ids}
         />
       </div>
+
+      <p :if={@total_characters > length(@visible_characters)} class="rotation-banner-foot">
+        <a href={~p"/forge/cases"} class="gacha-inline-link">
+          Browse all {@total_characters} cases →
+        </a>
+      </p>
 
       <p class="gacha-hint rotation-banner-foot">
         {@banner.pull_summary.status_label}
@@ -504,12 +760,17 @@ defmodule AvatarBackendWeb.GachaComponents do
   end
 
   attr :active, :string, required: true
+  attr :stats, :map, default: nil
 
   def case_filter_tabs(assigns) do
+    counts = case_filter_counts(assigns.stats)
+
+    assigns = assign(assigns, :filters, case_filters(counts))
+
     ~H"""
     <div class="gacha-filter-tabs" role="tablist" aria-label="Filter cases">
       <button
-        :for={{id, label} <- case_filters()}
+        :for={{id, label} <- @filters}
         type="button"
         phx-click="filter_cases"
         phx-value-filter={id}
@@ -523,13 +784,25 @@ defmodule AvatarBackendWeb.GachaComponents do
     """
   end
 
-  defp case_filters do
+  defp case_filters(counts) do
     [
-      {"all", "All cases"},
-      {"available", "Available"},
-      {"sold_out", "Sold out"}
+      {"all", filter_tab_label("All", counts.all)},
+      {"available", filter_tab_label("In stock", counts.available)},
+      {"sold_out", filter_tab_label("Sold out", counts.sold_out)}
     ]
   end
+
+  defp filter_tab_label(name, count) when is_integer(count), do: "#{name} (#{count})"
+  defp filter_tab_label(name, _), do: name
+
+  defp case_filter_counts(%{characters: characters}) when is_list(characters) do
+    available = Enum.count(characters, &(not &1.exhausted))
+    sold_out = length(characters) - available
+
+    %{all: length(characters), available: available, sold_out: sold_out}
+  end
+
+  defp case_filter_counts(_), do: %{all: 0, available: 0, sold_out: 0}
 
   attr :character, :map, required: true
   attr :watched, :boolean, default: false
@@ -672,19 +945,19 @@ defmodule AvatarBackendWeb.GachaComponents do
       <summary>How the Forge works</summary>
       <ol class="gacha-faq-list">
         <li>
-          <strong>All collections</strong> — Every character collection is always visible. Open packs from
-          any collection that still has stock.
+          <strong>Add credits</strong> — Credits pay for pack opens and marketplace bids.
+          <a href={~p"/forge/credits"}>Get credits</a> anytime from the tab above.
         </li>
         <li>
-          <strong>Sealed cases</strong> — Each character has a fixed number of cards in its case. Opening a
-          pack uses one card from that case.
+          <strong>Open a pack</strong> — One tap opens a random avatar from any collection that still has stock.
+          Your new avatar appears in <a href={~p"/forge/collection"}>My avatars</a>.
         </li>
         <li>
-          <strong>Sold out</strong> — When a case is fully opened, it stays in the catalog marked as sold out.
-          Browse <a href={~p"/forge/cases"}>All cases</a> to see what's still available.
+          <strong>Browse cases</strong> — Every character has a sealed case with limited stock.
+          Check <a href={~p"/forge/cases"}>Browse cases</a> to see what's in stock or sold out.
         </li>
         <li>
-          <strong>Watchlist</strong> — Tap ☆ Watch on any case to save it to your watchlist.
+          <strong>Watchlist</strong> — Tap ☆ Watch on a case to get alerts when it still has packs left.
         </li>
       </ol>
     </details>
@@ -693,6 +966,13 @@ defmodule AvatarBackendWeb.GachaComponents do
 
   defp card_class(%{status: "sold_out"}), do: "rotation-banner-card-exhausted"
   defp card_class(_), do: nil
+
+  defp featured_display_characters(characters) when is_list(characters) do
+    {available, sold_out} = Enum.split_with(characters, &(&1.status == "live"))
+    (available ++ sold_out) |> Enum.take(@featured_display_limit)
+  end
+
+  defp featured_display_characters(_), do: []
 
   defp badge_class(%{status: "live"}), do: "rotation-card-badge-live"
   defp badge_class(%{status: "sold_out"}), do: "rotation-card-badge-sold"

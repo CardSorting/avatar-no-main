@@ -241,6 +241,12 @@ defmodule AvatarBackend.Avatar do
   defp normalize_model(model) when is_binary(model) and model != "", do: model
   defp normalize_model(_model), do: "google/gemini-2.5-flash-image"
 
+  @doc "Credit cost for an avatar action and upstream model."
+  def credit_cost(action \\ "generate", model \\ nil) do
+    action = if action in ["edit", "generate"], do: action, else: "generate"
+    get_credit_cost(action, normalize_model(model))
+  end
+
   defp get_credit_cost("edit", _model), do: 2
   defp get_credit_cost(_, "google/nano-banana-2-hd"), do: 20
   defp get_credit_cost(_, _), do: 10
