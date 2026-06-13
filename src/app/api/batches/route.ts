@@ -1,0 +1,65 @@
+import { NextResponse } from "next/server";
+import { requireApiUser } from "@/lib/api/auth";
+import { createBatch, createCollectionBatch } from "@/lib/batches/orchestration";
+
+/**
+ * POST /api/batches
+ * Port of AvatarBackendWeb.BatchController.create/2 (authenticated).
+ * Creates a multi-job batch and starts orchestration. Two shapes:
+ *
+ *   { "jobs": [{ "prompt": "...", "model": "..." }, ...] }            — flat batch
+ *   { "collection": { "basePrompt": "...", "tiers": [{ "edits": [...] }] } } — tiered
+ *
+ * Optional top-level "webhookUrl" delivers signed terminal/tier webhooks.
+ */
+export const dynamic = "force-dynamic";
+
+export async function POST(req: Request) {
+  const auth = await requireApiUser(req);
+  if (!auth.ok) return auth.response;
+
+  let body: Record<string, unknown>;
+  try {
+    body = (await req.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json({ error: "invalid_json" }, { status: 400 });
+  }
+
+  const webhookUrl = typeof body.webhookUrl === "string" ? body.webhookUrl : null;
+
+  let result;
+  if (body.collection && typeof body.collection === "object") {
+    const c = body.collection as Record<string, unknown>;
+    result = createCollectionBatch(auth.user.uid, {
+      basePrompt: String(c.basePrompt ?? ""),
+      baseModel: typeof c.baseModel === "string" ? c.baseModel : null,
+      collectionId: typeof c.collectionId === "string" ? c.collectionId : null,
+      tiers: Array.isArray(c.tiers)
+        ? (c.tiers as Array<Record<string, unknown>>).map((t) => ({
+            edits: Array.isArray(t.edits)
+              ? (t.edits as Array<Record<string, unknown>>).map((e) => ({
+                  prompt: String(e.prompt ?? ""),
+                  styleId: typeof e.styleId === "string" ? e.styleId : null,
+                  model: typeof e.model === "string" ? e.model : null,
+                }))
+              : [],
+          }))
+        : [],
+      webhookUrl,
+    });
+  } else if (Array.isArray(body.jobs)) {
+    result = createBatch(
+      auth.user.uid,
+      (body.jobs as Array<Record<string, unknown>>).map((j) => ({
+        prompt: String(j.prompt ?? ""),
+        model: typeof j.model === "string" ? j.model : null,
+      })),
+      { webhookUrl },
+    );
+  } else {
+    return NextResponse.json({ error: "missing_jobs_or_collection" }, { status: 400 });
+  }
+
+  if (!result.ok) return NextResponse.json({ error: result.error }, { status: 422 });
+  return NextResponse.json({ batch: result.batch }, { status: 201 });
+}

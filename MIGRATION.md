@@ -84,19 +84,32 @@ PubSub live updates would be reintroduced with SSE (see "Not yet ported").
 | `marketplace/price_history.ex`                 | `src/lib/marketplace/price-history.ts`               | **ported** (sale snapshots on settle, per-character history) |
 | `marketplace/saved_listings.ex`                | `src/lib/marketplace/saved-listings.ts`              | **ported** (per-user bookmarks toggle/list) |
 | `marketplace/settler.ex` (periodic GenServer)  | `app/api/internal/settle` (cron endpoint)            | **ported** (external scheduler / serverless pattern) |
-| `batches/{orchestrator,scheduler,recovery,webhook,limits}.ex` | —                                     | **not yet ported** (multi-job concurrency/recovery) |
+| `batches/{orchestrator,scheduler,queue,job_runner}.ex` | `src/lib/batches/orchestration/{engine,model,webhook}.ts` + `index.ts` | **ported** (multi-job concurrency, tier tree, cancel, webhooks) |
+| `batches/{batch,avatar_job,limits}.ex`         | `src/lib/batches/orchestration/model.ts`             | **ported** (data model + quotas) |
+| `batches/webhook.ex`                           | `src/lib/batches/orchestration/webhook.ts`           | **ported** (HMAC-signed terminal/tier webhooks) |
 
 ## Not yet ported (clearly marked TODOs in source)
 
-The remaining high-effort systems. Each stub file documents the exact Elixir
-modules to follow and the recommended order:
+The migration is now **feature-complete** against the live Elixir backend's
+core systems. The remaining gaps are narrow, non-core, and documented here:
 
-1. **Multi-job batch orchestration** — `batches/{orchestrator,scheduler,
-   recovery,webhook,limits}.ex` (per-user/global concurrency, retry, recovery,
-   collection batches, webhooks). The single-job forge path is ported; the
-   collection-batch automation is not.
+1. **Batch crash recovery** — `batches/recovery.ex` reconciled in-flight jobs
+   after a BEAM node restart (re-activating recoverable children, restoring
+   scheduler slots). The TS orchestration engine is in-process and in-memory, so
+   on a server restart unfinished batches are lost rather than recovered. The
+   engine already models the `waiting`/`in_flight` reconciliation needed; durable
+   recovery would persist batches/jobs (the Firestore doc-store pattern applies)
+   and replay them on boot. Not yet wired.
+2. **Programmatic-generation recipe expander** — `batches/programmatic_
+   generation.ex` (declarative collection recipes → job specs with preview/
+   dry-run). The orchestration engine and `createCollectionBatch` accept the
+   expanded job/tier shape directly; the large declarative recipe DSL on top is
+   not ported.
 
-This is now the only substantial system left unported. Every persistent store
+Everything else — gacha core + welfare, ledger, marketplace (incl. price
+history / saved listings / auto-settlement), single + multi-job generation with
+concurrency caps and tiered collection trees, Firestore persistence, Stripe
+payments, and SSE realtime — is ported and verified. Every persistent store
 (ledger, registry, **stock**, marketplace, price-history, saved-listings,
 welfare) supports both the dev file backend and Firestore.
 
@@ -139,6 +152,18 @@ welfare) supports both the dev file backend and Firestore.
   persists (B2 SigV4 in prod, local file in dev) → registry finalizes the
   instance. Failures release the claim and refund. `POST /api/avatar` is the
   synchronous single-image variant. `OPENROUTER_MOCK=1` runs it offline.
+- **Multi-job batch orchestration**: `POST /api/batches` starts a flat batch
+  (`jobs`) or a tiered collection batch (`collection` = 1 base render + N tiers
+  of style edits). The in-process engine (port of orchestrator + scheduler +
+  queue + job_runner) enforces global + per-user concurrency caps (a capped user
+  doesn't head-of-line block others), runs each job through the generation
+  pipeline, and activates `waiting` edit jobs to `pending` — inheriting the
+  parent's image as their reference — only when the base completes. Counts,
+  `batch_progress`, per-job `avatar_started/completed/failed/queued`,
+  `collection_tier_completed`, and terminal `batch_completed/failed/cancelled`
+  broadcast on the SSE bus; terminal + tier events fire HMAC-signed webhooks
+  (`BATCH_WEBHOOK_SECRET`). `GET /api/batches/:id` returns jobs + collection
+  metrics + progress; `POST /api/batches/:id/cancel` drops pending/waiting jobs.
 - **Realtime (SSE)**: `/api/events/stream?topics=…` streams server-sent events
   off an in-process bus (port of `events.ex` + the broadcasts modules; same
   topic names + event names). Domain mutations broadcast — batch lifecycle
@@ -188,4 +213,8 @@ welfare) supports both the dev file backend and Firestore.
     drought relief, guarantee build+consume, **28/28** pass.
   - `scripts/verify-marketplace-extras.mts` — price history on settle, saved
     toggle/list, auto-settlement of due auctions (idempotent), **19/19** pass.
-- `npm run build` (53 routes) + `npm run typecheck` pass.
+  - `scripts/verify-orchestration.mts` — multi-job batches: flat completion,
+    per-user concurrency cap, tiered base→edit activation with image
+    inheritance, tier-completion + terminal broadcasts, cancellation, **27/27**
+    pass.
+- `npm run build` (56 routes) + `npm run typecheck` pass.
