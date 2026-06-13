@@ -6,6 +6,7 @@ import {
   listBidderAuctions,
   listBuyerPurchases,
   listSellerSales,
+  listSavedAuctions,
 } from "@/lib/marketplace";
 import { ensureHydrated } from "@/lib/store";
 
@@ -58,10 +59,12 @@ export default async function MyActivityPage() {
   const winning = listBidderAuctions(user.uid) as unknown as Row[];
   const purchases = listBuyerPurchases(user.uid) as unknown as Row[];
   const sales = listSellerSales(user.uid) as unknown as Row[];
+  const saved = listSavedAuctions(user.uid) as unknown as Row[];
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
       <h1 className="text-2xl font-semibold">My marketplace activity</h1>
+      <Section title="Saved" rows={saved} empty="No saved listings yet." />
       <Section title="Selling" rows={selling} empty="No active listings." />
       <Section title="Winning" rows={winning} empty="You are not the top bidder on any auction." />
       <Section title="Purchases" rows={purchases} empty="No won auctions yet." />

@@ -3,15 +3,12 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-
-interface BatchResponse {
-  status: "pending" | "running" | "completed" | "failed";
-  jobs: Array<{ status: string; imageUrl: string | null; error: string | null }>;
-}
+import { useEventStream, type StreamEvent } from "@/hooks/useEventStream";
 
 /**
- * Polls /api/batches/:id until the single job reaches a terminal state, then
- * shows the generated image. Replaces the LiveView reveal subscription.
+ * Live generation reveal via SSE (replaces the polling loop and the LiveView
+ * reveal subscription). Subscribes to the batch topic and reacts to
+ * generation_completed / generation_failed / batch_progress events.
  */
 export function BatchReveal({
   batchId,
@@ -28,31 +25,48 @@ export function BatchReveal({
   const [imageUrl, setImageUrl] = useState(initialImageUrl);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (status === "completed" || status === "failed") return;
-    let active = true;
-    const interval = setInterval(async () => {
-      try {
-        const res = await fetch(`/api/batches/${batchId}`);
-        if (!res.ok) return;
-        const data = (await res.json()) as BatchResponse;
-        if (!active) return;
-        setStatus(data.status);
-        const job = data.jobs[0];
-        if (job?.imageUrl) setImageUrl(job.imageUrl);
-        if (job?.error) setError(job.error);
-        if (data.status === "completed" || data.status === "failed") clearInterval(interval);
-      } catch {
-        /* keep polling */
+  const done = status === "completed" || status === "failed";
+
+  useEventStream(
+    [`batch:${batchId}`],
+    (e: StreamEvent) => {
+      const payload = (e.payload ?? {}) as { imageUrl?: string; error?: string; status?: string };
+      if (e.event === "generation_completed") {
+        if (payload.imageUrl) setImageUrl(payload.imageUrl);
+        setStatus("completed");
+      } else if (e.event === "generation_failed") {
+        if (payload.error) setError(payload.error);
+        setStatus("failed");
+      } else if (e.event === "batch_progress" && payload.status) {
+        setStatus(payload.status);
       }
-    }, 1500);
-    return () => {
-      active = false;
-      clearInterval(interval);
-    };
-  }, [batchId, status]);
+    },
+    !done, // stop streaming once terminal
+  );
 
   const generating = status === "pending" || status === "running";
+
+  // Catch-up fetch on mount: closes the race where generation finished between
+  // server render and the SSE connection opening. The /api/batches/:id route
+  // remains available as a fallback / reconciliation source.
+  useEffect(() => {
+    if (!generating) return;
+    let active = true;
+    fetch(`/api/batches/${batchId}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { status?: string; jobs?: Array<{ imageUrl?: string | null; error?: string | null }> } | null) => {
+        if (!active || !data) return;
+        const job = data.jobs?.[0];
+        if (job?.imageUrl) setImageUrl(job.imageUrl);
+        if (job?.error) setError(job.error);
+        if (data.status === "completed" || data.status === "failed") setStatus(data.status);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [batchId]);
 
   return (
     <div className="mt-8">

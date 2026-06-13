@@ -140,6 +140,12 @@ function ensureState(): StockState {
 
 function persist(s: StockState): StockState {
   if (process.env.GACHA_SKIP_STOCK_PERSIST === "1") return s;
+  if (process.env.STORE_BACKEND === "firestore") {
+    // Firestore mode: the aggregate doc is written through by writeThrough();
+    // the JSON file snapshot is skipped (matches the other stores).
+    writeThrough(s);
+    return s;
+  }
   try {
     fs.mkdirSync(path.dirname(STOCK_PATH), { recursive: true });
     fs.writeFileSync(
@@ -158,6 +164,70 @@ function persist(s: StockState): StockState {
     /* best-effort in serverless; production should use Firestore */
   }
   return s;
+}
+
+// ---- Firestore durability (gacha_stock/state aggregate doc) ----
+//
+// Stock is a single mutable aggregate (the lazily-materialized collection slots
+// plus legacy slots). Capacities/templates are re-derived from the catalog on
+// every cold start, so only the mutable deltas (slots + characterRemaining) are
+// persisted — exactly the shape the file store writes. Write-through fires on
+// each consume/restore; flushStock() awaits it before a mutation is ack'd.
+
+const stockPending: Promise<void>[] = [];
+let stockHydrated = false;
+const STOCK_COLLECTION = "gacha_stock";
+const STOCK_DOC = "state";
+
+function writeThrough(s: StockState): void {
+  if (process.env.STORE_BACKEND !== "firestore") return;
+  const payload = { slots: s.slots, characterRemaining: s.characterRemaining };
+  stockPending.push(
+    (async () => {
+      const { getDb } = await import("../firestore/admin");
+      const db = await getDb();
+      await db
+        .collection(STOCK_COLLECTION)
+        .doc(STOCK_DOC)
+        .set({ payload: JSON.stringify(payload), updatedAt: new Date().toISOString() });
+    })().catch((e) => console.error("[stock] Firestore write-through failed:", e)),
+  );
+}
+
+/** Awaits pending Firestore writes (call before responding to a mutation). */
+export async function flushStock(): Promise<void> {
+  const inflight = stockPending.splice(0, stockPending.length);
+  await Promise.allSettled(inflight);
+}
+
+/** Cold-start hydration from Firestore (no-op in file mode). */
+export async function ensureStockHydrated(): Promise<void> {
+  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (stockHydrated) return;
+  // Seed capacities/templates from the catalog, then overlay persisted deltas.
+  const seeded = seedFromCatalog();
+  try {
+    const { getDb } = await import("../firestore/admin");
+    const db = await getDb();
+    const snap = await db.collection(STOCK_COLLECTION).doc(STOCK_DOC).get();
+    if (snap.exists) {
+      const data = snap.data() as { payload?: string };
+      if (typeof data.payload === "string") {
+        const parsed = JSON.parse(data.payload) as {
+          slots?: Record<string, number>;
+          characterRemaining?: Record<string, number>;
+        };
+        if (parsed.slots) seeded.slots = { ...seeded.slots, ...parsed.slots };
+        if (parsed.characterRemaining) {
+          seeded.characterRemaining = { ...seeded.characterRemaining, ...parsed.characterRemaining };
+        }
+      }
+    }
+  } catch (e) {
+    console.error("[stock] Firestore hydrate failed; using catalog seed:", e);
+  }
+  state = seeded;
+  stockHydrated = true;
 }
 
 function defaultSlotCopies(s: StockState, key: string): number {

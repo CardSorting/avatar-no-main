@@ -47,8 +47,9 @@ PubSub live updates would be reintroduced with SSE (see "Not yet ported").
 | `avatar_backend_web/router.ex`                 | `app/**/route.ts` + `app/**/page.tsx`                | done (core), stubs elsewhere |
 | `gacha/catalog.ex`                             | `src/lib/gacha/catalog.ts`                           | ported |
 | `gacha/blueprint.ex`                           | `src/lib/gacha/blueprint.ts`                         | ported |
-| `gacha/stock.ex` (GenServer)                   | `src/lib/gacha/stock.ts` (singleton + stock.json)    | ported (dev file store) |
-| `gacha/pool.ex`                                | `src/lib/gacha/pool.ts`                              | ported (rate table + weighted pick; per-user pity/spark boosts = TODO) |
+| `gacha/stock.ex` (GenServer)                   | `src/lib/gacha/stock.ts` (singleton + stock.json / Firestore) | **ported** (file store + Firestore aggregate doc) |
+| `gacha/pool.ex`                                | `src/lib/gacha/pool.ts`                              | **ported** (rate table + weighted pick + full per-user welfare/chase weighting) |
+| `gacha/{pity,spark,sr_floor}.ex`               | `src/lib/gacha/welfare.ts`                           | **ported** (soft/hard pity + drought + spark + SR-floor) |
 | `gacha/rotation.ex`                            | `src/lib/gacha/rotation.ts`                          | ported |
 | `gacha/activity.ex`                            | `src/lib/gacha/activity.ts`                          | ported (in-memory ring) |
 | `gacha.ex` (`create_pull/1`)                   | `src/lib/gacha/pull.ts`                              | ported (real stock/credits; image gen stubbed) |
@@ -76,50 +77,46 @@ PubSub live updates would be reintroduced with SSE (see "Not yet ported").
 | `firebase_admin.ex`, `firestore/rest.ex`       | `src/lib/firestore/admin.ts`                         | **ported** (firebase-admin SDK: auth/transactions/increment) |
 | `ledger/store/firestore.ex`                    | `src/lib/firestore/ledger-store.ts`                  | **ported** (hash-chain head CAS via transaction) |
 | `*/store/firestore.ex` (registry, marketplace) | `src/lib/firestore/doc-store.ts` + per-store hydrate/write-through | **ported** (doc write-through + cold-start hydrate) |
-| `payments/stripe.ex`, `credit_purchases.ex`    | `app/api/credits/{bundles,checkout}/route.ts`        | **partial** (dev fulfillment via ledger; Stripe TODO) |
+| `payments/stripe.ex`                           | `src/lib/payments/stripe.ts`                         | **ported** (raw checkout session + HMAC webhook verify) |
+| `credit_bundles.ex`, `credit_purchases.ex`     | `src/lib/credits/bundles.ts` + checkout/webhook routes | **ported** (catalog + idempotent ledger fulfillment) |
+| `events.ex` (Phoenix.PubSub wrapper)           | `src/lib/events/bus.ts` + `app/api/events/stream`    | **ported** (in-process bus + SSE transport) |
+| `gacha/broadcasts.ex`, `marketplace/broadcasts.ex` | `src/lib/marketplace/broadcasts.ts` + inline gacha/batch emits | **ported** (same topics + event names) |
+| `marketplace/price_history.ex`                 | `src/lib/marketplace/price-history.ts`               | **ported** (sale snapshots on settle, per-character history) |
+| `marketplace/saved_listings.ex`                | `src/lib/marketplace/saved-listings.ts`              | **ported** (per-user bookmarks toggle/list) |
+| `marketplace/settler.ex` (periodic GenServer)  | `app/api/internal/settle` (cron endpoint)            | **ported** (external scheduler / serverless pattern) |
 | `batches/{orchestrator,scheduler,recovery,webhook,limits}.ex` | —                                     | **not yet ported** (multi-job concurrency/recovery) |
-| `marketplace/price_history.ex`, `saved_listings.ex` | —                                               | **not yet ported** |
 
 ## Not yet ported (clearly marked TODOs in source)
 
 The remaining high-effort systems. Each stub file documents the exact Elixir
 modules to follow and the recommended order:
 
-1. **Stripe checkout** — `app/api/credits/checkout/route.ts` fulfills purchases
-   directly through the ledger in dev (no `STRIPE_SECRET_KEY`); production needs
-   a real Checkout session + webhook signature verification
-   (`payments/stripe.ex`, `credit_purchases.ex`).
-2. **Multi-job batch orchestration** — `batches/{orchestrator,scheduler,
+1. **Multi-job batch orchestration** — `batches/{orchestrator,scheduler,
    recovery,webhook,limits}.ex` (per-user/global concurrency, retry, recovery,
    collection batches, webhooks). The single-job forge path is ported; the
    collection-batch automation is not.
-3. **Realtime** — replace LiveView PubSub (`gacha:*`, `marketplace:*`,
-   `batch:*`) with SSE. The batch reveal currently polls `/api/batches/:id`.
-4. **Per-user gacha welfare** — pity / spark / SR-floor weighting in
-   `pool.ts` currently resolves to anonymous odds (multiplier 1.0). Follow
-   `gacha/{pity,spark,sr_floor}.ex`.
-5. **Price history + saved listings** — `marketplace/price_history.ex`,
-   `saved_listings.ex` (sale snapshots, bookmarks). Not yet ported.
-6. **Auto-settlement scheduler** — `settleDueAuctions()` exists in
-   `src/lib/marketplace/index.ts` but is not yet invoked on a timer.
-7. **Gacha stock Firestore store** — the ledger, registry, and marketplace
-   persist to Firestore; gacha *stock* (`stock.ts`) is still file-backed only.
-   Port it to Firestore the same way for multi-instance correctness.
+
+This is now the only substantial system left unported. Every persistent store
+(ledger, registry, **stock**, marketplace, price-history, saved-listings,
+welfare) supports both the dev file backend and Firestore.
 
 ## Persistence model (important)
 
 `STORE_BACKEND` selects the backend (mirrors Elixir's `Store.impl()`):
 
-- **`file`** (default, dev): ledger → `credits.jsonl`, registry →
-  `registry.json`, marketplace → `marketplace.json` under `backend/tmp`.
+- **`file`** (default, dev): ledger → `credits.jsonl`; registry, stock,
+  marketplace, price-history, saved-listings, and the welfare tracks → their
+  respective JSON files under `backend/tmp`.
 - **`firestore`** (production): the in-memory projection is authoritative per
-  process — exactly as the Elixir `Ledger`/`Registry` GenServers were on their
-  single BEAM node — with **cold-start hydration** from Firestore
+  process — exactly as the Elixir `Ledger`/`Registry`/`Stock` GenServers were on
+  their single BEAM node — with **cold-start hydration** from Firestore
   (`ensureHydrated()`) and **write-through** on every mutation. API routes call
   `flushStores()` before responding so a change is durable before it is
   acknowledged. The ledger append runs in a Firestore **transaction** with a
   hash-chain head CAS (port of the Elixir REST `currentDocument.updateTime`
-  precondition); a lost race returns `stale_journal` for retry.
+  precondition); a lost race returns `stale_journal` for retry. Stock persists
+  its mutable deltas (slots + per-character remaining) as a single aggregate
+  doc, re-deriving capacities/templates from the catalog on each cold start.
 
   Caveat: this is correct for a **single writer per logical entity** (the
   Elixir model). True multi-instance horizontal scaling would additionally
@@ -142,16 +139,53 @@ modules to follow and the recommended order:
   persists (B2 SigV4 in prod, local file in dev) → registry finalizes the
   instance. Failures release the claim and refund. `POST /api/avatar` is the
   synchronous single-image variant. `OPENROUTER_MOCK=1` runs it offline.
-- **Batch reveal** (`/batches/:id`) polls until the job completes.
+- **Realtime (SSE)**: `/api/events/stream?topics=…` streams server-sent events
+  off an in-process bus (port of `events.ex` + the broadcasts modules; same
+  topic names + event names). Domain mutations broadcast — batch lifecycle
+  (`generation_started/completed/failed`, `batch_progress`), gacha
+  `pull_collected`, and marketplace `bid_placed`/`outbid`/`settled`/
+  `listing_created`/`cancelled`. The batch reveal (`/batches/:id`) and the
+  forge **Live activity** feed consume the stream via the `useEventStream`
+  hook. Per-user topics are gated by the session uid; public topics are open.
+
+  Caveat: the bus is in-process (single instance), exactly as Phoenix.PubSub was
+  on the single BEAM node. Multi-instance fan-out would need a shared transport
+  (Redis pub/sub or Firestore listeners) behind the same `broadcast/subscribe`
+  interface — documented and isolated for a local swap.
 - **Marketplace** end-to-end: browse → list → bid (escrow) → outbid (refund) →
-  settle (revenue→seller + ownership transfer).
+  settle (revenue→seller + ownership transfer). **Price history** snapshots each
+  sale (per-character, shown on the hub); **saved listings** let users bookmark
+  active auctions (★ on the listing, "Saved" section in My activity);
+  **auto-settlement** runs via `POST /api/internal/settle` (cron-driven —
+  replaces the periodic Settler GenServer; protected by `SETTLE_CRON_SECRET`).
+- **Per-user gacha welfare**: pulls go through the full personalized weighting —
+  soft/hard pity, SR drought relief, spark (SSR+) and SR-floor guarantees, plus
+  novelty / completion / duplicate-dampening / signature-chase / ascension-chase
+  / roster boosts. Guarantee-aware selection forces the right tier from live
+  stock. `/forge` shows pity/spark/floor meters; `/api/gacha/welfare` exposes the
+  summary. Counters persist per user (file or Firestore).
 - **Firestore production backend**: selectable via `STORE_BACKEND=firestore`,
   with cold-start hydration + transactional write-through for the ledger and
-  doc write-through for registry/marketplace.
+  doc write-through for registry, stock, marketplace, price-history,
+  saved-listings, and welfare — i.e. every mutable store.
+- **Credit purchases**: `/forge/credits` lists bundles and starts checkout.
+  With `STRIPE_SECRET_KEY` set, `/api/credits/checkout` creates a real hosted
+  Stripe Checkout session and `/api/internal/credits/stripe` verifies the
+  webhook HMAC signature and fulfills credits onto the ledger (idempotent on
+  the Stripe session id). Without Stripe configured, checkout falls back to
+  dev direct-fulfillment so the flow is testable locally.
 - Verification scripts (run with `npx tsx`):
   - `scripts/verify-generation.mts` — generation pipeline, **11/11** pass.
   - `scripts/verify-marketplace.mts` — pull→list→bid→settle + ledger integrity,
     **21/21** pass.
-  - `scripts/verify-firestore.mts` — backend selector + lifecycle no-op guards,
-    **8/8** pass.
-- `npm run build` (42 routes) + `npm run typecheck` pass.
+  - `scripts/verify-firestore.mts` — backend selector + lifecycle no-op guards
+    (incl. stock hooks), **10/10** pass.
+  - `scripts/verify-stripe.mts` — bundle catalog + webhook signature
+    (valid/tampered/stale/missing) + idempotent fulfillment, **17/17** pass.
+  - `scripts/verify-events.mts` — event bus delivery/isolation/unsubscribe +
+    topic authorization, **19/19** pass.
+  - `scripts/verify-welfare.mts` — pity/spark/SR-floor counters, soft/hard pity,
+    drought relief, guarantee build+consume, **28/28** pass.
+  - `scripts/verify-marketplace-extras.mts` — price history on settle, saved
+    toggle/list, auto-settlement of due auctions (idempotent), **19/19** pass.
+- `npm run build` (53 routes) + `npm run typecheck` pass.

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getListing } from "@/lib/marketplace";
 import { currentUser } from "@/lib/firebase/session";
 import { BidPanel } from "@/components/BidPanel";
+import { SaveListingButton } from "@/components/SaveListingButton";
 import { ensureHydrated } from "@/lib/store";
 
 /**
@@ -34,15 +35,16 @@ export default async function ListingPage({
 }) {
   await ensureHydrated();
   const { characterId, auctionId } = await params;
-  const result = getListing(characterId, auctionId);
+  const user = await currentUser();
+  const result = getListing(characterId, auctionId, user?.uid ?? null);
   if (!result.ok) notFound();
 
   const data = result.value as {
     listing: ListingMap;
     character: { id: string; name: string };
+    saved: boolean;
   };
-  const { listing, character } = data;
-  const user = await currentUser();
+  const { listing, character, saved } = data;
   const isSeller = user?.uid === listing.sellerUid;
 
   return (
@@ -91,6 +93,12 @@ export default async function ListingPage({
           )}
           {isSeller && (
             <p className="mt-4 text-xs text-gray-500">This is your listing — you cannot bid on it.</p>
+          )}
+
+          {user && !isSeller && listing.active && (
+            <div className="mt-4">
+              <SaveListingButton characterId={character.id} auctionId={listing.id} initialSaved={saved} />
+            </div>
           )}
         </div>
       </div>

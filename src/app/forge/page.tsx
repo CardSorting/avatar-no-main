@@ -1,10 +1,14 @@
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/firebase/session";
 import { currentBanner } from "@/lib/gacha/rotation";
+import { recentPulls } from "@/lib/gacha/activity";
 import { getUserCredits } from "@/lib/credits/ledger";
 import { packCost } from "@/lib/gacha/pull";
+import { welfareSummary } from "@/lib/gacha/welfare";
 import { CharacterCard } from "@/components/CharacterCard";
 import { ForgePullPanel } from "@/components/ForgePullPanel";
+import { LiveActivityFeed } from "@/components/LiveActivityFeed";
+import { WelfareMeters } from "@/components/WelfareMeters";
 import { ensureHydrated } from "@/lib/store";
 
 /**
@@ -21,6 +25,8 @@ export default async function ForgePage() {
 
   const banner = currentBanner();
   const { creditsRemaining } = getUserCredits(user.uid);
+  const pulls = recentPulls(12);
+  const welfare = welfareSummary(user.uid);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -41,6 +47,23 @@ export default async function ForgePage() {
         initialCredits={creditsRemaining}
         oddsLabel={banner.pullSummary.oddsLabel}
       />
+
+      <section className="mt-8">
+        <h2 className="mb-4 text-lg font-semibold">Your luck</h2>
+        <WelfareMeters welfare={welfare} />
+      </section>
+
+      <section className="mt-10">
+        <h2 className="mb-4 text-lg font-semibold">Live activity</h2>
+        <LiveActivityFeed
+          initial={pulls.map((p) => ({
+            id: p.id,
+            displayName: p.displayName,
+            imageUrl: p.imageUrl,
+            timeAgoLabel: p.timeAgoLabel,
+          }))}
+        />
+      </section>
 
       <section className="mt-10">
         <h2 className="mb-4 text-lg font-semibold">Collections</h2>

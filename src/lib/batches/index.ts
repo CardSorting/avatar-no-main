@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { handleAvatar } from "../generation/openrouter";
 import { storeAvatarImage } from "../generation/image-storage";
+import { broadcast, topics } from "../events/bus";
 
 /**
  * Batch orchestration (image generation jobs).
@@ -83,12 +84,24 @@ export function createBatch(userId: string, specs: JobSpec[], opts: CreateBatchO
 }
 
 async function runBatch(batch: Batch, userId: string, opts: CreateBatchOpts): Promise<void> {
+  // Fan out to both the batch topic and the owner's user topic (Batches +
+  // Avatar broadcast/2 in the Elixir app).
+  const emit = (event: string, payload: Record<string, unknown>) => {
+    broadcast(topics.batch(batch.id), event, payload);
+    broadcast(topics.user(userId), event, payload);
+  };
+
   for (const job of batch.jobs) {
     job.status = "running";
     batch.status = "running";
     batch.updatedAt = new Date().toISOString();
 
     const requestId = `${batch.id}_${batch.jobs.indexOf(job)}`;
+    emit("generation_started", {
+      generationId: requestId,
+      batchId: batch.id,
+      model: job.spec.model,
+    });
     try {
       const gen = await handleAvatar({
         action: "generate",
@@ -100,6 +113,7 @@ async function runBatch(batch: Batch, userId: string, opts: CreateBatchOpts): Pr
       if (!gen.ok) {
         job.status = "failed";
         job.error = gen.error;
+        emit("generation_failed", { generationId: requestId, batchId: batch.id, error: gen.error });
         continue;
       }
 
@@ -107,19 +121,34 @@ async function runBatch(batch: Batch, userId: string, opts: CreateBatchOpts): Pr
       if (!stored.ok) {
         job.status = "failed";
         job.error = stored.error;
+        emit("generation_failed", { generationId: requestId, batchId: batch.id, error: stored.error });
         continue;
       }
 
       job.status = "completed";
       job.imageUrl = stored.url;
+      emit("generation_completed", {
+        generationId: requestId,
+        batchId: batch.id,
+        imageUrl: stored.url,
+      });
     } catch (e) {
       job.status = "failed";
       job.error = String(e);
+      emit("generation_failed", { generationId: requestId, batchId: batch.id, error: String(e) });
     }
   }
 
   batch.status = rollUpStatus(batch.jobs);
   batch.updatedAt = new Date().toISOString();
+
+  // Terminal batch state (Batches.broadcast_progress -> "batch_progress").
+  emit("batch_progress", {
+    batchId: batch.id,
+    status: batch.status,
+    completed: batch.jobs.filter((j) => j.status === "completed").length,
+    total: batch.jobs.length,
+  });
 
   // Single-job completion callback (forge pull finalize / refund).
   if (opts.onComplete) {

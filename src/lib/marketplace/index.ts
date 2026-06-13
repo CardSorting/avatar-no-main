@@ -8,6 +8,9 @@ import {
 } from "../gacha/registry";
 import { balance, record } from "../credits/journal";
 import { userAccount, REVENUE } from "../credits/accounts";
+import * as broadcasts from "./broadcasts";
+import { recordSale, listForCharacter } from "./price-history";
+import { listSaved, isSaved, toggleSaved, parseListingKey } from "./saved-listings";
 import {
   type Auction,
   type AuctionStatus,
@@ -102,7 +105,11 @@ export function getCharacterMarketplace(characterId: string): MarketResult<Recor
 }
 
 /** A single listing with character context (Marketplace.get_listing/2). */
-export function getListing(characterId: string, auctionId: string): MarketResult<Record<string, unknown>> {
+export function getListing(
+  characterId: string,
+  auctionId: string,
+  uid: string | null = null,
+): MarketResult<Record<string, unknown>> {
   const character = findCharacter(characterId);
   if (!character) return { ok: false, error: "character_not_found" };
   const auction = store.getAuction(characterId, auctionId);
@@ -112,6 +119,7 @@ export function getListing(characterId: string, auctionId: string): MarketResult
     value: {
       listing: auctionToMap(auction),
       character: { id: character.id, name: character.name, category: character.category },
+      saved: isSaved(uid, characterId, auctionId),
     },
   };
 }
@@ -247,7 +255,9 @@ export function createAuction(
     updatedAt: now.toISOString(),
   };
   store.createAuction(auction);
-  return { ok: true, value: auctionToMap(auction) };
+  const map = auctionToMap(auction);
+  broadcasts.listingCreated(map);
+  return { ok: true, value: map };
 }
 
 /** Places a bid on an active auction with credit escrow (Marketplace.place_bid/4). */
@@ -291,7 +301,9 @@ export function placeBid(
     highestBidderUid: bidderUid,
     bidCount: auction.bidCount + 1,
   });
-  return { ok: true, value: auctionToMap(updated as Auction) };
+  const map = auctionToMap(updated as Auction);
+  broadcasts.bidPlaced(map, { previousBidderUid: previousUid, previousBid });
+  return { ok: true, value: map };
 }
 
 /** Cancels an auction (seller only, no bids) — Marketplace.cancel_auction/3. */
@@ -307,7 +319,9 @@ export function cancelAuction(
   if (!isActive(auction)) return { ok: false, error: "auction_not_active" };
 
   const updated = store.updateAuction(characterId, auctionId, { status: "cancelled" });
-  return { ok: true, value: auctionToMap(updated as Auction) };
+  const map = auctionToMap(updated as Auction);
+  broadcasts.cancelled(map);
+  return { ok: true, value: map };
 }
 
 /** Settles an ended auction: revenue -> seller + ownership transfer (settle_auction/2). */
@@ -320,7 +334,9 @@ export function settleAuction(characterId: string, auctionId: string): MarketRes
   // No bids -> expire.
   if (auction.bidCount === 0 || !auction.highestBidderUid) {
     const expired = store.updateAuction(characterId, auctionId, { status: "expired" });
-    return { ok: true, value: auctionToMap(expired as Auction) };
+    const map = auctionToMap(expired as Auction);
+    broadcasts.settled(map);
+    return { ok: true, value: map };
   }
 
   const buyerUid = auction.highestBidderUid;
@@ -348,7 +364,20 @@ export function settleAuction(characterId: string, auctionId: string): MarketRes
     buyerUid,
     soldAt: new Date().toISOString(),
   });
-  return { ok: true, value: auctionToMap(sold as Auction) };
+  const map = auctionToMap(sold as Auction);
+  // Record a price-history snapshot with the post-sale floor (PriceHistory.record_sale/1).
+  const remainingActive = store.listAuctions(characterId, { status: "active" }).filter(isActive);
+  const floorPrice = hubStats(remainingActive).floorPrice;
+  recordSale({
+    characterId,
+    auctionId,
+    salePrice: amount,
+    floorPrice,
+    title: (sold as Auction).title,
+    soldAt: (sold as Auction).soldAt ?? new Date().toISOString(),
+  });
+  broadcasts.settled(map);
+  return { ok: true, value: map };
 }
 
 /** Settles all auctions past their end time (Marketplace.settle_due_auctions/0). */
@@ -368,6 +397,42 @@ export function listingsForCharacter(characterId: string): Array<Record<string, 
     .listAuctions(characterId, { status: "active" })
     .filter(isActive)
     .map(auctionToMap);
+}
+
+// ---- price history (Marketplace.character_price_history/2) ----
+
+export function characterPriceHistory(characterId: string, limit = 30): Array<Record<string, unknown>> {
+  return listForCharacter(characterId, limit);
+}
+
+// ---- saved listings (Marketplace.toggle_saved_listing / list_saved_auctions) ----
+
+export function savedListing(uid: string | null | undefined, characterId: string, auctionId: string): boolean {
+  return isSaved(uid, characterId, auctionId);
+}
+
+export function toggleSavedListing(uid: string, characterId: string, auctionId: string): { saved: boolean } {
+  return toggleSaved(uid, characterId, auctionId);
+}
+
+/** Active listings the user bookmarked, ending-soon first (Marketplace.list_saved_auctions/1). */
+export function listSavedAuctions(uid: string): Array<Record<string, unknown>> {
+  const names = characterNameIndex();
+  const listings: Array<Record<string, unknown>> = [];
+  for (const key of listSaved(uid)) {
+    const parsed = parseListingKey(key);
+    if (!parsed) continue;
+    const auction = store.getAuction(parsed.characterId, parsed.auctionId);
+    if (!auction || !isActive(auction)) continue;
+    listings.push({ ...auctionToMap(auction), characterName: names.get(auction.characterId) ?? auction.characterId });
+  }
+  // ending-soon first, then by endsAt ascending.
+  return listings.sort((a, b) => {
+    const ea = a.endingSoon ? 0 : 1;
+    const eb = b.endingSoon ? 0 : 1;
+    if (ea !== eb) return ea - eb;
+    return String(a.endsAt ?? "").localeCompare(String(b.endsAt ?? ""));
+  });
 }
 
 export type { AuctionStatus };

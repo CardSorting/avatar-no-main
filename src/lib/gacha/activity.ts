@@ -1,6 +1,7 @@
 import { loadIndex, portraitUrl } from "./catalog";
 import { availableSlots, characterRemaining, characterCapacityOf } from "./stock";
 import { activeCharacterIds } from "./rotation";
+import { broadcast, topics } from "../events/bus";
 import type { LiveStats, RecentPull } from "../types";
 
 /**
@@ -30,8 +31,11 @@ function timeAgoLabel(iso: string): string {
 
 /** Records a community pull (called by the forge pull flow). */
 export function recordPull(entry: Omit<RecentPull, "timeAgoLabel">): void {
-  ring = [{ ...entry, timeAgoLabel: timeAgoLabel(entry.collectedAt) }, ...ring].slice(0, MAX_PULLS);
+  const pull = { ...entry, timeAgoLabel: timeAgoLabel(entry.collectedAt) };
+  ring = [pull, ...ring].slice(0, MAX_PULLS);
   pullsToday += 1;
+  // Broadcast to discovery surfaces (Gacha.Broadcasts.pull_collected/1).
+  broadcast(topics.gachaActivity(), "pull_collected", { pull, stats: liveStats() });
 }
 
 /** Recent community pulls for discovery feeds (Activity.recent_pulls/1). */

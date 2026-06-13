@@ -1,13 +1,23 @@
-import { loadIndex } from "./catalog";
+import { loadIndex, templateId } from "./catalog";
 import { availableSlots } from "./stock";
+import { ownedTemplateIds, ownedCharacterIds } from "./registry";
+import {
+  getPity,
+  forcedTier,
+  pityWeightMultiplier,
+  sparkGuaranteeActive,
+  srFloorGuaranteeActive,
+  type PityState,
+} from "./welfare";
 import type { CatalogIndex, RarityTier, RateTable, Variation } from "../types";
 
 /**
  * Weighted gacha pool selection.
- * Port of backend/lib/avatar_backend/gacha/pool.ex (core rate-table + weighted
- * pick). The full Elixir version layers per-user pity/spark/sr-floor/novelty
- * boosts via Registry; those personalization multipliers are TODO stubs here
- * (see welfare.ts) and currently resolve to 1.0, matching an anonymous pull.
+ * Port of backend/lib/avatar_backend/gacha/pool.ex — now including the per-user
+ * welfare layer: soft/hard pity, SR drought relief, spark + SR-floor
+ * guarantees, and the novelty / completion / duplicate / signature-chase /
+ * ascension-chase / roster boosts that personalize odds when a uid is supplied.
+ * Anonymous pulls (no uid) fall back to the base weighted table.
  */
 
 const DEFAULT_TIER_WEIGHTS: Record<RarityTier, number> = {
@@ -18,6 +28,16 @@ const DEFAULT_TIER_WEIGHTS: Record<RarityTier, number> = {
 };
 
 const FEATURED_VARIATIONS = new Set(["archetype", "ascended", "mythic"]);
+
+// Personalization multipliers (Pool.* @default Application env values).
+const NOVELTY_BOOST = 1.2;
+const COMPLETION_BOOST = 1.25;
+const DUPLICATE_DAMPENING = 0.85;
+const SIGNATURE_CHASE_BOOST = 1.4;
+const ASCENSION_CHASE_BOOST = 1.25;
+const ROSTER_BOOST = 1.15;
+const SPOTLIGHT_RATE_UP = 1.75;
+const SPOTLIGHT_PITY_ANCHOR_PERCENT = 50; // 0.5
 
 export function tierWeights(): Record<RarityTier, number> {
   return DEFAULT_TIER_WEIGHTS;
@@ -63,12 +83,41 @@ interface PoolEntry {
   weight: number;
 }
 
-/** Builds weighted slot entries (Pool.build_entries/6 — anonymous, no pity). */
+interface PickContext {
+  uid: string | null;
+  pity: PityState;
+  ownedTemplates: Set<string>;
+  ownedCharacters: Set<string>;
+  rosterMultiplier: number;
+}
+
+function buildContext(uid: string | null, index: CatalogIndex, featuredCategory: string | null): PickContext {
+  const ownedTemplates = uid ? ownedTemplateIds(uid) : new Set<string>();
+  const ownedCharacters = uid ? ownedCharacterIds(uid) : new Set<string>();
+  const rosterMultiplier = categoryRosterMultiplier(uid, index, featuredCategory, ownedCharacters);
+  return { uid, pity: getPity(uid), ownedTemplates, ownedCharacters, rosterMultiplier };
+}
+
+function categoryRosterMultiplier(
+  uid: string | null,
+  index: CatalogIndex,
+  featuredCategory: string | null,
+  ownedCharacters: Set<string>,
+): number {
+  if (!uid || !featuredCategory) return 1.0;
+  const categoryCharacters = index.characters.filter((c) => c.category === featuredCategory).map((c) => c.id);
+  if (categoryCharacters.length === 0) return 1.0;
+  const ownsAny = categoryCharacters.some((id) => ownedCharacters.has(id));
+  return ownsAny ? 1.0 : ROSTER_BOOST;
+}
+
+/** Builds weighted slot entries (Pool.build_entries/6). */
 function buildEntries(
   index: CatalogIndex,
   slots: Array<[string, string]>,
   featuredCategory: string | null,
   spotlightCharacterId: string | null,
+  ctx: PickContext,
 ): PoolEntry[] {
   const charIndex = new Map(index.characters.map((c) => [c.id, c]));
   const entries: PoolEntry[] = [];
@@ -82,13 +131,78 @@ function buildEntries(
     const tier = variationTier(variation);
     const base = tierWeights()[tier] ?? tierWeights().r;
     const featuredBoost = featuredRateBoost(variation, character.category, featuredCategory);
-    const spotlightBoost =
-      spotlightCharacterId && characterId === spotlightCharacterId ? 1.75 : 1.0;
-    const weight = Math.max(Math.trunc(base * featuredBoost * spotlightBoost), 1);
+    const spotlightBoost = spotlightCharacterId && characterId === spotlightCharacterId ? SPOTLIGHT_RATE_UP : 1.0;
+    const masterworkBoost =
+      variation.id === "mythic" && featuredCategory && character.category === featuredCategory ? 1.25 : 1.0;
+    const pityMult = pityWeightMultiplier(ctx.pity, tier);
+    const novelty = noveltyBoost(ctx, characterId, variation.id);
+    const completion = completionBoost(ctx, characterId);
+    const duplicate = duplicateDampening(ctx, tier, characterId, variation.id);
+    const signatureChase = signatureChaseBoost(ctx, variation, characterId, spotlightCharacterId);
+    const ascensionChase = ascensionChaseBoost(ctx, variation, characterId);
+
+    const weight = Math.max(
+      Math.trunc(
+        base *
+          featuredBoost *
+          spotlightBoost *
+          masterworkBoost *
+          pityMult *
+          novelty *
+          completion *
+          ctx.rosterMultiplier *
+          duplicate *
+          signatureChase *
+          ascensionChase,
+      ),
+      1,
+    );
 
     entries.push({ characterId, variation, tier, category: character.category, weight });
   }
   return entries.filter((e) => e.weight > 0);
+}
+
+function variantKind(variation: Variation): string {
+  return ((variation.recipe?.variantKind as string | undefined) ?? "") as string;
+}
+
+function noveltyBoost(ctx: PickContext, characterId: string, variationId: string): number {
+  if (!ctx.uid) return 1.0;
+  return ctx.ownedTemplates.has(templateId(characterId, variationId)) ? 1.0 : NOVELTY_BOOST;
+}
+
+function completionBoost(ctx: PickContext, characterId: string): number {
+  if (!ctx.uid) return 1.0;
+  return ctx.ownedCharacters.has(characterId) ? 1.0 : COMPLETION_BOOST;
+}
+
+function duplicateDampening(ctx: PickContext, tier: string, characterId: string, variationId: string): number {
+  if (!ctx.uid || tier !== "r") return 1.0;
+  return ctx.ownedTemplates.has(templateId(characterId, variationId)) ? DUPLICATE_DAMPENING : 1.0;
+}
+
+function signatureChaseBoost(
+  ctx: PickContext,
+  variation: Variation,
+  characterId: string,
+  spotlightId: string | null,
+): number {
+  if (!ctx.uid || !spotlightId || characterId !== spotlightId) return 1.0;
+  const archetypeTemplate = templateId(characterId, "archetype");
+  const kind = variantKind(variation);
+  if ((variation.id === "archetype" || kind === "spotlight") && !ctx.ownedTemplates.has(archetypeTemplate)) {
+    return SIGNATURE_CHASE_BOOST;
+  }
+  return 1.0;
+}
+
+function ascensionChaseBoost(ctx: PickContext, variation: Variation, characterId: string): number {
+  if (!ctx.uid || (variation.id !== "ascended" && variation.id !== "mythic")) return 1.0;
+  const archetype = templateId(characterId, "archetype");
+  const ascended = templateId(characterId, "ascended");
+  if (ctx.ownedTemplates.has(archetype) && !ctx.ownedTemplates.has(ascended)) return ASCENSION_CHASE_BOOST;
+  return 1.0;
 }
 
 function featuredRateBoost(
@@ -99,7 +213,7 @@ function featuredRateBoost(
   if (!featuredCategory) return 1.0;
   const onBanner = category === featuredCategory;
   if (!onBanner) return 1.0;
-  const kind = (variation.recipe?.variantKind as string | undefined) ?? "";
+  const kind = variantKind(variation);
   const signature = FEATURED_VARIATIONS.has(variation.id);
   const rateUp = 2.0;
   if (variation.id === "mythic") return rateUp * 1.5;
@@ -122,13 +236,66 @@ function weightedPick(entries: PoolEntry[]): PoolEntry | null {
   return entries[0];
 }
 
+// ---- guarantee-aware selection (Pool.select_entry/3) ----
+
+function maybeSpotlightAnchor(entries: PoolEntry[], spotlightId: string | null): PoolEntry[] {
+  if (!spotlightId) return entries;
+  const spotlight = entries.filter((e) => e.characterId === spotlightId);
+  if (spotlight.length > 0 && Math.floor(Math.random() * 100) + 1 <= SPOTLIGHT_PITY_ANCHOR_PERCENT) {
+    return spotlight;
+  }
+  return entries;
+}
+
+function pickHighestTier(entries: PoolEntry[]): PoolEntry | null {
+  return [...entries].sort((a, b) => tierRank(a.tier) - tierRank(b.tier))[0] ?? null;
+}
+
+function pickFromTier(entries: PoolEntry[], target: "ur" | "ssr", spotlightId: string | null): PoolEntry | null {
+  if (target === "ur") {
+    const pick = weightedPick(maybeSpotlightAnchor(entries.filter((e) => e.tier === "ur"), spotlightId));
+    return pick ?? pickFromTier(entries, "ssr", spotlightId);
+  }
+  const pick = weightedPick(
+    maybeSpotlightAnchor(entries.filter((e) => e.tier === "ur" || e.tier === "ssr"), spotlightId),
+  );
+  return pick ?? pickHighestTier(entries);
+}
+
+function pickSrPlus(entries: PoolEntry[], spotlightId: string | null): PoolEntry | null {
+  return weightedPick(
+    maybeSpotlightAnchor(
+      entries.filter((e) => e.tier === "ur" || e.tier === "ssr" || e.tier === "sr"),
+      spotlightId,
+    ),
+  );
+}
+
+function selectEntry(
+  entries: PoolEntry[],
+  ctx: PickContext,
+  spotlightId: string | null,
+): PoolEntry | null {
+  const forced = forcedTier(ctx.pity);
+  if (ctx.uid && sparkGuaranteeActive(ctx.uid)) {
+    return pickFromTier(entries, "ssr", spotlightId) ?? weightedPick(entries);
+  }
+  if (forced === "ur") return pickFromTier(entries, "ur", spotlightId) ?? weightedPick(entries);
+  if (forced === "ssr") return pickFromTier(entries, "ssr", spotlightId) ?? weightedPick(entries);
+  if (ctx.uid && srFloorGuaranteeActive(ctx.uid)) {
+    return pickSrPlus(entries, spotlightId) ?? weightedPick(entries);
+  }
+  return weightedPick(entries);
+}
+
 /** Computes approximate tier percentages from current available stock. */
 export function effectiveRates(
   featuredCategory: string | null = null,
   spotlightCharacterId: string | null = null,
 ): Record<string, number> {
   const index = loadIndex();
-  const entries = buildEntries(index, availableSlots(), featuredCategory, spotlightCharacterId);
+  const ctx = buildContext(null, index, featuredCategory);
+  const entries = buildEntries(index, availableSlots(), featuredCategory, spotlightCharacterId, ctx);
   const total = entries.reduce((a, e) => a + e.weight, 0);
   if (total === 0) return { slotCount: 0 };
 
@@ -140,18 +307,22 @@ export function effectiveRates(
 }
 
 /**
- * Dry-run pick from current stock (Pool.pick/3, anonymous). Returns the chosen
- * character + variation without consuming stock.
+ * Pick from current stock (Pool.pick/3). When `uid` is supplied, applies the
+ * full per-user welfare + chase weighting and guarantee-aware selection; the
+ * returned tier is what should be fed back into recordWelfarePull. Does not
+ * consume stock (the caller's claimInstance does that).
  */
 export function pick(
   featuredCategory: string | null = null,
   spotlightCharacterId: string | null = null,
+  uid: string | null = null,
 ): { characterId: string; variation: Variation; tier: RarityTier } | null {
   const index = loadIndex();
   const slots = availableSlots();
   if (slots.length === 0) return null;
-  const entries = buildEntries(index, slots, featuredCategory, spotlightCharacterId);
-  const entry = weightedPick(entries);
+  const ctx = buildContext(uid, index, featuredCategory);
+  const entries = buildEntries(index, slots, featuredCategory, spotlightCharacterId, ctx);
+  const entry = selectEntry(entries, ctx, spotlightCharacterId);
   if (!entry) return null;
   return { characterId: entry.characterId, variation: entry.variation, tier: entry.tier };
 }

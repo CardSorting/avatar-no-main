@@ -47,6 +47,14 @@ function assert(cond: boolean, msg: string) {
   assert(true, "ensureHydrated/flushStores no-op in file mode");
 }
 
+// 3b. stock Firestore hooks are safe no-ops in file mode (no Firestore access).
+{
+  const stock = await import("../src/lib/gacha/stock.ts");
+  await stock.ensureStockHydrated();
+  await stock.flushStock();
+  assert(true, "stock ensureStockHydrated/flushStock no-op in file mode");
+}
+
 // 4. getDb() throws clearly when Firestore is not enabled.
 {
   const { getDb } = await import("../src/lib/firestore/admin.ts");

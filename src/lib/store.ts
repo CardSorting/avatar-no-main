@@ -1,6 +1,10 @@
 import { ensureLedgerHydrated, flushLedger } from "./credits/journal";
 import { ensureRegistryHydrated, flushRegistry } from "./gacha/registry";
+import { ensureStockHydrated, flushStock } from "./gacha/stock";
 import { ensureMarketplaceHydrated, flushMarketplace } from "./marketplace/store";
+import { ensurePriceHistoryHydrated, flushPriceHistory } from "./marketplace/price-history";
+import { ensureSavedListingsHydrated, flushSavedListings } from "./marketplace/saved-listings";
+import { ensureWelfareHydrated, flushWelfare } from "./gacha/welfare";
 import { storeBackend } from "./firestore/admin";
 
 /**
@@ -28,7 +32,11 @@ export async function ensureHydrated(): Promise<void> {
     hydrateOnce = Promise.all([
       ensureLedgerHydrated(),
       ensureRegistryHydrated(),
+      ensureStockHydrated(),
       ensureMarketplaceHydrated(),
+      ensurePriceHistoryHydrated(),
+      ensureSavedListingsHydrated(),
+      ensureWelfareHydrated(),
     ]).then(() => undefined);
   }
   await hydrateOnce;
@@ -36,7 +44,15 @@ export async function ensureHydrated(): Promise<void> {
 
 export async function flushStores(): Promise<void> {
   if (storeBackend() !== "firestore") return;
-  await Promise.all([flushLedger(), flushRegistry(), flushMarketplace()]);
+  await Promise.all([
+    flushLedger(),
+    flushRegistry(),
+    flushStock(),
+    flushMarketplace(),
+    flushPriceHistory(),
+    flushSavedListings(),
+    flushWelfare(),
+  ]);
 }
 
 export { storeBackend };

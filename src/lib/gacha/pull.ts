@@ -6,6 +6,7 @@ import { recordPull } from "./activity";
 import { currentBanner } from "./rotation";
 import { claimInstance, attachBatch, finalize, releaseCollectible } from "./registry";
 import { recipeToPrompt, variationRecipe } from "./recipes";
+import { recordWelfarePull } from "./welfare";
 import { getUserCredits, spendCredits, refundCredits } from "../credits";
 import { createBatch, creditCost, type Batch } from "../batches";
 import { flushStores } from "../store";
@@ -87,7 +88,7 @@ export function createPull(uid: string): PullResult {
 
   // 2. Pick from current stock with banner spotlight rate-up (Gacha.pick_pair/2)
   const banner = currentBanner();
-  const picked = pick(banner.featuredCategory, banner.spotlightCharacterId);
+  const picked = pick(banner.featuredCategory, banner.spotlightCharacterId, uid);
   if (!picked) return { ok: false, error: "sold_out" };
 
   const character = findCharacter(picked.characterId);
@@ -154,6 +155,10 @@ export function createPull(uid: string): PullResult {
     collectedAt: new Date().toISOString(),
     featuredPull: character.category === banner.featuredCategory,
   });
+
+  // Update per-user welfare counters by the pulled tier (Gacha drives
+  // Pity/Spark/SrFloor.record_pull on every collected pull).
+  recordWelfarePull(uid, picked.tier);
 
   return {
     ok: true,

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getCharacterMarketplace } from "@/lib/marketplace";
+import { getCharacterMarketplace, characterPriceHistory } from "@/lib/marketplace";
 import { ensureHydrated } from "@/lib/store";
 
 /**
@@ -35,6 +35,12 @@ export default async function CharacterHubPage({
     auctions: AuctionMap[];
   };
   const { character, auctions } = data;
+  const priceHistory = characterPriceHistory(characterId, 10) as Array<{
+    auctionId: string;
+    salePriceLabel: string;
+    soldAtLabel: string;
+    title: string | null;
+  }>;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -80,6 +86,23 @@ export default async function CharacterHubPage({
             </Link>
           ))}
         </div>
+      )}
+
+      {priceHistory.length > 0 && (
+        <section className="mt-10">
+          <h2 className="mb-4 text-lg font-semibold">Price history</h2>
+          <ul className="divide-y divide-edge overflow-hidden rounded-xl border border-edge bg-panel">
+            {priceHistory.map((s) => (
+              <li key={s.auctionId} className="flex items-center justify-between px-4 py-2.5 text-sm">
+                <span className="truncate text-gray-300">{s.title ?? "Sold listing"}</span>
+                <span className="flex items-center gap-3 whitespace-nowrap">
+                  <span className="font-medium text-gold">{s.salePriceLabel}</span>
+                  <span className="text-xs text-gray-600">{s.soldAtLabel}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );

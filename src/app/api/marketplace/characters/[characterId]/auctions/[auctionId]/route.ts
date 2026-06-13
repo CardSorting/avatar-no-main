@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
 import { getListing, cancelAuction } from "@/lib/marketplace";
+import { currentUser } from "@/lib/firebase/session";
 import { ensureHydrated, flushStores } from "@/lib/store";
 
 /**
@@ -16,7 +17,9 @@ export async function GET(
 ) {
   const { characterId, auctionId } = await params;
   await ensureHydrated();
-  const result = getListing(characterId, auctionId);
+  // Optional session: include the saved-bookmark flag when authenticated.
+  const user = await currentUser();
+  const result = getListing(characterId, auctionId, user?.uid ?? null);
   if (!result.ok) return NextResponse.json({ error: result.error }, { status: 404 });
   return NextResponse.json(result.value);
 }
