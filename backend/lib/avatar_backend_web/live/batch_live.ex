@@ -6,7 +6,10 @@ defmodule AvatarBackendWeb.BatchLive do
   alias AvatarBackend.Batches
   alias AvatarBackend.Batches.{AvatarJob, Batch}
   alias AvatarBackend.Events
+  alias AvatarBackend.Gacha
   alias AvatarBackend.Gacha.Pulls
+  alias AvatarBackendWeb.{GachaComponents, MarketplaceComponents}
+  alias AvatarBackend.Marketplace.Presenter
 
   @job_events ~w(avatar_started avatar_completed avatar_failed avatar_queued)
   @batch_events ~w(batch_progress batch_completed batch_failed batch_cancelled)
@@ -23,16 +26,18 @@ defmodule AvatarBackendWeb.BatchLive do
 
         jobs = batch_id |> Batches.list_jobs() |> Enum.map(&AvatarJob.to_map/1)
         pull = Pulls.get(batch_id)
+        batch_map = batch_payload(batch)
 
         {:ok,
          socket
          |> assign(:nav_active, :forge)
          |> assign(
-           page_title: pull_title(pull, batch_id),
+           page_title: batch_page_title(pull, batch_id),
            batch_id: batch_id,
-           batch: batch_payload(batch),
+           batch: batch_map,
            jobs: jobs,
            pull: pull,
+           pack_cost: pack_cost_for(pull),
            cancelling: false
          )}
 
@@ -60,19 +65,30 @@ defmodule AvatarBackendWeb.BatchLive do
       <.landing_header authenticated={true} user_email={@user_email} />
 
       <div class="batch-main landing-shell">
-        <div class="batch-head">
-          <h1 class="batch-title">
-            {if @pull, do: @pull.display_name, else: "Batch #{@batch_id}"}
+        <MarketplaceComponents.breadcrumbs segments={batch_breadcrumb_segments(@pull)} />
+
+        <section class="marketplace-page-hero forge-page-hero batch-page-hero">
+          <p class="landing-section-kicker">🎴 FORGE</p>
+          <h1 class="landing-section-title batch-title">
+            {if @pull, do: @pull.display_name, else: "Pack opening"}
           </h1>
-          <span class={"status-pill #{@batch["status"]}"}>{@batch["status"]}</span>
+          <p :if={@pull} class="landing-section-copy">
+            {@pull.character.name} styled as {pull_variation_name(@pull)}
+          </p>
+          <p class="landing-section-copy batch-progress-copy">{Presenter.batch_progress_copy(@batch)}</p>
+        </section>
+
+        <div :if={@pull && @pack_cost} class="forge-batch-receipt panel" role="status">
+          <span class="marketplace-wallet-label">Receipt</span>
+          <strong>{Presenter.batch_receipt_label(@pack_cost)}</strong>
         </div>
 
-        <p :if={@pull} class="lead">
-          {@pull.character.name} styled as {pull_variation_name(@pull)}
-        </p>
-        <p :if={!@pull} class="lead">Live progress for queued avatar jobs.</p>
+        <section class="panel batch-progress-panel">
+          <div class="batch-head">
+            <h2 class="batch-progress-heading">Progress</h2>
+            <span class={"status-pill #{@batch["status"]}"}>{Presenter.batch_status_label(@batch)}</span>
+          </div>
 
-        <section class="panel">
           <div class="progress-bar" aria-label="Batch progress">
             <div class="progress-fill" style={"width: #{progress_pct(@batch)}%"} />
           </div>
@@ -84,20 +100,26 @@ defmodule AvatarBackendWeb.BatchLive do
             <span>{@batch["totalJobs"]} total</span>
           </div>
 
-          <div :if={terminal?(@batch)} class="actions">
-            <a href={~p"/forge"} class="btn btn-secondary">Pull again</a>
+          <p :if={refund_notice?(@batch)} class="batch-refund-note" role="status">
+            {Presenter.batch_progress_copy(@batch)}
+          </p>
+
+          <div :if={terminal?(@batch)} class="actions batch-terminal-actions">
+            <a href={~p"/forge"} class="btn btn-gacha">Open another pack</a>
+            <a href={~p"/forge/collection"} class="btn btn-secondary">My avatars</a>
           </div>
 
-          <div :if={!terminal?(@batch)} class="actions">
+          <div :if={!terminal?(@batch)} class="actions batch-active-actions">
             <.button
               type="button"
               class="btn-danger"
               phx-click="cancel"
               disabled={@cancelling or @batch["status"] == "cancelled"}
             >
-              {if @cancelling, do: "Cancelling…", else: "Cancel pull"}
+              {if @cancelling, do: "Cancelling…", else: "Cancel pack"}
             </.button>
-            <a href={~p"/forge"} class="btn btn-secondary">Back</a>
+            <a href={~p"/forge/collection"} class="btn btn-secondary">My avatars</a>
+            <a href={~p"/forge"} class="btn btn-secondary">Back to Forge</a>
           </div>
         </section>
 
@@ -124,6 +146,8 @@ defmodule AvatarBackendWeb.BatchLive do
             </article>
           </div>
         </section>
+
+        <GachaComponents.footer_help />
       </div>
 
       <.landing_footer authenticated={true} />
@@ -142,7 +166,7 @@ defmodule AvatarBackendWeb.BatchLive do
         {:noreply,
          socket
          |> assign(batch: batch_payload(batch), cancelling: false)
-         |> put_flash(:info, "Pull cancelled")}
+         |> put_flash(:info, "Pack cancelled — credits were refunded if this was a Forge pull")}
 
       {:ok, _} ->
         {:noreply, assign(socket, cancelling: false)}
@@ -168,12 +192,26 @@ defmodule AvatarBackendWeb.BatchLive do
 
   def handle_info(_message, socket), do: {:noreply, socket}
 
+  defp batch_breadcrumb_segments(%{display_name: name}) when is_binary(name) do
+    [{"Home", ~p"/"}, {"Forge", ~p"/forge"}, {"Open packs", ~p"/forge"}, {name, nil}]
+  end
+
+  defp batch_breadcrumb_segments(_pull) do
+    [{"Home", ~p"/"}, {"Forge", ~p"/forge"}, {"Pack opening", nil}]
+  end
+
+  defp batch_page_title(%{display_name: name}, _batch_id) when is_binary(name), do: "#{name} · Forge"
+  defp batch_page_title(_pull, batch_id), do: "Pack opening · #{batch_id}"
+
+  defp pack_cost_for(%{cost: cost}) when is_integer(cost) and cost > 0, do: cost
+  defp pack_cost_for(_), do: Gacha.pack_cost()
+
+  defp refund_notice?(%{"status" => status}) when status in ["failed", "cancelled"], do: true
+  defp refund_notice?(_), do: false
+
   defp pull_variation_name(%{variation: %{name: name}}), do: name
   defp pull_variation_name(%{recipe: %{name: name}}), do: name
   defp pull_variation_name(_), do: "Variation"
-
-  defp pull_title(%{display_name: name}, _batch_id), do: name
-  defp pull_title(_pull, batch_id), do: "Batch #{batch_id}"
 
   defp job_label(%{display_name: name}, _job), do: name
   defp job_label(_pull, %{"prompt" => prompt}) when is_binary(prompt), do: prompt

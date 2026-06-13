@@ -4,6 +4,7 @@ defmodule AvatarBackendWeb.BatchLiveTest do
   import Phoenix.LiveViewTest
 
   alias AvatarBackend.Batches
+  alias AvatarBackend.Gacha.Pulls
   alias AvatarBackendWeb.AuthHelpers
 
   test "unauthenticated batch access redirects to login with return_to", %{conn: conn} do
@@ -26,5 +27,32 @@ defmodule AvatarBackendWeb.BatchLiveTest do
 
     assert html =~ batch.id
     assert html =~ "batch-page"
+    assert html =~ ~s(aria-label="Breadcrumb")
+    assert html =~ "Back to Forge"
+  end
+
+  test "forge batch page shows receipt and breadcrumbs when pull metadata exists", %{conn: conn} do
+    uid = "batch-live-pull"
+    {:ok, batch} = Batches.create_batch(uid, [%{"prompt" => "test avatar"}])
+
+    :ok =
+      Pulls.put(batch.id, %{
+        pull_id: "pull-test-1",
+        user_id: uid,
+        cost: 10,
+        collectible_id: "collectible-1",
+        character: %{id: "cipher_nine", name: "Cipher Nine"},
+        variation: %{id: "neon", name: "Neon Arcade Runner"},
+        display_name: "Cipher Nine — Neon Arcade Runner"
+      })
+
+    conn = AuthHelpers.session_conn(conn, uid, email: "owner@example.com")
+
+    {:ok, _view, html} = live(conn, "/batches/#{batch.id}")
+
+    assert html =~ "Cipher Nine — Neon Arcade Runner"
+    assert html =~ "10 credits spent on this pack"
+    assert html =~ "Back to Forge"
+    assert html =~ "Common questions"
   end
 end

@@ -7,7 +7,7 @@ defmodule AvatarBackend.Gacha do
   stock — the character stays in the pool until the case is exhausted.
   """
 
-  alias AvatarBackend.{Avatar, Batches}
+  alias AvatarBackend.{Avatar, Batches, Credits}
   alias AvatarBackend.CollectionCatalog
   alias AvatarBackend.CollectionRecipes
   alias AvatarBackend.Gacha.{
@@ -199,14 +199,27 @@ defmodule AvatarBackend.Gacha do
   end
 
   @doc """
-  Consumes case stock, mints an owned instance, creates a one-job batch, and
-  watches it to finalize or release when the batch ends.
+  Consumes case stock, mints an owned instance, charges pack credits, creates a
+  one-job batch, and watches it to finalize or release when the batch ends.
   """
   def create_pull(uid) when is_binary(uid) do
     with {:ok, index} <- Catalog.load_index(),
+         cost = pack_cost(),
+         :ok <- ensure_pack_affordable(uid, cost),
          {:ok, character_meta, variation, pull_meta} <- pick_pair(index, uid),
          pull = build_pull_meta(character_meta, variation),
-         :ok <- Pity.record_pull(uid, pull_meta.tier),
+         {:ok, charge} <- charge_pack_credits(uid, pull.pull_id, index.model, cost) do
+      case finalize_pull(uid, index, character_meta, variation, pull_meta, pull, charge) do
+        {:ok, result} -> {:ok, result}
+        {:error, _reason} = error ->
+          refund_pack_credits(uid, charge)
+          error
+      end
+    end
+  end
+
+  defp finalize_pull(uid, index, character_meta, variation, pull_meta, pull, _charge) do
+    with :ok <- Pity.record_pull(uid, pull_meta.tier),
          _spark = Spark.record_pull(uid, pull_meta.tier),
          _sr_floor = SrFloor.record_pull(uid, pull_meta.tier),
          {:ok, instance_id} <-
@@ -239,6 +252,48 @@ defmodule AvatarBackend.Gacha do
     end
   end
 
+  defp ensure_pack_affordable(_uid, cost) when is_integer(cost) and cost <= 0, do: :ok
+
+  defp ensure_pack_affordable(uid, cost) when is_binary(uid) and is_integer(cost) do
+    case Credits.get_user_credits(uid, nil) do
+      {:ok, %{credits_remaining: balance}} when balance >= cost -> :ok
+      {:ok, _} -> {:error, :insufficient_credits}
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  defp charge_pack_credits(_uid, _pull_id, _model, cost) when is_integer(cost) and cost <= 0 do
+    {:ok, nil}
+  end
+
+  defp charge_pack_credits(uid, pull_id, model, cost)
+       when is_binary(uid) and is_binary(pull_id) and is_integer(cost) and cost > 0 do
+    case Credits.spend_credits(uid, nil, cost, model, pull_id, "forge_pull") do
+      {:ok, _} -> {:ok, %{pull_id: pull_id, cost: cost}}
+      {:error, reason} -> {:error, reason}
+    end
+  end
+
+  @doc "Refunds pack credits when image generation fails after a charged pull."
+  def refund_failed_pull(batch_id) when is_binary(batch_id) do
+    case Pulls.get(batch_id) do
+      %{pull_id: pull_id, cost: cost, user_id: uid}
+      when is_binary(uid) and is_binary(pull_id) and is_integer(cost) and cost > 0 ->
+        refund_pack_credits(uid, %{pull_id: pull_id, cost: cost})
+
+      _ ->
+        :ok
+    end
+  end
+
+  defp refund_pack_credits(_uid, nil), do: :ok
+
+  defp refund_pack_credits(uid, %{pull_id: pull_id, cost: cost})
+       when is_binary(uid) and is_binary(pull_id) and is_integer(cost) and cost > 0 do
+    Credits.refund_credits(uid, nil, cost, pull_id)
+    :ok
+  end
+
   @doc "Human-facing title for a pull, e.g. \"Cipher Nine — Neon Arcade Runner\"."
   def display_name(%{character: %{name: character}, variation: %{name: variation}}) do
     "#{character} — #{variation}"
@@ -261,6 +316,8 @@ defmodule AvatarBackend.Gacha do
 
         Pulls.put(batch.id, %{
           pull_id: pull.pull_id,
+          user_id: uid,
+          cost: pack_cost(),
           collectible_id: instance_id,
           character: %{id: pull.character.id, name: pull.character.name},
           variation: %{id: pull.variation.id, name: pull.variation.name},

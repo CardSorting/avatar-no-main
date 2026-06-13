@@ -22,6 +22,7 @@ defmodule AvatarBackendWeb.ForgeLive do
       |> assign(:checkout_busy, false)
       |> assign(:collection_page, 1)
       |> assign(:cases_page, 1)
+      |> assign(:confirm_pull, false)
       |> assign(:pagination, nil)
       |> assign(:paginated_items, [])
       |> GachaLiveSync.subscribe()
@@ -115,6 +116,7 @@ defmodule AvatarBackendWeb.ForgeLive do
               banner={@banner}
               stats={@stats}
               pulling={@pulling}
+              confirm_pull={@confirm_pull}
               collection={@collection}
               watched_ids={@watchlist.ids}
               notifications={@watchlist.notifications}
@@ -175,6 +177,7 @@ defmodule AvatarBackendWeb.ForgeLive do
   attr :banner, :map
   attr :stats, :map, required: true
   attr :pulling, :boolean, required: true
+  attr :confirm_pull, :boolean, default: false
   attr :collection, :list, required: true
   attr :watched_ids, :list, required: true
   attr :notifications, :list, required: true
@@ -187,7 +190,12 @@ defmodule AvatarBackendWeb.ForgeLive do
   attr :paginated_items, :list, default: []
 
   defp featured_tab(assigns) do
-    assigns = assign(assigns, :cases_page_path, &ForgeRoutes.index_path/1)
+      assigns =
+      assigns
+      |> assign(:cases_page_path, &ForgeRoutes.index_path/1)
+      |> assign(:collections_title, collections_section_title(assigns))
+      |> assign(:can_open_pack?, can_pull?(assigns.stats, assigns.banner, assigns.credits, assigns.pack_cost))
+      |> assign(:open_label, pull_label(assigns.pulling, assigns.stats, assigns.banner, assigns.credits, assigns.pack_cost))
 
     ~H"""
     <GachaComponents.notification_banner notifications={@notifications} />
@@ -206,26 +214,23 @@ defmodule AvatarBackendWeb.ForgeLive do
 
       <GachaComponents.pack_trust_strip pack_cost={@pack_cost} />
 
-      <div class="actions">
-        <.button
-          type="button"
-          phx-click="pull"
-          disabled={@pulling or not can_pull?(@stats, @banner, @credits, @pack_cost)}
-          class="btn-gacha"
-        >
-          {pull_label(@pulling, @stats, @banner, @credits, @pack_cost)}
-        </.button>
-      </div>
+      <GachaComponents.pack_open_controls
+        pulling={@pulling}
+        confirm_pull={@confirm_pull}
+        can_open_pack?={@can_open_pack?}
+        credits={@credits}
+        pack_cost={@pack_cost}
+        open_label={@open_label}
+      />
 
       <p :if={@banner} class="gacha-hint gacha-pull-note">{@banner.pull_summary.status_label}</p>
     </section>
 
-    <GachaComponents.stats_strip :if={@banner} stats={featured_stats(@stats, @banner)} />
+    <GachaComponents.stats_strip :if={@stats.remaining_collectibles > 0} stats={stats_for_strip(@stats, @banner)} />
 
     <.paginated_cases_section
-      :if={@banner}
       id="forge-collections"
-      title={@banner.headline}
+      title={@collections_title}
       lead="Browse collections below, or open a pack above for a random pull from any in-stock case."
       pagination={@pagination}
       paginated_items={@paginated_items}
@@ -578,22 +583,38 @@ defmodule AvatarBackendWeb.ForgeLive do
   end
 
   @impl true
+  def handle_event("prepare_pull", _params, socket) do
+    if can_pull?(socket.assigns.stats, socket.assigns.banner, socket.assigns.credits, socket.assigns.pack_cost) do
+      {:noreply, assign(socket, confirm_pull: true) |> clear_flash()}
+    else
+      {:noreply, socket}
+    end
+  end
+
+  @impl true
+  def handle_event("cancel_pull_confirm", _params, socket) do
+    {:noreply, assign(socket, confirm_pull: false)}
+  end
+
+  @impl true
   def handle_event("pull", _params, socket) do
     uid = socket.assigns.user_id
     socket = assign(socket, pulling: true) |> clear_flash()
 
     case Gacha.create_pull(uid) do
       {:ok, %{batch: batch, pull: pull}} ->
+        pack_cost = socket.assigns.pack_cost
+
         {:noreply,
          socket
-         |> assign_forge(pulling: false)
-         |> put_flash(:info, "Opened a pack — #{pull.display_name}")
+         |> assign_forge(pulling: false, confirm_pull: false)
+         |> put_flash(:info, Presenter.forge_pull_success_message(pull.display_name, pack_cost))
          |> push_navigate(to: ~p"/batches/#{batch.id}")}
 
       {:error, reason} ->
         {:noreply,
          socket
-         |> assign_forge(pulling: false)
+         |> assign_forge(pulling: false, confirm_pull: false)
          |> put_flash(:error, pull_error(reason))}
     end
   end
@@ -696,6 +717,10 @@ defmodule AvatarBackendWeb.ForgeLive do
 
   defp assign_forge(socket, opts \\ []) do
     pulling = Keyword.get(opts, :pulling, Map.get(socket.assigns, :pulling, false))
+
+    confirm_pull =
+      Keyword.get(opts, :confirm_pull, Map.get(socket.assigns, :confirm_pull, false))
+
     uid = Map.get(socket.assigns, :user_id)
     context = Gacha.forge_context(uid)
 
@@ -723,6 +748,7 @@ defmodule AvatarBackendWeb.ForgeLive do
     socket
     |> assign(
       pulling: pulling,
+      confirm_pull: confirm_pull,
       stats: context.stats,
       collection: Gacha.collection(uid),
       inventory_summary: inventory_summary,
@@ -921,6 +947,22 @@ defmodule AvatarBackendWeb.ForgeLive do
     Map.put(stats, :pool_summary, banner.pool_summary)
   end
 
+  defp stats_for_strip(stats, %{pool_summary: _} = banner), do: featured_stats(stats, banner)
+
+  defp stats_for_strip(stats, _) do
+    Map.put(stats, :pool_summary, %{
+      featured_slots_label: "#{stats.total_characters} collections"
+    })
+  end
+
+  defp collections_section_title(%{banner: %{headline: headline}}) when is_binary(headline),
+    do: headline
+
+  defp collections_section_title(%{stats: %{total_characters: total}}),
+    do: "Character collections (#{total})"
+
+  defp collections_section_title(_), do: "Character collections"
+
   defp filtered_characters(%{stats: %{characters: characters}, case_filter: filter}) do
     case filter do
       "available" -> Enum.filter(characters, &(not &1.exhausted))
@@ -929,12 +971,9 @@ defmodule AvatarBackendWeb.ForgeLive do
     end
   end
 
-  defp can_pull?(%{remaining_collectibles: remaining}, banner, credits, pack_cost)
-       when is_integer(remaining) and remaining > 0 do
-    can_afford =
-      not is_integer(credits) or not is_integer(pack_cost) or credits >= pack_cost
-
-    banner != nil and banner.pull_summary.can_pull and can_afford
+  defp can_pull?(%{remaining_collectibles: remaining}, _banner, credits, pack_cost)
+       when is_integer(remaining) and remaining > 0 and is_integer(credits) and is_integer(pack_cost) do
+    credits >= pack_cost
   end
 
   defp can_pull?(_, _, _, _), do: false
@@ -943,20 +982,19 @@ defmodule AvatarBackendWeb.ForgeLive do
 
   defp pull_label(_, %{remaining_collectibles: 0}, _, _, _), do: "All cases empty"
 
-  defp pull_label(_, _, _, credits, pack_cost)
+  defp pull_label(_, _, nil, credits, pack_cost)
        when is_integer(credits) and is_integer(pack_cost) and credits < pack_cost do
     "Need #{Presenter.format_credits(pack_cost)}"
   end
 
-  defp pull_label(_, _, nil, _, pack_cost) when is_integer(pack_cost),
-    do: "Open a pack · #{Presenter.format_credits(pack_cost)}"
+  defp pull_label(_, _, _, nil, _), do: "Loading balance…"
 
-  defp pull_label(_, _, %{pull_summary: %{can_pull: true}}, _, pack_cost) when is_integer(pack_cost),
+  defp pull_label(_, _, _, credits, pack_cost) when is_integer(credits) and is_integer(pack_cost),
     do: "Open a pack · #{Presenter.format_credits(pack_cost)}"
-
-  defp pull_label(_, _, _, _, _), do: "All collections sold out"
 
   defp pull_error(:sold_out), do: "Every sealed case has been fully opened"
+  defp pull_error(:insufficient_credits), do: "Not enough credits to open a pack"
+  defp pull_error(:credits_unavailable), do: "Could not read your credit balance — try again"
   defp pull_error(:catalog_not_found), do: "Gacha catalog is missing"
   defp pull_error(:invalid_catalog), do: "Gacha catalog is invalid"
   defp pull_error(:empty_catalog), do: "Gacha catalog has no characters"

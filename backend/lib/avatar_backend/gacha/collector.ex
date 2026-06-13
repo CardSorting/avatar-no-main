@@ -6,6 +6,7 @@ defmodule AvatarBackend.Gacha.Collector do
 
   alias AvatarBackend.Batches
   alias AvatarBackend.Events
+  alias AvatarBackend.Gacha
   alias AvatarBackend.Gacha.{Broadcasts, Registry}
 
   def start_link(opts) do
@@ -36,8 +37,8 @@ defmodule AvatarBackend.Gacha.Collector do
 
     case event do
       "batch_completed" -> finalize_batch(batch_id)
-      "batch_failed" -> Registry.release(batch_id)
-      "batch_cancelled" -> Registry.release(batch_id)
+      "batch_failed" -> handle_batch_failed(batch_id)
+      "batch_cancelled" -> handle_batch_failed(batch_id)
       _ -> :ok
     end
 
@@ -65,7 +66,13 @@ defmodule AvatarBackend.Gacha.Collector do
       end
     else
       Registry.release(batch_id)
+      Gacha.refund_failed_pull(batch_id)
     end
+  end
+
+  defp handle_batch_failed(batch_id) do
+    Registry.release(batch_id)
+    Gacha.refund_failed_pull(batch_id)
   end
 
   defp batch_id_from_topic("batch:" <> batch_id), do: batch_id

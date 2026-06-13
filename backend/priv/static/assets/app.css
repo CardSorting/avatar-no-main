@@ -1060,6 +1060,91 @@ input[type="text"]:focus {
   padding: 0.35rem 0.85rem;
 }
 
+.forge-pack-checkout-summary {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0.75rem 0 0;
+  text-align: center;
+}
+
+.forge-pack-open-controls {
+  margin-top: 0.5rem;
+}
+
+.forge-pack-confirm {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.forge-pack-confirm-title {
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+}
+
+.forge-pack-confirm-copy {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 0.75rem;
+}
+
+.forge-pack-confirm-trust {
+  margin: 0 auto 1rem;
+  max-width: 28rem;
+  text-align: left;
+}
+
+.forge-pack-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
+}
+
+.forge-batch-receipt {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.forge-batch-receipt strong {
+  font-size: 1rem;
+}
+
+.batch-page-hero {
+  margin-bottom: 1rem;
+}
+
+.batch-progress-copy {
+  margin-top: 0.35rem;
+}
+
+.batch-progress-heading {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.batch-refund-note {
+  background: rgba(255, 193, 7, 0.08);
+  border: 1px solid rgba(255, 193, 7, 0.22);
+  border-radius: 8px;
+  color: #f0d58a;
+  font-size: 0.92rem;
+  margin: 1rem 0 0;
+  padding: 0.75rem 0.9rem;
+}
+
+.batch-terminal-actions,
+.batch-active-actions {
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
 .gacha-machine-title {
   font-size: 1.35rem;
   margin: 0.35rem 0 0.5rem;

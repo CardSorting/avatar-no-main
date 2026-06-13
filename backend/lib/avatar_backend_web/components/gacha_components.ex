@@ -543,13 +543,84 @@ defmodule AvatarBackendWeb.GachaComponents do
   end
 
   attr :pack_cost, :integer, default: nil
+  attr :pulling, :boolean, default: false
+  attr :confirm_pull, :boolean, default: false
+  attr :can_open_pack?, :boolean, default: false
+  attr :credits, :integer, default: nil
+  attr :open_label, :string, default: "Open a pack"
+
+  def pack_open_controls(assigns) do
+    ~H"""
+    <div class="forge-pack-open-controls">
+      <div :if={not @confirm_pull} class="actions">
+        <.button
+          type="button"
+          id="forge-open-pack-btn"
+          phx-click="prepare_pull"
+          disabled={@pulling or not @can_open_pack?}
+          class="btn-gacha"
+        >
+          {@open_label}
+        </.button>
+      </div>
+
+      <div
+        :if={@confirm_pull and @can_open_pack?}
+        class="forge-pack-confirm panel"
+        role="dialog"
+        aria-labelledby="forge-pack-confirm-title"
+        aria-modal="true"
+      >
+        <p id="forge-pack-confirm-title" class="forge-pack-confirm-title">Confirm your pack</p>
+        <p class="forge-pack-confirm-copy">
+          {Presenter.forge_pack_checkout_summary(@credits, @pack_cost)}
+        </p>
+        <ul class="marketplace-trust-strip forge-pack-confirm-trust" aria-label="Before you confirm">
+          <li :if={is_integer(@pack_cost)}>{Presenter.pack_price_tag(@pack_cost)} charged now</li>
+          <li>Random avatar from any in-stock collection</li>
+          <li>Credits refunded if generation fails</li>
+        </ul>
+        <div class="actions forge-pack-confirm-actions">
+          <.button
+            type="button"
+            id="forge-confirm-pack-btn"
+            phx-click="pull"
+            disabled={@pulling}
+            class="btn-gacha"
+          >
+            {if @pulling, do: "Opening pack…", else: "Confirm · #{Presenter.format_credits(@pack_cost)}"}
+          </.button>
+          <.button
+            type="button"
+            phx-click="cancel_pull_confirm"
+            disabled={@pulling}
+            class="btn btn-secondary"
+          >
+            Cancel
+          </.button>
+        </div>
+      </div>
+
+      <p
+        :if={not @confirm_pull and @can_open_pack? and is_integer(@credits) and is_integer(@pack_cost)}
+        class="forge-pack-checkout-summary"
+        role="note"
+      >
+        {Presenter.forge_pack_checkout_summary(@credits, @pack_cost)}
+      </p>
+    </div>
+    """
+  end
+
+  attr :pack_cost, :integer, default: nil
 
   def pack_trust_strip(assigns) do
     ~H"""
     <ul class="marketplace-trust-strip" aria-label="What happens when you open a pack">
-      <li :if={is_integer(@pack_cost)}>{Presenter.pack_open_cost_label(@pack_cost)}</li>
+      <li :if={is_integer(@pack_cost)}>Credits charged when you tap Open — {Presenter.pack_price_tag(@pack_cost)}</li>
       <li>Random avatar from any in-stock collection</li>
       <li>Added to My avatars when the image finishes</li>
+      <li>Credits refunded if generation fails</li>
       <li>Sell on the marketplace anytime</li>
     </ul>
     """

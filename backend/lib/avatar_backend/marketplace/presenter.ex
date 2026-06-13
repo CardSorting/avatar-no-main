@@ -219,6 +219,59 @@ defmodule AvatarBackend.Marketplace.Presenter do
 
   def forge_low_balance_message(_, _), do: nil
 
+  @doc "Checkout preview before opening a pack (App Store-style)."
+  def forge_pack_checkout_summary(balance, pack_cost)
+      when is_integer(balance) and is_integer(pack_cost) and pack_cost > 0 and balance >= pack_cost do
+    remaining = balance - pack_cost
+    "You will spend #{format_credits(pack_cost)} · #{format_credit_amount(remaining)} credits left after"
+  end
+
+  def forge_pack_checkout_summary(_, _), do: nil
+
+  @doc "Success toast after a pack opens."
+  def forge_pull_success_message(display_name, pack_cost)
+      when is_binary(display_name) and is_integer(pack_cost) and pack_cost > 0 do
+    "Opened #{display_name} · #{format_credits(pack_cost)} spent"
+  end
+
+  def forge_pull_success_message(display_name, _) when is_binary(display_name),
+    do: "Opened a pack — #{display_name}"
+
+  @doc "Receipt line on the batch progress page after a charged pull."
+  def batch_receipt_label(cost) when is_integer(cost) and cost > 0 do
+    "#{format_credits(cost)} spent on this pack"
+  end
+
+  def batch_receipt_label(_), do: nil
+
+  @doc "Status-specific guidance on the batch progress page."
+  def batch_progress_copy(%{"status" => "completed"}) do
+    "Your avatar is ready — find it in My avatars or sell it on the marketplace."
+  end
+
+  def batch_progress_copy(%{"status" => "failed"}) do
+    "Something went wrong while generating your avatar. Credits were refunded to your balance."
+  end
+
+  def batch_progress_copy(%{"status" => "cancelled"}) do
+    "This pack was cancelled. Credits were refunded to your balance."
+  end
+
+  def batch_progress_copy(%{"status" => status}) when status in ["queued", "running", "processing"] do
+    "We're generating your avatar — this usually takes about a minute. You can leave and check My avatars later."
+  end
+
+  def batch_progress_copy(_), do: "Live progress for your pack opening."
+
+  @doc "Human-readable batch status for pills and headings."
+  def batch_status_label(%{"status" => "completed"}), do: "Ready"
+  def batch_status_label(%{"status" => "failed"}), do: "Failed"
+  def batch_status_label(%{"status" => "cancelled"}), do: "Cancelled"
+  def batch_status_label(%{"status" => "queued"}), do: "Queued"
+  def batch_status_label(%{"status" => status}) when status in ["running", "processing"], do: "Generating"
+  def batch_status_label(%{"status" => status}) when is_binary(status), do: String.capitalize(status)
+  def batch_status_label(_), do: "In progress"
+
   @doc "Bundle value expressed as pack opens."
   def bundle_pack_equivalent(credits, pack_cost)
       when is_integer(credits) and is_integer(pack_cost) and pack_cost > 0 do

@@ -141,6 +141,9 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
     assert html =~ "Pack price"
     assert html =~ "Ready to open"
     assert html =~ "10 credits"
+    assert html =~ "You will spend"
+    assert html =~ "credits left after"
+    assert html =~ ~s(id="forge-open-pack-btn")
     assert html =~ ~s(<ul class="pagination-list">)
     assert html =~ "Showing 1–6 of"
     assert html =~ "New here?"
@@ -149,6 +152,25 @@ defmodule AvatarBackendWeb.ForgeLiveTest do
     assert html =~ ~s(aria-label="Forge quick navigation")
     refute html =~ "Internal Server Error"
     refute html =~ "Featured collections"
+  end
+
+  test "forge pack open shows confirmation step before charging credits", %{conn: conn} do
+    conn = AuthHelpers.session_conn(conn, "forge-confirm", email: "test@example.com")
+
+    {:ok, view, _html} = live(conn, "/forge")
+
+    refute has_element?(view, "#forge-confirm-pack-btn")
+
+    view |> element("#forge-open-pack-btn") |> render_click()
+
+    html = render(view)
+    assert html =~ "Confirm your pack"
+    assert html =~ ~s(id="forge-confirm-pack-btn")
+    assert html =~ "Confirm ·"
+
+    view |> element("button", "Cancel") |> render_click()
+
+    refute has_element?(view, "#forge-confirm-pack-btn")
   end
 
   test "forge cases tab paginates filtered collections", %{conn: conn} do

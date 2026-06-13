@@ -106,6 +106,35 @@ defmodule AvatarBackend.GachaTest do
     assert stored.variation.name == pull.variation.name
   end
 
+  test "create_pull deducts pack credits from the user's balance" do
+    alias AvatarBackend.Credits
+
+    uid = "pull-credits-user"
+    cost = Gacha.pack_cost()
+    assert cost > 0
+
+    assert {:ok, %{credits_remaining: before}} = Credits.get_user_credits(uid, nil)
+    assert before >= cost
+
+    assert {:ok, _result} = Gacha.create_pull(uid)
+
+    assert {:ok, %{credits_remaining: remaining}} = Credits.get_user_credits(uid, nil)
+    assert remaining == before - cost
+  end
+
+  test "create_pull returns insufficient_credits when balance is too low" do
+    alias AvatarBackend.Credits
+
+    uid = "pull-broke-user"
+    cost = Gacha.pack_cost()
+
+    assert {:ok, %{credits_remaining: balance}} = Credits.get_user_credits(uid, nil)
+    spend = max(balance - cost + 1, balance)
+    assert {:ok, _} = Credits.spend_credits(uid, nil, spend, "model", "drain-for-pull-test", "test")
+
+    assert {:error, :insufficient_credits} = Gacha.create_pull(uid)
+  end
+
   test "the same variation can be minted until its print run is exhausted" do
     assert {:ok, index} = Catalog.load_index()
     character = hd(index.characters)
