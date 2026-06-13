@@ -1,0 +1,114 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { TierChip } from "./TierChip";
+import type { RarityTier } from "@/lib/types";
+
+interface PullResponse {
+  pull: {
+    pullId: string;
+    characterName: string;
+    variationName: string;
+    displayName: string;
+    tier: RarityTier;
+    imageUrl: string | null;
+  };
+  batch: { id: string; status: string };
+  creditsRemaining: number;
+}
+
+/**
+ * Open-pack widget. Calls POST /api/forge/pull and shows the result.
+ * Replaces the LiveView "open pack" button + reveal handling in forge_live.ex.
+ */
+export function ForgePullPanel({
+  canPull,
+  packCost,
+  initialCredits,
+  oddsLabel,
+}: {
+  canPull: boolean;
+  packCost: number;
+  initialCredits: number;
+  oddsLabel: string;
+}) {
+  const [credits, setCredits] = useState(initialCredits);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<PullResponse["pull"] | null>(null);
+  const [batchId, setBatchId] = useState<string | null>(null);
+
+  async function openPack() {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/forge/pull", { method: "POST" });
+      const data = (await res.json()) as PullResponse & { error?: string };
+      if (!res.ok) {
+        setError(
+          data.error === "insufficient_credits"
+            ? "Not enough credits."
+            : data.error === "sold_out"
+              ? "Every sealed case is empty."
+              : "Pull failed. Try again.",
+        );
+        return;
+      }
+      setResult(data.pull);
+      setBatchId(data.batch.id);
+      setCredits(data.creditsRemaining);
+    } catch {
+      setError("Network error. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="mt-8 rounded-2xl border border-edge bg-panel p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-lg font-semibold">Open a pack</h2>
+          <p className="mt-1 max-w-xl text-xs text-gray-500">{oddsLabel}</p>
+        </div>
+        <button
+          onClick={openPack}
+          disabled={busy || !canPull || credits < packCost}
+          className="rounded-lg bg-neon px-6 py-3 font-medium text-white shadow-glow transition hover:bg-neonSoft disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {busy ? "Opening…" : `Open pack — ${packCost} credits`}
+        </button>
+      </div>
+
+      {error && <p className="mt-4 text-sm text-ur">{error}</p>}
+
+      {result && (
+        <div className="mt-6 flex items-center gap-4 rounded-xl border border-edge bg-ink p-4">
+          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-panelMuted">
+            {result.imageUrl && (
+              <Image src={result.imageUrl} alt={result.characterName} fill unoptimized className="object-cover" />
+            )}
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <TierChip tier={result.tier} />
+              <span className="text-xs text-gray-500">New pull</span>
+            </div>
+            <p className="mt-1 font-semibold text-white">{result.displayName}</p>
+            <p className="text-xs text-gray-500">Generating your avatar…</p>
+            {batchId && (
+              <Link
+                href={`/batches/${batchId}`}
+                className="mt-1 inline-block text-xs text-neonSoft hover:underline"
+              >
+                Watch the reveal →
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

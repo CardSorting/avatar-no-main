@@ -1,23 +1,34 @@
 {
   "name": "avatar-forge",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Galx — Avatar Forge. Next.js migration of the Elixir/Phoenix LiveView app.",
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "dev:backend": "cd backend && mix run --no-halt",
-    "build": "cd backend && mix compile",
-    "start": "cd backend && mix run --no-halt",
-    "clean": "node scripts/clean.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
     "expand:collection": "node scripts/expand-collection-recipes.mjs",
     "sync:gacha": "node scripts/expand-collection-recipes.mjs && node scripts/sync-gacha-from-collections.mjs",
     "generate:mystery-placeholders": "python3 scripts/generate-mystery-placeholders.py",
     "apply:mystery-placeholders": "node scripts/apply-mystery-placeholders.mjs",
-    "trigger:collection": "node scripts/trigger-collection-batch.mjs",
-    "trigger:collection:all": "COLLECTION_CATEGORY=all node scripts/trigger-collection-batch.mjs",
-    "trigger:collection:backend": "cd backend && mix run ../scripts/trigger-collection-batch.exs",
-    "trigger:collection:backend:all": "cd backend && COLLECTION_CATEGORY=all mix run ../scripts/trigger-collection-batch.exs",
-    "test:collection": "node scripts/collection-test.mjs",
-    "test:collection:mock": "COLLECTION_TEST_MOCK=1 node scripts/collection-test.mjs",
     "deploy:firebase": "node scripts/deploy-firebase.mjs"
+  },
+  "dependencies": {
+    "firebase": "^11.1.0",
+    "firebase-admin": "^13.0.2",
+    "next": "15.5.19",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3"
   }
 }

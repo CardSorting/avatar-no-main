@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #07070b;
+  color: #e7e7ef;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Rarity tier chip helpers (UR/SSR/SR/R). */
+.tier-ur {
+  color: #ff5ca8;
+  border-color: #ff5ca8;
+}
+.tier-ssr {
+  color: #ffb347;
+  border-color: #ffb347;
+}
+.tier-sr {
+  color: #9b8cff;
+  border-color: #9b8cff;
+}
+.tier-r {
+  color: #9ca3af;
+  border-color: #6b7280;
+}
