@@ -1,0 +1,193 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { TierChip } from "./TierChip";
+import { useEventStream, type StreamEvent } from "@/hooks/useEventStream";
+import type { RarityTier } from "@/lib/types";
+
+interface PackOpeningRevealProps {
+  pack: {
+    collectibleId: string;
+    displayName: string;
+    characterName: string;
+    variationName: string;
+    tier: RarityTier;
+    referenceImageUrl: string | null;
+    imageUrl: string | null;
+  };
+  batch: {
+    id: string | null;
+    status: string;
+    imageUrl: string | null;
+    prompt: string;
+  };
+}
+
+interface BatchFetchResponse {
+  status?: string;
+  jobs?: Array<{ imageUrl?: string | null; error?: string | null }>;
+}
+
+function statusLabel(status: string, error: string | null): string {
+  if (status === "completed") return "Added to My avatars.";
+  if (status === "failed") return `Generation failed${error ? `: ${error}` : ""}. Credits were refunded.`;
+  if (status === "running") return "Generating avatar...";
+  return "Queued for generation...";
+}
+
+export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
+  const [opened, setOpened] = useState(false);
+  const [status, setStatus] = useState(batch.status);
+  const [imageUrl, setImageUrl] = useState(pack.imageUrl ?? batch.imageUrl ?? pack.referenceImageUrl);
+  const [error, setError] = useState<string | null>(null);
+
+  const done = status === "completed" || status === "failed";
+  const generating = status === "pending" || status === "running";
+  const packCode = pack.collectibleId.replace(/^inst_/, "").slice(-6).toUpperCase();
+
+  useEventStream(
+    batch.id ? [`batch:${batch.id}`] : [],
+    (e: StreamEvent) => {
+      const payload = (e.payload ?? {}) as { imageUrl?: string; error?: string; status?: string };
+      if (e.event === "generation_completed") {
+        if (payload.imageUrl) setImageUrl(payload.imageUrl);
+        setStatus("completed");
+      } else if (e.event === "generation_failed") {
+        if (payload.error) setError(payload.error);
+        setStatus("failed");
+      } else if (e.event === "batch_progress" && payload.status) {
+        setStatus(payload.status);
+      }
+    },
+    opened && Boolean(batch.id) && !done,
+  );
+
+  useEffect(() => {
+    if (!opened || !batch.id || !generating) return;
+    let active = true;
+    fetch(`/api/batches/${batch.id}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: BatchFetchResponse | null) => {
+        if (!active || !data) return;
+        const job = data.jobs?.[0];
+        if (job?.imageUrl) setImageUrl(job.imageUrl);
+        if (job?.error) setError(job.error);
+        if (data.status === "completed" || data.status === "failed" || data.status === "running") {
+          setStatus(data.status);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [batch.id, generating, opened]);
+
+  return (
+    <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start">
+      <section className="rounded-2xl border border-edge bg-panel p-5">
+        <div className="relative mx-auto aspect-[7/10] w-full max-w-sm">
+          <div
+            className={`absolute inset-0 overflow-hidden rounded-xl border border-gold/50 bg-panelMuted shadow-glow transition duration-500 ${
+              opened ? "-translate-y-6 rotate-[-4deg] scale-90 opacity-25" : "translate-y-0"
+            }`}
+          >
+            <div className="absolute inset-0 bg-[linear-gradient(145deg,#181824_0%,#101019_52%,#2a2130_100%)]" />
+            <div className="absolute inset-x-0 top-0 h-10 border-b border-white/10 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.18)_0_8px,rgba(255,255,255,0.04)_8px_16px)]" />
+            <div className="absolute inset-x-0 bottom-0 h-10 border-t border-white/10 bg-[repeating-linear-gradient(90deg,rgba(255,209,102,0.2)_0_8px,rgba(255,255,255,0.04)_8px_16px)]" />
+            <div className="absolute inset-x-7 top-16 rounded-lg border border-gold/50 bg-black/25 px-4 py-5 text-center">
+              <p className="text-3xl font-black tracking-[0.2em] text-white">GALX</p>
+              <p className="mt-2 text-xs font-semibold uppercase tracking-[0.28em] text-gold">Avatar Booster</p>
+            </div>
+            <div className="absolute inset-x-8 bottom-20 rounded-lg border border-white/10 bg-black/30 px-4 py-4">
+              <p className="text-sm font-semibold text-white">{pack.characterName}</p>
+              <p className="mt-1 truncate text-xs text-gray-400">{pack.variationName}</p>
+              <p className="mt-4 text-[10px] uppercase tracking-[0.22em] text-gray-500">Pack {packCode}</p>
+            </div>
+            <div className="absolute -left-14 top-1/2 h-16 w-[130%] -rotate-12 bg-gold/15" />
+            <div className="absolute -right-12 top-1/3 h-12 w-[100%] rotate-12 bg-ur/15" />
+          </div>
+
+          {opened && (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="relative aspect-[3/4] w-full max-w-[19rem] overflow-hidden rounded-xl border border-gold/60 bg-ink shadow-glow">
+                {imageUrl ? (
+                  <Image
+                    src={imageUrl}
+                    alt={pack.displayName}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 1024px) 80vw, 320px"
+                    className={`object-cover transition ${generating ? "animate-pulse opacity-60" : ""}`}
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center bg-panelMuted text-sm text-gray-500">
+                    Awaiting image
+                  </div>
+                )}
+                <div className="absolute inset-x-0 bottom-0 bg-black/75 p-4 backdrop-blur">
+                  <div className="flex items-center gap-2">
+                    <TierChip tier={pack.tier} />
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-gray-400">Pack {packCode}</span>
+                  </div>
+                  <h2 className="mt-2 text-base font-semibold text-white">{pack.displayName}</h2>
+                  <p className="mt-1 text-xs text-gray-400">{statusLabel(status, error)}</p>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {!opened ? (
+          <button
+            onClick={() => setOpened(true)}
+            className="mt-6 w-full rounded-lg bg-neon px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-neonSoft"
+          >
+            Tear seal
+          </button>
+        ) : (
+          <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
+            <Link href="/forge/collection" className="rounded-lg bg-neon px-4 py-2 font-medium text-white">
+              My avatars
+            </Link>
+            <Link href="/forge" className="rounded-lg border border-edge px-4 py-2 text-gray-300 hover:text-white">
+              Open another
+            </Link>
+          </div>
+        )}
+      </section>
+
+      <section className="rounded-2xl border border-edge bg-panel p-5">
+        <div className="flex items-center gap-2">
+          <TierChip tier={pack.tier} />
+          <span className="text-xs uppercase tracking-[0.18em] text-gray-500">Purchased pack</span>
+        </div>
+        <h1 className="mt-3 text-2xl font-semibold text-white">{pack.displayName}</h1>
+        <dl className="mt-6 divide-y divide-edge text-sm">
+          <div className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:items-center">
+            <dt className="text-xs text-gray-500">Character</dt>
+            <dd className="font-medium text-white">{pack.characterName}</dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:items-center">
+            <dt className="text-xs text-gray-500">Variant</dt>
+            <dd className="font-medium text-white">{pack.variationName}</dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:items-center">
+            <dt className="text-xs text-gray-500">Pack</dt>
+            <dd className="break-all font-mono text-xs text-white">{pack.collectibleId}</dd>
+          </div>
+          <div className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:items-center">
+            <dt className="text-xs text-gray-500">Status</dt>
+            <dd className="font-medium text-white">{statusLabel(status, error)}</dd>
+          </div>
+        </dl>
+        {batch.prompt && (
+          <p className="mt-5 line-clamp-3 text-xs text-gray-600" title={batch.prompt}>
+            {batch.prompt}
+          </p>
+        )}
+      </section>
+    </div>
+  );
+}

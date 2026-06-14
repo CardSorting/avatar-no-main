@@ -7,6 +7,7 @@ export function SiteHeader({ user }: { user: SessionUser | null }) {
   const nav = [
     { href: "/", label: "Home" },
     { href: "/forge", label: "Forge" },
+    ...(user ? [{ href: "/forge/collection", label: "My avatars" }] : []),
     { href: "/forge/credits", label: "Credits" },
     { href: "/marketplace", label: "Marketplace" },
   ];

@@ -168,7 +168,13 @@ export function listCollection(ownerUid: string): Array<Record<string, unknown>>
       collectedAt: entry.collectedAt,
     };
     if (entry.status === "pending") {
-      return { ...base, listingStatus: "generating", listingStatusLabel: "Generating", actionLabel: "View" };
+      return {
+        ...base,
+        listingStatus: "generating",
+        listingStatusLabel: "Generating",
+        actionLabel: "Open pack",
+        listingPath: `/forge/packs/${entry.collectibleId}`,
+      };
     }
     const active = store.findActiveAuctionByCollectible(entry.collectibleId);
     if (active) {

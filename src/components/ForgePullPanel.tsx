@@ -3,12 +3,14 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { TierChip } from "./TierChip";
 import type { RarityTier } from "@/lib/types";
 
 interface PullResponse {
   pull: {
     pullId: string;
+    collectibleId: string;
     characterName: string;
     variationName: string;
     displayName: string;
@@ -17,6 +19,7 @@ interface PullResponse {
   };
   batch: { id: string; status: string };
   creditsRemaining: number;
+  openingPath: string;
 }
 
 /**
@@ -34,6 +37,7 @@ export function ForgePullPanel({
   initialCredits: number;
   oddsLabel: string;
 }) {
+  const router = useRouter();
   const [credits, setCredits] = useState(initialCredits);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,6 +63,7 @@ export function ForgePullPanel({
       setResult(data.pull);
       setBatchId(data.batch.id);
       setCredits(data.creditsRemaining);
+      router.push(data.openingPath ?? `/forge/packs/${data.pull.collectibleId}`);
     } catch {
       setError("Network error. Try again.");
     } finally {
@@ -97,13 +102,13 @@ export function ForgePullPanel({
               <span className="text-xs text-gray-500">New pull</span>
             </div>
             <p className="mt-1 font-semibold text-white">{result.displayName}</p>
-            <p className="text-xs text-gray-500">Generating your avatar…</p>
+            <p className="text-xs text-gray-500">Opening your pack...</p>
             {batchId && (
               <Link
-                href={`/batches/${batchId}`}
+                href={`/forge/packs/${result.collectibleId}`}
                 className="mt-1 inline-block text-xs text-neonSoft hover:underline"
               >
-                Watch the reveal →
+                Go to pack opening
               </Link>
             )}
           </div>

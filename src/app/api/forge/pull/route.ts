@@ -34,5 +34,6 @@ export async function POST(req: Request) {
     pull: result.pull,
     batch: { id: result.batch.id, status: result.batch.status },
     creditsRemaining: result.creditsRemaining,
+    openingPath: `/forge/packs/${result.pull.collectibleId}`,
   });
 }
