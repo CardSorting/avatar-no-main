@@ -7,7 +7,7 @@ export function CharacterCard({ character }: { character: BannerCharacter }) {
     <div className="group overflow-hidden rounded-xl border border-edge bg-panel transition hover:border-neon">
       <div className="relative aspect-square bg-panelMuted">
         {character.imageUrl ? (
-          // The portrait route streams PNGs from backend/priv/gacha/media.
+          // The portrait route streams PNGs from collection/gacha/media.
           <Image
             src={character.imageUrl}
             alt={character.name}

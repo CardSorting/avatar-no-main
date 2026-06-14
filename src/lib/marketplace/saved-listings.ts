@@ -1,15 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
+import { GACHA_DATA_DIR } from "../config";
 
 /**
  * Per-user saved marketplace listings (watch without bidding).
- * Port of backend/lib/avatar_backend/marketplace/saved_listings.ex.
+ * Port of legacy Elixir marketplace/saved_listings.ex.
  *
  * Keys are "characterId:auctionId". File-backed in dev (saved_listings.json);
  * Firestore doc-per-user write-through + hydration when STORE_BACKEND=firestore.
  */
-
-const GACHA_DATA_DIR = process.env.GACHA_DATA_DIR || path.join(process.cwd(), "backend", "tmp", "gacha");
 
 let byUser: Map<string, string[]> | null = null;
 let loaded = false;

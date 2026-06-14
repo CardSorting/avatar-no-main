@@ -1,6 +1,6 @@
 /**
  * Programmatic generation: expands declarative recipes into concrete job specs.
- * Port of backend/lib/avatar_backend/batches/programmatic_generation.ex
+ * Port of legacy Elixir batches/programmatic_generation.ex
  * (deterministic paths). The LLM-backed procedural prompt generator
  * (`AvatarBackend.PromptPlanner`) is intentionally NOT ported — procedural
  * recipes return an explicit `procedural_unsupported` error (documented in

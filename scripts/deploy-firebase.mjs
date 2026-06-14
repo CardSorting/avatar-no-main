@@ -5,13 +5,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const backendDir = path.join(rootDir, 'backend');
 
 const PROJECT_ID = process.env.GCP_PROJECT_ID || process.env.FIREBASE_PROJECT_ID || 'shopmore-1e34b';
 const REGION = process.env.GCP_REGION || 'us-central1';
-const SERVICE = process.env.CLOUD_RUN_SERVICE || 'galx-backend';
-const PHX_HOST = process.env.PHX_HOST || 'galx.ai';
-const CUSTOM_DOMAINS = (process.env.CLOUD_RUN_DOMAINS || `${PHX_HOST},www.${PHX_HOST}`)
+const SERVICE = process.env.CLOUD_RUN_SERVICE || 'galx-web';
+const APP_HOST = process.env.APP_HOST || 'galx.ai';
+const CUSTOM_DOMAINS = (process.env.CLOUD_RUN_DOMAINS || `${APP_HOST},www.${APP_HOST}`)
   .split(',')
   .map((domain) => domain.trim())
   .filter(Boolean);
@@ -76,13 +75,11 @@ function cloudRunEnvVars() {
     PROJECT_ID;
 
   const entries = {
-    MIX_ENV: 'prod',
-    PHX_HOST,
     FIREBASE_PROJECT_ID: firebaseProjectId,
     OPENROUTER_API_KEY: requireEnv('OPENROUTER_API_KEY'),
     SECRET_KEY_BASE: requireEnv(
       'SECRET_KEY_BASE',
-      'Generate one with: cd backend && mix phx.gen.secret'
+      'Generate one with: openssl rand -base64 48'
     ),
     NEXT_PUBLIC_FIREBASE_API_KEY: requireEnv('NEXT_PUBLIC_FIREBASE_API_KEY'),
     NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: requireEnv('NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN'),
@@ -257,7 +254,7 @@ run('gcloud', [
   'deploy',
   SERVICE,
   '--source',
-  backendDir,
+  rootDir,
   '--project',
   PROJECT_ID,
   '--region',
@@ -311,7 +308,7 @@ const serviceUrl = run(
 
 console.log('');
 console.log('Deploy complete.');
-console.log(`Primary domain: https://${PHX_HOST}`);
+console.log(`Primary domain: https://${APP_HOST}`);
 console.log(`Cloud Run URL: ${serviceUrl}`);
 printDnsInstructions();
 console.log('');

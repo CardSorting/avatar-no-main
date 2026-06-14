@@ -4,7 +4,7 @@ import { purchaseCredits } from "../credits";
 
 /**
  * Minimal Stripe Checkout + webhook helpers (raw HTTPS, no SDK dependency).
- * Port of backend/lib/avatar_backend/payments/stripe.ex.
+ * Port of legacy Elixir payments/stripe.ex.
  *
  * - createCheckoutSession: POST form-encoded to /v1/checkout/sessions, returns
  *   the hosted checkout URL + session id.

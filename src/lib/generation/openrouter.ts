@@ -1,6 +1,6 @@
 /**
  * OpenRouter image-generation client.
- * Port of backend/lib/avatar_backend/open_router.ex.
+ * Port of legacy Elixir open_router.ex.
  *
  * Calls the OpenRouter chat-completions endpoint with image modality, supports
  * generate (text+optional reference image) and edit (instruction over a base

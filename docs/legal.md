@@ -4,13 +4,13 @@ Galx ships draft in-app legal pages at `/legal/*`. Copy is for product transpare
 
 ## Routes
 
-| Page | Route | LiveView action |
+| Page | Route | Slug |
 |------|-------|-----------------|
 | Terms of service | `/legal/terms` | `:terms` |
 | Privacy policy | `/legal/privacy` | `:privacy` |
 | Marketplace rules | `/legal/marketplace` | `:marketplace` |
 
-Implementation: `AvatarBackendWeb.LegalLive` + `AvatarBackendWeb.LegalComponents`.
+Implementation: `src/app/legal/[slug]/page.tsx`.
 
 ## Where links appear
 
@@ -47,9 +47,9 @@ Implementation: `AvatarBackendWeb.LegalLive` + `AvatarBackendWeb.LegalComponents
 
 ## Updating copy
 
-1. Edit sections in `backend/lib/avatar_backend_web/components/legal_components.ex`.
+1. Edit sections in `src/app/legal/[slug]/page.tsx`.
 2. Keep the policy notice visible until counsel review.
-3. Add or extend tests in `backend/test/legal_live_test.exs`.
+3. Manually check `/legal/terms`, `/legal/privacy`, and `/legal/marketplace`.
 4. Update this file if routes or scope change.
 
 ## Third-party services

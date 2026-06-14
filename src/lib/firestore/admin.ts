@@ -4,7 +4,7 @@ import type { Firestore } from "firebase-admin/firestore";
 /**
  * Firestore admin client (production persistence backend).
  *
- * Replaces backend/lib/avatar_backend/firebase_admin.ex + firestore/rest.ex.
+ * Replaces legacy Elixir firebase_admin.ex + firestore/rest.ex.
  * The Elixir app hand-rolled service-account JWT signing + Firestore REST; here
  * we use the official firebase-admin SDK, which handles auth (service account
  * JSON, GOOGLE_APPLICATION_CREDENTIALS file, or Application Default Credentials

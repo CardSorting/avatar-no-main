@@ -1,6 +1,6 @@
 /**
  * Auction listing model.
- * Port of backend/lib/avatar_backend/marketplace/auction.ex.
+ * Port of legacy Elixir marketplace/auction.ex.
  */
 
 export type AuctionStatus = "active" | "sold" | "cancelled" | "expired";

@@ -9,19 +9,20 @@ Avatar generation runs through a **batch orchestrator**: one or more image jobs 
 | **Batch** | Container for one or more avatar jobs with shared metadata |
 | **Job** | One prompt + optional reference image → one generated image |
 | **Programmatic batch** | Recipe-driven expansion (collection tiers, edits) without hand-listing every job |
-| **Reveal** | LiveView at `/batches/:id` streams job progress over PubSub |
+| **Reveal** | `/batches/:id` shows job progress from the Next.js API/SSE flow |
 
 ## Architecture
 
 ```text
-BatchController → Batches.create_batch / create_programmatic_batch
-                → Store (InMemory dev | Firestore prod)
-                → JobQueue (:queue worker pool)
+app/api/batches route handlers
+                → src/lib/batches orchestration
+                → Store (file dev | Firestore prod)
                 → OpenRouter image API
                 → optional B2 upload for image_url
 ```
 
-Gacha `Collector` GenServer watches batch lifecycle events and finalizes or releases registry entries when a pull batch completes, fails, or is cancelled.
+Forge pulls create batches and finalize or release registry entries when a pull
+batch completes, fails, or is cancelled.
 
 ## HTTP routes
 
@@ -31,11 +32,8 @@ All routes under `/api/batches` require `Authorization: Bearer <Firebase ID toke
 |--------|------|-------------|
 | POST | `/api/batches` | Create batch (manual job list or programmatic recipe) |
 | POST | `/api/batches/preview` | Validate and expand programmatic recipe without scheduling |
-| GET | `/api/batches/schema` | JSON Schema for request bodies |
-| GET | `/api/batches/openapi` | OpenAPI 3.1 document |
-| GET | `/api/batches/limits` | Per-user tier limits |
 | GET | `/api/batches/:id` | Batch status and job results |
-| DELETE | `/api/batches/:id` | Cancel a running or queued batch |
+| POST | `/api/batches/:id/cancel` | Cancel a running or queued batch |
 
 `POST /api/avatar` is a convenience single-job shortcut (also authenticated).
 
@@ -43,9 +41,9 @@ All routes under `/api/batches` require `Authorization: Bearer <Firebase ID toke
 
 `POST /api/batches` accepts an optional `Idempotency-Key` header. Replaying the same key returns the cached batch response (`idempotentReplay: true`). A different body with the same key returns **409**.
 
-## Tier limits
+## Tier Limits
 
-Configured in `config.exs` and overridable per tier via `tier_batch_limits`. Defaults:
+Configured by environment variables. Defaults:
 
 | Limit | Default | Studio tier |
 |-------|---------|-------------|
@@ -55,14 +53,12 @@ Configured in `config.exs` and overridable per tier via `tier_batch_limits`. Def
 | `max_per_user_concurrency` | 5 | — |
 | `max_global_concurrency` | 100 | — |
 
-Query current limits: `GET /api/batches/limits` with bearer token.
-
 Subscription tier label comes from `AVATAR_SUBSCRIPTION_TIER` (default `studio`).
 
 ## Manual batch example
 
 ```sh
-curl -X POST http://localhost:4000/api/batches \
+curl -X POST http://localhost:3000/api/batches \
   -H "Authorization: Bearer $FIREBASE_ID_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -82,7 +78,7 @@ Response (**202 Accepted**): batch map with `id`, `status`, `jobs`, progress fie
 Use a `recipe` or `recipes` field instead of `jobs` to expand collection scripts (tiered variations, edit matrices). Preview first:
 
 ```sh
-curl -X POST http://localhost:4000/api/batches/preview \
+curl -X POST http://localhost:3000/api/batches/preview \
   -H "Authorization: Bearer $FIREBASE_ID_TOKEN" \
   -H "Content-Type: application/json" \
   -d @collection/recipe.json
@@ -138,11 +134,6 @@ Protected by `BATCH_WEBHOOK_SECRET` when configured. The default in-process queu
 | `BATCH_WEBHOOK_TIMEOUT_MS` | `10000` | Callback HTTP timeout |
 | `B2_*` | — | Optional image CDN storage |
 | `GOOGLE_APPLICATION_CREDENTIALS` | — | Firestore batch store (prod) |
-
-## Discovery
-
-- `GET /api/batches/openapi` — machine-readable full API
-- `GET /api/batches/schema` — JSON Schema for clients and validators
 
 ## Related
 

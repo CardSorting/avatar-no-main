@@ -1,6 +1,6 @@
 /**
  * Catalog of purchasable credit top-off bundles.
- * Port of backend/lib/avatar_backend/credit_bundles.ex.
+ * Port of legacy Elixir credit_bundles.ex.
  *
  * Bundles add a fixed number of ledger credits, capped by the user's credit
  * limit (same rule as refunds — see credits/index.ts purchaseCredits).

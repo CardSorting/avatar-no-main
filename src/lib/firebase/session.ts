@@ -4,7 +4,7 @@ import type { SessionUser } from "../types";
 
 /**
  * Server session cookie.
- * Mirrors backend/lib/avatar_backend_web/auth_session.ex — after a Firebase ID
+ * Mirrors legacy Phoenix auth_session.ex — after a Firebase ID
  * token is verified, we persist a minimal user record in a signed cookie and
  * read it back on protected routes (replacing Phoenix's encrypted session +
  * Plugs.FetchSessionUser).

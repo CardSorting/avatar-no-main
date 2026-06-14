@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
+import { GACHA_DATA_DIR } from "../config";
 
 /**
  * Per-user gacha welfare tracks.
- * Port of backend/lib/avatar_backend/gacha/{pity,spark,sr_floor}.ex.
+ * Port of legacy Elixir gacha/{pity,spark,sr_floor}.ex.
  *
  *  - Pity   — soft pity (rising SSR/UR weight) + hard pity (guaranteed tier) +
  *             SR drought relief. Counters reset when the tier (or higher) drops.
@@ -18,8 +19,6 @@ import path from "node:path";
  * in-memory map is authoritative per process (single-writer model, documented
  * in MIGRATION.md).
  */
-
-const GACHA_DATA_DIR = process.env.GACHA_DATA_DIR || path.join(process.cwd(), "backend", "tmp", "gacha");
 
 // ---- config (Pity/Spark/SrFloor @default_config) ----
 

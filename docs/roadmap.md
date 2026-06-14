@@ -33,7 +33,7 @@ What the app does today — documented in detail in the linked guides.
 
 ### Gacha & Forge
 
-- All **9** character reference portraits in `priv/gacha/media/`
+- All **9** character reference portraits in `collection/gacha/media/`
 - Sealed booster cases per character (default 2,160 pulls)
 - Featured banner rotation (3 characters per cycle)
 - Watchlist with **in-app** notifications when saved characters return to the banner
@@ -137,7 +137,7 @@ Keep polling until PubSub coverage is tested; then reduce intervals or remove re
 
 | Item | Status | Notes |
 |------|--------|-------|
-| **Missing character portraits** | Done | All **9 of 9** characters have dedicated PNGs in `priv/gacha/media/` |
+| **Missing character portraits** | Done | All **9 of 9** characters have dedicated PNGs in `collection/gacha/media/` |
 | **Email / push watchlist alerts** | Planned | In-app banner only today; needs notification provider + user prefs |
 | **`gacha:activity` Phoenix Channel** | Planned | Optional mobile/API client for live pull feed without LiveView |
 | **Rotation exhaustion UX** | Done | Off-banner stock counts in banner payload; Forge pull label/error + All cases FAQ link |
@@ -157,7 +157,7 @@ Keep polling until PubSub coverage is tested; then reduce intervals or remove re
 | Null Tide | voidseekers | Done |
 | Holo Anchor | voidseekers | Done |
 
-Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required.
+Contributing portraits: [Gacha content](gacha-content.md).
 
 ---
 
@@ -165,10 +165,10 @@ Contributing portraits: [Gacha content](gacha-content.md) — no Elixir required
 
 | Item | Status | Notes |
 |------|--------|-------|
-| **Marketplace OpenAPI document** | Done | `GET /api/marketplace/openapi` — [marketplace-api.md](marketplace-api.md#openapi) |
+| **Marketplace API reference** | Done | [marketplace-api.md](marketplace-api.md) |
 | **Firestore staging guide** | Done | [production.md](production.md#staging-validation-roadmap-m3) |
 | **Webhook on auction settled** | Exploring | For external indexers or Discord bots |
-| **Pagination cursors** | Planned | Discover and recent-sales use limits; add stable cursors for large catalogs |
+| **Pagination cursors** | Planned | Browse and recent-sales use limits; add stable cursors for large catalogs |
 | **Rate limiting on bid POST** | Done | `RateLimiter.allow(uid, :bid)` — 15 bids/min per user; 429 on API |
 
 ---

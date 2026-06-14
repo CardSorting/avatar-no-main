@@ -1,8 +1,0 @@
-.git
-.gitignore
-_build/
-deps/
-.elixir_ls/
-tmp/
-test/
-*.md

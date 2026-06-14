@@ -64,10 +64,9 @@ Do not disable signature verification in production.
 These endpoints are intentionally unauthenticated:
 
 - Gacha rotation and recent pulls (community feed)
-- Marketplace browse, discover, recent sales, listing detail
+- Marketplace browse, recent sales, listing detail
 - Character portraits
 - `GET /health`
-- `GET /api/marketplace/openapi`
 
 Listing detail exposes seller UID and bid counts — by design for transparency. Do not put PII in listing titles or descriptions.
 

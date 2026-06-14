@@ -13,7 +13,7 @@ import type { CatalogIndex, RarityTier, RateTable, Variation } from "../types";
 
 /**
  * Weighted gacha pool selection.
- * Port of backend/lib/avatar_backend/gacha/pool.ex — now including the per-user
+ * Port of legacy Elixir gacha/pool.ex — now including the per-user
  * welfare layer: soft/hard pity, SR drought relief, spark + SR-floor
  * guarantees, and the novelty / completion / duplicate / signature-chase /
  * ascension-chase / roster boosts that personalize odds when a uid is supplied.

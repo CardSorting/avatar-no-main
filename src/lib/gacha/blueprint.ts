@@ -5,7 +5,7 @@ import type { Blueprint, BlueprintSlot, CategoryBlueprint } from "../types";
 
 /**
  * Loads shared variation blueprints for collection characters.
- * Port of backend/lib/avatar_backend/gacha/blueprint.ex.
+ * Port of legacy Elixir gacha/blueprint.ex.
  *
  * Blueprints describe layered accent slots and print-run metadata so stock
  * seeding and catalog discovery avoid per-character variation sidecars.

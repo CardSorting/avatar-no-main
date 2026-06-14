@@ -1,12 +1,10 @@
 # Galx — Avatar Forge · Elixir → Next.js Migration
 
-This repository was originally an **Elixir/Phoenix LiveView** app (`backend/`, ~30K
-LOC, 130 modules). It has been migrated to a **Next.js (App Router) + TypeScript**
-application that reuses the same gacha content catalog (`backend/priv/gacha/`,
-1,109 characters / 1,119 portraits) and reproduces the JSON API surface.
+This repository was originally an **Elixir/Phoenix LiveView** app. It has been
+migrated to a **Next.js (App Router) + TypeScript** application that uses the
+same gacha content catalog, now stored under `collection/gacha/`.
 
-The Elixir source is **left in place under `backend/`** as the reference
-implementation — it is no longer executed. Nothing in the running app depends on
+The Elixir source has been removed. Nothing in the running app depends on
 Elixir, Mix, BEAM, or Phoenix.
 
 ## Run it
@@ -42,7 +40,7 @@ PubSub live updates would be reintroduced with SSE (see "Not yet ported").
 
 ## Module mapping (Elixir → TypeScript)
 
-| Elixir (`backend/lib`)                         | Next.js (`src` / `app`)                              | Status |
+| Legacy Elixir module                           | Next.js (`src` / `app`)                              | Status |
 |------------------------------------------------|------------------------------------------------------|--------|
 | `avatar_backend_web/router.ex`                 | `app/**/route.ts` + `app/**/page.tsx`                | done (core), stubs elsewhere |
 | `gacha/catalog.ex`                             | `src/lib/gacha/catalog.ts`                           | ported |
@@ -123,7 +121,7 @@ either backend.
 
 - **`file`** (default, dev): ledger → `credits.jsonl`; registry, stock,
   marketplace, price-history, saved-listings, and the welfare tracks → their
-  respective JSON files under `backend/tmp`.
+  respective JSON files under `.tmp`.
 - **`firestore`** (production): the in-memory projection is authoritative per
   process — exactly as the Elixir `Ledger`/`Registry`/`Stock` GenServers were on
   their single BEAM node — with **cold-start hydration** from Firestore
@@ -143,7 +141,7 @@ either backend.
 
 ## What actually works end-to-end (verified)
 
-- Catalog loads all **1,109 characters** from `backend/priv/gacha`.
+- Catalog loads all **1,109 characters** from `collection/gacha`.
 - `GET /api/gacha/rotation`, `/api/gacha/recent-pulls`, `/health`.
 - `/gacha/characters/:id/portrait` streams the real PNGs.
 - Firebase Google sign-in → `POST /auth/session` → signed session cookie →

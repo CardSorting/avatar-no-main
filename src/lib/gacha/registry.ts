@@ -7,7 +7,7 @@ import { consume, restore } from "./stock";
 
 /**
  * Owned avatar instance ledger (the gacha inventory, not the credit ledger).
- * Port of backend/lib/avatar_backend/gacha/registry.ex.
+ * Port of legacy Elixir gacha/registry.ex.
  *
  * Each pull mints a unique instance ("inst_...") from a character's sealed
  * booster-case stock. Multiple users can own the same look. Characters stay in

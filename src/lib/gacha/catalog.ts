@@ -14,7 +14,7 @@ import type {
  * Loads the gacha index and discovers character manifests from
  * priv/gacha/characters/(category)/(id).json via priv/gacha/character-index.json.
  *
- * Port of backend/lib/avatar_backend/gacha/catalog.ex. Each base character
+ * Port of legacy Elixir gacha/catalog.ex. Each base character
  * ships as a sealed booster case (default 6 boxes x 36 packs x 10 cards =
  * 2,160 pulls); variations are print runs inside that case.
  */

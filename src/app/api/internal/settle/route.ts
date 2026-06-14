@@ -4,7 +4,7 @@ import { ensureHydrated, flushStores } from "@/lib/store";
 
 /**
  * POST|GET /api/internal/settle
- * Replaces backend/lib/avatar_backend/marketplace/settler.ex (the periodic
+ * Replaces legacy Elixir marketplace/settler.ex (the periodic
  * GenServer). On serverless there is no long-lived process, so settlement is
  * driven by an external scheduler (Vercel Cron, Cloud Scheduler, GitHub Action)
  * hitting this endpoint on an interval — the industry-standard serverless

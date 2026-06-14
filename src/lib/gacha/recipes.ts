@@ -2,7 +2,7 @@ import type { Variation, VariationRecipe } from "../types";
 
 /**
  * Turns structured style recipes into generation prompts.
- * Port of backend/lib/avatar_backend/collection_recipes.ex.
+ * Port of legacy Elixir collection_recipes.ex.
  *
  * Forge pulls use recipeToPrompt to build a style-edit instruction over the
  * character's reference portrait (preserving identity), exactly as

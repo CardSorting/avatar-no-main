@@ -18,8 +18,8 @@ labels: bug
 ## Environment
 
 - OS:
-- Elixir / OTP (if known):
-- Browser (if LiveView UI):
+- Node version:
+- Browser (if UI):
 
 ## Logs / screenshots
 

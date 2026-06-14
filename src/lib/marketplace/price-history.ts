@@ -1,16 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
+import { GACHA_DATA_DIR } from "../config";
 
 /**
  * Persisted per-character sale snapshots for floor-over-time history.
- * Port of backend/lib/avatar_backend/marketplace/price_history.ex.
+ * Port of legacy Elixir marketplace/price_history.ex.
  *
  * Appends a row when an auction settles with a winning bid. File-backed in dev
  * (price_history.json under GACHA_DATA_DIR); Firestore write-through +
  * cold-start hydration when STORE_BACKEND=firestore.
  */
-
-const GACHA_DATA_DIR = process.env.GACHA_DATA_DIR || path.join(process.cwd(), "backend", "tmp", "gacha");
 
 interface SaleEntry {
   characterId: string;

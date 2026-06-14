@@ -8,11 +8,12 @@
 
 ## Test plan
 
-- [ ] `cd backend && mix compile --warnings-as-errors`
-- [ ] `cd backend && mix test` (or targeted suites: ___)
+- [ ] `npm run typecheck`
+- [ ] `npm run build`
+- [ ] Relevant `scripts/verify-*.mts` scripts (list: ___)
 - [ ] Manual browser check (routes affected: ___)
 - [ ] Docs updated (if routes, API, env, or UX changed)
 
 ## Screenshots / notes
 
-<!-- Optional: before/after for LiveView UI -->
+<!-- Optional: before/after for UI changes -->

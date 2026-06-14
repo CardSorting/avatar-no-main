@@ -351,14 +351,14 @@ Browse cards also include `endingSoonCount` per character (auctions in that hub 
 
 Disable auto-settle in test: `config :avatar_backend, :marketplace_auto_settle, false`.
 
-## LiveView refresh and PubSub
+## Realtime Refresh
 
 ### Polling intervals
 
 | Page | Interval | Notes |
 |------|----------|-------|
 | Home | 90s | Overview + browse characters |
-| Closing soon | 45s | Full discover feed |
+| Closing soon | 45s | Filtered listing feed |
 | Recent sales | 60s | Sold feed + sort preserved |
 | Character (for sale) | 45s | Active listings; sold tab included |
 | Listing detail | 30s / 15s | 15s when `endingSoon` |
@@ -451,9 +451,7 @@ Ownership transfer on sale updates `Registry` via `transfer_ownership/3`.
 
 ## HTTP API
 
-JSON clients use the same domain layer as LiveView. Full reference: **[Marketplace API](marketplace-api.md)** (errors, query params, OpenAPI).
-
-OpenAPI: `GET /api/marketplace/openapi` → `priv/schemas/marketplace-api.openapi.json`.
+JSON clients use the same domain layer as the browser UI. Full reference: **[Marketplace API](marketplace-api.md)** (errors and query params).
 
 Responses include presenter-enriched fields where `Auction.to_map/1` is used.
 
@@ -461,12 +459,8 @@ Responses include presenter-enriched fields where `Auction.to_map/1` is used.
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/api/marketplace/openapi` | OpenAPI 3.1 document |
-| GET | `/api/marketplace` | Overview: counts, ending soon preview, recent sales preview |
 | GET | `/api/marketplace/browse` | Character hub cards (`?category=`) |
-| GET | `/api/marketplace/discover` | Cross-character listings (`?sort=`, `?endingSoon=`) |
 | GET | `/api/marketplace/recent-sales` | Completed sales feed (`?limit=`) |
-| GET | `/api/marketplace/characters` | All hub metadata |
 | GET | `/api/marketplace/characters/:id` | Hub + active auctions |
 | GET | `/api/marketplace/characters/:id/auctions` | Listings for character |
 | GET | `/api/marketplace/characters/:id/auctions/:id` | Listing detail |
@@ -494,17 +488,15 @@ All authenticated routes require `Authorization: Bearer <Firebase ID token>`.
 ### Example: browse
 
 ```sh
-curl http://localhost:4000/api/marketplace
-curl http://localhost:4000/api/marketplace/browse
-curl "http://localhost:4000/api/marketplace/browse?category=netrunners"
-curl "http://localhost:4000/api/marketplace/discover?endingSoon=true&sort=ending_soon"
-curl http://localhost:4000/api/marketplace/recent-sales
+curl http://localhost:3000/api/marketplace/browse
+curl "http://localhost:3000/api/marketplace/browse?category=netrunners"
+curl http://localhost:3000/api/marketplace/recent-sales
 ```
 
 ### Example: create listing
 
 ```sh
-curl -X POST http://localhost:4000/api/marketplace/auctions \
+curl -X POST http://localhost:3000/api/marketplace/auctions \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"collectibleId": "inst_abc123", "startPrice": 100}'
@@ -515,7 +507,7 @@ Requires a **collected** registry entry you own with a generated `imageUrl`.
 ### Example: place bid
 
 ```sh
-curl -X POST http://localhost:4000/api/marketplace/characters/cipher_nine/auctions/auc_abc/bids \
+curl -X POST http://localhost:3000/api/marketplace/characters/cipher_nine/auctions/auc_abc/bids \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"amount": 150}'
@@ -580,28 +572,25 @@ Default dev balance is configured in `config.exs` (`initial_credits`, `credits_l
 |-------------------|---------|---------|
 | `marketplace_auction_duration_seconds` | `604800` (7d) | New listing length |
 | `marketplace_bid_increment` | `1` | Minimum bid step |
-| `marketplace_auto_settle` | `true` | Background settlement GenServer |
-| Prod store | Firestore | `AvatarBackend.Marketplace.Store.Firestore` |
-
-Test config uses shorter auctions and in-memory store.
-
-LiveView refresh intervals are module attributes in `MarketplaceLive` (not application env) — see table above if you change polling behavior.
+| `SETTLE_CRON_SECRET` | unset | Protects the cron settlement endpoint |
+| Prod store | Firestore | `STORE_BACKEND=firestore` |
 
 ## Testing
 
 ```sh
-cd backend && mix test test/marketplace*
-cd backend && mix test test/forge_live_test.exs
-cd backend && mix test
+npm run typecheck
+npm run build
+npx tsx scripts/verify-marketplace.mts
+OPENROUTER_MOCK=1 npx tsx scripts/verify-marketplace-extras.mts
 ```
 
-**242+** ExUnit tests. Marketplace tests use in-memory store and file ledger; they do not require Firestore. Coverage includes:
+Verification coverage includes:
 
 - Auction creation, bid escrow, settlement, ownership transfer
 - `list_collection`, `collection_summary`, generating/owned/listed states
 - Purchases and sales history APIs
-- PubSub broadcasts (`collectible_acquired`, `collectible_sold`, outbid)
-- LiveView: my activity tabs, inventory bar, getting started, bid flow, forge collection live refresh
+- SSE broadcasts (`collectible_acquired`, `collectible_sold`, outbid)
+- UI: my activity tabs, inventory bar, getting started, bid flow, forge collection refresh
 
 Manual UX checks (recommended after UI changes):
 

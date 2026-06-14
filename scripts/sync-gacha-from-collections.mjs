@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Mirrors scripts/collection-recipes.json into the gacha catalog:
- * - copies collection-recipes.json to priv/gacha/
+ * - copies collection-recipes.json to collection/gacha/
  * - merges collection categories into index.json
  * - writes slim character manifests (blueprint-driven layered slots)
  * - writes a single character-index.json for fast Catalog.load_index/0
@@ -23,7 +23,7 @@ import { EXPECTED_VARIATIONS_PER_CHARACTER } from './variant-pools/index.mjs';
 import { mysteryPlaceholderFor } from './mystery-placeholders.mjs';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const gachaDir = path.join(rootDir, 'backend/priv/gacha');
+const gachaDir = path.join(rootDir, 'collection/gacha');
 const indexPath = path.join(gachaDir, 'index.json');
 const characterIndexPath = path.join(gachaDir, 'character-index.json');
 const categoriesDir = path.join(gachaDir, 'categories');

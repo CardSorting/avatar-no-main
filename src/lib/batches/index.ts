@@ -5,7 +5,7 @@ import { broadcast, topics } from "../events/bus";
 
 /**
  * Batch orchestration (image generation jobs).
- * Port of the relevant slice of backend/lib/avatar_backend/batches/*.ex +
+ * Port of the relevant slice of legacy Elixir batches/*.ex +
  * the avatar.ex generation pipeline (OpenRouter -> ImageStorage -> finalize).
  *
  * Each job runs asynchronously: OpenRouter generates the image, ImageStorage

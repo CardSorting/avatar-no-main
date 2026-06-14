@@ -2,7 +2,7 @@
   "name": "avatar-forge",
   "private": true,
   "version": "0.1.0",
-  "description": "Galx — Avatar Forge. Next.js migration of the Elixir/Phoenix LiveView app.",
+  "description": "Galx — Avatar Forge. Next.js app for gacha avatar generation and marketplace flows.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "expand:collection": "node scripts/expand-collection-recipes.mjs",
     "sync:gacha": "node scripts/expand-collection-recipes.mjs && node scripts/sync-gacha-from-collections.mjs",
+    "trigger:collection": "node scripts/trigger-collection-batch.mjs",
     "generate:mystery-placeholders": "python3 scripts/generate-mystery-placeholders.py",
     "apply:mystery-placeholders": "node scripts/apply-mystery-placeholders.mjs",
     "deploy:firebase": "node scripts/deploy-firebase.mjs"

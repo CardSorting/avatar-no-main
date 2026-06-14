@@ -3,7 +3,7 @@
  *
  * The credit system has been upgraded to a full cryptographic double-entry
  * ledger in src/lib/credits/index.ts (+ entry.ts, journal.ts, accounts.ts),
- * porting backend/lib/avatar_backend/ledger/*.ex and ledger_credits.ex.
+ * porting legacy Elixir ledger/*.ex and ledger_credits.ex.
  *
  * This file preserves the original simple call sites
  * (getUserCredits/spendCredits/refundCredits) by delegating to the new ledger,

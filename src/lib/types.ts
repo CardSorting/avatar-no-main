@@ -2,12 +2,12 @@
  * Shared domain types for the Avatar Forge gacha + marketplace systems.
  *
  * Ported from the Elixir typespecs in:
- *   - backend/lib/avatar_backend/gacha/catalog.ex   (@type variation / character_meta / index)
- *   - backend/lib/avatar_backend/gacha/blueprint.ex (@type slot / category_blueprint)
- *   - backend/lib/avatar_backend/gacha/rotation.ex  (banner payload)
+ *   - legacy Elixir gacha/catalog.ex   (@type variation / character_meta / index)
+ *   - legacy Elixir gacha/blueprint.ex (@type slot / category_blueprint)
+ *   - legacy Elixir gacha/rotation.ex  (banner payload)
  *
  * camelCase JSON shapes returned by the API mirror
- * backend/lib/avatar_backend/gacha/presenter.ex.
+ * legacy Elixir gacha/presenter.ex.
  */
 
 export type RarityTier = "ur" | "ssr" | "sr" | "r";

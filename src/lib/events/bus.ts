@@ -2,7 +2,7 @@ import { EventEmitter } from "node:events";
 
 /**
  * In-process realtime event bus.
- * Port of backend/lib/avatar_backend/events.ex (Phoenix.PubSub wrapper) plus the
+ * Port of legacy Elixir events.ex (Phoenix.PubSub wrapper) plus the
  * topic-naming helpers from gacha/broadcasts.ex and marketplace/broadcasts.ex.
  *
  * `broadcast(topic, event, payload)` fans an event out to every subscriber of a

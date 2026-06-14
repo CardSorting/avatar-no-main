@@ -5,7 +5,7 @@ import type { BannerCharacter, CategoryMeta, RotationBanner } from "../types";
 
 /**
  * Character collection catalog for the Forge.
- * Port of backend/lib/avatar_backend/gacha/rotation.ex.
+ * Port of legacy Elixir gacha/rotation.ex.
  *
  * All collections are always visible. Sold-out cases stay in the catalog with
  * a sold-out status; pulls are only allowed from collections with stock.

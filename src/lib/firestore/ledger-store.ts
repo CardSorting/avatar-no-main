@@ -4,7 +4,7 @@ import { GENESIS_HASH } from "../credits/entry";
 
 /**
  * Firestore-backed append-only ledger store for production.
- * Port of backend/lib/avatar_backend/ledger/store/firestore.ex.
+ * Port of legacy Elixir ledger/store/firestore.ex.
  *
  * Collections:
  *   - ledger_entries/{txId}   — hash-chained journal entries (server write only)

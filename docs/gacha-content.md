@@ -1,6 +1,6 @@
 # Extending gacha content
 
-How to add **base characters**, **style variations** (recipes), **print runs**, and **categories** to the gacha catalog. Content lives under `backend/priv/gacha/` and loads at runtime — no Elixir changes needed for catalog-only updates.
+How to add **base characters**, **style variations** (recipes), **print runs**, and **categories** to the gacha catalog. Content lives under `collection/gacha/`.
 
 For architecture and pull flow, see [Gacha system](gacha-system.md).
 
@@ -8,15 +8,15 @@ For architecture and pull flow, see [Gacha system](gacha-system.md).
 
 **New shared variation:**
 
-1. Add entry to `variations` in `index.json` (keep ≥ 8 total).
+1. Add entry to `collection/gacha/index.json` `variations` (keep at least 8 total).
 2. Optionally set `recipe.printRun.copiesPerCase` for non-even distribution.
 3. Restart server (or wait for next catalog load).
 
 **New base character:**
 
 1. Add portrait to `media/<character_id>.png`.
-2. Ensure category exists in `index.json` → `categories`.
-3. Create `characters/<category_id>/<character_id>.json`.
+2. Ensure category exists in `collection/gacha/index.json` `categories`.
+3. Create `collection/gacha/characters/<category_id>/<character_id>.json`.
 4. Restart server — stock seeds lazily on first pull/stats call.
 
 ## File reference
@@ -220,7 +220,7 @@ Reference portraits are required for gacha pulls — OpenRouter uses the PNG as 
 
 | Requirement | Detail |
 |-------------|--------|
-| **Path** | `backend/priv/gacha/media/<character_id>.png` |
+| **Path** | `collection/gacha/media/<character_id>.png` |
 | **Format** | PNG preferred; JPEG/WebP also served |
 | **Id match** | Filename must match character `id` in manifest |
 | **Aspect** | Square or portrait-oriented; faces readable at card size |
@@ -229,32 +229,32 @@ Reference portraits are required for gacha pulls — OpenRouter uses the PNG as 
 ### Steps
 
 1. Pick a character from the [portrait backlog](roadmap.md#portrait-backlog).
-2. Add `backend/priv/gacha/media/<character_id>.png`.
-3. Confirm manifest: `backend/priv/gacha/characters/<category>/<character_id>.json`.
+2. Add `collection/gacha/media/<character_id>.png`.
+3. Confirm manifest: `collection/gacha/characters/<category>/<character_id>.json`.
 4. Restart server (`npm run dev`).
 5. Verify:
    ```sh
-   curl -I http://localhost:4000/gacha/characters/<character_id>/portrait
+   curl -I http://localhost:3000/gacha/characters/<character_id>/portrait
    ```
 6. Sign in → `/forge` → open a pack that includes the character (when on featured banner) or check cases page.
 7. Open PR; update roadmap portrait row to **Done**.
 
 All nine roster characters now have portraits. New characters still follow the same steps above.
 
-No Elixir changes required for portrait-only PRs.
-
 ## Validation rules
 
 | Rule | Error |
 |------|-------|
-| Index has ≥ 8 variations | `{:insufficient_variations, :index, count}` |
-| Each character resolves to ≥ 8 variations | `{:insufficient_variations, character_id, count}` |
+| Index has at least 8 variations | `insufficient_variations` |
+| Each character resolves to at least 8 variations | `insufficient_variations` |
 | Duplicate variation `id` | `:duplicate_variation` |
 | Missing portrait file | `:missing_character_image` (blocks pulls for that character) |
 | Invalid JSON | `:invalid_catalog` |
 
 ```sh
-cd backend && mix test test/gacha_test.exs
+npm run typecheck
+npm run build
+npx tsx scripts/verify-programmatic.mts
 ```
 
 ## Scaling tips
@@ -264,23 +264,10 @@ cd backend && mix test test/gacha_test.exs
 - **Featured rotation** — all characters participate in the banner schedule; 3 live at a time.
 - **Reset market** — delete `GACHA_DATA_DIR` contents to restore all case stock and clear ownership.
 
-## Prompt debugging
-
-```elixir
-# cd backend && iex -S mix
-alias AvatarBackend.{CollectionRecipes, Gacha.Catalog}
-
-{:ok, index} = Catalog.load_index()
-char = Enum.find(index.characters, &(&1.id == "cipher_nine"))
-[v | _] = char.variations
-
-IO.puts CollectionRecipes.recipe_to_prompt(v.name, v.recipe, char.name)
-```
-
 ## Related
 
 - [Gacha system](gacha-system.md) — pulls, rotation, registry, APIs
-- [Roadmap](roadmap.md) — portrait backlog (6 of 9 characters need PNGs)
-- [Contributing](contributing.md) — catalog-only contributions without Elixir
-- [Development](development.md) — catalog validation via `mix test`
-- [Marketplace](marketplace.md) — auction collected instances; LiveView UX and API
+- [Roadmap](roadmap.md) — portrait backlog
+- [Contributing](contributing.md) — catalog contributions
+- [Development](development.md) — local validation
+- [Marketplace](marketplace.md) — auction collected instances

@@ -23,7 +23,7 @@ import * as store from "./store";
 
 /**
  * Avatar auction marketplace organized by base-character collections.
- * Port of backend/lib/avatar_backend/marketplace.ex.
+ * Port of legacy Elixir marketplace.ex.
  *
  * Each base character has one shared marketplace collection (character hub).
  * Bids escrow credits at bid time (bidder -> revenue, refunding the prior

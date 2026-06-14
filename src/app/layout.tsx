@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { currentUser } from "@/lib/firebase/session";
 
 /**
- * Root layout. Replaces backend/lib/avatar_backend_web/components/layouts/{root,app}.html.heex.
+ * Root layout. Replaces legacy Phoenix components/layouts/{root,app}.html.heex.
  */
 export const metadata: Metadata = {
   title: "Galx — Avatar Forge",

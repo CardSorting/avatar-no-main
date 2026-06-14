@@ -103,7 +103,7 @@ See `.env.example` for the full list.
 **Establish browser session (after Firebase client sign-in):**
 
 ```sh
-curl -X POST http://localhost:4000/auth/session \
+curl -X POST http://localhost:3000/auth/session \
   -H "Content-Type: application/json" \
   -d '{"idToken":"'"$FIREBASE_ID_TOKEN"'"}'
 ```
@@ -111,23 +111,26 @@ curl -X POST http://localhost:4000/auth/session \
 **Authenticated API call:**
 
 ```sh
-curl http://localhost:4000/api/gacha/watchlist \
+curl http://localhost:3000/api/gacha/watchlist \
   -H "Authorization: Bearer $FIREBASE_ID_TOKEN"
 ```
 
 **Sign out:**
 
 ```sh
-curl -X DELETE http://localhost:4000/auth/session \
+curl -X DELETE http://localhost:3000/auth/session \
   -b cookies.txt -c cookies.txt
 ```
 
 ## Testing
 
-Tests use `AvatarBackend.Test.AuthHelpers` to mint or stub tokens. `VERIFY_FIREBASE_SIGNATURE` is disabled in `config/test.exs` so the suite does not call Google JWKS.
+Use local verification with Firebase test tokens or `VERIFY_FIREBASE_SIGNATURE=false`
+for claim-only development checks. Keep signature verification enabled in
+production.
 
 ```sh
-cd backend && mix test test/firebase_auth_test.exs
+npm run typecheck
+npm run build
 ```
 
 ## Related

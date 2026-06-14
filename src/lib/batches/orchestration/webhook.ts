@@ -3,7 +3,7 @@ import { type Batch } from "./model";
 
 /**
  * Signed batch webhooks (terminal + tier-completion events).
- * Port of backend/lib/avatar_backend/batches/webhook.ex.
+ * Port of legacy Elixir batches/webhook.ex.
  *
  * Fire-and-forget HTTPS POST with an optional HMAC-SHA256 signature header
  * (BATCH_WEBHOOK_SECRET) in the same `t=<ts>,v1=<hex>` shape as the Stripe

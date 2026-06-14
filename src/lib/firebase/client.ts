@@ -11,7 +11,7 @@ import {
 
 /**
  * Firebase web client (browser sign-in).
- * Mirrors backend/priv/static/assets/firebase_auth.js + the NEXT_PUBLIC_FIREBASE_*
+ * Mirrors the legacy Firebase auth asset + the NEXT_PUBLIC_FIREBASE_*
  * config from .env. The app is Google-only (see FirebaseAuth.check_claims which
  * rejects any provider != "google.com").
  */

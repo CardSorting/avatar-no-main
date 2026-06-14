@@ -7,9 +7,6 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const generatedPaths = [
   '.cache',
   '.tmp',
-  'backend/_build',
-  'backend/.elixir_ls',
-  'backend/erl_crash.dump',
 ];
 
 for (const relativePath of generatedPaths) {

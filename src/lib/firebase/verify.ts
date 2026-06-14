@@ -2,7 +2,7 @@ import { config } from "../config";
 
 /**
  * Verifies a Firebase ID token: claims validation + optional Google lookup.
- * Port of backend/lib/avatar_backend/firebase_auth.ex (verify_token/1).
+ * Port of legacy Elixir firebase_auth.ex (verify_token/1).
  *
  * When VERIFY_FIREBASE_SIGNATURE=false (tests / local), only the claims are
  * checked against the project id — no network call. Otherwise the token is

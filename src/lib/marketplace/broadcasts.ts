@@ -2,7 +2,7 @@ import { broadcast, topics } from "../events/bus";
 
 /**
  * Marketplace realtime broadcasts.
- * Port of backend/lib/avatar_backend/marketplace/broadcasts.ex.
+ * Port of legacy Elixir marketplace/broadcasts.ex.
  *
  * `auctionMap` is the public auction shape (auctionToMap output). Events fan out
  * to the auction, character, browse, and ending-soon topics, plus per-user

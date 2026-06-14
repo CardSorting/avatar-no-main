@@ -15,15 +15,14 @@ import { isUserAccount } from "./accounts";
 
 /**
  * Cryptographic double-entry credit ledger.
- * Port of backend/lib/avatar_backend/ledger.ex + ledger/journal.ex.
+ * Port of legacy Elixir ledger.ex + ledger/journal.ex.
  *
  * Append-only, hash-chained records with balanced signed postings. Balances are
  * derived from the journal projection and verified on load. Duplicate tx_id
  * values are idempotent (return the existing entry).
  *
- * The Elixir version is a GenServer; here it is a process-level singleton with
- * a JSONL file store (backend/tmp/ledger/credits.jsonl), matching the dev
- * Ledger.Store.File backend. Production should swap to Firestore.
+ * Process-level singleton with a JSONL file store
+ * (.tmp/ledger/credits.jsonl by default). Production should use Firestore.
  */
 
 interface JournalState {

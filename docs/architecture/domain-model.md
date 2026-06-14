@@ -23,7 +23,7 @@ erDiagram
 |--------|------------|---------------|----------------|
 | User | Firebase `sub` | — | Firebase Auth |
 | Instance (collectible) | `inst_*` | `registry.json` | `GACHA_DATA_DIR` |
-| Character | catalog slug | `priv/gacha/` | shipped with release |
+| Character | catalog slug | `collection/gacha/` | shipped with release |
 | Character hub | same as character | marketplace store | Firestore |
 | Auction | `auc_*` | marketplace store | Firestore subcollection |
 | Credits | per user | ledger files | Firestore ledger |

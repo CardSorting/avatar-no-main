@@ -1,20 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
-import { STOCK_PATH } from "../config";
+import { GACHA_DIR, STOCK_PATH } from "../config";
 import { loadIndex, templateId, parseTemplateId, defaultCopiesPerVariation } from "./catalog";
 import { loadBlueprint, slotCopies, characterCapacity } from "./blueprint";
 
 /**
  * Tracks remaining print-run stock per (characterId, variationId) slot.
- * Port of backend/lib/avatar_backend/gacha/stock.ex (a GenServer in Elixir).
- *
  * In the Node runtime we use a process-level singleton seeded lazily from the
- * collection blueprint, persisted to stock.json in the same shape the Elixir
- * app reads/writes so the two backends can share runtime data.
+ * collection blueprint and persisted to stock.json.
  *
  * NOTE: Next.js dev may run multiple workers; for production-grade correctness
- * this should move to Firestore (see backend/lib/.../batches/store/firestore.ex
- * for the pattern). This file-backed store matches the Elixir DEV behaviour.
+ * use STORE_BACKEND=firestore.
  */
 
 interface StockState {
@@ -48,7 +44,7 @@ function seedFromCatalog(): StockState {
 
   // Seed collection characters from category aggregates + blueprint templates
   // (Stock.seed_collection_from_blueprint/2).
-  const categoriesDir = path.join(process.cwd(), "backend", "priv", "gacha", "categories");
+  const categoriesDir = path.join(GACHA_DIR, "categories");
   if (blueprint && fs.existsSync(categoriesDir)) {
     for (const file of fs.readdirSync(categoriesDir)) {
       if (!file.endsWith(".json")) continue;

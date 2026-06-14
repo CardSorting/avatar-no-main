@@ -5,7 +5,7 @@ import type { SessionUser } from "../types";
 
 /**
  * API request authentication.
- * Mirrors backend/lib/avatar_backend_web/plugs/firebase_auth.ex — protected
+ * Mirrors legacy Phoenix plugs/firebase_auth.ex — protected
  * /api routes accept a `Authorization: Bearer <Firebase ID token>` header.
  * For browser-driven calls we also accept the session cookie as a fallback.
  */

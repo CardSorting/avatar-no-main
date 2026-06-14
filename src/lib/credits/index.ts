@@ -4,7 +4,7 @@ import { userAccount, ISSUANCE, REVENUE } from "./accounts";
 
 /**
  * Credit operations backed by the cryptographic ledger.
- * Port of backend/lib/avatar_backend/ledger_credits.ex.
+ * Port of legacy Elixir ledger_credits.ex.
  *
  * User balances are liability accounts. Spending moves credits user -> revenue;
  * refunds reverse that; grants/purchases mint from issuance. Each user gets a

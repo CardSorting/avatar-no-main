@@ -4,7 +4,6 @@ import path from "node:path";
 
 /**
  * Stores generated avatar images in an S3-compatible Backblaze B2 bucket.
- * Port of backend/lib/avatar_backend/image_storage.ex.
  *
  * Behaviour matches the Elixir module:
  *   - If no B2 config is present, storage is disabled and the source value is
@@ -13,8 +12,8 @@ import path from "node:path";
  *     image is downloaded/decoded, uploaded with AWS SigV4, and the public URL
  *     is returned.
  *
- * DEV ADDITION: when B2 is disabled AND the source is a data: URL (as in mock
- * generation), we persist it to disk under <GENERATED_DIR> and return a
+ * DEV: when B2 is disabled AND the source is a data: URL (as in mock
+ * generation), persist it to disk under <GENERATED_DIR> and return a
  * /generated/<file> URL so the image survives page reloads. This has no Elixir
  * analogue (the BEAM app always had B2 in prod) but keeps the dev UX working.
  */
@@ -233,7 +232,7 @@ async function uploadToB2(cfg: B2Config, key: string, image: LoadedImage): Promi
 
 // ---- dev local-file fallback ----
 
-const GENERATED_DIR = process.env.GENERATED_DIR || path.join(process.cwd(), "backend", "tmp", "generated");
+const GENERATED_DIR = process.env.GENERATED_DIR || path.join(process.cwd(), ".tmp", "generated");
 
 function storeLocally(image: LoadedImage, uid: string, requestId: string): StoreResult {
   try {

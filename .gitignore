@@ -31,6 +31,8 @@ next-env.d.ts
 # =========================================================================
 collection/*
 !collection/.gitkeep
+!collection/gacha/
+!collection/gacha/**
 
 # =========================================================================
 # Environment Variables & Secrets (Prevent credentials leaks)
@@ -112,10 +114,6 @@ blob-report/
 *.sln
 
 # =========================================================================
-# Elixir
+# Local runtime data
 # =========================================================================
-backend/_build/
-backend/deps/
-backend/.elixir_ls/
-backend/erl_crash.dump
-backend/tmp/gacha/
+.tmp/

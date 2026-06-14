@@ -6,7 +6,7 @@ import { getDb, firestoreEnabled } from "./admin";
  * loadAll() used for cold-start hydration.
  *
  * This mirrors the Firestore document stores behind
- * backend/lib/avatar_backend/gacha/registry.ex (Firestore variant) and
+ * legacy Elixir gacha/registry.ex (Firestore variant) and
  * marketplace/store/firestore.ex — without the Elixir REST plumbing, since the
  * firebase-admin SDK serializes plain JS objects directly.
  *

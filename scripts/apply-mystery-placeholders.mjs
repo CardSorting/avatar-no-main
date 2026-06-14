@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { listMysteryPlaceholders, mysteryPlaceholderFor } from './mystery-placeholders.mjs';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const mediaDir = path.join(rootDir, 'backend/priv/gacha/media');
+const mediaDir = path.join(rootDir, 'collection/gacha/media');
 const cipherPortrait = path.join(mediaDir, 'cipher_nine.png');
 
 function fileMd5(filePath) {

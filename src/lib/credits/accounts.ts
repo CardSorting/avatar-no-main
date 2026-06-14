@@ -1,6 +1,6 @@
 /**
  * Account naming for the double-entry credit ledger.
- * Port of backend/lib/avatar_backend/ledger/accounts.ex.
+ * Port of legacy Elixir ledger/accounts.ex.
  *
  * User wallets are liability accounts (`user:{uid}`). System accounts track
  * issuance (minting) and consumed/held credits (revenue).

@@ -6,7 +6,7 @@ import type { LiveStats, RecentPull } from "../types";
 
 /**
  * Community pull activity feed + live counters.
- * Port of backend/lib/avatar_backend/gacha/activity.ex.
+ * Port of legacy Elixir gacha/activity.ex.
  *
  * The Elixir version is an in-memory ring buffer fed by PubSub broadcasts when
  * users open packs. In this Node port we keep a process-level ring buffer that

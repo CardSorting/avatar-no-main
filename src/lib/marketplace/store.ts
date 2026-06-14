@@ -5,7 +5,7 @@ import type { Auction, AuctionStatus } from "./auction";
 
 /**
  * Auction persistence.
- * Port of backend/lib/avatar_backend/marketplace/store/*.ex (the dev in-memory
+ * Port of legacy Elixir marketplace/store/*.ex (the dev in-memory
  * + file stores). Keyed by auction id, indexed by character. File-backed at
  * marketplace.json — production should move to Firestore.
  */

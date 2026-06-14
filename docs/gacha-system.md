@@ -10,7 +10,7 @@ Collection characters ship **254 print variants** each (279,400 variants across 
 
 | Term | Meaning |
 |------|---------|
-| **Base character** | Identity with a reference portrait (e.g. Cipher Nine). Manifest in `priv/gacha/characters/`. |
+| **Base character** | Identity with a reference portrait (e.g. Cipher Nine). Manifest in `collection/gacha/characters/`. |
 | **Variation** | Named style recipe / print run (e.g. Neon Arcade Runner). Defined in `index.json` or per-character. |
 | **Booster case** | Sealed inventory per character. Default: 6 boxes × 36 packs × 10 cards = **2,160 pulls** per character. |
 | **Card slot** | One pull opportunity for a `(character_id, variation_id)` inside a case. Stock is depleted per slot, not per character removal. |
@@ -63,14 +63,14 @@ Pull selection filters `Stock.available_slots/0` to active banner character ids 
 ## Directory layout
 
 ```text
-backend/priv/gacha/
+collection/gacha/
   index.json              # model, boosterCase, categories, shared variations
   media/                  # reference portrait PNGs/JPEGs
   characters/
     <category_id>/
       <character_id>.json
 
-backend/tmp/gacha/        # runtime (override with GACHA_DATA_DIR)
+.tmp/gacha/        # runtime (override with GACHA_DATA_DIR)
   registry.json           # owned instances ledger
   watchlist.json          # per-user watchlists + last-seen cycle
 ```
@@ -246,7 +246,7 @@ Marketplace bids and ownership use separate `marketplace:*` topics — see [Live
 |------|----------------------------|---------|
 | `:rotation_exhausted` | Featured cases are empty — *N* cards remain in other collections. Browse All Cases or wait for the next banner. | All 3 featured characters have zero stock; off-banner collections may still have sealed case stock (`poolSummary.offRotationSlots`) |
 | `:sold_out` | Every sealed case has been fully opened | No stock left anywhere in the catalog |
-| `:missing_character_image` | A character reference image is missing | Portrait file absent under `priv/gacha/media/` |
+| `:missing_character_image` | A character reference image is missing | Portrait file absent under `collection/gacha/media/` |
 | `:already_claimed` | That print run was just claimed by another pull | Race on the last slot of a variation |
 | `:catalog_not_found` | Gacha catalog is missing | `index.json` not found |
 | `:invalid_catalog` | Gacha catalog is invalid | JSON or schema validation failed |
@@ -278,7 +278,7 @@ GET /gacha/characters/:character_id/portrait
 Example:
 
 ```sh
-curl -s http://localhost:4000/api/gacha/rotation | jq '.pullSummary, .timeRemaining.compactLabel'
+curl -s http://localhost:3000/api/gacha/rotation | jq '.pullSummary, .timeRemaining.compactLabel'
 ```
 
 `recent-pulls` returns `{ pulls, stats }`:
@@ -287,7 +287,7 @@ curl -s http://localhost:4000/api/gacha/rotation | jq '.pullSummary, .timeRemain
 - Stats: `cardsRemaining`, `totalCards`, `featuredLive`, `pullsToday`
 
 ```sh
-curl -s http://localhost:4000/api/gacha/recent-pulls | jq '.stats'
+curl -s http://localhost:3000/api/gacha/recent-pulls | jq '.stats'
 ```
 
 Portraits are served as static files with `Cache-Control: public, max-age=3600`. Missing portraits return **404** JSON.
@@ -316,7 +316,7 @@ Watchlist response shape:
 
 | Variable / config | Default | Purpose |
 |-------------------|---------|---------|
-| `GACHA_DATA_DIR` | `backend/tmp/gacha` | Registry + watchlist persistence |
+| `GACHA_DATA_DIR` | `.tmp/gacha` | Registry + watchlist persistence |
 | `GACHA_ROTATION_DURATION_SECONDS` | `86400` | Banner cycle length (60s in test) |
 | `gacha_rotation_per_cycle` | `3` | Featured characters per category cycle |
 | `gacha_tier_weights` | UR 100 / SSR 400 / SR 1500 / R 8000 | Relative pull weights |
@@ -340,15 +340,14 @@ Watchlist response shape:
 ## Testing
 
 ```sh
-cd backend && mix test test/gacha_test.exs
-cd backend && mix test test/gacha_rotation_test.exs
-cd backend && mix test test/gacha_watchlist_test.exs
-cd backend && mix test test/gacha_activity_test.exs
-cd backend && mix test test/gacha_controller_test.exs
-cd backend && mix test test/forge_live_test.exs
+npm run typecheck
+npm run build
+npx tsx scripts/verify-welfare.mts
+OPENROUTER_MOCK=1 npx tsx scripts/verify-generation.mts
 ```
 
-Tests reset `Stock`, `Registry`, and `Watchlist` in setup to avoid cross-test leakage.
+Use a temporary `GACHA_DATA_DIR` when writing focused scripts so stock, registry,
+and watchlist state stays isolated.
 
 ## Collection print abundance
 
@@ -371,9 +370,9 @@ Generated manifests are split for easier management at scale:
 
 | Path | Purpose |
 |------|---------|
-| `backend/priv/gacha/characters/{category}/{id}.json` | Slim manifest (`baseRecipe` + blueprint ref only) |
-| `backend/priv/gacha/categories/{category}.json` | Category roster (`characterIds`, counts) |
-| `backend/priv/gacha/blueprints/collection-standard.json` | Shared accent catalog + layered slot templates per category |
+| `collection/gacha/characters/{category}/{id}.json` | Slim manifest (`baseRecipe` + blueprint ref only) |
+| `collection/gacha/categories/{category}.json` | Category roster (`characterIds`, counts) |
+| `collection/gacha/blueprints/collection-standard.json` | Shared accent catalog + layered slot templates per category |
 | `scripts/variant-pools/` | Modular SR/R/category variant pool definitions |
 
 Mixed prints use **tier-balanced layering** (depth and accent pools vary by rarity):

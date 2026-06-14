@@ -4,9 +4,8 @@ import { portraitPath } from "@/lib/gacha/catalog";
 
 /**
  * GET /gacha/characters/:characterId/portrait
- * Port of AvatarBackendWeb.GachaController.portrait/2.
- * Streams the character reference PNG from backend/priv/gacha/media with a
- * 1-hour cache header, or 404 when unavailable.
+ * Streams the character reference PNG from collection/gacha/media with a 1-hour
+ * cache header, or 404 when unavailable.
  */
 export const dynamic = "force-dynamic";
 

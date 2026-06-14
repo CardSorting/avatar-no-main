@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
+import { GACHA_DATA_DIR } from "../../config";
 import type { AvatarJob, Batch } from "./model";
 
 /**
  * Durable store for batch orchestration state.
- * Port of backend/lib/avatar_backend/batches/store{,/firestore,/in_memory}.ex.
  *
  * Persists each batch together with its jobs as one record, so a restart can
  * reconstruct in-flight orchestration (see engine.recoverActiveBatches). File-
@@ -14,8 +14,6 @@ import type { AvatarJob, Batch } from "./model";
  * Mirrors the other stores: in-memory projection is authoritative per process;
  * this layer is durability + hydration only.
  */
-
-const GACHA_DATA_DIR = process.env.GACHA_DATA_DIR || path.join(process.cwd(), "backend", "tmp", "gacha");
 
 export interface BatchRecord {
   batch: Batch;

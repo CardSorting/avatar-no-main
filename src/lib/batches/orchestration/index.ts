@@ -4,7 +4,7 @@ import { expand, type ProgramJobSpec, type ExpandOpts } from "./programmatic";
 
 /**
  * Public batch-construction API.
- * Ports the batch-building surface of backend/lib/avatar_backend/batches.ex
+ * Ports the batch-building surface of legacy Elixir batches.ex
  * (create_batch / collection batches) on top of the orchestration engine.
  *
  * Two builders:

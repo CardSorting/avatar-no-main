@@ -3,18 +3,16 @@ import { isValidAccount } from "./accounts";
 
 /**
  * Immutable ledger entry with hash-chained integrity.
- * Port of backend/lib/avatar_backend/ledger/entry.ex.
+ * Port of legacy Elixir ledger/entry.ex.
  *
  * Each entry records balanced signed postings — the sum of all posting amounts
  * in an entry must be zero (double-entry bookkeeping). Entries are hash-chained:
  * each entry's hash covers its content + the previous entry's hash.
  *
  * NOTE ON HASH PARITY: the canonical JSON + sha256 scheme below is internally
- * deterministic in JS. Because the Elixir backend is retired and the dev ledger
- * file (backend/tmp/ledger) is local/regenerable, hashes need not match the old
- * BEAM output byte-for-byte — only be self-consistent so the chain, balance
- * projection, and tamper detection all hold. The integrity guarantees are
- * identical.
+ * deterministic in JS. The local dev ledger file is regenerable; hashes only
+ * need to be self-consistent so the chain, balance projection, and tamper
+ * detection all hold.
  */
 
 export interface Posting {

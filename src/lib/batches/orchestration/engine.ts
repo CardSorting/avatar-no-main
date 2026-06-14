@@ -18,7 +18,7 @@ import {
 
 /**
  * In-process multi-job batch orchestration engine.
- * Faithful port of backend/lib/avatar_backend/batches/{orchestrator,scheduler,
+ * Faithful port of legacy Elixir batches/{orchestrator,scheduler,
  * queue,job_runner}.ex collapsed into a single async engine for the Node
  * runtime (the Elixir version used a GenServer-per-batch + DynamicSupervisor +
  * a global Scheduler GenServer + Cloud Tasks Queue).

@@ -3,26 +3,25 @@ import path from "node:path";
 /**
  * Filesystem + runtime configuration.
  *
- * Mirrors the Elixir config in backend/config/*.exs and the env vars documented
- * in .env.example. The gacha catalog content is reused verbatim from the
- * Phoenix app at backend/priv/gacha (1,109 characters, 1,119 portraits).
+ * Environment variables are documented in .env.example. The gacha catalog
+ * content lives in collection/gacha.
  */
 
 const REPO_ROOT = process.cwd();
 
 /** Root of the gacha content catalog (Catalog.gacha_dir/0). */
-export const GACHA_DIR = path.join(REPO_ROOT, "backend", "priv", "gacha");
+export const GACHA_DIR = path.join(REPO_ROOT, "collection", "gacha");
 
 /**
  * Runtime data dir for mutable gacha state (stock.json, watchlist.json).
- * Mirrors GACHA_DATA_DIR (default backend/tmp/gacha).
+ * Defaults to .tmp/gacha for local development.
  */
 export const GACHA_DATA_DIR =
-  process.env.GACHA_DATA_DIR ?? path.join(REPO_ROOT, "backend", "tmp", "gacha");
+  process.env.GACHA_DATA_DIR ?? path.join(REPO_ROOT, ".tmp", "gacha");
 
-/** Dev file-backed credit ledger dir. Mirrors LEDGER_DATA_DIR. */
+/** Dev file-backed credit ledger dir. */
 export const LEDGER_DATA_DIR =
-  process.env.LEDGER_DATA_DIR ?? path.join(REPO_ROOT, "backend", "tmp", "ledger");
+  process.env.LEDGER_DATA_DIR ?? path.join(REPO_ROOT, ".tmp", "ledger");
 
 export const STOCK_PATH = path.join(GACHA_DATA_DIR, "stock.json");
 export const WATCHLIST_PATH = path.join(GACHA_DATA_DIR, "watchlist.json");

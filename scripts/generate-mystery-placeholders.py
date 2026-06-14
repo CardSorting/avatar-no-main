@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "backend/priv/gacha/media/placeholders"
+OUT_DIR = ROOT / "collection/gacha/media/placeholders"
 SIZE = 1024
 
 BG_TOP = (6, 16, 32)
