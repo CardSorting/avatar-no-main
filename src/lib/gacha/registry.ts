@@ -279,6 +279,14 @@ export function getCollectible(collectibleId: string): InstanceEntry | undefined
   return ensureState().byCollectible.get(collectibleId);
 }
 
+/** Returns a collectible entry by batch id. */
+export function getCollectibleByBatchId(batchId: string): InstanceEntry | undefined {
+  const s = ensureState();
+  const collectibleId = s.byBatch.get(batchId);
+  if (!collectibleId) return undefined;
+  return s.byCollectible.get(collectibleId);
+}
+
 /** Transfers collected ownership (Registry.transfer_ownership/3). */
 export function transferOwnership(
   collectibleId: string,
@@ -337,4 +345,10 @@ export function reset(): void {
   state = { byCollectible: new Map(), byBatch: new Map() };
 }
 
+export function clearInMemoryState(): void {
+  state = null;
+  registryHydrated = false;
+}
+
 export { parseTemplateId };
+

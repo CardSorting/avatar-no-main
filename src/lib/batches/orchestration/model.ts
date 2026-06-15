@@ -46,6 +46,8 @@ export interface Batch {
   failedJobs: number;
   cancelledJobs: number;
   webhookUrl: string | null;
+  creditCost?: number;
+  pullId?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -100,6 +102,8 @@ export function batchToMap(b: Batch): Record<string, unknown> {
     failedJobs: b.failedJobs,
     cancelledJobs: b.cancelledJobs,
     webhookUrl: b.webhookUrl,
+    creditCost: b.creditCost,
+    pullId: b.pullId,
     progress: batchProgress(b),
     createdAt: b.createdAt,
     updatedAt: b.updatedAt,

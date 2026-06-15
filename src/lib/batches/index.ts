@@ -1,7 +1,15 @@
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import { handleAvatar } from "../generation/openrouter";
 import { storeAvatarImage } from "../generation/image-storage";
 import { broadcast, topics } from "../events/bus";
+import { GACHA_DATA_DIR } from "../config";
+import { getCollectibleByBatchId, finalize, releaseCollectible } from "../gacha/registry";
+import { findCharacter, portraitUrl } from "../gacha/catalog";
+import { refundCredits } from "../credits";
+import { getBatch as getOrchestratedBatch, listJobs as listOrchestratedJobs } from "./orchestration";
+import { flushStores } from "../store";
 
 /**
  * Batch orchestration (image generation jobs).
@@ -40,16 +48,151 @@ export interface Batch {
   userId: string;
   status: BatchStatus;
   jobs: Job[];
+  creditCost?: number;
+  pullId?: string;
   createdAt: string;
   updatedAt: string;
 }
 
 export interface CreateBatchOpts {
-  /** Fires once when the (single-job) batch reaches a terminal state. */
-  onComplete?: (result: { ok: true; imageUrl: string | null } | { ok: false; error: string }) => void;
+  creditCost?: number;
+  pullId?: string;
 }
 
-const batches = new Map<string, Batch>();
+// Preserve batches Map across Next.js hot-reloads in development
+const globalForBatches = globalThis as unknown as {
+  batchesMap?: Map<string, Batch>;
+};
+
+const batches = globalForBatches.batchesMap ?? new Map<string, Batch>();
+
+if (process.env.NODE_ENV !== "production") {
+  globalForBatches.batchesMap = batches;
+}
+
+// ---- persistence store ----
+const pending: Promise<void>[] = [];
+
+function filePath(): string {
+  return path.join(GACHA_DATA_DIR, "single_batches.json");
+}
+
+function isFirestore(): boolean {
+  return process.env.STORE_BACKEND === "firestore";
+}
+
+function bStore() {
+  return import("../firestore/doc-store").then((m) => m.docStore<Batch>("single_batches"));
+}
+
+function readFileRecords(): Record<string, Batch> {
+  try {
+    const p = filePath();
+    if (!fs.existsSync(p)) return {};
+    const json = JSON.parse(fs.readFileSync(p, "utf8")) as { batches?: Record<string, Batch> };
+    return json.batches ?? {};
+  } catch {
+    return {};
+  }
+}
+
+function writeFileRecords(records: Record<string, Batch>): void {
+  try {
+    const p = filePath();
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    fs.writeFileSync(p, JSON.stringify({ batches: records }, null, 2));
+  } catch {
+    /* best-effort */
+  }
+}
+
+function persist(batch: Batch): void {
+  if (isFirestore()) {
+    pending.push(
+      (async () => {
+        const s = await bStore();
+        await s.put(batch.id, batch, { userId: batch.userId, status: batch.status });
+      })().catch((e) => console.error(`[single-batches-store] write-through failed for ${batch.id}:`, e)),
+    );
+    return;
+  }
+  const records = readFileRecords();
+  records[batch.id] = batch;
+  writeFileRecords(records);
+}
+
+export async function flushLegacyBatches(): Promise<void> {
+  const inflight = pending.splice(0, pending.length);
+  await Promise.allSettled(inflight);
+}
+
+export async function ensureLegacyBatchesHydrated(): Promise<void> {
+  if (isFirestore()) {
+    const records = await (await bStore()).loadAll();
+    for (const b of records) {
+      if (!batches.has(b.id)) {
+        batches.set(b.id, b);
+      }
+    }
+    return;
+  }
+  const records = readFileRecords();
+  for (const [id, b] of Object.entries(records)) {
+    if (!batches.has(id)) {
+      batches.set(id, b);
+    }
+  }
+}
+
+// ---- terminal state callback effects ----
+
+async function handleBatchTerminalEffect(batch: Batch): Promise<void> {
+  const collectible = getCollectibleByBatchId(batch.id);
+  if (!collectible) return;
+
+  const job = batch.jobs[0];
+  if (job && job.status === "completed") {
+    let imageUrl = job.imageUrl;
+    if (!imageUrl) {
+      const character = findCharacter(collectible.characterId);
+      imageUrl = character ? portraitUrl(character) : null;
+    }
+    finalize(batch.id, imageUrl);
+  } else {
+    releaseCollectible(collectible.collectibleId);
+    if (batch.creditCost && batch.creditCost > 0) {
+      refundCredits(batch.userId, batch.creditCost, batch.pullId ?? batch.id);
+    }
+  }
+  void flushStores();
+}
+
+// ---- recovery ----
+
+export async function recoverLegacyBatches(): Promise<{ recovered: number; finalized: number }> {
+  let recovered = 0;
+  let finalized = 0;
+
+  for (const batch of batches.values()) {
+    if (batch.status === "completed" || batch.status === "failed") {
+      continue;
+    }
+
+    // Reset pending/running batches and resume them.
+    batch.status = "pending";
+    for (const job of batch.jobs) {
+      if (job.status === "running" || job.status === "pending") {
+        job.status = "pending";
+      }
+    }
+    persist(batch);
+
+    void runBatch(batch, batch.userId);
+    recovered++;
+  }
+
+  return { recovered, finalized };
+}
 
 function rollUpStatus(jobs: Job[]): BatchStatus {
   if (jobs.some((j) => j.status === "running" || j.status === "pending")) return "running";
@@ -71,19 +214,22 @@ export function createBatch(userId: string, specs: JobSpec[], opts: CreateBatchO
     userId,
     status: "pending",
     jobs: specs.map((spec) => ({ spec, status: "pending", imageUrl: null, error: null })),
+    creditCost: opts.creditCost,
+    pullId: opts.pullId,
     createdAt: now,
     updatedAt: now,
   };
   batches.set(id, batch);
+  persist(batch);
 
   // Run jobs asynchronously (fire-and-forget). For forge pulls there is exactly
-  // one job; the onComplete callback finalizes the registry instance.
-  void runBatch(batch, userId, opts);
+  // one job; the finalization or refund/release is handled when runBatch completes.
+  void runBatch(batch, userId);
 
   return batch;
 }
 
-async function runBatch(batch: Batch, userId: string, opts: CreateBatchOpts): Promise<void> {
+async function runBatch(batch: Batch, userId: string): Promise<void> {
   // Fan out to both the batch topic and the owner's user topic (Batches +
   // Avatar broadcast/2 in the Elixir app).
   const emit = (event: string, payload: Record<string, unknown>) => {
@@ -92,9 +238,13 @@ async function runBatch(batch: Batch, userId: string, opts: CreateBatchOpts): Pr
   };
 
   for (const job of batch.jobs) {
+    if (job.status === "completed" || job.status === "failed") {
+      continue;
+    }
     job.status = "running";
     batch.status = "running";
     batch.updatedAt = new Date().toISOString();
+    persist(batch);
 
     const requestId = `${batch.id}_${batch.jobs.indexOf(job)}`;
     emit("generation_started", {
@@ -114,6 +264,7 @@ async function runBatch(batch: Batch, userId: string, opts: CreateBatchOpts): Pr
         job.status = "failed";
         job.error = gen.error;
         emit("generation_failed", { generationId: requestId, batchId: batch.id, error: gen.error });
+        persist(batch);
         continue;
       }
 
@@ -122,6 +273,7 @@ async function runBatch(batch: Batch, userId: string, opts: CreateBatchOpts): Pr
         job.status = "failed";
         job.error = stored.error;
         emit("generation_failed", { generationId: requestId, batchId: batch.id, error: stored.error });
+        persist(batch);
         continue;
       }
 
@@ -132,15 +284,18 @@ async function runBatch(batch: Batch, userId: string, opts: CreateBatchOpts): Pr
         batchId: batch.id,
         imageUrl: stored.url,
       });
+      persist(batch);
     } catch (e) {
       job.status = "failed";
       job.error = String(e);
       emit("generation_failed", { generationId: requestId, batchId: batch.id, error: String(e) });
+      persist(batch);
     }
   }
 
   batch.status = rollUpStatus(batch.jobs);
   batch.updatedAt = new Date().toISOString();
+  persist(batch);
 
   // Terminal batch state (Batches.broadcast_progress -> "batch_progress").
   emit("batch_progress", {
@@ -150,19 +305,38 @@ async function runBatch(batch: Batch, userId: string, opts: CreateBatchOpts): Pr
     total: batch.jobs.length,
   });
 
-  // Single-job completion callback (forge pull finalize / refund).
-  if (opts.onComplete) {
-    const job = batch.jobs[0];
-    if (job && job.status === "completed") {
-      opts.onComplete({ ok: true, imageUrl: job.imageUrl });
-    } else {
-      opts.onComplete({ ok: false, error: job?.error ?? "generation_failed" });
-    }
-  }
+  await handleBatchTerminalEffect(batch);
 }
 
 export function getBatch(id: string): Batch | undefined {
-  return batches.get(id);
+  const b = batches.get(id);
+  if (b) return b;
+
+  const ob = getOrchestratedBatch(id);
+  if (ob) {
+    const ojobs = listOrchestratedJobs(id);
+    return {
+      id: ob.id,
+      userId: ob.userId,
+      status: (ob.status === "running" ? "running" : ob.status === "completed" ? "completed" : ob.status === "failed" ? "failed" : "pending") as any,
+      creditCost: ob.creditCost,
+      pullId: ob.pullId,
+      createdAt: ob.createdAt,
+      updatedAt: ob.updatedAt,
+      jobs: ojobs.map((j) => ({
+        spec: {
+          prompt: j.prompt,
+          model: j.model ?? "",
+          gachaTier: j.gachaTier ?? undefined,
+          referenceImage: j.referenceImage
+        },
+        status: (j.status === "dispatched" || j.status === "running" ? "running" : j.status === "waiting" || j.status === "pending" ? "pending" : j.status === "completed" ? "completed" : "failed") as any,
+        imageUrl: j.imageUrl,
+        error: j.error
+      }))
+    };
+  }
+  return undefined;
 }
 
 /** Credit cost for an avatar action + model (Avatar.credit_cost/2). */

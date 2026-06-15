@@ -2,12 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import Image from "next/image";
+import { AvatarImage } from "./AvatarImage";
 
 interface SellableItem {
   collectibleId: string;
   displayName?: string | null;
   imageUrl?: string | null;
+  referenceImageUrl?: string | null;
 }
 
 /** Create-auction form posting to /api/marketplace/auctions (Marketplace.create_auction). */
@@ -70,7 +71,7 @@ export function SellForm({ sellable, preselect }: { sellable: SellableItem[]; pr
               }`}
             >
               <div className="relative aspect-square bg-panelMuted">
-                {s.imageUrl && <Image src={s.imageUrl} alt={s.displayName ?? ""} fill unoptimized className="object-cover" />}
+                <AvatarImage src={s.imageUrl} fallbackSrc={s.referenceImageUrl} alt={s.displayName ?? ""} />
               </div>
             </button>
           ))}

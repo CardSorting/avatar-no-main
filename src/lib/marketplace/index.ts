@@ -156,6 +156,8 @@ export function listSellerSales(sellerUid: string) {
 /** The user's inventory annotated with marketplace listing state. */
 export function listCollection(ownerUid: string): Array<Record<string, unknown>> {
   return listInventory(ownerUid).map((entry) => {
+    const character = findCharacter(entry.characterId);
+    const referenceImageUrl = character ? portraitUrl(character) : null;
     const base = {
       collectibleId: entry.collectibleId,
       characterId: entry.characterId,
@@ -164,6 +166,7 @@ export function listCollection(ownerUid: string): Array<Record<string, unknown>>
       characterName: entry.characterName,
       variationName: entry.variationName,
       imageUrl: entry.imageUrl,
+      referenceImageUrl,
       batchId: entry.batchId,
       collectedAt: entry.collectedAt,
     };
@@ -197,15 +200,19 @@ export function listSellable(ownerUid: string): Array<Record<string, unknown>> {
     .filter(
       (e) => e.imageUrl && e.imageUrl !== "" && !store.findActiveAuctionByCollectible(e.collectibleId),
     )
-    .map((e) => ({
-      collectibleId: e.collectibleId,
-      characterId: e.characterId,
-      variationId: e.variationId,
-      displayName: e.displayName,
-      characterName: e.characterName,
-      variationName: e.variationName,
-      imageUrl: e.imageUrl,
-    }));
+    .map((e) => {
+      const character = findCharacter(e.characterId);
+      return {
+        collectibleId: e.collectibleId,
+        characterId: e.characterId,
+        variationId: e.variationId,
+        displayName: e.displayName,
+        characterName: e.characterName,
+        variationName: e.variationName,
+        imageUrl: e.imageUrl,
+        referenceImageUrl: character ? portraitUrl(character) : null,
+      };
+    });
 }
 
 // ---- Mutations (create / bid / cancel / settle) ----

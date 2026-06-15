@@ -1,4 +1,4 @@
-import { startBatch, type JobSpec, type StartBatchResult } from "./engine";
+import { startBatch, type JobSpec, type StartBatchResult, type StartBatchOpts } from "./engine";
 import { batchLimits } from "./model";
 import { expand, type ProgramJobSpec, type ExpandOpts } from "./programmatic";
 
@@ -21,13 +21,15 @@ export type CreateResult =
 export interface BatchSpecInput {
   prompt: string;
   model?: string | null;
+  referenceImage?: string | null;
+  gachaTier?: string | null;
 }
 
 /** Flat multi-job batch (Batches.create_batch/3). */
 export function createBatch(
   userId: string,
   specs: BatchSpecInput[],
-  opts: { webhookUrl?: string | null } = {},
+  opts: StartBatchOpts = {},
 ): CreateResult {
   const limits = batchLimits();
   if (specs.length === 0) return { ok: false, error: "empty_batch" };
@@ -42,6 +44,8 @@ export function createBatch(
     prompt: s.prompt,
     model: s.model ?? null,
     kind: "base",
+    referenceImage: s.referenceImage ?? null,
+    gachaTier: s.gachaTier ?? null,
   }));
   return startBatch(userId, jobSpecs, opts);
 }

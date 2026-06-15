@@ -8,7 +8,9 @@ import { claimInstance, attachBatch, finalize, releaseCollectible } from "./regi
 import { recipeToPrompt, variationRecipe } from "./recipes";
 import { recordWelfarePull } from "./welfare";
 import { getUserCredits, spendCredits, refundCredits } from "../credits";
-import { createBatch, creditCost, type Batch } from "../batches";
+import { createBatch as createOrchestratedBatch } from "../batches/orchestration";
+import { creditCost } from "../batches";
+import type { Batch } from "../batches/orchestration/model";
 import { flushStores } from "../store";
 import type { RarityTier } from "../types";
 
@@ -120,24 +122,17 @@ export function createPull(uid: string): PullResult {
   const prompt = recipeToPrompt(picked.variation.name, recipe, character.name);
   const referenceImage = referenceImageDataUrl(character.imagePath);
 
-  const batch: Batch = createBatch(
+  const batchRes = createOrchestratedBatch(
     uid,
     [{ prompt, model: index.model, gachaTier: picked.tier, referenceImage }],
-    {
-      onComplete: (result) => {
-        if (result.ok) {
-          // Finalize with the real generated image (fallback to reference).
-          finalize(batch.id, result.imageUrl ?? referencePortrait);
-        } else {
-          // Generation failed: release the claim (restores stock) + refund.
-          releaseCollectible(collectibleId);
-          refundCredits(uid, cost, pullId);
-        }
-        // Persist the post-generation state change durably (Firestore mode).
-        void flushStores();
-      },
-    },
+    { creditCost: cost, pullId },
   );
+  if (!batchRes.ok) {
+    releaseCollectible(collectibleId);
+    refundCredits(uid, cost, pullId);
+    return { ok: false, error: "catalog_unavailable" };
+  }
+  const batch = batchRes.batch;
   // Associate the batch with the claim so /forge/collection can link
   // generating items, and finalize/release resolve by batch id
   // (Registry.attach_batch/2).

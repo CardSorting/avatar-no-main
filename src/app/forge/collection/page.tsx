@@ -2,9 +2,9 @@ import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/firebase/session";
 import { listCollection } from "@/lib/marketplace";
 import { getUserCredits } from "@/lib/credits";
-import Image from "next/image";
 import Link from "next/link";
 import { ensureHydrated } from "@/lib/store";
+import { AvatarImage } from "@/components/AvatarImage";
 
 /**
  * "My avatars" inventory page. Replaces ForgeLive :collection (/forge/collection).
@@ -16,6 +16,7 @@ interface CollectionItem {
   collectibleId: string;
   displayName?: string | null;
   imageUrl?: string | null;
+  referenceImageUrl?: string | null;
   listingStatus: string;
   listingStatusLabel: string;
   actionLabel: string;
@@ -53,9 +54,12 @@ export default async function MyAvatarsPage() {
           {items.map((item) => (
             <div key={item.collectibleId} className="overflow-hidden rounded-xl border border-edge bg-panel">
               <div className="relative aspect-square bg-panelMuted">
-                {item.imageUrl && (
-                  <Image src={item.imageUrl} alt={item.displayName ?? ""} fill unoptimized className="object-cover" />
-                )}
+                <AvatarImage
+                  src={item.imageUrl}
+                  fallbackSrc={item.referenceImageUrl}
+                  alt={item.displayName ?? ""}
+                  sizes="(max-width: 640px) 50vw, 25vw"
+                />
                 <span className="absolute right-2 top-2 rounded bg-black/70 px-1.5 py-0.5 text-[10px] text-gray-200">
                   {item.listingStatusLabel}
                 </span>

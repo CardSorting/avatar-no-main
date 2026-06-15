@@ -14,6 +14,7 @@ interface SellableItem {
   collectibleId: string;
   displayName?: string | null;
   imageUrl?: string | null;
+  referenceImageUrl?: string | null;
 }
 
 export default async function SellPage({

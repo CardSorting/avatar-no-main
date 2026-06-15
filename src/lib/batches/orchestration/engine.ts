@@ -4,6 +4,11 @@ import { storeAvatarImage } from "../../generation/image-storage";
 import { broadcast, topics } from "../../events/bus";
 import { deliverWebhook } from "./webhook";
 import { persistRecord, loadAllRecords } from "./store";
+import { getCollectibleByBatchId, finalize, releaseCollectible } from "../../gacha/registry";
+import { findCharacter, portraitUrl } from "../../gacha/catalog";
+import { refundCredits } from "../../credits";
+import { flushStores } from "../../store";
+import { getDb } from "../../firestore/admin";
 import {
   type AvatarJob,
   type Batch,
@@ -46,13 +51,38 @@ interface BatchState {
   cancelled: boolean;
 }
 
-const batches = new Map<string, BatchState>();
+// Preserve batches Map across Next.js hot-reloads in development
+const globalForBatches = globalThis as unknown as {
+  orchestrationBatchesMap?: Map<string, BatchState>;
+};
+
+const batches = globalForBatches.orchestrationBatchesMap ?? new Map<string, BatchState>();
+
+if (process.env.NODE_ENV !== "production") {
+  globalForBatches.orchestrationBatchesMap = batches;
+}
 
 // ---- global scheduler state ----
 let globalInFlight = 0;
 const perUserInFlight = new Map<string, number>();
-// Pending dispatch queue: ordered job refs awaiting a concurrency slot.
+// Pending dispatch queue: ordered job refs awaiting a concurrency slot (used in file mode).
 const queue: Array<{ batchId: string; jobId: string; userId: string }> = [];
+
+const workerId = crypto.randomUUID();
+
+export interface QueueEntry {
+  jobId: string;
+  batchId: string;
+  userId: string;
+  status: "pending" | "dispatched";
+  createdAt: string;
+  startedAt: string | null;
+  workerId: string | null;
+}
+
+function isFirestore(): boolean {
+  return process.env.STORE_BACKEND === "firestore";
+}
 
 function genId(prefix: string): string {
   return `${prefix}_${crypto.randomBytes(8).toString("hex")}`;
@@ -117,7 +147,32 @@ function collectionMetrics(state: BatchState): Record<string, unknown> | null {
 
 // ---- scheduler (Scheduler.enqueue/drain/done) ----
 
-function enqueue(state: BatchState, jobs: AvatarJob[]): void {
+async function enqueue(state: BatchState, jobs: AvatarJob[]): Promise<void> {
+  if (isFirestore()) {
+    try {
+      const db = await getDb();
+      const b = db.batch();
+      for (const job of jobs) {
+        const ref = db.collection("orchestration_queue").doc(job.id);
+        b.set(ref, {
+          jobId: job.id,
+          batchId: job.batchId,
+          userId: job.userId,
+          status: "pending",
+          createdAt: new Date().toISOString(),
+          startedAt: null,
+          workerId: null
+        } satisfies QueueEntry);
+      }
+      await b.commit();
+    } catch (e) {
+      console.error("[scheduler] enqueue failed:", e);
+    }
+    void drain();
+    return;
+  }
+
+  // File/in-memory mode:
   for (const job of jobs) {
     queue.push({ batchId: state.batch.id, jobId: job.id, userId: job.userId });
   }
@@ -136,8 +191,115 @@ function reserveSlot(userId: string): void {
   perUserInFlight.set(userId, (perUserInFlight.get(userId) ?? 0) + 1);
 }
 
+async function claimNextJob(): Promise<{ batchId: string; jobId: string; userId: string } | null> {
+  const db = await getDb();
+
+  return db.runTransaction(async (transaction) => {
+    const limits = batchLimits();
+
+    // 1. Release active leases that have timed out (> 2 minutes old)
+    const timeoutThreshold = new Date(Date.now() - 2 * 60 * 1000).toISOString();
+    const timedOutQuery = db.collection("orchestration_queue")
+      .where("status", "==", "dispatched")
+      .where("startedAt", "<", timeoutThreshold);
+    const timedOutSnap = await transaction.get(timedOutQuery);
+    for (const doc of timedOutSnap.docs) {
+      transaction.update(doc.ref, {
+        status: "pending",
+        startedAt: null,
+        workerId: null
+      });
+    }
+
+    // 2. Fetch all active (dispatched) jobs in the queue
+    const activeQuery = db.collection("orchestration_queue").where("status", "==", "dispatched");
+    const activeSnap = await transaction.get(activeQuery);
+
+    const userInFlight = new Map<string, number>();
+    let totalInFlight = 0;
+
+    for (const doc of activeSnap.docs) {
+      const isTimedOut = timedOutSnap.docs.some(td => td.id === doc.id);
+      if (isTimedOut) continue;
+
+      const data = doc.data() as QueueEntry;
+      userInFlight.set(data.userId, (userInFlight.get(data.userId) ?? 0) + 1);
+      totalInFlight++;
+    }
+
+    if (totalInFlight >= limits.maxGlobalConcurrency) {
+      return null;
+    }
+
+    // 3. Fetch oldest pending jobs
+    const pendingQuery = db.collection("orchestration_queue")
+      .where("status", "==", "pending")
+      .orderBy("createdAt", "asc")
+      .limit(50);
+    const pendingSnap = await transaction.get(pendingQuery);
+
+    for (const doc of pendingSnap.docs) {
+      const data = doc.data() as QueueEntry;
+      const userCount = userInFlight.get(data.userId) ?? 0;
+      if (userCount >= limits.maxPerUserConcurrency) {
+        continue;
+      }
+
+      transaction.update(doc.ref, {
+        status: "dispatched",
+        startedAt: new Date().toISOString(),
+        workerId
+      });
+
+      return {
+        batchId: data.batchId,
+        jobId: data.jobId,
+        userId: data.userId
+      };
+    }
+
+    return null;
+  });
+}
+
+async function ensureBatchLoaded(batchId: string): Promise<void> {
+  if (batches.has(batchId)) return;
+  const records = await loadAllRecords();
+  const record = records.find((r) => r.batch.id === batchId);
+  if (record) {
+    const jobsMap = new Map(record.jobs.map((j) => [j.id, j]));
+    batches.set(batchId, {
+      batch: record.batch,
+      jobs: jobsMap,
+      notifiedTiers: new Set(),
+      cancelled: record.batch.status === "cancelled"
+    });
+  }
+}
+
 /** Drains the pending queue, dispatching jobs while concurrency slots allow. */
-function drain(): void {
+export async function drain(): Promise<void> {
+  if (isFirestore()) {
+    while (true) {
+      try {
+        const claim = await claimNextJob();
+        if (!claim) break;
+
+        await ensureBatchLoaded(claim.batchId);
+        const state = batches.get(claim.batchId);
+        const job = state?.jobs.get(claim.jobId);
+        if (state && job) {
+          void dispatch(state, job);
+        }
+      } catch (e) {
+        console.error("[scheduler] claim/dispatch failed:", e);
+        break;
+      }
+    }
+    return;
+  }
+
+  // File/in-memory mode:
   const limits = batchLimits();
   const kept: typeof queue = [];
 
@@ -221,6 +383,11 @@ export function report(
     return;
   }
 
+  // Completed or failed terminal callbacks
+  if (isFirestore()) {
+    getDb().then(db => db.collection("orchestration_queue").doc(jobId).delete().catch(() => {}));
+  }
+
   if (event === "completed") {
     const imageUrl = attrs.imageUrl ?? null;
     updateJob(state, jobId, { status: "completed", imageUrl });
@@ -233,7 +400,7 @@ export function report(
     else failWaitingChildren(state, job.id, "parent generation completed without an image");
     maybeNotifyTier(state, job);
     persist(state);
-    drain();
+    void drain();
     finishIfDone(state);
     return;
   }
@@ -249,7 +416,7 @@ export function report(
   failWaitingChildren(state, job.id, "parent generation failed");
   maybeNotifyTier(state, job);
   persist(state);
-  drain();
+  void drain();
   finishIfDone(state);
 }
 
@@ -264,7 +431,7 @@ function activateChildren(state: BatchState, parent: AvatarJob, imageUrl: string
     emit(state.batch, "avatar_queued", jobToMap(child));
     activated.push(child);
   }
-  if (activated.length > 0) enqueue(state, activated);
+  if (activated.length > 0) void enqueue(state, activated);
 }
 
 function failWaitingChildren(state: BatchState, parentJobId: string, error: string): void {
@@ -299,6 +466,32 @@ function maybeNotifyTier(state: BatchState, job: AvatarJob): void {
   }
 }
 
+async function handleBatchTerminalEffect(batch: Batch): Promise<void> {
+  const collectible = getCollectibleByBatchId(batch.id);
+  if (!collectible) return;
+
+  const state = batches.get(batch.id);
+  if (!state) return;
+
+  const jobs = Array.from(state.jobs.values());
+  const job = jobs[0];
+
+  if (job && job.status === "completed") {
+    let imageUrl = job.imageUrl;
+    if (!imageUrl) {
+      const character = findCharacter(collectible.characterId);
+      imageUrl = character ? portraitUrl(character) : null;
+    }
+    finalize(batch.id, imageUrl);
+  } else {
+    releaseCollectible(collectible.collectibleId);
+    if (batch.creditCost && batch.creditCost > 0) {
+      refundCredits(batch.userId, batch.creditCost, batch.pullId ?? batch.id);
+    }
+  }
+  void flushStores();
+}
+
 function finishIfDone(state: BatchState): void {
   if (state.cancelled) return;
   if (!batchFinished(state.batch)) return;
@@ -307,6 +500,9 @@ function finishIfDone(state: BatchState): void {
   state.batch.updatedAt = now();
   persist(state);
   emitTerminal(state, failed ? "batch_failed" : "batch_completed");
+
+  // Trigger terminal effect for forge pulls
+  void handleBatchTerminalEffect(state.batch);
 }
 
 // ---- public engine API ----
@@ -329,6 +525,12 @@ export interface StartBatchResult {
   batch: Batch;
 }
 
+export interface StartBatchOpts {
+  webhookUrl?: string | null;
+  creditCost?: number;
+  pullId?: string;
+}
+
 /**
  * Creates a multi-job batch and starts orchestration (Batches.create_batch/3).
  * Specs may declare parent/child links via `ref`/`parentRef`: a child starts
@@ -338,7 +540,7 @@ export interface StartBatchResult {
 export function startBatch(
   userId: string,
   specs: JobSpec[],
-  opts: { webhookUrl?: string | null } = {},
+  opts: StartBatchOpts = {},
 ): StartBatchResult {
   const batchId = genId("batch");
   const ts = now();
@@ -351,6 +553,8 @@ export function startBatch(
     failedJobs: 0,
     cancelledJobs: 0,
     webhookUrl: opts.webhookUrl ?? null,
+    creditCost: opts.creditCost,
+    pullId: opts.pullId,
     createdAt: ts,
     updatedAt: ts,
   };
@@ -398,7 +602,7 @@ export function startBatch(
 
   // Schedule all initially-pending jobs.
   const pending = [...jobs.values()].filter((j) => j.status === "pending");
-  enqueue(state, pending);
+  void enqueue(state, pending);
 
   return { ok: true, batch };
 }
@@ -412,11 +616,103 @@ export function listJobs(batchId: string): AvatarJob[] {
   return state ? [...state.jobs.values()] : [];
 }
 
+async function calculateEstimatedWaitTime(state: BatchState): Promise<number> {
+  if (batchFinished(state.batch) || state.batch.status === "cancelled") {
+    return 0;
+  }
+
+  const firstPendingJob = [...state.jobs.values()].find(
+    (j) => j.status === "pending" || j.status === "waiting"
+  );
+
+  if (!firstPendingJob) {
+    const hasRunning = [...state.jobs.values()].some(
+      (j) => j.status === "running" || j.status === "dispatched"
+    );
+    return hasRunning ? 5 : 0;
+  }
+
+  const limits = batchLimits();
+  const C = limits.maxGlobalConcurrency;
+  const UC = limits.maxPerUserConcurrency;
+
+  if (isFirestore()) {
+    try {
+      const db = await getDb();
+      
+      const jobDoc = await db.collection("orchestration_queue").doc(firstPendingJob.id).get();
+      if (!jobDoc.exists) return 5;
+      const jobData = jobDoc.data() as QueueEntry;
+      const jobCreatedAt = jobData.createdAt;
+
+      const globalAheadSnap = await db.collection("orchestration_queue")
+        .where("status", "==", "pending")
+        .where("createdAt", "<", jobCreatedAt)
+        .count()
+        .get();
+      const N_pending_ahead = globalAheadSnap.data().count;
+
+      const userAheadSnap = await db.collection("orchestration_queue")
+        .where("userId", "==", firstPendingJob.userId)
+        .where("status", "==", "pending")
+        .where("createdAt", "<", jobCreatedAt)
+        .count()
+        .get();
+      const M_pending_ahead_for_user = userAheadSnap.data().count;
+
+      const activeGlobalSnap = await db.collection("orchestration_queue")
+        .where("status", "==", "dispatched")
+        .count()
+        .get();
+      const activeGlobal = activeGlobalSnap.data().count;
+
+      const activeUserSnap = await db.collection("orchestration_queue")
+        .where("userId", "==", firstPendingJob.userId)
+        .where("status", "==", "dispatched")
+        .count()
+        .get();
+      const activeUser = activeUserSnap.data().count;
+
+      const N = N_pending_ahead + activeGlobal;
+      const M = M_pending_ahead_for_user + activeUser;
+
+      const globalEstimate = 5 * (1 + Math.floor(N / C));
+      const userEstimate = 5 * (1 + Math.floor(M / UC));
+      return Math.max(globalEstimate, userEstimate);
+    } catch (e) {
+      console.error("[scheduler] failed to calculate estimated wait time:", e);
+      return 5;
+    }
+  }
+
+  // File/in-memory mode:
+  const idx = queue.findIndex((entry) => entry.jobId === firstPendingJob.id);
+  if (idx === -1) return 5;
+
+  const N = idx + globalInFlight;
+  let userAhead = 0;
+  for (let i = 0; i < idx; i++) {
+    if (queue[i].userId === firstPendingJob.userId) {
+      userAhead++;
+    }
+  }
+  const M = userAhead + (perUserInFlight.get(firstPendingJob.userId) ?? 0);
+
+  const globalEstimate = 5 * (1 + Math.floor(N / C));
+  const userEstimate = 5 * (1 + Math.floor(M / UC));
+  return Math.max(globalEstimate, userEstimate);
+}
+
 /** Batch + jobs + collection metrics payload (Batches.batch_progress_payload/1). */
-export function batchDetail(batchId: string): Record<string, unknown> | null {
+export async function batchDetail(batchId: string): Promise<Record<string, unknown> | null> {
   const state = batches.get(batchId);
   if (!state) return null;
-  return { ...progressPayload(state), jobs: [...state.jobs.values()].map(jobToMap) };
+  const estimatedWaitTime = await calculateEstimatedWaitTime(state);
+  return { 
+    ...progressPayload(state), 
+    jobs: [...state.jobs.values()].map(jobToMap),
+    estimatedWaitTime 
+  };
 }
 
 /** Cancels a batch: drop pending/waiting jobs, leave running ones (Orchestrator.cancel). */
@@ -426,7 +722,19 @@ export function cancelBatch(batchId: string, userId: string): { ok: boolean; err
   if (state.batch.userId !== userId) return { ok: false, error: "forbidden" };
 
   state.cancelled = true;
-  // Remove still-queued entries for this batch up front.
+
+  if (isFirestore()) {
+    getDb().then(async db => {
+      const snap = await db.collection("orchestration_queue").where("batchId", "==", batchId).get();
+      const b = db.batch();
+      for (const doc of snap.docs) {
+        b.delete(doc.ref);
+      }
+      await b.commit();
+    }).catch(() => {});
+  }
+
+  // Remove still-queued entries for this batch up front (file mode).
   for (let i = queue.length - 1; i >= 0; i--) {
     if (queue[i].batchId === batchId) queue.splice(i, 1);
   }
@@ -435,12 +743,15 @@ export function cancelBatch(batchId: string, userId: string): { ok: boolean; err
       updateJob(state, job.id, { status: "cancelled" });
       state.batch.cancelledJobs += 1;
     }
-    // dispatched/running jobs are left to finish; terminal jobs untouched.
   }
   state.batch.status = "cancelled";
   state.batch.updatedAt = now();
   persist(state);
   emitTerminal(state, "batch_cancelled");
+
+  // Trigger terminal effect for cancel
+  void handleBatchTerminalEffect(state.batch);
+
   return { ok: true };
 }
 
@@ -449,20 +760,6 @@ export function cancelBatch(batchId: string, userId: string): { ok: boolean; err
 /**
  * One-shot startup recovery for persisted orchestration state.
  * Port of `Batches.recover_active_batches/0` + `Batches.Recovery`.
- *
- * Rehydrates persisted batches into memory and, for each that still has work:
- *   - restores concurrency-slot accounting for jobs that were in-flight
- *     (dispatched/running) when the process died,
- *   - re-activates recoverable children (waiting jobs whose parent already
- *     completed with an image inherit that image and become pending),
- *   - re-enqueues pending jobs so the scheduler dispatches them,
- *   - finalizes batches whose jobs are already all terminal,
- *   - skips batches already live in memory.
- *
- * NOTE: in-flight (dispatched/running) jobs from the dead process are re-queued
- * for a fresh run rather than resumed mid-call — the generation HTTP call did
- * not survive the restart. This matches the Elixir recovery's effect (the Cloud
- * Task was the durable unit there; here the durable unit is the job record).
  */
 export async function recoverActiveBatches(): Promise<{ recovered: number; finalized: number; skipped: number }> {
   const records = await loadAllRecords();
@@ -472,13 +769,11 @@ export async function recoverActiveBatches(): Promise<{ recovered: number; final
 
   for (const record of records) {
     const { batch } = record;
-    // Skip batches already live in memory or already terminal at the batch level.
     if (batches.has(batch.id)) {
       skipped++;
       continue;
     }
     if (batch.status === "completed" || batch.status === "failed" || batch.status === "cancelled") {
-      // Keep a read-only projection available for GET, but no orchestration.
       const jobsMap = new Map(record.jobs.map((j) => [j.id, j]));
       batches.set(batch.id, { batch, jobs: jobsMap, notifiedTiers: new Set(), cancelled: batch.status === "cancelled" });
       skipped++;
@@ -498,7 +793,6 @@ export async function recoverActiveBatches(): Promise<{ recovered: number; final
       ["completed", "failed", "cancelled"].includes(j.status),
     );
     if (allTerminal) {
-      // Reconcile counts from the job projection and finalize.
       state.batch.completedJobs = record.jobs.filter((j) => j.status === "completed").length;
       state.batch.failedJobs = record.jobs.filter((j) => j.status === "failed").length;
       state.batch.cancelledJobs = record.jobs.filter((j) => j.status === "cancelled").length;
@@ -511,8 +805,6 @@ export async function recoverActiveBatches(): Promise<{ recovered: number; final
       continue;
     }
 
-    // Re-activate recoverable children: a waiting job whose parent already
-    // completed with an image inherits that image and becomes pending.
     const completedById = new Map(
       record.jobs
         .filter((j) => j.status === "completed" && j.imageUrl && j.imageUrl.trim() !== "")
@@ -524,8 +816,6 @@ export async function recoverActiveBatches(): Promise<{ recovered: number; final
       }
     }
 
-    // Any job that was mid-flight when we died is reset to pending for a re-run
-    // (its slot never carried over). Counts for completed/failed are preserved.
     for (const job of state.jobs.values()) {
       if (job.status === "dispatched" || job.status === "running") {
         updateJob(state, job.id, { status: "pending" });
@@ -538,7 +828,7 @@ export async function recoverActiveBatches(): Promise<{ recovered: number; final
     emit(state.batch, "batch_started", batchToMap(state.batch));
 
     const pending = [...state.jobs.values()].filter((j) => j.status === "pending");
-    enqueue(state, pending);
+    void enqueue(state, pending);
     recovered++;
   }
 

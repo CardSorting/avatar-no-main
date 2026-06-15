@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getBatch } from "@/lib/batches";
 import { batchDetail } from "@/lib/batches/orchestration";
 import { requireApiUser } from "@/lib/api/auth";
+import { ensureHydrated } from "@/lib/store";
 
 /**
  * GET /api/batches/:id
@@ -18,10 +19,12 @@ export async function GET(
   const auth = await requireApiUser(req);
   if (!auth.ok) return auth.response;
 
+  await ensureHydrated();
+
   const { id } = await params;
 
   // Multi-job orchestration batch (with jobs + progress).
-  const detail = batchDetail(id);
+  const detail = await batchDetail(id);
   if (detail) {
     if (detail.userId !== auth.user.uid) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
