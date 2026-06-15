@@ -6,7 +6,6 @@ import { ensurePriceHistoryHydrated, flushPriceHistory } from "./marketplace/pri
 import { ensureSavedListingsHydrated, flushSavedListings } from "./marketplace/saved-listings";
 import { ensureWelfareHydrated, flushWelfare } from "./gacha/welfare";
 import { recoverActiveBatches, flushBatches } from "./batches/orchestration";
-import { ensureLegacyBatchesHydrated, recoverLegacyBatches, flushLegacyBatches } from "./batches";
 import { storeBackend } from "./firestore/admin";
 
 /**
@@ -49,14 +48,7 @@ export async function ensureHydrated(): Promise<void> {
   // Firestore hydration so persisted batches/jobs are present.
   if (!recoverOnce) {
     recoverOnce = (async () => {
-      // Hydrate and recover legacy (single-job forge) batches
-      await ensureLegacyBatchesHydrated();
-      const legacyStats = await recoverLegacyBatches();
-      if (legacyStats.recovered || legacyStats.finalized) {
-        console.info(`[recovery] legacy batches recovered=${legacyStats.recovered} finalized=${legacyStats.finalized}`);
-      }
-
-      // Recover orchestration batches
+      // Recover orchestration batches (including legacy/gacha pull batches mapped to orchestration)
       const stats = await recoverActiveBatches();
       if (stats.recovered || stats.finalized) {
         console.info(`[recovery] batches recovered=${stats.recovered} finalized=${stats.finalized}`);
@@ -77,7 +69,6 @@ export async function flushStores(): Promise<void> {
     flushSavedListings(),
     flushWelfare(),
     flushBatches(),
-    flushLegacyBatches(),
   ]);
 }
 

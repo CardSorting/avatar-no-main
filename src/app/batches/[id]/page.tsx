@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/firebase/session";
-import { getBatch } from "@/lib/batches";
+import { getBatch, listJobs } from "@/lib/batches/orchestration";
 import { notFound } from "next/navigation";
 import { BatchReveal } from "@/components/BatchReveal";
 
@@ -19,7 +19,8 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
   if (!batch) notFound();
   if (batch.userId !== user.uid) redirect("/forge");
 
-  const job = batch.jobs[0];
+  const jobs = listJobs(id);
+  const job = jobs[0];
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
       <h1 className="text-2xl font-semibold">Generation reveal</h1>
@@ -28,7 +29,7 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
         batchId={batch.id}
         initialStatus={batch.status}
         initialImageUrl={job?.imageUrl ?? null}
-        prompt={job?.spec.prompt ?? ""}
+        prompt={job?.prompt ?? ""}
       />
     </div>
   );

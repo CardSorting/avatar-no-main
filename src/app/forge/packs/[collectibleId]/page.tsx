@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { currentUser } from "@/lib/firebase/session";
-import { getBatch } from "@/lib/batches";
+import { getBatch, listJobs, batchDetail } from "@/lib/batches/orchestration";
 import { findCharacter, portraitUrl } from "@/lib/gacha/catalog";
 import { getCollectible } from "@/lib/gacha/registry";
 import { ensureHydrated } from "@/lib/store";
@@ -32,8 +32,12 @@ export default async function PackOpeningPage({
   const character = findCharacter(collectible.characterId);
   const referenceImageUrl = character ? portraitUrl(character) : null;
   const batch = collectible.batchId ? getBatch(collectible.batchId) : undefined;
-  const job = batch?.jobs[0];
+  const jobs = collectible.batchId ? listJobs(collectible.batchId) : [];
+  const job = jobs[0];
   const status = collectible.status === "collected" ? "completed" : (batch?.status ?? "pending");
+
+  const detail = collectible.batchId ? await batchDetail(collectible.batchId) : null;
+  const estimatedWaitTime = detail?.estimatedWaitTime as number | undefined;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -51,7 +55,8 @@ export default async function PackOpeningPage({
           id: collectible.batchId,
           status,
           imageUrl: job?.imageUrl ?? null,
-          prompt: job?.spec.prompt ?? "",
+          prompt: job?.prompt ?? "",
+          estimatedWaitTime,
         }}
       />
     </div>

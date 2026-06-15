@@ -1,6 +1,6 @@
 /**
- * Verification of single-job legacy batch recovery.
- * Exercises: forge pull -> batch saved -> simulate restart -> hydrate & recover
+ * Verification of gacha pull batch recovery under the unified orchestration engine.
+ * Exercises: forge pull -> batch saved to batches.json -> simulate restart -> hydrate & recover
  * -> batch re-run to completion -> registry finalized.
  *
  * Run: OPENROUTER_MOCK=1 npx tsx scripts/verify-legacy-recovery.mts
@@ -20,6 +20,7 @@ const credits = await import("../src/lib/credits/index.ts");
 const pull = await import("../src/lib/gacha/pull.ts");
 const registry = await import("../src/lib/gacha/registry.ts");
 const batches = await import("../src/lib/batches/index.ts");
+const engine = await import("../src/lib/batches/orchestration/engine.ts");
 const store = await import("../src/lib/store.ts");
 
 function assert(cond: boolean, msg: string) {
@@ -42,26 +43,21 @@ const batchId = r.batch.id;
 const collectibleId = r.pull.collectibleId;
 
 // Verify batch file exists
-const batchesFile = path.join(tmp, "single_batches.json");
-assert(fs.existsSync(batchesFile), "single_batches.json was created");
+const batchesFile = path.join(tmp, "batches.json");
+assert(fs.existsSync(batchesFile), "batches.json was created");
 
 // 2. Simulate server restart by clearing in-memory states
-// (Note: in-memory global Map and registry state can be cleared/re-hydrated)
-batches.ensureLegacyBatchesHydrated(); // load again
 const initialBatch = batches.getBatch(batchId);
-assert(initialBatch !== undefined, "batch loaded from single_batches.json");
+assert(initialBatch !== undefined, "batch loaded from batches.json");
 
-// Now let's clear the global/module-level map and reload/recover using store lifecycle
 // We'll set the batch status in the file to "running" to simulate it got cut off mid-flight
 const records = JSON.parse(fs.readFileSync(batchesFile, "utf8")) as { batches: Record<string, any> };
-records.batches[batchId].status = "running";
-records.batches[batchId].jobs[0].status = "running";
+records.batches[batchId].batch.status = "running";
+records.batches[batchId].jobs[0].status = "dispatched";
 fs.writeFileSync(batchesFile, JSON.stringify(records, null, 2));
 
-// Reset in-memory maps in batches module (we simulate new process start)
-// For our test, we delete it from the batches map
-const batchesMap = (globalThis as any).batchesMap;
-if (batchesMap) batchesMap.clear();
+// Reset in-memory maps in orchestration engine (we simulate new process start)
+engine.resetEngine();
 
 // Also reset registry state so it hydrates from disk
 (registry as any).clearInMemoryState();

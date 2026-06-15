@@ -205,5 +205,5 @@ export function previewProgrammaticBatch(
 
 export { getBatch, listJobs, batchDetail, cancelBatch, report, schedulerStats, recoverActiveBatches, resetEngine } from "./engine";
 export { flushBatches } from "./store";
-export { batchLimits } from "./model";
+export { batchLimits, creditCost } from "./model";
 export { expand } from "./programmatic";

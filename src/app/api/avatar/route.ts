@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
 import { getUserCredits, spendCredits, refundCredits } from "@/lib/credits";
-import { creditCost } from "@/lib/batches";
+import { creditCost } from "@/lib/batches/orchestration";
 import { handleAvatar, normalizeModel } from "@/lib/generation/openrouter";
 import { storeAvatarImage } from "@/lib/generation/image-storage";
 import { ensureHydrated, flushStores } from "@/lib/store";

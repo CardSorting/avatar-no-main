@@ -135,3 +135,10 @@ export function batchLimits(): BatchLimits {
     maxPerUserConcurrency: num(process.env.BATCH_MAX_PER_USER_CONCURRENCY, 5),
   };
 }
+
+/** Credit cost for an avatar action + model (Avatar.credit_cost/2). */
+export function creditCost(action: "generate" | "edit" = "generate", model: string | null = null): number {
+  if (action === "edit") return 2;
+  if (model === "google/nano-banana-2-hd") return 20;
+  return 10;
+}
