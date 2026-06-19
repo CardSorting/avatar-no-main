@@ -23,7 +23,9 @@ export async function POST(req: Request) {
         ? 402
         : result.error === "sold_out"
           ? 409
-          : 503;
+          : result.error === "missing_character_image"
+            ? 422
+            : 503;
     return NextResponse.json({ error: result.error }, { status });
   }
 

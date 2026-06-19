@@ -29,6 +29,7 @@ export interface GeneratePayload {
   prompt: string;
   model?: string;
   referenceImage?: string | null;
+  generationMode?: "text_to_image" | "image_to_image" | null;
 }
 
 export interface EditPayload {
@@ -173,6 +174,17 @@ export async function handleAvatar(payload: AvatarPayload): Promise<GenResult> {
 
   const prompt = payload.action === "generate" ? payload.prompt : payload.instruction;
   const image = payload.action === "generate" ? payload.referenceImage : payload.base64Image;
+
+  if (payload.action === "generate") {
+    const mode =
+      payload.generationMode ?? (blank(payload.referenceImage) ? "text_to_image" : "image_to_image");
+    if (mode === "image_to_image" && blank(payload.referenceImage)) {
+      return { ok: false, error: "Reference image required for image-to-image generation." };
+    }
+    if (mode === "text_to_image" && !blank(payload.referenceImage)) {
+      return { ok: false, error: "Text-to-image generation must not include a reference image." };
+    }
+  }
 
   // Mock mode: echo the reference image (or a placeholder data URL).
   if (mockEnabled()) {

@@ -61,6 +61,7 @@ export default async function PackOpeningPage({
           prompt: job?.prompt ?? "",
           estimatedWaitTime: live?.estimatedWaitTime ?? undefined,
           progress: live?.progress ?? null,
+          generationMode: job?.generationMode ?? null,
         }}
       />
     </div>

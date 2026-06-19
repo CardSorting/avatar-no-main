@@ -1,11 +1,10 @@
 import { loadIndex, findCharacter, teasePortraitUrl } from "./catalog";
+import { resolvePullGenerationSpec } from "./generation-spec";
 import { pick } from "./pool";
 import { restore } from "./stock";
 import { recordPull } from "./activity";
 import { currentBanner } from "./rotation";
 import { claimInstance, attachBatch, finalize, releaseCollectible } from "./registry";
-import { isMysteryPlaceholderPortrait, resolveGenerationReferenceImage } from "./mystery-portrait";
-import { recipeToPrompt, recipeToPromptForMysteryCharacter, variationRecipe } from "./recipes";
 import { recordWelfarePull } from "./welfare";
 import { getUserCredits, spendCredits, refundCredits } from "../credits";
 import { createBatch as createOrchestratedBatch, creditCost } from "../batches/orchestration";
@@ -21,9 +20,9 @@ import type { RarityTier } from "../types";
  *   2. pick a (character, variation) from live stock
  *   3. charge pack credits (ledger spend)
  *   4. claim a unique instance (consumes stock, status=pending)
- *   5. enqueue an async generation batch (recipe prompt over the reference
- *      portrait). On success the registry instance is finalized with the real
- *      generated image; on failure the claim is released and credits refunded.
+ *   5. enqueue async generation batch. Characters with custom reference art use
+ *      img2img style-edit; mystery catalog portraits use text-to-image from the
+ *      recipe prompt only (no placeholder reference).
  *   6. record community activity
  *
  * The pull returns immediately with a pending batch. The reveal page / forge UI
@@ -43,12 +42,15 @@ export type PullResult =
         variationName: string;
         displayName: string;
         tier: RarityTier;
-        imageUrl: string | null; // reference portrait shown while generating
+        imageUrl: string | null; // tease portrait shown while generating
       };
       batch: Batch;
       creditsRemaining: number;
     }
-  | { ok: false; error: "sold_out" | "insufficient_credits" | "catalog_unavailable" };
+  | {
+      ok: false;
+      error: "sold_out" | "insufficient_credits" | "catalog_unavailable" | "missing_character_image";
+    };
 
 /** Pack cost = generate cost for the catalog model (Gacha.pack_cost/0). */
 export function packCost(): number {
@@ -59,11 +61,6 @@ export function packCost(): number {
     /* default */
   }
   return creditCost("generate", model);
-}
-
-/** Reads the character reference portrait into a data URL for image-to-image. */
-function referenceImageDataUrl(imagePath: string): string | null {
-  return resolveGenerationReferenceImage(imagePath);
 }
 
 export function createPull(uid: string): PullResult {
@@ -90,10 +87,14 @@ export function createPull(uid: string): PullResult {
   const character = findCharacter(picked.characterId);
   if (!character) return { ok: false, error: "sold_out" };
 
+  const genSpec = resolvePullGenerationSpec(character, picked.variation);
+  if ("error" in genSpec) {
+    return { ok: false, error: genSpec.error };
+  }
+
   const pullId = `pull_${cryptoRandom()}`;
   const displayName = `${character.name} \u2014 ${picked.variation.name}`;
   const referencePortrait = teasePortraitUrl(character);
-  const mysteryPortrait = isMysteryPlaceholderPortrait(character.imagePath);
 
   // 3. Charge credits (Gacha.charge_pack_credits/4)
   const spent = spendCredits(uid, cost, { model: index.model, requestId: pullId, action: "forge_pull" });
@@ -111,17 +112,20 @@ export function createPull(uid: string): PullResult {
     return { ok: false, error: "sold_out" };
   }
 
-  // 5. Enqueue async generation: recipe prompt (style-edit) over the reference
-  //    portrait (Gacha.job_spec/2 -> CollectionRecipes.recipe_to_prompt/3).
-  const recipe = variationRecipe(picked.variation);
-  const prompt = mysteryPortrait
-    ? recipeToPromptForMysteryCharacter(picked.variation.name, recipe, character.name)
-    : recipeToPrompt(picked.variation.name, recipe, character.name);
-  const referenceImage = referenceImageDataUrl(character.imagePath);
-
+  // 5. Enqueue async generation — spec factory keeps prompt/mode/reference aligned.
   const batchRes = createOrchestratedBatch(
     uid,
-    [{ prompt, model: index.model, gachaTier: picked.tier, referenceImage }],
+    [
+      {
+        prompt: genSpec.prompt,
+        model: index.model,
+        gachaTier: picked.tier,
+        referenceImage: genSpec.referenceImage,
+        generationMode: genSpec.mode,
+        characterId: genSpec.characterId,
+        variationId: genSpec.variationId,
+      },
+    ],
     { creditCost: cost, pullId },
   );
   if (!batchRes.ok) {
@@ -130,9 +134,6 @@ export function createPull(uid: string): PullResult {
     return { ok: false, error: "catalog_unavailable" };
   }
   const batch = batchRes.batch;
-  // Associate the batch with the claim so /forge/collection can link
-  // generating items, and finalize/release resolve by batch id
-  // (Registry.attach_batch/2).
   attachBatch(collectibleId, batch.id);
 
   // 6. Record community activity (Gacha broadcasts -> Activity)
@@ -148,8 +149,6 @@ export function createPull(uid: string): PullResult {
     featuredPull: character.category === banner.featuredCategory,
   });
 
-  // Update per-user welfare counters by the pulled tier (Gacha drives
-  // Pity/Spark/SrFloor.record_pull on every collected pull).
   recordWelfarePull(uid, picked.tier);
 
   return {
@@ -169,9 +168,6 @@ export function createPull(uid: string): PullResult {
     creditsRemaining: getUserCredits(uid).creditsRemaining,
   };
 }
-
-// attachBatch is imported directly from ./registry (no circular dependency —
-// registry does not import pull).
 
 function cryptoRandom(): string {
   return Array.from({ length: 12 }, () => Math.floor(Math.random() * 16).toString(16)).join("");

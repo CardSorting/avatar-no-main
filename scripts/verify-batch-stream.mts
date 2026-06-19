@@ -37,8 +37,14 @@ assert(state.status === "running", "avatar_started → running");
 state = reduceBatchGenerationState(state, "avatar_completed", {
   imageUrl: "https://cdn.example.com/file/b/a.png",
 });
-assert(state.status === "completed", "avatar_completed → completed");
+assert(state.status === "running", "avatar_completed enriches URL without premature terminal");
 assert(state.imageUrl?.includes("/file/b/"), "stores image url");
+
+state = reduceBatchGenerationState(state, "batch_completed", {
+  status: "completed",
+  imageUrl: "https://cdn.example.com/file/b/a.png",
+});
+assert(state.status === "completed", "batch_completed marks terminal after job complete");
 
 state = reduceBatchGenerationState(state, "generation_completed", {
   imageUrl: "https://cdn.example.com/file/b/other.png",
@@ -103,7 +109,7 @@ state = reduceBatchGenerationState(
   "generation_completed",
   { imageUrl: "https://cdn.example.com/x.png" },
 );
-assert(state.status === "completed", "legacy generation_completed alias works");
+assert(state.status !== "completed", "legacy generation_completed does not promote to terminal");
 
 const polled = batchDetailToGenerationState({
   status: "completed",
@@ -232,12 +238,12 @@ markImagePreloadFailed("https://cdn.example.com/bad.png");
 assert(!isImagePreloaded("https://cdn.example.com/bad.png"), "failed URL clears loaded state");
 
 assert(
-  packRevealStatusLabel("sealed", 0, null, false, true) === "Your avatar is generating…",
-  "sealed pack shows background generation status",
+  packRevealStatusLabel("sealed", 0, null, false, true, null, "text_to_image").includes("Forging"),
+  "sealed pack shows text-to-image generation status",
 );
 
 assert(
-  packRevealStatusLabel("sealed", 0, null, false, true, 33).includes("33%"),
+  packRevealStatusLabel("sealed", 0, null, false, true, 33, "text_to_image").includes("33%"),
   "sealed pack shows progress while generating",
 );
 
@@ -255,6 +261,13 @@ const withProgress = reduceBatchGenerationState(
   { status: "running", progress: 45 },
 );
 assert(withProgress.progress === 45, "batch_progress updates progress percent");
+
+const fractional = reduceBatchGenerationState(
+  initialBatchGenerationState({ status: "running" }),
+  "batch_progress",
+  { status: "running", progress: 0.45 },
+);
+assert(fractional.progress === 45, "batch_progress normalizes 0–1 fractions to percent");
 
 assert(
   batchGenerationStatusLabel(

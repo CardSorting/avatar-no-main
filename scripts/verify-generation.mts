@@ -21,6 +21,7 @@ const pull = await import("../src/lib/gacha/pull.ts");
 const registry = await import("../src/lib/gacha/registry.ts");
 const market = await import("../src/lib/marketplace/index.ts");
 const batches = await import("../src/lib/batches/index.ts");
+const orch = await import("../src/lib/batches/orchestration/index.ts");
 
 function assert(cond: boolean, msg: string) {
   if (!cond) {
@@ -63,8 +64,19 @@ assert(done, "batch reached a terminal state");
 
 // The job produced an image URL (local /generated/... in dev mock).
 const finished = batches.getBatch(batchId)!;
-const job = finished.jobs[0];
-assert(typeof job.imageUrl === "string" && job.imageUrl!.length > 0, `job has image URL (${job.imageUrl})`);
+const jobs = orch.listJobs(batchId);
+const job = jobs[0];
+assert(typeof job?.imageUrl === "string" && job.imageUrl!.length > 0, `job has image URL (${job.imageUrl})`);
+assert(
+  job?.generationMode === "text_to_image" || job?.generationMode === "image_to_image",
+  `job records generationMode (${job?.generationMode})`,
+);
+if (job?.generationMode === "text_to_image") {
+  assert(job.referenceImage === null, "text_to_image job has no referenceImage");
+}
+if (job?.generationMode === "image_to_image") {
+  assert(Boolean(job.referenceImage), "image_to_image job has referenceImage bytes");
+}
 
 // The registry instance is now collected with that image.
 const collected = registry.getCollectible(collectibleId);

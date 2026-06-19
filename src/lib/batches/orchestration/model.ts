@@ -13,6 +13,9 @@ export type JobStatus =
 
 export type JobKind = "base" | "edit";
 
+/** OpenRouter dispatch mode for this job. */
+export type GenerationMode = "text_to_image" | "image_to_image";
+
 export interface AvatarJob {
   id: string;
   batchId: string;
@@ -22,6 +25,9 @@ export interface AvatarJob {
   prompt: string;
   model: string | null;
   referenceImage: string | null;
+  generationMode: GenerationMode | null;
+  characterId: string | null;
+  variationId: string | null;
   imageUrl: string | null;
   error: string | null;
   parentJobId: string | null;
@@ -80,6 +86,9 @@ export function jobToMap(job: AvatarJob): Record<string, unknown> {
     prompt: job.prompt,
     model: job.model,
     referenceImage: null, // never leak reference image bytes/URLs in payloads
+    generationMode: job.generationMode,
+    characterId: job.characterId,
+    variationId: job.variationId,
     imageUrl: job.imageUrl,
     error: job.error,
     parentJobId: job.parentJobId,

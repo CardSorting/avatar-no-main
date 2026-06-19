@@ -7,7 +7,7 @@ const PLACEHOLDER_DIR = path.join(MEDIA_DIR, "placeholders");
 const GENERATION_BASE_PATH = path.join(PLACEHOLDER_DIR, "generation-base.png");
 const MYSTERY_PLACEHOLDER_COUNT = 10;
 
-/** Public URL for the neutral img2img / pack-tease silhouette (no "?"). */
+/** Public URL for pack-reveal tease UI only — never sent to OpenRouter. */
 export const GENERATION_TEASE_URL = "/gacha/assets/generation-tease";
 
 let mysteryMd5Cache: Set<string> | null = null;
@@ -87,7 +87,7 @@ function readDataUrl(filePath: string): string | null {
   }
 }
 
-/** Neutral bust silhouette for img2img when the catalog portrait is a mystery placeholder. */
+/** Neutral bust silhouette for pack-reveal tease UI (not used in generation). */
 export function generationBaseDataUrl(): string | null {
   if (generationBaseDataUrlCache !== undefined) return generationBaseDataUrlCache;
   generationBaseDataUrlCache = readDataUrl(GENERATION_BASE_PATH);
@@ -95,13 +95,11 @@ export function generationBaseDataUrl(): string | null {
 }
 
 /**
- * Reference image bytes for OpenRouter. Custom portraits pass through; mystery
- * placeholders use the neutral generation base (no "?") instead of the tease art.
+ * Reference image for OpenRouter img2img. Mystery catalog portraits return null so
+ * generation is pure text-to-image from the recipe prompt — no placeholder art.
  */
 export function resolveGenerationReferenceImage(imagePath: string): string | null {
-  if (isMysteryPlaceholderPortrait(imagePath)) {
-    return generationBaseDataUrl();
-  }
+  if (isMysteryPlaceholderPortrait(imagePath)) return null;
   return readDataUrl(imagePath);
 }
 

@@ -4,7 +4,7 @@ import { generationBasePath } from "@/lib/gacha/mystery-portrait";
 
 /**
  * GET /gacha/assets/generation-tease
- * Neutral bust silhouette for pack reveal tease and img2img (no "?" overlay).
+ * Neutral bust silhouette for pack-reveal UI tease only (not used in generation).
  */
 export const dynamic = "force-dynamic";
 

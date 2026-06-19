@@ -30,11 +30,13 @@ interface PackOpeningRevealProps {
     prompt: string;
     estimatedWaitTime?: number;
     progress?: number | null;
+    generationMode?: "text_to_image" | "image_to_image" | null;
   };
 }
 
 export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
   const [opened, setOpened] = useState(false);
+  const [imageRenderFailed, setImageRenderFailed] = useState(false);
   const reducedMotion = useReducedMotion();
 
   const reveal = usePackReveal({
@@ -46,9 +48,14 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
     referenceImageUrl: pack.referenceImageUrl,
     opened,
     reducedMotion,
+    imageRenderFailed,
+    generationMode: batch.generationMode ?? null,
   });
 
   const packCode = pack.collectibleId.replace(/^inst_/, "").slice(-6).toUpperCase();
+  const teaseActive = !reveal.showGenerated && reveal.phase !== "unavailable";
+  const teaseBlur =
+    teaseActive && !reducedMotion && (reveal.phase === "countdown" || reveal.phase === "finalizing");
 
   return (
     <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start">
@@ -58,6 +65,7 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
         fetchError={reveal.generation.fetchError}
         isOffline={reveal.generation.isOffline}
         onRetry={() => {
+          setImageRenderFailed(false);
           if (reveal.generatedUrl) clearImagePreloadCache(reveal.generatedUrl);
           void reveal.generation.refresh();
         }}
@@ -94,18 +102,17 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
                   src={reveal.displaySrc}
                   fallbackSrc={null}
                   allowFallback={false}
-                  preloaded={Boolean(
-                    reveal.generatedUrl &&
-                      reveal.imageReady &&
-                      reveal.phase !== "countdown" &&
-                      reveal.phase !== "unavailable",
-                  )}
+                  preloaded={reveal.showGenerated && reveal.imageReady}
+                  onLoadError={(failedUrl) => {
+                    if (reveal.generatedUrl && failedUrl === reveal.generatedUrl) {
+                      clearImagePreloadCache(failedUrl);
+                      setImageRenderFailed(true);
+                    }
+                  }}
                   alt={pack.displayName}
                   sizes="(max-width: 1024px) 80vw, 320px"
                   className={`object-cover${reducedMotion ? "" : " transition duration-700"} ${
-                    reveal.phase === "countdown" && !reducedMotion
-                      ? "blur-md grayscale opacity-50 scale-105"
-                      : "scale-100 blur-0 grayscale-0 opacity-100"
+                    teaseBlur ? "blur-md grayscale opacity-50 scale-105" : "scale-100 blur-0 grayscale-0 opacity-100"
                   }`}
                   emptyLabel={
                     reveal.phase === "unavailable"
@@ -127,7 +134,13 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
                   </div>
                 )}
 
-                {reveal.phase === "finalizing" && <GenerationProgress sublabel="Finalizing" />}
+                {reveal.phase === "finalizing" && reveal.showGenerated === false && (
+                  <GenerationProgress
+                    sublabel={
+                      reveal.generationMode === "text_to_image" ? "Forging" : "Finalizing"
+                    }
+                  />
+                )}
 
                 <div className="absolute inset-x-0 bottom-0 bg-black/75 p-4 backdrop-blur">
                   <div className="flex items-center gap-2">

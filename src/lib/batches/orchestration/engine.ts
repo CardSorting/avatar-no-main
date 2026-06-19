@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { handleAvatar } from "../../generation/openrouter";
+import { validateGenerationSpec } from "../../gacha/generation-spec";
 import { storeAvatarImage } from "../../generation/image-storage";
 import { broadcast, topics } from "../../events/bus";
 import { deliverWebhook } from "./webhook";
@@ -14,6 +15,7 @@ import {
   type Batch,
   type JobStatus,
   type JobKind,
+  type GenerationMode,
   batchFinished,
   batchProgress,
   batchToMap,
@@ -359,8 +361,18 @@ export async function drain(): Promise<void> {
 /** Runs a single job through generation, then reports the terminal result. */
 async function dispatch(state: BatchState, job: AvatarJob): Promise<void> {
   updateJob(state, job.id, { status: "dispatched" });
-  // worker "starts"
   report(state.batch.id, job.id, "started", {});
+
+  const specError = validateGenerationSpec({
+    mode: job.generationMode,
+    prompt: job.prompt,
+    referenceImage: job.referenceImage,
+  });
+  if (specError) {
+    report(state.batch.id, job.id, "failed", { error: specError });
+    return;
+  }
+
   const requestId = `${state.batch.id}_${job.id}`;
   try {
     const gen = await handleAvatar({
@@ -368,6 +380,7 @@ async function dispatch(state: BatchState, job: AvatarJob): Promise<void> {
       prompt: job.prompt,
       model: job.model ?? undefined,
       referenceImage: job.referenceImage,
+      generationMode: job.generationMode ?? undefined,
     });
     if (!gen.ok) {
       report(state.batch.id, job.id, "failed", { error: gen.error });
@@ -546,6 +559,9 @@ export interface JobSpec {
   model?: string | null;
   kind?: JobKind;
   referenceImage?: string | null;
+  generationMode?: GenerationMode | null;
+  characterId?: string | null;
+  variationId?: string | null;
   parentRef?: string; // local spec ref linking an edit to its base spec
   ref?: string; // this spec's local ref (so children can point at it)
   collectionId?: string | null;
@@ -615,6 +631,9 @@ export function startBatch(
       prompt: spec.prompt,
       model: spec.model ?? null,
       referenceImage: spec.referenceImage ?? null,
+      generationMode: spec.generationMode ?? (spec.referenceImage ? "image_to_image" : "text_to_image"),
+      characterId: spec.characterId ?? null,
+      variationId: spec.variationId ?? null,
       imageUrl: null,
       error: null,
       parentJobId,

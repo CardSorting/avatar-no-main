@@ -22,6 +22,9 @@ export interface BatchSpecInput {
   prompt: string;
   model?: string | null;
   referenceImage?: string | null;
+  generationMode?: import("./model").GenerationMode | null;
+  characterId?: string | null;
+  variationId?: string | null;
   gachaTier?: string | null;
 }
 
@@ -45,6 +48,9 @@ export function createBatch(
     model: s.model ?? null,
     kind: "base",
     referenceImage: s.referenceImage ?? null,
+    generationMode: s.generationMode ?? null,
+    characterId: s.characterId ?? null,
+    variationId: s.variationId ?? null,
     gachaTier: s.gachaTier ?? null,
   }));
   return startBatch(userId, jobSpecs, opts);

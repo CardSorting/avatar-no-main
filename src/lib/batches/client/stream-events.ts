@@ -94,7 +94,9 @@ export function isBatchGenerating(status: BatchGenerationStatus): boolean {
 
 function normalizeProgress(raw: number | undefined | null): number | null {
   if (typeof raw !== "number" || !Number.isFinite(raw)) return null;
-  return Math.min(100, Math.max(0, Math.round(raw)));
+  // Orchestrator emits 0–1 fractions; API may also send 0–100 integers.
+  const pct = raw <= 1 ? raw * 100 : raw;
+  return Math.min(100, Math.max(0, Math.round(pct)));
 }
 
 function normalizeStatus(raw: string | undefined | null): BatchGenerationStatus | null {
@@ -165,7 +167,6 @@ export function batchDetailToGenerationState(data: BatchDetailResponse): BatchGe
     batchStatus ?? jobStatus ?? (imageUrl ? "completed" : job.error ? "failed" : "pending");
 
   if (batchStatus === "running" || jobStatus === "running") status = "running";
-  if (imageUrl && !isBatchTerminal(status)) status = "completed";
   if (job.error && status !== "completed") status = "failed";
 
   return {
@@ -225,16 +226,17 @@ export function reduceBatchGenerationState(
     const job = jobSnapshotFromStreamPayload(payload);
     if (isBatchTerminal(state.status) && state.status !== "failed") {
       if (!state.imageUrl && job.imageUrl) {
-        return { ...state, imageUrl: job.imageUrl, error: null, progress: 100 };
+        return { ...state, imageUrl: job.imageUrl, error: null, progress: state.progress ?? 100 };
       }
       return state;
     }
+    // Job finished — enrich URL but keep batch status until batch_completed (multi-job safe).
+    const batchStatus = normalizeStatus(payload.status);
     return {
       ...state,
-      status: "completed",
+      status: batchStatus ?? state.status,
       imageUrl: mergePreferringDefined(state.imageUrl, job.imageUrl ?? null),
       error: null,
-      progress: 100,
     };
   }
 
@@ -329,6 +331,7 @@ export function derivePackRevealPhase(input: {
   imageUrl: string | null;
   imageReady: boolean;
   imagePreloadFailed?: boolean;
+  imageRenderFailed?: boolean;
 }): PackRevealPhase {
   if (!input.opened) return "sealed";
   if (input.status === "cancelled") return "cancelled";
@@ -336,7 +339,7 @@ export function derivePackRevealPhase(input: {
   if (input.countdown > 0) return "countdown";
   if (!isBatchTerminal(input.status)) return "finalizing";
   if (!input.imageUrl) return "finalizing";
-  if (input.imageUrl && input.imagePreloadFailed) return "unavailable";
+  if (input.imagePreloadFailed || input.imageRenderFailed) return "unavailable";
   if (input.imageUrl && !input.imageReady) return "finalizing";
   return "revealed";
 }
@@ -348,19 +351,25 @@ export function packRevealStatusLabel(
   imagePreloadFailed = false,
   backgroundGenerating = false,
   progress: number | null = null,
+  generationMode: "text_to_image" | "image_to_image" | null = null,
 ): string {
   switch (phase) {
     case "sealed":
       if (backgroundGenerating) {
-        return progress != null && progress > 0
-          ? `Your avatar is generating… ${progress}%`
-          : "Your avatar is generating…";
+        const modeHint =
+          generationMode === "text_to_image" ? "Forging from recipe…" : "Stylizing portrait…";
+        if (progress != null && progress > 0) {
+          return `${modeHint} ${progress}%`;
+        }
+        return modeHint;
       }
       return "Ready to open.";
     case "countdown":
       return `Revealing in ${countdown}s…`;
     case "finalizing":
-      return "Finalizing your avatar…";
+      return generationMode === "text_to_image"
+        ? "Forging your avatar…"
+        : "Finalizing your avatar…";
     case "failed":
       return `Generation failed${error ? `: ${error}` : ""}. Credits were refunded.`;
     case "cancelled":

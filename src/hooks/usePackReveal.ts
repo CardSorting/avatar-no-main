@@ -4,11 +4,9 @@ import { useImagePreload } from "@/hooks/useImagePreload";
 import { useLinkPreload } from "@/hooks/useLinkPreload";
 import { useRevealCountdown } from "@/hooks/useRevealCountdown";
 import { useBatchGeneration, type BatchGenerationView } from "@/hooks/useBatchGeneration";
-import { clearImagePreloadCache } from "@/lib/batches/client/image-preload-cache";
 import { shouldPreloadRevealImage } from "@/lib/batches/client/preload-policy";
 import {
   derivePackRevealPhase,
-  isBatchTerminal,
   packRevealStatusLabel,
   type PackRevealPhase,
 } from "@/lib/batches/client/stream-events";
@@ -22,6 +20,8 @@ export interface UsePackRevealOptions {
   referenceImageUrl: string | null;
   opened: boolean;
   reducedMotion?: boolean;
+  imageRenderFailed?: boolean;
+  generationMode?: "text_to_image" | "image_to_image" | null;
 }
 
 export interface PackRevealView {
@@ -29,14 +29,13 @@ export interface PackRevealView {
   phase: PackRevealPhase;
   countdown: number;
   statusLabel: string;
-  /** Image shown in the card (reference during tease, generated when revealed). */
   displaySrc: string | null;
-  /** Generated CDN URL once available (preloaded during countdown). */
   generatedUrl: string | null;
   imageReady: boolean;
   imagePreloadFailed: boolean;
   showGenerated: boolean;
   backgroundGenerating: boolean;
+  generationMode: "text_to_image" | "image_to_image" | null;
 }
 
 /**
@@ -57,7 +56,9 @@ export function usePackReveal(options: UsePackRevealOptions): PackRevealView {
   const countdown = useRevealCountdown(options.opened, skipCountdown);
 
   const generatedUrl = generation.imageUrl ?? options.initialImageUrl;
-  const preloadTarget = shouldPreloadRevealImage(generatedUrl, generation.status)
+  const preloadTarget = shouldPreloadRevealImage(generatedUrl, generation.status, {
+    opened: options.opened,
+  })
     ? generatedUrl
     : null;
   useLinkPreload(preloadTarget);
@@ -70,18 +71,14 @@ export function usePackReveal(options: UsePackRevealOptions): PackRevealView {
     imageUrl: generatedUrl,
     imageReady,
     imagePreloadFailed,
+    imageRenderFailed: options.imageRenderFailed,
   });
 
   const showGenerated = phase === "revealed";
-  // Once generation finishes, show the CDN asset — never the catalog "?" tease during reveal.
-  const preferGenerated =
-    Boolean(generatedUrl) &&
-    phase !== "unavailable" &&
-    (showGenerated || (isBatchTerminal(generation.status) && phase !== "countdown"));
   const displaySrc =
     phase === "unavailable"
       ? null
-      : preferGenerated
+      : showGenerated
         ? generatedUrl
         : options.referenceImageUrl;
   const backgroundGenerating = !options.opened && generation.isGenerating;
@@ -91,9 +88,10 @@ export function usePackReveal(options: UsePackRevealOptions): PackRevealView {
         phase,
         countdown,
         generation.error,
-        imagePreloadFailed,
+        imagePreloadFailed || Boolean(options.imageRenderFailed),
         backgroundGenerating,
         generation.progress,
+        options.generationMode,
       );
 
   return {
@@ -107,5 +105,6 @@ export function usePackReveal(options: UsePackRevealOptions): PackRevealView {
     imagePreloadFailed,
     showGenerated,
     backgroundGenerating,
+    generationMode: options.generationMode ?? null,
   };
 }

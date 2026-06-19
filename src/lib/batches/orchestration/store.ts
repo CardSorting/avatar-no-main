@@ -47,6 +47,12 @@ function readFileRecords(): Record<string, BatchRecord> {
           job.imageUrl = upgraded;
           migrated = true;
         }
+        if (job.generationMode == null) {
+          job.generationMode = job.referenceImage ? "image_to_image" : "text_to_image";
+          migrated = true;
+        }
+        if (job.characterId === undefined) job.characterId = null;
+        if (job.variationId === undefined) job.variationId = null;
       }
     }
     if (migrated) writeFileRecords(records);
