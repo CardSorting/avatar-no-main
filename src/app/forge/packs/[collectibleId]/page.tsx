@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { currentUser } from "@/lib/firebase/session";
 import { getBatch, listJobs, batchDetail } from "@/lib/batches/orchestration";
+import { batchDetailToGenerationState, type BatchDetailResponse } from "@/lib/batches/client/stream-events";
 import { findCharacter, portraitUrl } from "@/lib/gacha/catalog";
 import { getCollectible } from "@/lib/gacha/registry";
 import { ensureHydrated } from "@/lib/store";
@@ -34,10 +35,12 @@ export default async function PackOpeningPage({
   const batch = collectible.batchId ? getBatch(collectible.batchId) : undefined;
   const jobs = collectible.batchId ? listJobs(collectible.batchId) : [];
   const job = jobs[0];
-  const status = collectible.status === "collected" ? "completed" : (batch?.status ?? "pending");
 
   const detail = collectible.batchId ? await batchDetail(collectible.batchId) : null;
-  const estimatedWaitTime = detail?.estimatedWaitTime as number | undefined;
+  const live = detail ? batchDetailToGenerationState(detail as BatchDetailResponse) : null;
+
+  const status =
+    collectible.status === "collected" ? "completed" : (live?.status ?? batch?.status ?? "pending");
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -49,14 +52,15 @@ export default async function PackOpeningPage({
           variationName: collectible.variationName ?? collectible.variationId,
           tier: toRarityTier(collectible.gachaTier),
           referenceImageUrl,
-          imageUrl: collectible.imageUrl,
+          imageUrl: collectible.imageUrl ?? live?.imageUrl ?? null,
         }}
         batch={{
           id: collectible.batchId,
           status,
-          imageUrl: job?.imageUrl ?? null,
+          imageUrl: live?.imageUrl ?? job?.imageUrl ?? null,
           prompt: job?.prompt ?? "",
-          estimatedWaitTime,
+          estimatedWaitTime: live?.estimatedWaitTime ?? undefined,
+          progress: live?.progress ?? null,
         }}
       />
     </div>

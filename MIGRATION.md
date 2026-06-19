@@ -71,7 +71,7 @@ PubSub live updates would be reintroduced with SSE (see "Not yet ported").
 | `image_storage.ex`                             | `src/lib/generation/image-storage.ts`                | **ported** (B2 SigV4 upload + dev local-file fallback) |
 | `avatar.ex` (generation pipeline)              | `src/lib/batches/index.ts` + `app/api/avatar/route.ts` | **ported** (reserve→generate→store→refund; async runner) |
 | `batches/job_runner.ex` (single-job)           | `src/lib/batches/index.ts` (async runBatch + onComplete) | **ported** (single-job); orchestrator/concurrency TODO |
-| `live/batch_live.ex`                           | `app/batches/[id]/page.tsx` + `components/BatchReveal.tsx` | **ported** (poll-based reveal) |
+| `live/batch_live.ex`                           | `app/batches/[id]/page.tsx` + `components/BatchReveal.tsx` | **ported** (SSE + REST dual-transport reveal via `useBatchGeneration`) |
 | `firebase_admin.ex`, `firestore/rest.ex`       | `src/lib/firestore/admin.ts`                         | **ported** (firebase-admin SDK: auth/transactions/increment) |
 | `ledger/store/firestore.ex`                    | `src/lib/firestore/ledger-store.ts`                  | **ported** (hash-chain head CAS via transaction) |
 | `*/store/firestore.ex` (registry, marketplace) | `src/lib/firestore/doc-store.ts` + per-store hydrate/write-through | **ported** (doc write-through + cold-start hydrate) |

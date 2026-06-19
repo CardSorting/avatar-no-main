@@ -1,105 +1,105 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { useEventStream, type StreamEvent } from "@/hooks/useEventStream";
+import { AvatarImage } from "./AvatarImage";
+import { GenerationProgress } from "./GenerationProgress";
+import { GenerationRevealFrame } from "./GenerationRevealFrame";
+import { useBatchGeneration } from "@/hooks/useBatchGeneration";
+import { useImagePreload } from "@/hooks/useImagePreload";
+import { useLinkPreload } from "@/hooks/useLinkPreload";
+import { shouldPreloadRevealImage } from "@/lib/batches/client/preload-policy";
+import { batchGenerationStatusLabel } from "@/lib/batches/client/stream-events";
 
 /**
- * Live generation reveal via SSE. Subscribes to the batch topic and reacts to
- * avatar_completed / avatar_failed / batch_progress events.
+ * Live batch generation reveal — SSE + REST reconciliation via useBatchGeneration.
  */
 export function BatchReveal({
   batchId,
   initialStatus,
   initialImageUrl,
+  initialProgress,
+  initialEstimatedWaitTime,
   prompt,
 }: {
   batchId: string;
   initialStatus: string;
   initialImageUrl: string | null;
+  initialProgress?: number | null;
+  initialEstimatedWaitTime?: number | null;
   prompt: string;
 }) {
-  const [status, setStatus] = useState(initialStatus);
-  const [imageUrl, setImageUrl] = useState(initialImageUrl);
-  const [error, setError] = useState<string | null>(null);
+  const generation = useBatchGeneration({
+    batchId,
+    initialStatus,
+    initialImageUrl,
+    initialProgress,
+    initialEstimatedWaitTime,
+    enabled: true,
+  });
 
-  const done = status === "completed" || status === "failed";
-
-  useEventStream(
-    [`batch:${batchId}`],
-    (e: StreamEvent) => {
-      const payload = (e.payload ?? {}) as { imageUrl?: string; error?: string; status?: string };
-      if (e.event === "avatar_completed" || e.event === "generation_completed") {
-        if (payload.imageUrl) setImageUrl(payload.imageUrl);
-        setStatus("completed");
-      } else if (e.event === "avatar_failed" || e.event === "generation_failed") {
-        if (payload.error) setError(payload.error);
-        setStatus("failed");
-      } else if (e.event === "batch_progress" && payload.status) {
-        setStatus(payload.status);
-      }
-    },
-    !done, // stop streaming once terminal
+  const displayUrl = generation.imageUrl ?? initialImageUrl;
+  const preloadTarget = shouldPreloadRevealImage(displayUrl, generation.status)
+    ? displayUrl
+    : null;
+  useLinkPreload(preloadTarget);
+  const { ready: imageReady, failed: imagePreloadFailed } = useImagePreload(
+    preloadTarget ?? displayUrl,
   );
 
-  const generating = status === "pending" || status === "running";
-
-  // Catch-up fetch on mount and while in-flight (closes SSE race + pre-open completion).
-  useEffect(() => {
-    if (done) return;
-    let active = true;
-
-    const sync = () =>
-      fetch(`/api/batches/${batchId}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data: { status?: string; jobs?: Array<{ imageUrl?: string | null; error?: string | null }> } | null) => {
-          if (!active || !data) return;
-          const job = data.jobs?.[0];
-          if (job?.imageUrl) setImageUrl(job.imageUrl);
-          if (job?.error) setError(job.error);
-          if (data.status === "completed" || data.status === "failed" || data.status === "running") {
-            setStatus(data.status);
-          }
-        })
-        .catch(() => {});
-
-    void sync();
-    const interval = setInterval(sync, 2000);
-    return () => {
-      active = false;
-      clearInterval(interval);
-    };
-  }, [batchId, done]);
+  const statusLabel = batchGenerationStatusLabel(
+    generation,
+    imageReady,
+    imagePreloadFailed,
+    generation.fetchError,
+  );
+  const showImage =
+    generation.status === "completed" && displayUrl && imageReady && !imagePreloadFailed;
 
   return (
     <div className="mt-8">
-      <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-2xl border border-edge bg-panelMuted">
-        {imageUrl && (
-          <Image
-            src={imageUrl}
-            alt="Generated avatar"
-            fill
-            unoptimized
-            className={`object-cover transition ${generating ? "animate-pulse opacity-60" : ""}`}
-          />
-        )}
-        {generating && (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="rounded-full bg-black/70 px-4 py-2 text-sm text-neonSoft">Generating…</span>
-          </div>
-        )}
-      </div>
+      <GenerationRevealFrame
+        statusLabel={statusLabel}
+        connectionStatus={generation.connectionStatus}
+        fetchError={generation.fetchError}
+        isOffline={generation.isOffline}
+        onRetry={() => void generation.refresh()}
+        isGenerating={generation.isGenerating}
+        progress={generation.progress}
+      >
+        <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-2xl border border-edge bg-panelMuted">
+          {showImage ? (
+            <AvatarImage
+              src={displayUrl}
+              allowFallback={false}
+              preloaded={showImage}
+              alt="Generated avatar"
+              sizes="(max-width: 768px) 90vw, 448px"
+              className="object-cover"
+              emptyLabel="Generated image unavailable"
+            />
+          ) : generation.isGenerating ? (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="rounded-full bg-black/70 px-4 py-2 text-sm text-neonSoft">
+                Generating…
+              </span>
+            </div>
+          ) : generation.status === "completed" && displayUrl && !imagePreloadFailed ? (
+            <GenerationProgress />
+          ) : imagePreloadFailed ? (
+            <div className="absolute inset-0 flex items-center justify-center px-4 text-center text-sm text-gray-400">
+              Image failed to load
+            </div>
+          ) : null}
+        </div>
 
-      <p className="mt-4 text-center text-sm text-gray-500">
-        {status === "completed"
-          ? "Done — added to My avatars."
-          : status === "failed"
-            ? `Generation failed${error ? `: ${error}` : ""}. Credits were refunded.`
-            : "Your avatar is being generated…"}
-      </p>
+        <p className="mt-4 text-center text-sm text-gray-500">{statusLabel}</p>
+      </GenerationRevealFrame>
 
-      {prompt && <p className="mt-2 truncate text-center text-xs text-gray-600" title={prompt}>{prompt}</p>}
+      {prompt && (
+        <p className="mt-2 truncate text-center text-xs text-gray-600" title={prompt}>
+          {prompt}
+        </p>
+      )}
 
       <div className="mt-6 flex justify-center gap-4 text-sm">
         <Link href="/forge/collection" className="text-neonSoft hover:underline">

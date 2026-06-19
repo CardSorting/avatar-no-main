@@ -54,11 +54,15 @@ export async function GET(req: Request) {
 
   const stream = new ReadableStream<Uint8Array>({
     start(controller) {
+      let seq = 0;
+
       const send = (topic: string, e: BusEvent) => {
         try {
-          // SSE frame: name the event, carry topic + payload in data.
+          seq += 1;
           const data = JSON.stringify({ topic, payload: e.payload, at: e.at });
-          controller.enqueue(encoder.encode(`event: ${e.event}\ndata: ${data}\n\n`));
+          controller.enqueue(
+            encoder.encode(`id: ${seq}\nevent: ${e.event}\ndata: ${data}\n\n`),
+          );
         } catch {
           /* controller closed; ignore */
         }

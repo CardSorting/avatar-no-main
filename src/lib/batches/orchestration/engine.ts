@@ -105,10 +105,27 @@ function emit(batch: Batch, event: string, payload: Record<string, unknown>): vo
   broadcast(topics.user(batch.userId), event, payload);
 }
 
+/** Dual-publish orchestrator + legacy generation_* aliases for one consumer contract. */
+function emitGeneration(batch: Batch, orchestratorEvent: string, legacyEvent: string, payload: Record<string, unknown>): void {
+  emit(batch, orchestratorEvent, payload);
+  if (orchestratorEvent !== legacyEvent) {
+    emit(batch, legacyEvent, payload);
+  }
+}
+
 function progressPayload(state: BatchState): Record<string, unknown> {
   const map = batchToMap(state.batch);
   const metrics = collectionMetrics(state);
-  return metrics ? { ...map, collection: metrics } : map;
+  const base = metrics ? { ...map, collection: metrics } : map;
+  const primary = [...state.jobs.values()].find((j) => j.status === "completed" && j.imageUrl);
+  if (primary?.imageUrl) {
+    return { ...base, imageUrl: primary.imageUrl, error: primary.error ?? null };
+  }
+  const failed = [...state.jobs.values()].find((j) => j.status === "failed" && j.error);
+  if (failed?.error) {
+    return { ...base, error: failed.error };
+  }
+  return base;
 }
 
 function emitTerminal(state: BatchState, event: string): void {
@@ -379,7 +396,8 @@ export function report(
 
   if (event === "started") {
     updateJob(state, jobId, { status: "running" });
-    emit(state.batch, "avatar_started", jobToMap(job));
+    const payload = jobToMap(job);
+    emitGeneration(state.batch, "avatar_started", "generation_started", payload);
     persist(state);
     return;
   }
@@ -395,7 +413,7 @@ export function report(
     state.batch.completedJobs += 1;
     state.batch.updatedAt = now();
     releaseSlot(job.userId);
-    emit(state.batch, "avatar_completed", jobToMap(job));
+    emitGeneration(state.batch, "avatar_completed", "generation_completed", jobToMap(job));
     emit(state.batch, "batch_progress", progressPayload(state));
     if (imageUrl && imageUrl.trim() !== "") activateChildren(state, job, imageUrl);
     else failWaitingChildren(state, job.id, "parent generation completed without an image");
@@ -412,7 +430,7 @@ export function report(
   state.batch.failedJobs += 1;
   state.batch.updatedAt = now();
   releaseSlot(job.userId);
-  emit(state.batch, "avatar_failed", jobToMap(job));
+  emitGeneration(state.batch, "avatar_failed", "generation_failed", jobToMap(job));
   emit(state.batch, "batch_progress", progressPayload(state));
   failWaitingChildren(state, job.id, "parent generation failed");
   maybeNotifyTier(state, job);
@@ -443,7 +461,7 @@ function failWaitingChildren(state: BatchState, parentJobId: string, error: stri
     updateJob(state, child.id, { status: "failed", error });
     state.batch.failedJobs += 1;
     state.batch.updatedAt = now();
-    emit(state.batch, "avatar_failed", jobToMap(child));
+    emitGeneration(state.batch, "avatar_failed", "generation_failed", jobToMap(child));
     emit(state.batch, "batch_progress", progressPayload(state));
   }
 }

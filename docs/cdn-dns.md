@@ -214,6 +214,22 @@ Expect `200`. If step 2 works but step 3 fails, fix DNS/CNAME/Cloudflare proxy �
 
 Older builds stored URLs as `https://cdn.galx.ai/avatars/…` (without `/file/<bucket>/`). On startup, file- and Firestore-backed registry/batch stores upgrade those entries to the modern shape. New generations always write the correct URL.
 
+## Reveal pipeline (client)
+
+Generation status reaches the browser through a **dual-transport** stack in `src/lib/batches/client/`:
+
+| Layer | Role |
+|-------|------|
+| **SSE multiplexer** | One shared `EventSource` for all topics (`batch:*`, `gacha:activity`, …) |
+| **Subscription store** | `useSyncExternalStore` per `batchId` — deduped SSE + adaptive REST poll |
+| **Cross-tab sync** | `BroadcastChannel` pushes terminal snapshots; other tabs apply instantly |
+| **Preload policy** | `<link rel="preload">` + decode cache only for `/avatars/` or `/generated/` URLs |
+| **Pack reveal** | `usePackReveal` phase machine: sealed → countdown → finalizing → revealed |
+
+Server pages hydrate initial state via `batchDetailToGenerationState()` so progress and wait time render on first paint without waiting for SSE.
+
+Verify the client contract: `npm run verify:client`
+
 ## Related
 
 - [Production deployment](production.md)

@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { subscribeSseTopics } from "@/lib/batches/client/sse-multiplexer";
+import type { StreamConnectionStatus, SseFrame } from "@/lib/batches/client/sse-connection";
 
 export interface StreamEvent {
   event: string;
@@ -9,74 +11,64 @@ export interface StreamEvent {
   at: number;
 }
 
+export type { StreamConnectionStatus };
+
+export { isTerminalBatchStreamEvent } from "@/lib/batches/client/stream-events";
+
+export interface UseEventStreamOptions {
+  enabled?: boolean;
+  /** Called on EventSource open (including reconnects) for REST reconciliation. */
+  onReconnect?: () => void;
+  onConnectionChange?: (status: StreamConnectionStatus) => void;
+}
+
 /**
- * Subscribes to server-sent events for the given topics and invokes `onEvent`
- * for each. Replaces the Phoenix Channel client / LiveView socket.
- *
- * EventSource auto-reconnects, so this is resilient to transient drops. The
- * connection is torn down (and re-established) whenever the topic list changes.
+ * Subscribes to server-sent events via the global SSE multiplexer.
  */
 export function useEventStream(
   topicList: string[],
   onEvent: (e: StreamEvent) => void,
-  enabled = true,
-): void {
-  // Keep the latest callback without retriggering the effect.
+  options: UseEventStreamOptions = {},
+): StreamConnectionStatus {
+  const { enabled = true, onReconnect, onConnectionChange } = options;
+
   const cbRef = useRef(onEvent);
   cbRef.current = onEvent;
 
-  const key = topicList.slice().sort().join(",");
+  const reconnectRef = useRef(onReconnect);
+  reconnectRef.current = onReconnect;
+
+  const connectionRef = useRef(onConnectionChange);
+  connectionRef.current = onConnectionChange;
+
+  const [connectionStatus, setConnectionStatus] = useState<StreamConnectionStatus>("idle");
+  const topics = topicList.slice().sort();
 
   useEffect(() => {
-    if (!enabled || key === "") return;
-    const url = `/api/events/stream?topics=${encodeURIComponent(key)}`;
-    const es = new EventSource(url);
+    if (!enabled || topics.length === 0) {
+      setConnectionStatus("idle");
+      connectionRef.current?.("idle");
+      return;
+    }
 
-    // Each SSE frame names the domain event; we listen generically by also
-    // handling the default "message" plus a known event set. Since the event
-    // name is dynamic, attach a catch-all via addEventListener on common names
-    // and fall back to onmessage.
-    const handler = (ev: MessageEvent) => {
-      try {
-        const data = JSON.parse(ev.data) as { topic: string; payload: unknown; at: number };
-        cbRef.current({ event: ev.type, topic: data.topic, payload: data.payload, at: data.at });
-      } catch {
-        /* ignore malformed frame */
-      }
-    };
-
-    // Known event names emitted by the server (batch orchestration, gacha, marketplace).
-    const eventNames = [
-      "message",
-      "generation_started",
-      "generation_completed",
-      "generation_failed",
-      "avatar_started",
-      "avatar_completed",
-      "avatar_failed",
-      "avatar_queued",
-      "batch_started",
-      "batch_progress",
-      "batch_completed",
-      "batch_failed",
-      "batch_cancelled",
-      "collection_tier_completed",
-      "pull_collected",
-      "bid_placed",
-      "outbid",
-      "listing_first_bid",
-      "settled",
-      "collectible_acquired",
-      "collectible_sold",
-      "listing_created",
-      "listing_cancelled",
-      "cancelled",
-    ];
-    for (const name of eventNames) es.addEventListener(name, handler as EventListener);
+    const unsubscribe = subscribeSseTopics(
+      topics,
+      (frame: SseFrame) => cbRef.current(frame),
+      {
+        onStatus: (status) => {
+          setConnectionStatus(status);
+          connectionRef.current?.(status);
+        },
+        onReconnect: () => reconnectRef.current?.(),
+      },
+    );
 
     return () => {
-      for (const name of eventNames) es.removeEventListener(name, handler as EventListener);
-      es.close();
+      unsubscribe();
+      setConnectionStatus("idle");
+      connectionRef.current?.("idle");
     };
-  }, [key, enabled]);
+  }, [topics.join(","), enabled]);
+
+  return connectionStatus;
 }

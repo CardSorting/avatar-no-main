@@ -1,0 +1,17 @@
+/** REST poll interval when SSE is healthy. */
+export const BATCH_POLL_MS_CONNECTED = 4000;
+
+/** REST poll interval when SSE is disconnected (backup transport). */
+export const BATCH_POLL_MS_DISCONNECTED = 1200;
+
+/** SSE reconnect backoff base (ms). */
+export const SSE_RECONNECT_BASE_MS = 1000;
+
+/** SSE reconnect backoff cap (ms). */
+export const SSE_RECONNECT_MAX_MS = 30_000;
+
+/** Image preload retries before surfacing CDN failure. */
+export const IMAGE_PRELOAD_MAX_RETRIES = 3;
+
+/** Image preload retry base delay (ms). */
+export const IMAGE_PRELOAD_RETRY_BASE_MS = 800;

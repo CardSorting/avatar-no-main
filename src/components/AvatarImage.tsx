@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { isImagePreloaded } from "@/lib/batches/client/image-preload-cache";
 
 export function AvatarImage({
   src,
@@ -10,6 +11,9 @@ export function AvatarImage({
   className = "object-cover",
   sizes,
   emptyLabel = "Image unavailable",
+  allowFallback = true,
+  preloaded = false,
+  onLoadError,
 }: {
   src?: string | null;
   fallbackSrc?: string | null;
@@ -17,12 +21,22 @@ export function AvatarImage({
   className?: string;
   sizes?: string;
   emptyLabel?: string;
+  /** When false, failed loads surface empty state instead of swapping to fallbackSrc. */
+  allowFallback?: boolean;
+  /** Skip skeleton when useImagePreload already decoded this URL. */
+  preloaded?: boolean;
+  onLoadError?: (failedUrl: string) => void;
 }) {
-  const [currentSrc, setCurrentSrc] = useState(src || fallbackSrc || null);
+  const resolvedSrc = src || fallbackSrc || null;
+  const [currentSrc, setCurrentSrc] = useState(resolvedSrc);
+  const [loaded, setLoaded] = useState(
+    () => preloaded || Boolean(resolvedSrc && isImagePreloaded(resolvedSrc)),
+  );
 
   useEffect(() => {
-    setCurrentSrc(src || fallbackSrc || null);
-  }, [fallbackSrc, src]);
+    setCurrentSrc(resolvedSrc);
+    setLoaded(preloaded || Boolean(resolvedSrc && isImagePreloaded(resolvedSrc)));
+  }, [fallbackSrc, preloaded, resolvedSrc, src]);
 
   if (!currentSrc) {
     return (
@@ -33,20 +47,28 @@ export function AvatarImage({
   }
 
   return (
-    <Image
-      src={currentSrc}
-      alt={alt}
-      fill
-      unoptimized
-      sizes={sizes}
-      className={className}
-      onError={() => {
-        if (fallbackSrc && currentSrc !== fallbackSrc) {
-          setCurrentSrc(fallbackSrc);
-        } else {
-          setCurrentSrc(null);
-        }
-      }}
-    />
+    <>
+      {!loaded && (
+        <div className="absolute inset-0 animate-pulse bg-panelMuted" aria-hidden />
+      )}
+      <Image
+        src={currentSrc}
+        alt={alt}
+        fill
+        unoptimized
+        sizes={sizes}
+        className={`${className}${loaded ? "" : " opacity-0"}`}
+        onLoad={() => setLoaded(true)}
+        onError={() => {
+          onLoadError?.(currentSrc);
+          if (allowFallback && fallbackSrc && currentSrc !== fallbackSrc) {
+            setCurrentSrc(fallbackSrc);
+            setLoaded(Boolean(isImagePreloaded(fallbackSrc)));
+          } else {
+            setCurrentSrc(null);
+          }
+        }}
+      />
+    </>
   );
 }

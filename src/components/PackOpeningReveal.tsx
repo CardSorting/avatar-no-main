@@ -1,10 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { AvatarImage } from "./AvatarImage";
+import { GenerationLiveRegion } from "./GenerationLiveRegion";
+import { GenerationProgress } from "./GenerationProgress";
+import { GenerationProgressBar } from "./GenerationProgressBar";
+import { GenerationStatusFooter } from "./GenerationStatusFooter";
 import { TierChip } from "./TierChip";
-import { useEventStream, type StreamEvent } from "@/hooks/useEventStream";
+import { usePackReveal } from "@/hooks/usePackReveal";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { RarityTier } from "@/lib/types";
 
 interface PackOpeningRevealProps {
@@ -23,127 +28,37 @@ interface PackOpeningRevealProps {
     imageUrl: string | null;
     prompt: string;
     estimatedWaitTime?: number;
+    progress?: number | null;
   };
-}
-
-interface BatchFetchResponse {
-  status?: string;
-  jobs?: Array<{ imageUrl?: string | null; error?: string | null }>;
-  estimatedWaitTime?: number;
-}
-
-function applyBatchJobUpdate(
-  event: string,
-  payload: { imageUrl?: string; error?: string; status?: string },
-  setImageUrl: (url: string) => void,
-  setStatus: (status: string) => void,
-  setError: (error: string | null) => void,
-): void {
-  const completed = event === "avatar_completed" || event === "generation_completed";
-  const failed = event === "avatar_failed" || event === "generation_failed";
-  if (completed) {
-    if (payload.imageUrl) setImageUrl(payload.imageUrl);
-    setStatus("completed");
-  } else if (failed) {
-    if (payload.error) setError(payload.error);
-    setStatus("failed");
-  } else if (event === "batch_progress" && payload.status) {
-    setStatus(payload.status);
-  }
-}
-
-function statusLabel(status: string, error: string | null, countdown: number, opened: boolean): string {
-  if (opened && countdown > 0 && status !== "failed") {
-    return `Revealing in ${countdown}s...`;
-  }
-  if (status === "completed") return "Added to My avatars.";
-  if (status === "failed") return `Generation failed${error ? `: ${error}` : ""}. Credits were refunded.`;
-  if (status === "running") return "Generating avatar...";
-  return "Queued for generation...";
 }
 
 export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
   const [opened, setOpened] = useState(false);
-  const [status, setStatus] = useState(batch.status);
-  const [imageUrl, setImageUrl] = useState(
-    () => pack.imageUrl ?? batch.imageUrl ?? pack.referenceImageUrl,
-  );
-  const [error, setError] = useState<string | null>(null);
-  const [countdown, setCountdown] = useState(() =>
-    batch.status === "completed" || batch.status === "failed" ? 0 : (batch.estimatedWaitTime ?? 5),
-  );
+  const reducedMotion = useReducedMotion();
 
-  const done = status === "completed" || status === "failed";
+  const reveal = usePackReveal({
+    batchId: batch.id,
+    initialStatus: batch.status,
+    initialImageUrl: pack.imageUrl ?? batch.imageUrl,
+    initialEstimatedWaitTime: batch.estimatedWaitTime ?? null,
+    initialProgress: batch.progress ?? null,
+    referenceImageUrl: pack.referenceImageUrl,
+    opened,
+    reducedMotion,
+  });
+
   const packCode = pack.collectibleId.replace(/^inst_/, "").slice(-6).toUpperCase();
-
-  // Reveal the generated image once the dramatic countdown finishes and the job completed.
-  const revealed = opened && status === "completed" && countdown <= 0;
-  const displaySrc = revealed ? imageUrl : pack.referenceImageUrl;
-
-  // Countdown runs to zero after the pack is opened — independent of generation status.
-  useEffect(() => {
-    if (!opened || countdown <= 0) return;
-    const timer = setInterval(() => {
-      setCountdown((prev) => Math.max(prev - 1, 0));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [opened, countdown]);
-
-  useEventStream(
-    batch.id ? [`batch:${batch.id}`] : [],
-    (e: StreamEvent) => {
-      const payload = (e.payload ?? {}) as { imageUrl?: string; error?: string; status?: string; estimatedWaitTime?: number };
-      applyBatchJobUpdate(e.event, payload, setImageUrl, setStatus, setError);
-      if (e.event === "batch_progress") {
-        if (payload.status === "completed" || payload.status === "failed" || payload.status === "running") {
-          setStatus(payload.status);
-        }
-        if (typeof payload.estimatedWaitTime === "number" && payload.estimatedWaitTime > 0 && !opened) {
-          setCountdown(payload.estimatedWaitTime);
-        }
-      }
-    },
-    Boolean(batch.id) && !done,
-  );
-
-  // Catch-up fetch: generation may finish before the user opens the pack or before SSE connects.
-  useEffect(() => {
-    if (!batch.id || done) return;
-    let active = true;
-
-    const sync = () =>
-      fetch(`/api/batches/${batch.id}`)
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data: BatchFetchResponse | null) => {
-          if (!active || !data) return;
-          const job = data.jobs?.[0];
-          if (job?.imageUrl) setImageUrl(job.imageUrl);
-          if (job?.error) setError(job.error);
-          if (data.status === "completed" || data.status === "failed" || data.status === "running") {
-            setStatus(data.status);
-          }
-          if (
-            typeof data.estimatedWaitTime === "number" &&
-            data.estimatedWaitTime > 0 &&
-            !opened &&
-            status !== "completed" &&
-            status !== "failed"
-          ) {
-            setCountdown(data.estimatedWaitTime);
-          }
-        })
-        .catch(() => {});
-
-    void sync();
-    const interval = setInterval(sync, 2000);
-    return () => {
-      active = false;
-      clearInterval(interval);
-    };
-  }, [batch.id, done, opened, status]);
 
   return (
     <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start">
+      <GenerationLiveRegion message={reveal.statusLabel} />
+      <GenerationStatusFooter
+        connectionStatus={reveal.generation.connectionStatus}
+        fetchError={reveal.generation.fetchError}
+        isOffline={reveal.generation.isOffline}
+        onRetry={() => void reveal.generation.refresh()}
+      />
+
       <section className="rounded-2xl border border-edge bg-panel p-5">
         <div className="relative mx-auto aspect-[7/10] w-full max-w-sm">
           <div
@@ -171,21 +86,30 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="relative aspect-[3/4] w-full max-w-[19rem] overflow-hidden rounded-xl border border-gold/60 bg-ink shadow-glow">
                 <AvatarImage
-                  src={displaySrc}
-                  fallbackSrc={revealed ? null : pack.referenceImageUrl}
+                  src={reveal.displaySrc}
+                  fallbackSrc={reveal.showGenerated ? null : pack.referenceImageUrl}
+                  allowFallback={!reveal.showGenerated && reveal.phase !== "unavailable"}
+                  preloaded={reveal.showGenerated && reveal.imageReady}
                   alt={pack.displayName}
                   sizes="(max-width: 1024px) 80vw, 320px"
-                  className={`object-cover transition duration-700 ${
-                    !revealed ? "blur-md grayscale opacity-50 scale-105" : "scale-100 blur-0 grayscale-0 opacity-100"
+                  className={`object-cover${reducedMotion ? "" : " transition duration-700"} ${
+                    reveal.phase === "countdown" && !reducedMotion
+                      ? "blur-md grayscale opacity-50 scale-105"
+                      : "scale-100 blur-0 grayscale-0 opacity-100"
                   }`}
-                  emptyLabel="Awaiting image"
+                  emptyLabel={
+                    reveal.phase === "unavailable"
+                      ? "Image failed to load"
+                      : reveal.phase === "finalizing"
+                        ? "Loading avatar…"
+                        : "Awaiting image"
+                  }
                 />
 
-                {/* Countdown overlay */}
-                {opened && countdown > 0 && status !== "failed" && (
+                {reveal.phase === "countdown" && !reducedMotion && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/40 backdrop-blur-sm">
                     <div className="flex h-20 w-20 animate-pulse items-center justify-center rounded-full border-2 border-neon bg-black/60 shadow-glow">
-                      <span className="text-3xl font-black tracking-wider text-neon">{countdown}</span>
+                      <span className="text-3xl font-black tracking-wider text-neon">{reveal.countdown}</span>
                     </div>
                     <span className="mt-3 text-[10px] font-bold uppercase tracking-[0.25em] text-neon animate-pulse">
                       Revealing
@@ -193,15 +117,7 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
                   </div>
                 )}
 
-                {/* Finalizing overlay (countdown finished but generation still in progress) */}
-                {opened && countdown === 0 && status !== "completed" && status !== "failed" && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/40 backdrop-blur-sm">
-                    <div className="h-10 w-10 animate-spin rounded-full border-2 border-neon border-t-transparent shadow-glow" />
-                    <span className="mt-3 text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400">
-                      Finalizing
-                    </span>
-                  </div>
-                )}
+                {reveal.phase === "finalizing" && <GenerationProgress sublabel="Finalizing" />}
 
                 <div className="absolute inset-x-0 bottom-0 bg-black/75 p-4 backdrop-blur">
                   <div className="flex items-center gap-2">
@@ -209,7 +125,7 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
                     <span className="text-[10px] uppercase tracking-[0.18em] text-gray-400">Pack {packCode}</span>
                   </div>
                   <h2 className="mt-2 text-base font-semibold text-white">{pack.displayName}</h2>
-                  <p className="mt-1 text-xs text-gray-400">{statusLabel(status, error, countdown, opened)}</p>
+                  <p className="mt-1 text-xs text-gray-400">{reveal.statusLabel}</p>
                 </div>
               </div>
             </div>
@@ -217,12 +133,24 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
         </div>
 
         {!opened ? (
-          <button
-            onClick={() => setOpened(true)}
-            className="mt-6 w-full rounded-lg bg-neon px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-neonSoft"
-          >
-            Tear seal
-          </button>
+          <>
+            <button
+              onClick={() => setOpened(true)}
+              className="mt-6 w-full rounded-lg bg-neon px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-neonSoft"
+            >
+              Tear seal
+            </button>
+            {reveal.backgroundGenerating && (
+              <p className="mt-2 text-center text-xs text-neonSoft/80" role="status">
+                Generation in progress…
+              </p>
+            )}
+            {reveal.backgroundGenerating && (
+              <div className="mx-auto mt-2 max-w-xs">
+                <GenerationProgressBar progress={reveal.generation.progress} />
+              </div>
+            )}
+          </>
         ) : (
           <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm">
             <Link href="/forge/collection" className="rounded-lg bg-neon px-4 py-2 font-medium text-white">
@@ -256,7 +184,7 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
           </div>
           <div className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:items-center">
             <dt className="text-xs text-gray-500">Status</dt>
-            <dd className="font-medium text-white">{statusLabel(status, error, countdown, opened)}</dd>
+            <dd className="font-medium text-white">{reveal.statusLabel}</dd>
           </div>
         </dl>
         {batch.prompt && (
