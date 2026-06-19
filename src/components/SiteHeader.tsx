@@ -1,14 +1,21 @@
 import Link from "next/link";
 import type { SessionUser } from "@/lib/types";
 import { AuthButtons } from "./AuthButtons";
+import { CreditBalanceBadge } from "./CreditBalanceBadge";
 
 /** Top navigation. Replaces the nav region of app.html.heex / landing layout. */
-export function SiteHeader({ user }: { user: SessionUser | null }) {
+export function SiteHeader({
+  user,
+  creditsRemaining,
+}: {
+  user: SessionUser | null;
+  creditsRemaining: number | null;
+}) {
   const nav = [
     { href: "/", label: "Home" },
     { href: "/forge", label: "Forge" },
     ...(user ? [{ href: "/forge/collection", label: "My avatars" }] : []),
-    { href: "/forge/credits", label: "Credits" },
+    { href: "/forge/credits", label: "Drip Station" },
     { href: "/marketplace", label: "Marketplace" },
   ];
   return (
@@ -25,7 +32,12 @@ export function SiteHeader({ user }: { user: SessionUser | null }) {
             </Link>
           ))}
         </nav>
-        <AuthButtons user={user} />
+        <div className="flex items-center gap-4">
+          {user && creditsRemaining !== null && (
+            <CreditBalanceBadge credits={creditsRemaining} size="sm" />
+          )}
+          <AuthButtons user={user} />
+        </div>
       </div>
     </header>
   );

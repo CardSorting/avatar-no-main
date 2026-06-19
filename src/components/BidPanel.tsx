@@ -81,7 +81,16 @@ export function BidPanel({
           {busy ? "Placing…" : "Place bid"}
         </button>
       </div>
-      {error && <p className="mt-2 text-sm text-ur">{error}</p>}
+      {error && (
+        <div className="mt-2 text-sm text-ur flex flex-wrap items-center gap-1.5 font-medium">
+          <span>{error}</span>
+          {error.includes("credits") && (
+            <Link href="/forge/credits" className="text-neonSoft hover:underline ml-1">
+              Refill at Drip Station →
+            </Link>
+          )}
+        </div>
+      )}
       <p className="mt-2 text-[11px] text-gray-600">
         Bids escrow credits immediately. If you are outbid, your credits are returned automatically.
       </p>

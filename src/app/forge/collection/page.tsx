@@ -5,6 +5,7 @@ import { getUserCredits } from "@/lib/credits";
 import Link from "next/link";
 import { ensureHydrated } from "@/lib/store";
 import { AvatarImage } from "@/components/AvatarImage";
+import { CreditBalanceBadge } from "@/components/CreditBalanceBadge";
 
 /**
  * "My avatars" inventory page. Replaces ForgeLive :collection (/forge/collection).
@@ -40,8 +41,8 @@ export default async function MyAvatarsPage() {
           <p className="mt-1 text-sm text-gray-400">{items.length} collected</p>
         </div>
         <div className="text-right">
-          <p className="text-xs text-gray-500">Credits</p>
-          <p className="text-xl font-semibold text-gold">{credits.creditsRemaining.toLocaleString()}</p>
+          <p className="text-xs text-gray-500 mb-1">Your Wallet Balance</p>
+          <CreditBalanceBadge credits={credits.creditsRemaining} size="md" />
         </div>
       </div>
 

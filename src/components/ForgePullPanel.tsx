@@ -87,7 +87,30 @@ export function ForgePullPanel({
         </button>
       </div>
 
-      {error && <p className="mt-4 text-sm text-ur">{error}</p>}
+      {credits < packCost && (
+        <div className="mt-4 p-3.5 rounded-xl bg-ink/60 border border-edge/60 flex items-center justify-between text-xs gap-3">
+          <div className="text-gray-450 leading-relaxed">
+            <span className="text-gold font-semibold">Out of Credits:</span> You currently have {credits.toLocaleString()} credits. A pack pull requires {packCost.toLocaleString()} credits.
+          </div>
+          <Link
+            href="/forge/credits"
+            className="rounded-lg bg-neon px-3.5 py-1.5 font-medium text-white shadow-glow hover:bg-neonSoft transition text-[11px] whitespace-nowrap"
+          >
+            Claim Free Refill
+          </Link>
+        </div>
+      )}
+
+      {error && (
+        <div className="mt-4 text-sm text-ur flex flex-wrap items-center gap-1.5 font-medium">
+          <span>{error}</span>
+          {error.includes("credits") && (
+            <Link href="/forge/credits" className="text-neonSoft hover:underline ml-1">
+              Go to Drip Station →
+            </Link>
+          )}
+        </div>
+      )}
 
       {result && (
         <div className="mt-6 flex items-center gap-4 rounded-xl border border-edge bg-ink p-4">

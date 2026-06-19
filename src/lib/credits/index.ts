@@ -11,7 +11,7 @@ import { userAccount, ISSUANCE, REVENUE } from "./accounts";
  * one-time initial grant on first touch (ensure_account).
  */
 
-const INITIAL_CREDITS = Number(process.env.INITIAL_CREDITS ?? 1_000_000);
+const INITIAL_CREDITS = Number(process.env.INITIAL_CREDITS ?? 30);
 const CREDIT_LIMIT = Number(process.env.CREDITS_LIMIT ?? 1_000_000);
 const SUBSCRIPTION_TIER = process.env.AVATAR_SUBSCRIPTION_TIER ?? "studio";
 
@@ -20,6 +20,16 @@ export interface UserCredits {
   creditsLimit: number;
   tier: string;
   updateTime: string | null;
+  lastDripTime: number;
+  nextDripTime: number;
+  dripAmount: number;
+  dripCap: number;
+  dripIntervalSeconds: number;
+  isDripAvailable: boolean;
+  lastPurchaseTime: number;
+  nextPurchaseTime: number;
+  isPurchaseAvailable: boolean;
+  history: Array<{ id: string; type: string; amount: number; timestamp: string }>;
 }
 
 export type CreditResult<T> = { ok: true; value: T } | { ok: false; error: string };
@@ -52,15 +62,77 @@ function latestUpdateTime(account: string): string | null {
   return last?.timestamp ?? null;
 }
 
+export function getLastPurchaseTime(uid: string): number {
+  const account = userAccount(uid);
+  const entries = listEntries({ account });
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const entry = entries[i];
+    if (entry.type === "purchase") {
+      return new Date(entry.timestamp).getTime();
+    }
+  }
+  return 0;
+}
+
+export function getLastDripTime(uid: string): number {
+  const account = userAccount(uid);
+  const entries = listEntries({ account });
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const entry = entries[i];
+    if (entry.type === "drip") {
+      return new Date(entry.timestamp).getTime();
+    }
+  }
+  return 0;
+}
+
 /** Returns the user's credit summary (Credits.get_user_credits/2). */
 export function getUserCredits(uid: string): UserCredits {
   ensureAccount(uid);
   const account = userAccount(uid);
+  const currentBalance = balance(account);
+  const lastDripTime = getLastDripTime(uid);
+  const dripIntervalSeconds = Number(process.env.DRIP_INTERVAL_SECONDS ?? 14400);
+  const nextDripTime = lastDripTime === 0 ? 0 : lastDripTime + dripIntervalSeconds * 1000;
+  const dripCap = Number(process.env.DRIP_CAP ?? 50);
+  const dripAmount = Number(process.env.DRIP_AMOUNT ?? 20);
+  const isDripAvailable = currentBalance < dripCap && (lastDripTime === 0 || Date.now() >= nextDripTime);
+
+  const lastPurchaseTime = getLastPurchaseTime(uid);
+  const purchaseCooldownMs = Number(process.env.PURCHASE_COOLDOWN_SECONDS ?? 86400) * 1000;
+  const nextPurchaseTime = lastPurchaseTime === 0 ? 0 : lastPurchaseTime + purchaseCooldownMs;
+  const isPurchaseAvailable = lastPurchaseTime === 0 || Date.now() >= nextPurchaseTime;
+
+  // Query the last 3 claims/purchases for the audit history log
+  const history = listEntries({ account })
+    .filter((e) => e.type === "drip" || e.type === "purchase")
+    .slice(-3)
+    .reverse()
+    .map((e) => {
+      const userPosting = e.postings.find((p) => p.account === account);
+      return {
+        id: e.txId,
+        type: e.type,
+        amount: userPosting ? userPosting.amount : 0,
+        timestamp: e.timestamp,
+      };
+    });
+
   return {
-    creditsRemaining: balance(account),
+    creditsRemaining: currentBalance,
     creditsLimit: CREDIT_LIMIT,
     tier: SUBSCRIPTION_TIER,
     updateTime: latestUpdateTime(account),
+    lastDripTime,
+    nextDripTime,
+    dripAmount,
+    dripCap,
+    dripIntervalSeconds,
+    isDripAvailable,
+    lastPurchaseTime,
+    nextPurchaseTime,
+    isPurchaseAvailable,
+    history,
   };
 }
 
@@ -161,6 +233,12 @@ export function purchaseCredits(
   if (!ensured.ok) return ensured;
 
   const account = userAccount(uid);
+  const lastPurchase = getLastPurchaseTime(uid);
+  const purchaseCooldownMs = Number(process.env.PURCHASE_COOLDOWN_SECONDS ?? 86400) * 1000;
+  if (lastPurchase > 0 && Date.now() - lastPurchase < purchaseCooldownMs) {
+    return { ok: false, error: "purchase_cooldown_active" };
+  }
+
   const txId = `purchase:${purchaseId}`;
 
   const existing = getEntry(txId);
@@ -188,5 +266,54 @@ export function purchaseCredits(
   return {
     ok: true,
     value: { creditsAdded: purchasable, creditsRemaining: balance(account), creditsLimit: CREDIT_LIMIT },
+  };
+}
+
+/**
+ * Claims free drip credits if the user is below the cap and the cooldown has passed.
+ * Mints from issuance to the user account.
+ */
+export function claimDrip(uid: string): CreditResult<{ creditsAdded: number; creditsRemaining: number }> {
+  const account = userAccount(uid);
+  const current = balance(account);
+  const dripCap = Number(process.env.DRIP_CAP ?? 50);
+
+  if (current >= dripCap) {
+    return { ok: false, error: "tank_full" };
+  }
+
+  const lastDripTime = getLastDripTime(uid);
+  const now = Date.now();
+  const dripIntervalMs = Number(process.env.DRIP_INTERVAL_SECONDS ?? 14400) * 1000;
+
+  if (lastDripTime > 0 && now - lastDripTime < dripIntervalMs) {
+    return { ok: false, error: "drip_on_cooldown" };
+  }
+
+  const dripAmount = Number(process.env.DRIP_AMOUNT ?? 20);
+  const amountToGrant = Math.min(dripAmount, dripCap - current);
+
+  if (amountToGrant <= 0) {
+    return { ok: false, error: "tank_full" };
+  }
+
+  const txId = `drip:${uid}:${now}`;
+  const res = record(
+    txId,
+    "drip",
+    [
+      { account: ISSUANCE, amount: -amountToGrant },
+      { account, amount: amountToGrant },
+    ],
+    { uid, type: "drip", amount: amountToGrant },
+  );
+
+  if (!res.ok) return { ok: false, error: res.error };
+  return {
+    ok: true,
+    value: {
+      creditsAdded: amountToGrant,
+      creditsRemaining: balance(account),
+    },
   };
 }

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
-import { purchaseCredits } from "@/lib/credits";
+import { purchaseCredits, getLastPurchaseTime } from "@/lib/credits";
 import { getBundle } from "@/lib/credits/bundles";
 import { stripeConfigured, createCheckoutSession } from "@/lib/payments/stripe";
 import { ensureHydrated, flushStores } from "@/lib/store";
@@ -32,6 +32,16 @@ export async function POST(req: Request) {
   const bundleId = String(body.bundleId ?? "");
   const bundle = getBundle(bundleId);
   if (!bundle) return NextResponse.json({ error: "Bundle not found" }, { status: 404 });
+
+  // Enforce 24-hour purchase cooldown to pressure drip loop
+  const lastPurchase = getLastPurchaseTime(auth.user.uid);
+  const purchaseCooldownMs = Number(process.env.PURCHASE_COOLDOWN_SECONDS ?? 86400) * 1000;
+  if (lastPurchase > 0 && Date.now() - lastPurchase < purchaseCooldownMs) {
+    return NextResponse.json(
+      { error: "Instant Refill limit reached. You can only purchase 1 pack every 24 hours." },
+      { status: 429 }
+    );
+  }
 
   // Real Stripe Checkout.
   if (stripeConfigured()) {

@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/firebase/session";
 import { currentBanner } from "@/lib/gacha/rotation";
 import { recentPulls } from "@/lib/gacha/activity";
-import { getUserCredits } from "@/lib/credits/ledger";
+import { getUserCredits } from "@/lib/credits";
 import { packCost } from "@/lib/gacha/pull";
 import { welfareSummary } from "@/lib/gacha/welfare";
 import { CharacterCard } from "@/components/CharacterCard";
@@ -10,6 +10,7 @@ import { ForgePullPanel } from "@/components/ForgePullPanel";
 import { LiveActivityFeed } from "@/components/LiveActivityFeed";
 import { WelfareMeters } from "@/components/WelfareMeters";
 import { ensureHydrated } from "@/lib/store";
+import { CreditBalanceBadge } from "@/components/CreditBalanceBadge";
 
 /**
  * Forge page (authenticated). Replaces AvatarBackendWeb.ForgeLive (/forge).
@@ -36,8 +37,8 @@ export default async function ForgePage() {
           <p className="mt-1 text-sm text-gray-400">{banner.pullSummary.statusLabel}</p>
         </div>
         <div className="text-right">
-          <p className="text-xs text-gray-500">Credits</p>
-          <p className="text-xl font-semibold text-gold">{creditsRemaining.toLocaleString()}</p>
+          <p className="text-xs text-gray-500 mb-1">Your Wallet Balance</p>
+          <CreditBalanceBadge credits={creditsRemaining} size="md" />
         </div>
       </div>
 

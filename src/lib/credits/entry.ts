@@ -28,7 +28,8 @@ export type EntryType =
   | "adjustment"
   | "transfer"
   | "marketplace_bid"
-  | "marketplace_sale";
+  | "marketplace_sale"
+  | "drip";
 
 const ENTRY_TYPES: ReadonlySet<string> = new Set([
   "grant",
@@ -39,6 +40,7 @@ const ENTRY_TYPES: ReadonlySet<string> = new Set([
   "transfer",
   "marketplace_bid",
   "marketplace_sale",
+  "drip",
 ]);
 
 export interface LedgerEntry {
