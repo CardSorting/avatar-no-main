@@ -65,60 +65,82 @@ function statusLabel(status: string, error: string | null, countdown: number, op
 export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
   const [opened, setOpened] = useState(false);
   const [status, setStatus] = useState(batch.status);
-  const [imageUrl, setImageUrl] = useState(pack.imageUrl ?? batch.imageUrl ?? pack.referenceImageUrl);
+  const [imageUrl, setImageUrl] = useState(
+    () => pack.imageUrl ?? batch.imageUrl ?? pack.referenceImageUrl,
+  );
   const [error, setError] = useState<string | null>(null);
-  const [countdown, setCountdown] = useState(batch.estimatedWaitTime ?? 5);
+  const [countdown, setCountdown] = useState(() =>
+    batch.status === "completed" || batch.status === "failed" ? 0 : (batch.estimatedWaitTime ?? 5),
+  );
 
   const done = status === "completed" || status === "failed";
-  const generating = status === "pending" || status === "running";
   const packCode = pack.collectibleId.replace(/^inst_/, "").slice(-6).toUpperCase();
 
-  const isInitiallyGenerating = batch.status === "pending" || batch.status === "running";
-  const revealed = !isInitiallyGenerating || (status === "completed" && countdown === 0);
+  // Reveal the generated image once the dramatic countdown finishes and the job completed.
+  const revealed = opened && status === "completed" && countdown <= 0;
+  const displaySrc = revealed ? imageUrl : pack.referenceImageUrl;
 
-  // Countdown timer effect
+  // Countdown runs to zero after the pack is opened — independent of generation status.
   useEffect(() => {
-    if (!opened || countdown <= 0 || !generating) return;
+    if (!opened || countdown <= 0) return;
     const timer = setInterval(() => {
-      setCountdown((prev) => prev - 1);
+      setCountdown((prev) => Math.max(prev - 1, 0));
     }, 1000);
     return () => clearInterval(timer);
-  }, [opened, countdown, generating]);
+  }, [opened, countdown]);
 
   useEventStream(
     batch.id ? [`batch:${batch.id}`] : [],
     (e: StreamEvent) => {
       const payload = (e.payload ?? {}) as { imageUrl?: string; error?: string; status?: string; estimatedWaitTime?: number };
       applyBatchJobUpdate(e.event, payload, setImageUrl, setStatus, setError);
-      if (e.event === "batch_progress" && typeof payload.estimatedWaitTime === "number" && payload.estimatedWaitTime > 0) {
-        setCountdown(payload.estimatedWaitTime);
+      if (e.event === "batch_progress") {
+        if (payload.status === "completed" || payload.status === "failed" || payload.status === "running") {
+          setStatus(payload.status);
+        }
+        if (typeof payload.estimatedWaitTime === "number" && payload.estimatedWaitTime > 0 && !opened) {
+          setCountdown(payload.estimatedWaitTime);
+        }
       }
     },
-    opened && Boolean(batch.id) && !done,
+    Boolean(batch.id) && !done,
   );
 
+  // Catch-up fetch: generation may finish before the user opens the pack or before SSE connects.
   useEffect(() => {
-    if (!opened || !batch.id || !generating) return;
+    if (!batch.id || done) return;
     let active = true;
-    fetch(`/api/batches/${batch.id}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: BatchFetchResponse | null) => {
-        if (!active || !data) return;
-        const job = data.jobs?.[0];
-        if (job?.imageUrl) setImageUrl(job.imageUrl);
-        if (job?.error) setError(job.error);
-        if (data.status === "completed" || data.status === "failed" || data.status === "running") {
-          setStatus(data.status);
-        }
-        if (typeof data.estimatedWaitTime === "number" && data.estimatedWaitTime > 0) {
-          setCountdown(data.estimatedWaitTime);
-        }
-      })
-      .catch(() => {});
+
+    const sync = () =>
+      fetch(`/api/batches/${batch.id}`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data: BatchFetchResponse | null) => {
+          if (!active || !data) return;
+          const job = data.jobs?.[0];
+          if (job?.imageUrl) setImageUrl(job.imageUrl);
+          if (job?.error) setError(job.error);
+          if (data.status === "completed" || data.status === "failed" || data.status === "running") {
+            setStatus(data.status);
+          }
+          if (
+            typeof data.estimatedWaitTime === "number" &&
+            data.estimatedWaitTime > 0 &&
+            !opened &&
+            status !== "completed" &&
+            status !== "failed"
+          ) {
+            setCountdown(data.estimatedWaitTime);
+          }
+        })
+        .catch(() => {});
+
+    void sync();
+    const interval = setInterval(sync, 2000);
     return () => {
       active = false;
+      clearInterval(interval);
     };
-  }, [batch.id, generating, opened]);
+  }, [batch.id, done, opened, status]);
 
   return (
     <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start">
@@ -149,8 +171,8 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="relative aspect-[3/4] w-full max-w-[19rem] overflow-hidden rounded-xl border border-gold/60 bg-ink shadow-glow">
                 <AvatarImage
-                  src={revealed ? imageUrl : pack.referenceImageUrl}
-                  fallbackSrc={pack.referenceImageUrl}
+                  src={displaySrc}
+                  fallbackSrc={revealed ? null : pack.referenceImageUrl}
                   alt={pack.displayName}
                   sizes="(max-width: 1024px) 80vw, 320px"
                   className={`object-cover transition duration-700 ${

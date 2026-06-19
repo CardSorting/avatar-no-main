@@ -45,27 +45,32 @@ export function BatchReveal({
 
   const generating = status === "pending" || status === "running";
 
-  // Catch-up fetch on mount: closes the race where generation finished between
-  // server render and the SSE connection opening. The /api/batches/:id route
-  // remains available as a fallback / reconciliation source.
+  // Catch-up fetch on mount and while in-flight (closes SSE race + pre-open completion).
   useEffect(() => {
-    if (!generating) return;
+    if (done) return;
     let active = true;
-    fetch(`/api/batches/${batchId}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: { status?: string; jobs?: Array<{ imageUrl?: string | null; error?: string | null }> } | null) => {
-        if (!active || !data) return;
-        const job = data.jobs?.[0];
-        if (job?.imageUrl) setImageUrl(job.imageUrl);
-        if (job?.error) setError(job.error);
-        if (data.status === "completed" || data.status === "failed") setStatus(data.status);
-      })
-      .catch(() => {});
+
+    const sync = () =>
+      fetch(`/api/batches/${batchId}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data: { status?: string; jobs?: Array<{ imageUrl?: string | null; error?: string | null }> } | null) => {
+          if (!active || !data) return;
+          const job = data.jobs?.[0];
+          if (job?.imageUrl) setImageUrl(job.imageUrl);
+          if (job?.error) setError(job.error);
+          if (data.status === "completed" || data.status === "failed" || data.status === "running") {
+            setStatus(data.status);
+          }
+        })
+        .catch(() => {});
+
+    void sync();
+    const interval = setInterval(sync, 2000);
     return () => {
       active = false;
+      clearInterval(interval);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [batchId]);
+  }, [batchId, done]);
 
   return (
     <div className="mt-8">
