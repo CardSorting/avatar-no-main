@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { currentUser } from "@/lib/firebase/session";
 import { getBatch, listJobs, batchDetail } from "@/lib/batches/orchestration";
 import { batchDetailToGenerationState, type BatchDetailResponse } from "@/lib/batches/client/stream-events";
-import { findCharacter, portraitUrl } from "@/lib/gacha/catalog";
+import { findCharacter, teasePortraitUrl } from "@/lib/gacha/catalog";
 import { getCollectible } from "@/lib/gacha/registry";
 import { ensureHydrated } from "@/lib/store";
 import { PackOpeningReveal } from "@/components/PackOpeningReveal";
@@ -31,7 +31,7 @@ export default async function PackOpeningPage({
   if (collectible.ownerUid !== user.uid) redirect("/forge/collection");
 
   const character = findCharacter(collectible.characterId);
-  const referenceImageUrl = character ? portraitUrl(character) : null;
+  const referenceImageUrl = character ? teasePortraitUrl(character) : null;
   const batch = collectible.batchId ? getBatch(collectible.batchId) : undefined;
   const jobs = collectible.batchId ? listJobs(collectible.batchId) : [];
   const job = jobs[0];

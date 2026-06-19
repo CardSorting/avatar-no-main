@@ -90,10 +90,16 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="relative aspect-[3/4] w-full max-w-[19rem] overflow-hidden rounded-xl border border-gold/60 bg-ink shadow-glow">
                 <AvatarImage
+                  key={reveal.displaySrc ?? "pending"}
                   src={reveal.displaySrc}
-                  fallbackSrc={reveal.generatedUrl ? null : pack.referenceImageUrl}
-                  allowFallback={!reveal.generatedUrl && reveal.phase !== "unavailable"}
-                  preloaded={Boolean(reveal.generatedUrl && reveal.imageReady)}
+                  fallbackSrc={null}
+                  allowFallback={false}
+                  preloaded={Boolean(
+                    reveal.generatedUrl &&
+                      reveal.imageReady &&
+                      reveal.phase !== "countdown" &&
+                      reveal.phase !== "unavailable",
+                  )}
                   alt={pack.displayName}
                   sizes="(max-width: 1024px) 80vw, 320px"
                   className={`object-cover${reducedMotion ? "" : " transition duration-700"} ${

@@ -1,11 +1,11 @@
-import fs from "node:fs";
-import { loadIndex, findCharacter, portraitUrl } from "./catalog";
+import { loadIndex, findCharacter, teasePortraitUrl } from "./catalog";
 import { pick } from "./pool";
 import { restore } from "./stock";
 import { recordPull } from "./activity";
 import { currentBanner } from "./rotation";
 import { claimInstance, attachBatch, finalize, releaseCollectible } from "./registry";
-import { recipeToPrompt, variationRecipe } from "./recipes";
+import { isMysteryPlaceholderPortrait, resolveGenerationReferenceImage } from "./mystery-portrait";
+import { recipeToPrompt, recipeToPromptForMysteryCharacter, variationRecipe } from "./recipes";
 import { recordWelfarePull } from "./welfare";
 import { getUserCredits, spendCredits, refundCredits } from "../credits";
 import { createBatch as createOrchestratedBatch, creditCost } from "../batches/orchestration";
@@ -63,12 +63,7 @@ export function packCost(): number {
 
 /** Reads the character reference portrait into a data URL for image-to-image. */
 function referenceImageDataUrl(imagePath: string): string | null {
-  try {
-    const bytes = fs.readFileSync(imagePath);
-    return `data:image/png;base64,${bytes.toString("base64")}`;
-  } catch {
-    return null;
-  }
+  return resolveGenerationReferenceImage(imagePath);
 }
 
 export function createPull(uid: string): PullResult {
@@ -97,7 +92,8 @@ export function createPull(uid: string): PullResult {
 
   const pullId = `pull_${cryptoRandom()}`;
   const displayName = `${character.name} \u2014 ${picked.variation.name}`;
-  const referencePortrait = portraitUrl(character);
+  const referencePortrait = teasePortraitUrl(character);
+  const mysteryPortrait = isMysteryPlaceholderPortrait(character.imagePath);
 
   // 3. Charge credits (Gacha.charge_pack_credits/4)
   const spent = spendCredits(uid, cost, { model: index.model, requestId: pullId, action: "forge_pull" });
@@ -118,7 +114,9 @@ export function createPull(uid: string): PullResult {
   // 5. Enqueue async generation: recipe prompt (style-edit) over the reference
   //    portrait (Gacha.job_spec/2 -> CollectionRecipes.recipe_to_prompt/3).
   const recipe = variationRecipe(picked.variation);
-  const prompt = recipeToPrompt(picked.variation.name, recipe, character.name);
+  const prompt = mysteryPortrait
+    ? recipeToPromptForMysteryCharacter(picked.variation.name, recipe, character.name)
+    : recipeToPrompt(picked.variation.name, recipe, character.name);
   const referenceImage = referenceImageDataUrl(character.imagePath);
 
   const batchRes = createOrchestratedBatch(

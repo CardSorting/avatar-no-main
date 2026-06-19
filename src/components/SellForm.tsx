@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AvatarImage } from "./AvatarImage";
+import { isGeneratedAvatarUrl } from "@/lib/batches/client/preload-policy";
 
 interface SellableItem {
   collectibleId: string;
@@ -71,7 +72,13 @@ export function SellForm({ sellable, preselect }: { sellable: SellableItem[]; pr
               }`}
             >
               <div className="relative aspect-square bg-panelMuted">
-                <AvatarImage src={s.imageUrl} fallbackSrc={s.referenceImageUrl} alt={s.displayName ?? ""} />
+                <AvatarImage
+                  key={s.imageUrl ?? s.collectibleId}
+                  src={s.imageUrl}
+                  fallbackSrc={isGeneratedAvatarUrl(s.imageUrl) ? null : s.referenceImageUrl}
+                  allowFallback={!isGeneratedAvatarUrl(s.imageUrl)}
+                  alt={s.displayName ?? ""}
+                />
               </div>
             </button>
           ))}

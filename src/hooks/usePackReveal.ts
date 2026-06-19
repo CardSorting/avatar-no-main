@@ -73,7 +73,7 @@ export function usePackReveal(options: UsePackRevealOptions): PackRevealView {
   });
 
   const showGenerated = phase === "revealed";
-  // Once generation finishes, show the CDN asset (even while preloading) — not the catalog portrait.
+  // Once generation finishes, show the CDN asset — never the catalog "?" tease during reveal.
   const preferGenerated =
     Boolean(generatedUrl) &&
     phase !== "unavailable" &&

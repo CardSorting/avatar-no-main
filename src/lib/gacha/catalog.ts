@@ -2,6 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { GACHA_DIR, DEFAULT_MODEL } from "../config";
 import { loadBlueprint, categoryBlueprint } from "./blueprint";
+import {
+  GENERATION_TEASE_URL,
+  isMysteryPlaceholderPortrait,
+} from "./mystery-portrait";
 import type {
   BoosterCase,
   CatalogIndex,
@@ -214,6 +218,15 @@ export function findCharacter(characterId: string): CharacterMeta | undefined {
 export function portraitUrl(meta: CharacterMeta): string | null {
   return portraitAvailable(meta) ? `/gacha/characters/${meta.id}/portrait` : null;
 }
+
+/** Tease image during pack reveal — neutral silhouette for mystery collections. */
+export function teasePortraitUrl(meta: CharacterMeta): string | null {
+  if (!portraitAvailable(meta)) return null;
+  if (isMysteryPlaceholderPortrait(meta.imagePath)) return GENERATION_TEASE_URL;
+  return portraitUrl(meta);
+}
+
+export { GENERATION_TEASE_URL, isMysteryPlaceholderPortrait };
 
 export function portraitAvailable(meta: { imagePath: string }): boolean {
   try {

@@ -399,6 +399,32 @@ def render_variant(spec: dict) -> Image.Image:
     return img
 
 
+def render_generation_base() -> Image.Image:
+    """Neutral bust silhouette for img2img — no question marks or MYSTERY tag."""
+    accent = (0, 229, 155)
+    img = Image.new("RGB", (SIZE, SIZE), BG_BOTTOM)
+    gradient_bg(img, BG_TOP, BG_BOTTOM)
+    add_spotlight(img, accent, strength=0.18)
+    add_grid(img, accent, alpha=16)
+
+    draw = ImageDraw.Draw(img)
+    draw_card_frame(draw, accent)
+
+    center_x = 512
+    shoulder_y = 338
+    head_r = 102
+    body_w = 320
+    body_h = 380
+    draw_floor_shadow(draw, center_x, shoulder_y + body_h + 24, int(body_w * 0.4))
+
+    bust = draw_bust_silhouette_layer(center_x, shoulder_y, head_r, body_w, body_h, accent)
+    img.paste(Image.alpha_composite(img.convert("RGBA"), bust).convert("RGB"), (0, 0))
+
+    img = add_vignette(img)
+    add_noise(img, amount=6)
+    return img
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for spec in variant_specs():
@@ -406,6 +432,11 @@ def main() -> None:
         out = OUT_DIR / f"{spec['name']}.png"
         image.save(out, format="PNG", optimize=True)
         print(f"wrote {out.relative_to(ROOT)}")
+
+    generation_base = render_generation_base()
+    generation_out = OUT_DIR / "generation-base.png"
+    generation_base.save(generation_out, format="PNG", optimize=True)
+    print(f"wrote {generation_out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

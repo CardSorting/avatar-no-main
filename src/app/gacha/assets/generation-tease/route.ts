@@ -1,0 +1,24 @@
+import fs from "node:fs";
+import { NextResponse } from "next/server";
+import { generationBasePath } from "@/lib/gacha/mystery-portrait";
+
+/**
+ * GET /gacha/assets/generation-tease
+ * Neutral bust silhouette for pack reveal tease and img2img (no "?" overlay).
+ */
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const path = generationBasePath();
+  if (!fs.existsSync(path)) {
+    return NextResponse.json({ error: "Generation tease asset not found" }, { status: 404 });
+  }
+  const bytes = fs.readFileSync(path);
+  return new NextResponse(new Uint8Array(bytes), {
+    status: 200,
+    headers: {
+      "Content-Type": "image/png",
+      "Cache-Control": "public, max-age=86400",
+    },
+  });
+}

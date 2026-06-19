@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { loadIndex, findCharacter, portraitUrl } from "../gacha/catalog";
+import { loadIndex, findCharacter, portraitUrl, teasePortraitUrl } from "../gacha/catalog";
 import {
   listInventory,
   listCollected,
@@ -157,7 +157,7 @@ export function listSellerSales(sellerUid: string) {
 export function listCollection(ownerUid: string): Array<Record<string, unknown>> {
   return listInventory(ownerUid).map((entry) => {
     const character = findCharacter(entry.characterId);
-    const referenceImageUrl = character ? portraitUrl(character) : null;
+    const referenceImageUrl = character ? teasePortraitUrl(character) : null;
     const base = {
       collectibleId: entry.collectibleId,
       characterId: entry.characterId,
@@ -210,7 +210,7 @@ export function listSellable(ownerUid: string): Array<Record<string, unknown>> {
         characterName: e.characterName,
         variationName: e.variationName,
         imageUrl: e.imageUrl,
-        referenceImageUrl: character ? portraitUrl(character) : null,
+        referenceImageUrl: character ? teasePortraitUrl(character) : null,
       };
     });
 }

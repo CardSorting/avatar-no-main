@@ -5,6 +5,7 @@ import { getUserCredits } from "@/lib/credits";
 import Link from "next/link";
 import { ensureHydrated } from "@/lib/store";
 import { AvatarImage } from "@/components/AvatarImage";
+import { isGeneratedAvatarUrl } from "@/lib/batches/client/preload-policy";
 import { CreditBalanceBadge } from "@/components/CreditBalanceBadge";
 
 /**
@@ -56,8 +57,10 @@ export default async function MyAvatarsPage() {
             <div key={item.collectibleId} className="overflow-hidden rounded-xl border border-edge bg-panel">
               <div className="relative aspect-square bg-panelMuted">
                 <AvatarImage
+                  key={item.imageUrl ?? item.collectibleId}
                   src={item.imageUrl}
-                  fallbackSrc={item.referenceImageUrl}
+                  fallbackSrc={isGeneratedAvatarUrl(item.imageUrl) ? null : item.referenceImageUrl}
+                  allowFallback={!isGeneratedAvatarUrl(item.imageUrl)}
                   alt={item.displayName ?? ""}
                   sizes="(max-width: 640px) 50vw, 25vw"
                 />

@@ -27,15 +27,21 @@ export function AvatarImage({
   preloaded?: boolean;
   onLoadError?: (failedUrl: string) => void;
 }) {
-  const resolvedSrc = src || fallbackSrc || null;
+  const resolvedSrc = src ?? fallbackSrc ?? null;
   const [currentSrc, setCurrentSrc] = useState(resolvedSrc);
   const [loaded, setLoaded] = useState(
     () => preloaded || Boolean(resolvedSrc && isImagePreloaded(resolvedSrc)),
   );
 
   useEffect(() => {
+    if (!resolvedSrc) {
+      setCurrentSrc(null);
+      setLoaded(false);
+      return;
+    }
+    const cached = preloaded || isImagePreloaded(resolvedSrc);
     setCurrentSrc(resolvedSrc);
-    setLoaded(preloaded || Boolean(resolvedSrc && isImagePreloaded(resolvedSrc)));
+    setLoaded(cached);
   }, [fallbackSrc, preloaded, resolvedSrc, src]);
 
   if (!currentSrc) {
@@ -52,6 +58,7 @@ export function AvatarImage({
         <div className="absolute inset-0 animate-pulse bg-panelMuted" aria-hidden />
       )}
       <Image
+        key={currentSrc}
         src={currentSrc}
         alt={alt}
         fill

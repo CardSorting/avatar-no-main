@@ -77,6 +77,22 @@ function cleaned(recipe: VariationRecipe): Record<string, unknown> {
 }
 
 /**
+ * Builds a text-to-image prompt for characters without a custom reference portrait.
+ * Used when the catalog still shows a mystery "?" silhouette.
+ */
+export function recipeToPromptForMysteryCharacter(
+  styleName: string,
+  recipe: VariationRecipe,
+  characterName: string,
+): string {
+  const parts = [
+    `${COLLECTION_BASE_PREFIX} ${characterName} in the ${styleName} look.`,
+    ...recipeSections(cleaned(recipe)),
+  ];
+  return parts.join(" ");
+}
+
+/**
  * Builds a style-edit prompt for a character reference image
  * (CollectionRecipes.recipe_to_prompt/3). styleName is the human-facing
  * variation title shown in the UI.
