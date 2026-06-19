@@ -6,7 +6,6 @@ import { deliverWebhook } from "./webhook";
 import { persistRecord, loadAllRecords } from "./store";
 import { upgradeLegacyCdnUrl } from "../../generation/image-storage";
 import { getCollectibleByBatchId, finalize, releaseCollectible } from "../../gacha/registry";
-import { findCharacter, portraitUrl } from "../../gacha/catalog";
 import { refundCredits } from "../../credits";
 import { flushStores } from "../../store";
 import { getDb } from "../../firestore/admin";
@@ -113,11 +112,27 @@ function emitGeneration(batch: Batch, orchestratorEvent: string, legacyEvent: st
   }
 }
 
+function primaryCompletedJob(state: BatchState): AvatarJob | undefined {
+  const completed = [...state.jobs.values()].filter(
+    (j) => j.status === "completed" && j.imageUrl && j.imageUrl.trim() !== "",
+  );
+  if (completed.length === 0) return undefined;
+  return completed.reduce((best, job) => {
+    const bestTier = best.styleTier ?? (best.kind === "edit" ? 1 : 0);
+    const jobTier = job.styleTier ?? (job.kind === "edit" ? 1 : 0);
+    if (jobTier !== bestTier) return jobTier > bestTier ? job : best;
+    const bestAt = best.updatedAt ?? "";
+    const jobAt = job.updatedAt ?? "";
+    return jobAt >= bestAt ? job : best;
+  });
+}
+
 function progressPayload(state: BatchState): Record<string, unknown> {
   const map = batchToMap(state.batch);
   const metrics = collectionMetrics(state);
-  const base = metrics ? { ...map, collection: metrics } : map;
-  const primary = [...state.jobs.values()].find((j) => j.status === "completed" && j.imageUrl);
+  const jobs = [...state.jobs.values()].map(jobToMap);
+  const base = metrics ? { ...map, collection: metrics, jobs } : { ...map, jobs };
+  const primary = primaryCompletedJob(state);
   if (primary?.imageUrl) {
     return { ...base, imageUrl: primary.imageUrl, error: primary.error ?? null };
   }
@@ -391,6 +406,7 @@ export function report(
   if (!state) return;
   const job = state.jobs.get(jobId);
   if (!job) return;
+  if (state.cancelled) return;
   // Idempotent: ignore duplicate/late terminal callbacks.
   if (job.status === "completed" || job.status === "failed" || job.status === "cancelled") return;
 
@@ -493,14 +509,13 @@ async function handleBatchTerminalEffect(batch: Batch): Promise<void> {
   if (!state) return;
 
   const jobs = Array.from(state.jobs.values());
-  const job = jobs[0];
+  const job =
+    primaryCompletedJob(state) ??
+    jobs.find((j) => j.status === "completed") ??
+    jobs[0];
 
   if (job && job.status === "completed") {
-    let imageUrl = job.imageUrl;
-    if (!imageUrl) {
-      const character = findCharacter(collectible.characterId);
-      imageUrl = character ? portraitUrl(character) : null;
-    }
+    const imageUrl = upgradeLegacyCdnUrl(job.imageUrl ?? null);
     finalize(batch.id, imageUrl);
   } else {
     releaseCollectible(collectible.collectibleId);
@@ -804,7 +819,9 @@ export async function recoverActiveBatches(): Promise<{ recovered: number; final
     }
     if (batch.status === "completed" || batch.status === "failed" || batch.status === "cancelled") {
       const jobsMap = new Map(record.jobs.map((j) => [j.id, j]));
-      batches.set(batch.id, { batch, jobs: jobsMap, notifiedTiers: new Set(), cancelled: batch.status === "cancelled" });
+      const state: BatchState = { batch, jobs: jobsMap, notifiedTiers: new Set(), cancelled: batch.status === "cancelled" };
+      batches.set(batch.id, state);
+      void handleBatchTerminalEffect(batch);
       skipped++;
       continue;
     }
@@ -830,6 +847,7 @@ export async function recoverActiveBatches(): Promise<{ recovered: number; final
       state.batch.updatedAt = now();
       persist(state);
       emitTerminal(state, failed ? "batch_failed" : "batch_completed");
+      void handleBatchTerminalEffect(state.batch);
       finalized++;
       continue;
     }

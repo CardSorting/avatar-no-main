@@ -4,9 +4,11 @@ import { useImagePreload } from "@/hooks/useImagePreload";
 import { useLinkPreload } from "@/hooks/useLinkPreload";
 import { useRevealCountdown } from "@/hooks/useRevealCountdown";
 import { useBatchGeneration, type BatchGenerationView } from "@/hooks/useBatchGeneration";
+import { clearImagePreloadCache } from "@/lib/batches/client/image-preload-cache";
 import { shouldPreloadRevealImage } from "@/lib/batches/client/preload-policy";
 import {
   derivePackRevealPhase,
+  isBatchTerminal,
   packRevealStatusLabel,
   type PackRevealPhase,
 } from "@/lib/batches/client/stream-events";
@@ -52,18 +54,14 @@ export function usePackReveal(options: UsePackRevealOptions): PackRevealView {
   });
 
   const skipCountdown = generation.isDone || Boolean(options.reducedMotion);
-  const countdown = useRevealCountdown(
-    options.opened,
-    skipCountdown,
-    generation.estimatedWaitTime,
-  );
+  const countdown = useRevealCountdown(options.opened, skipCountdown);
 
   const generatedUrl = generation.imageUrl ?? options.initialImageUrl;
   const preloadTarget = shouldPreloadRevealImage(generatedUrl, generation.status)
     ? generatedUrl
     : null;
   useLinkPreload(preloadTarget);
-  const { ready: imageReady, failed: imagePreloadFailed } = useImagePreload(preloadTarget ?? generatedUrl);
+  const { ready: imageReady, failed: imagePreloadFailed } = useImagePreload(preloadTarget);
 
   const phase = derivePackRevealPhase({
     opened: options.opened,
@@ -75,10 +73,15 @@ export function usePackReveal(options: UsePackRevealOptions): PackRevealView {
   });
 
   const showGenerated = phase === "revealed";
+  // Once generation finishes, show the CDN asset (even while preloading) — not the catalog portrait.
+  const preferGenerated =
+    Boolean(generatedUrl) &&
+    phase !== "unavailable" &&
+    (showGenerated || (isBatchTerminal(generation.status) && phase !== "countdown"));
   const displaySrc =
     phase === "unavailable"
       ? null
-      : showGenerated
+      : preferGenerated
         ? generatedUrl
         : options.referenceImageUrl;
   const backgroundGenerating = !options.opened && generation.isGenerating;

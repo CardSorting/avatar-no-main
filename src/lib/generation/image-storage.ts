@@ -270,9 +270,8 @@ export async function storeAvatarImage(source: string, uid: string, requestId: s
   }
 
   if (config.mode === "disabled") {
-    if (source.startsWith("http://") || source.startsWith("https://")) return { ok: true, url: source };
     const loaded = await loadImage(source);
-    if (!loaded.ok) return { ok: true, url: source };
+    if (!loaded.ok) return { ok: false, error: loaded.error };
     return storeLocally(loaded.image, uid, requestId);
   }
 

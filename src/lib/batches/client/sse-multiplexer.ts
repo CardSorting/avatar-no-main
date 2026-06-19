@@ -91,6 +91,8 @@ class SseMultiplexer {
     return [...this.topicRefCount.keys()].sort().join(",");
   }
 
+  private reconnectTimer: ReturnType<typeof setTimeout> | undefined;
+
   private setStatus(status: StreamConnectionStatus): void {
     this.status = status;
     for (const sub of this.subscriptions.values()) {
@@ -134,9 +136,13 @@ class SseMultiplexer {
       (status) => {
         this.setStatus(status);
         if (status === "connected") {
-          for (const sub of this.subscriptions.values()) {
-            sub.onReconnect?.();
-          }
+          if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
+          this.reconnectTimer = setTimeout(() => {
+            this.reconnectTimer = undefined;
+            for (const sub of this.subscriptions.values()) {
+              sub.onReconnect?.();
+            }
+          }, 150);
         }
       },
     );

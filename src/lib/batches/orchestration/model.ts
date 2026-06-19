@@ -88,6 +88,7 @@ export function jobToMap(job: AvatarJob): Record<string, unknown> {
     styleTier: job.styleTier,
     gachaTier: job.gachaTier,
     attempts: job.attempts,
+    updatedAt: job.updatedAt,
   };
 }
 

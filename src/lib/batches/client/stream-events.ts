@@ -22,10 +22,21 @@ export interface BatchGenerationState {
   progress: number | null;
 }
 
+type BatchJobRow = {
+  imageUrl?: string | null;
+  error?: string | null;
+  status?: string;
+  kind?: string;
+  styleTier?: number | null;
+  updatedAt?: string | null;
+};
+
 export interface BatchDetailResponse {
   status?: string;
   progress?: number;
-  jobs?: Array<{ imageUrl?: string | null; error?: string | null; status?: string }>;
+  /** Enriched top-level URL from orchestrator progress payloads. */
+  imageUrl?: string | null;
+  jobs?: BatchJobRow[];
   estimatedWaitTime?: number;
 }
 
@@ -93,8 +104,29 @@ function normalizeStatus(raw: string | undefined | null): BatchGenerationStatus 
   return null;
 }
 
+/** Prefer highest style tier, then latest completion; mirrors orchestrator primaryCompletedJob. */
 function pickPrimaryJob(jobs: BatchDetailResponse["jobs"]): BatchJobSnapshot {
-  const job = jobs?.[0];
+  if (!jobs?.length) return { imageUrl: null, error: null };
+
+  const completed = jobs.filter(
+    (j) => j.status === "completed" && typeof j.imageUrl === "string" && j.imageUrl !== "",
+  );
+  if (completed.length > 0) {
+    const best = completed.reduce((a, b) => {
+      const aTier = a.styleTier ?? (a.kind === "edit" ? 1 : 0);
+      const bTier = b.styleTier ?? (b.kind === "edit" ? 1 : 0);
+      if (bTier !== aTier) return bTier > aTier ? b : a;
+      const aAt = a.updatedAt ?? "";
+      const bAt = b.updatedAt ?? "";
+      return bAt >= aAt ? b : a;
+    });
+    return {
+      imageUrl: best.imageUrl!,
+      error: typeof best.error === "string" && best.error !== "" ? best.error : null,
+    };
+  }
+
+  const job = jobs[0];
   return {
     imageUrl: typeof job?.imageUrl === "string" && job.imageUrl !== "" ? job.imageUrl : null,
     error: typeof job?.error === "string" && job.error !== "" ? job.error : null,
@@ -123,19 +155,22 @@ export function initialBatchGenerationState(input: {
 /** Maps GET /api/batches/:id JSON into generation state (REST reconciliation). */
 export function batchDetailToGenerationState(data: BatchDetailResponse): BatchGenerationState {
   const job = pickPrimaryJob(data.jobs);
+  const topImage =
+    typeof data.imageUrl === "string" && data.imageUrl !== "" ? data.imageUrl : null;
+  const imageUrl = job.imageUrl ?? topImage;
   const batchStatus = normalizeStatus(data.status);
   const jobStatus = normalizeStatus(data.jobs?.[0]?.status);
 
   let status: BatchGenerationStatus =
-    batchStatus ?? jobStatus ?? (job.imageUrl ? "completed" : job.error ? "failed" : "pending");
+    batchStatus ?? jobStatus ?? (imageUrl ? "completed" : job.error ? "failed" : "pending");
 
   if (batchStatus === "running" || jobStatus === "running") status = "running";
-  if (job.imageUrl && !isBatchTerminal(status)) status = "completed";
+  if (imageUrl && !isBatchTerminal(status)) status = "completed";
   if (job.error && status !== "completed") status = "failed";
 
   return {
     status,
-    imageUrl: job.imageUrl,
+    imageUrl,
     error: job.error,
     estimatedWaitTime:
       typeof data.estimatedWaitTime === "number" && data.estimatedWaitTime > 0
@@ -151,7 +186,7 @@ type StreamPayload = {
   status?: string;
   progress?: number;
   estimatedWaitTime?: number;
-  jobs?: Array<{ imageUrl?: string | null; error?: string | null; status?: string }>;
+  jobs?: BatchJobRow[];
 };
 
 function mergePreferringDefined<T>(prev: T, next: T | undefined | null): T {
@@ -187,10 +222,13 @@ export function reduceBatchGenerationState(
   const started = event === "avatar_started" || event === "generation_started";
 
   if (completed) {
+    const job = jobSnapshotFromStreamPayload(payload);
     if (isBatchTerminal(state.status) && state.status !== "failed") {
+      if (!state.imageUrl && job.imageUrl) {
+        return { ...state, imageUrl: job.imageUrl, error: null, progress: 100 };
+      }
       return state;
     }
-    const job = jobSnapshotFromStreamPayload(payload);
     return {
       ...state,
       status: "completed",
@@ -280,7 +318,8 @@ export type PackRevealPhase =
   | "finalizing"
   | "revealed"
   | "unavailable"
-  | "failed";
+  | "failed"
+  | "cancelled";
 
 /** Gacha-style reveal phases (countdown theatrics + preload gate). */
 export function derivePackRevealPhase(input: {
@@ -292,9 +331,11 @@ export function derivePackRevealPhase(input: {
   imagePreloadFailed?: boolean;
 }): PackRevealPhase {
   if (!input.opened) return "sealed";
-  if (input.status === "failed" || input.status === "cancelled") return "failed";
+  if (input.status === "cancelled") return "cancelled";
+  if (input.status === "failed") return "failed";
   if (input.countdown > 0) return "countdown";
   if (!isBatchTerminal(input.status)) return "finalizing";
+  if (!input.imageUrl) return "finalizing";
   if (input.imageUrl && input.imagePreloadFailed) return "unavailable";
   if (input.imageUrl && !input.imageReady) return "finalizing";
   return "revealed";
@@ -322,6 +363,8 @@ export function packRevealStatusLabel(
       return "Finalizing your avatar…";
     case "failed":
       return `Generation failed${error ? `: ${error}` : ""}. Credits were refunded.`;
+    case "cancelled":
+      return "Generation cancelled.";
     case "unavailable":
       return imagePreloadFailed
         ? "Generated image could not be loaded. View it in My avatars or check your CDN."

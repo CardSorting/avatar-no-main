@@ -35,6 +35,9 @@ async function waitFor(fn: () => boolean, ms = 5000): Promise<boolean> {
   return fn();
 }
 
+const MOCK_IMG =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+
 const ts = new Date().toISOString();
 function job(id: string, batchId: string, over: Record<string, unknown>) {
   return {
@@ -82,7 +85,7 @@ const records: Record<string, unknown> = {
   batch_running: {
     batch: batch("batch_running", { totalJobs: 3, completedJobs: 1 }),
     jobs: [
-      job("j_base", "batch_running", { status: "completed", imageUrl: "https://img/base.png" }),
+      job("j_base", "batch_running", { status: "completed", imageUrl: MOCK_IMG }),
       job("j_child", "batch_running", {
         status: "waiting",
         kind: "edit",
@@ -96,14 +99,14 @@ const records: Record<string, unknown> = {
   batch_terminal: {
     batch: batch("batch_terminal", { totalJobs: 2, completedJobs: 1, failedJobs: 1 }),
     jobs: [
-      job("t_a", "batch_terminal", { status: "completed", imageUrl: "https://img/a.png" }),
+      job("t_a", "batch_terminal", { status: "completed", imageUrl: MOCK_IMG }),
       job("t_b", "batch_terminal", { status: "failed", error: "boom" }),
     ],
   },
   // 3. already-completed batch → skipped (no re-run, no re-finalize churn).
   batch_done: {
     batch: batch("batch_done", { status: "completed", totalJobs: 1, completedJobs: 1 }),
-    jobs: [job("d_a", "batch_done", { status: "completed", imageUrl: "https://img/d.png" })],
+    jobs: [job("d_a", "batch_done", { status: "completed", imageUrl: MOCK_IMG })],
   },
 };
 fs.writeFileSync(path.join(tmp, "batches.json"), JSON.stringify({ batches: records }, null, 2));
@@ -131,7 +134,7 @@ assert(completed, "recovered running batch reaches completed");
 const jobs = orch.listJobs("batch_running");
 const child = jobs.find((j) => j.id === "j_child")!;
 assert(child.status === "completed", "waiting child resumed and completed");
-assert(child.referenceImage === "https://img/base.png", "child inherited the parent's image on recovery");
+assert(child.referenceImage === MOCK_IMG, "child inherited the parent's image on recovery");
 const interrupted = jobs.find((j) => j.id === "j_interrupted")!;
 assert(interrupted.status === "completed", "interrupted (dispatched) job re-ran to completion");
 const b = orch.getBatch("batch_running")!;

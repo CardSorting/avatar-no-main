@@ -1,3 +1,6 @@
+/** Theatrical pack-opening countdown (seconds) — not queue ETA. */
+export const REVEAL_COUNTDOWN_SECONDS = 5;
+
 /** REST poll interval when SSE is healthy. */
 export const BATCH_POLL_MS_CONNECTED = 4000;
 

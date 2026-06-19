@@ -10,6 +10,7 @@ import { GenerationStatusFooter } from "./GenerationStatusFooter";
 import { TierChip } from "./TierChip";
 import { usePackReveal } from "@/hooks/usePackReveal";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { clearImagePreloadCache } from "@/lib/batches/client/image-preload-cache";
 import type { RarityTier } from "@/lib/types";
 
 interface PackOpeningRevealProps {
@@ -39,7 +40,7 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
   const reveal = usePackReveal({
     batchId: batch.id,
     initialStatus: batch.status,
-    initialImageUrl: pack.imageUrl ?? batch.imageUrl,
+    initialImageUrl: batch.imageUrl,
     initialEstimatedWaitTime: batch.estimatedWaitTime ?? null,
     initialProgress: batch.progress ?? null,
     referenceImageUrl: pack.referenceImageUrl,
@@ -56,7 +57,10 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
         connectionStatus={reveal.generation.connectionStatus}
         fetchError={reveal.generation.fetchError}
         isOffline={reveal.generation.isOffline}
-        onRetry={() => void reveal.generation.refresh()}
+        onRetry={() => {
+          if (reveal.generatedUrl) clearImagePreloadCache(reveal.generatedUrl);
+          void reveal.generation.refresh();
+        }}
       />
 
       <section className="rounded-2xl border border-edge bg-panel p-5">
@@ -87,9 +91,9 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
               <div className="relative aspect-[3/4] w-full max-w-[19rem] overflow-hidden rounded-xl border border-gold/60 bg-ink shadow-glow">
                 <AvatarImage
                   src={reveal.displaySrc}
-                  fallbackSrc={reveal.showGenerated ? null : pack.referenceImageUrl}
-                  allowFallback={!reveal.showGenerated && reveal.phase !== "unavailable"}
-                  preloaded={reveal.showGenerated && reveal.imageReady}
+                  fallbackSrc={reveal.generatedUrl ? null : pack.referenceImageUrl}
+                  allowFallback={!reveal.generatedUrl && reveal.phase !== "unavailable"}
+                  preloaded={Boolean(reveal.generatedUrl && reveal.imageReady)}
                   alt={pack.displayName}
                   sizes="(max-width: 1024px) 80vw, 320px"
                   className={`object-cover${reducedMotion ? "" : " transition duration-700"} ${

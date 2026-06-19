@@ -45,6 +45,59 @@ state = reduceBatchGenerationState(state, "generation_completed", {
 });
 assert(state.imageUrl?.includes("/file/b/a.png"), "terminal idempotent on duplicate complete");
 
+const lateComplete = reduceBatchGenerationState(
+  initialBatchGenerationState({ status: "completed", imageUrl: null }),
+  "avatar_completed",
+  { imageUrl: "https://cdn.example.com/late.png" },
+);
+assert(lateComplete.imageUrl === "https://cdn.example.com/late.png", "late avatar_completed fills missing imageUrl on terminal batch");
+
+const editJob = batchDetailToGenerationState({
+  status: "completed",
+  imageUrl: "https://cdn.example.com/top-level.png",
+  jobs: [
+    { status: "completed", kind: "base", imageUrl: "https://cdn.example.com/base.png" },
+    { status: "completed", kind: "edit", imageUrl: "https://cdn.example.com/edit.png" },
+  ],
+});
+assert(editJob.imageUrl === "https://cdn.example.com/edit.png", "REST snapshot prefers highest-tier completed edit");
+
+const tierPick = batchDetailToGenerationState({
+  status: "completed",
+  jobs: [
+    { status: "completed", kind: "edit", styleTier: 1, updatedAt: "2026-01-01T00:00:00Z", imageUrl: "https://cdn.example.com/t1.png" },
+    { status: "completed", kind: "edit", styleTier: 2, updatedAt: "2026-01-01T00:00:01Z", imageUrl: "https://cdn.example.com/t2.png" },
+  ],
+});
+assert(tierPick.imageUrl === "https://cdn.example.com/t2.png", "REST snapshot picks max styleTier");
+
+assert(
+  derivePackRevealPhase({
+    opened: true,
+    status: "completed",
+    countdown: 0,
+    imageUrl: null,
+    imageReady: true,
+  }) === "finalizing",
+  "terminal without imageUrl stays finalizing until REST fills URL",
+);
+
+assert(
+  derivePackRevealPhase({
+    opened: true,
+    status: "cancelled",
+    countdown: 0,
+    imageUrl: null,
+    imageReady: true,
+  }) === "cancelled",
+  "cancelled batch has distinct reveal phase",
+);
+
+assert(
+  packRevealStatusLabel("cancelled", 0, null) === "Generation cancelled.",
+  "cancelled pack copy is accurate",
+);
+
 state = reduceBatchGenerationState(
   initialBatchGenerationState({ status: "pending" }),
   "generation_completed",

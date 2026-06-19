@@ -6,6 +6,7 @@ import {
   BATCH_POLL_MS_CONNECTED,
   BATCH_POLL_MS_DISCONNECTED,
 } from "./constants";
+import { clearImagePreloadCache } from "./image-preload-cache";
 import {
   broadcastBatchSnapshotAcrossTabs,
   invalidateBatchAcrossTabs,
@@ -31,6 +32,17 @@ export interface BatchGenerationSnapshot extends BatchGenerationState {
 }
 
 type StreamPayload = Record<string, unknown>;
+
+function initialFingerprint(initial: BatchGenerationState): string {
+  return `${initial.status}|${initial.imageUrl ?? ""}|${initial.progress ?? ""}|${initial.error ?? ""}`;
+}
+
+function sseEventKey(event: string, at: number, payload: StreamPayload): string {
+  const jobId = typeof payload.id === "string" ? payload.id : "";
+  const imageUrl = typeof payload.imageUrl === "string" ? payload.imageUrl : "";
+  const progress = payload.progress ?? "";
+  return `${event}:${at}:${jobId}:${imageUrl}:${progress}`;
+}
 
 class BatchGenerationSubscription {
   private listeners = new Set<() => void>();
@@ -74,7 +86,8 @@ class BatchGenerationSubscription {
     for (const listener of this.listeners) listener();
   }
 
-  private maybeSyncOtherTabs(wasTerminal: boolean): void {
+  /** Stripe-style: invalidate peers immediately; broadcast authoritative snapshot after REST. */
+  private syncTabsAfterRest(wasTerminal: boolean): void {
     if (!wasTerminal && isBatchTerminal(this.state.status)) {
       invalidateBatchAcrossTabs(this.batchId);
       broadcastBatchSnapshotAcrossTabs(this.batchId, this.state);
@@ -135,7 +148,7 @@ class BatchGenerationSubscription {
     this.bindNetworkHandlers();
     if (!this.crossTabCleanup) {
       this.crossTabCleanup = onBatchSyncAcrossTabs(this.batchId, {
-        onRefresh: () => void this.refresh(),
+        onRefresh: () => void this.refresh({ force: true }),
         onSnapshot: (snapshot) => {
           this.state = reconcileBatchGenerationState(this.state, snapshot);
           this.fetchError = null;
@@ -174,9 +187,9 @@ class BatchGenerationSubscription {
         onStatus: (status) => {
           this.connectionStatus = this.isOffline ? "disconnected" : status;
           this.notify();
-          if (status === "connected") this.restartPolling();
+          this.restartPolling();
         },
-        onReconnect: () => void this.refresh(),
+        onReconnect: () => void this.refresh({ force: true }),
       },
     );
   }
@@ -229,7 +242,7 @@ class BatchGenerationSubscription {
     const onOnline = () => {
       this.isOffline = false;
       this.notify();
-      void this.refresh();
+      void this.refresh({ force: true });
       if (this.shouldTrack() && !this.pollTimer) this.startPolling();
     };
 
@@ -249,34 +262,42 @@ class BatchGenerationSubscription {
   }
 
   private handleFrame(event: string, payload: unknown, at: number): void {
-    const eventKey = `${event}:${at}`;
+    const body = (payload ?? {}) as StreamPayload;
+    const eventKey = sseEventKey(event, at, body);
     if (eventKey === this.lastEventKey) return;
     this.lastEventKey = eventKey;
 
     const wasTerminal = isBatchTerminal(this.state.status);
+    const prevImageUrl = this.state.imageUrl;
 
-    this.state = reduceBatchGenerationState(
-      this.state,
-      event,
-      (payload ?? {}) as StreamPayload,
-    );
+    this.state = reduceBatchGenerationState(this.state, event, body);
     this.notify();
 
     if (isTerminalBatchStreamEvent(event)) {
-      void this.refresh();
       invalidateBatchAcrossTabs(this.batchId);
-      broadcastBatchSnapshotAcrossTabs(this.batchId, this.state);
+      void this.refresh({ force: true }).then(() => {
+        if (isBatchTerminal(this.state.status)) {
+          broadcastBatchSnapshotAcrossTabs(this.batchId, this.state);
+        }
+      });
     } else {
-      this.maybeSyncOtherTabs(wasTerminal);
+      this.syncTabsAfterRest(wasTerminal);
+    }
+
+    if (this.state.imageUrl && this.state.imageUrl !== prevImageUrl) {
+      if (prevImageUrl) clearImagePreloadCache(prevImageUrl);
     }
 
     if (!this.shouldTrack()) this.stopTransport();
   }
 
-  refresh = async (): Promise<void> => {
+  refresh = async (options: { force?: boolean } = {}): Promise<void> => {
+    const needsFollowUp =
+      options.force || this.shouldTrack() || (isBatchTerminal(this.state.status) && !this.state.imageUrl);
+
     if (this.inflightRefresh) {
       await this.inflightRefresh;
-      return;
+      if (!needsFollowUp) return;
     }
 
     this.abortController?.abort();
@@ -286,12 +307,16 @@ class BatchGenerationSubscription {
     this.inflightRefresh = (async () => {
       try {
         const wasTerminal = isBatchTerminal(this.state.status);
+        const prevImageUrl = this.state.imageUrl;
         const incoming = await fetchBatchGenerationState(this.batchId, controller.signal);
         if (controller.signal.aborted) return;
+        if (incoming.imageUrl && incoming.imageUrl !== prevImageUrl && prevImageUrl) {
+          clearImagePreloadCache(prevImageUrl);
+        }
         this.state = reconcileBatchGenerationState(this.state, incoming);
         this.fetchError = null;
         this.notify();
-        this.maybeSyncOtherTabs(wasTerminal);
+        this.syncTabsAfterRest(wasTerminal);
         if (!this.shouldTrack()) this.stopTransport();
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") return;
@@ -324,16 +349,15 @@ function getSubscription(batchId: string, initial: BatchGenerationState): BatchG
   return sub;
 }
 
-const IDLE_SNAPSHOT: BatchGenerationSnapshot = {
-  status: "pending",
-  imageUrl: null,
-  error: null,
-  estimatedWaitTime: null,
-  progress: null,
-  fetchError: null,
-  connectionStatus: "idle",
-  isOffline: false,
-};
+function idleSnapshot(initial: BatchGenerationState): BatchGenerationSnapshot {
+  return {
+    ...initial,
+    fetchError: null,
+    connectionStatus: "idle",
+    isOffline: false,
+    progress: initial.progress ?? null,
+  };
+}
 
 export interface BatchGenerationStoreView extends BatchGenerationSnapshot {
   isDone: boolean;
@@ -351,18 +375,14 @@ export function useBatchGenerationStore(
   enabled: boolean,
 ): BatchGenerationStoreView {
   const sub = batchId ? getSubscription(batchId, initial) : null;
+  const initialKey = initialFingerprint(initial);
 
-  const serverSnapshot = useMemo(
-    () => ({ ...initial, fetchError: null, connectionStatus: "idle" as const, isOffline: false, progress: initial.progress ?? null }),
-    [batchId],
-  );
+  const serverSnapshot = useMemo(() => idleSnapshot(initial), [batchId, initialKey]);
 
   useEffect(() => {
     if (!batchId) return;
     getSubscription(batchId, initial).reset(initial);
-    // Reset only when batch identity changes (query-key pattern).
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [batchId]);
+  }, [batchId, initialKey, initial]);
 
   useEffect(() => {
     sub?.setEnabled(enabled);
@@ -370,14 +390,19 @@ export function useBatchGenerationStore(
 
   const snapshot = useSyncExternalStore(
     (onStoreChange) => sub?.subscribe(onStoreChange) ?? (() => {}),
-    () => sub?.getSnapshot() ?? IDLE_SNAPSHOT,
+    () => sub?.getSnapshot() ?? idleSnapshot(initial),
     () => serverSnapshot,
   );
 
+  const active = Boolean(batchId && enabled);
+
   return {
     ...snapshot,
-    isDone: isBatchTerminal(snapshot.status),
-    isGenerating: isBatchGenerating(snapshot.status),
-    refresh: () => sub?.refresh() ?? Promise.resolve(),
+    isDone: active ? isBatchTerminal(snapshot.status) : false,
+    isGenerating: active ? isBatchGenerating(snapshot.status) : false,
+    refresh: () => {
+      if (snapshot.imageUrl) clearImagePreloadCache(snapshot.imageUrl);
+      return sub?.refresh({ force: true }) ?? Promise.resolve();
+    },
   };
 }

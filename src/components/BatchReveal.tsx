@@ -7,6 +7,7 @@ import { GenerationRevealFrame } from "./GenerationRevealFrame";
 import { useBatchGeneration } from "@/hooks/useBatchGeneration";
 import { useImagePreload } from "@/hooks/useImagePreload";
 import { useLinkPreload } from "@/hooks/useLinkPreload";
+import { clearImagePreloadCache } from "@/lib/batches/client/image-preload-cache";
 import { shouldPreloadRevealImage } from "@/lib/batches/client/preload-policy";
 import { batchGenerationStatusLabel } from "@/lib/batches/client/stream-events";
 
@@ -42,9 +43,7 @@ export function BatchReveal({
     ? displayUrl
     : null;
   useLinkPreload(preloadTarget);
-  const { ready: imageReady, failed: imagePreloadFailed } = useImagePreload(
-    preloadTarget ?? displayUrl,
-  );
+  const { ready: imageReady, failed: imagePreloadFailed } = useImagePreload(preloadTarget);
 
   const statusLabel = batchGenerationStatusLabel(
     generation,
@@ -62,7 +61,10 @@ export function BatchReveal({
         connectionStatus={generation.connectionStatus}
         fetchError={generation.fetchError}
         isOffline={generation.isOffline}
-        onRetry={() => void generation.refresh()}
+        onRetry={() => {
+          if (displayUrl) clearImagePreloadCache(displayUrl);
+          void generation.refresh();
+        }}
         isGenerating={generation.isGenerating}
         progress={generation.progress}
       >

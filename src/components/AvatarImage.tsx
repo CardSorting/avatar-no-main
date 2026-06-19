@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { isImagePreloaded } from "@/lib/batches/client/image-preload-cache";
+import { isImagePreloaded, markImagePreloaded, markImagePreloadFailed } from "@/lib/batches/client/image-preload-cache";
 
 export function AvatarImage({
   src,
@@ -58,13 +58,17 @@ export function AvatarImage({
         unoptimized
         sizes={sizes}
         className={`${className}${loaded ? "" : " opacity-0"}`}
-        onLoad={() => setLoaded(true)}
+        onLoad={() => {
+          markImagePreloaded(currentSrc);
+          setLoaded(true);
+        }}
         onError={() => {
           onLoadError?.(currentSrc);
           if (allowFallback && fallbackSrc && currentSrc !== fallbackSrc) {
             setCurrentSrc(fallbackSrc);
             setLoaded(Boolean(isImagePreloaded(fallbackSrc)));
           } else {
+            markImagePreloadFailed(currentSrc);
             setCurrentSrc(null);
           }
         }}
