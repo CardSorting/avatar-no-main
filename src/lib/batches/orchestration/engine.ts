@@ -4,6 +4,7 @@ import { storeAvatarImage } from "../../generation/image-storage";
 import { broadcast, topics } from "../../events/bus";
 import { deliverWebhook } from "./webhook";
 import { persistRecord, loadAllRecords } from "./store";
+import { upgradeLegacyCdnUrl } from "../../generation/image-storage";
 import { getCollectibleByBatchId, finalize, releaseCollectible } from "../../gacha/registry";
 import { findCharacter, portraitUrl } from "../../gacha/catalog";
 import { refundCredits } from "../../credits";
@@ -768,6 +769,16 @@ export async function recoverActiveBatches(): Promise<{ recovered: number; final
   let skipped = 0;
 
   for (const record of records) {
+    let recordChanged = false;
+    for (const job of record.jobs) {
+      const upgraded = upgradeLegacyCdnUrl(job.imageUrl);
+      if (upgraded !== job.imageUrl) {
+        job.imageUrl = upgraded;
+        recordChanged = true;
+      }
+    }
+    if (recordChanged) persistRecord(record);
+
     const { batch } = record;
     if (batches.has(batch.id)) {
       skipped++;

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { GACHA_DATA_DIR } from "../config";
+import { upgradeLegacyCdnUrl } from "../generation/image-storage";
 import { templateId, parseTemplateId } from "./catalog";
 import { consume, restore } from "./stock";
 
@@ -49,15 +50,30 @@ function load(): RegistryState {
   const s: RegistryState = { byCollectible: new Map(), byBatch: new Map() };
   const p = registryPath();
   if (!fs.existsSync(p)) return s;
+  let migrated = false;
   try {
     const json = JSON.parse(fs.readFileSync(p, "utf8")) as { entries?: Array<Record<string, unknown>> };
     for (const raw of json.entries ?? []) {
       const e = deserialize(raw);
+      const upgraded = upgradeLegacyCdnUrl(e.imageUrl);
+      if (upgraded !== e.imageUrl) {
+        e.imageUrl = upgraded;
+        migrated = true;
+      }
       s.byCollectible.set(e.collectibleId, e);
       if (e.batchId) s.byBatch.set(e.batchId, e.collectibleId);
     }
   } catch {
     /* ignore corrupt file */
+  }
+  if (migrated) {
+    try {
+      fs.mkdirSync(path.dirname(p), { recursive: true });
+      const entries = Array.from(s.byCollectible.values()).map(serialize);
+      fs.writeFileSync(p, JSON.stringify({ entries }, null, 2));
+    } catch {
+      /* best-effort */
+    }
   }
   return s;
 }
@@ -137,6 +153,11 @@ export async function ensureRegistryHydrated(): Promise<void> {
   const s: RegistryState = { byCollectible: new Map(), byBatch: new Map() };
   for (const raw of rows) {
     const e = deserialize(raw);
+    const upgraded = upgradeLegacyCdnUrl(e.imageUrl);
+    if (upgraded !== e.imageUrl) {
+      e.imageUrl = upgraded;
+      writeThroughInstance(e);
+    }
     s.byCollectible.set(e.collectibleId, e);
     if (e.batchId) s.byBatch.set(e.batchId, e.collectibleId);
   }
@@ -177,7 +198,7 @@ function deserialize(raw: Record<string, unknown>): InstanceEntry {
     status: raw.status === "collected" ? "collected" : "pending",
     displayName: (raw.displayName as string) ?? null,
     characterName: (raw.characterName as string) ?? null,
-    variationName: (raw.variationName as string) ?? (raw.recipeName as string) ?? null,
+    variationName: (raw.variationName as string) ?? null,
     gachaTier: (raw.gachaTier as string) ?? null,
     imageUrl: (raw.imageUrl as string) ?? null,
     claimedAt: (raw.claimedAt as string) ?? new Date().toISOString(),

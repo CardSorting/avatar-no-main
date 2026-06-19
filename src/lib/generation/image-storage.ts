@@ -5,17 +5,10 @@ import path from "node:path";
 /**
  * Stores generated avatar images in an S3-compatible Backblaze B2 bucket.
  *
- * Behaviour matches the Elixir module:
- *   - If no B2 config is present, storage is disabled and the source value is
- *     returned unchanged (the dev default).
- *   - If any B2 setting is present, ALL required settings must be present; the
- *     image is downloaded/decoded, uploaded with AWS SigV4, and the public URL
- *     is returned.
- *
- * DEV: when B2 is disabled AND the source is a data: URL (as in mock
- * generation), persist it to disk under <GENERATED_DIR> and return a
- * /generated/<file> URL so the image survives page reloads. This has no Elixir
- * analogue (the BEAM app always had B2 in prod) but keeps the dev UX working.
+ * - When B2 is fully configured, images upload via AWS SigV4 and return a public
+ *   CDN URL in the canonical /file/<bucket>/<key> shape.
+ * - When B2 is not configured, data URLs persist under GENERATED_DIR and are
+ *   served from /generated/:file (local dev and OPENROUTER_MOCK runs).
  */
 
 const SERVICE = "s3";
@@ -70,8 +63,6 @@ function b2Config(): { mode: "disabled" } | { mode: "enabled"; cfg: B2Config } |
   };
 }
 
-// ---- image loading + content-type detection (ImageStorage.load_image/1) ----
-
 interface LoadedImage {
   body: Buffer;
   contentType: string;
@@ -121,8 +112,6 @@ async function loadImage(source: string): Promise<{ ok: true; image: LoadedImage
   return { ok: true, image: { body, contentType } };
 }
 
-// ---- AWS SigV4 signing (ImageStorage.signed_headers/authorization_header) ----
-
 function sha256Hex(data: Buffer | string): string {
   return crypto.createHash("sha256").update(data).digest("hex");
 }
@@ -158,12 +147,41 @@ function objectKey(uid: string, requestId: string, contentType: string): string 
 function publicUrl(cfg: B2Config, key: string): string {
   try {
     const u = new URL(cfg.publicUrl);
-    if (u.pathname && u.pathname !== "" && u.pathname !== "/") return `${cfg.publicUrl}/${uriPath([key])}`;
-    if (u.host.endsWith("backblazeb2.com")) return `${cfg.publicUrl}/file/${uriPath([cfg.bucket, key])}`;
-    return `${cfg.publicUrl}/${uriPath([key])}`;
+    if (u.pathname && u.pathname !== "" && u.pathname !== "/") {
+      return `${cfg.publicUrl}/${uriPath([key])}`;
+    }
+    return `${cfg.publicUrl}/file/${uriPath([cfg.bucket, key])}`;
   } catch {
     return `${cfg.publicUrl}/file/${uriPath([cfg.bucket, key])}`;
   }
+}
+
+/**
+ * One-time upgrade for persisted URLs that used the pre-/file/<bucket>/ CDN shape.
+ * Call during store hydration; do not use as a runtime read shim.
+ */
+export function upgradeLegacyCdnUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  if (url.startsWith("/generated/")) return url;
+
+  const publicBase = process.env.B2_PUBLIC_URL?.replace(/\/+$/, "");
+  const bucket = process.env.B2_BUCKET;
+  if (!publicBase || !bucket || !url.startsWith(`${publicBase}/`)) return url;
+
+  const suffix = url.slice(publicBase.length);
+  if (suffix.startsWith(`/file/${bucket}/`)) return url;
+
+  try {
+    const basePath = new URL(publicBase).pathname;
+    if (basePath && basePath !== "/" && suffix.startsWith(`${basePath}/`)) return url;
+  } catch {
+    /* keep url */
+  }
+
+  if (suffix.startsWith("/avatars/")) {
+    return `${publicBase}/file/${bucket}${suffix}`;
+  }
+  return url;
 }
 
 async function uploadToB2(cfg: B2Config, key: string, image: LoadedImage): Promise<StoreResult> {
@@ -230,8 +248,6 @@ async function uploadToB2(cfg: B2Config, key: string, image: LoadedImage): Promi
   }
 }
 
-// ---- dev local-file fallback ----
-
 const GENERATED_DIR = process.env.GENERATED_DIR || path.join(process.cwd(), ".tmp", "generated");
 
 function storeLocally(image: LoadedImage, uid: string, requestId: string): StoreResult {
@@ -245,11 +261,7 @@ function storeLocally(image: LoadedImage, uid: string, requestId: string): Store
   }
 }
 
-/**
- * Persists a generated image and returns its public URL
- * (ImageStorage.store_avatar_image/3). When B2 is disabled, returns the source
- * unchanged for non-data URLs, or persists data URLs locally for dev.
- */
+/** Persists a generated image and returns its public URL. */
 export async function storeAvatarImage(source: string, uid: string, requestId: string): Promise<StoreResult> {
   const config = b2Config();
 
@@ -258,11 +270,9 @@ export async function storeAvatarImage(source: string, uid: string, requestId: s
   }
 
   if (config.mode === "disabled") {
-    // Faithful passthrough for already-hosted images.
     if (source.startsWith("http://") || source.startsWith("https://")) return { ok: true, url: source };
-    // Dev: persist data URLs / base64 locally so they survive reloads.
     const loaded = await loadImage(source);
-    if (!loaded.ok) return { ok: true, url: source }; // last-resort passthrough
+    if (!loaded.ok) return { ok: true, url: source };
     return storeLocally(loaded.image, uid, requestId);
   }
 

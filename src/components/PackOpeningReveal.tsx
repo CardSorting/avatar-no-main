@@ -32,6 +32,26 @@ interface BatchFetchResponse {
   estimatedWaitTime?: number;
 }
 
+function applyBatchJobUpdate(
+  event: string,
+  payload: { imageUrl?: string; error?: string; status?: string },
+  setImageUrl: (url: string) => void,
+  setStatus: (status: string) => void,
+  setError: (error: string | null) => void,
+): void {
+  const completed = event === "avatar_completed" || event === "generation_completed";
+  const failed = event === "avatar_failed" || event === "generation_failed";
+  if (completed) {
+    if (payload.imageUrl) setImageUrl(payload.imageUrl);
+    setStatus("completed");
+  } else if (failed) {
+    if (payload.error) setError(payload.error);
+    setStatus("failed");
+  } else if (event === "batch_progress" && payload.status) {
+    setStatus(payload.status);
+  }
+}
+
 function statusLabel(status: string, error: string | null, countdown: number, opened: boolean): string {
   if (opened && countdown > 0 && status !== "failed") {
     return `Revealing in ${countdown}s...`;
@@ -69,17 +89,9 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
     batch.id ? [`batch:${batch.id}`] : [],
     (e: StreamEvent) => {
       const payload = (e.payload ?? {}) as { imageUrl?: string; error?: string; status?: string; estimatedWaitTime?: number };
-      if (e.event === "generation_completed") {
-        if (payload.imageUrl) setImageUrl(payload.imageUrl);
-        setStatus("completed");
-      } else if (e.event === "generation_failed") {
-        if (payload.error) setError(payload.error);
-        setStatus("failed");
-      } else if (e.event === "batch_progress" && payload.status) {
-        setStatus(payload.status);
-        if (typeof payload.estimatedWaitTime === "number" && payload.estimatedWaitTime > 0) {
-          setCountdown(payload.estimatedWaitTime);
-        }
+      applyBatchJobUpdate(e.event, payload, setImageUrl, setStatus, setError);
+      if (e.event === "batch_progress" && typeof payload.estimatedWaitTime === "number" && payload.estimatedWaitTime > 0) {
+        setCountdown(payload.estimatedWaitTime);
       }
     },
     opened && Boolean(batch.id) && !done,

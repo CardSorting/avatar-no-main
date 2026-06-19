@@ -1,6 +1,5 @@
 /**
  * Batch + job data model and quota limits for multi-job orchestration.
- * Port of legacy Elixir batches/{batch,avatar_job,limits}.ex.
  */
 
 export type JobStatus =

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { GACHA_DATA_DIR } from "../../config";
+import { upgradeLegacyCdnUrl } from "../../generation/image-storage";
 import type { AvatarJob, Batch } from "./model";
 
 /**
@@ -37,7 +38,19 @@ function readFileRecords(): Record<string, BatchRecord> {
     const p = filePath();
     if (!fs.existsSync(p)) return {};
     const json = JSON.parse(fs.readFileSync(p, "utf8")) as { batches?: Record<string, BatchRecord> };
-    return json.batches ?? {};
+    const records = json.batches ?? {};
+    let migrated = false;
+    for (const record of Object.values(records)) {
+      for (const job of record.jobs) {
+        const upgraded = upgradeLegacyCdnUrl(job.imageUrl);
+        if (upgraded !== job.imageUrl) {
+          job.imageUrl = upgraded;
+          migrated = true;
+        }
+      }
+    }
+    if (migrated) writeFileRecords(records);
+    return records;
   } catch {
     return {};
   }
@@ -87,7 +100,19 @@ export async function flushBatches(): Promise<void> {
 /** Loads all persisted batch records (cold-start hydration / recovery). */
 export async function loadAllRecords(): Promise<BatchRecord[]> {
   if (isFirestore()) {
-    return (await bStore()).loadAll();
+    const records = await (await bStore()).loadAll();
+    for (const record of records) {
+      let recordMigrated = false;
+      for (const job of record.jobs) {
+        const upgraded = upgradeLegacyCdnUrl(job.imageUrl);
+        if (upgraded !== job.imageUrl) {
+          job.imageUrl = upgraded;
+          recordMigrated = true;
+        }
+      }
+      if (recordMigrated) persistRecord(record);
+    }
+    return records;
   }
   return Object.values(readFileRecords());
 }

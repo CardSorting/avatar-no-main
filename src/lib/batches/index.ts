@@ -37,17 +37,8 @@ export interface CreateBatchOpts {
   pullId?: string;
 }
 
-/** Legacy recovery/persistence functions are now no-ops as all batches use unified orchestration. */
-export async function flushLegacyBatches(): Promise<void> {}
-
-export async function ensureLegacyBatchesHydrated(): Promise<void> {}
-
-export async function recoverLegacyBatches(): Promise<{ recovered: number; finalized: number }> {
-  return { recovered: 0, finalized: 0 };
-}
-
 /**
- * Creates a batch by delegating to the unified orchestration engine.
+ * Creates a batch via the orchestration engine.
  */
 export function createBatch(userId: string, specs: JobSpec[], opts: CreateBatchOpts = {}): Batch {
   const result = createOrchestratedBatch(
@@ -88,7 +79,7 @@ export function createBatch(userId: string, specs: JobSpec[], opts: CreateBatchO
 }
 
 /**
- * Retrieves a batch from the unified orchestration engine and maps it to the legacy format.
+ * Retrieves a batch from the orchestration engine.
  */
 export function getBatch(id: string): Batch | undefined {
   const ob = getOrchestratedBatch(id);

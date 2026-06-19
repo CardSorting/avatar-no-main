@@ -9,6 +9,7 @@ Galx (Avatar Forge) is a Next.js App Router application for prompt-led avatar ge
 | Run the app locally | [Development guide](development.md) |
 | Contribute code, content, or docs | [Contributing](contributing.md) |
 | Deploy to production | [Production](production.md) |
+| Fix blank generated avatars / CDN DNS | [CDN and DNS setup](cdn-dns.md) |
 | Review CI | [CI](ci.md) |
 | Understand sign-in | [Authentication](authentication.md) |
 | Learn gacha pulls and rotation | [Gacha system](gacha-system.md) |

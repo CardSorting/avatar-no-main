@@ -6,9 +6,8 @@ import Link from "next/link";
 import { useEventStream, type StreamEvent } from "@/hooks/useEventStream";
 
 /**
- * Live generation reveal via SSE (replaces the polling loop and the LiveView
- * reveal subscription). Subscribes to the batch topic and reacts to
- * generation_completed / generation_failed / batch_progress events.
+ * Live generation reveal via SSE. Subscribes to the batch topic and reacts to
+ * avatar_completed / avatar_failed / batch_progress events.
  */
 export function BatchReveal({
   batchId,
@@ -31,10 +30,10 @@ export function BatchReveal({
     [`batch:${batchId}`],
     (e: StreamEvent) => {
       const payload = (e.payload ?? {}) as { imageUrl?: string; error?: string; status?: string };
-      if (e.event === "generation_completed") {
+      if (e.event === "avatar_completed" || e.event === "generation_completed") {
         if (payload.imageUrl) setImageUrl(payload.imageUrl);
         setStatus("completed");
-      } else if (e.event === "generation_failed") {
+      } else if (e.event === "avatar_failed" || e.event === "generation_failed") {
         if (payload.error) setError(payload.error);
         setStatus("failed");
       } else if (e.event === "batch_progress" && payload.status) {

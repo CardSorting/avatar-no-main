@@ -31,7 +31,7 @@ Recommended:
 |----------|---------|
 | `APP_HOST` | Public hostname used by deployment helper |
 | `VERIFY_FIREBASE_SIGNATURE` | `true` |
-| `B2_*` | CDN-backed generated image storage |
+| `B2_*` | CDN-backed generated image storage — see [CDN and DNS setup](cdn-dns.md) |
 | `SETTLE_CRON_SECRET` | Protect `/api/internal/settle` |
 
 Generate a session secret with:
@@ -71,7 +71,7 @@ Marketplace, batch, registry, stock, saved listing, price history, welfare, and 
 - [ ] Open `/forge` and create a pull
 - [ ] Check `/api/gacha/rotation`
 - [ ] Create a test listing and bid with two Firebase users
-- [ ] Confirm generated images use B2 URLs in production
+- [ ] Confirm generated images use B2 URLs in production ([CDN/DNS checklist](cdn-dns.md#verify-the-setup))
 - [ ] Confirm `/api/internal/settle` is protected by `SETTLE_CRON_SECRET`
 
 ## Gacha Catalog Deploys
@@ -81,6 +81,7 @@ Character JSON and portraits under `collection/gacha/` ship with the release art
 ## Related
 
 - [Development](development.md)
+- [CDN and DNS setup](cdn-dns.md)
 - [Authentication](authentication.md)
 - [Marketplace](marketplace.md)
 - [CI](ci.md)

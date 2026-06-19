@@ -45,13 +45,22 @@ export function useEventStream(
       }
     };
 
-    // Known event names emitted by the server (batch + gacha + marketplace).
+    // Known event names emitted by the server (batch orchestration, gacha, marketplace).
     const eventNames = [
       "message",
       "generation_started",
       "generation_completed",
       "generation_failed",
+      "avatar_started",
+      "avatar_completed",
+      "avatar_failed",
+      "avatar_queued",
+      "batch_started",
       "batch_progress",
+      "batch_completed",
+      "batch_failed",
+      "batch_cancelled",
+      "collection_tier_completed",
       "pull_collected",
       "bid_placed",
       "outbid",

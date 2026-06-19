@@ -102,6 +102,7 @@ npm run clean
 | API returns 401 | Missing or expired bearer token | Refresh Firebase ID token |
 | Pull fails “reference image missing” | Portrait PNG absent | Add `collection/gacha/media/<id>.png` |
 | No generated images | Missing `OPENROUTER_API_KEY` | Set key or use `OPENROUTER_MOCK=1` |
+| Avatar pull completes but image blank | Wrong CDN path and/or stale batch URL; SSE event mismatch (fixed in app) | [Root cause checklist](cdn-dns.md#root-cause-checklist-investigated); restart dev server; or comment out `B2_*` for local `/generated/` URLs |
 | Marketplace empty after restart | Local file store reset or not seeded | Create listings through `/marketplace/sell` or API |
 
 ## Manual QA
