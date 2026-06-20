@@ -2,7 +2,7 @@
   "name": "avatar-forge",
   "private": true,
   "version": "0.1.0",
-  "description": "Galx — Avatar Forge. Next.js app for gacha avatar generation and marketplace flows.",
+  "description": "GALX — sealed gacha avatars and character-centric marketplace (Next.js).",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -1,4 +1,4 @@
-# Galx — Avatar Forge
+# GALX
 
 Prompt-led avatar generation with sealed-case gacha pulls, Firebase authentication, SSE updates, and a character-centric auction marketplace. The app is now a Next.js App Router + TypeScript codebase.
 

@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     const status =
       result.error === "insufficient_credits"
         ? 402
-        : result.error === "sold_out"
+        : result.error === "sold_out" || result.error === "rotation_exhausted"
           ? 409
           : result.error === "missing_character_image"
             ? 422

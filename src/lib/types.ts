@@ -1,5 +1,5 @@
 /**
- * Shared domain types for the Avatar Forge gacha + marketplace systems.
+ * Shared domain types for the GALX gacha + marketplace systems.
  *
  * Ported from the Elixir typespecs in:
  *   - legacy Elixir gacha/catalog.ex   (@type variation / character_meta / index)
@@ -94,6 +94,16 @@ export interface BannerCharacter {
   stockPercent: number;
   status: "live" | "sold_out";
   statusLabel: string;
+  bannerStatus?: "featured" | "up_next" | "waiting" | "sold_out";
+  bannerStatusLabel?: string;
+  featuredNow?: boolean;
+}
+
+export interface RotationScheduleEntry {
+  cycleNumber: number;
+  categoryLabel: string;
+  characterNames: string[];
+  status: "live" | "up_next" | "later";
 }
 
 export interface RateTable {
@@ -102,6 +112,15 @@ export interface RateTable {
   sr: number;
   r: number;
   label: string;
+}
+
+export interface TimeRemaining {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  label: string;
+  compactLabel: string;
 }
 
 export interface RotationBanner {
@@ -117,13 +136,24 @@ export interface RotationBanner {
   perCycle: number;
   rosterSize: number;
   secondsRemaining: number;
+  cycleStartsAt: number;
+  cycleEndsAt: number;
+  cycleDurationSeconds: number;
+  timeRemaining: TimeRemaining;
+  schedulePreview: RotationScheduleEntry[];
+  effectiveRates: Record<string, number>;
   activeCharacterIds: string[];
+  /** Featured characters on the current banner (up to 3). */
+  featured: BannerCharacter[];
+  /** Next cycle preview. */
+  upcoming: BannerCharacter[];
   characters: BannerCharacter[];
   pullSummary: {
     liveCollections: number;
     featuredCollections: number;
     featuredSlots: number;
     canPull: boolean;
+    rotationExhausted?: boolean;
     statusLabel: string;
     oddsLabel: string;
     rateTable: RateTable;
@@ -131,6 +161,8 @@ export interface RotationBanner {
   poolSummary: {
     featuredSlots: number;
     featuredSlotsLabel: string;
+    offRotationSlots: number;
+    offRotationSlotsLabel: string;
   };
   rateTable: RateTable;
 }
@@ -143,6 +175,7 @@ export interface RecentPull {
   characterName: string;
   variationName: string;
   imageUrl: string | null;
+  tier?: RarityTier;
   collectedAt: string;
   timeAgoLabel: string;
   featuredPull: boolean;

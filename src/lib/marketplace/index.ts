@@ -133,6 +133,25 @@ export function recentSales(limit = 12): Array<Record<string, unknown>> {
   }));
 }
 
+/** Active auctions ending within the next hour, soonest first. */
+export function endingSoonAuctions(limit = 4): Array<Record<string, unknown>> {
+  const names = characterNameIndex();
+  const now = Date.now();
+  return store
+    .listAllAuctions({ status: "active" })
+    .filter(isActive)
+    .filter((a) => {
+      const ms = new Date(a.endsAt).getTime() - now;
+      return ms > 0 && ms <= 3600 * 1000;
+    })
+    .sort((a, b) => a.endsAt.localeCompare(b.endsAt))
+    .slice(0, limit)
+    .map((a) => ({
+      ...auctionToMap(a),
+      characterName: names.get(a.characterId) ?? a.characterId,
+    }));
+}
+
 function attachNames(auctions: Auction[]): Array<Record<string, unknown>> {
   const names = characterNameIndex();
   return auctions.map((a) => ({ ...auctionToMap(a), characterName: names.get(a.characterId) ?? a.characterId }));

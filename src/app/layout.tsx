@@ -5,14 +5,29 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { currentUser } from "@/lib/firebase/session";
 import { getUserCredits } from "@/lib/credits";
 import { ensureHydrated } from "@/lib/store";
+import { BRAND, brandTitle } from "@/lib/branding";
 
 /**
  * Root layout. Replaces legacy Phoenix components/layouts/{root,app}.html.heex.
  */
 export const metadata: Metadata = {
-  title: "Galx — Avatar Forge",
-  description:
-    "Prompt-led avatar generation with sealed-case gacha pulls and a character-centric auction marketplace.",
+  title: {
+    default: brandTitle(),
+    template: brandTitle("%s"),
+  },
+  description: BRAND.description,
+  applicationName: BRAND.name,
+  appleWebApp: { title: BRAND.name },
+  openGraph: {
+    siteName: BRAND.name,
+    title: BRAND.name,
+    description: BRAND.shortDescription,
+  },
+  twitter: {
+    card: "summary",
+    title: BRAND.name,
+    description: BRAND.shortDescription,
+  },
   icons: { icon: "/favicon.png" },
 };
 

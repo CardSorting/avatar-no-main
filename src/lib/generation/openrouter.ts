@@ -126,8 +126,8 @@ async function requestOpenRouter(
       headers: {
         authorization: `Bearer ${key}`,
         "content-type": "application/json",
-        "http-referer": process.env.OPENROUTER_HTTP_REFERER || "https://avatar-forge.local",
-        "x-title": "galx.ai",
+        "http-referer": process.env.OPENROUTER_HTTP_REFERER || "https://galx.app",
+        "x-title": "GALX",
       },
       body,
     });

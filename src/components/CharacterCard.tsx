@@ -1,13 +1,29 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { BannerCharacter } from "@/lib/types";
 
-/** Character collection card with stock status. Mirrors gacha_components.ex card. */
-export function CharacterCard({ character }: { character: BannerCharacter }) {
-  return (
+const BANNER_BADGE_CLASS: Record<NonNullable<BannerCharacter["bannerStatus"]>, string> = {
+  featured: "bg-neon/90 text-white",
+  up_next: "bg-gold/20 text-gold",
+  waiting: "bg-black/70 text-gray-400",
+  sold_out: "bg-black/70 text-gray-400",
+};
+
+/** Character collection card with stock + optional banner rotation status. */
+export function CharacterCard({
+  character,
+  href,
+}: {
+  character: BannerCharacter;
+  href?: string;
+}) {
+  const bannerBadge = character.bannerStatus ? character.bannerStatusLabel : null;
+  const stockBadge = character.statusLabel;
+
+  const card = (
     <div className="group overflow-hidden rounded-xl border border-edge bg-panel transition hover:border-neon">
       <div className="relative aspect-square bg-panelMuted">
         {character.imageUrl ? (
-          // The portrait route streams PNGs from collection/gacha/media.
           <Image
             src={character.imageUrl}
             alt={character.name}
@@ -19,17 +35,24 @@ export function CharacterCard({ character }: { character: BannerCharacter }) {
             unoptimized
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-xs text-gray-600">
-            No portrait
-          </div>
+          <div className="flex h-full items-center justify-center text-xs text-gray-600">No portrait</div>
         )}
-        <span
-          className={`absolute right-2 top-2 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
-            character.exhausted ? "bg-black/70 text-gray-400" : "bg-neon/80 text-white"
-          }`}
-        >
-          {character.statusLabel}
-        </span>
+        <div className="absolute right-2 top-2 flex flex-col items-end gap-1">
+          {bannerBadge && character.bannerStatus && (
+            <span
+              className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${BANNER_BADGE_CLASS[character.bannerStatus]}`}
+            >
+              {bannerBadge}
+            </span>
+          )}
+          <span
+            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+              character.exhausted ? "bg-black/70 text-gray-400" : "bg-neon/80 text-white"
+            }`}
+          >
+            {stockBadge}
+          </span>
+        </div>
       </div>
       <div className="p-3">
         <p className="truncate text-sm font-medium text-white" title={character.name}>
@@ -46,4 +69,14 @@ export function CharacterCard({ character }: { character: BannerCharacter }) {
       </div>
     </div>
   );
+
+  if (href) {
+    return (
+      <Link href={href} className="block">
+        {card}
+      </Link>
+    );
+  }
+
+  return card;
 }

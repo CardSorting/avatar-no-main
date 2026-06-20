@@ -54,9 +54,11 @@ export function ForgePullPanel({
         setError(
           data.error === "insufficient_credits"
             ? "Not enough credits."
-            : data.error === "sold_out"
-              ? "Every sealed case is empty."
-              : "Pull failed. Try again.",
+            : data.error === "rotation_exhausted"
+              ? "Featured cases are empty — browse all collections or wait for the next banner."
+              : data.error === "sold_out"
+                ? "Every sealed case is empty."
+                : "Pull failed. Try again.",
         );
         return;
       }
@@ -72,7 +74,7 @@ export function ForgePullPanel({
   }
 
   return (
-    <section className="mt-8 rounded-2xl border border-edge bg-panel p-6">
+    <section id="open-pack" className="mt-8 scroll-mt-24 rounded-2xl border border-edge bg-panel p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-semibold">Open a pack</h2>

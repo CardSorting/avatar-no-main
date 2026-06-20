@@ -1,100 +1,181 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import { Suspense } from "react";
 import { currentBanner } from "@/lib/gacha/rotation";
 import { recentPulls, liveStats } from "@/lib/gacha/activity";
-import { CharacterCard } from "@/components/CharacterCard";
+import { loadIndex } from "@/lib/gacha/catalog";
+import { packCost } from "@/lib/gacha/pull";
+import { browseHubs, recentSales, endingSoonAuctions } from "@/lib/marketplace";
+import { currentUser } from "@/lib/firebase/session";
+import { ensureHydrated } from "@/lib/store";
+import { BRAND, brandTitle } from "@/lib/branding";
+import { FeaturedBanner } from "@/components/gacha/FeaturedBanner";
+import { LandingScrollProgress } from "@/components/landing/LandingScrollProgress";
+import { LandingStatsTicker } from "@/components/landing/LandingStatsTicker";
+import { LandingSectionNav } from "@/components/landing/LandingSectionNav";
+import { LandingHero } from "@/components/landing/LandingHero";
+import { LandingHotCollections } from "@/components/landing/LandingHotCollections";
+import { LandingCategoryShowcase } from "@/components/landing/LandingCategoryShowcase";
+import { LandingPillars } from "@/components/landing/LandingPillars";
+import { LandingGuestPaths } from "@/components/landing/LandingGuestPaths";
+import { LandingRatePanel } from "@/components/landing/LandingRatePanel";
+import { LandingCatalogExplorer } from "@/components/landing/LandingCatalogExplorer";
+import { LandingMarketPreview } from "@/components/landing/LandingMarketPreview";
+import { LandingLiveSection } from "@/components/landing/LandingLiveSection";
+import { LandingFinalCta } from "@/components/landing/LandingFinalCta";
+import { LandingFaq } from "@/components/landing/LandingFaq";
+import { LandingStickyCta } from "@/components/landing/LandingStickyCta";
 
-/**
- * Landing page. Replaces AvatarBackendWeb.LandingLive (/).
- * Persona grid + featured banner teaser + live pull feed.
- *
- * This is a server component reading the gacha domain directly (no HTTP hop) —
- * the LiveView equivalent of mounting with forge/banner context.
- */
+export const metadata: Metadata = {
+  title: brandTitle("Sealed Gacha & Character Marketplace"),
+  description: BRAND.description,
+  openGraph: {
+    title: brandTitle(),
+    description: BRAND.shortDescription,
+  },
+};
+
 export const dynamic = "force-dynamic";
 
-export default function LandingPage() {
+function bannerPayload(banner: ReturnType<typeof currentBanner>) {
+  return {
+    featured: banner.featured,
+    upcoming: banner.upcoming,
+    featuredCategoryLabel: banner.featuredCategoryLabel,
+    cycleLabel: banner.cycleLabel,
+    cycleIndex: banner.cycleIndex,
+    cycleTotal: banner.cycleTotal,
+    secondsRemaining: banner.secondsRemaining,
+    cycleEndsAt: banner.cycleEndsAt,
+    cycleDurationSeconds: banner.cycleDurationSeconds,
+    timeRemaining: banner.timeRemaining,
+    spotlightCharacterId: banner.spotlightCharacterId,
+    pullSummary: banner.pullSummary,
+    poolSummary: banner.poolSummary,
+    schedulePreview: banner.schedulePreview,
+  };
+}
+
+export default async function LandingPage() {
+  await ensureHydrated();
+  const user = await currentUser();
   const banner = currentBanner();
+  const index = loadIndex();
   const stats = liveStats();
   const pulls = recentPulls(8);
-  const featured = banner.characters.slice(0, 12);
+  const cost = packCost();
+  const cardsPerCase = index.boosterCase.totalCards;
+
+  const roster = banner.characters;
+  const featuredIds = banner.featured.map((c) => c.id);
+
+  const liveByCategory: Record<string, number> = {};
+  for (const c of banner.characters) {
+    if (!c.exhausted) {
+      liveByCategory[c.category] = (liveByCategory[c.category] ?? 0) + 1;
+    }
+  }
+
+  const hubs = browseHubs();
+  const withListings = hubs.filter((h) => h.activeAuctions > 0);
+  const trending = withListings.slice(0, 4);
+  const sales = recentSales(6);
+  const endingSoon = endingSoonAuctions(4);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      {/* Hero */}
-      <section className="rounded-2xl border border-edge bg-gradient-to-br from-panel to-ink p-8 shadow-glow">
-        <p className="text-xs uppercase tracking-[0.3em] text-neonSoft">{banner.cycleLabel}</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-          {banner.headline}
-        </h1>
-        <p className="mt-3 max-w-2xl text-gray-400">{banner.subheadline}</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="/forge"
-            className="rounded-lg bg-neon px-5 py-2.5 font-medium text-white shadow-glow transition hover:bg-neonSoft"
-          >
-            Open the Forge
-          </Link>
-          <Link
-            href="/marketplace"
-            className="rounded-lg border border-edge px-5 py-2.5 font-medium text-gray-200 transition hover:border-neon"
-          >
-            Browse Marketplace
-          </Link>
-        </div>
-        <dl className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <Stat label="Cards remaining" value={stats.cardsRemaining.toLocaleString()} />
-          <Stat label="Total cards" value={stats.totalCards.toLocaleString()} />
-          <Stat label="Characters" value={stats.characters.toLocaleString()} />
-          <Stat label="Live collections" value={stats.featuredLive.toLocaleString()} />
-        </dl>
-      </section>
+    <>
+      <LandingScrollProgress />
+      <LandingStatsTicker
+        initialStats={stats}
+        cycleEndsAt={banner.cycleEndsAt}
+        initialSeconds={banner.secondsRemaining}
+        categoryLabel={banner.featuredCategoryLabel}
+      />
+      <LandingSectionNav />
 
-      {/* Rates */}
-      <section className="mt-6 rounded-xl border border-edge bg-panel p-4 text-sm text-gray-300">
-        <span className="text-gray-500">Pull rates: </span>
-        {banner.rateTable.label}
-      </section>
+      <div className="mx-auto max-w-6xl px-4 py-10 pb-24 md:pb-10">
+        <LandingHero
+          stats={stats}
+          banner={banner}
+          packCost={cost}
+          cardsPerCase={cardsPerCase}
+          user={user}
+        />
 
-      {/* Persona grid */}
-      <section className="mt-10">
-        <h2 className="mb-4 text-lg font-semibold">Featured collections</h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {featured.map((c) => (
-            <CharacterCard key={c.id} character={c} />
-          ))}
-        </div>
-      </section>
+        <LandingGuestPaths user={user} />
 
-      {/* Live pull feed */}
-      <section className="mt-10">
-        <h2 className="mb-4 text-lg font-semibold">Live pulls</h2>
-        {pulls.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-edge bg-panel/50 p-6 text-center text-sm text-gray-500">
-            No pulls yet — be the first to open a pack in the Forge.
-          </p>
-        ) : (
-          <ul className="flex flex-wrap gap-2">
-            {pulls.map((p) => (
-              <li
-                key={p.id}
-                className="rounded-lg border border-edge bg-panel px-3 py-2 text-xs text-gray-300"
-              >
-                <span className="text-white">{p.displayName}</span>
-                <span className="ml-2 text-gray-500">{p.timeAgoLabel}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    </div>
+        <section id="explore" className="scroll-mt-28 mt-14 space-y-10">
+          <FeaturedBanner initial={bannerPayload(banner)} forgeHref={user ? "/forge" : "/login"} />
+          <LandingCategoryShowcase categories={index.categories} liveByCategory={liveByCategory} />
+          <LandingHotCollections
+            characters={roster}
+            spotlightId={banner.spotlightCharacterId}
+            excludeIds={featuredIds}
+          />
+        </section>
+
+        <LandingLiveSection
+          initialPulls={pulls.map((p) => ({
+            id: p.id,
+            displayName: p.displayName,
+            imageUrl: p.imageUrl,
+            timeAgoLabel: p.timeAgoLabel,
+            tier: p.tier,
+            featuredPull: p.featuredPull,
+          }))}
+          initialStats={stats}
+        />
+
+        <LandingPillars />
+
+        <Suspense fallback={<CatalogSkeleton />}>
+          <LandingCatalogExplorer characters={roster} categories={index.categories} />
+        </Suspense>
+
+        <LandingRatePanel
+          rates={banner.rateTable}
+          oddsLabel={banner.pullSummary.oddsLabel}
+          effectiveRates={banner.effectiveRates}
+        />
+
+        <LandingMarketPreview
+          trending={trending}
+          sales={sales}
+          endingSoon={endingSoon}
+          listingsCount={withListings.length}
+        />
+
+        <LandingFinalCta packCost={cost} user={user} />
+        <LandingFaq />
+      </div>
+
+      <LandingStickyCta packCost={cost} signedIn={!!user} />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            name: BRAND.name,
+            applicationCategory: "GameApplication",
+            description: BRAND.description,
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          }),
+        }}
+      />
+    </>
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function CatalogSkeleton() {
   return (
-    <div className="rounded-lg border border-edge bg-panel/60 p-3">
-      <dt className="text-xs text-gray-500">{label}</dt>
-      <dd className="mt-1 text-xl font-semibold text-white">{value}</dd>
-    </div>
+    <section className="mt-14 animate-pulse">
+      <div className="mb-6 h-8 w-48 rounded-lg bg-panel" />
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div key={i} className="aspect-square rounded-xl bg-panel" />
+        ))}
+      </div>
+    </section>
   );
 }

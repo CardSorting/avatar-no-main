@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/firebase/session";
 import { listCollection } from "@/lib/marketplace";
@@ -7,6 +8,12 @@ import { ensureHydrated } from "@/lib/store";
 import { AvatarImage } from "@/components/AvatarImage";
 import { isGeneratedAvatarUrl } from "@/lib/batches/client/preload-policy";
 import { CreditBalanceBadge } from "@/components/CreditBalanceBadge";
+import { BRAND, brandTitle } from "@/lib/branding";
+
+export const metadata: Metadata = {
+  title: brandTitle("My avatars"),
+  description: `Your ${BRAND.name} collection — owned avatars, listings, and generation status.`,
+};
 
 /**
  * "My avatars" inventory page. Replaces ForgeLive :collection (/forge/collection).

@@ -6,6 +6,8 @@
  * limit (same rule as refunds — see credits/index.ts purchaseCredits).
  */
 
+import { BRAND } from "@/lib/branding";
+
 export interface Bundle {
   id: string;
   name: string;
@@ -26,7 +28,7 @@ const DEFAULT_BUNDLES: Omit<Bundle, "stripePriceId">[] = [
   {
     id: "top_off_10k",
     name: "10K Credit Top-Off",
-    description: "Add 10,000 credits for marketplace bids and forge pulls.",
+    description: `Add 10,000 credits for ${BRAND.name} marketplace bids and forge pulls.`,
     credits: 10_000,
     priceCents: 499,
     currency: "usd",
@@ -34,7 +36,7 @@ const DEFAULT_BUNDLES: Omit<Bundle, "stripePriceId">[] = [
   {
     id: "top_off_50k",
     name: "50K Credit Top-Off",
-    description: "Add 50,000 credits — best value for active traders.",
+    description: `Add 50,000 credits — best value for active ${BRAND.name} traders.`,
     credits: 50_000,
     priceCents: 1_999,
     currency: "usd",
@@ -42,7 +44,7 @@ const DEFAULT_BUNDLES: Omit<Bundle, "stripePriceId">[] = [
   {
     id: "top_off_200k",
     name: "200K Credit Top-Off",
-    description: "Add 200,000 credits for power collectors.",
+    description: `Add 200,000 credits for power ${BRAND.name} collectors.`,
     credits: 200_000,
     priceCents: 6_999,
     currency: "usd",

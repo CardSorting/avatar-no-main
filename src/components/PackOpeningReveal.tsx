@@ -11,6 +11,7 @@ import { TierChip } from "./TierChip";
 import { usePackReveal } from "@/hooks/usePackReveal";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { clearImagePreloadCache } from "@/lib/batches/client/image-preload-cache";
+import { BRAND } from "@/lib/branding";
 import type { RarityTier } from "@/lib/types";
 
 interface PackOpeningRevealProps {
@@ -82,7 +83,7 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
             <div className="absolute inset-x-0 top-0 h-10 border-b border-white/10 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.18)_0_8px,rgba(255,255,255,0.04)_8px_16px)]" />
             <div className="absolute inset-x-0 bottom-0 h-10 border-t border-white/10 bg-[repeating-linear-gradient(90deg,rgba(255,209,102,0.2)_0_8px,rgba(255,255,255,0.04)_8px_16px)]" />
             <div className="absolute inset-x-7 top-16 rounded-lg border border-gold/50 bg-black/25 px-4 py-5 text-center">
-              <p className="text-3xl font-black tracking-[0.2em] text-white">GALX</p>
+              <p className="text-3xl font-black tracking-[0.2em] text-white">{BRAND.name}</p>
               <p className="mt-2 text-xs font-semibold uppercase tracking-[0.28em] text-gold">Avatar Booster</p>
             </div>
             <div className="absolute inset-x-8 bottom-20 rounded-lg border border-white/10 bg-black/30 px-4 py-4">

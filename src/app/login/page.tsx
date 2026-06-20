@@ -2,6 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
+import { BRAND } from "@/lib/branding";
 import { signInWithGoogle } from "@/lib/firebase/client";
 
 /**
@@ -29,7 +31,8 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col items-center px-4 py-20 text-center">
-      <h1 className="text-2xl font-semibold">Sign in to Galx</h1>
+      <BrandLogo size="lg" showTagline className="mb-8" />
+      <h1 className="text-2xl font-semibold">Sign in to {BRAND.name}</h1>
       <p className="mt-2 text-sm text-gray-400">
         Continue with Google to open packs, collect avatars, and trade on the marketplace.
       </p>

@@ -316,9 +316,13 @@ export function pick(
   featuredCategory: string | null = null,
   spotlightCharacterId: string | null = null,
   uid: string | null = null,
+  allowedCharacterIds: Set<string> | null = null,
 ): { characterId: string; variation: Variation; tier: RarityTier } | null {
   const index = loadIndex();
-  const slots = availableSlots();
+  let slots = availableSlots();
+  if (allowedCharacterIds && allowedCharacterIds.size > 0) {
+    slots = slots.filter(([characterId]) => allowedCharacterIds.has(characterId));
+  }
   if (slots.length === 0) return null;
   const ctx = buildContext(uid, index, featuredCategory);
   const entries = buildEntries(index, slots, featuredCategory, spotlightCharacterId, ctx);

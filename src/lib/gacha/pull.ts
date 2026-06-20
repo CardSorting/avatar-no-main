@@ -49,7 +49,12 @@ export type PullResult =
     }
   | {
       ok: false;
-      error: "sold_out" | "insufficient_credits" | "catalog_unavailable" | "missing_character_image";
+      error:
+        | "sold_out"
+        | "rotation_exhausted"
+        | "insufficient_credits"
+        | "catalog_unavailable"
+        | "missing_character_image";
     };
 
 /** Pack cost = generate cost for the catalog model (Gacha.pack_cost/0). */
@@ -79,10 +84,16 @@ export function createPull(uid: string): PullResult {
     return { ok: false, error: "insufficient_credits" };
   }
 
-  // 2. Pick from current stock with banner spotlight rate-up (Gacha.pick_pair/2)
+  // 2. Pick from featured banner stock only (Gacha.pick_pair/2)
   const banner = currentBanner();
-  const picked = pick(banner.featuredCategory, banner.spotlightCharacterId, uid);
-  if (!picked) return { ok: false, error: "sold_out" };
+  const featuredIds = new Set(banner.featured.map((c) => c.id));
+  const picked = pick(banner.featuredCategory, banner.spotlightCharacterId, uid, featuredIds);
+  if (!picked) {
+    if (banner.pullSummary.rotationExhausted) {
+      return { ok: false, error: "rotation_exhausted" };
+    }
+    return { ok: false, error: "sold_out" };
+  }
 
   const character = findCharacter(picked.characterId);
   if (!character) return { ok: false, error: "sold_out" };
@@ -145,8 +156,9 @@ export function createPull(uid: string): PullResult {
     characterName: character.name,
     variationName: picked.variation.name,
     imageUrl: referencePortrait,
+    tier: picked.tier,
     collectedAt: new Date().toISOString(),
-    featuredPull: character.category === banner.featuredCategory,
+    featuredPull: featuredIds.has(character.id),
   });
 
   recordWelfarePull(uid, picked.tier);

@@ -7,7 +7,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Galx landing visual system (dark, neon-accented).
+        // GALX landing visual system (dark, neon-accented).
         ink: "#07070b",
         panel: "#101019",
         panelMuted: "#16161f",
