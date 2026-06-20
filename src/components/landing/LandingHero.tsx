@@ -1,7 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { HeroCountdownStat } from "@/components/landing/HeroCountdownStat";
 import { BRAND } from "@/lib/branding";
 import type { BannerCharacter, LiveStats, RotationBanner, SessionUser } from "@/lib/types";
+
+const HERO_SPLASH = "/hero-splash.png";
 
 export function LandingHero({
   stats,
@@ -27,7 +30,24 @@ export function LandingHero({
     >
       <div className="absolute inset-0 bg-gradient-to-br from-neon/10 via-panel to-ink" />
       <div className="landing-grid absolute inset-0 opacity-30" aria-hidden />
-      <div className="relative p-8 lg:p-12">
+
+      <div className="pointer-events-none absolute inset-0 lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[52%]">
+        <Image
+          src={HERO_SPLASH}
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 1024px) 52vw, 100vw"
+          className="object-cover object-[65%_center] lg:object-center"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-panel via-panel/90 to-panel/40 lg:via-panel/70 lg:to-transparent"
+          aria-hidden
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent lg:from-ink/50 lg:via-transparent lg:to-ink/20" aria-hidden />
+      </div>
+
+      <div className="relative p-8 lg:max-w-[58%] lg:p-12">
         <p className="text-[10px] font-semibold uppercase tracking-[0.35em] text-neonSoft">{BRAND.name}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Badge>Sealed inventory</Badge>
