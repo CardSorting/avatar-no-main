@@ -10,7 +10,7 @@ import { GenerationStatusFooter } from "./GenerationStatusFooter";
 import { TierChip } from "./TierChip";
 import { usePackReveal } from "@/hooks/usePackReveal";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { clearImagePreloadCache } from "@/lib/batches/client/image-preload-cache";
+import { clearImagePreloadCache, markImagePreloadFailed } from "@/lib/batches/client/image-preload-cache";
 import { BRAND } from "@/lib/branding";
 import type { RarityTier } from "@/lib/types";
 
@@ -106,7 +106,7 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
                   preloaded={reveal.showGenerated && reveal.imageReady}
                   onLoadError={(failedUrl) => {
                     if (reveal.generatedUrl && failedUrl === reveal.generatedUrl) {
-                      clearImagePreloadCache(failedUrl);
+                      markImagePreloadFailed(failedUrl);
                       setImageRenderFailed(true);
                     }
                   }}

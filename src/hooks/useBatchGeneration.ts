@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { useBatchGenerationStore } from "@/lib/batches/client/subscription-store";
 import {
   initialBatchGenerationState,
@@ -42,13 +43,17 @@ export function useBatchGeneration(options: UseBatchGenerationOptions): BatchGen
     enabled = true,
   } = options;
 
-  const initial = initialBatchGenerationState({
-    status: initialStatus,
-    imageUrl: initialImageUrl,
-    error: initialError,
-    estimatedWaitTime: initialEstimatedWaitTime,
-    progress: initialProgress,
-  });
+  const initial = useMemo(
+    () =>
+      initialBatchGenerationState({
+        status: initialStatus,
+        imageUrl: initialImageUrl,
+        error: initialError,
+        estimatedWaitTime: initialEstimatedWaitTime,
+        progress: initialProgress,
+      }),
+    [initialStatus, initialImageUrl, initialError, initialEstimatedWaitTime, initialProgress],
+  );
 
   return useBatchGenerationStore(batchId, initial, Boolean(enabled && batchId));
 }

@@ -5,6 +5,7 @@ import { BatchFetchError, fetchBatchGenerationState } from "./api";
 import {
   BATCH_POLL_MS_CONNECTED,
   BATCH_POLL_MS_DISCONNECTED,
+  BATCH_COMPLETED_NO_IMAGE_MAX_POLLS,
 } from "./constants";
 import { clearImagePreloadCache } from "./image-preload-cache";
 import {
@@ -57,6 +58,7 @@ class BatchGenerationSubscription {
   private crossTabCleanup: (() => void) | undefined;
   private lastEventKey: string | null = null;
   private transportActive = false;
+  private completedNoImagePolls = 0;
 
   private state: BatchGenerationState;
   fetchError: string | null = null;
@@ -114,9 +116,14 @@ class BatchGenerationSubscription {
   }
 
   reset(initial: BatchGenerationState): void {
+    const nextKey = initialFingerprint(initial);
+    const prevKey = initialFingerprint(this.state);
+    const unchanged = nextKey === prevKey && this.fetchError === null;
     this.state = initial;
     this.fetchError = null;
     this.lastEventKey = null;
+    this.completedNoImagePolls = 0;
+    if (unchanged) return;
     this.notify();
     if (this.refCount > 0) {
       this.stopTransport();
@@ -133,7 +140,15 @@ class BatchGenerationSubscription {
   }
 
   private shouldTrack(): boolean {
-    return shouldTrackBatchGeneration(this.state, this.enabled);
+    if (!shouldTrackBatchGeneration(this.state, this.enabled)) return false;
+    if (
+      this.state.status === "completed" &&
+      !this.state.imageUrl &&
+      this.completedNoImagePolls >= BATCH_COMPLETED_NO_IMAGE_MAX_POLLS
+    ) {
+      return false;
+    }
+    return true;
   }
 
   private startTransport(): void {
@@ -315,6 +330,11 @@ class BatchGenerationSubscription {
         }
         this.state = reconcileBatchGenerationState(this.state, incoming);
         this.fetchError = null;
+        if (this.state.status === "completed" && !this.state.imageUrl) {
+          this.completedNoImagePolls += 1;
+        } else {
+          this.completedNoImagePolls = 0;
+        }
         this.notify();
         this.syncTabsAfterRest(wasTerminal);
         if (!this.shouldTrack()) this.stopTransport();

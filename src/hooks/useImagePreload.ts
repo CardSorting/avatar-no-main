@@ -64,6 +64,7 @@ export function useImagePreload(url: string | null | undefined): {
           retryTimer = setTimeout(load, IMAGE_PRELOAD_RETRY_BASE_MS * 2 ** (attempt - 1));
         } else {
           markImagePreloadFailed(url);
+          setReady(false);
           setFailed(true);
         }
       };

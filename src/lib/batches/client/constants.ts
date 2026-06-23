@@ -7,6 +7,9 @@ export const BATCH_POLL_MS_CONNECTED = 4000;
 /** REST poll interval when SSE is disconnected (backup transport). */
 export const BATCH_POLL_MS_DISCONNECTED = 1200;
 
+/** Stop polling completed batches with no imageUrl after this many REST attempts. */
+export const BATCH_COMPLETED_NO_IMAGE_MAX_POLLS = 45;
+
 /** SSE reconnect backoff base (ms). */
 export const SSE_RECONNECT_BASE_MS = 1000;
 

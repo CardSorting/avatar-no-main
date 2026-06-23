@@ -34,15 +34,19 @@ export function AvatarImage({
   );
 
   useEffect(() => {
-    if (!resolvedSrc) {
+    const next = src ?? fallbackSrc ?? null;
+    if (!next) {
       setCurrentSrc(null);
       setLoaded(false);
       return;
     }
-    const cached = preloaded || isImagePreloaded(resolvedSrc);
-    setCurrentSrc(resolvedSrc);
-    setLoaded(cached);
-  }, [fallbackSrc, preloaded, resolvedSrc, src]);
+    setCurrentSrc(next);
+    setLoaded(preloaded || isImagePreloaded(next));
+  }, [src, fallbackSrc]);
+
+  useEffect(() => {
+    if (preloaded && currentSrc) setLoaded(true);
+  }, [preloaded, currentSrc]);
 
   if (!currentSrc) {
     return (
