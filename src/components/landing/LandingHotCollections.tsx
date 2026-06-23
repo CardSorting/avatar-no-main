@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { PortraitImage } from "@/components/PortraitImage";
 import Link from "next/link";
 import { useRef } from "react";
 import type { BannerCharacter } from "@/lib/types";
@@ -61,12 +61,10 @@ export function LandingHotCollections({
             >
               <div className="relative aspect-[4/5] bg-panelMuted">
                 {c.imageUrl && (
-                  <Image
+                  <PortraitImage
                     src={c.imageUrl}
                     alt={c.name}
-                    fill
                     sizes="240px"
-                    unoptimized
                     className="object-cover transition duration-500 group-hover:scale-105"
                   />
                 )}

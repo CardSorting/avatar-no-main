@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PortraitImage } from "@/components/PortraitImage";
 import Link from "next/link";
 import type { BannerCharacter } from "@/lib/types";
 
@@ -24,15 +24,13 @@ export function CharacterCard({
     <div className="group overflow-hidden rounded-xl border border-edge bg-panel transition hover:border-neon">
       <div className="relative aspect-square bg-panelMuted">
         {character.imageUrl ? (
-          <Image
+          <PortraitImage
             src={character.imageUrl}
             alt={character.name}
-            fill
             sizes="(max-width: 640px) 50vw, 25vw"
             className={`object-cover transition group-hover:scale-105 ${
               character.exhausted ? "opacity-40 grayscale" : ""
             }`}
-            unoptimized
           />
         ) : (
           <div className="flex h-full items-center justify-center text-xs text-gray-600">No portrait</div>

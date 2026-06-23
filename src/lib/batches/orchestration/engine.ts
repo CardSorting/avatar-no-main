@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { handleAvatar } from "../../generation/openrouter";
+import { runBatchJobGeneration } from "../../generation/generation-dispatch";
 import { validateGenerationSpec } from "../../gacha/generation-spec";
 import { storeAvatarImage } from "../../generation/image-storage";
 import { broadcast, topics } from "../../events/bus";
@@ -375,13 +375,7 @@ async function dispatch(state: BatchState, job: AvatarJob): Promise<void> {
 
   const requestId = `${state.batch.id}_${job.id}`;
   try {
-    const gen = await handleAvatar({
-      action: "generate",
-      prompt: job.prompt,
-      model: job.model ?? undefined,
-      referenceImage: job.referenceImage,
-      generationMode: job.generationMode ?? undefined,
-    });
+    const gen = await runBatchJobGeneration(state, job, requestId);
     if (!gen.ok) {
       report(state.batch.id, job.id, "failed", { error: gen.error });
       return;

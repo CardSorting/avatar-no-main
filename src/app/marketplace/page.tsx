@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { PortraitImage } from "@/components/PortraitImage";
 import { browseHubs, recentSales } from "@/lib/marketplace";
 import { ensureHydrated } from "@/lib/store";
 
@@ -43,12 +43,10 @@ export default async function MarketplacePage() {
           >
             <div className="relative aspect-square bg-panelMuted">
               {hub.imageUrl && (
-                <Image
+                <PortraitImage
                   src={hub.imageUrl}
                   alt={hub.characterName}
-                  fill
                   sizes="(max-width: 640px) 50vw, 25vw"
-                  unoptimized
                   className="object-cover transition group-hover:scale-105"
                 />
               )}

@@ -1,7 +1,7 @@
 "use client";
 
+import { PortraitImage } from "@/components/PortraitImage";
 import { useState } from "react";
-import Image from "next/image";
 import { useEventStream, type StreamEvent } from "@/hooks/useEventStream";
 import { TierChip } from "./TierChip";
 import { StreamConnectionIndicator } from "./StreamConnectionIndicator";
@@ -77,7 +77,12 @@ export function LiveActivityFeed({
                 }`}
               >
                 {p.imageUrl && (
-                  <Image src={p.imageUrl} alt="" fill unoptimized className="object-cover" sizes="56px" />
+                  <PortraitImage
+                    src={p.imageUrl}
+                    alt=""
+                    sizes="56px"
+                    className="object-cover"
+                  />
                 )}
               </div>
               <div className="min-w-0 flex-1">
@@ -112,7 +117,9 @@ export function LiveActivityFeed({
           }`}
         >
           <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-panelMuted">
-            {p.imageUrl && <Image src={p.imageUrl} alt="" fill unoptimized className="object-cover" />}
+            {p.imageUrl && (
+              <PortraitImage src={p.imageUrl} alt="" sizes="40px" className="object-cover" />
+            )}
           </div>
           <div className="min-w-0">
             <p className="truncate text-xs font-medium text-white">{p.displayName}</p>

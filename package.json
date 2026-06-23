@@ -19,6 +19,12 @@
     "trigger:collection": "node scripts/trigger-collection-batch.mjs",
     "generate:mystery-placeholders": "python3 scripts/generate-mystery-placeholders.py",
     "apply:mystery-placeholders": "node scripts/apply-mystery-placeholders.mjs",
+    "generate:collection-portrait": "npx tsx scripts/generate-collection-primary-portrait.mts --next-missing",
+    "generate:collection-portrait:cron": "bash scripts/run-collection-portrait-cron.sh",
+    "generate:collection-portrait:cron:install": "bash scripts/install-collection-portrait-cron.sh",
+    "generate:collection-portrait:cron:uninstall": "bash scripts/install-collection-portrait-cron.sh --uninstall",
+    "generate:collection-portrait:daemon": "bash scripts/run-collection-portrait-daemon.sh",
+    "generate:collection-portrait:daemon:stop": "bash scripts/stop-collection-portrait-daemon.sh",
     "deploy:firebase": "node scripts/deploy-firebase.mjs"
   },
   "dependencies": {

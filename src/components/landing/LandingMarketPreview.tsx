@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PortraitImage } from "@/components/PortraitImage";
 import Link from "next/link";
 import type { CharacterHub } from "@/lib/marketplace";
 import { LandingSectionHeader } from "./LandingSectionHeader";
@@ -110,7 +110,12 @@ export function LandingMarketPreview({
               >
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-panelMuted">
                   {hub.imageUrl && (
-                    <Image src={hub.imageUrl} alt="" fill unoptimized className="object-cover transition group-hover:scale-105" />
+                    <PortraitImage
+                      src={hub.imageUrl}
+                      alt=""
+                      sizes="64px"
+                      className="object-cover transition group-hover:scale-105"
+                    />
                   )}
                 </div>
                 <div className="min-w-0 flex-1">

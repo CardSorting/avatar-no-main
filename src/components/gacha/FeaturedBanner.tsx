@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { PortraitImage } from "@/components/PortraitImage";
 import Link from "next/link";
 import { useState } from "react";
 import { useEventStream, type StreamEvent } from "@/hooks/useEventStream";
@@ -107,9 +107,13 @@ export function FeaturedBanner({
       </div>
 
       <div className="landing-carousel flex snap-x snap-mandatory gap-4 overflow-x-auto p-5 scrollbar-none sm:grid sm:snap-none sm:grid-cols-3 sm:overflow-visible sm:p-6">
-        {featured.map((c) => (
+        {featured.map((c, index) => (
           <div key={c.id} className="w-[min(85vw,280px)] shrink-0 snap-center sm:w-auto">
-            <FeaturedCard character={c} spotlight={c.id === banner.spotlightCharacterId} />
+            <FeaturedCard
+              character={c}
+              spotlight={c.id === banner.spotlightCharacterId}
+              priority={index === 0}
+            />
           </div>
         ))}
       </div>
@@ -188,7 +192,15 @@ function ScheduleStatusPill({ status }: { status: RotationScheduleEntry["status"
   );
 }
 
-function FeaturedCard({ character, spotlight }: { character: BannerCharacter; spotlight: boolean }) {
+function FeaturedCard({
+  character,
+  spotlight,
+  priority = false,
+}: {
+  character: BannerCharacter;
+  spotlight: boolean;
+  priority?: boolean;
+}) {
   const badge = character.bannerStatusLabel ?? character.statusLabel;
 
   return (
@@ -200,12 +212,11 @@ function FeaturedCard({ character, spotlight }: { character: BannerCharacter; sp
     >
       <div className="relative aspect-[4/5] bg-panelMuted">
         {character.imageUrl && (
-          <Image
+          <PortraitImage
             src={character.imageUrl}
             alt={character.name}
-            fill
             sizes="(max-width: 640px) 85vw, 33vw"
-            unoptimized
+            priority={priority}
             className={`object-cover transition duration-500 group-hover:scale-105 ${
               character.exhausted ? "grayscale" : ""
             }`}
