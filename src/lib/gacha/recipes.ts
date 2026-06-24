@@ -9,8 +9,6 @@ import type { Variation, VariationRecipe } from "../types";
  * Gacha.job_spec/2 did via CollectionRecipes.recipe_to_prompt/3.
  */
 
-const COLLECTION_BASE_PREFIX = "A close-up portrait of a";
-
 const DROP_KEYS = new Set([
   "gachaTier",
   "collectionTier",
@@ -78,18 +76,23 @@ function cleaned(recipe: VariationRecipe): Record<string, unknown> {
 
 /**
  * Builds a text-to-image prompt for characters without a custom reference portrait.
- * Used when the catalog still shows a mystery "?" silhouette.
+ * Uses archetype-neutral base (stage 1) — recipe costume applies after portrait generation.
  */
 export function recipeToPromptForMysteryCharacter(
   styleName: string,
-  recipe: VariationRecipe,
+  _recipe: VariationRecipe,
   characterName: string,
 ): string {
-  const parts = [
-    `${COLLECTION_BASE_PREFIX} ${characterName} in the ${styleName} look.`,
-    ...recipeSections(cleaned(recipe)),
-  ];
-  return parts.join(" ");
+  return [
+    `1girl, solo, portrait, upper body, looking at viewer.`,
+    `A close-up head-and-shoulders portrait of ${characterName}.`,
+    `Original anime fantasy character with subtle ${styleName} archetype energy — neutral before costume overlay.`,
+    "Living anime character portrait — not a figurine, collectible figure, statue, or sculpture on a stand.",
+    "Simple casual neckline clothing only — no armor, horns, or themed costume yet.",
+    "Background: smooth soft gradient only.",
+    "Head-and-shoulders portrait with both shoulders visible.",
+    "Square 1:1 solo avatar portrait, masterpiece, best quality, highly detailed.",
+  ].join(" ");
 }
 
 /**
@@ -103,16 +106,23 @@ export function recipeToPrompt(
   characterName = "the character",
 ): string {
   const parts = [
-    `Transform this portrait of ${characterName} into the ${styleName} look.`,
-    "Preserve face identity, bone structure, and pose from the reference image.",
+    `Transform this portrait into ${styleName} gacha collectible PFP style.`,
+    `Preserve ${characterName}'s exact face, bone structure, hairstyle, eye color, and pose from the reference image.`,
+    "Edit scope: apply recipe costume, accessories, VFX, and background only — do not replace or genericize the character.",
     ...recipeSections(cleaned(recipe)),
   ];
   return parts.join(" ");
 }
 
-/** Builds a tier-1 text-to-image base prompt (CollectionRecipes.collection_base_prompt/2). */
-export function collectionBasePrompt(recipeId: string, recipe: VariationRecipe): string {
+/** Archetype-neutral base prompt (stage 1). Recipe overlay is applied in a separate edit pass. */
+export function collectionBasePrompt(recipeId: string, _recipe?: VariationRecipe): string {
   const subject = humanizeRecipeId(recipeId).toLowerCase();
-  const sections = recipeSections(cleaned(recipe));
-  return [`${COLLECTION_BASE_PREFIX} ${subject}.`, ...sections].join(" ");
+  return [
+    "1girl, solo, portrait, upper body, looking at viewer.",
+    `A close-up head-and-shoulders portrait of an original anime fantasy character embodying ${subject} archetype energy — neutral before costume overlay.`,
+    "Living anime character portrait — not a figurine or statue.",
+    "Simple casual neckline clothing only.",
+    "Background: smooth soft gradient only.",
+    "Square 1:1 solo avatar portrait, masterpiece, best quality, highly detailed.",
+  ].join(" ");
 }

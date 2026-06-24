@@ -9,6 +9,26 @@ import { generateAdminImage } from "./admin-generation";
 const GEMINI_EDIT_MODEL =
   process.env.GEMINI_EDIT_MODEL?.trim() || process.env.BATCH_EDIT_MODEL?.trim() || DEFAULT_MODEL;
 
+const COLLECTION_BASE_MODEL =
+  process.env.COLLECTION_BASE_MODEL?.trim() || "anima";
+
+const COLLECTION_ANIMA_DEFAULTS = {
+  steps: 30,
+  cfg: 4.5,
+  scheduler: "FlowMatchEuler",
+} as const;
+
+function collectionBaseAdminParams(modelId: string) {
+  if (modelId === "anima" || modelId === "fwaun" || modelId === "kiwimix") {
+    return COLLECTION_ANIMA_DEFAULTS;
+  }
+  return {};
+}
+
+const COLLECTION_BASE_NEGATIVE =
+  process.env.COLLECTION_BASE_NEGATIVE?.trim() ||
+  "full body, wide shot, bust sculpture, figurine, statue, pedestal, mannequin, heavy costume, armor, pauldrons, horns, crown, busy background, watermark, text, low quality, blurry face";
+
 interface BatchJobsView {
   jobs: Map<string, AvatarJob>;
 }
@@ -46,8 +66,11 @@ export async function runBatchJobGeneration(
   if (isCollectionStyleBase(state, job)) {
     return generateAdminImage({
       prompt: job.prompt,
+      modelId: COLLECTION_BASE_MODEL,
       aspectRatio: "1:1",
+      negativePrompt: COLLECTION_BASE_NEGATIVE,
       idempotencyKey: requestId.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 120),
+      ...collectionBaseAdminParams(COLLECTION_BASE_MODEL),
     });
   }
 

@@ -4,13 +4,16 @@ import path from "node:path";
 
 export const root = path.resolve(import.meta.dirname, "..");
 export const mediaDir = path.join(root, "collection/gacha/media");
+export const basesDir = path.join(root, "collection/gacha/bases");
 export const progressPath = path.join(root, ".tmp/gacha/portrait-generation-progress.json");
 export const claimsDir = path.join(root, ".tmp/gacha/portrait-claims");
 
 export type PortraitCandidate = {
   characterId: string;
   recipeId: string;
-  prompt: string;
+  basePrompt: string;
+  editPrompt: string;
+  baseSeed: number;
   category: string;
 };
 
@@ -69,7 +72,12 @@ export function invalidateMysteryCandidateCache(): void {
 
 export async function listMysteryCandidates(force = false): Promise<PortraitCandidate[]> {
   if (!force && cachedMysteryCandidates) return cachedMysteryCandidates;
-  const { loadRecipes, collectionBasePrompt } = await import("./collection-recipes-lib.mjs");
+  const {
+    loadRecipes,
+    buildGachaArchetypeBasePrompt,
+    buildGachaRecipeEditPrompt,
+  } = await import("./collection-recipes-lib.mjs");
+  const { gachaBaseSeedForId } = await import("./pfp-prompt-shared.mjs");
   const { recipeIdToCharacterId } = await import("./gacha-catalog-lib.mjs");
   const { isMysteryPlaceholderPortrait } = await import("../src/lib/gacha/mystery-portrait.ts");
 
@@ -89,7 +97,18 @@ export async function listMysteryCandidates(force = false): Promise<PortraitCand
       candidates.push({
         characterId,
         recipeId: edit.id,
-        prompt: collectionBasePrompt(edit.id, edit.recipe),
+        basePrompt: buildGachaArchetypeBasePrompt({
+          categoryId: category.id,
+          recipeId: edit.id,
+        }),
+        editPrompt: buildGachaRecipeEditPrompt({
+          recipeId: edit.id,
+          recipe: edit.recipe,
+          categoryId: category.id,
+          variation: "base",
+          seed: edit.id,
+        }),
+        baseSeed: gachaBaseSeedForId(characterId),
         category: category.id,
       });
     }
@@ -164,76 +183,128 @@ export async function generatePortraitForCandidate(
     adminGenerationConfigured,
     generateAdminImage,
     downloadImageBytes,
-    buildPickForModel,
     ADMIN_FAST_FALLBACK_MODEL,
   } = await import("../src/lib/generation/admin-generation.ts");
+  const { handleAvatar } = await import("../src/lib/generation/openrouter.ts");
+  const {
+    buildGachaBaseNegativePrompt,
+    COLLECTION_BASE_MODEL,
+    COLLECTION_EDIT_MODEL,
+    COLLECTION_PROMPT_REVISION,
+    collectionBaseGenerationParams,
+  } = await import("./pfp-prompt-shared.mjs");
 
   if (!adminGenerationConfigured()) {
     return { ok: false, error: "ADMIN_GENERATION_KEY is not configured", remaining: 0 };
+  }
+
+  const openRouterKey = process.env.OPENROUTER_API_KEY?.trim();
+  const openRouterMock = process.env.OPENROUTER_MOCK === "1";
+  if (!openRouterKey && !openRouterMock) {
+    return { ok: false, error: "OPENROUTER_API_KEY is required for recipe edit stage", remaining: 0 };
   }
 
   const candidates = await listMysteryCandidates();
   const remaining = candidates.length;
 
   if (log) {
-    console.log("Collection primary portrait (one character)");
+    console.log("Collection primary portrait (base-edit pipeline)");
     console.log("  character:", target.characterId);
     console.log("  category:", target.category);
     console.log("  recipe:", target.recipeId);
   }
 
-  let pick = await lockedNextAdminModelPick(target.category);
-  if (log) {
-    console.log("  model:", pick.modelId, "(admin API, combo queue)");
-    if (pick.steps) console.log("  steps:", pick.steps, "cfg:", pick.cfg, "scheduler:", pick.scheduler);
-  }
-
   const started = Date.now();
-  const idempotencyKey = `portrait_${target.characterId}`;
+  const basePath = path.join(basesDir, `${target.characterId}.webp`);
+  let baseReferenceUrl: string | null = null;
 
-  async function tryGenerate(modelPick: typeof pick) {
-    return generateAdminImage({
-      prompt: target.prompt,
-      modelId: modelPick.modelId,
-      aspectRatio: "1:1",
-      steps: modelPick.steps,
-      cfg: modelPick.cfg,
-      scheduler: modelPick.scheduler,
-      seed: modelPick.seed,
-      promptPrefix: modelPick.promptPrefix,
-      promptSuffix: modelPick.promptSuffix,
-      negativePrompt: modelPick.negativePrompt,
-      idempotencyKey,
-    });
+  function localImageDataUrl(filePath: string): string {
+    const body = fs.readFileSync(filePath);
+    const ext = path.extname(filePath).toLowerCase();
+    const mime = ext === ".png" ? "image/png" : "image/webp";
+    return `data:${mime};base64,${body.toString("base64")}`;
   }
 
-  async function tryGenerateWithRetry(modelPick: typeof pick) {
-    let result = await tryGenerate(modelPick);
-    let attempts = 0;
-    while (!result.ok && /rate_limited/i.test(result.error) && attempts < 200) {
-      attempts += 1;
-      await new Promise((r) => setTimeout(r, 200));
-      result = await tryGenerate(modelPick);
+  if (fs.existsSync(basePath)) {
+    if (log) console.log("  base: reuse cached", basePath);
+    baseReferenceUrl = localImageDataUrl(basePath);
+  } else {
+    const baseModel = COLLECTION_BASE_MODEL;
+    if (log) console.log("  base:", baseModel, "(seed", target.baseSeed, ")");
+
+    async function tryBaseGenerate(modelId: string) {
+      return generateAdminImage({
+        prompt: target.basePrompt,
+        negativePrompt: buildGachaBaseNegativePrompt(),
+        modelId,
+        aspectRatio: "1:1",
+        seed: target.baseSeed,
+        idempotencyKey: `gacha_portrait_${target.characterId}_base_${COLLECTION_PROMPT_REVISION}_s${target.baseSeed}`,
+        category: target.category,
+        ...collectionBaseGenerationParams(modelId),
+      });
     }
-    return result;
+
+    async function tryBaseWithRetry(modelId: string) {
+      let result = await tryBaseGenerate(modelId);
+      let attempts = 0;
+      while (!result.ok && /rate_limited/i.test(result.error) && attempts < 200) {
+        attempts += 1;
+        await new Promise((r) => setTimeout(r, 200));
+        result = await tryBaseGenerate(modelId);
+      }
+      return result;
+    }
+
+    let baseGen = await tryBaseWithRetry(baseModel);
+    if (!baseGen.ok && baseModel !== ADMIN_FAST_FALLBACK_MODEL) {
+      if (log) console.log("  base retry:", ADMIN_FAST_FALLBACK_MODEL);
+      baseGen = await tryBaseWithRetry(ADMIN_FAST_FALLBACK_MODEL);
+    }
+
+    if (!baseGen.ok) {
+      await lockedUpdateProgress((progress) => {
+        progress.failed[target.characterId] = `base:${baseGen.error}`;
+      });
+      return { ok: false, characterId: target.characterId, error: baseGen.error, remaining };
+    }
+
+    const baseDownload = await downloadImageBytes(baseGen.imageUrl);
+    if (!baseDownload.ok) {
+      await lockedUpdateProgress((progress) => {
+        progress.failed[target.characterId] = `base_download:${baseDownload.error}`;
+      });
+      return {
+        ok: false,
+        characterId: target.characterId,
+        error: baseDownload.error,
+        remaining,
+      };
+    }
+
+    fs.mkdirSync(basesDir, { recursive: true });
+    fs.writeFileSync(basePath, baseDownload.body);
+    baseReferenceUrl = baseGen.imageUrl;
+    if (log) console.log("  base OK →", basePath);
   }
 
-  let gen = await tryGenerateWithRetry(pick);
-  if (!gen.ok && pick.modelId !== ADMIN_FAST_FALLBACK_MODEL) {
-    if (log) console.log("  retry:", ADMIN_FAST_FALLBACK_MODEL, "(fast fallback)");
-    pick = buildPickForModel(ADMIN_FAST_FALLBACK_MODEL);
-    pick.seed = Math.floor(Math.random() * 2_147_483_647);
-    gen = await tryGenerateWithRetry(pick);
-  }
+  if (log) console.log("  edit:", COLLECTION_EDIT_MODEL);
+  const editResult = await handleAvatar({
+    action: "generate",
+    prompt: target.editPrompt,
+    model: COLLECTION_EDIT_MODEL,
+    referenceImage: baseReferenceUrl ?? localImageDataUrl(basePath),
+    generationMode: "image_to_image",
+  });
 
-  if (!gen.ok) {
+  if (!editResult.ok) {
     await lockedUpdateProgress((progress) => {
-      progress.failed[target.characterId] = gen.error;
+      progress.failed[target.characterId] = `edit:${editResult.error}`;
     });
-    return { ok: false, characterId: target.characterId, error: gen.error, remaining };
+    return { ok: false, characterId: target.characterId, error: editResult.error, remaining };
   }
 
-  const downloaded = await downloadImageBytes(gen.imageUrl);
+  const downloaded = await downloadImageBytes(editResult.imageUrl);
   if (!downloaded.ok) {
     await lockedUpdateProgress((progress) => {
       progress.failed[target.characterId] = downloaded.error;
@@ -268,7 +339,7 @@ export async function generatePortraitForCandidate(
     ok: true,
     characterId: target.characterId,
     elapsedSec,
-    modelId: pick.modelId,
+    modelId: COLLECTION_BASE_MODEL,
     remaining: remaining - 1,
   };
 }

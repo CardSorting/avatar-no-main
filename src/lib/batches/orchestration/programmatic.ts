@@ -25,7 +25,7 @@ const DEFAULT_MAX_VARIABLES = 20;
 const DEFAULT_MAX_VALUES_PER_VARIABLE = 100;
 const DEFAULT_MAX_MATRIX_ROWS = 100;
 const DEFAULT_MAX_COLLECTION_TIERS = 8;
-const DEFAULT_MAX_EDITS_PER_TIER = 50;
+const DEFAULT_MAX_EDITS_PER_TIER = 128;
 const PLACEHOLDER = /\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/g;
 
 export interface ExpandOpts {

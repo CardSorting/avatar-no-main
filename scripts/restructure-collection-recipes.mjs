@@ -10,6 +10,7 @@ import {
   categoryMeta,
   recipesPath,
   loadRecipes,
+  buildGachaCategoryBasePrompt,
 } from './collection-recipes-lib.mjs';
 
 const recipes = loadRecipes();
@@ -27,7 +28,7 @@ const categories = Object.entries(categoryAssignments).map(([id, editIds]) => {
     id,
     name: meta.name,
     description: meta.description,
-    basePrompt: meta.basePrompt,
+    basePrompt: buildGachaCategoryBasePrompt(id),
     collectionTiers: [
       {
         tier: 1,
@@ -54,8 +55,11 @@ if (unassigned.length > 0) {
 }
 
 const next = {
-  basePrompt: recipes.basePrompt,
-  model: recipes.model,
+  promptStrategy: 'base_edit_character_then_recipe',
+  baseModel: 'anima',
+  editModel: 'google/gemini-2.5-flash-image',
+  basePrompt: buildGachaCategoryBasePrompt('mythic_beasts'),
+  model: 'google/gemini-2.5-flash-image',
   categories,
 };
 

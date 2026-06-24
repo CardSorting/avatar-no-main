@@ -1,6 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  buildGachaArchetypeBasePrompt,
+  buildGachaBaseNegativePrompt,
+  buildGachaCategoryBasePrompt,
+  categoryVariationToneForEdit,
+  collectionBaseGenerationParams,
+  COLLECTION_BASE_MODEL,
+  COLLECTION_EDIT_MODEL,
+  COLLECTION_PROMPT_REVISION,
+  humanizeRecipeId,
+  sentence,
+} from './pfp-prompt-shared.mjs';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const recipesPath = path.join(rootDir, 'scripts/collection-recipes.json');
@@ -1638,36 +1650,68 @@ export function listCategoryVariationLayers(category) {
 
 export const COLLECTION_BASE_PREFIX = 'A close-up portrait of a';
 
-export function humanizeRecipeId(recipeId) {
-  return recipeId
-    .replace(/^pfp_/, '')
-    .split('_')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(' ');
+export {
+  buildGachaArchetypeBasePrompt,
+  buildGachaBaseNegativePrompt,
+  buildGachaCategoryBasePrompt,
+  collectionBaseGenerationParams,
+  COLLECTION_BASE_MODEL,
+  COLLECTION_EDIT_MODEL,
+  COLLECTION_PROMPT_REVISION,
+  humanizeRecipeId,
+};
+
+const VARIATION_FRAMING = {
+  base: 'Standard collectible PFP tier, clean face-forward presentation, restrained VFX, accessories clearly readable, single focal accessory emphasis.',
+  ascended:
+    'Ascended prestige PFP tier, elevated rim lighting on hair and shoulders, injected prestige accessory and VFX accents, richer costume embroidery and jewel gleam, still unobstructed face.',
+  mythic:
+    'Mythic masterwork PFP tier, transcendent aura halo, prestige accessory constellation, signature spirit motifs orbiting the temples, intensified eyes and prismatic highlights, maximum prestige — face remains centered and fully visible.',
+};
+
+/** Stage 2 — apply gacha recipe costume, accessories, VFX, and background via image edit. */
+export function buildGachaRecipeEditPrompt({
+  recipeId,
+  recipe,
+  categoryId = '',
+  variation = 'base',
+  seed = '',
+  characterName = null,
+}) {
+  const subject = characterName || humanizeRecipeId(recipeId);
+  const tone = categoryVariationToneForEdit(categoryId, variation);
+
+  const parts = [
+    `Transform this portrait into ${recipeId} gacha collectible PFP style.`,
+    `Preserve ${subject}'s exact face, bone structure, hairstyle, eye color, and pose from the reference image.`,
+    sentence(VARIATION_FRAMING[variation] || VARIATION_FRAMING.base),
+    tone ? sentence(`${tone} tier treatment`) : null,
+    ...recipePromptSections(recipe, { variation, seed }).map((line) => sentence(line)),
+    sentence(
+      'Edit scope: apply recipe costume, accessories, VFX, and background only — do not replace or genericize the character',
+    ),
+  ];
+
+  return parts.filter(Boolean).join(' ');
 }
 
+/** Legacy single-shot T2I prompt (forge mystery fallback). Prefer base-edit pipeline for generation. */
 export function collectionBasePrompt(recipeId, recipe) {
-  const subject = humanizeRecipeId(recipeId).toLowerCase();
-
-  return [
-    `${COLLECTION_BASE_PREFIX} ${subject}.`,
-    ...recipePromptSections(recipe),
-  ]
-    .filter(Boolean)
-    .join(' ');
+  return buildGachaArchetypeBasePrompt({ categoryId: '', recipeId });
 }
 
-export function recipeToPrompt(id, recipe, { mode = 'transform' } = {}) {
-  if (mode === 'base') {
-    return collectionBasePrompt(id, recipe);
+export function recipeToPrompt(id, recipe, { mode = 'transform', categoryId = '', variation = 'base', seed = '' } = {}) {
+  if (mode === 'base' || mode === 'archetype_base') {
+    return buildGachaArchetypeBasePrompt({ categoryId, recipeId: id, seed: seed || id });
   }
 
-  return [
-    `Transform this portrait into ${id} PFP style. Preserve face identity, bone structure, and pose from the base image.`,
-    ...recipePromptSections(recipe),
-  ]
-    .filter(Boolean)
-    .join(' ');
+  return buildGachaRecipeEditPrompt({
+    recipeId: id,
+    recipe,
+    categoryId,
+    variation,
+    seed: seed || id,
+  });
 }
 
 export function loadRecipes(filePath = recipesPath) {
@@ -1687,7 +1731,7 @@ export function loadGachaRecipeCategories(recipes = loadRecipes()) {
       id: category.id,
       name: category.name,
       description: category.description,
-      basePrompt: category.basePrompt || recipes.basePrompt || null,
+      basePrompt: buildGachaCategoryBasePrompt(category.id),
       variationLayers: listCategoryVariationLayers(category),
       recipes: listTierOneRecipeEdits(category).map((edit) => ({
         id: edit.id,
@@ -1718,17 +1762,50 @@ export function listCategories(recipes) {
   });
 }
 
-function resolveStyleEdit(edit, tier = 1) {
+function tierVariation(tier) {
+  if (tier === 2) return 'ascended';
+  if (tier === 3) return 'mythic';
+  return 'base';
+}
+
+function resolveStyleEdit(edit, tier = 1, categoryId = '') {
   if (edit.prompt) return edit;
   if (edit.recipe) {
-    const mode = tier === 1 ? 'base' : 'transform';
+    const variation = tierVariation(tier);
     return {
       id: edit.id,
-      prompt: recipeToPrompt(edit.id, edit.recipe, { mode }),
+      prompt: buildGachaRecipeEditPrompt({
+        recipeId: edit.id,
+        recipe: edit.recipe,
+        categoryId,
+        variation,
+        seed: edit.id,
+      }),
       recipe: edit.recipe,
     };
   }
   return edit;
+}
+
+export function enrichRecipesForBaseEdit(recipes) {
+  return {
+    ...recipes,
+    promptStrategy: 'base_edit_character_then_recipe',
+    promptRevision: COLLECTION_PROMPT_REVISION,
+    baseModel: COLLECTION_BASE_MODEL,
+    editModel: COLLECTION_EDIT_MODEL,
+    baseNegativePrompt: buildGachaBaseNegativePrompt(),
+    categories: (recipes.categories || []).map((category) => ({
+      ...category,
+      basePrompt: buildGachaCategoryBasePrompt(category.id),
+      collectionTiers: (category.collectionTiers || []).map((tier) => ({
+        ...tier,
+        styleEdits: (tier.styleEdits || []).map((edit) =>
+          resolveStyleEdit(edit, tier.tier, category.id),
+        ),
+      })),
+    })),
+  };
 }
 
 export function buildCategorySpec(recipes, categoryId) {
@@ -1739,11 +1816,13 @@ export function buildCategorySpec(recipes, categoryId) {
 
   const spec = {
     prompt:
-      process.env.COLLECTION_BASE_PROMPT ||
-      category.basePrompt ||
-      recipes.basePrompt ||
-      'A close-up portrait of a fantasy character, cinematic lighting, detailed digital art style',
-    model: process.env.BATCH_MODEL || recipes.model || 'google/gemini-2.5-flash-image',
+      process.env.COLLECTION_BASE_PROMPT || buildGachaCategoryBasePrompt(category.id),
+    baseNegativePrompt: buildGachaBaseNegativePrompt(),
+    baseModel: COLLECTION_BASE_MODEL,
+    editModel: COLLECTION_EDIT_MODEL,
+    promptStrategy: 'base_edit_character_then_recipe',
+    promptRevision: COLLECTION_PROMPT_REVISION,
+    model: process.env.BATCH_MODEL || recipes.editModel || COLLECTION_EDIT_MODEL,
     category: category.id,
     categoryName: category.name,
   };
@@ -1751,12 +1830,16 @@ export function buildCategorySpec(recipes, categoryId) {
   if (Array.isArray(category.collectionTiers) && category.collectionTiers.length > 0) {
     spec.collectionTiers = category.collectionTiers.map((tier) => ({
       ...tier,
-      styleEdits: (tier.styleEdits || []).map((edit) => resolveStyleEdit(edit, tier.tier)),
+      styleEdits: (tier.styleEdits || []).map((edit) =>
+        resolveStyleEdit(edit, tier.tier, category.id),
+      ),
     }));
     return spec;
   }
 
-  spec.styleEdits = (category.styleEdits || []).map((edit) => resolveStyleEdit(edit, 1));
+  spec.styleEdits = (category.styleEdits || []).map((edit) =>
+    resolveStyleEdit(edit, 1, category.id),
+  );
   return spec;
 }
 
@@ -1773,13 +1856,47 @@ export function buildSpecs(recipes, { categoryId } = {}) {
       {
         prompt:
           process.env.COLLECTION_BASE_PROMPT ||
-          recipes.basePrompt ||
-          'A close-up portrait of a fantasy character, cinematic lighting, detailed digital art style',
-        model: process.env.BATCH_MODEL || recipes.model || 'google/gemini-2.5-flash-image',
+          buildGachaCategoryBasePrompt('mythic_beasts'),
+        baseNegativePrompt: buildGachaBaseNegativePrompt(),
+        baseModel: COLLECTION_BASE_MODEL,
+        editModel: COLLECTION_EDIT_MODEL,
+        promptStrategy: 'base_edit_character_then_recipe',
+        promptRevision: COLLECTION_PROMPT_REVISION,
+        model: process.env.BATCH_MODEL || recipes.editModel || COLLECTION_EDIT_MODEL,
         styleEdits: legacyEdits,
       },
     ];
   }
 
   return selected.map((id) => buildCategorySpec(recipes, id));
+}
+
+/**
+ * Estimates total jobs for a collection program spec (base + tiered edits).
+ * Tier 2/3 edits fan out from every parent in the previous tier.
+ */
+export function estimateCollectionBatchJobs(spec) {
+  const tiers = spec.collectionTiers || [];
+  if (tiers.length === 0) {
+    return 1 + (spec.styleEdits?.length || 0);
+  }
+
+  const sorted = [...tiers].sort((a, b) => a.tier - b.tier);
+  let parents = 1;
+  let total = 1;
+
+  for (const tier of sorted) {
+    const editsPerParent = tier.styleEdits?.length || 0;
+    const tierJobs = parents * editsPerParent;
+    total += tierJobs;
+    parents = tierJobs;
+  }
+
+  return total;
+}
+
+export function maxEditsInAnyTier(spec) {
+  const tiers = spec.collectionTiers || [];
+  if (tiers.length === 0) return spec.styleEdits?.length || 0;
+  return Math.max(...tiers.map((tier) => tier.styleEdits?.length || 0));
 }

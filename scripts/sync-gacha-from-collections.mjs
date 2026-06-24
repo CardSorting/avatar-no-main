@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadRecipes, recipesPath } from './collection-recipes-lib.mjs';
+import { loadRecipes, recipesPath, enrichRecipesForBaseEdit } from './collection-recipes-lib.mjs';
 import {
   COLLECTION_BLUEPRINT_ID,
   buildCollectionBlueprint,
@@ -158,10 +158,10 @@ function writeCharacterIndex(collectionEntries, legacyEntries, blueprint) {
 }
 
 function main() {
-  const recipes = loadRecipes(recipesPath);
+  const recipes = enrichRecipesForBaseEdit(loadRecipes(recipesPath));
   const blueprint = buildCollectionBlueprint(recipes);
   const collectionDest = path.join(gachaDir, 'collection-recipes.json');
-  fs.copyFileSync(recipesPath, collectionDest);
+  fs.writeFileSync(collectionDest, `${JSON.stringify(recipes, null, 2)}\n`);
 
   const index = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
   index.categories = mergeCategories(index);

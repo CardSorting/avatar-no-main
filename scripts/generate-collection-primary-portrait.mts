@@ -1,5 +1,7 @@
 /**
- * Generate one collection tier-1 primary portrait via the Admin Generation API.
+ * Generate one collection tier-1 primary portrait via base-edit pipeline:
+ *   1. Admin API (anima) — archetype-neutral base PFP
+ *   2. Gemini edit (OpenRouter) — apply recipe costume, accessories, VFX, background
  */
 import {
   generatePortraitForCandidate,

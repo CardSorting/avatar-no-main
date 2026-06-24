@@ -136,9 +136,10 @@ export function batchLimits(): BatchLimits {
     return Number.isFinite(n) && n > 0 ? n : def;
   };
   return {
-    maxJobsPerBatch: num(process.env.BATCH_MAX_JOBS_PER_BATCH, 100),
+  // Defaults sized for one full gacha category (~110 tier-1 archetypes × 3 tiers + base ≈ 331 jobs).
+    maxJobsPerBatch: num(process.env.BATCH_MAX_JOBS_PER_BATCH, 400),
     maxCollectionTiers: num(process.env.BATCH_MAX_COLLECTION_TIERS, 8),
-    maxEditsPerTier: num(process.env.BATCH_MAX_EDITS_PER_TIER, 50),
+    maxEditsPerTier: num(process.env.BATCH_MAX_EDITS_PER_TIER, 128),
     maxPromptChars: num(process.env.BATCH_MAX_PROMPT_CHARS, 4000),
     maxGlobalConcurrency: num(process.env.BATCH_MAX_GLOBAL_CONCURRENCY, 100),
     maxPerUserConcurrency: num(process.env.BATCH_MAX_PER_USER_CONCURRENCY, 5),
