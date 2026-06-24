@@ -4,7 +4,7 @@
 
 import type { AvatarJob } from "../batches/orchestration/model";
 import { DEFAULT_MODEL, handleAvatar, type GenResult } from "./openrouter";
-import { generateAdminImage, nextAdminModel } from "./admin-generation";
+import { generateAdminImage } from "./admin-generation";
 
 const GEMINI_EDIT_MODEL =
   process.env.GEMINI_EDIT_MODEL?.trim() || process.env.BATCH_EDIT_MODEL?.trim() || DEFAULT_MODEL;
@@ -44,10 +44,8 @@ export async function runBatchJobGeneration(
   }
 
   if (isCollectionStyleBase(state, job)) {
-    const modelId = nextAdminModel();
     return generateAdminImage({
       prompt: job.prompt,
-      modelId,
       aspectRatio: "1:1",
       idempotencyKey: requestId.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 120),
     });

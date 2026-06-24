@@ -13,11 +13,10 @@ cd "$ROOT"
 
 LOG_DIR="$ROOT/.tmp/gacha/cron"
 PID_FILE="$LOG_DIR/portrait-daemon.pid"
-LOOP="$ROOT/scripts/run-collection-portrait-daemon-loop.sh"
+LOOP="$ROOT/scripts/run-collection-portrait-daemon.mts"
 LOG_FILE="$LOG_DIR/portrait-generation.log"
 
 mkdir -p "$LOG_DIR"
-chmod +x "$LOOP"
 
 if [[ -f "$PID_FILE" ]]; then
   old_pid="$(cat "$PID_FILE")"
@@ -39,7 +38,7 @@ if [[ -n "$NPX" ]]; then
   printf '%s\n' "$NPX" >"$LOG_DIR/npx.path"
 fi
 
-nohup "$LOOP" >>"$LOG_FILE" 2>&1 &
+nohup "$NPX" tsx "$LOOP" >>"$LOG_FILE" 2>&1 &
 echo $! >"$PID_FILE"
 echo "Portrait daemon started (pid $(cat "$PID_FILE"))"
 echo "Log: $LOG_FILE"

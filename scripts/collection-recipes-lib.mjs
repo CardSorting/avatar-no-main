@@ -1314,6 +1314,156 @@ export function section(label, value) {
   return parts.length ? `${label}: ${parts.join(', ')}` : null;
 }
 
+/** Structured accessory lines with PFP placement, wear order, and costume harmony. */
+export function formatAccessories(accessories, { variation = 'base', costumeText = '' } = {}) {
+  if (!accessories) return null;
+  if (typeof accessories.description === 'string') {
+    return `Accessories: ${accessories.description}. Keep accessories thumbnail-readable and never covering the eyes.`;
+  }
+
+  const slotMeta = {
+    primary: {
+      label: 'Primary accessory',
+      placement:
+        'Temple, crown, or forehead placement — must not obscure eyes, brows, or nose bridge',
+      order: 1,
+    },
+    secondary: {
+      label: 'Secondary accessory',
+      placement:
+        'Ear, cheek, or jawline placement — keep ear and cheek silhouette readable in PFP crop',
+      order: 2,
+    },
+    micro_details: {
+      label: 'Micro details',
+      placement: 'Cheekbone, brow, or lash-line accents only — subtle at 64px icon scale',
+      order: 3,
+    },
+    material_notes: {
+      label: 'Materials',
+      placement: 'Crisp material highlights with clean edges readable at avatar icon size',
+      order: 4,
+    },
+  };
+
+  const slots = [];
+  for (const [key, meta] of Object.entries(slotMeta)) {
+    const raw = accessories[key];
+    if (!raw) continue;
+    const text = typeof raw === 'string' ? raw : raw.description;
+    if (text) {
+      slots.push({
+        order: meta.order,
+        line: `${meta.label}: ${text} (${meta.placement})`,
+      });
+    }
+  }
+
+  if (!slots.length) return section('Accessories', accessories);
+
+  slots.sort((a, b) => a.order - b.order);
+  const parts = slots.map((s) => s.line);
+
+  const rules = [
+    'Accessory wear order: primary focal piece first, secondary accent second, micro details last — never stack more than two bold pieces',
+    'Accessory layout: balanced left-right weight, nothing overlapping the eyes or mouth',
+    'All accessories must sit within the head-and-shoulders PFP crop with clean silhouette',
+  ];
+
+  if (costumeText) {
+    rules.push(
+      `Costume-accessory harmony: match accessory materials and palette to the neckline costume (${costumeText})`,
+    );
+  }
+
+  const slotCount = slots.length;
+  if (slotCount >= 3) {
+    rules.push(
+      'Accessory density: keep micro details subtle so the face remains the dominant focal point at icon size',
+    );
+  } else {
+    rules.push(
+      'Accessory emphasis: make the primary accessory clearly readable at 64px avatar thumbnail scale',
+    );
+  }
+
+  if (variation === 'ascended') {
+    rules.push(
+      'Ascended accessory treatment: luminous edge-light on primary piece, prestige jewel gleam, refined metal speculars',
+    );
+  } else if (variation === 'mythic') {
+    rules.push(
+      'Mythic accessory treatment: orbital particle halo around accessories, transcendent gleam, prismatic highlights — face still fully visible',
+    );
+  }
+
+  return [...parts, ...rules].join('. ');
+}
+
+/** PFP-optimized section order: face → costume → accessories → effects → backdrop. */
+export function recipePromptSections(recipe, { variation = 'base' } = {}) {
+  if (!recipe) return [];
+
+  const costumeText =
+    typeof recipe.costume_visible_region_only?.description === 'string'
+      ? recipe.costume_visible_region_only.description
+      : '';
+
+  const expression = section('Facial expression', recipe.facial_expression);
+  const costume = section('Costume (neckline and shoulders only)', recipe.costume_visible_region_only);
+  const accessories = formatAccessories(recipe.accessories, { variation, costumeText });
+
+  const expressionAccessoryHarmony = expression && accessories
+    ? `Expression-accessory harmony: facial expression and accessories must feel cohesive, not competing for attention`
+    : null;
+
+  const ordered = [
+    expression,
+    costume,
+    accessories,
+    expressionAccessoryHarmony,
+    section('VFX (subtle, must not obscure face or accessories)', recipe.vfx_sfx),
+    section('Additional elements (background depth only, behind shoulders)', recipe.additional_elements),
+    section('Background (soft depth behind subject, lower contrast than face)', recipe.background),
+  ];
+
+  return ordered.filter(Boolean);
+}
+
+export const RECIPE_SECTION_KEYS = [
+  ['Background', 'background'],
+  ['Costume (neckline and shoulders only)', 'costume_visible_region_only'],
+  ['VFX', 'vfx_sfx'],
+  ['Additional elements', 'additional_elements'],
+  ['Facial expression', 'facial_expression'],
+];
+export function mergeRecipeLayers(base, overlay) {
+  if (!overlay) return { ...base };
+  const out = { ...base };
+  for (const [key, value] of Object.entries(overlay)) {
+    if (!value) continue;
+    if (
+      out[key] &&
+      typeof out[key] === 'object' &&
+      typeof value === 'object' &&
+      !Array.isArray(value)
+    ) {
+      out[key] = { ...out[key], ...value };
+    } else {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
+/** Category ascended (tier 2) and mythic (tier 3) recipe overlays. */
+export function listCategoryVariationLayers(category) {
+  const tiers = category.collectionTiers || [];
+  const ascended = tiers.find((t) => t.tier === 2)?.styleEdits?.[0]?.recipe ?? null;
+  const mythic = tiers.find((t) => t.tier === 3)?.styleEdits?.[0]?.recipe ?? null;
+  return { ascended, mythic };
+}
+
 export const COLLECTION_BASE_PREFIX = 'A close-up portrait of a';
 
 export function humanizeRecipeId(recipeId) {
@@ -1329,12 +1479,7 @@ export function collectionBasePrompt(recipeId, recipe) {
 
   return [
     `${COLLECTION_BASE_PREFIX} ${subject}.`,
-    section('Background', recipe.background),
-    section('Costume', recipe.costume_visible_region_only),
-    section('Accessories', recipe.accessories),
-    section('VFX', recipe.vfx_sfx),
-    section('Additional elements', recipe.additional_elements),
-    section('Facial expression', recipe.facial_expression),
+    ...recipePromptSections(recipe),
   ]
     .filter(Boolean)
     .join(' ');
@@ -1347,12 +1492,7 @@ export function recipeToPrompt(id, recipe, { mode = 'transform' } = {}) {
 
   return [
     `Transform this portrait into ${id} PFP style. Preserve face identity, bone structure, and pose from the base image.`,
-    section('Background', recipe.background),
-    section('Costume', recipe.costume_visible_region_only),
-    section('Accessories', recipe.accessories),
-    section('VFX', recipe.vfx_sfx),
-    section('Additional elements', recipe.additional_elements),
-    section('Facial expression', recipe.facial_expression),
+    ...recipePromptSections(recipe),
   ]
     .filter(Boolean)
     .join(' ');
@@ -1360,6 +1500,29 @@ export function recipeToPrompt(id, recipe, { mode = 'transform' } = {}) {
 
 export function loadRecipes(filePath = recipesPath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+}
+
+/** Tier-1 style edits that carry a declarative recipe object (PFP fields). */
+export function listTierOneRecipeEdits(category) {
+  const tierOne = (category.collectionTiers || []).find((tier) => tier.tier === 1);
+  return (tierOne?.styleEdits || category.styleEdits || []).filter((edit) => edit.recipe);
+}
+
+/** Gacha categories with tier-1 recipes and variation overlays for AnimaDex mixing. */
+export function loadGachaRecipeCategories(recipes = loadRecipes()) {
+  return (recipes.categories || [])
+    .map((category) => ({
+      id: category.id,
+      name: category.name,
+      description: category.description,
+      basePrompt: category.basePrompt || recipes.basePrompt || null,
+      variationLayers: listCategoryVariationLayers(category),
+      recipes: listTierOneRecipeEdits(category).map((edit) => ({
+        id: edit.id,
+        recipe: edit.recipe,
+      })),
+    }))
+    .filter((category) => category.recipes.length > 0);
 }
 
 export function flattenStyleEdits(recipes) {
