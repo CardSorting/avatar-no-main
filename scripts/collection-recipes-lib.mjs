@@ -1314,36 +1314,183 @@ export function section(label, value) {
   return parts.length ? `${label}: ${parts.join(', ')}` : null;
 }
 
+function stableAccentIndex(seed, modulo) {
+  let hash = 0;
+  const text = String(seed || 'accent');
+  for (let i = 0; i < text.length; i += 1) {
+    hash = (hash * 31 + text.charCodeAt(i)) >>> 0;
+  }
+  return modulo > 0 ? hash % modulo : 0;
+}
+
+/** Curated gacha-style prestige accents injected per variation tier. */
+export const PRESTIGE_ACCENTS = {
+  ascended: {
+    accessories: [
+      'gilded script filigree glowing at temples and ear rims',
+      'crown jewel forehead gem with refracted prestige light fans',
+      'floating ember crown motes and sigil accents at the hairline',
+      'verdant crest leaf filigree with living vine prestige accents',
+      'holographic foil sheen rippling across cheekbone-mounted accessories',
+    ],
+    vfx_sfx: [
+      'prismatic light fracture halo refracting rainbow edges along the silhouette',
+      'aurora ribbon light trails weaving through hair highlights only',
+      'radiant particle bloom with prestige shine across shoulders',
+      'lunar foil shimmer with cool silver prestige scanlines on hair edges',
+    ],
+    background: [
+      'deeper nocturnal contrast with moody rim shadows in the backdrop',
+      'sakura petal storm bokeh with soft pink backlight diffusion',
+      'sunspire aura pillar with golden god-rays behind the shoulders only',
+    ],
+  },
+  mythic: {
+    accessories: [
+      'orbital particle halo around temple accessories with prismatic refraction',
+      'transcendent crown jewel with spectral afterimage gleam at the forehead',
+      'mythic sigil filigree tattoos glowing at temples with prestige jewel cores',
+      'spirit-forged ear cuffs with levitating gem motes at the jawline',
+      'masterwork hairpin constellation with star-mote accents in the hair mass',
+    ],
+    vfx_sfx: [
+      'transcendent dual-tone aura with prismatic rim and orbital spirit particles',
+      'frostfire veil particles alternating icy blue and ember-orange along hair edges only',
+      'void lattice filaments forming prestige hex geometry behind the shoulders',
+      'holy radiance bloom with feather-light particles at frame edges',
+    ],
+    background: [
+      'eclipse corona framing the portrait with prestige ring geometry behind the head',
+      'cathedral stained-glass color shards refracting across the backdrop',
+      'nebula halo rings and choir-light pillars ascending behind the shoulders',
+    ],
+  },
+};
+
+export function pickPrestigeAccent(seed, variation, section) {
+  if (variation !== 'ascended' && variation !== 'mythic') return null;
+  const pool = PRESTIGE_ACCENTS[variation]?.[section];
+  if (!pool?.length) return null;
+  return pool[stableAccentIndex(`${seed}:${section}`, pool.length)];
+}
+
+function inferMaterialRenderHints(materialText) {
+  const text = String(materialText || '').toLowerCase();
+  if (!text) return null;
+  const hints = [];
+  if (/gold|bronze|silver|metal|steel|iron|obsidian|scale/.test(text)) {
+    hints.push('metallic surfaces: crisp specular highlights and clean edge reflections readable at icon size');
+  }
+  if (/gem|jewel|crystal|glass|prism/.test(text)) {
+    hints.push('gem and crystal: internal refraction and pinpoint catchlights without bloom over the eyes');
+  }
+  if (/leather|fur|feather|scale|vine|leaf|organic/.test(text)) {
+    hints.push('organic materials: tactile texture with subtle subsurface warmth, not photoreal noise');
+  }
+  if (/neon|hologram|synth|plasma|void/.test(text)) {
+    hints.push('energy materials: controlled glow confined to accessory edges, face skin remains natural');
+  }
+  return hints.length ? `Material rendering: ${hints.join('; ')}` : null;
+}
+
+function inferAccessoryBalance(primaryText, secondaryText) {
+  const primary = String(primaryText || '').toLowerCase();
+  const secondary = String(secondaryText || '').toLowerCase();
+  const left = /left|port side/.test(primary) || /left|port/.test(secondary);
+  const right = /right|starboard/.test(primary) || /right|starboard/.test(secondary);
+  if (left && !right) {
+    return 'Accessory balance: primary weight on viewer-left — keep viewer-right cheek and ear clean for silhouette readability';
+  }
+  if (right && !left) {
+    return 'Accessory balance: primary weight on viewer-right — keep viewer-left cheek and ear clean for silhouette readability';
+  }
+  if (/temple|crown|forehead/.test(primary) && /ear|cuff|cheek/.test(secondary)) {
+    return 'Accessory balance: vertical stack from temple crown piece down to ear accent — balanced bilateral weight';
+  }
+  return 'Accessory balance: distribute focal weight symmetrically left and right of the nose bridge';
+}
+
+export function formatVfxForPfp(vfx, { variation = 'base', seed = '' } = {}) {
+  const desc = vfx?.description ?? (typeof vfx === 'string' ? vfx : null);
+  if (!desc) return null;
+
+  const caps = {
+    base: 'minimal VFX at jawline and hair edges only',
+    ascended: 'moderate prestige particles, face stays sharpest',
+    mythic: 'max aura behind silhouette, eyes unobstructed',
+  };
+
+  const accent = pickPrestigeAccent(seed, variation, 'vfx_sfx');
+  const lines = [`VFX: ${desc} (${caps[variation] || caps.base})`];
+  if (accent && variation !== 'base') lines.push(`Prestige VFX: ${accent}`);
+  return lines.join('. ');
+}
+
+export function formatBackgroundForPfp(background, { variation = 'base', seed = '' } = {}) {
+  const desc = background?.description ?? (typeof background === 'string' ? background : null);
+  if (!desc) return null;
+
+  const caps = {
+    base: 'soft bokeh, lower contrast than face',
+    ascended: 'two-layer depth, motifs behind shoulders',
+    mythic: 'cinematic haze at frame edges only',
+  };
+
+  const accent = pickPrestigeAccent(seed, variation, 'background');
+  const lines = [`Background: ${desc} (${caps[variation] || caps.base})`];
+  if (accent && variation !== 'base') lines.push(`Prestige backdrop: ${accent}`);
+  return lines.join('. ');
+}
+
+/** Recipe expression eye overrides that must not replace Danbooru character eye color. */
+const RECIPE_EYE_OVERRIDES =
+  /\b(slit[- ]?pupil|golden eyes|amber eyes|luminous amber eyes|sharp golden eyes|galaxy[- ]filled eyes|glowing pact eyes|soul[- ]lit eyes|radiant sanctified eyes|luminous deep[- ]sea eyes|luminous enchanted eyes|supernatural glowing eyes|prophetic gold iris)\b/gi;
+
+function stripRecipeEyeOverrides(desc) {
+  return String(desc || '')
+    .replace(RECIPE_EYE_OVERRIDES, '')
+    .replace(/,\s*,/g, ',')
+    .replace(/,\s*and\s*,/gi, ',')
+    .replace(/^,\s*|\s*,$/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+export function formatExpressionForPfp(expression, { variation = 'base', identityLocks = null } = {}) {
+  let desc = expression?.description ?? (typeof expression === 'string' ? expression : null);
+  if (!desc) return null;
+
+  if (identityLocks?.eyes) {
+    desc = stripRecipeEyeOverrides(desc);
+  }
+
+  const tierHints = {
+    base: 'clear emotive read at thumbnail scale',
+    ascended: 'intensified expression, prestige calm',
+    mythic: 'transcendent commanding presence',
+  };
+
+  const preserve = [];
+  if (identityLocks?.eyes) preserve.push(`keep character eyes: ${identityLocks.eyes}`);
+  if (identityLocks?.hairstyle) preserve.push(`keep hairstyle: ${identityLocks.hairstyle}`);
+  if (identityLocks?.hairColor) preserve.push(`keep hair color: ${identityLocks.hairColor}`);
+
+  const tail = [tierHints[variation] || tierHints.base, ...preserve].filter(Boolean).join(', ');
+  return `Facial expression: ${desc} (${tail})`;
+}
+
 /** Structured accessory lines with PFP placement, wear order, and costume harmony. */
-export function formatAccessories(accessories, { variation = 'base', costumeText = '' } = {}) {
+export function formatAccessories(accessories, { variation = 'base', costumeText = '', seed = '', coreTags = '' } = {}) {
   if (!accessories) return null;
   if (typeof accessories.description === 'string') {
     return `Accessories: ${accessories.description}. Keep accessories thumbnail-readable and never covering the eyes.`;
   }
 
   const slotMeta = {
-    primary: {
-      label: 'Primary accessory',
-      placement:
-        'Temple, crown, or forehead placement — must not obscure eyes, brows, or nose bridge',
-      order: 1,
-    },
-    secondary: {
-      label: 'Secondary accessory',
-      placement:
-        'Ear, cheek, or jawline placement — keep ear and cheek silhouette readable in PFP crop',
-      order: 2,
-    },
-    micro_details: {
-      label: 'Micro details',
-      placement: 'Cheekbone, brow, or lash-line accents only — subtle at 64px icon scale',
-      order: 3,
-    },
-    material_notes: {
-      label: 'Materials',
-      placement: 'Crisp material highlights with clean edges readable at avatar icon size',
-      order: 4,
-    },
+    primary: { label: 'Primary', zone: 'temple or crown', order: 1 },
+    secondary: { label: 'Secondary', zone: 'ear or cheek', order: 2 },
+    micro_details: { label: 'Micro', zone: 'cheekbone or brow', order: 3 },
+    material_notes: { label: 'Materials', zone: 'accessory surfaces', order: 4 },
   };
 
   const slots = [];
@@ -1354,7 +1501,7 @@ export function formatAccessories(accessories, { variation = 'base', costumeText
     if (text) {
       slots.push({
         order: meta.order,
-        line: `${meta.label}: ${text} (${meta.placement})`,
+        line: `${meta.label} (${meta.zone}): ${text}`,
       });
     }
   }
@@ -1363,45 +1510,64 @@ export function formatAccessories(accessories, { variation = 'base', costumeText
 
   slots.sort((a, b) => a.order - b.order);
   const parts = slots.map((s) => s.line);
+  const slotCount = slots.length;
+
+  const primaryText = accessories.primary
+    ? typeof accessories.primary === 'string'
+      ? accessories.primary
+      : accessories.primary.description
+    : '';
+  const secondaryText = accessories.secondary
+    ? typeof accessories.secondary === 'string'
+      ? accessories.secondary
+      : accessories.secondary.description
+    : '';
+  const materialText = accessories.material_notes
+    ? typeof accessories.material_notes === 'string'
+      ? accessories.material_notes
+      : accessories.material_notes.description
+    : '';
 
   const rules = [
-    'Accessory wear order: primary focal piece first, secondary accent second, micro details last — never stack more than two bold pieces',
-    'Accessory layout: balanced left-right weight, nothing overlapping the eyes or mouth',
-    'All accessories must sit within the head-and-shoulders PFP crop with clean silhouette',
-  ];
+    'Wear order: primary→secondary→micro, max two bold pieces, never over eyes or mouth, within bust crop',
+    inferAccessoryBalance(primaryText, secondaryText),
+  ].filter(Boolean);
 
   if (costumeText) {
-    rules.push(
-      `Costume-accessory harmony: match accessory materials and palette to the neckline costume (${costumeText})`,
-    );
+    rules.push(`Harmonize materials with costume: ${costumeText.slice(0, 100)}`);
   }
 
-  const slotCount = slots.length;
   if (slotCount >= 3) {
-    rules.push(
-      'Accessory density: keep micro details subtle so the face remains the dominant focal point at icon size',
-    );
-  } else {
-    rules.push(
-      'Accessory emphasis: make the primary accessory clearly readable at 64px avatar thumbnail scale',
-    );
+    rules.push('Keep micro details subtle — face dominates at 64px');
   }
 
   if (variation === 'ascended') {
-    rules.push(
-      'Ascended accessory treatment: luminous edge-light on primary piece, prestige jewel gleam, refined metal speculars',
-    );
+    rules.push('Ascended: luminous edge-light and jewel gleam on accessories');
   } else if (variation === 'mythic') {
-    rules.push(
-      'Mythic accessory treatment: orbital particle halo around accessories, transcendent gleam, prismatic highlights — face still fully visible',
-    );
+    rules.push('Mythic: orbital particle halo and prismatic gleam — face fully visible');
+  }
+
+  const materialHints = inferMaterialRenderHints(materialText);
+  if (materialHints) rules.push(materialHints.replace('Material rendering: ', 'Materials: '));
+
+  const prestigeAccent = pickPrestigeAccent(seed, variation, 'accessories');
+  if (prestigeAccent && variation !== 'base') {
+    rules.push(`Prestige accent: ${prestigeAccent}`);
+  }
+
+  const tags = String(coreTags || '').toLowerCase();
+  if (/hair ornament|hairclip|twintails|long hair/.test(tags)) {
+    rules.push('Nest temple pieces into existing hairstyle volume');
   }
 
   return [...parts, ...rules].join('. ');
 }
 
 /** PFP-optimized section order: face → costume → accessories → effects → backdrop. */
-export function recipePromptSections(recipe, { variation = 'base' } = {}) {
+export function recipePromptSections(
+  recipe,
+  { variation = 'base', seed = '', coreTags = '', identityLocks = null } = {},
+) {
   if (!recipe) return [];
 
   const costumeText =
@@ -1409,12 +1575,18 @@ export function recipePromptSections(recipe, { variation = 'base' } = {}) {
       ? recipe.costume_visible_region_only.description
       : '';
 
-  const expression = section('Facial expression', recipe.facial_expression);
-  const costume = section('Costume (neckline and shoulders only)', recipe.costume_visible_region_only);
-  const accessories = formatAccessories(recipe.accessories, { variation, costumeText });
+  const expression = formatExpressionForPfp(recipe.facial_expression, { variation, identityLocks });
+  const costumeRaw = section('Costume (neckline and shoulders only)', recipe.costume_visible_region_only);
+  const costume = costumeRaw
+    ? costumeRaw.replace(
+        /^Costume \(neckline and shoulders only\):/,
+        'Costume overlay (neckline and shoulders only, keep character face and hair):',
+      )
+    : null;
+  const accessories = formatAccessories(recipe.accessories, { variation, costumeText, seed, coreTags });
 
   const expressionAccessoryHarmony = expression && accessories
-    ? `Expression-accessory harmony: facial expression and accessories must feel cohesive, not competing for attention`
+    ? 'Expression and accessories feel cohesive, face remains focal'
     : null;
 
   const ordered = [
@@ -1422,9 +1594,9 @@ export function recipePromptSections(recipe, { variation = 'base' } = {}) {
     costume,
     accessories,
     expressionAccessoryHarmony,
-    section('VFX (subtle, must not obscure face or accessories)', recipe.vfx_sfx),
-    section('Additional elements (background depth only, behind shoulders)', recipe.additional_elements),
-    section('Background (soft depth behind subject, lower contrast than face)', recipe.background),
+    formatVfxForPfp(recipe.vfx_sfx, { variation, seed }),
+    section('Additional elements', recipe.additional_elements),
+    formatBackgroundForPfp(recipe.background, { variation, seed }),
   ];
 
   return ordered.filter(Boolean);

@@ -2,10 +2,9 @@
 /**
  * Build collection-recipe × character × artist combinations for Anima model.
  *
- * Each prompt mixes:
- *   - Gacha collection PFP recipe (background, costume, accessories, VFX, expression)
- *   - Danbooru character identity (trigger + core_tags)
- *   - Artist style (@artist tag)
+ * Each combo uses a two-stage pipeline:
+ *   1. Base PFP — Danbooru character + @artist (anima, randomized composition)
+ *   2. Recipe edit — costume, accessories, VFX, background (Gemini image edit)
  *
  * Env:
  *   ANIMADEX_CHARACTERS_PER_RECIPE — characters rotated per recipe (default 1)
@@ -119,8 +118,16 @@ function main() {
         program: buildProgramRecipe(batch, { id: recipeId }),
         jobs: batch.map((combo) => ({
           id: combo.id,
-          prompt: combo.prompt,
-          negativePrompt: combo.negativePrompt,
+          pipeline: combo.pipeline,
+          basePrompt: combo.basePrompt,
+          baseNegativePrompt: combo.baseNegativePrompt,
+          baseModel: combo.baseModel,
+          baseSeed: combo.baseSeed,
+          editPrompt: combo.editPrompt,
+          editModel: combo.editModel,
+          prompt: combo.basePrompt,
+          edit: combo.editPrompt,
+          negativePrompt: combo.baseNegativePrompt,
           model: combo.model,
           steps: combo.steps,
           cfg: combo.cfg,
@@ -149,7 +156,7 @@ function main() {
   const manifest = {
     generatedAt: new Date().toISOString(),
     model: 'anima',
-    promptStrategy: 'collection_recipe_x_character_x_artist',
+    promptStrategy: 'base_edit_character_then_recipe',
     stats: built.stats,
     collections: built.collections.map((c) => ({
       id: c.id,
@@ -186,9 +193,12 @@ function main() {
     );
   }
 
-  console.log('\nSample prompt:');
+  console.log('\nSample base prompt:');
   if (built.combinations[0]) {
-    console.log(`  ${built.combinations[0].prompt.slice(0, 280)}...`);
+    const sample = built.combinations[0];
+    console.log(`  ${sample.basePrompt.slice(0, 240)}...`);
+    console.log('\nSample edit prompt:');
+    console.log(`  ${sample.editPrompt.slice(0, 240)}...`);
   }
 
   console.log('\nNext:');

@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 /**
- * Generate AnimaDex recipe×character×artist PFP portraits via Admin Generation API (anima).
+ * Generate AnimaDex recipe×character×artist PFP portraits.
  *
- * Prompts mix gacha collection recipe fields + Danbooru character + @artist style.
+ * Two-stage pipeline (base-edit):
+ *   1. Admin API (anima) — character + @artist base PFP, randomized composition per combo
+ *   2. Gemini edit (OpenRouter) — apply recipe costume, accessories, VFX, and background
  *
  * Env:
- *   ADMIN_GENERATION_KEY — required (see ADMIN_GENERATION_API.md)
- *   ANIMADEX_RATE_LIMIT_MS — delay between jobs (default 2500)
+ *   ADMIN_GENERATION_KEY — required for base stage
+ *   OPENROUTER_API_KEY   — required for edit stage (or OPENROUTER_MOCK=1)
+ *   ANIMADEX_RATE_LIMIT_MS — delay between combos (default 2500)
+ *   ANIMADEX_EDIT_MODEL    — OpenRouter image model (default google/gemini-2.5-flash-image)
  *
  * Usage:
  *   npx tsx scripts/generate-animadex-collection.mts --dry-run --limit 3
@@ -16,11 +20,13 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { PROMPT_REVISION } from './animadex-catalog-lib.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const combinationsPath = path.join(root, 'collection/animadex/combinations.json');
 const manifestPath = path.join(root, 'collection/animadex/manifest.json');
 const mediaDir = path.join(root, 'collection/animadex/media');
+const basesDir = path.join(root, 'collection/animadex/bases');
 const progressPath = path.join(root, '.tmp/animadex/generation-progress.json');
 
 type Combo = {
@@ -29,7 +35,15 @@ type Combo = {
   collectionName: string;
   recipeId: string;
   variation: string;
+  pipeline?: string;
+  basePrompt?: string;
+  baseNegativePrompt?: string;
+  baseModel?: string;
+  baseSeed?: number;
+  editPrompt?: string;
+  editModel?: string;
   prompt: string;
+  edit?: string;
   negativePrompt?: string;
   model: string;
   steps: number;
@@ -95,7 +109,7 @@ Options:
   --next-missing         Generate the next single pending combo (daemon mode)
   --collection ID        Filter by gacha category id (e.g. mythic_beasts, fae_sylvan)
   --recipe PATH          Load jobs from a recipe JSON file
-  --rate-limit MS        Delay between admin API calls (default 2100)
+  --rate-limit MS        Delay between combos (default 2500)
 `);
       process.exit(0);
     }
@@ -150,8 +164,55 @@ function comboOutputPath(combo: Combo): string {
   return path.join(collectionDir, `${combo.id}.webp`);
 }
 
+function comboBasePath(combo: Combo): string {
+  const collectionDir = path.join(basesDir, safeCollectionId(combo.collectionId));
+  return path.join(collectionDir, `${combo.id}.webp`);
+}
+
 function countPending(combos: Combo[], completedSet: Set<string>): number {
   return combos.filter((c) => !completedSet.has(c.id) && !fs.existsSync(comboOutputPath(c))).length;
+}
+
+function isBaseEditPipeline(combo: Combo): boolean {
+  return combo.pipeline === 'base-edit' || Boolean(combo.editPrompt && combo.basePrompt);
+}
+
+function resolveBasePrompt(combo: Combo): string {
+  return combo.basePrompt ?? combo.prompt;
+}
+
+function resolveEditPrompt(combo: Combo): string {
+  return combo.editPrompt ?? combo.edit ?? '';
+}
+
+function displayUrl(url: string): string {
+  if (url.startsWith('data:')) return '(inline image data)';
+  return url;
+}
+
+function localImageDataUrl(filePath: string): string {
+  const buf = fs.readFileSync(filePath);
+  const ext = path.extname(filePath).toLowerCase();
+  const mime =
+    ext === '.png' ? 'image/png' : ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : 'image/webp';
+  return `data:${mime};base64,${buf.toString('base64')}`;
+}
+
+async function generateWithRetry<T extends { ok: boolean; error?: string }>(
+  fn: () => Promise<T>,
+  label: string,
+  rateLimitMs: number,
+): Promise<T> {
+  let result = await fn();
+  let attempts = 0;
+  while (!result.ok && result.error === 'rate_limited' && attempts < 5) {
+    attempts += 1;
+    const waitMs = rateLimitMs * (attempts + 2);
+    console.log(`  ${label} rate limited — retry ${attempts}/5 in ${(waitMs / 1000).toFixed(0)}s`);
+    await sleep(waitMs);
+    result = await fn();
+  }
+  return result;
 }
 
 async function main(): Promise<void> {
@@ -181,7 +242,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  console.log(`AnimaDex mixed PFP generation (model: anima)`);
+  console.log(`AnimaDex PFP generation (pipeline: base-edit)`);
   console.log(`  Pending this run: ${combos.length}`);
   console.log(`  remaining: ${totalPending}`);
   if (opts.collection) console.log(`  Gacha category: ${opts.collection}`);
@@ -192,7 +253,11 @@ async function main(): Promise<void> {
       console.log(`  category: ${combo.collectionName} (${combo.collectionId})`);
       console.log(`  recipe: ${combo.recipeId} (${combo.variation})`);
       console.log(`  character: ${combo.character}  artist: ${combo.artist}`);
-      console.log(`  prompt: ${combo.prompt}`);
+      console.log(`  base seed: ${combo.baseSeed ?? '—'}`);
+      console.log(`  [BASE anima] ${resolveBasePrompt(combo)}`);
+      if (isBaseEditPipeline(combo)) {
+        console.log(`  [EDIT ${combo.editModel ?? 'gemini'}] ${resolveEditPrompt(combo)}`);
+      }
     }
     return;
   }
@@ -200,13 +265,19 @@ async function main(): Promise<void> {
   const { adminGenerationConfigured, generateAdminImage, downloadImageBytes } = await import(
     '../src/lib/generation/admin-generation.ts'
   );
+  const { handleAvatar } = await import('../src/lib/generation/openrouter.ts');
 
   if (!adminGenerationConfigured()) {
-    console.error('ADMIN_GENERATION_KEY is required. See ADMIN_GENERATION_API.md');
+    console.error('ADMIN_GENERATION_KEY is required for base stage. See ADMIN_GENERATION_API.md');
     process.exit(1);
   }
 
+  const hasOpenRouter =
+    Boolean(process.env.OPENROUTER_API_KEY || process.env.VITE_OPENROUTER_API_KEY) ||
+    process.env.OPENROUTER_MOCK === '1';
+
   fs.mkdirSync(mediaDir, { recursive: true });
+  fs.mkdirSync(basesDir, { recursive: true });
 
   for (const [i, combo] of combos.entries()) {
     const outPath = comboOutputPath(combo);
@@ -226,55 +297,124 @@ async function main(): Promise<void> {
     console.log(`  artist: ${combo.artist}`);
 
     const started = Date.now();
-    let result = await generateAdminImage({
-      prompt: combo.prompt,
-      negativePrompt: combo.negativePrompt,
-      modelId: 'anima',
-      aspectRatio: '1:1',
-      steps: combo.steps,
-      cfg: combo.cfg,
-      scheduler: combo.scheduler,
-      idempotencyKey: `animadex_${combo.id}`,
-      category: combo.collectionId,
-    });
+    const useBaseEdit = isBaseEditPipeline(combo);
 
-    let attempts = 0;
-    while (!result.ok && result.error === 'rate_limited' && attempts < 5) {
-      attempts += 1;
-      const waitMs = opts.rateLimitMs * (attempts + 2);
-      console.log(`  rate limited — retry ${attempts}/5 in ${(waitMs / 1000).toFixed(0)}s`);
-      await sleep(waitMs);
-      result = await generateAdminImage({
-        prompt: combo.prompt,
-        negativePrompt: combo.negativePrompt,
-        modelId: 'anima',
-        aspectRatio: '1:1',
-        steps: combo.steps,
-        cfg: combo.cfg,
-        scheduler: combo.scheduler,
-        idempotencyKey: `animadex_${combo.id}`,
-        category: combo.collectionId,
-      });
-    }
-
-    if (!result.ok) {
-      console.error(`  FAIL: ${result.error}`);
-      if (result.error !== 'rate_limited') {
-        progress.failed[combo.id] = result.error;
-      }
+    if (useBaseEdit && !hasOpenRouter) {
+      console.error('  FAIL: OPENROUTER_API_KEY required for recipe edit stage');
+      progress.failed[combo.id] = 'missing_openrouter_key';
       saveProgress(progress);
-      await sleep(opts.rateLimitMs * (result.error === 'rate_limited' ? 4 : 1));
       continue;
     }
 
-    const downloaded = await downloadImageBytes(result.imageUrl);
+    const basePath = comboBasePath(combo);
+    let baseReferenceUrl: string | null = null;
+
+    if (fs.existsSync(basePath)) {
+      console.log(`  base: reuse cached ${basePath}`);
+      baseReferenceUrl = localImageDataUrl(basePath);
+    } else {
+      const baseSeeds = [
+        combo.baseSeed,
+        combo.baseSeed != null ? combo.baseSeed + 1 : undefined,
+        combo.baseSeed != null ? combo.baseSeed + 2 : undefined,
+      ].filter((s): s is number => typeof s === 'number');
+
+      let baseOk = false;
+      for (const [attempt, seed] of baseSeeds.entries()) {
+        const baseModel = combo.baseModel ?? combo.model ?? 'wai-illustrious';
+        console.log(`  base: ${baseModel} (seed ${seed}${attempt > 0 ? `, retry ${attempt}` : ''})`);
+        const baseResult = await generateWithRetry(
+          () =>
+            generateAdminImage({
+              prompt: resolveBasePrompt(combo),
+              negativePrompt: combo.baseNegativePrompt ?? combo.negativePrompt,
+              modelId: baseModel,
+              aspectRatio: '1:1',
+              seed,
+              idempotencyKey: `animadex_${combo.id}_base_${PROMPT_REVISION}_s${seed}`,
+              category: combo.collectionId,
+            }),
+          'base',
+          opts.rateLimitMs,
+        );
+
+        if (!baseResult.ok) {
+          if (attempt === baseSeeds.length - 1) {
+            console.error(`  FAIL base: ${baseResult.error}`);
+            if (baseResult.error !== 'rate_limited') {
+              progress.failed[combo.id] = `base:${baseResult.error}`;
+            }
+            saveProgress(progress);
+            await sleep(opts.rateLimitMs * (baseResult.error === 'rate_limited' ? 4 : 1));
+          }
+          continue;
+        }
+
+        const baseDownload = await downloadImageBytes(baseResult.imageUrl);
+        if (!baseDownload.ok) {
+          if (attempt === baseSeeds.length - 1) {
+            console.error(`  FAIL base download: ${baseDownload.error}`);
+            progress.failed[combo.id] = `base_download:${baseDownload.error}`;
+            saveProgress(progress);
+            await sleep(opts.rateLimitMs);
+          }
+          continue;
+        }
+
+        fs.mkdirSync(path.dirname(basePath), { recursive: true });
+        fs.writeFileSync(basePath, baseDownload.body);
+        baseReferenceUrl = baseResult.imageUrl;
+        console.log(`  base OK → ${basePath}`);
+        baseOk = true;
+        await sleep(opts.rateLimitMs);
+        break;
+      }
+
+      if (!baseOk) continue;
+    }
+
+    let finalImageUrl: string;
+
+    if (useBaseEdit) {
+      const editPrompt = resolveEditPrompt(combo);
+      if (!editPrompt) {
+        console.error('  FAIL: missing edit prompt');
+        progress.failed[combo.id] = 'missing_edit_prompt';
+        saveProgress(progress);
+        continue;
+      }
+
+      console.log(`  edit: ${combo.editModel ?? 'google/gemini-2.5-flash-image'}`);
+      const editResult = await handleAvatar({
+        action: 'generate',
+        prompt: editPrompt,
+        model: combo.editModel,
+        referenceImage: baseReferenceUrl ?? localImageDataUrl(basePath),
+        generationMode: 'image_to_image',
+      });
+
+      if (!editResult.ok) {
+        console.error(`  FAIL edit: ${editResult.error}`);
+        progress.failed[combo.id] = `edit:${editResult.error}`;
+        saveProgress(progress);
+        await sleep(opts.rateLimitMs);
+        continue;
+      }
+
+      finalImageUrl = editResult.imageUrl;
+    } else {
+      finalImageUrl = baseReferenceUrl!;
+    }
+
+    const downloaded = await downloadImageBytes(finalImageUrl);
     if (!downloaded.ok) {
-      console.error(`  FAIL download: ${downloaded.error}`);
-      progress.failed[combo.id] = downloaded.error;
+      console.error(`  FAIL final download: ${downloaded.error}`);
+      progress.failed[combo.id] = `download:${downloaded.error}`;
       saveProgress(progress);
       await sleep(opts.rateLimitMs);
       continue;
     }
+
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, downloaded.body);
     progress.completed.push(combo.id);
@@ -283,14 +423,24 @@ async function main(): Promise<void> {
 
     const elapsed = ((Date.now() - started) / 1000).toFixed(1);
     console.log(`  OK (${elapsed}s) → ${outPath}`);
-    console.log(`  url: ${result.imageUrl}`);
+    console.log(`  url: ${displayUrl(finalImageUrl)}`);
 
     if (i < combos.length - 1) await sleep(opts.rateLimitMs);
   }
 
-  const allCombos = loadCombos({ dryRun: false, limit: 0, collection: '', recipe: '', next: 0, nextMissing: false, rateLimitMs: opts.rateLimitMs });
+  const allCombos = loadCombos({
+    dryRun: false,
+    limit: 0,
+    collection: '',
+    recipe: '',
+    next: 0,
+    nextMissing: false,
+    rateLimitMs: opts.rateLimitMs,
+  });
   const remaining = countPending(allCombos, new Set(progress.completed));
-  console.log(`\nDone. completed=${progress.completed.length} failed=${Object.keys(progress.failed).length} remaining=${remaining}`);
+  console.log(
+    `\nDone. completed=${progress.completed.length} failed=${Object.keys(progress.failed).length} remaining=${remaining}`,
+  );
 }
 
 main().catch((err) => {

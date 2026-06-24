@@ -9,6 +9,7 @@ export const animadexRoot = path.join(rootDir, 'collection/animadex');
 export const dataDir = path.join(animadexRoot, 'data');
 export const recipesDir = path.join(animadexRoot, 'recipes');
 export const mediaDir = path.join(animadexRoot, 'media');
+export const basesDir = path.join(animadexRoot, 'bases');
 export const combinationsPath = path.join(animadexRoot, 'combinations.json');
 export const manifestPath = path.join(animadexRoot, 'manifest.json');
 
@@ -35,6 +36,21 @@ export const EYE_COLOR_TAGS = new Set([
 
 export const GENDER_TAGS = new Set(['1boy', '1girl', '1other', 'no humans']);
 
+export const HAIRSTYLE_TAGS = new Set([
+  'twintails', 'ponytail', 'side ponytail', 'hair bun', 'double bun', 'braid',
+  'single braid', 'twin braids', 'short ponytail', 'low twintails', 'drill hair',
+  'hime cut', 'bob cut', 'bangs', 'blunt bangs', 'hair between eyes', 'ahoge',
+  'hair ornament', 'hair bow', 'hair tubes', 'hairclip',
+]);
+
+export const PFP_VISIBLE_TAG_FACETS = new Set([
+  ...HAIR_COLOR_TAGS,
+  ...HAIR_LENGTH_TAGS,
+  ...EYE_COLOR_TAGS,
+  ...GENDER_TAGS,
+  ...HAIRSTYLE_TAGS,
+]);
+
 export const EXCLUDED_WORDS = new Set([
   'penis', 'penises', 'pussy', 'vagina', 'vaginal', 'clitoris', 'clit',
   'anus', 'anal', 'testicles', 'testicle', 'nipple', 'nipples',
@@ -52,6 +68,15 @@ export const EXCLUDED_WORDS = new Set([
 export const ANIMA_MODEL = 'anima';
 export const ANIMA_FLOW_DEFAULTS = { steps: 30, cfg: 4.5, scheduler: 'FlowMatchEuler' };
 
+/** Bump when prompt structure changes so admin API idempotency does not return stale images. */
+export const PROMPT_REVISION = 'base-edit-v5';
+
+export const ANIMADEX_EDIT_MODEL =
+  process.env.ANIMADEX_EDIT_MODEL?.trim() || 'google/gemini-2.5-flash-image';
+
+export const ANIMADEX_BASE_MODEL =
+  process.env.ANIMADEX_BASE_MODEL?.trim() || 'wai-illustrious';
+
 export const VARIATION_LABELS = {
   base: 'Standard',
   ascended: 'Ascended',
@@ -60,11 +85,11 @@ export const VARIATION_LABELS = {
 
 /** Per-tier framing and prestige language layered on top of base composition. */
 export const VARIATION_FRAMING = {
-  base: 'Standard collectible PFP tier, clean face-forward presentation, restrained VFX, accessories clearly readable.',
+  base: 'Standard collectible PFP tier, clean face-forward presentation, restrained VFX, accessories clearly readable, single focal accessory emphasis.',
   ascended:
-    'Ascended prestige PFP tier, elevated rim lighting on hair and shoulders, subtle orbital particle accents, richer accessory gleam and costume embroidery, still unobstructed face.',
+    'Ascended prestige PFP tier, elevated rim lighting on hair and shoulders, injected prestige accessory and VFX accents, richer costume embroidery and jewel gleam, still unobstructed face.',
   mythic:
-    'Mythic masterwork PFP tier, transcendent aura halo, signature spirit motifs orbiting the temples, intensified eyes and prismatic highlights, maximum prestige — face remains centered and fully visible.',
+    'Mythic masterwork PFP tier, transcendent aura halo, prestige accessory constellation, signature spirit motifs orbiting the temples, intensified eyes and prismatic highlights, maximum prestige — face remains centered and fully visible.',
 };
 
 export const VARIATION_POSE_HINT = {
@@ -113,14 +138,49 @@ export const PFP_COMPOSITION_MYTHIC = [
   'Divine profile-picture framing, centered eyes, mythic halo as backdrop depth, shoulders as stable base.',
 ];
 
+/** Condensed PFP composition brief — merges framing, gaze, focal stack, contrast, silhouette, backdrop. */
+export const PFP_COMPOSITION_BRIEF = {
+  base: 'PFP bust 1:1, face 45–55% height, eyes on upper-third with crisp catchlights, priority eyes→face→accessory→costume→VFX→BG, face is brightest element, clean 64px silhouette, single-layer soft backdrop',
+  ascended:
+    'PFP bust 1:1, prestige rim-lit hair and shoulders, eyes luminous with catchlights, priority eyes→face→jewelry→costume→VFX→BG, elevated silhouette on bokeh, two-layer backdrop with spirit motifs behind shoulders only',
+  mythic:
+    'PFP bust 1:1, transcendent prismatic rim contour, commanding eyes fully visible, priority eyes→face→accessory constellation→costume→aura→BG, legendary 64px silhouette, cinematic haze with orbital accents at frame edges never crossing face',
+};
+
+export const PFP_FACE_SPEC =
+  'Complete anime face with nose, mouth, both eyes, and brows fully rendered — no blank, smooth, or featureless face areas';
+
+export const BASE_BACKGROUND_SPEC =
+  'Background: smooth soft gradient only — no panels, boxes, rectangles, or objects behind the character';
+
+export const BASE_BODY_SPEC =
+  'Head-and-shoulders portrait with both shoulders and upper chest in frame — living character, not a figurine or sculpture';
+
+export const BASE_HAIR_SPEC =
+  'Natural flowing hair with organic volume and soft strands — no blocky geometric hair shapes or hard rectangular clumps';
+
+export const BASE_RENDER_SPEC =
+  'Polished high-quality anime portrait, soft cel shading and gentle gradients — not thick lineart, sketch, or flat color blocks';
+
+export const BASE_NECK_SPEC =
+  'Natural neck connecting head to shoulders — not a mannequin, statue, doll stand, or pedestal mount';
+
+export const BASE_LIVING_SPEC =
+  'Living anime character portrait — not a figurine, collectible figure, statue, or sculpture on a stand';
+
+export const BASE_OUTFIT_SPEC =
+  'Simple casual neckline clothing in character colors only — no armor, horns, or themed costume yet';
+
+export const PFP_RENDER_SPEC = BASE_RENDER_SPEC;
+
 export const PFP_COMPOSITION_CORE =
-  'Square 1:1 premium avatar PFP, profile picture, solo, head and shoulders only, neckline-up costume, sharp focus on eyes and face, soft depth-of-field background, masterpiece, best quality, highly detailed';
+  'Square 1:1 premium avatar PFP, profile picture, avatar icon, solo, head and shoulders only, neckline-up costume, sharp focus on eyes and face, soft depth-of-field background, masterpiece, best quality, highly detailed';
 
 export const PFP_COMPOSITION_GUARDS =
   'No full body, no legs, no feet, no hands covering face, no busy background clutter, no cropped forehead, no cut-off chin, no extra faces, no watermark, no text, no oversized accessories over eyes, no mask or visor over face';
 
 export const PFP_NEGATIVE_PROMPT =
-  'full body, wide shot, cowboy shot, legs, feet, knees, hips, hands over face, busy background, cluttered composition, dutch angle, cropped forehead, cut off chin, out of frame face, multiple people, duplicate, extra heads, low quality, blurry face, bad anatomy, bad hands, watermark, text, logo, oversized hat covering eyes, mask covering face, sunglasses covering eyes, scene illustration, action pose, environment storytelling';
+  'full body, wide shot, cowboy shot, legs, feet, knees, hips, hands over face, busy background, cluttered composition, dutch angle, cropped forehead, cut off chin, out of frame face, multiple people, duplicate, extra heads, low quality, blurry face, bad anatomy, bad hands, watermark, text, logo, oversized hat covering eyes, mask covering face, sunglasses covering eyes, scene illustration, action pose, environment storytelling, sketch, lineart, unfinished portrait, featureless face, mannequin, blank face, missing mouth, missing nose, faceless, wrong character, different person, generic face';
 
 export const RECIPE_THEME_MOODS = [
   { pattern: /dragon|wyvern|phoenix|griffin|chimera|beast|serpent|hydra/, mood: 'Primal mythic presence with legendary creature motifs framing the portrait.' },
@@ -268,6 +328,75 @@ export function sanitizeTags(tagString) {
   return kept.join(', ');
 }
 
+/** Extract PFP-relevant identity locks from Danbooru core tags. */
+export function extractIdentityLocks(coreTags) {
+  const locks = {
+    gender: '',
+    hairColor: '',
+    hairLength: '',
+    hairstyle: [],
+    eyes: [],
+  };
+
+  for (const raw of String(coreTags || '').split(',')) {
+    const tag = raw.trim().toLowerCase();
+    if (!tag) continue;
+    if (GENDER_TAGS.has(tag)) locks.gender = tag;
+    else if (HAIR_COLOR_TAGS.has(tag)) locks.hairColor = tag;
+    else if (HAIR_LENGTH_TAGS.has(tag)) locks.hairLength = tag;
+    else if (EYE_COLOR_TAGS.has(tag) && !locks.eyes.includes(tag)) locks.eyes.push(tag);
+    else if (HAIRSTYLE_TAGS.has(tag) && !locks.hairstyle.includes(tag)) locks.hairstyle.push(tag);
+  }
+
+  return {
+    ...locks,
+    eyes: locks.eyes.join(', '),
+    hairstyle: locks.hairstyle.join(', '),
+    summary() {
+      return [
+        locks.gender,
+        locks.hairColor,
+        locks.hairLength,
+        locks.hairstyle.join(', '),
+        locks.eyes.join(', '),
+      ]
+        .filter(Boolean)
+        .join(', ');
+    },
+  };
+}
+
+export function buildCharacterAnchor(character) {
+  const core = sanitizeTags(character.core_tags || '');
+  const locks = extractIdentityLocks(core);
+  const name = slugToDisplay(character.character);
+  const series = slugToDisplay(character.copyright);
+  const parts = [
+    `Portrait of ${character.trigger}, danbooru character ${name} from ${series}`,
+    'Must be the same recognizable character — not a generic face, mannequin, or different person',
+  ];
+
+  const lockLine = locks.summary();
+  if (lockLine) parts.push(`Locked identity: ${lockLine}`);
+  if (core) parts.push(`Character tags: ${core}`);
+
+  return parts.join('. ');
+}
+
+export function buildCharacterReinforcement(character, recipeId = '') {
+  const name = slugToDisplay(character.character);
+  const recipeNote = recipeId ? ` — recipe ${recipeId} is costume and accessory overlay only` : '';
+  return `Identity lock: face and hair must read as ${name} at thumbnail size${recipeNote}`;
+}
+
+/** Danbooru slug form for @artist tags (underscores, not spaced display names). */
+export function formatArtistTag(artist) {
+  const slug = String(artist.artist || artist.trigger || '')
+    .trim()
+    .replace(/\s+/g, '_');
+  return `@${slug}`;
+}
+
 export function pickCoreTags(relatedGeneralTags, limit = 8) {
   const facetTags = new Set([...HAIR_COLOR_TAGS, ...HAIR_LENGTH_TAGS, ...EYE_COLOR_TAGS, ...GENDER_TAGS]);
   const picked = [];
@@ -305,6 +434,11 @@ function stableIndex(seed, modulo) {
     hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
   }
   return modulo > 0 ? hash % modulo : 0;
+}
+
+/** Deterministic diffusion seed per combo — varies by character×artist×recipe×variation. */
+export function stableSeedFromComboId(comboId) {
+  return stableIndex(String(comboId), 2_147_483_646) + 1;
 }
 
 export function pickCompositionVariant(seed, variation = 'base') {
@@ -373,17 +507,169 @@ export function variationGenParams(variation = 'base') {
   }
 }
 
-function buildCompositionBlock({ seed, variation, coreTags, recipeId }) {
+function inferHairAccessoryHint(coreTags) {
+  const tags = String(coreTags || '').toLowerCase();
+  if (/twintails|long hair|very long hair|hair ornament/.test(tags)) {
+    return 'Hair integration: temple pins, crowns, and horn pieces nest into the existing hairstyle mass — never floating disconnected from hair volume';
+  }
+  if (/short hair|bob|pixie/.test(tags)) {
+    return 'Hair integration: compact hairstyle — keep temple and ear accessories tight to the head with minimal vertical extension';
+  }
+  return null;
+}
+
+function recipePoseAffinity(recipeId) {
+  const id = String(recipeId || '').toLowerCase();
+  if (/dragon|phoenix|griffin|wyvern|chimera|beast/.test(id)) {
+    return 'Pose affinity: slight upward chin angle suggesting legendary creature sovereignty — horns and crown accessories remain below the hairline';
+  }
+  if (/knight|paladin|vampire|lich/.test(id)) {
+    return 'Pose affinity: noble upright posture with squared shoulders — collar and pauldron costume details clearly visible';
+  }
+  if (/fae|fairy|elf|nymph/.test(id)) {
+    return 'Pose affinity: gentle head tilt exposing ear and temple accessories — soft organic asymmetry';
+  }
+  if (/celestial|angel|star|cosmic/.test(id)) {
+    return 'Pose affinity: serene centered gaze with halo depth behind the head — face evenly lit';
+  }
+  return null;
+}
+
+function categoryVariationTone(categoryId, variation) {
+  const tones = {
+    mythic_beasts: { ascended: 'legendary beast prestige', mythic: 'apex primal transcendence' },
+    abyssal_depths: { ascended: 'abyssal deep-sea prestige', mythic: 'leviathan cosmic depth' },
+    fae_sylvan: { ascended: 'enchanted fae prestige', mythic: 'ancient sylvan transcendence' },
+    celestial_orders: { ascended: 'divine consecrated prestige', mythic: 'seraphic masterwork radiance' },
+    eastern_spirits: { ascended: 'spirit folklore prestige', mythic: 'yokai transcendence' },
+  };
+  const cat = tones[categoryId];
+  if (!cat || variation === 'base') return null;
+  return cat[variation] ?? null;
+}
+
+function buildBaseCompositionBlock({ seed, variation, coreTags }) {
   return [
     sentence(`Avatar pose: ${pickCompositionVariant(seed, variation)}`),
-    sentence(VARIATION_POSE_HINT[variation] || VARIATION_POSE_HINT.base),
     sentence(`Camera: ${VARIATION_CAMERA[variation] || VARIATION_CAMERA.base}`),
-    sentence(PFP_FRAMING_SPEC.join(' ')),
+    sentence('Head-and-shoulders portrait 1:1, face 45–55% frame height, eyes on upper-third, crisp catchlights'),
+    sentence(
+      'Crop from mid-chest upward, centered square frame, both shoulders visible, do not crop at the neck',
+    ),
     sentence(inferSubjectFraming(coreTags)),
-    sentence(recipeThemeMood(recipeId)),
-    sentence(PFP_COMPOSITION_CORE),
     sentence(`Lighting: ${pickLightingAccent(seed, variation)}`),
   ].filter(Boolean);
+}
+
+function buildCompositionBlock({ seed, variation, coreTags, recipeId, categoryId }) {
+  const tone = categoryVariationTone(categoryId, variation);
+  return [
+    ...buildBaseCompositionBlock({ seed, variation, coreTags }),
+    sentence(recipePoseAffinity(recipeId)),
+    sentence(recipeThemeMood(recipeId)),
+    tone ? sentence(`${tone} category tone`) : null,
+  ].filter(Boolean);
+}
+
+/** Compact danbooru tag lead for anima — highest weight at prompt start. */
+export function buildDanbooruTagLead(character) {
+  const core = sanitizeTags(character.core_tags || '');
+  const locks = extractIdentityLocks(core);
+  const name = character.trigger.split(',')[0].trim();
+  const tags = [
+    locks.gender,
+    name,
+    locks.hairColor,
+    locks.hairLength,
+    ...locks.hairstyle ? locks.hairstyle.split(', ') : [],
+    ...locks.eyes ? locks.eyes.split(', ') : [],
+    'solo',
+    'portrait',
+    'upper body',
+    'looking at viewer',
+  ].filter(Boolean);
+  return [...new Set(tags)].join(', ');
+}
+
+/**
+ * Stage 1 — character + artist base PFP (no recipe costume). Composition varies per combo id.
+ */
+export function buildBasePrompt({ character, artist, variation = 'base', compositionSeed = '' }) {
+  const core = sanitizeTags(character.core_tags || '');
+  const artistTag = formatArtistTag(artist);
+  const seed = compositionSeed || `${character.character}:${artist.artist}:${variation}`;
+
+  const parts = [
+    sentence(buildDanbooruTagLead(character)),
+    sentence(buildCharacterAnchor(character)),
+    sentence(`Art style: ${artistTag}`),
+    sentence(BASE_RENDER_SPEC),
+    sentence(BASE_LIVING_SPEC),
+    sentence(BASE_BACKGROUND_SPEC),
+    sentence(BASE_BODY_SPEC),
+    sentence(BASE_NECK_SPEC),
+    sentence(BASE_HAIR_SPEC),
+    sentence(BASE_OUTFIT_SPEC),
+    ...buildBaseCompositionBlock({ seed, variation, coreTags: core }),
+    sentence(PFP_FACE_SPEC),
+    sentence('Square 1:1 solo avatar portrait, masterpiece, best quality, highly detailed'),
+    sentence(buildCharacterReinforcement(character)),
+    sentence(PFP_COMPOSITION_GUARDS),
+  ];
+
+  return parts.filter(Boolean).join(' ');
+}
+
+export function buildBaseNegativePrompt() {
+  return [
+    PFP_NEGATIVE_PROMPT,
+    'heavy costume, armor, pauldrons, horns, crown, themed accessories, elaborate VFX, busy themed background',
+    'white rectangle, white box, panel behind head, geometric hair, blocky hair, rectangular hair clumps',
+    'floating head, disembodied head, severed neck, no shoulders, cropped shoulders',
+    'mannequin, statue, doll stand, pedestal, sculpture base, display stand, figurine, collectible figure, action figure, character figure, bronze sculpture, marble sculpture, on a stand',
+    'thick black outlines, flat color blocks, chibi, low detail hair',
+  ].join(', ');
+}
+
+export function baseSeedForCombo(comboId) {
+  return stableSeedFromComboId(`${comboId}:${PROMPT_REVISION}`);
+}
+
+/**
+ * Stage 2 — apply gacha recipe costume, accessories, VFX, and background via image edit.
+ */
+export function buildRecipeEditPrompt({
+  recipe,
+  recipeId,
+  character,
+  variation = 'base',
+  seed = '',
+  categoryId = '',
+  identityLocks = null,
+}) {
+  const core = sanitizeTags(character.core_tags || '');
+  const locks = identityLocks ?? extractIdentityLocks(core);
+  const charName = slugToDisplay(character.character);
+  const tone = categoryVariationTone(categoryId, variation);
+
+  const parts = [
+    `Transform this portrait into ${recipeId} gacha collectible PFP style.`,
+    `Preserve ${charName}'s exact face, bone structure, hairstyle (${locks.hairstyle || 'unchanged'}), eye color (${locks.eyes || 'unchanged'}), and pose from the reference image.`,
+    sentence(VARIATION_FRAMING[variation] || VARIATION_FRAMING.base),
+    tone ? sentence(`${tone} tier treatment`) : null,
+    ...recipePromptSections(recipe, {
+      variation,
+      seed,
+      coreTags: core,
+      identityLocks: locks,
+    }).map((line) => sentence(line)),
+    sentence(
+      'Edit scope: apply recipe costume, accessories, VFX, and background only — do not replace or genericize the character',
+    ),
+    sentence(buildCharacterReinforcement(character, recipeId)),
+  ];
+
+  return parts.filter(Boolean).join(' ');
 }
 
 export function sentence(line) {
@@ -427,26 +713,34 @@ export function buildMixedPrompt({
   variation = 'base',
   compositionSeed = '',
   recipeId = '',
+  categoryId = '',
 }) {
   const core = sanitizeTags(character.core_tags || '');
-  const identity = core ? `${character.trigger}, ${core}` : character.trigger;
-  const artistTag = `@${artist.trigger}`;
-  const seed = compositionSeed || `${recipeId}:${identity}:${variation}`;
+  const identityLocks = extractIdentityLocks(core);
+  const artistTag = formatArtistTag(artist);
+  const seed = compositionSeed || `${recipeId}:${character.trigger}:${variation}`;
 
   const base =
     categoryBasePrompt?.trim() ||
     'A close-up portrait, cinematic lighting, detailed digital art style, sharp focus on face, premium PFP composition';
   const baseSentence = sentence(base);
+  const charName = slugToDisplay(character.character);
 
   const parts = [
-    baseSentence,
-    ...buildCompositionBlock({ seed, variation, coreTags: core, recipeId }),
-    sentence(
-      `Portrait subject: ${identity}. Preserve recognizable character likeness, hairstyle, eye color, and gender presentation.`,
-    ),
-    ...recipePromptSections(recipe, { variation }).map((line) => sentence(line)),
-    sentence(VARIATION_FRAMING[variation] || VARIATION_FRAMING.base),
+    sentence(buildCharacterAnchor(character)),
     sentence(`Art style: ${artistTag}`),
+    sentence(PFP_RENDER_SPEC),
+    baseSentence,
+    ...buildCompositionBlock({ seed, variation, coreTags: core, recipeId, categoryId }),
+    sentence(PFP_FACE_SPEC),
+    sentence(
+      `Apply recipe as costume overlay on ${charName}: keep character face, ${identityLocks.hairstyle || 'hairstyle'}, and ${identityLocks.eyes || 'eye color'} exactly`,
+    ),
+    ...recipePromptSections(recipe, { variation, seed, coreTags: core, identityLocks }).map((line) =>
+      sentence(line),
+    ),
+    sentence(VARIATION_FRAMING[variation] || VARIATION_FRAMING.base),
+    sentence(buildCharacterReinforcement(character, recipeId)),
     sentence(PFP_COMPOSITION_GUARDS),
   ];
 
@@ -486,15 +780,25 @@ function makeComboEntry({ category, recipeEdit, character, artist, variation = '
     category.variationLayers ?? {},
   );
   const id = comboId(recipeEdit.id, character.character, artist.artist, variation);
-  const prompt = buildMixedPrompt({
-    recipe: mergedRecipe,
+  const core = sanitizeTags(character.core_tags || '');
+  const identityLocks = extractIdentityLocks(core);
+  const basePrompt = buildBasePrompt({
     character,
     artist,
-    categoryBasePrompt: category.basePrompt,
     variation,
     compositionSeed: id,
-    recipeId: recipeEdit.id,
   });
+  const editPrompt = buildRecipeEditPrompt({
+    recipe: mergedRecipe,
+    recipeId: recipeEdit.id,
+    character,
+    variation,
+    seed: id,
+    categoryId: category.id,
+    identityLocks,
+  });
+  const baseNegativePrompt = buildBaseNegativePrompt();
+  const genParams = variationGenParams(variation);
 
   return {
     id,
@@ -507,10 +811,18 @@ function makeComboEntry({ category, recipeEdit, character, artist, variation = '
     characterCopyright: character.copyright,
     artist: artist.artist,
     artistTrigger: artist.trigger,
-    prompt,
-    negativePrompt: buildMixedNegativePrompt(variation),
+    pipeline: 'base-edit',
+    basePrompt,
+    baseNegativePrompt,
+    baseModel: ANIMADEX_BASE_MODEL,
+    baseSeed: baseSeedForCombo(id),
+    editPrompt,
+    editModel: ANIMADEX_EDIT_MODEL,
+    prompt: basePrompt,
+    edit: editPrompt,
+    negativePrompt: baseNegativePrompt,
     model: ANIMA_MODEL,
-    ...variationGenParams(variation),
+    ...genParams,
   };
 }
 
@@ -617,7 +929,7 @@ export function buildProgramRecipe(combinations, { id = 'animadex_anima_batch', 
 }
 
 export function ensureAnimadexDirs() {
-  for (const dir of [dataDir, recipesDir, mediaDir, path.join(rootDir, '.tmp/animadex')]) {
+  for (const dir of [dataDir, recipesDir, mediaDir, basesDir, path.join(rootDir, '.tmp/animadex')]) {
     fs.mkdirSync(dir, { recursive: true });
   }
 }
