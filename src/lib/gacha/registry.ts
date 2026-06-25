@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { GACHA_DATA_DIR } from "../config";
+import { getDb } from "../firestore/admin";
 import { upgradeLegacyCdnUrl } from "../generation/image-storage";
 import { templateId, parseTemplateId } from "./catalog";
 import { consume, restore } from "./stock";
@@ -38,6 +39,7 @@ export interface InstanceEntry {
 interface RegistryState {
   byCollectible: Map<string, InstanceEntry>;
   byBatch: Map<string, string>; // batchId -> collectibleId
+  byCharacterBaseImage: Map<string, string>; // characterId -> imageUrl
 }
 
 let state: RegistryState | null = null;
@@ -47,7 +49,11 @@ function registryPath(): string {
 }
 
 function load(): RegistryState {
-  const s: RegistryState = { byCollectible: new Map(), byBatch: new Map() };
+  const s: RegistryState = {
+    byCollectible: new Map(),
+    byBatch: new Map(),
+    byCharacterBaseImage: new Map(),
+  };
   const p = registryPath();
   if (!fs.existsSync(p)) return s;
   let migrated = false;
@@ -62,6 +68,11 @@ function load(): RegistryState {
       }
       s.byCollectible.set(e.collectibleId, e);
       if (e.batchId) s.byBatch.set(e.batchId, e.collectibleId);
+      if (e.status === "collected" && e.imageUrl) {
+        if (!s.byCharacterBaseImage.has(e.characterId)) {
+          s.byCharacterBaseImage.set(e.characterId, e.imageUrl);
+        }
+      }
     }
   } catch {
     /* ignore corrupt file */
@@ -120,6 +131,8 @@ function writeThroughInstance(e: InstanceEntry): void {
         ownerUid: e.ownerUid,
         status: e.status,
         batchId: e.batchId,
+        characterId: e.characterId,
+        imageUrl: e.imageUrl,
       });
     })().catch((err) => console.error(`[registry] write-through failed for ${e.collectibleId}:`, err)),
   );
@@ -150,7 +163,11 @@ export async function ensureRegistryHydrated(): Promise<void> {
   }
   const store = await instanceStore();
   const rows = await store.loadAll();
-  const s: RegistryState = { byCollectible: new Map(), byBatch: new Map() };
+  const s: RegistryState = {
+    byCollectible: new Map(),
+    byBatch: new Map(),
+    byCharacterBaseImage: new Map(),
+  };
   for (const raw of rows) {
     const e = deserialize(raw);
     const upgraded = upgradeLegacyCdnUrl(e.imageUrl);
@@ -160,6 +177,11 @@ export async function ensureRegistryHydrated(): Promise<void> {
     }
     s.byCollectible.set(e.collectibleId, e);
     if (e.batchId) s.byBatch.set(e.batchId, e.collectibleId);
+    if (e.status === "collected" && e.imageUrl) {
+      if (!s.byCharacterBaseImage.has(e.characterId)) {
+        s.byCharacterBaseImage.set(e.characterId, e.imageUrl);
+      }
+    }
   }
   state = s;
   registryHydrated = true;
@@ -278,6 +300,11 @@ export function finalize(batchId: string, imageUrl: string | null): boolean {
   entry.status = "collected";
   entry.imageUrl = imageUrl;
   entry.collectedAt = new Date().toISOString();
+
+  if (imageUrl && !s.byCharacterBaseImage.has(entry.characterId)) {
+    s.byCharacterBaseImage.set(entry.characterId, imageUrl);
+  }
+
   persist(s);
   writeThroughInstance(entry);
   return true;
@@ -357,13 +384,48 @@ export function ownedCharacterIds(ownerUid: string): Set<string> {
   return out;
 }
 
+/**
+ * Returns the image URL of the first collected instance for a character,
+ * representing the dynamically generated base image.
+ */
+export async function getCharacterBaseImageUrl(characterId: string): Promise<string | null> {
+  const s = ensureState();
+  const cached = s.byCharacterBaseImage.get(characterId);
+  if (cached) return cached;
+
+  if (process.env.STORE_BACKEND === "firestore") {
+    try {
+      const db = await getDb();
+      const snap = await db
+        .collection("gacha_instances")
+        .where("characterId", "==", characterId)
+        .where("status", "==", "collected")
+        .limit(1)
+        .get();
+
+      if (!snap.empty) {
+        const doc = snap.docs[0].data();
+        const imageUrl = doc.imageUrl as string | undefined;
+        if (imageUrl) {
+          s.byCharacterBaseImage.set(characterId, imageUrl);
+          return imageUrl;
+        }
+      }
+    } catch (e) {
+      console.error(`[registry] failed to query base image from firestore for ${characterId}:`, e);
+    }
+  }
+
+  return null;
+}
+
 export function reset(): void {
   try {
     fs.rmSync(registryPath(), { force: true });
   } catch {
     /* ignore */
   }
-  state = { byCollectible: new Map(), byBatch: new Map() };
+  state = { byCollectible: new Map(), byBatch: new Map(), byCharacterBaseImage: new Map() };
 }
 
 export function clearInMemoryState(): void {

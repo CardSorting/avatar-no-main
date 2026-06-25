@@ -221,10 +221,8 @@ export function findCharacter(characterId: string): CharacterMeta | undefined {
   return loadIndex().characters.find((c) => c.id === characterId);
 }
 
-/** Public portrait URL for UI surfaces (tease silhouette for mystery collections). */
 export function publicPortraitUrl(meta: CharacterMeta): string | null {
-  if (!portraitAvailable(meta)) return null;
-  if (isMysteryPlaceholderPortrait(meta.imagePath)) return GENERATION_TEASE_URL;
+  if (!meta) return null;
   return characterPortraitUrl(meta.id);
 }
 

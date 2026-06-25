@@ -41,7 +41,7 @@ export function PortraitImage({ src, alt, className, sizes, priority = false }: 
   }, [priority]);
 
   useEffect(() => {
-    if (!inView) return;
+    if (priority || !inView) return;
 
     let cancelled = false;
     void acquirePortraitLoadSlot().then(() => {
@@ -60,9 +60,10 @@ export function PortraitImage({ src, alt, className, sizes, priority = false }: 
         releasePortraitLoadSlot();
       }
     };
-  }, [inView]);
+  }, [inView, priority]);
 
   const handleDone = () => {
+    if (priority) return;
     if (slotHeldRef.current) {
       slotHeldRef.current = false;
       releasePortraitLoadSlot();

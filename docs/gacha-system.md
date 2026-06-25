@@ -49,7 +49,7 @@ Example with 8 variations and even split: 2,160 ÷ 8 = **270** copies per variat
 
 ### Featured banner rotation
 
-Only **3** characters are pullable at a time. The lineup rotates on a fixed timer (default 24 hours, `GACHA_ROTATION_DURATION_SECONDS`).
+Only **3** characters are pullable at a time. The lineup rotates on a fixed timer (default 5 hours, `GACHA_ROTATION_DURATION_SECONDS`).
 
 | State | Meaning |
 |-------|---------|
@@ -317,7 +317,7 @@ Watchlist response shape:
 | Variable / config | Default | Purpose |
 |-------------------|---------|---------|
 | `GACHA_DATA_DIR` | `.tmp/gacha` | Registry + watchlist persistence |
-| `GACHA_ROTATION_DURATION_SECONDS` | `86400` | Banner cycle length (60s in test) |
+| `GACHA_ROTATION_DURATION_SECONDS` | `18000` | Banner cycle length (60s in test) |
 | `gacha_rotation_per_cycle` | `3` | Featured characters per category cycle |
 | `gacha_tier_weights` | UR 100 / SSR 400 / SR 1500 / R 8000 | Relative pull weights |
 | `gacha_featured_rate_up` | `2.0` | Signature print boost on active category |

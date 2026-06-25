@@ -92,7 +92,7 @@ export function getUserCredits(uid: string): UserCredits {
   const account = userAccount(uid);
   const currentBalance = balance(account);
   const lastDripTime = getLastDripTime(uid);
-  const dripIntervalSeconds = Number(process.env.DRIP_INTERVAL_SECONDS ?? 14400);
+  const dripIntervalSeconds = Number(process.env.DRIP_INTERVAL_SECONDS ?? 18000);
   const nextDripTime = lastDripTime === 0 ? 0 : lastDripTime + dripIntervalSeconds * 1000;
   const dripCap = Number(process.env.DRIP_CAP ?? 50);
   const dripAmount = Number(process.env.DRIP_AMOUNT ?? 20);
@@ -348,7 +348,7 @@ export function claimDrip(uid: string): CreditResult<{ creditsAdded: number; cre
 
   const lastDripTime = getLastDripTime(uid);
   const now = Date.now();
-  const dripIntervalMs = Number(process.env.DRIP_INTERVAL_SECONDS ?? 14400) * 1000;
+  const dripIntervalMs = Number(process.env.DRIP_INTERVAL_SECONDS ?? 18000) * 1000;
 
   if (lastDripTime > 0 && now - lastDripTime < dripIntervalMs) {
     return { ok: false, error: "drip_on_cooldown" };
