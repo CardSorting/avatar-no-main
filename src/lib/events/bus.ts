@@ -56,6 +56,11 @@ export const topics = {
   marketBrowse: () => "marketplace:browse",
   marketEndingSoon: () => "marketplace:ending_soon",
   marketUser: (uid: string) => `marketplace:user:${uid}`,
+  // studio
+  studioActivity: () => "studio:activity",
+  studioBrowse: () => "studio:browse",
+  studioCollection: (id: string) => `studio:collection:${id}`,
+  studioUser: (uid: string) => `studio:user:${uid}`,
 };
 
 /**
@@ -68,12 +73,15 @@ export function isPublicTopic(topic: string): boolean {
     topic === topics.gachaActivity() ||
     topic === topics.gachaRotation() ||
     topic === topics.marketBrowse() ||
-    topic === topics.marketEndingSoon()
+    topic === topics.marketEndingSoon() ||
+    topic === topics.studioActivity() ||
+    topic === topics.studioBrowse()
   ) {
     return true;
   }
   return (
     topic.startsWith("marketplace:auction:") ||
-    topic.startsWith("marketplace:character:")
+    topic.startsWith("marketplace:character:") ||
+    topic.startsWith("studio:collection:")
   );
 }

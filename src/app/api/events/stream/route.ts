@@ -38,7 +38,7 @@ function authorizeTopics(requested: string[], uid: string | null): string[] {
       if (authorizeBatchTopic(t, uid)) allowed.push(t);
     } else if (isPublicTopic(t)) {
       allowed.push(t);
-    } else if (uid && (t === topics.user(uid) || t === topics.marketUser(uid))) {
+    } else if (uid && (t === topics.user(uid) || t === topics.marketUser(uid) || t === topics.studioUser(uid))) {
       allowed.push(t);
     }
     // Anything else (another user's private topic) is silently dropped.

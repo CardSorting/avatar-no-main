@@ -6,6 +6,8 @@ import { ensurePriceHistoryHydrated, flushPriceHistory } from "./marketplace/pri
 import { ensureSavedListingsHydrated, flushSavedListings } from "./marketplace/saved-listings";
 import { ensureWelfareHydrated, flushWelfare } from "./gacha/welfare";
 import { recoverActiveBatches, flushBatches } from "./batches/orchestration";
+import { ensureStudioHydrated, flushStudio } from "./studio/store";
+import { ensureMintHistoryHydrated, flushMintHistory } from "./studio/mint-history";
 import { storeBackend } from "./firestore/admin";
 
 /**
@@ -40,6 +42,8 @@ export async function ensureHydrated(): Promise<void> {
       ensurePriceHistoryHydrated(),
       ensureSavedListingsHydrated(),
       ensureWelfareHydrated(),
+      ensureStudioHydrated(),
+      ensureMintHistoryHydrated(),
     ]).then(() => undefined);
   }
   if (hydrateOnce) await hydrateOnce;
@@ -69,6 +73,8 @@ export async function flushStores(): Promise<void> {
     flushSavedListings(),
     flushWelfare(),
     flushBatches(),
+    flushStudio(),
+    flushMintHistory(),
   ]);
 }
 

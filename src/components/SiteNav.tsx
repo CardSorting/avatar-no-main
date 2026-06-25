@@ -9,6 +9,8 @@ import { CreditBalanceBadge } from "./CreditBalanceBadge";
 const NAV: Array<{ href: string; label: string; signedInOnly?: boolean }> = [
   { href: "/", label: "Home" },
   { href: "/forge", label: "Forge" },
+  { href: "/studio", label: "Studio" },
+  { href: "/studio/portfolio", label: "My studio", signedInOnly: true },
   { href: "/forge/collection", label: "My avatars", signedInOnly: true },
   { href: "/forge/credits", label: "Drip Station" },
   { href: "/marketplace", label: "Marketplace" },

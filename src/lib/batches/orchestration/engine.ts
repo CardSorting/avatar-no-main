@@ -13,6 +13,8 @@ import { deliverWebhook } from "./webhook";
 import { persistRecord, loadAllRecords } from "./store";
 import { upgradeLegacyCdnUrl } from "../../generation/image-storage";
 import { getCollectibleByBatchId, finalize, releaseCollectible } from "../../gacha/registry";
+import { getShareIdByBatchId } from "../../studio/registry";
+import { finalizeStudioMint, failStudioMint } from "../../studio/mint-lifecycle";
 import { refundCredits } from "../../credits";
 import { flushStores } from "../../store";
 import { getDb } from "../../firestore/admin";
@@ -508,6 +510,26 @@ function maybeNotifyTier(state: BatchState, job: AvatarJob): void {
 }
 
 async function handleBatchTerminalEffect(batch: Batch): Promise<void> {
+  const studioShareId = getShareIdByBatchId(batch.id);
+  if (studioShareId) {
+    const state = batches.get(batch.id);
+    const jobs = state ? Array.from(state.jobs.values()) : [];
+    const job =
+      jobs.find((j) => j.status === "completed") ?? jobs[0];
+
+    if (job?.status === "completed") {
+      const imageUrl = upgradeLegacyCdnUrl(job.imageUrl ?? null);
+      finalizeStudioMint(batch.id, imageUrl);
+    } else {
+      failStudioMint(batch.id);
+      if (batch.creditCost && batch.creditCost > 0) {
+        refundCredits(batch.userId, batch.creditCost, batch.pullId ?? batch.id);
+      }
+    }
+    void flushStores();
+    return;
+  }
+
   const collectible = getCollectibleByBatchId(batch.id);
   if (!collectible) return;
 

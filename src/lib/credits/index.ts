@@ -273,6 +273,70 @@ export function purchaseCredits(
  * Claims free drip credits if the user is below the cap and the cooldown has passed.
  * Mints from issuance to the user account.
  */
+/**
+ * Pays credits from the revenue pool to a user (e.g. creator royalties).
+ * Does not mint — transfers already-spent credits from sys:revenue.
+ */
+export function payoutFromRevenue(
+  toUid: string,
+  amount: number,
+  opts: { txId: string; reason: string; collectionId?: string },
+): CreditResult<number> {
+  if (!Number.isInteger(amount) || amount <= 0) return { ok: false, error: "invalid_amount" };
+  const ensured = ensureAccount(toUid);
+  if (!ensured.ok) return ensured;
+
+  const toAccount = userAccount(toUid);
+  const existing = getEntry(opts.txId);
+  if (existing) return { ok: true, value: balance(toAccount) };
+
+  const res = record(
+    opts.txId,
+    "payout",
+    [
+      { account: REVENUE, amount: -amount },
+      { account: toAccount, amount },
+    ],
+    { uid: toUid, reason: opts.reason, collectionId: opts.collectionId, amount },
+  );
+  if (!res.ok) return { ok: false, error: res.error };
+  return { ok: true, value: balance(toAccount) };
+}
+
+/**
+ * Collects credits from a user back to revenue (e.g. royalty clawback on sell-back).
+ * Capped at the user's current balance. Idempotent on txId.
+ */
+export function collectFromUser(
+  fromUid: string,
+  amount: number,
+  opts: { txId: string; reason: string; collectionId?: string },
+): CreditResult<number> {
+  if (!Number.isInteger(amount) || amount <= 0) return { ok: false, error: "invalid_amount" };
+  const ensured = ensureAccount(fromUid);
+  if (!ensured.ok) return ensured;
+
+  const fromAccount = userAccount(fromUid);
+  const existing = getEntry(opts.txId);
+  if (existing) return { ok: true, value: balance(fromAccount) };
+
+  const current = balance(fromAccount);
+  const collectible = Math.min(current, amount);
+  if (collectible <= 0) return { ok: true, value: current };
+
+  const res = record(
+    opts.txId,
+    "collect",
+    [
+      { account: fromAccount, amount: -collectible },
+      { account: REVENUE, amount: collectible },
+    ],
+    { uid: fromUid, reason: opts.reason, collectionId: opts.collectionId, amount: collectible },
+  );
+  if (!res.ok) return { ok: false, error: res.error };
+  return { ok: true, value: balance(fromAccount) };
+}
+
 export function claimDrip(uid: string): CreditResult<{ creditsAdded: number; creditsRemaining: number }> {
   const account = userAccount(uid);
   const current = balance(account);
