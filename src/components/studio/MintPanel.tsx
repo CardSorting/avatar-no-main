@@ -83,7 +83,15 @@ export function MintPanel({
               ? "Creators cannot mint their own collection."
               : data.error === "sold_out"
                 ? "Sold out."
-                : "Mint failed.",
+                : data.error === "mint_daily_cap"
+                  ? "Daily mint limit reached. Try again tomorrow."
+                  : data.error === "mint_new_user_cap"
+                    ? "New collector daily limit reached. Try again tomorrow."
+                    : data.error === "rate_limited"
+                      ? "Too many requests — wait a moment."
+                      : data.error === "concurrent_mint"
+                        ? "Another mint is in progress. Retry."
+                        : "Mint failed.",
         );
         return;
       }
@@ -116,7 +124,15 @@ export function MintPanel({
           creditsRemaining?: number;
         };
         if (!res.ok) {
-          setError("Sell-back failed.");
+          setError(
+            data.error === "share_listed_on_marketplace"
+              ? "Unlist from marketplace before selling back."
+              : data.error === "already_sold_back"
+                ? "Already sold back."
+                : data.error === "concurrent_sell"
+                  ? "Sell in progress — retry."
+                  : "Sell-back failed.",
+          );
           return;
         }
         if (data.creditsReturned != null) setSellSuccess(data.creditsReturned);

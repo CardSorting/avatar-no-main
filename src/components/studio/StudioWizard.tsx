@@ -113,8 +113,8 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
     setError(null);
     try {
       const data = await studioFetch(
-        "/api/studio/avatars",
-        { action: "headshot", referenceImage: uploadPreview },
+        "/api/studio/avatars/headshot",
+        { referenceImage: uploadPreview },
         "headshot",
       );
       if (data.error) {
@@ -137,8 +137,8 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
     setError(null);
     try {
       const data = await studioFetch(
-        "/api/studio/avatars",
-        { action: "customize", headshotId: headshot.id, customization },
+        "/api/studio/avatars/customize",
+        { headshotId: headshot.id, customization },
         "customize",
       );
       if (data.error) {

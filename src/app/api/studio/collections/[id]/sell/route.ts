@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
+import { studioRateLimit } from "@/lib/api/rate-limit";
 import { ensureHydrated, flushStores } from "@/lib/store";
 import { sellCollectionShare, getUserCredits } from "@/lib/studio";
 import { shareToMap, collectionToMap } from "@/lib/studio/presenter";
@@ -12,6 +13,14 @@ export async function POST(
 ) {
   const auth = await requireApiUser(req);
   if (!auth.ok) return auth.response;
+
+  const rl = studioRateLimit(auth.user.uid, "sell");
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: rl.error, retryAfterMs: rl.retryAfterMs },
+      { status: 429, headers: { "Retry-After": String(Math.ceil(rl.retryAfterMs / 1000)) } },
+    );
+  }
 
   await ensureHydrated();
 
@@ -40,7 +49,11 @@ export async function POST(
         ? 404
         : result.error === "already_sold_back"
           ? 409
-          : 422;
+          : result.error === "share_listed_on_marketplace"
+            ? 409
+            : result.error === "concurrent_sell"
+              ? 409
+              : 422;
     return NextResponse.json({ error: result.error }, { status });
   }
 

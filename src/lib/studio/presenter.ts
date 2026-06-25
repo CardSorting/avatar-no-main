@@ -44,7 +44,7 @@ export function customizationLabels(custom: StudioCustomization): Record<string,
 export function hotScore(c: CreatorCollection): number {
   const progress = graduationProgress(c.sharesSold, c.sharesCap);
   const urgency = progress > 80 ? 1.5 : progress > 50 ? 1.2 : 1;
-  return c.marketCapCredits * urgency + c.sharesSold * 10;
+  return c.marketCapCredits * urgency + c.sharesSold * 10 + c.likesCount * 5;
 }
 
 export function collectionToBrowseRow(c: CreatorCollection): CollectionBrowseRow {
@@ -65,6 +65,7 @@ export function collectionToBrowseRow(c: CreatorCollection): CollectionBrowseRow
     tags: c.tags,
     createdAt: c.createdAt,
     hotScore: hotScore(c),
+    likesCount: c.likesCount,
   };
 }
 
@@ -96,6 +97,7 @@ export function collectionToMap(c: CreatorCollection): Record<string, unknown> {
     creatorRoyaltyPercent: c.creatorRoyaltyBps / 100,
     customizationLabels: labels,
     tags: c.tags,
+    likesCount: c.likesCount,
     graduatedAt: c.graduatedAt,
     createdAt: c.createdAt,
     curvePreview: curvePreview(c.sharesCap, 24),

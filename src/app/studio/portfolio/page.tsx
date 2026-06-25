@@ -7,6 +7,7 @@ import { ensureHydrated } from "@/lib/store";
 import { listSharesByOwner, getCollectionForRead } from "@/lib/studio";
 import { listCreatorCollections } from "@/lib/studio/store";
 import { shareSellQuote } from "@/lib/studio/bonding-curve";
+import * as marketStore from "@/lib/marketplace/store";
 import { AvatarImage } from "@/components/AvatarImage";
 
 export const metadata: Metadata = {
@@ -71,6 +72,12 @@ export default async function StudioPortfolioPage() {
                     <p className="text-xs text-gray-500">
                       {c.sharesSold}/{c.sharesCap} mints · {c.creatorEarningsCredits} cr earned
                     </p>
+                    <Link
+                      href={`/studio/creators/${c.creatorId}`}
+                      className="text-xs text-gray-500 hover:text-neonSoft"
+                    >
+                      Creator profile
+                    </Link>
                   </div>
                   <span className="text-xs text-neonSoft">{c.status}</span>
                 </Link>
@@ -89,6 +96,9 @@ export default async function StudioPortfolioPage() {
             {shares.map((s) => {
               const collection = getCollectionForRead(s.collectionId);
               const sellPrice = shareSellQuote(s.mintPrice);
+              const listed = marketStore.findActiveAuctionByCollectible(s.id);
+              const canList =
+                s.status === "collected" && !s.soldBack && s.variantImageUrl && !listed;
               return (
                 <li key={s.id} className="rounded-xl border border-edge bg-panel overflow-hidden">
                   <div className="relative aspect-square">
@@ -104,14 +114,27 @@ export default async function StudioPortfolioPage() {
                       Minted for {s.mintPrice} cr · #{s.shareIndex}
                     </p>
                     {sellPrice != null && (
-                      <p className="mt-1 text-xs text-gray-400">Sell quote: ~{sellPrice} cr</p>
+                      <p className="mt-1 text-xs text-gray-400">Curve sell quote: ~{sellPrice} cr</p>
                     )}
-                    <Link
-                      href={`/studio/collections/${s.collectionId}`}
-                      className="mt-2 inline-block text-xs text-neonSoft hover:underline"
-                    >
-                      View collection →
-                    </Link>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      <Link
+                        href={`/studio/collections/${s.collectionId}`}
+                        className="text-xs text-neonSoft hover:underline"
+                      >
+                        View collection
+                      </Link>
+                      {canList && (
+                        <Link
+                          href={`/marketplace/sell?item=${s.id}`}
+                          className="text-xs text-gray-300 hover:underline"
+                        >
+                          List on marketplace
+                        </Link>
+                      )}
+                      {listed && (
+                        <span className="text-xs text-amber-400/90">Listed on marketplace</span>
+                      )}
+                    </div>
                   </div>
                 </li>
               );

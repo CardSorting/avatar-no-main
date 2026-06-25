@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
+import { studioRateLimit } from "@/lib/api/rate-limit";
 import { ensureHydrated, flushStores } from "@/lib/store";
 import {
   createHeadshotFromPhoto,
@@ -50,6 +51,14 @@ export async function POST(req: Request) {
     `studio_${Date.now()}_${Math.random().toString(36).slice(2)}`;
 
   const action = body.action === "customize" ? "customize" : "headshot";
+  const rl = studioRateLimit(auth.user.uid, action);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: rl.error, retryAfterMs: rl.retryAfterMs },
+      { status: 429, headers: { "Retry-After": String(Math.ceil(rl.retryAfterMs / 1000)) } },
+    );
+  }
+
   let result;
 
   if (action === "headshot") {

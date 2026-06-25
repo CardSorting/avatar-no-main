@@ -9,7 +9,6 @@ import { storeAvatarImage } from "../generation/image-storage";
 import {
   mintPriceAt,
   shareSellQuote,
-  creatorRoyaltyAmount,
   sharesCap,
   creatorRoyaltyBps,
   launchFee,
@@ -17,9 +16,13 @@ import {
 import { headshotFromPhotoPrompt, customizeAvatarPrompt, mintVariantPrompt } from "./prompts";
 import { customizationToRecipe, recipeStyleName, recipeSectionLines } from "./recipes";
 import { validateCustomization, sanitizeTags, validateTitle } from "./validation";
+import { reserveMintSlot, rollbackMintReserve, reserveSellBackSlot, rollbackSellBackReserve } from "./firestore-mint";
+import { recordStudioMint, checkStudioMintWelfare } from "./welfare";
 import { clawbackRoyaltyOnSell } from "./mint-lifecycle";
 import { attachMintBatch } from "./registry";
+import * as marketStore from "../marketplace/store";
 import { collectionPublished, shareSoldBack } from "./broadcasts";
+import { publishToDiscovery, syncDiscoveryStats } from "./discovery";
 import {
   collectionToBrowseRow,
   collectionToMap,
@@ -232,11 +235,13 @@ export function publishCreatorCollection(
     mintedVariants: [avatar.imageUrl],
     tags: sanitizeTags(meta.tags ?? []),
     likesCount: 0,
+    version: 0,
     graduatedAt: null,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   };
   createCreatorCollection(collection);
+  publishToDiscovery(collection);
   collectionPublished(collectionToMap(collection));
   return { ok: true, value: collection };
 }
@@ -250,6 +255,9 @@ export async function mintCollectionShare(
 ): Promise<
   StudioResult<{ share: CreatorShare; collection: CreatorCollection; batch: Batch; duplicate?: boolean }>
 > {
+  const welfare = checkStudioMintWelfare(uid);
+  if (!welfare.ok) return { ok: false, error: welfare.error };
+
   const existingShare = getShareByRequestId(requestId);
   if (existingShare) {
     const collection = getCollectionForRead(existingShare.collectionId);
@@ -273,27 +281,27 @@ export async function mintCollectionShare(
   return withCollectionLock(collectionId, async () => {
     const collection = getCollectionForRead(collectionId);
     if (!collection) return { ok: false, error: "collection_not_found" };
-    if (collection.status === "graduated" || collection.sharesSold >= collection.sharesCap) {
-      return { ok: false, error: "sold_out" };
-    }
     if (uid === collection.creatorId) {
       return { ok: false, error: "creator_cannot_mint" };
     }
 
-    const price = mintPriceAt(collection.sharesSold, collection.sharesCap);
-    if (!Number.isFinite(price)) return { ok: false, error: "sold_out" };
+    const reserve = await reserveMintSlot(collectionId);
+    if (!reserve.ok) return { ok: false, error: reserve.error };
+    const { price, shareIndex, royalty } = reserve;
 
-    const royalty = creatorRoyaltyAmount(price);
     const reservation = spendCredits(uid, price, { requestId, action: "studio_mint" });
-    if (!reservation.ok) return { ok: false, error: reservation.error };
+    if (!reservation.ok) {
+      await rollbackMintReserve(collectionId, price, royalty);
+      return { ok: false, error: reservation.error };
+    }
 
     const baseAvatar = getStudioAvatar(collection.baseAvatarId);
     if (!baseAvatar) {
       refundCredits(uid, price, requestId);
+      await rollbackMintReserve(collectionId, price, royalty);
       return { ok: false, error: "base_avatar_missing" };
     }
 
-    const shareIndex = collection.nextShareIndex;
     const shareId = newId("csh");
     const share: CreatorShare = {
       id: shareId,
@@ -313,17 +321,6 @@ export async function mintCollectionShare(
     };
     createCreatorShare(share);
 
-    const reserved = updateCreatorCollection(collectionId, {
-      sharesSold: collection.sharesSold + 1,
-      nextShareIndex: shareIndex + 1,
-      marketCapCredits: collection.marketCapCredits + price,
-      creatorEarningsCredits: collection.creatorEarningsCredits + royalty,
-    });
-    if (!reserved) {
-      refundCredits(uid, price, requestId);
-      return { ok: false, error: "collection_update_failed" };
-    }
-
     if (royalty > 0) {
       const payout = payoutFromRevenue(collection.creatorId, royalty, {
         txId: `studio_royalty:${requestId}`,
@@ -332,12 +329,7 @@ export async function mintCollectionShare(
       });
       if (!payout.ok) {
         refundCredits(uid, price, requestId);
-        updateCreatorCollection(collectionId, {
-          sharesSold: collection.sharesSold,
-          nextShareIndex: collection.nextShareIndex,
-          marketCapCredits: collection.marketCapCredits,
-          creatorEarningsCredits: collection.creatorEarningsCredits,
-        });
+        await rollbackMintReserve(collectionId, price, royalty);
         return { ok: false, error: payout.error };
       }
     }
@@ -369,19 +361,17 @@ export async function mintCollectionShare(
         });
       }
       updateCreatorShare(shareId, { status: "failed", soldBack: true });
-      updateCreatorCollection(collectionId, {
-        sharesSold: collection.sharesSold,
-        nextShareIndex: collection.nextShareIndex,
-        marketCapCredits: collection.marketCapCredits,
-        creatorEarningsCredits: collection.creatorEarningsCredits,
-      });
+      await rollbackMintReserve(collectionId, price, royalty);
       return { ok: false, error: batchRes.error };
     }
 
     attachMintBatch(shareId, batchRes.batch.id);
     updateCreatorShare(shareId, { batchId: batchRes.batch.id });
 
+    recordStudioMint(uid);
+
     const updated = getCollectionForRead(collectionId)!;
+    syncDiscoveryStats(updated);
     const pendingShare = getCreatorShare(shareId)!;
     return { ok: true, value: { share: pendingShare, collection: updated, batch: batchRes.batch } };
   });
@@ -414,40 +404,32 @@ export async function sellCollectionShare(
   const share = getCreatorShare(shareId);
   if (!share || share.ownerId !== uid) return { ok: false, error: "share_not_found" };
   if (share.soldBack || share.status !== "collected") return { ok: false, error: "already_sold_back" };
+  if (marketStore.findActiveAuctionByCollectible(shareId)) {
+    return { ok: false, error: "share_listed_on_marketplace" };
+  }
 
   return withCollectionLock(share.collectionId, async () => {
-    const collection = getCollectionForRead(share.collectionId);
-    if (!collection) return { ok: false, error: "collection_not_found" };
+    const sellPricePreview = shareSellQuote(share.mintPrice);
+    if (sellPricePreview <= 0) return { ok: false, error: "cannot_sell" };
 
-    const sellPrice = shareSellQuote(share.mintPrice);
-    if (sellPrice <= 0) return { ok: false, error: "cannot_sell" };
+    const reserve = await reserveSellBackSlot(shareId, uid, requestId);
+    if (!reserve.ok) return { ok: false, error: reserve.error };
+    const { collection: updated, share: updatedShare, sellPrice, royalty } = reserve;
 
     const payout = payoutFromRevenue(uid, sellPrice, {
       txId: `studio_sell:${requestId}`,
       reason: "studio_share_sell_back",
-      collectionId: collection.id,
+      collectionId: updated.id,
     });
-    if (!payout.ok) return { ok: false, error: payout.error };
+    if (!payout.ok) {
+      await rollbackSellBackReserve(shareId, share.mintPrice, royalty);
+      return { ok: false, error: payout.error };
+    }
 
-    clawbackRoyaltyOnSell(collection.creatorId, share.mintPrice, requestId, collection.id);
-
-    const updatedShare = updateCreatorShare(shareId, {
-      soldBack: true,
-      soldBackAt: new Date().toISOString(),
-      soldBackPrice: sellPrice,
-      sellRequestId: requestId,
-    });
-    if (!updatedShare) return { ok: false, error: "share_update_failed" };
-
-    const royalty = creatorRoyaltyAmount(share.mintPrice);
-    const updated = updateCreatorCollection(collection.id, {
-      sharesSold: Math.max(0, collection.sharesSold - 1),
-      marketCapCredits: Math.max(0, collection.marketCapCredits - share.mintPrice),
-      creatorEarningsCredits: Math.max(0, collection.creatorEarningsCredits - royalty),
-    });
-    if (!updated) return { ok: false, error: "collection_update_failed" };
+    clawbackRoyaltyOnSell(updated.creatorId, share.mintPrice, requestId, updated.id);
 
     shareSoldBack(collectionToMap(updated), updatedShare, sellPrice);
+    syncDiscoveryStats(updated);
     return { ok: true, value: { share: updatedShare, collection: updated, creditsReturned: sellPrice } };
   });
 }
@@ -475,4 +457,8 @@ export {
   collectionToMap,
   shareToMap,
   hotScore,
+  checkStudioMintWelfare,
 };
+
+export { studioWelfareSummary } from "./welfare";
+export { toggleCollectionLike, userLikedCollection, likesCount } from "./likes";

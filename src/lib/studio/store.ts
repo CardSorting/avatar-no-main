@@ -68,6 +68,7 @@ function normalizeCollection(raw: CreatorCollection, collectionId?: string): Cre
     creatorEarningsCredits: raw.creatorEarningsCredits ?? 0,
     graduatedAt: raw.graduatedAt ?? null,
     nextShareIndex,
+    version: raw.version ?? 0,
   };
 }
 
@@ -212,6 +213,7 @@ export function createCreatorCollection(collection: CreatorCollection): void {
     creatorId: collection.creatorId,
     sharesSold: collection.sharesSold,
     status: collection.status,
+    version: collection.version ?? 0,
   });
 }
 
@@ -232,6 +234,7 @@ export function updateCreatorCollection(
     creatorId: c.creatorId,
     sharesSold: c.sharesSold,
     status: c.status,
+    version: c.version ?? 0,
   });
   return c;
 }
@@ -335,6 +338,20 @@ export function listSharesByOwner(ownerId: string): CreatorShare[] {
     .filter((s) => s.ownerId === ownerId && !s.soldBack)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .map(normalizeShare);
+}
+
+/** Transfer studio share ownership on marketplace settlement. */
+export function transferShareOwnership(
+  shareId: string,
+  fromUid: string,
+  toUid: string,
+): { ok: true } | { ok: false; error: string } {
+  const share = getCreatorShare(shareId);
+  if (!share) return { ok: false, error: "share_not_found" };
+  if (share.ownerId !== fromUid) return { ok: false, error: "not_owner" };
+  if (share.soldBack || share.status !== "collected") return { ok: false, error: "share_not_transferable" };
+  updateCreatorShare(shareId, { ownerId: toUid });
+  return { ok: true };
 }
 
 export function activeSharesSold(collectionId: string): number {

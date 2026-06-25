@@ -8,6 +8,8 @@ import { ensureWelfareHydrated, flushWelfare } from "./gacha/welfare";
 import { recoverActiveBatches, flushBatches } from "./batches/orchestration";
 import { ensureStudioHydrated, flushStudio } from "./studio/store";
 import { ensureMintHistoryHydrated, flushMintHistory } from "./studio/mint-history";
+import { ensureStudioLikesHydrated, flushStudioLikes } from "./studio/likes";
+import { ensureStudioWelfareHydrated, flushStudioWelfare } from "./studio/welfare";
 import { storeBackend } from "./firestore/admin";
 
 /**
@@ -44,6 +46,8 @@ export async function ensureHydrated(): Promise<void> {
       ensureWelfareHydrated(),
       ensureStudioHydrated(),
       ensureMintHistoryHydrated(),
+      ensureStudioLikesHydrated(),
+      ensureStudioWelfareHydrated(),
     ]).then(() => undefined);
   }
   if (hydrateOnce) await hydrateOnce;
@@ -75,6 +79,8 @@ export async function flushStores(): Promise<void> {
     flushBatches(),
     flushStudio(),
     flushMintHistory(),
+    flushStudioLikes(),
+    flushStudioWelfare(),
   ]);
 }
 

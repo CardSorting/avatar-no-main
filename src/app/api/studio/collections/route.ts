@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
+import { studioRateLimit } from "@/lib/api/rate-limit";
 import { ensureHydrated, flushStores } from "@/lib/store";
 import { browseCollections, publishCreatorCollection } from "@/lib/studio";
 import { collectionToMap } from "@/lib/studio/presenter";
@@ -35,6 +36,14 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   const auth = await requireApiUser(req);
   if (!auth.ok) return auth.response;
+
+  const rl = studioRateLimit(auth.user.uid, "publish");
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: rl.error, retryAfterMs: rl.retryAfterMs },
+      { status: 429, headers: { "Retry-After": String(Math.ceil(rl.retryAfterMs / 1000)) } },
+    );
+  }
 
   await ensureHydrated();
 

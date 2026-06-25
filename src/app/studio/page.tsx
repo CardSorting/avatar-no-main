@@ -97,7 +97,12 @@ export default async function StudioPage({
       <div className="mt-10 grid gap-8 lg:grid-cols-3">
         <section className="lg:col-span-2">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold">Discover</h2>
+            <div className="flex items-center gap-3">
+              <h2 className="text-lg font-semibold">Discover</h2>
+              <Link href="/studio/discover" className="text-xs text-neonSoft hover:underline">
+                Public feed →
+              </Link>
+            </div>
             <div className="flex gap-1 rounded-lg border border-edge bg-panelMuted p-1">
               {sortLinks.map((s) => (
                 <Link

@@ -12,6 +12,7 @@ import {
   reconcileCollectionStatus,
 } from "./store";
 import { creatorRoyaltyAmount } from "./bonding-curve";
+import { syncDiscoveryStats } from "./discovery";
 import type { RecentMint } from "./types";
 
 /** Completes a pending async mint after batch generation succeeds. */
@@ -77,6 +78,7 @@ export function finalizeStudioMint(
 
   if (updated) {
     shareMinted(collectionToMap(updated), finalShare, { ...mintEntry, timeAgoLabel: "Just now" });
+    syncDiscoveryStats(updated);
   }
 
   detachMintBatch(batchId);

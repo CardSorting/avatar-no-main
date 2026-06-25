@@ -8,6 +8,15 @@ import {
 } from "../gacha/registry";
 import { balance, record } from "../credits/journal";
 import { userAccount, REVENUE } from "../credits/accounts";
+import { listCreatorCollections } from "../studio/store";
+import {
+  resolveStudioShare,
+  resolveStudioCollection,
+  listStudioSellable,
+  studioHubPayload,
+  isStudioShareId,
+} from "../studio/marketplace-bridge";
+import { transferShareOwnership } from "../studio/store";
 import * as broadcasts from "./broadcasts";
 import { recordSale, listForCharacter } from "./price-history";
 import { listSaved, isSaved, toggleSaved, parseListingKey } from "./saved-listings";
@@ -43,8 +52,12 @@ export interface CharacterHub {
 export type MarketResult<T> = { ok: true; value: T } | { ok: false; error: string };
 
 function characterNameIndex(): Map<string, string> {
-  return new Map(loadIndex().characters.map((c) => [c.id, c.name]));
+  const names = new Map(loadIndex().characters.map((c) => [c.id, c.name]));
+  for (const c of listCreatorCollections()) names.set(c.id, c.title);
+  return names;
 }
+
+const SECONDARY_ROYALTY_BPS = Number(process.env.STUDIO_SECONDARY_ROYALTY_BPS ?? 500);
 
 function hubStats(active: Auction[]): { activeAuctions: number; floorPrice: number | null } {
   if (active.length === 0) return { activeAuctions: 0, floorPrice: null };
@@ -61,24 +74,57 @@ export function browseHubs(category?: string): CharacterHub[] {
     ? index.characters.filter((c) => c.category === category)
     : index.characters;
 
-  return characters
-    .map((character) => {
-      const active = store.listAuctions(character.id, { status: "active" }).filter(isActive);
-      const stats = hubStats(active);
-      return {
-        characterId: character.id,
-        characterName: character.name,
-        category: character.category,
-        imageUrl: portraitUrl(character),
-        activeAuctions: stats.activeAuctions,
-        floorPrice: stats.floorPrice,
-      };
-    })
-    .sort((a, b) => b.activeAuctions - a.activeAuctions || a.characterName.localeCompare(b.characterName));
+  const gachaHubs = characters.map((character) => {
+    const active = store.listAuctions(character.id, { status: "active" }).filter(isActive);
+    const stats = hubStats(active);
+    return {
+      characterId: character.id,
+      characterName: character.name,
+      category: character.category,
+      imageUrl: portraitUrl(character),
+      activeAuctions: stats.activeAuctions,
+      floorPrice: stats.floorPrice,
+    };
+  });
+
+  const studioHubs: CharacterHub[] =
+    category && category !== "Studio"
+      ? []
+      : listCreatorCollections()
+          .filter((c) => c.status === "active" || c.status === "graduated")
+          .map((collection) => {
+            const active = store.listAuctions(collection.id, { status: "active" }).filter(isActive);
+            const stats = hubStats(active);
+            return {
+              characterId: collection.id,
+              characterName: collection.title,
+              category: "Studio",
+              imageUrl: collection.coverImageUrl,
+              activeAuctions: stats.activeAuctions,
+              floorPrice: stats.floorPrice,
+            };
+          });
+
+  return [...gachaHubs, ...studioHubs].sort(
+    (a, b) => b.activeAuctions - a.activeAuctions || a.characterName.localeCompare(b.characterName),
+  );
 }
 
 /** Character hub + its active auctions (Marketplace.get_character_marketplace/1). */
 export function getCharacterMarketplace(characterId: string): MarketResult<Record<string, unknown>> {
+  const studioCollection = resolveStudioCollection(characterId);
+  if (studioCollection) {
+    const active = store.listAuctions(characterId, { status: "active" }).filter(isActive);
+    const stats = hubStats(active);
+    return {
+      ok: true,
+      value: {
+        ...studioHubPayload(studioCollection, stats.activeAuctions, stats.floorPrice),
+        auctions: active.map(auctionToMap),
+      },
+    };
+  }
+
   const character = findCharacter(characterId);
   if (!character) return { ok: false, error: "character_not_found" };
   const active = store.listAuctions(characterId, { status: "active" }).filter(isActive);
@@ -110,10 +156,29 @@ export function getListing(
   auctionId: string,
   uid: string | null = null,
 ): MarketResult<Record<string, unknown>> {
-  const character = findCharacter(characterId);
-  if (!character) return { ok: false, error: "character_not_found" };
   const auction = store.getAuction(characterId, auctionId);
   if (!auction) return { ok: false, error: "not_found" };
+
+  const studioCollection = resolveStudioCollection(characterId);
+  if (studioCollection) {
+    return {
+      ok: true,
+      value: {
+        listing: auctionToMap(auction),
+        character: {
+          id: studioCollection.id,
+          name: studioCollection.title,
+          category: "Studio",
+          portraitUrl: studioCollection.coverImageUrl,
+          studio: true,
+        },
+        saved: isSaved(uid, characterId, auctionId),
+      },
+    };
+  }
+
+  const character = findCharacter(characterId);
+  if (!character) return { ok: false, error: "character_not_found" };
   return {
     ok: true,
     value: {
@@ -215,7 +280,7 @@ export function listCollection(ownerUid: string): Array<Record<string, unknown>>
 
 /** Collected avatars the user can list (not already on the market). */
 export function listSellable(ownerUid: string): Array<Record<string, unknown>> {
-  return listCollected(ownerUid)
+  const gacha = listCollected(ownerUid)
     .filter(
       (e) => e.imageUrl && e.imageUrl !== "" && !store.findActiveAuctionByCollectible(e.collectibleId),
     )
@@ -230,8 +295,10 @@ export function listSellable(ownerUid: string): Array<Record<string, unknown>> {
         variationName: e.variationName,
         imageUrl: e.imageUrl,
         referenceImageUrl: character ? teasePortraitUrl(character) : null,
+        source: "gacha",
       };
     });
+  return [...gacha, ...listStudioSellable(ownerUid)];
 }
 
 // ---- Mutations (create / bid / cancel / settle) ----
@@ -247,6 +314,10 @@ export function createAuction(
 ): MarketResult<Record<string, unknown>> {
   const collectibleId = attrs.collectibleId;
   if (!collectibleId) return { ok: false, error: "missing_collectible_id" };
+
+  if (isStudioShareId(collectibleId)) {
+    return createStudioAuction(sellerUid, collectibleId, attrs);
+  }
 
   const entry = getCollectible(collectibleId);
   if (!entry) return { ok: false, error: "collectible_not_found" };
@@ -273,6 +344,53 @@ export function createAuction(
     sellerUid,
     imageUrl: entry.imageUrl,
     title: attrs.title ?? `${entry.characterName ?? character.name} \u2014 ${entry.variationName}`,
+    description: attrs.description ?? null,
+    status: "active",
+    startPrice,
+    currentBid: 0,
+    highestBidderUid: null,
+    bidCount: 0,
+    startsAt: now.toISOString(),
+    endsAt: new Date(now.getTime() + durationSeconds * 1000).toISOString(),
+    soldAt: null,
+    buyerUid: null,
+    createdAt: now.toISOString(),
+    updatedAt: now.toISOString(),
+  };
+  store.createAuction(auction);
+  const map = auctionToMap(auction);
+  broadcasts.listingCreated(map);
+  return { ok: true, value: map };
+}
+
+function createStudioAuction(
+  sellerUid: string,
+  collectibleId: string,
+  attrs: { startPrice?: number; durationSeconds?: number; title?: string; description?: string },
+): MarketResult<Record<string, unknown>> {
+  const share = resolveStudioShare(collectibleId);
+  if (!share) return { ok: false, error: "collectible_not_found" };
+  if (share.ownerId !== sellerUid) return { ok: false, error: "not_owner" };
+  if (store.findActiveAuctionByCollectible(collectibleId)) return { ok: false, error: "already_listed" };
+
+  const collection = resolveStudioCollection(share.collectionId);
+  if (!collection) return { ok: false, error: "character_not_found" };
+
+  const startPrice = Number(attrs.startPrice);
+  if (!Number.isInteger(startPrice) || startPrice <= 0) return { ok: false, error: "invalid_start_price" };
+
+  const now = new Date();
+  const durationSeconds =
+    attrs.durationSeconds && attrs.durationSeconds > 0 ? attrs.durationSeconds : DEFAULT_DURATION_SECONDS;
+
+  const auction: Auction = {
+    id: uniqueAuctionId(),
+    characterId: share.collectionId,
+    variationId: String(share.shareIndex),
+    collectibleId,
+    sellerUid,
+    imageUrl: share.variantImageUrl!,
+    title: attrs.title ?? `${collection.title} #${share.shareIndex}`,
     description: attrs.description ?? null,
     status: "active",
     startPrice,
@@ -374,21 +492,42 @@ export function settleAuction(characterId: string, auctionId: string): MarketRes
   const buyerUid = auction.highestBidderUid;
   const amount = auction.currentBid;
 
-  // Settlement credits (transfer_sale_credits/4): revenue -> seller.
   const saleTx = `marketplace_sale:${auction.id}`;
+  const studioCollection = isStudioShareId(auction.collectibleId)
+    ? resolveStudioCollection(characterId)
+    : undefined;
+  const secondaryRoyalty =
+    studioCollection && SECONDARY_ROYALTY_BPS > 0
+      ? Math.floor((amount * SECONDARY_ROYALTY_BPS) / 10_000)
+      : 0;
+  const sellerProceeds = amount - secondaryRoyalty;
+
+  const salePostings = [
+    { account: REVENUE, amount: -amount },
+    { account: userAccount(auction.sellerUid), amount: sellerProceeds },
+  ];
+  if (secondaryRoyalty > 0 && studioCollection) {
+    salePostings.push({ account: userAccount(studioCollection.creatorId), amount: secondaryRoyalty });
+  }
+
   const saleRes = record(
     saleTx,
     "marketplace_sale",
-    [
-      { account: REVENUE, amount: -amount },
-      { account: userAccount(auction.sellerUid), amount },
-    ],
-    { uid: buyerUid, sellerUid: auction.sellerUid, amount, auctionId: auction.id },
+    salePostings,
+    {
+      uid: buyerUid,
+      sellerUid: auction.sellerUid,
+      amount,
+      auctionId: auction.id,
+      secondaryRoyalty,
+      creatorId: studioCollection?.creatorId,
+    },
   );
   if (!saleRes.ok) return { ok: false, error: saleRes.error };
 
-  // Transfer collectible ownership (Registry.transfer_ownership/3).
-  const transfer = transferOwnership(auction.collectibleId, auction.sellerUid, buyerUid);
+  const transfer = isStudioShareId(auction.collectibleId)
+    ? transferShareOwnership(auction.collectibleId, auction.sellerUid, buyerUid)
+    : transferOwnership(auction.collectibleId, auction.sellerUid, buyerUid);
   if (!transfer.ok) return { ok: false, error: transfer.error };
 
   const sold = store.updateAuction(characterId, auctionId, {

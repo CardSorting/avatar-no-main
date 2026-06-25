@@ -26,6 +26,9 @@ import { AvatarImage } from "@/components/AvatarImage";
 import { MintPanel } from "@/components/studio/MintPanel";
 import { HolderLeaderboard } from "@/components/studio/HolderLeaderboard";
 import { StudioActivityFeed } from "@/components/studio/StudioActivityFeed";
+import { CollectionLikeButton } from "@/components/studio/CollectionLikeButton";
+import { userLikedCollection } from "@/lib/studio/likes";
+import { studioWelfareSummary } from "@/lib/studio/welfare";
 
 export const dynamic = "force-dynamic";
 
@@ -66,6 +69,8 @@ export default async function StudioCollectionPage({
   const mintHistory = listForCollection(id, 20);
   const activity = recentMints(20).filter((m) => m.collectionId === id);
   const isCreator = user?.uid === collection.creatorId;
+  const liked = user ? userLikedCollection(user.uid, id) : false;
+  const welfare = user ? studioWelfareSummary(user.uid) : null;
 
   const userShares = user
     ? listSharesByOwner(user.uid)
@@ -114,10 +119,20 @@ export default async function StudioCollectionPage({
 
         <div className="space-y-6">
           <div>
-            <h1 className="text-2xl font-semibold">{collection.title}</h1>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <h1 className="text-2xl font-semibold">{collection.title}</h1>
+              <CollectionLikeButton
+                collectionId={id}
+                initialLikes={collection.likesCount}
+                initialLiked={liked}
+              />
+            </div>
             <p className="mt-1 text-sm text-gray-400">{collection.subtitle}</p>
             <p className="mt-2 text-sm">
-              by <span className="text-neonSoft">{collection.creatorName}</span>
+              by{" "}
+              <Link href={`/studio/creators/${collection.creatorId}`} className="text-neonSoft hover:underline">
+                {collection.creatorName}
+              </Link>
               {isCreator && (
                 <span className="ml-2 rounded-full bg-neon/20 px-2 py-0.5 text-xs text-neonSoft">
                   Your collection
@@ -139,6 +154,13 @@ export default async function StudioCollectionPage({
               </div>
             ))}
           </div>
+
+          {user && !isCreator && welfare && (
+            <p className="text-xs text-gray-500">
+              Mint limit today: {welfare.remainingToday}/{welfare.dailyCap}
+              {welfare.isNewUser ? " (new collector)" : ""}
+            </p>
+          )}
 
           {user && !isCreator && (
             <MintPanel

@@ -53,6 +53,8 @@ export interface CreatorCollection {
   mintedVariants: string[];
   tags: string[];
   likesCount: number;
+  /** Optimistic concurrency for Firestore mint reservation */
+  version?: number;
   graduatedAt: string | null;
   createdAt: string;
   updatedAt: string;
@@ -94,6 +96,7 @@ export interface CollectionBrowseRow {
   createdAt: string;
   /** Derived sort keys */
   hotScore?: number;
+  likesCount?: number;
 }
 
 export interface RecentMint {

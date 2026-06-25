@@ -10,6 +10,7 @@ const NAV: Array<{ href: string; label: string; signedInOnly?: boolean }> = [
   { href: "/", label: "Home" },
   { href: "/forge", label: "Forge" },
   { href: "/studio", label: "Studio" },
+  { href: "/studio/discover", label: "Discover" },
   { href: "/studio/portfolio", label: "My studio", signedInOnly: true },
   { href: "/forge/collection", label: "My avatars", signedInOnly: true },
   { href: "/forge/credits", label: "Drip Station" },

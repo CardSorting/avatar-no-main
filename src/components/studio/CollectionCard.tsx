@@ -47,6 +47,7 @@ export function CollectionCard({ collection }: { collection: CollectionBrowseRow
         </div>
         <p className="text-[10px] text-gray-500">
           {collection.sharesSold}/{collection.sharesCap} · FDV ~{collection.fdvEstimate.toLocaleString()} cr
+          {(collection.likesCount ?? 0) > 0 && ` · ${collection.likesCount} likes`}
         </p>
       </div>
     </Link>

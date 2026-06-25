@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
+import { studioRateLimit } from "@/lib/api/rate-limit";
 import { ensureHydrated, flushStores } from "@/lib/store";
 import { mintCollectionShare, getUserCredits } from "@/lib/studio";
 import { shareToMap, collectionToMap } from "@/lib/studio/presenter";
@@ -9,6 +10,9 @@ const MINT_ERRORS: Record<string, number> = {
   collection_not_found: 404,
   sold_out: 409,
   creator_cannot_mint: 403,
+  mint_daily_cap: 429,
+  mint_new_user_cap: 429,
+  concurrent_mint: 409,
 };
 
 export const dynamic = "force-dynamic";
@@ -19,6 +23,14 @@ export async function POST(
 ) {
   const auth = await requireApiUser(req);
   if (!auth.ok) return auth.response;
+
+  const rl = studioRateLimit(auth.user.uid, "mint");
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: rl.error, retryAfterMs: rl.retryAfterMs },
+      { status: 429, headers: { "Retry-After": String(Math.ceil(rl.retryAfterMs / 1000)) } },
+    );
+  }
 
   await ensureHydrated();
   const { id } = await params;

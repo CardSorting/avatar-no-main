@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { ensureHydrated } from "@/lib/store";
+import { currentUser } from "@/lib/firebase/session";
 import {
-  getCreatorCollection,
   getCollectionForRead,
   listSharesByCollection,
 } from "@/lib/studio";
@@ -12,6 +12,7 @@ import {
   customizationLabels,
 } from "@/lib/studio/presenter";
 import { listForCollection } from "@/lib/studio/mint-history";
+import { userLikedCollection } from "@/lib/studio/likes";
 import { curvePreview } from "@/lib/studio/bonding-curve";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +23,7 @@ export async function GET(
 ) {
   await ensureHydrated();
   const { id } = await params;
+  const user = await currentUser();
 
   const collection = getCollectionForRead(id);
   if (!collection) {
@@ -34,6 +36,7 @@ export async function GET(
 
   return NextResponse.json({
     collection: collectionToMap(collection),
+    liked: user ? userLikedCollection(user.uid, id) : false,
     recipeSummary: recipeSummary(collection.recipe),
     customizationLabels: customizationLabels(collection.customization),
     holders,
