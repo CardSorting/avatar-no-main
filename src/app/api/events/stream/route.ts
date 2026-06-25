@@ -1,5 +1,6 @@
 import { currentUser } from "@/lib/firebase/session";
 import { subscribe, isPublicTopic, topics, type BusEvent } from "@/lib/events/bus";
+import { getBatch } from "@/lib/batches/orchestration";
 
 /**
  * GET /api/events/stream?topics=a,b,c
@@ -7,8 +8,8 @@ import { subscribe, isPublicTopic, topics, type BusEvent } from "@/lib/events/bu
  *
  * Subscribes the connection to the requested topics and forwards each
  * broadcast as an SSE `event:`/`data:` frame. Public topics (gacha activity,
- * rotation, marketplace browse/ending-soon, per-auction, per-character, batch,
- * generation) are open; per-user topics (`user:<uid>`, `marketplace:user:<uid>`)
+ * rotation, marketplace browse/ending-soon, per-auction, per-character) are open;
+ * batch and generation topics require the authenticated owner. Per-user topics (`user:<uid>`, `marketplace:user:<uid>`)
  * are only granted when they match the authenticated session uid.
  *
  * A heartbeat comment is sent every 25s to keep proxies from closing idle
@@ -18,10 +19,24 @@ export const dynamic = "force-dynamic";
 
 const HEARTBEAT_MS = 25_000;
 
+function authorizeBatchTopic(topic: string, uid: string | null): boolean {
+  if (!uid) return false;
+  const batchId = topic.startsWith("batch:")
+    ? topic.slice("batch:".length)
+    : topic.startsWith("generation:")
+      ? topic.slice("generation:".length)
+      : null;
+  if (!batchId) return false;
+  const batch = getBatch(batchId);
+  return batch?.userId === uid;
+}
+
 function authorizeTopics(requested: string[], uid: string | null): string[] {
   const allowed: string[] = [];
   for (const t of requested) {
-    if (isPublicTopic(t)) {
+    if (t.startsWith("batch:") || t.startsWith("generation:")) {
+      if (authorizeBatchTopic(t, uid)) allowed.push(t);
+    } else if (isPublicTopic(t)) {
       allowed.push(t);
     } else if (uid && (t === topics.user(uid) || t === topics.marketUser(uid))) {
       allowed.push(t);

@@ -33,6 +33,10 @@ interface BatchJobsView {
   jobs: Map<string, AvatarJob>;
 }
 
+function orchestrationMockEnabled(): boolean {
+  return process.env.OPENROUTER_MOCK === "1";
+}
+
 /** Base render that fans out into tiered edit jobs (collection batch). */
 export function isCollectionStyleBase(state: BatchJobsView, job: AvatarJob): boolean {
   if (job.kind !== "base" || job.referenceImage) return false;
@@ -64,6 +68,14 @@ export async function runBatchJobGeneration(
   }
 
   if (isCollectionStyleBase(state, job)) {
+    if (orchestrationMockEnabled()) {
+      return handleAvatar({
+        action: "generate",
+        prompt: job.prompt,
+        model: COLLECTION_BASE_MODEL,
+        generationMode: "text_to_image",
+      });
+    }
     return generateAdminImage({
       prompt: job.prompt,
       modelId: COLLECTION_BASE_MODEL,

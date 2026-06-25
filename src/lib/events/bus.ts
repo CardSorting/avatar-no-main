@@ -74,8 +74,6 @@ export function isPublicTopic(topic: string): boolean {
   }
   return (
     topic.startsWith("marketplace:auction:") ||
-    topic.startsWith("marketplace:character:") ||
-    topic.startsWith("batch:") ||
-    topic.startsWith("generation:")
+    topic.startsWith("marketplace:character:")
   );
 }

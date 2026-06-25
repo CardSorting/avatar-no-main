@@ -1,14 +1,18 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import {
+  GACHA_MEDIA_DIR,
+  GACHA_PLACEHOLDERS_DIR,
+  GENERATION_BASE_PATH,
+  GENERATION_TEASE_URL,
+  isFlatMediaPortrait,
+  isPathContainedIn,
+} from "./paths";
 
-const MEDIA_DIR = path.join(process.cwd(), "collection/gacha/media");
-const PLACEHOLDER_DIR = path.join(MEDIA_DIR, "placeholders");
-const GENERATION_BASE_PATH = path.join(PLACEHOLDER_DIR, "generation-base.png");
+export { GENERATION_BASE_PATH, GENERATION_TEASE_URL };
+
 const MYSTERY_PLACEHOLDER_COUNT = 10;
-
-/** Public URL for pack-reveal tease UI only — never sent to OpenRouter. */
-export const GENERATION_TEASE_URL = "/gacha/assets/generation-tease";
 
 let mysteryMd5Cache: Set<string> | null = null;
 let duplicateMd5Cache: Set<string> | null = null;
@@ -24,26 +28,30 @@ function mysteryTemplateMd5s(): Set<string> {
 
   const hashes = new Set<string>();
   for (let index = 1; index <= MYSTERY_PLACEHOLDER_COUNT; index += 1) {
-    const file = path.join(PLACEHOLDER_DIR, `mystery-${String(index).padStart(2, "0")}.png`);
+    const file = path.join(GACHA_PLACEHOLDERS_DIR, `mystery-${String(index).padStart(2, "0")}.png`);
     if (fs.existsSync(file)) hashes.add(fileMd5(file));
   }
 
-  const cipherPortrait = path.join(MEDIA_DIR, "cipher_nine.png");
+  const cipherPortrait = path.join(GACHA_MEDIA_DIR, "cipher_nine.png");
   if (fs.existsSync(cipherPortrait)) hashes.add(fileMd5(cipherPortrait));
 
   mysteryMd5Cache = hashes;
   return hashes;
 }
 
-/** Matches apply-mystery-placeholders.mjs bulk-copy detection. */
+/**
+ * Bulk-copy detection (apply-mystery-placeholders.mjs). Only flat media-root
+ * PNGs participate — nested subpaths cannot pollute duplicate collision sets.
+ */
 function duplicatePortraitMd5s(): Set<string> {
   if (duplicateMd5Cache) return duplicateMd5Cache;
 
   const counts = new Map<string, number>();
   try {
-    for (const entry of fs.readdirSync(MEDIA_DIR)) {
+    for (const entry of fs.readdirSync(GACHA_MEDIA_DIR)) {
       if (!entry.endsWith(".png")) continue;
-      const target = path.join(MEDIA_DIR, entry);
+      const target = path.join(GACHA_MEDIA_DIR, entry);
+      if (!isFlatMediaPortrait(target)) continue;
       const md5 = fileMd5(target);
       counts.set(md5, (counts.get(md5) ?? 0) + 1);
     }
@@ -62,6 +70,7 @@ function duplicatePortraitMd5s(): Set<string> {
 }
 
 function portraitMd5(imagePath: string): string | null {
+  if (!isPathContainedIn(GACHA_MEDIA_DIR, imagePath)) return null;
   try {
     if (!fs.existsSync(imagePath)) return null;
     return fileMd5(imagePath);
@@ -72,12 +81,19 @@ function portraitMd5(imagePath: string): string | null {
 
 /** True when the portrait is a catalog mystery silhouette (large ?), not custom art. */
 export function isMysteryPlaceholderPortrait(imagePath: string): boolean {
+  if (!isPathContainedIn(GACHA_MEDIA_DIR, imagePath)) return false;
+
   const md5 = portraitMd5(imagePath);
   if (!md5) return false;
-  return mysteryTemplateMd5s().has(md5) || duplicatePortraitMd5s().has(md5);
+  if (mysteryTemplateMd5s().has(md5)) return true;
+
+  // Duplicate-hash mystery only applies to flat media-root portraits (bulk copies).
+  if (!isFlatMediaPortrait(imagePath)) return false;
+  return duplicatePortraitMd5s().has(md5);
 }
 
 function readDataUrl(filePath: string): string | null {
+  if (!isPathContainedIn(GACHA_MEDIA_DIR, filePath)) return null;
   try {
     if (!fs.existsSync(filePath)) return null;
     const bytes = fs.readFileSync(filePath);

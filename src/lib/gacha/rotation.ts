@@ -1,4 +1,4 @@
-import { loadIndex, portraitUrl } from "./catalog";
+import { loadIndex, teasePortraitUrl } from "./catalog";
 import { availableSlots, characterRemaining, characterCapacityOf } from "./stock";
 import { rateTable, effectiveRates } from "./pool";
 import { ensureRotationTicker } from "./rotation-ticker";
@@ -119,7 +119,7 @@ function rosterCharacter(
     name: character.name,
     category: character.category,
     categoryLabel: categoryLabel(categories, character.category) ?? undefined,
-    imageUrl: portraitUrl(character),
+    imageUrl: teasePortraitUrl(character),
     remaining,
     capacity,
     exhausted,

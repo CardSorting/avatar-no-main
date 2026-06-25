@@ -6,6 +6,8 @@
  * and similar APIs that version event names while keeping one consumer.
  */
 
+import type { GenerationMode } from "../../gacha/generation-spec";
+
 export type BatchGenerationStatus = "pending" | "running" | "completed" | "failed" | "cancelled";
 
 export interface BatchJobSnapshot {
@@ -22,11 +24,13 @@ export interface BatchGenerationState {
   progress: number | null;
 }
 
-type BatchJobRow = {
+export type BatchJobRow = {
   imageUrl?: string | null;
   error?: string | null;
   status?: string;
   kind?: string;
+  prompt?: string;
+  generationMode?: GenerationMode | null;
   styleTier?: number | null;
   updatedAt?: string | null;
 };
@@ -351,7 +355,7 @@ export function packRevealStatusLabel(
   imagePreloadFailed = false,
   backgroundGenerating = false,
   progress: number | null = null,
-  generationMode: "text_to_image" | "image_to_image" | null = null,
+  generationMode: GenerationMode | null = null,
 ): string {
   switch (phase) {
     case "sealed":

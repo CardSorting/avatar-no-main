@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { currentUser } from "@/lib/firebase/session";
-import { getBatch, listJobs, batchDetail } from "@/lib/batches/orchestration";
+import { getBatch, batchDetail } from "@/lib/batches/orchestration";
 import { batchDetailToGenerationState, type BatchDetailResponse } from "@/lib/batches/client/stream-events";
 import { findCharacter, teasePortraitUrl } from "@/lib/gacha/catalog";
 import { getCollectible } from "@/lib/gacha/registry";
@@ -33,11 +33,11 @@ export default async function PackOpeningPage({
   const character = findCharacter(collectible.characterId);
   const referenceImageUrl = character ? teasePortraitUrl(character) : null;
   const batch = collectible.batchId ? getBatch(collectible.batchId) : undefined;
-  const jobs = collectible.batchId ? listJobs(collectible.batchId) : [];
-  const job = jobs[0];
 
   const detail = collectible.batchId ? await batchDetail(collectible.batchId) : null;
   const live = detail ? batchDetailToGenerationState(detail as BatchDetailResponse) : null;
+  const detailJobs = (detail as BatchDetailResponse | null)?.jobs;
+  const job = Array.isArray(detailJobs) ? detailJobs[0] ?? null : null;
 
   const status =
     collectible.status === "collected" ? "completed" : (live?.status ?? batch?.status ?? "pending");
@@ -57,11 +57,14 @@ export default async function PackOpeningPage({
         batch={{
           id: collectible.batchId,
           status,
-          imageUrl: live?.imageUrl ?? job?.imageUrl ?? null,
-          prompt: job?.prompt ?? "",
+          imageUrl: live?.imageUrl ?? (typeof job?.imageUrl === "string" ? job.imageUrl : null),
+          prompt: typeof job?.prompt === "string" ? job.prompt : "",
           estimatedWaitTime: live?.estimatedWaitTime ?? undefined,
           progress: live?.progress ?? null,
-          generationMode: job?.generationMode ?? null,
+          generationMode:
+            job?.generationMode === "text_to_image" || job?.generationMode === "image_to_image"
+              ? job.generationMode
+              : null,
         }}
       />
     </div>

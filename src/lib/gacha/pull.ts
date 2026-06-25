@@ -1,5 +1,5 @@
 import { loadIndex, findCharacter, teasePortraitUrl } from "./catalog";
-import { resolvePullGenerationSpec } from "./generation-spec";
+import { pullSpecToJobFields, resolvePullGenerationSpec } from "./generation-spec";
 import { pick } from "./pool";
 import { restore } from "./stock";
 import { recordPull } from "./activity";
@@ -124,15 +124,14 @@ export function createPull(uid: string): PullResult {
   }
 
   // 5. Enqueue async generation — spec factory keeps prompt/mode/reference aligned.
+  const jobFields = pullSpecToJobFields(genSpec);
   const batchRes = createOrchestratedBatch(
     uid,
     [
       {
-        prompt: genSpec.prompt,
+        ...jobFields,
         model: index.model,
         gachaTier: picked.tier,
-        referenceImage: genSpec.referenceImage,
-        generationMode: genSpec.mode,
         characterId: genSpec.characterId,
         variationId: genSpec.variationId,
       },

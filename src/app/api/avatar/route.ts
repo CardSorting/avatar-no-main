@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
 import { getUserCredits, spendCredits, refundCredits } from "@/lib/credits";
 import { creditCost } from "@/lib/batches/orchestration";
-import { handleAvatar, normalizeModel } from "@/lib/generation/openrouter";
+import { executeSyncAvatarGeneration } from "@/lib/generation/avatar-generation-gateway";
 import { storeAvatarImage } from "@/lib/generation/image-storage";
 import { ensureHydrated, flushStores } from "@/lib/store";
 
@@ -10,12 +10,12 @@ import { ensureHydrated, flushStores } from "@/lib/store";
  * POST /api/avatar
  * Port of AvatarBackendWeb.AvatarController.create/2 + Avatar.generate/5.
  *
- * Single synchronous avatar generation: reserve credits -> OpenRouter generate
- * -> ImageStorage persist -> return image URL. Refunds on upstream/storage
+ * Single synchronous avatar generation: reserve credits -> gateway validate +
+ * generate -> ImageStorage persist -> return image URL. Refunds on upstream/storage
  * failure. Honours an optional Idempotency-Key via the request id.
  *
  * Body: { action?: "generate"|"edit", prompt?, instruction?, base64Image?,
- *         referenceImage?, model? }
+ *         referenceImage?, generationMode?, model? }
  */
 export const dynamic = "force-dynamic";
 
@@ -32,7 +32,7 @@ export async function POST(req: Request) {
   }
 
   const action = payload.action === "edit" ? "edit" : "generate";
-  const model = normalizeModel(payload.model as string | undefined);
+  const model = payload.model as string | undefined;
   const requestId =
     req.headers.get("idempotency-key") ||
     `req_${Date.now()}_${Math.random().toString(36).slice(2)}`;
@@ -50,7 +50,6 @@ export async function POST(req: Request) {
   const cost = creditCost(action, model);
 
   await ensureHydrated();
-  // Reserve credits (Credits.spend_credits).
   const reservation = spendCredits(uid, cost, { model, requestId, action });
   if (!reservation.ok) {
     await flushStores();
@@ -58,14 +57,17 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: reservation.error }, { status });
   }
 
-  // Generate.
-  const gen = await handleAvatar(
+  const gen = await executeSyncAvatarGeneration(
     action === "generate"
       ? {
           action: "generate",
           prompt: payload.prompt as string,
           model,
           referenceImage: (payload.referenceImage as string) ?? null,
+          generationMode:
+            payload.generationMode === "text_to_image" || payload.generationMode === "image_to_image"
+              ? payload.generationMode
+              : null,
         }
       : {
           action: "edit",
@@ -77,10 +79,10 @@ export async function POST(req: Request) {
   if (!gen.ok) {
     refundCredits(uid, cost, requestId);
     await flushStores();
-    return NextResponse.json({ error: gen.error }, { status: 502 });
+    const status = gen.error === "unexpected_reference_image" || gen.error === "missing_reference_image" ? 422 : 502;
+    return NextResponse.json({ error: gen.error }, { status });
   }
 
-  // Persist.
   const stored = await storeAvatarImage(gen.imageUrl, uid, requestId);
   if (!stored.ok) {
     refundCredits(uid, cost, requestId);

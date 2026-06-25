@@ -2,6 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { GACHA_DATA_DIR } from "../../config";
 import { upgradeLegacyCdnUrl } from "../../generation/image-storage";
+import { redactJobForPersistence } from "../../generation/job-views";
+import { normalizeGenerationMode } from "../../gacha/generation-spec";
 import type { AvatarJob, Batch } from "./model";
 
 /**
@@ -48,11 +50,17 @@ function readFileRecords(): Record<string, BatchRecord> {
           migrated = true;
         }
         if (job.generationMode == null) {
-          job.generationMode = job.referenceImage ? "image_to_image" : "text_to_image";
+          job.generationMode = normalizeGenerationMode(null, job.referenceImage);
           migrated = true;
         }
         if (job.characterId === undefined) job.characterId = null;
         if (job.variationId === undefined) job.variationId = null;
+        const redacted = redactJobForPersistence(job);
+        if (redacted.referenceImage !== job.referenceImage || redacted.referenceStaged !== job.referenceStaged) {
+          job.referenceImage = redacted.referenceImage;
+          job.referenceStaged = redacted.referenceStaged;
+          migrated = true;
+        }
       }
     }
     if (migrated) writeFileRecords(records);
@@ -84,17 +92,25 @@ function bStore() {
  * upserted. Always called with the full current batch + jobs.
  */
 export function persistRecord(record: BatchRecord): void {
+  const redacted: BatchRecord = {
+    batch: record.batch,
+    jobs: record.jobs.map(redactJobForPersistence),
+  };
+
   if (isFirestore()) {
     pending.push(
       (async () => {
         const s = await bStore();
-        await s.put(record.batch.id, record, { userId: record.batch.userId, status: record.batch.status });
+        await s.put(redacted.batch.id, redacted, {
+          userId: redacted.batch.userId,
+          status: redacted.batch.status,
+        });
       })().catch((e) => console.error(`[batches-store] write-through failed for ${record.batch.id}:`, e)),
     );
     return;
   }
   const records = readFileRecords();
-  records[record.batch.id] = record;
+  records[redacted.batch.id] = redacted;
   writeFileRecords(records);
 }
 

@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
-import { runBatchJobGeneration } from "../../generation/generation-dispatch";
-import { validateGenerationSpec } from "../../gacha/generation-spec";
+import { executeBatchJobGeneration } from "../../generation/avatar-generation-gateway";
+import { activateChildJobPatch, rehydrateJobReference } from "../../generation/job-views";
+import { coerceJobGenerationFields, type GenerationMode } from "../../gacha/generation-spec";
 import { storeAvatarImage } from "../../generation/image-storage";
 import { broadcast, topics } from "../../events/bus";
 import { deliverWebhook } from "./webhook";
@@ -15,7 +16,6 @@ import {
   type Batch,
   type JobStatus,
   type JobKind,
-  type GenerationMode,
   batchFinished,
   batchProgress,
   batchToMap,
@@ -363,19 +363,9 @@ async function dispatch(state: BatchState, job: AvatarJob): Promise<void> {
   updateJob(state, job.id, { status: "dispatched" });
   report(state.batch.id, job.id, "started", {});
 
-  const specError = validateGenerationSpec({
-    mode: job.generationMode,
-    prompt: job.prompt,
-    referenceImage: job.referenceImage,
-  });
-  if (specError) {
-    report(state.batch.id, job.id, "failed", { error: specError });
-    return;
-  }
-
   const requestId = `${state.batch.id}_${job.id}`;
   try {
-    const gen = await runBatchJobGeneration(state, job, requestId);
+    const gen = await executeBatchJobGeneration(state, job, requestId);
     if (!gen.ok) {
       report(state.batch.id, job.id, "failed", { error: gen.error });
       return;
@@ -469,7 +459,7 @@ function activateChildren(state: BatchState, parent: AvatarJob, imageUrl: string
   );
   const activated: AvatarJob[] = [];
   for (const child of children) {
-    updateJob(state, child.id, { status: "pending", referenceImage: imageUrl });
+    updateJob(state, child.id, activateChildJobPatch(imageUrl));
     emit(state.batch, "avatar_queued", jobToMap(child));
     activated.push(child);
   }
@@ -616,16 +606,21 @@ export function startBatch(
   for (const { id, spec } of minted) {
     const parentJobId = spec.parentRef ? (refToId.get(spec.parentRef) ?? null) : null;
     const status: JobStatus = parentJobId ? "waiting" : "pending";
+    const gen = coerceJobGenerationFields({
+      prompt: spec.prompt,
+      referenceImage: spec.referenceImage,
+      generationMode: spec.generationMode,
+    });
     jobs.set(id, {
       id,
       batchId,
       userId,
       status,
       kind: spec.kind ?? (parentJobId ? "edit" : "base"),
-      prompt: spec.prompt,
+      prompt: gen.prompt,
       model: spec.model ?? null,
-      referenceImage: spec.referenceImage ?? null,
-      generationMode: spec.generationMode ?? (spec.referenceImage ? "image_to_image" : "text_to_image"),
+      referenceImage: gen.referenceImage,
+      generationMode: gen.generationMode,
       characterId: spec.characterId ?? null,
       variationId: spec.variationId ?? null,
       imageUrl: null,
@@ -831,15 +826,15 @@ export async function recoverActiveBatches(): Promise<{ recovered: number; final
       continue;
     }
     if (batch.status === "completed" || batch.status === "failed" || batch.status === "cancelled") {
-      const jobsMap = new Map(record.jobs.map((j) => [j.id, j]));
-      const state: BatchState = { batch, jobs: jobsMap, notifiedTiers: new Set(), cancelled: batch.status === "cancelled" };
+    const jobsMap = new Map(record.jobs.map((j) => [j.id, rehydrateJobReference(j)]));
+    const state: BatchState = { batch, jobs: jobsMap, notifiedTiers: new Set(), cancelled: batch.status === "cancelled" };
       batches.set(batch.id, state);
       void handleBatchTerminalEffect(batch);
       skipped++;
       continue;
     }
 
-    const jobsMap = new Map(record.jobs.map((j) => [j.id, j]));
+    const jobsMap = new Map(record.jobs.map((j) => [j.id, rehydrateJobReference(j)]));
     const state: BatchState = { batch, jobs: jobsMap, notifiedTiers: new Set(), cancelled: false };
     batches.set(batch.id, state);
 
@@ -872,7 +867,7 @@ export async function recoverActiveBatches(): Promise<{ recovered: number; final
     );
     for (const job of state.jobs.values()) {
       if (job.status === "waiting" && job.parentJobId && completedById.has(job.parentJobId)) {
-        updateJob(state, job.id, { status: "pending", referenceImage: completedById.get(job.parentJobId)! });
+        updateJob(state, job.id, activateChildJobPatch(completedById.get(job.parentJobId)!));
       }
     }
 

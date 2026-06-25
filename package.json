@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "verify:batch-stream": "npx tsx scripts/verify-batch-stream.mts",
     "verify:mystery-generation": "npx tsx scripts/verify-mystery-generation.mts",
+    "verify:generation-gateway": "npx tsx scripts/verify-generation-gateway.mts",
     "verify:generation": "OPENROUTER_MOCK=1 npx tsx scripts/verify-generation.mts",
     "verify:generation-live": "npx tsx scripts/verify-generation-live.mts",
     "verify:client": "npm run verify:batch-stream",

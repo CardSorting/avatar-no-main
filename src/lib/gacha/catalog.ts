@@ -2,10 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { GACHA_DIR, DEFAULT_MODEL } from "../config";
 import { loadBlueprint, categoryBlueprint } from "./blueprint";
+import { isMysteryPlaceholderPortrait } from "./mystery-portrait";
 import {
+  characterPortraitUrl,
   GENERATION_TEASE_URL,
-  isMysteryPlaceholderPortrait,
-} from "./mystery-portrait";
+  isPathContainedIn,
+  resolveContainedPath,
+  resolveManifestImagePath,
+  GACHA_MEDIA_DIR,
+} from "./paths";
 import type {
   BoosterCase,
   CatalogIndex,
@@ -176,9 +181,11 @@ function discoverCharacters(
     const manifestRel = entry.manifestPath as string;
     if (!id || !name || !category || !image || !manifestRel) continue;
 
-    const manifestPath = path.join(GACHA_DIR, manifestRel);
+    const manifestPath = resolveContainedPath(GACHA_DIR, manifestRel);
+    if (!manifestPath) continue;
     const manifestDir = path.dirname(manifestPath);
-    const imagePath = path.resolve(manifestDir, image);
+    const imagePath = resolveManifestImagePath(manifestDir, image);
+    if (!imagePath) continue;
 
     let variations: Variation[];
     if (entry.collection === true && typeof entry.variationBlueprint === "string") {
@@ -214,16 +221,21 @@ export function findCharacter(characterId: string): CharacterMeta | undefined {
   return loadIndex().characters.find((c) => c.id === characterId);
 }
 
+/** Public portrait URL for UI surfaces (tease silhouette for mystery collections). */
+export function publicPortraitUrl(meta: CharacterMeta): string | null {
+  if (!portraitAvailable(meta)) return null;
+  if (isMysteryPlaceholderPortrait(meta.imagePath)) return GENERATION_TEASE_URL;
+  return characterPortraitUrl(meta.id);
+}
+
 /** Public URL for a character portrait when the reference image exists. */
 export function portraitUrl(meta: CharacterMeta): string | null {
-  return portraitAvailable(meta) ? `/gacha/characters/${meta.id}/portrait` : null;
+  return publicPortraitUrl(meta);
 }
 
 /** Tease image during pack reveal — neutral silhouette for mystery collections. */
 export function teasePortraitUrl(meta: CharacterMeta): string | null {
-  if (!portraitAvailable(meta)) return null;
-  if (isMysteryPlaceholderPortrait(meta.imagePath)) return GENERATION_TEASE_URL;
-  return portraitUrl(meta);
+  return publicPortraitUrl(meta);
 }
 
 export { GENERATION_TEASE_URL, isMysteryPlaceholderPortrait };
@@ -236,11 +248,13 @@ export function portraitAvailable(meta: { imagePath: string }): boolean {
   }
 }
 
-/** Absolute filesystem path for a character portrait, if present. */
+/** Absolute filesystem path for a character portrait, if present and contained in media root. */
 export function portraitPath(characterId: string): string | null {
   const meta = findCharacter(characterId);
   if (!meta) return null;
-  return portraitAvailable(meta) ? meta.imagePath : null;
+  if (!portraitAvailable(meta)) return null;
+  if (!isPathContainedIn(GACHA_MEDIA_DIR, meta.imagePath)) return null;
+  return meta.imagePath;
 }
 
 export { STANDARD_CASE };

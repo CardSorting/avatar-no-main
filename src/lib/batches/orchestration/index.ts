@@ -1,5 +1,7 @@
 import { startBatch, type JobSpec, type StartBatchResult, type StartBatchOpts } from "./engine";
 import { batchLimits } from "./model";
+import { coerceJobGenerationFields } from "../../gacha/generation-spec";
+import { sanitizeProgramJobSpecPreview } from "../../generation/avatar-generation-gateway";
 import { expand, type ProgramJobSpec, type ExpandOpts } from "./programmatic";
 
 /**
@@ -43,16 +45,19 @@ export function createBatch(
     if (s.prompt.length > limits.maxPromptChars) return { ok: false, error: "prompt_too_long" };
   }
 
-  const jobSpecs: JobSpec[] = specs.map((s) => ({
-    prompt: s.prompt,
-    model: s.model ?? null,
-    kind: "base",
-    referenceImage: s.referenceImage ?? null,
-    generationMode: s.generationMode ?? null,
-    characterId: s.characterId ?? null,
-    variationId: s.variationId ?? null,
-    gachaTier: s.gachaTier ?? null,
-  }));
+  const jobSpecs: JobSpec[] = specs.map((s) => {
+    const gen = coerceJobGenerationFields(s);
+    return {
+      prompt: gen.prompt,
+      model: s.model ?? null,
+      kind: "base",
+      referenceImage: gen.referenceImage,
+      generationMode: gen.generationMode,
+      characterId: s.characterId ?? null,
+      variationId: s.variationId ?? null,
+      gachaTier: s.gachaTier ?? null,
+    };
+  });
   return startBatch(userId, jobSpecs, opts);
 }
 
@@ -181,7 +186,7 @@ export function createProgrammaticBatch(
 export function previewProgrammaticBatch(
   program: unknown,
   sampleLimit = 10,
-): { ok: true; totalJobs: number; collectionSummary: Record<string, unknown>; sampleJobs: ProgramJobSpec[] } | { ok: false; error: string } {
+): { ok: true; totalJobs: number; collectionSummary: Record<string, unknown>; sampleJobs: ReturnType<typeof sanitizeProgramJobSpecPreview>[] } | { ok: false; error: string } {
   const expanded = expand(program, expandOptsFromLimits());
   if (!expanded.ok) return { ok: false, error: expanded.error };
   const specs = expanded.specs;
@@ -206,7 +211,7 @@ export function previewProgrammaticBatch(
     jobsPerAvatar: 1 + maxEditsPerAvatar,
   };
 
-  return { ok: true, totalJobs, collectionSummary, sampleJobs: specs.slice(0, Math.max(sampleLimit, 0)) };
+  return { ok: true, totalJobs, collectionSummary, sampleJobs: specs.slice(0, Math.max(sampleLimit, 0)).map(sanitizeProgramJobSpecPreview) };
 }
 
 export { getBatch, listJobs, batchDetail, cancelBatch, report, schedulerStats, recoverActiveBatches, resetEngine } from "./engine";

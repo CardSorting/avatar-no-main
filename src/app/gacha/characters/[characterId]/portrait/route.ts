@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import { NextResponse } from "next/server";
-import { portraitPath } from "@/lib/gacha/catalog";
+import { findCharacter, portraitPath } from "@/lib/gacha/catalog";
+import { isMysteryPlaceholderPortrait } from "@/lib/gacha/mystery-portrait";
+import { GENERATION_TEASE_URL } from "@/lib/gacha/paths";
 
 function sniffImageContentType(bytes: Buffer): string {
   if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50) return "image/png";
@@ -22,11 +24,16 @@ export async function GET(
   { params }: { params: Promise<{ characterId: string }> },
 ) {
   const { characterId } = await params;
-  const path = portraitPath(characterId);
-  if (!path) {
+  const character = findCharacter(characterId);
+  if (character && isMysteryPlaceholderPortrait(character.imagePath)) {
+    return NextResponse.redirect(new URL(GENERATION_TEASE_URL, _req.url), 307);
+  }
+
+  const filePath = portraitPath(characterId);
+  if (!filePath) {
     return NextResponse.json({ error: "Portrait not found" }, { status: 404 });
   }
-  const bytes = fs.readFileSync(path);
+  const bytes = fs.readFileSync(filePath);
   return new NextResponse(new Uint8Array(bytes), {
     status: 200,
     headers: {

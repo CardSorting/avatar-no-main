@@ -13,6 +13,8 @@
  * `test:collection:mock` convention.
  */
 
+import { normalizeGenerationMode, type GenerationMode } from "../gacha/generation-spec";
+
 const DEFAULT_MODEL = "google/gemini-2.5-flash-image";
 const CHAT_COMPLETIONS_URL = "https://openrouter.ai/api/v1/chat/completions";
 const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
@@ -29,7 +31,7 @@ export interface GeneratePayload {
   prompt: string;
   model?: string;
   referenceImage?: string | null;
-  generationMode?: "text_to_image" | "image_to_image" | null;
+  generationMode?: GenerationMode | null;
 }
 
 export interface EditPayload {
@@ -54,7 +56,7 @@ function normalizeModel(model: string | undefined | null): string {
 }
 
 function apiKey(): string | null {
-  return process.env.OPENROUTER_API_KEY || process.env.VITE_OPENROUTER_API_KEY || null;
+  return process.env.OPENROUTER_API_KEY || null;
 }
 
 function mockEnabled(): boolean {
@@ -62,7 +64,12 @@ function mockEnabled(): boolean {
 }
 
 function imageUrlValue(image: string): string {
-  if (image.startsWith("data:") || image.startsWith("http://") || image.startsWith("https://")) {
+  if (
+    image.startsWith("data:") ||
+    image.startsWith("http://") ||
+    image.startsWith("https://") ||
+    image.startsWith("/")
+  ) {
     return image;
   }
   return `data:image/png;base64,${image}`;
@@ -176,8 +183,7 @@ export async function handleAvatar(payload: AvatarPayload): Promise<GenResult> {
   const image = payload.action === "generate" ? payload.referenceImage : payload.base64Image;
 
   if (payload.action === "generate") {
-    const mode =
-      payload.generationMode ?? (blank(payload.referenceImage) ? "text_to_image" : "image_to_image");
+    const mode = normalizeGenerationMode(payload.generationMode, payload.referenceImage);
     if (mode === "image_to_image" && blank(payload.referenceImage)) {
       return { ok: false, error: "Reference image required for image-to-image generation." };
     }

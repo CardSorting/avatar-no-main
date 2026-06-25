@@ -62,15 +62,55 @@ export function resolvePullGenerationSpec(
   };
 }
 
+export interface JobGenerationFields {
+  prompt: string;
+  referenceImage: string | null;
+  generationMode: GenerationMode;
+}
+
+/** Derives mode from explicit value or reference presence — single normalization path. */
+export function normalizeGenerationMode(
+  mode: GenerationMode | null | undefined,
+  referenceImage: string | null | undefined,
+): GenerationMode {
+  if (mode === "text_to_image" || mode === "image_to_image") return mode;
+  return referenceImage ? "image_to_image" : "text_to_image";
+}
+
+/** Maps a pull spec into orchestration job fields (keeps mode/reference aligned). */
+export function pullSpecToJobFields(spec: PullGenerationSpec): JobGenerationFields {
+  return {
+    prompt: spec.prompt,
+    referenceImage: spec.referenceImage,
+    generationMode: spec.mode,
+  };
+}
+
+/** Normalizes arbitrary job inputs before persistence or dispatch. */
+export function coerceJobGenerationFields(input: {
+  prompt: string;
+  referenceImage?: string | null;
+  generationMode?: GenerationMode | null;
+}): JobGenerationFields {
+  const referenceImage = input.referenceImage ?? null;
+  return {
+    prompt: input.prompt,
+    referenceImage,
+    generationMode: normalizeGenerationMode(input.generationMode, referenceImage),
+  };
+}
+
 /** Pre-dispatch invariant — mode and referenceImage must agree. */
 export function validateGenerationSpec(input: {
   mode?: GenerationMode | null;
+  generationMode?: GenerationMode | null;
   prompt: string;
   referenceImage?: string | null;
 }): string | null {
-  const mode =
-    input.mode ??
-    (input.referenceImage ? "image_to_image" : "text_to_image");
+  const mode = normalizeGenerationMode(
+    input.mode ?? input.generationMode,
+    input.referenceImage,
+  );
 
   if (mode === "image_to_image" && !input.referenceImage) {
     return "missing_reference_image";

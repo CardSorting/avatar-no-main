@@ -2,6 +2,8 @@
  * Batch + job data model and quota limits for multi-job orchestration.
  */
 
+import { toPublicJobView } from "../../generation/job-views";
+
 export type JobStatus =
   | "waiting" // blocked on a parent job (tiered edits)
   | "pending" // ready to dispatch
@@ -13,8 +15,7 @@ export type JobStatus =
 
 export type JobKind = "base" | "edit";
 
-/** OpenRouter dispatch mode for this job. */
-export type GenerationMode = "text_to_image" | "image_to_image";
+export type { GenerationMode } from "../../gacha/generation-spec";
 
 export interface AvatarJob {
   id: string;
@@ -25,7 +26,9 @@ export interface AvatarJob {
   prompt: string;
   model: string | null;
   referenceImage: string | null;
-  generationMode: GenerationMode | null;
+  /** True when inline catalog reference bytes were stripped before persistence. */
+  referenceStaged?: boolean;
+  generationMode: import("../../gacha/generation-spec").GenerationMode | null;
   characterId: string | null;
   variationId: string | null;
   imageUrl: string | null;
@@ -78,27 +81,7 @@ export function batchFinished(b: Batch): boolean {
 }
 
 export function jobToMap(job: AvatarJob): Record<string, unknown> {
-  return {
-    id: job.id,
-    batchId: job.batchId,
-    status: job.status,
-    kind: job.kind,
-    prompt: job.prompt,
-    model: job.model,
-    referenceImage: null, // never leak reference image bytes/URLs in payloads
-    generationMode: job.generationMode,
-    characterId: job.characterId,
-    variationId: job.variationId,
-    imageUrl: job.imageUrl,
-    error: job.error,
-    parentJobId: job.parentJobId,
-    collectionId: job.collectionId,
-    styleId: job.styleId,
-    styleTier: job.styleTier,
-    gachaTier: job.gachaTier,
-    attempts: job.attempts,
-    updatedAt: job.updatedAt,
-  };
+  return toPublicJobView(job);
 }
 
 export function batchToMap(b: Batch): Record<string, unknown> {

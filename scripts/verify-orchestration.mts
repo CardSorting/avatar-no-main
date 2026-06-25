@@ -121,6 +121,10 @@ const USER = "orch_user";
   assert(base.status === "completed" && !!base.imageUrl, "base job completed with image");
   assert(edits.every((j) => j.status === "completed"), "all edits completed");
   assert(edits.every((j) => j.referenceImage === base.imageUrl), "edits inherited the base image as reference");
+  assert(
+    edits.every((j) => j.generationMode === "image_to_image"),
+    "edits use image_to_image after parent activation",
+  );
   assert(events.includes("collection_tier_completed"), "collection_tier_completed broadcast fired");
   assert(events.includes("batch_completed"), "batch_completed broadcast fired");
   unsub();

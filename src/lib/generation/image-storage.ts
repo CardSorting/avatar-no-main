@@ -15,6 +15,7 @@ const SERVICE = "s3";
 const TERMINAL = "aws4_request";
 const DEFAULT_CACHE_CONTROL = "public, max-age=31536000, immutable";
 const DEFAULT_MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+const GENERATED_DIR = process.env.GENERATED_DIR || path.join(process.cwd(), ".tmp", "generated");
 
 interface B2Config {
   endpoint: string;
@@ -96,6 +97,13 @@ async function loadImage(source: string): Promise<{ ok: true; image: LoadedImage
       body = Buffer.from(await res.arrayBuffer());
     } catch (e) {
       return { ok: false, error: `image_download_unavailable_${String(e)}` };
+    }
+  } else if (source.startsWith("/generated/")) {
+    try {
+      const filePath = path.join(GENERATED_DIR, path.basename(source));
+      body = fs.readFileSync(filePath);
+    } catch {
+      return { ok: false, error: "local_image_not_found" };
     }
   } else {
     try {
@@ -247,8 +255,6 @@ async function uploadToB2(cfg: B2Config, key: string, image: LoadedImage): Promi
     return { ok: false, error: `b2_upload_unavailable_${String(e)}` };
   }
 }
-
-const GENERATED_DIR = process.env.GENERATED_DIR || path.join(process.cwd(), ".tmp", "generated");
 
 function storeLocally(image: LoadedImage, uid: string, requestId: string): StoreResult {
   try {

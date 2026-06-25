@@ -8,7 +8,8 @@ import {
   isMysteryPlaceholderPortrait,
   resolveGenerationReferenceImage,
 } from "../src/lib/gacha/mystery-portrait.ts";
-import { resolvePullGenerationSpec, validateGenerationSpec } from "../src/lib/gacha/generation-spec.ts";
+import { resolvePullGenerationSpec, validateGenerationSpec, coerceJobGenerationFields } from "../src/lib/gacha/generation-spec.ts";
+import { isPathContainedIn, GACHA_MEDIA_DIR, resolveManifestImagePath } from "../src/lib/gacha/paths.ts";
 import { recipeToPrompt, variationRecipe } from "../src/lib/gacha/recipes.ts";
 
 function assert(cond: boolean, msg: string) {
@@ -25,6 +26,13 @@ if (!moon) process.exit(1);
 
 assert(isMysteryPlaceholderPortrait(moon.imagePath), "moon_priestess is a mystery placeholder");
 assert(resolveGenerationReferenceImage(moon.imagePath) === null, "mystery portrait sends no reference image");
+assert(isPathContainedIn(GACHA_MEDIA_DIR, moon.imagePath), "moon portrait path is contained in media root");
+
+const escaped = resolveManifestImagePath(GACHA_MEDIA_DIR, "../../../etc/passwd");
+assert(escaped === null, "manifest path traversal is rejected");
+
+const nestedEscape = resolveManifestImagePath(GACHA_MEDIA_DIR, "placeholders/../../etc/passwd");
+assert(nestedEscape === null, "nested manifest path traversal is rejected");
 
 const variation = moon.variations[0];
 const spec = resolvePullGenerationSpec(moon, variation);
@@ -37,6 +45,8 @@ assert(spec.portraitKind === "mystery", "mystery portrait kind tagged");
 assert(!spec.prompt.includes("Transform this portrait"), "mystery prompt is text-to-image");
 assert(spec.prompt.includes(moon.name), "mystery prompt names the character");
 assert(validateGenerationSpec(spec) === null, "mystery spec passes dispatch validation");
+assert(coerceJobGenerationFields(spec).generationMode === "text_to_image", "coerced job mode is text_to_image");
+assert(coerceJobGenerationFields(spec).referenceImage === null, "coerced job strips reference");
 
 const custom = findCharacter("arcane_scholar");
 if (custom && !isMysteryPlaceholderPortrait(custom.imagePath)) {
