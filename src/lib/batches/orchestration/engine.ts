@@ -1,6 +1,11 @@
 import crypto from "node:crypto";
-import { executeBatchJobGeneration } from "../../generation/avatar-generation-gateway";
-import { activateChildJobPatch, rehydrateJobReference } from "../../generation/job-views";
+import {
+  executeBatchJobGeneration,
+  activateChildJobPatch,
+  rehydrateJobReference,
+  validateJobSpecsForBatch,
+} from "../../generation/avatar-generation-gateway";
+import { jobToMap, toPublicBatchView } from "../../generation/job-views";
 import { coerceJobGenerationFields, type GenerationMode } from "../../gacha/generation-spec";
 import { storeAvatarImage } from "../../generation/image-storage";
 import { broadcast, topics } from "../../events/bus";
@@ -18,8 +23,6 @@ import {
   type JobKind,
   batchFinished,
   batchProgress,
-  batchToMap,
-  jobToMap,
   batchLimits,
 } from "./model";
 
@@ -130,7 +133,7 @@ function primaryCompletedJob(state: BatchState): AvatarJob | undefined {
 }
 
 function progressPayload(state: BatchState): Record<string, unknown> {
-  const map = batchToMap(state.batch);
+  const map = toPublicBatchView(state.batch);
   const metrics = collectionMetrics(state);
   const jobs = [...state.jobs.values()].map(jobToMap);
   const base = metrics ? { ...map, collection: metrics, jobs } : { ...map, jobs };
@@ -360,24 +363,30 @@ export async function drain(): Promise<void> {
 
 /** Runs a single job through generation, then reports the terminal result. */
 async function dispatch(state: BatchState, job: AvatarJob): Promise<void> {
-  updateJob(state, job.id, { status: "dispatched" });
-  report(state.batch.id, job.id, "started", {});
+  const hydrated = rehydrateJobReference(job);
+  if (hydrated !== job) updateJob(state, job.id, hydrated);
 
-  const requestId = `${state.batch.id}_${job.id}`;
+  const current = state.jobs.get(job.id);
+  if (!current) return;
+
+  updateJob(state, current.id, { status: "dispatched" });
+  report(state.batch.id, current.id, "started", {});
+
+  const requestId = `${state.batch.id}_${current.id}`;
   try {
-    const gen = await executeBatchJobGeneration(state, job, requestId);
+    const gen = await executeBatchJobGeneration(state, current, requestId);
     if (!gen.ok) {
-      report(state.batch.id, job.id, "failed", { error: gen.error });
+      report(state.batch.id, current.id, "failed", { error: gen.error });
       return;
     }
-    const stored = await storeAvatarImage(gen.imageUrl, job.userId, requestId);
+    const stored = await storeAvatarImage(gen.imageUrl, current.userId, requestId);
     if (!stored.ok) {
-      report(state.batch.id, job.id, "failed", { error: stored.error });
+      report(state.batch.id, current.id, "failed", { error: stored.error });
       return;
     }
-    report(state.batch.id, job.id, "completed", { imageUrl: stored.url });
+    report(state.batch.id, current.id, "completed", { imageUrl: stored.url });
   } catch (e) {
-    report(state.batch.id, job.id, "failed", { error: String(e) });
+    report(state.batch.id, current.id, "failed", { error: String(e) });
   }
 }
 
@@ -489,7 +498,7 @@ function maybeNotifyTier(state: BatchState, job: AvatarJob): void {
   if (tierJobs.length > 0 && tierJobs.every((j) => ["completed", "failed", "cancelled"].includes(j.status))) {
     state.notifiedTiers.add(tier);
     const payload = {
-      ...batchToMap(state.batch),
+      ...toPublicBatchView(state.batch),
       tier,
       tierJobs: tierJobs.map(jobToMap),
     };
@@ -575,7 +584,16 @@ export function startBatch(
   userId: string,
   specs: JobSpec[],
   opts: StartBatchOpts = {},
-): StartBatchResult {
+): StartBatchResult | { ok: false; error: string } {
+  const specError = validateJobSpecsForBatch(
+    specs.map((s) => ({
+      prompt: s.prompt,
+      referenceImage: s.referenceImage,
+      generationMode: s.generationMode,
+    })),
+  );
+  if (specError) return { ok: false, error: specError };
+
   const batchId = genId("batch");
   const ts = now();
   const batch: Batch = {
@@ -640,7 +658,7 @@ export function startBatch(
   batches.set(batchId, state);
 
   persist(state);
-  emit(batch, "batch_started", batchToMap(batch));
+  emit(batch, "batch_started", toPublicBatchView(batch));
 
   // Schedule all initially-pending jobs.
   const pending = [...jobs.values()].filter((j) => j.status === "pending");
@@ -653,9 +671,17 @@ export function getBatch(batchId: string): Batch | undefined {
   return batches.get(batchId)?.batch;
 }
 
+/**
+ * @internal Orchestrator-only job list — may include reference bytes. Use listPublicJobs in routes/UI.
+ */
 export function listJobs(batchId: string): AvatarJob[] {
   const state = batches.get(batchId);
   return state ? [...state.jobs.values()] : [];
+}
+
+/** Client-safe job list — reference bytes never included. Prefer over listJobs in routes/UI. */
+export function listPublicJobs(batchId: string): Record<string, unknown>[] {
+  return listJobs(batchId).map(jobToMap);
 }
 
 async function calculateEstimatedWaitTime(state: BatchState): Promise<number> {
@@ -750,10 +776,9 @@ export async function batchDetail(batchId: string): Promise<Record<string, unkno
   const state = batches.get(batchId);
   if (!state) return null;
   const estimatedWaitTime = await calculateEstimatedWaitTime(state);
-  return { 
-    ...progressPayload(state), 
-    jobs: [...state.jobs.values()].map(jobToMap),
-    estimatedWaitTime 
+  return {
+    ...progressPayload(state),
+    estimatedWaitTime,
   };
 }
 
@@ -880,7 +905,7 @@ export async function recoverActiveBatches(): Promise<{ recovered: number; final
     state.batch.status = "running";
     state.batch.updatedAt = now();
     persist(state);
-    emit(state.batch, "batch_started", batchToMap(state.batch));
+    emit(state.batch, "batch_started", toPublicBatchView(state.batch));
 
     const pending = [...state.jobs.values()].filter((j) => j.status === "pending");
     void enqueue(state, pending);

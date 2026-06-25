@@ -2,8 +2,6 @@
  * Batch + job data model and quota limits for multi-job orchestration.
  */
 
-import { toPublicJobView } from "../../generation/job-views";
-
 export type JobStatus =
   | "waiting" // blocked on a parent job (tiered edits)
   | "pending" // ready to dispatch
@@ -78,28 +76,6 @@ export function batchProgress(b: Batch): number {
 
 export function batchFinished(b: Batch): boolean {
   return b.completedJobs + b.failedJobs + b.cancelledJobs >= b.totalJobs;
-}
-
-export function jobToMap(job: AvatarJob): Record<string, unknown> {
-  return toPublicJobView(job);
-}
-
-export function batchToMap(b: Batch): Record<string, unknown> {
-  return {
-    id: b.id,
-    userId: b.userId,
-    status: b.status,
-    totalJobs: b.totalJobs,
-    completedJobs: b.completedJobs,
-    failedJobs: b.failedJobs,
-    cancelledJobs: b.cancelledJobs,
-    webhookUrl: b.webhookUrl,
-    creditCost: b.creditCost,
-    pullId: b.pullId,
-    progress: batchProgress(b),
-    createdAt: b.createdAt,
-    updatedAt: b.updatedAt,
-  };
 }
 
 // ---- limits (Batches.Limits) ----

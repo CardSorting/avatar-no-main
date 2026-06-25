@@ -54,6 +54,8 @@ export async function POST(req: Request) {
       webhookUrl,
     });
   } else if (Array.isArray(body.jobs)) {
+    // Flat API jobs are text-to-image only (prompt + model). Forge pulls with
+    // catalog img2img go through pull.ts → createBatch with full generation spec.
     result = createBatch(
       auth.user.uid,
       (body.jobs as Array<Record<string, unknown>>).map((j) => ({

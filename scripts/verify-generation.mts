@@ -20,7 +20,6 @@ const credits = await import("../src/lib/credits/index.ts");
 const pull = await import("../src/lib/gacha/pull.ts");
 const registry = await import("../src/lib/gacha/registry.ts");
 const market = await import("../src/lib/marketplace/index.ts");
-const batches = await import("../src/lib/batches/index.ts");
 const orch = await import("../src/lib/batches/orchestration/index.ts");
 
 function assert(cond: boolean, msg: string) {
@@ -52,7 +51,7 @@ assert(pendingEntry?.status === "pending", "instance starts in pending/generatin
 // Wait for the async batch runner to finish (mock is fast).
 let done = false;
 for (let i = 0; i < 50; i++) {
-  const b = batches.getBatch(batchId);
+  const b = orch.getBatch(batchId);
   if (b && (b.status === "completed" || b.status === "failed")) {
     done = true;
     assert(b.status === "completed", `batch completed (status=${b.status})`);
@@ -63,7 +62,6 @@ for (let i = 0; i < 50; i++) {
 assert(done, "batch reached a terminal state");
 
 // The job produced an image URL (local /generated/... in dev mock).
-const finished = batches.getBatch(batchId)!;
 const jobs = orch.listJobs(batchId);
 const job = jobs[0];
 assert(typeof job?.imageUrl === "string" && job.imageUrl!.length > 0, `job has image URL (${job.imageUrl})`);

@@ -19,7 +19,7 @@ process.env.INITIAL_CREDITS = "1000000";
 const credits = await import("../src/lib/credits/index.ts");
 const pull = await import("../src/lib/gacha/pull.ts");
 const registry = await import("../src/lib/gacha/registry.ts");
-const batches = await import("../src/lib/batches/index.ts");
+const orch = await import("../src/lib/batches/orchestration/index.ts");
 const engine = await import("../src/lib/batches/orchestration/engine.ts");
 const store = await import("../src/lib/store.ts");
 
@@ -47,7 +47,7 @@ const batchesFile = path.join(tmp, "batches.json");
 assert(fs.existsSync(batchesFile), "batches.json was created");
 
 // 2. Simulate server restart by clearing in-memory states
-const initialBatch = batches.getBatch(batchId);
+const initialBatch = orch.getBatch(batchId);
 assert(initialBatch !== undefined, "batch loaded from batches.json");
 
 // We'll set the batch status in the file to "running" to simulate it got cut off mid-flight
@@ -62,20 +62,20 @@ engine.resetEngine();
 // Also reset registry state so it hydrates from disk
 (registry as any).clearInMemoryState();
 
-assert(batches.getBatch(batchId) === undefined, "simulated process restart: in-memory batch is gone");
+assert(orch.getBatch(batchId) === undefined, "simulated process restart: in-memory batch is gone");
 
 // 3. Trigger hydration and recovery
 await store.ensureHydrated();
 
 // Verify it got recovered
-const recoveredBatch = batches.getBatch(batchId);
+const recoveredBatch = orch.getBatch(batchId);
 assert(recoveredBatch !== undefined, "batch recovered into memory");
 assert(recoveredBatch?.status === "running" || recoveredBatch?.status === "pending" || recoveredBatch?.status === "completed", "recovered batch is active");
 
 // 4. Wait for it to complete
 let done = false;
 for (let i = 0; i < 50; i++) {
-  const b = batches.getBatch(batchId);
+  const b = orch.getBatch(batchId);
   if (b && (b.status === "completed" || b.status === "failed")) {
     done = true;
     assert(b.status === "completed", `recovered batch completed successfully (status=${b.status})`);

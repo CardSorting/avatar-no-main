@@ -20,7 +20,7 @@ process.env.CREDITS_LIMIT = "1000000";
 const credits = await import("../src/lib/credits/index.ts");
 const pull = await import("../src/lib/gacha/pull.ts");
 const market = await import("../src/lib/marketplace/index.ts");
-const batches = await import("../src/lib/batches/index.ts");
+const orch = await import("../src/lib/batches/orchestration/index.ts");
 
 function assert(cond: boolean, msg: string) {
   if (!cond) {
@@ -42,7 +42,7 @@ if (!r.ok) process.exit(1);
 {
   let ok = false;
   for (let i = 0; i < 50; i++) {
-    const b = batches.getBatch(r.batch.id);
+    const b = orch.getBatch(r.batch.id);
     if (b && (b.status === "completed" || b.status === "failed")) {
       ok = b.status === "completed";
       break;

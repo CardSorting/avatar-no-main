@@ -118,9 +118,5 @@ export function validateGenerationSpec(input: {
   if (mode === "text_to_image" && input.referenceImage) {
     return "unexpected_reference_image";
   }
-  if (mode === "image_to_image" && input.prompt.includes("Transform this portrait") === false) {
-    // Style-edit prompts require img2img; allow collection/programmatic prompts without marker.
-    return null;
-  }
   return null;
 }

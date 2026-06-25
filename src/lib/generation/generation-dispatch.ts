@@ -1,5 +1,7 @@
 /**
  * Routes generation requests: Admin API for collection bases, Gemini for batch edits.
+ *
+ * @internal Import only from avatar-generation-gateway.ts in application code.
  */
 
 import type { AvatarJob } from "../batches/orchestration/model";

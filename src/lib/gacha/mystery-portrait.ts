@@ -119,11 +119,7 @@ export function resolveGenerationReferenceImage(imagePath: string): string | nul
   return readDataUrl(imagePath);
 }
 
-/** Pack reveal / activity tease URL — never the "?" mystery portrait. */
-export function teasePortraitUrl(imagePath: string): string | null {
-  if (isMysteryPlaceholderPortrait(imagePath)) return GENERATION_TEASE_URL;
-  return null;
-}
+/** Pack reveal / activity tease URL — use catalog.publicPortraitUrl() for CharacterMeta. */
 
 export function generationBasePath(): string {
   return GENERATION_BASE_PATH;

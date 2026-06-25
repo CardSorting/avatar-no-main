@@ -17,7 +17,7 @@ import { handleAvatar, normalizeModel, type AvatarPayload, type GenResult } from
 import { runBatchJobGeneration } from "./generation-dispatch";
 
 export type { GenerationMode, JobGenerationFields };
-export { toPublicJobView, redactJobForPersistence, rehydrateJobReference, activateChildJobPatch } from "./job-views";
+export { toPublicJobView, toPublicBatchView, redactJobForPersistence, rehydrateJobReference, activateChildJobPatch } from "./job-views";
 
 export interface BatchJobsView {
   jobs: Map<string, AvatarJob>;
@@ -26,6 +26,21 @@ export interface BatchJobsView {
 /** Pre-dispatch gate — returns an error code or null when safe to proceed. */
 export function validateBeforeDispatch(fields: JobGenerationFields): string | null {
   return validateGenerationSpec(fields);
+}
+
+/** Validates every job spec before a batch is created (fail-fast at ingress). */
+export function validateJobSpecsForBatch(
+  specs: Array<{
+    prompt: string;
+    referenceImage?: string | null;
+    generationMode?: GenerationMode | null;
+  }>,
+): string | null {
+  for (const spec of specs) {
+    const err = validateBeforeDispatch(coerceJobGenerationFields(spec));
+    if (err) return err;
+  }
+  return null;
 }
 
 export interface SyncGenerateInput {

@@ -1,6 +1,7 @@
 /**
  * DreamBees Admin Generation API client (see ADMIN_GENERATION_API.md).
- * Used for collection base / primary portrait renders — cycles models for variety.
+ *
+ * @internal Import only from avatar-generation-gateway.ts or script-gateway.ts.
  */
 
 import fs from "node:fs";

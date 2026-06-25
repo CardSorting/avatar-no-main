@@ -181,11 +181,12 @@ export async function generatePortraitForCandidate(
   const log = options.log ?? true;
   const {
     adminGenerationConfigured,
-    generateAdminImage,
     downloadImageBytes,
     ADMIN_FAST_FALLBACK_MODEL,
   } = await import("../src/lib/generation/admin-generation.ts");
-  const { handleAvatar } = await import("../src/lib/generation/openrouter.ts");
+  const { executeValidatedImageEdit, executeCollectionBaseRender } = await import(
+    "../src/lib/generation/script-gateway.ts",
+  );
   const {
     buildGachaBaseNegativePrompt,
     COLLECTION_BASE_MODEL,
@@ -233,7 +234,7 @@ export async function generatePortraitForCandidate(
     if (log) console.log("  base:", baseModel, "(seed", target.baseSeed, ")");
 
     async function tryBaseGenerate(modelId: string) {
-      return generateAdminImage({
+      return executeCollectionBaseRender({
         prompt: target.basePrompt,
         negativePrompt: buildGachaBaseNegativePrompt(),
         modelId,
@@ -289,8 +290,7 @@ export async function generatePortraitForCandidate(
   }
 
   if (log) console.log("  edit:", COLLECTION_EDIT_MODEL);
-  const editResult = await handleAvatar({
-    action: "generate",
+  const editResult = await executeValidatedImageEdit({
     prompt: target.editPrompt,
     model: COLLECTION_EDIT_MODEL,
     referenceImage: baseReferenceUrl ?? localImageDataUrl(basePath),

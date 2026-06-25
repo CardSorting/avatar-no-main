@@ -5,7 +5,7 @@
 
 import { findCharacter } from "../gacha/catalog";
 import { resolvePullGenerationSpec } from "../gacha/generation-spec";
-import type { AvatarJob } from "../batches/orchestration/model";
+import type { AvatarJob, Batch } from "../batches/orchestration/model";
 
 /** Client / SSE / webhook safe job shape — reference bytes never included. */
 export function toPublicJobView(job: AvatarJob): Record<string, unknown> {
@@ -30,6 +30,37 @@ export function toPublicJobView(job: AvatarJob): Record<string, unknown> {
     gachaTier: job.gachaTier,
     attempts: job.attempts,
     updatedAt: job.updatedAt,
+  };
+}
+
+/** Alias used by orchestration SSE / REST projections. */
+export function jobToMap(job: AvatarJob): Record<string, unknown> {
+  return toPublicJobView(job);
+}
+
+function batchProgressFraction(b: Batch): number {
+  if (b.totalJobs === 0) return 1.0;
+  const finished = b.completedJobs + b.failedJobs + b.cancelledJobs;
+  return Math.round((finished / b.totalJobs) * 10000) / 10000;
+}
+
+/**
+ * Client / SSE / webhook safe batch shape — omits webhookUrl (never echo callback URLs).
+ */
+export function toPublicBatchView(batch: Batch): Record<string, unknown> {
+  return {
+    id: batch.id,
+    userId: batch.userId,
+    status: batch.status,
+    totalJobs: batch.totalJobs,
+    completedJobs: batch.completedJobs,
+    failedJobs: batch.failedJobs,
+    cancelledJobs: batch.cancelledJobs,
+    creditCost: batch.creditCost,
+    pullId: batch.pullId,
+    progress: batchProgressFraction(batch),
+    createdAt: batch.createdAt,
+    updatedAt: batch.updatedAt,
   };
 }
 
@@ -71,11 +102,12 @@ export function rehydrateJobReference(job: AvatarJob): AvatarJob {
 /** Patch applied when a parent job completes and activates waiting edit children. */
 export function activateChildJobPatch(parentImageUrl: string): Pick<
   AvatarJob,
-  "status" | "referenceImage" | "generationMode"
+  "status" | "referenceImage" | "generationMode" | "referenceStaged"
 > {
   return {
     status: "pending",
     referenceImage: parentImageUrl,
     generationMode: "image_to_image",
+    referenceStaged: false,
   };
 }

@@ -2,15 +2,7 @@
  * OpenRouter image-generation client.
  * Port of legacy Elixir open_router.ex.
  *
- * Calls the OpenRouter chat-completions endpoint with image modality, supports
- * generate (text+optional reference image) and edit (instruction over a base
- * image), normalizes model aliases, retries on transient statuses with
- * exponential backoff, and extracts the returned image URL/data URL.
- *
- * MOCK MODE: when OPENROUTER_MOCK=1 (or no API key in dev), handleAvatar returns
- * the reference image unchanged so the full pipeline (credits, batch, registry
- * finalize) can be exercised without network/keys — mirrors the repo's
- * `test:collection:mock` convention.
+ * @internal Import only from avatar-generation-gateway.ts or script-gateway.ts.
  */
 
 import { normalizeGenerationMode, type GenerationMode } from "../gacha/generation-spec";

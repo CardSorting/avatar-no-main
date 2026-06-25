@@ -63,7 +63,6 @@ console.log("");
 const credits = await import("../src/lib/credits/index.ts");
 const pull = await import("../src/lib/gacha/pull.ts");
 const registry = await import("../src/lib/gacha/registry.ts");
-const batches = await import("../src/lib/batches/index.ts");
 const orch = await import("../src/lib/batches/orchestration/index.ts");
 
 const started = Date.now();
@@ -81,7 +80,7 @@ console.log("  waiting for OpenRouter…");
 const TIMEOUT_MS = 180_000;
 let terminal = false;
 while (Date.now() - started < TIMEOUT_MS) {
-  const b = batches.getBatch(batchId);
+  const b = orch.getBatch(batchId);
   if (b?.status === "completed" || b?.status === "failed") {
     terminal = true;
     if (b.status === "failed") {

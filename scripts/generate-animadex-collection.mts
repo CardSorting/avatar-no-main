@@ -262,10 +262,12 @@ async function main(): Promise<void> {
     return;
   }
 
-  const { adminGenerationConfigured, generateAdminImage, downloadImageBytes } = await import(
+  const { adminGenerationConfigured, downloadImageBytes } = await import(
     '../src/lib/generation/admin-generation.ts'
   );
-  const { handleAvatar } = await import('../src/lib/generation/openrouter.ts');
+  const { executeCollectionBaseRender, executeValidatedImageEdit } = await import(
+    '../src/lib/generation/script-gateway.ts'
+  );
 
   if (!adminGenerationConfigured()) {
     console.error('ADMIN_GENERATION_KEY is required for base stage. See ADMIN_GENERATION_API.md');
@@ -325,7 +327,7 @@ async function main(): Promise<void> {
         console.log(`  base: ${baseModel} (seed ${seed}${attempt > 0 ? `, retry ${attempt}` : ''})`);
         const baseResult = await generateWithRetry(
           () =>
-            generateAdminImage({
+            executeCollectionBaseRender({
               prompt: resolveBasePrompt(combo),
               negativePrompt: combo.baseNegativePrompt ?? combo.negativePrompt,
               modelId: baseModel,
@@ -385,8 +387,7 @@ async function main(): Promise<void> {
       }
 
       console.log(`  edit: ${combo.editModel ?? 'google/gemini-2.5-flash-image'}`);
-      const editResult = await handleAvatar({
-        action: 'generate',
+      const editResult = await executeValidatedImageEdit({
         prompt: editPrompt,
         model: combo.editModel,
         referenceImage: baseReferenceUrl ?? localImageDataUrl(basePath),

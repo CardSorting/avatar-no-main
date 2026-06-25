@@ -35,6 +35,31 @@ function isFirestore(): boolean {
 
 // ---- file backend (whole-collection snapshot) ----
 
+/** Migrates a persisted batch record (CDN URLs, mode backfill, reference redaction). */
+function migrateBatchRecordJobs(record: BatchRecord): boolean {
+  let migrated = false;
+  for (const job of record.jobs) {
+    const upgraded = upgradeLegacyCdnUrl(job.imageUrl);
+    if (upgraded !== job.imageUrl) {
+      job.imageUrl = upgraded;
+      migrated = true;
+    }
+    if (job.generationMode == null) {
+      job.generationMode = normalizeGenerationMode(null, job.referenceImage);
+      migrated = true;
+    }
+    if (job.characterId === undefined) job.characterId = null;
+    if (job.variationId === undefined) job.variationId = null;
+    const redacted = redactJobForPersistence(job);
+    if (redacted.referenceImage !== job.referenceImage || redacted.referenceStaged !== job.referenceStaged) {
+      job.referenceImage = redacted.referenceImage;
+      job.referenceStaged = redacted.referenceStaged;
+      migrated = true;
+    }
+  }
+  return migrated;
+}
+
 function readFileRecords(): Record<string, BatchRecord> {
   try {
     const p = filePath();
@@ -43,25 +68,7 @@ function readFileRecords(): Record<string, BatchRecord> {
     const records = json.batches ?? {};
     let migrated = false;
     for (const record of Object.values(records)) {
-      for (const job of record.jobs) {
-        const upgraded = upgradeLegacyCdnUrl(job.imageUrl);
-        if (upgraded !== job.imageUrl) {
-          job.imageUrl = upgraded;
-          migrated = true;
-        }
-        if (job.generationMode == null) {
-          job.generationMode = normalizeGenerationMode(null, job.referenceImage);
-          migrated = true;
-        }
-        if (job.characterId === undefined) job.characterId = null;
-        if (job.variationId === undefined) job.variationId = null;
-        const redacted = redactJobForPersistence(job);
-        if (redacted.referenceImage !== job.referenceImage || redacted.referenceStaged !== job.referenceStaged) {
-          job.referenceImage = redacted.referenceImage;
-          job.referenceStaged = redacted.referenceStaged;
-          migrated = true;
-        }
-      }
+      if (migrateBatchRecordJobs(record)) migrated = true;
     }
     if (migrated) writeFileRecords(records);
     return records;
@@ -124,15 +131,7 @@ export async function loadAllRecords(): Promise<BatchRecord[]> {
   if (isFirestore()) {
     const records = await (await bStore()).loadAll();
     for (const record of records) {
-      let recordMigrated = false;
-      for (const job of record.jobs) {
-        const upgraded = upgradeLegacyCdnUrl(job.imageUrl);
-        if (upgraded !== job.imageUrl) {
-          job.imageUrl = upgraded;
-          recordMigrated = true;
-        }
-      }
-      if (recordMigrated) persistRecord(record);
+      if (migrateBatchRecordJobs(record)) persistRecord(record);
     }
     return records;
   }

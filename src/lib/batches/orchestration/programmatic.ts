@@ -491,6 +491,9 @@ function buildJobs(
 ): ExpandResult {
   const model = (mapGet(recipe, "model") as string | undefined) ?? null;
   const referenceImage = (mapGet(recipe, "referenceImage") as string | undefined) ?? null;
+  if (referenceImage?.startsWith("data:")) {
+    return { ok: false, error: "inline_reference_image_not_supported" };
+  }
   const maxChars = opt(opts.maxPromptChars, DEFAULT_MAX_PROMPT_CHARS);
 
   const pairs: Array<{ combination: Combination; variant: number }> = [];

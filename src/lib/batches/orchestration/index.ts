@@ -214,7 +214,7 @@ export function previewProgrammaticBatch(
   return { ok: true, totalJobs, collectionSummary, sampleJobs: specs.slice(0, Math.max(sampleLimit, 0)).map(sanitizeProgramJobSpecPreview) };
 }
 
-export { getBatch, listJobs, batchDetail, cancelBatch, report, schedulerStats, recoverActiveBatches, resetEngine } from "./engine";
+export { getBatch, listPublicJobs, listJobs, batchDetail, cancelBatch, schedulerStats, recoverActiveBatches, resetEngine } from "./engine";
 export { flushBatches } from "./store";
 export { batchLimits, creditCost } from "./model";
 export { expand } from "./programmatic";
