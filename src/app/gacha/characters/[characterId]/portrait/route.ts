@@ -1,8 +1,7 @@
 import fs from "node:fs";
 import { NextResponse } from "next/server";
 import { findCharacter, portraitPath } from "@/lib/gacha/catalog";
-import { isMysteryPlaceholderPortrait } from "@/lib/gacha/mystery-portrait";
-import { GENERATION_TEASE_URL } from "@/lib/gacha/paths";
+import { isMysteryPlaceholderPortrait, generationBasePath } from "@/lib/gacha/mystery-portrait";
 import { getCharacterBaseImageUrl } from "@/lib/gacha/registry";
 import { ensureHydrated } from "@/lib/store";
 
@@ -17,7 +16,7 @@ function sniffImageContentType(bytes: Buffer): string {
 /**
  * GET /gacha/characters/:characterId/portrait
  * Streams the character reference image from collection/gacha/media with a 1-hour
- * cache header, or redirects/falls back to placeholder or base image.
+ * cache header, or proxies/falls back to placeholder or base image (direct bytes, no redirects).
  */
 export const dynamic = "force-dynamic";
 
@@ -33,39 +32,56 @@ export async function GET(
     return NextResponse.json({ error: "Character not found" }, { status: 404 });
   }
 
-  // 1. If any user has opened/collected this character from a pack, use the generated card as the base image
+  // 1. If any user has opened/collected this character from a pack, proxy the remote generated card image
   const baseImageUrl = await getCharacterBaseImageUrl(characterId);
   if (baseImageUrl) {
-    const res = NextResponse.redirect(new URL(baseImageUrl, _req.url), 307);
-    res.headers.set("Cache-Control", "public, max-age=300, stale-while-revalidate=60");
-    return res;
+    try {
+      const res = await fetch(baseImageUrl);
+      if (res.ok) {
+        const arrayBuffer = await res.arrayBuffer();
+        const bytes = new Uint8Array(arrayBuffer);
+        return new NextResponse(bytes, {
+          status: 200,
+          headers: {
+            "Content-Type": res.headers.get("content-type") || "image/png",
+            "Cache-Control": "public, max-age=3600, stale-while-revalidate=600",
+          },
+        });
+      }
+    } catch (e) {
+      console.error(`[portrait-route] failed to proxy remote base image ${baseImageUrl}:`, e);
+    }
   }
+
+  const placeholderPath = generationBasePath();
 
   // 2. If no card has been opened/generated, check if it's a mystery placeholder
   if (isMysteryPlaceholderPortrait(character.imagePath)) {
-    const res = NextResponse.redirect(new URL(GENERATION_TEASE_URL, _req.url), 307);
-    res.headers.set("Cache-Control", "public, max-age=60, stale-while-revalidate=30");
-    return res;
+    if (fs.existsSync(placeholderPath)) {
+      const bytes = fs.readFileSync(placeholderPath);
+      return new NextResponse(new Uint8Array(bytes), {
+        status: 200,
+        headers: {
+          "Content-Type": "image/png",
+          "Cache-Control": "public, max-age=3600, stale-while-revalidate=600",
+        },
+      });
+    }
   }
 
   // 3. For standard characters, try to serve their reference art from local file
   const filePath = portraitPath(characterId);
-  if (!filePath) {
-    // Fail-soft: fallback to placeholder if local file is missing (e.g. deployed)
-    const res = NextResponse.redirect(new URL(GENERATION_TEASE_URL, _req.url), 307);
-    res.headers.set("Cache-Control", "public, max-age=60, stale-while-revalidate=30");
-    return res;
-  }
+  const pathServing = (filePath && fs.existsSync(filePath)) ? filePath : placeholderPath;
 
   try {
-    const stat = fs.statSync(filePath);
+    const stat = fs.statSync(pathServing);
     const mtime = stat.mtimeMs.toString();
     const ifNoneMatch = _req.headers.get("if-none-match");
     if (ifNoneMatch === mtime) {
       return new NextResponse(null, { status: 304 });
     }
 
-    const bytes = fs.readFileSync(filePath);
+    const bytes = fs.readFileSync(pathServing);
     return new NextResponse(new Uint8Array(bytes), {
       status: 200,
       headers: {
@@ -75,9 +91,6 @@ export async function GET(
       },
     });
   } catch {
-    // Fail-soft: fallback to placeholder on reading error
-    const res = NextResponse.redirect(new URL(GENERATION_TEASE_URL, _req.url), 307);
-    res.headers.set("Cache-Control", "public, max-age=60, stale-while-revalidate=30");
-    return res;
+    return NextResponse.json({ error: "Portrait not found" }, { status: 404 });
   }
 }

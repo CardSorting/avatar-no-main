@@ -9,7 +9,7 @@ export function LandingCategoryShowcase({
   categories: CategoryMeta[];
   liveByCategory: Record<string, number>;
 }) {
-  const collectionCategories = categories.filter((c) => c.collection).slice(0, 8);
+  const collectionCategories = categories.filter((c) => c.collection).slice(0, 4);
   if (collectionCategories.length === 0) return null;
 
   return (

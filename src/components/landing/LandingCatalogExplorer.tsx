@@ -50,9 +50,21 @@ export function LandingCatalogExplorer({
   }, [characters, query, category, mode, sort]);
 
   const visible = expanded ? filtered : filtered.slice(0, 12);
-  const collectionCategories = categories.filter((c) => c.collection);
+  const collectionCategories = useMemo(() => {
+    const all = categories.filter((c) => c.collection);
+    const limit = 6;
+    const top = all.slice(0, limit);
+    if (category && !top.some((cat) => cat.id === category)) {
+      const activeCat = all.find((cat) => cat.id === category);
+      if (activeCat) {
+        top.push(activeCat);
+      }
+    }
+    return top;
+  }, [categories, category]);
+
   const activeCategoryName = category
-    ? collectionCategories.find((c) => c.id === category)?.name
+    ? categories.find((c) => c.id === category)?.name
     : null;
 
   return (

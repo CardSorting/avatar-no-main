@@ -27,6 +27,8 @@ export class ResilientSseConnection {
   private retryTimer: ReturnType<typeof setTimeout> | undefined;
   private cancelled = false;
   private status: StreamConnectionStatus = "idle";
+  private loadListener: (() => void) | null = null;
+  private pendingConnectTimer: ReturnType<typeof setTimeout> | undefined;
 
   constructor(
     private readonly topicsKey: string,
@@ -42,14 +44,46 @@ export class ResilientSseConnection {
 
   connect(): void {
     this.cancelled = false;
-    this.open();
+    this.cleanupPendingConnect();
+
+    if (typeof window !== "undefined") {
+      if (document.readyState === "complete") {
+        this.open();
+      } else {
+        const handleLoad = () => {
+          this.cleanupPendingConnect();
+          this.open();
+        };
+        this.loadListener = handleLoad;
+        window.addEventListener("load", handleLoad);
+        // Safety fallback in case the window load event is delayed by external assets
+        this.pendingConnectTimer = setTimeout(() => {
+          this.cleanupPendingConnect();
+          this.open();
+        }, 1000);
+      }
+    } else {
+      this.open();
+    }
   }
 
   disconnect(): void {
     this.cancelled = true;
+    this.cleanupPendingConnect();
     if (this.retryTimer) clearTimeout(this.retryTimer);
     this.closeSource();
     this.setStatus("idle");
+  }
+
+  private cleanupPendingConnect(): void {
+    if (this.loadListener) {
+      window.removeEventListener("load", this.loadListener);
+      this.loadListener = null;
+    }
+    if (this.pendingConnectTimer) {
+      clearTimeout(this.pendingConnectTimer);
+      this.pendingConnectTimer = undefined;
+    }
   }
 
   private setStatus(next: StreamConnectionStatus): void {
