@@ -29,6 +29,7 @@ export class ResilientSseConnection {
   private status: StreamConnectionStatus = "idle";
   private loadListener: (() => void) | null = null;
   private pendingConnectTimer: ReturnType<typeof setTimeout> | undefined;
+  private hasConnected = false;
 
   constructor(
     private readonly topicsKey: string,
@@ -133,7 +134,11 @@ export class ResilientSseConnection {
     this.es.onopen = () => {
       this.retryAttempt = 0;
       this.setStatus("connected");
-      this.onReconnect?.();
+      if (this.hasConnected) {
+        this.onReconnect?.();
+      } else {
+        this.hasConnected = true;
+      }
     };
 
     this.es.onerror = () => {
