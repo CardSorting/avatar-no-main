@@ -1,7 +1,4 @@
-import {
-  SSE_RECONNECT_BASE_MS,
-  SSE_RECONNECT_MAX_MS,
-} from "./constants";
+import { CLIENT_CONFIG } from "@/lib/client/config";
 
 export type StreamConnectionStatus = "idle" | "connecting" | "connected" | "disconnected";
 
@@ -13,7 +10,10 @@ export interface SseFrame {
 }
 
 function reconnectDelayMs(attempt: number): number {
-  const exp = Math.min(SSE_RECONNECT_BASE_MS * 2 ** attempt, SSE_RECONNECT_MAX_MS);
+  const exp = Math.min(
+    CLIENT_CONFIG.sse.reconnectBaseMs * 2 ** attempt,
+    CLIENT_CONFIG.sse.reconnectMaxMs,
+  );
   return exp + Math.floor(Math.random() * 500);
 }
 

@@ -1,7 +1,4 @@
-import {
-  IMAGE_PRELOAD_MAX_RETRIES,
-  IMAGE_PRELOAD_RETRY_BASE_MS,
-} from "./constants";
+import { CLIENT_CONFIG } from "@/lib/client/config";
 
 /**
  * Module-level image preload cache — avoids duplicate decode when useImagePreload
@@ -64,12 +61,12 @@ export function preloadImage(url: string): Promise<void> {
       };
 
       img.onerror = () => {
-        if (attempt < IMAGE_PRELOAD_MAX_RETRIES) {
+        if (attempt < CLIENT_CONFIG.imagePreload.maxRetries) {
           attempt += 1;
-          const delay = IMAGE_PRELOAD_RETRY_BASE_MS * 2 ** (attempt - 1);
+          const delay = CLIENT_CONFIG.imagePreload.retryBaseMs * 2 ** (attempt - 1);
           setTimeout(load, delay);
         } else {
-          reject(new Error(`Failed to load image after ${IMAGE_PRELOAD_MAX_RETRIES} attempts`));
+          reject(new Error(`Failed to load image after ${CLIENT_CONFIG.imagePreload.maxRetries} attempts`));
         }
       };
 

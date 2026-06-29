@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { REVEAL_COUNTDOWN_SECONDS } from "@/lib/batches/client/constants";
+import { CLIENT_CONFIG } from "@/lib/client/config";
 
 /**
  * Theatrical pack-opening countdown. Starts once when the pack is torn open.
@@ -15,7 +15,7 @@ export function useRevealCountdown(opened: boolean, skipCountdown: boolean): num
 
   useEffect(() => {
     if (opened && !wasOpenedRef.current) {
-      setCountdown(skipCountdown ? 0 : REVEAL_COUNTDOWN_SECONDS);
+      setCountdown(skipCountdown ? 0 : CLIENT_CONFIG.gacha.revealCountdownSeconds);
     }
     wasOpenedRef.current = opened;
   }, [opened, skipCountdown]);

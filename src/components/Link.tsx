@@ -1,5 +1,6 @@
 import NextLink, { type LinkProps as NextLinkProps } from "next/link";
 import React from "react";
+import { CLIENT_CONFIG } from "@/lib/client/config";
 
 export interface LinkProps
   extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof NextLinkProps>,
@@ -9,11 +10,11 @@ export interface LinkProps
 
 /**
  * Custom Next.js Link component wrapper.
- * Defaults prefetch to false to prevent dynamic rendering bottlenecks during viewport entry,
+ * Defaults prefetch to CLIENT_CONFIG.defaultPrefetch to prevent dynamic rendering bottlenecks during viewport entry,
  * while matching React Ref forwarding standards.
  */
 export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
-  ({ prefetch = false, ...props }, ref) => {
+  ({ prefetch = CLIENT_CONFIG.defaultPrefetch, ...props }, ref) => {
     return <NextLink ref={ref} prefetch={prefetch} {...props} />;
   },
 );

@@ -2,11 +2,7 @@
 
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { BatchFetchError, fetchBatchGenerationState } from "./api";
-import {
-  BATCH_POLL_MS_CONNECTED,
-  BATCH_POLL_MS_DISCONNECTED,
-  BATCH_COMPLETED_NO_IMAGE_MAX_POLLS,
-} from "./constants";
+import { CLIENT_CONFIG } from "@/lib/client/config";
 import { clearImagePreloadCache } from "./image-preload-cache";
 import {
   broadcastBatchSnapshotAcrossTabs,
@@ -144,7 +140,7 @@ class BatchGenerationSubscription {
     if (
       this.state.status === "completed" &&
       !this.state.imageUrl &&
-      this.completedNoImagePolls >= BATCH_COMPLETED_NO_IMAGE_MAX_POLLS
+      this.completedNoImagePolls >= CLIENT_CONFIG.polling.completedNoImageMaxPolls
     ) {
       return false;
     }
@@ -211,8 +207,8 @@ class BatchGenerationSubscription {
 
   private pollMs(): number {
     return this.connectionStatus === "connected"
-      ? BATCH_POLL_MS_CONNECTED
-      : BATCH_POLL_MS_DISCONNECTED;
+      ? CLIENT_CONFIG.polling.pollMsConnected
+      : CLIENT_CONFIG.polling.pollMsDisconnected;
   }
 
   private startPolling(): void {

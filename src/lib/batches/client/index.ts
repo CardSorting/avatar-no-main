@@ -7,14 +7,6 @@ export {
 } from "./cross-tab-sync";
 export { shouldPreloadRevealImage } from "./preload-policy";
 export {
-  BATCH_POLL_MS_CONNECTED,
-  BATCH_POLL_MS_DISCONNECTED,
-  IMAGE_PRELOAD_MAX_RETRIES,
-  IMAGE_PRELOAD_RETRY_BASE_MS,
-  SSE_RECONNECT_BASE_MS,
-  SSE_RECONNECT_MAX_MS,
-} from "./constants";
-export {
   isImagePreloadFailed,
   isImagePreloaded,
   markImagePreloadFailed,
