@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { useEventStream } from "@/hooks/useEventStream";
-import { studioTopics } from "@/lib/studio/client-topics";
+
 import {
   clientRowToDiscoveryEntry,
   fetchPublicCollections,
@@ -59,13 +58,13 @@ export function StudioDiscoverFeed({ initial, creatorId }: StudioDiscoverFeedPro
     }
   }, [creatorId]);
 
-  useEventStream([studioTopics.browse()], refresh, { onReconnect: refresh });
+
 
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-gray-500">
-          Live feed · {source === "firestore" ? "Firestore direct" : "API"} · updates on mints and
+          Feed · {source === "firestore" ? "Firestore direct" : "API"} · updates on mints and
           publishes
         </p>
         <button

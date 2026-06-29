@@ -3,8 +3,7 @@
 import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useBatchGeneration } from "@/hooks/useBatchGeneration";
-import { useEventStream } from "@/hooks/useEventStream";
-import { studioTopics } from "@/lib/studio/client-topics";
+
 import { AvatarImage } from "@/components/AvatarImage";
 import { BondingCurveChart } from "./BondingCurveChart";
 import { GenerationProgressBar } from "@/components/GenerationProgressBar";
@@ -49,11 +48,7 @@ export function MintPanel({
   const [batchId, setBatchId] = useState<string | null>(null);
   const [sellSuccess, setSellSuccess] = useState<number | null>(null);
 
-  useEventStream(
-    [studioTopics.collection(collectionId)],
-    () => router.refresh(),
-    { onReconnect: () => router.refresh() },
-  );
+
 
   const generation = useBatchGeneration({
     batchId,
