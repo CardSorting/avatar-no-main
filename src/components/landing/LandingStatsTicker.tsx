@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useEventStream, type StreamEvent } from "@/hooks/useEventStream";
+
 import { useBannerCountdown } from "@/hooks/useBannerCountdown";
 import type { LiveStats } from "@/lib/types";
 
@@ -52,12 +52,6 @@ export function LandingStatsTicker({
   const { timeRemaining } = useBannerCountdown(cycleEndsAt, initialSeconds);
   const items = buildItems(stats, { categoryLabel, countdown: timeRemaining.compactLabel });
 
-  useEventStream(["gacha:activity", "gacha:rotation"], (e: StreamEvent) => {
-    if (e.event === "pull_collected") {
-      const next = (e.payload as { stats?: LiveStats })?.stats;
-      if (next) setStats(next);
-    }
-  });
 
   const loop = [...items, ...items];
 

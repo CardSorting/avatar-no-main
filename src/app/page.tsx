@@ -22,9 +22,7 @@ const LandingCategoryShowcase = nextDynamic(() =>
 const LandingHotCollections = nextDynamic(() =>
   import("@/components/landing/LandingHotCollections").then((mod) => mod.LandingHotCollections)
 );
-const LandingLiveSection = nextDynamic(() =>
-  import("@/components/landing/LandingLiveSection").then((mod) => mod.LandingLiveSection)
-);
+
 const LandingPillars = nextDynamic(() =>
   import("@/components/landing/LandingPillars").then((mod) => mod.LandingPillars)
 );
@@ -135,17 +133,6 @@ export default async function LandingPage() {
           />
         </section>
 
-        <LandingLiveSection
-          initialPulls={pulls.map((p) => ({
-            id: p.id,
-            displayName: p.displayName,
-            imageUrl: p.imageUrl,
-            timeAgoLabel: p.timeAgoLabel,
-            tier: p.tier,
-            featuredPull: p.featuredPull,
-          }))}
-          initialStats={stats}
-        />
 
         <LandingPillars />
 
