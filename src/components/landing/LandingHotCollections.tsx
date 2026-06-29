@@ -1,7 +1,7 @@
 "use client";
 
 import { PortraitImage } from "@/components/PortraitImage";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRef } from "react";
 import type { BannerCharacter } from "@/lib/types";
 

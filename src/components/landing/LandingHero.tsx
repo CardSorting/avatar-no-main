@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { HeroCountdownStat } from "@/components/landing/HeroCountdownStat";
 import { BRAND } from "@/lib/branding";
 import type { BannerCharacter, LiveStats, RotationBanner, SessionUser } from "@/lib/types";

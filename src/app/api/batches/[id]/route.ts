@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { batchDetail } from "@/lib/batches/orchestration";
 import { requireApiUser } from "@/lib/api/auth";
-import { ensureHydrated } from "@/lib/store";
+import { ensureBatchesRecovered } from "@/lib/store";
 
 /**
  * GET /api/batches/:id
@@ -18,7 +18,7 @@ export async function GET(
   const auth = await requireApiUser(req);
   if (!auth.ok) return auth.response;
 
-  await ensureHydrated();
+  await ensureBatchesRecovered();
 
   const { id } = await params;
 

@@ -2,7 +2,7 @@
 export const REVEAL_COUNTDOWN_SECONDS = 5;
 
 /** REST poll interval when SSE is healthy. */
-export const BATCH_POLL_MS_CONNECTED = 4000;
+export const BATCH_POLL_MS_CONNECTED = 15000;
 
 /** REST poll interval when SSE is disconnected (backup transport). */
 export const BATCH_POLL_MS_DISCONNECTED = 1200;

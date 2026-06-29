@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 /**
  * Billing cancel landing. Stripe redirects here (STRIPE_CHECKOUT_CANCEL_URL)

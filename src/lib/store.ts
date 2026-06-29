@@ -54,6 +54,8 @@ export async function ensureHydrated(): Promise<void> {
 
   // Batch crash recovery runs once per process, in both backends, after any
   // Firestore hydration so persisted batches/jobs are present.
+  // We launch it in the background to avoid blocking HTTP request responses
+  // and page transitions on general page loads.
   if (!recoverOnce) {
     recoverOnce = (async () => {
       // Recover orchestration batches (including legacy/gacha pull batches mapped to orchestration)
@@ -63,7 +65,12 @@ export async function ensureHydrated(): Promise<void> {
       }
     })().catch((e) => console.error("[recovery] batch recovery failed:", e));
   }
-  await recoverOnce;
+}
+
+/** Guarantees that batch recovery has completed before performing batch management operations. */
+export async function ensureBatchesRecovered(): Promise<void> {
+  await ensureHydrated();
+  if (recoverOnce) await recoverOnce;
 }
 
 export async function flushStores(): Promise<void> {

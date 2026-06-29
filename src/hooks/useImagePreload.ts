@@ -2,19 +2,14 @@
 
 import { useEffect, useState } from "react";
 import {
-  IMAGE_PRELOAD_MAX_RETRIES,
-  IMAGE_PRELOAD_RETRY_BASE_MS,
-} from "@/lib/batches/client/constants";
-import {
   isImagePreloadFailed,
   isImagePreloaded,
-  markImagePreloadFailed,
-  markImagePreloaded,
+  preloadImage,
 } from "@/lib/batches/client/image-preload-cache";
 
 /**
  * Preloads a remote image before reveal (standard gacha / loot-box UX).
- * Retries transient CDN failures; shares decode state via module cache.
+ * Deduplicates concurrent loads using a module-level promise registry.
  */
 export function useImagePreload(url: string | null | undefined): {
   ready: boolean;
@@ -44,38 +39,21 @@ export function useImagePreload(url: string | null | undefined): {
     setReady(false);
     setFailed(false);
     let cancelled = false;
-    let retryTimer: ReturnType<typeof setTimeout> | undefined;
-    let attempt = 0;
 
-    const load = () => {
-      const img = new window.Image();
-      img.decoding = "async";
-
-      img.onload = () => {
+    preloadImage(url)
+      .then(() => {
         if (cancelled) return;
-        markImagePreloaded(url);
         setReady(true);
         setFailed(false);
-      };
-      img.onerror = () => {
+      })
+      .catch(() => {
         if (cancelled) return;
-        if (attempt < IMAGE_PRELOAD_MAX_RETRIES) {
-          attempt += 1;
-          retryTimer = setTimeout(load, IMAGE_PRELOAD_RETRY_BASE_MS * 2 ** (attempt - 1));
-        } else {
-          markImagePreloadFailed(url);
-          setReady(false);
-          setFailed(true);
-        }
-      };
-      img.src = url;
-    };
-
-    load();
+        setReady(false);
+        setFailed(true);
+      });
 
     return () => {
       cancelled = true;
-      if (retryTimer) clearTimeout(retryTimer);
     };
   }, [url]);
 

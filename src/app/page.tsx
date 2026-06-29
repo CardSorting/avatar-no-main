@@ -8,22 +8,44 @@ import { browseHubs, recentSales, endingSoonAuctions } from "@/lib/marketplace";
 import { currentUser } from "@/lib/firebase/session";
 import { ensureHydrated } from "@/lib/store";
 import { BRAND, brandTitle } from "@/lib/branding";
+import nextDynamic from "next/dynamic";
 import { FeaturedBanner } from "@/components/gacha/FeaturedBanner";
 import { LandingScrollProgress } from "@/components/landing/LandingScrollProgress";
 import { LandingStatsTicker } from "@/components/landing/LandingStatsTicker";
 import { LandingSectionNav } from "@/components/landing/LandingSectionNav";
 import { LandingHero } from "@/components/landing/LandingHero";
-import { LandingHotCollections } from "@/components/landing/LandingHotCollections";
-import { LandingCategoryShowcase } from "@/components/landing/LandingCategoryShowcase";
-import { LandingPillars } from "@/components/landing/LandingPillars";
 import { LandingGuestPaths } from "@/components/landing/LandingGuestPaths";
-import { LandingRatePanel } from "@/components/landing/LandingRatePanel";
-import { LandingCatalogExplorer } from "@/components/landing/LandingCatalogExplorer";
-import { LandingMarketPreview } from "@/components/landing/LandingMarketPreview";
-import { LandingLiveSection } from "@/components/landing/LandingLiveSection";
-import { LandingFinalCta } from "@/components/landing/LandingFinalCta";
-import { LandingFaq } from "@/components/landing/LandingFaq";
-import { LandingStickyCta } from "@/components/landing/LandingStickyCta";
+
+const LandingCategoryShowcase = nextDynamic(() =>
+  import("@/components/landing/LandingCategoryShowcase").then((mod) => mod.LandingCategoryShowcase)
+);
+const LandingHotCollections = nextDynamic(() =>
+  import("@/components/landing/LandingHotCollections").then((mod) => mod.LandingHotCollections)
+);
+const LandingLiveSection = nextDynamic(() =>
+  import("@/components/landing/LandingLiveSection").then((mod) => mod.LandingLiveSection)
+);
+const LandingPillars = nextDynamic(() =>
+  import("@/components/landing/LandingPillars").then((mod) => mod.LandingPillars)
+);
+const LandingCatalogExplorer = nextDynamic(() =>
+  import("@/components/landing/LandingCatalogExplorer").then((mod) => mod.LandingCatalogExplorer)
+);
+const LandingRatePanel = nextDynamic(() =>
+  import("@/components/landing/LandingRatePanel").then((mod) => mod.LandingRatePanel)
+);
+const LandingMarketPreview = nextDynamic(() =>
+  import("@/components/landing/LandingMarketPreview").then((mod) => mod.LandingMarketPreview)
+);
+const LandingFinalCta = nextDynamic(() =>
+  import("@/components/landing/LandingFinalCta").then((mod) => mod.LandingFinalCta)
+);
+const LandingFaq = nextDynamic(() =>
+  import("@/components/landing/LandingFaq").then((mod) => mod.LandingFaq)
+);
+const LandingStickyCta = nextDynamic(() =>
+  import("@/components/landing/LandingStickyCta").then((mod) => mod.LandingStickyCta)
+);
 
 export const metadata: Metadata = {
   title: brandTitle("Sealed Gacha & Character Marketplace"),

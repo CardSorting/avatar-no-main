@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { SessionUser } from "@/lib/types";
 import { signOut } from "@/lib/firebase/client";
 

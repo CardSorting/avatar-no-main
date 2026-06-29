@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 /** Shared section header pattern (OpenSea-style title + optional action link). */
 export function LandingSectionHeader({

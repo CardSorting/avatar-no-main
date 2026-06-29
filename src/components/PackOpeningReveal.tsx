@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { AvatarImage } from "./AvatarImage";
 import { GenerationLiveRegion } from "./GenerationLiveRegion";
 import { GenerationProgress } from "./GenerationProgress";

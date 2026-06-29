@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 
 /** Client bid form posting to the bids API (MarketplaceLive bid event). */
 export function BidPanel({

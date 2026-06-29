@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { AvatarImage } from "./AvatarImage";
 import { GenerationProgress } from "./GenerationProgress";
 import { GenerationRevealFrame } from "./GenerationRevealFrame";

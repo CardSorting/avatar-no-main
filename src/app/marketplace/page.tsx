@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { PortraitImage } from "@/components/PortraitImage";
 import { browseHubs, recentSales } from "@/lib/marketplace";
 import { ensureHydrated } from "@/lib/store";

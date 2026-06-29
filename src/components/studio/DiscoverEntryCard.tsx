@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { AvatarImage } from "@/components/AvatarImage";
 import type { PublicCollectionEntry } from "@/lib/studio/discovery";
 

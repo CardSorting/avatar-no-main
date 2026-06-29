@@ -1,5 +1,5 @@
 import { PortraitImage } from "@/components/PortraitImage";
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { BannerCharacter } from "@/lib/types";
 
 const BANNER_BADGE_CLASS: Record<NonNullable<BannerCharacter["bannerStatus"]>, string> = {

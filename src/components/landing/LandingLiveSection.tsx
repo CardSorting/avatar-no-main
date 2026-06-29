@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { LiveActivityFeed } from "@/components/LiveActivityFeed";
 import { useState } from "react";
 import type { LiveStats, RarityTier } from "@/lib/types";

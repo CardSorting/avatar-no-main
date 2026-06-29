@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { CategoryMeta } from "@/lib/types";
 
 /** Category discovery grid — OpenSea collection category / Steam genre pattern. */

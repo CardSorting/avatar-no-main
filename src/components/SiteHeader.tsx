@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { SessionUser } from "@/lib/types";
 import { BrandLogo } from "./BrandLogo";
 import { SiteNav } from "./SiteNav";

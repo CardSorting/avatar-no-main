@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { brandTitle } from "@/lib/branding";
 import { currentUser } from "@/lib/firebase/session";
 import { ensureHydrated } from "@/lib/store";

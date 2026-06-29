@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
 import { createBatch, createCollectionBatch, createProgrammaticBatch } from "@/lib/batches/orchestration";
-import { ensureHydrated } from "@/lib/store";
+import { ensureBatchesRecovered } from "@/lib/store";
 
 /**
  * POST /api/batches
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   const auth = await requireApiUser(req);
   if (!auth.ok) return auth.response;
 
-  await ensureHydrated();
+  await ensureBatchesRecovered();
 
   let body: Record<string, unknown>;
   try {

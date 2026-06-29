@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { brandTitle } from "@/lib/branding";
 import { currentUser } from "@/lib/firebase/session";
 import { getUserCredits } from "@/lib/credits";

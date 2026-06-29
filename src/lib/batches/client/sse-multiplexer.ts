@@ -47,6 +47,7 @@ class SseMultiplexer {
   private nextId = 1;
   private status: StreamConnectionStatus = "idle";
   private rebuildTimer: ReturnType<typeof setTimeout> | undefined;
+  private deferredCleanupTimer: ReturnType<typeof setTimeout> | undefined;
 
   static get(): SseMultiplexer {
     if (!SseMultiplexer.instance) {
@@ -117,17 +118,57 @@ class SseMultiplexer {
   }
 
   private rebuildConnectionNow(): void {
-    const key = this.activeTopicsKey();
-    if (key === this.activeKey && this.conn) return;
+    const targetTopics = [...this.topicRefCount.keys()].sort();
+    const key = targetTopics.join(",");
+
+    if (key === this.activeKey && this.conn) {
+      if (this.deferredCleanupTimer) {
+        clearTimeout(this.deferredCleanupTimer);
+        this.deferredCleanupTimer = undefined;
+      }
+      return;
+    }
+
+    if (!key) {
+      this.activeKey = "";
+      this.conn?.disconnect();
+      this.conn = null;
+      this.setStatus("idle");
+      if (this.deferredCleanupTimer) {
+        clearTimeout(this.deferredCleanupTimer);
+        this.deferredCleanupTimer = undefined;
+      }
+      return;
+    }
+
+    // Optimization: If the new subscription is a subset of the currently active connection's topics,
+    // we can reuse the existing connection to receive the events without reconnecting immediately.
+    // We defer actual teardown/cleanup by 5s to handle rapid navigation cycles.
+    if (this.conn && this.activeKey) {
+      const activeTopics = this.activeKey.split(",");
+      const isSubset = targetTopics.every((t) => activeTopics.includes(t));
+      if (isSubset) {
+        if (this.deferredCleanupTimer) clearTimeout(this.deferredCleanupTimer);
+        this.deferredCleanupTimer = setTimeout(() => {
+          this.deferredCleanupTimer = undefined;
+          this.rebuildConnectionForcefully(key, targetTopics);
+        }, 5000);
+        return;
+      }
+    }
+
+    this.rebuildConnectionForcefully(key, targetTopics);
+  }
+
+  private rebuildConnectionForcefully(key: string, targetTopics: string[]): void {
+    if (this.deferredCleanupTimer) {
+      clearTimeout(this.deferredCleanupTimer);
+      this.deferredCleanupTimer = undefined;
+    }
 
     this.conn?.disconnect();
     this.conn = null;
     this.activeKey = key;
-
-    if (!key) {
-      this.setStatus("idle");
-      return;
-    }
 
     this.conn = new ResilientSseConnection(
       key,

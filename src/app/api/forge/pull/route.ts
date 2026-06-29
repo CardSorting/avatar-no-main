@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
 import { createPull } from "@/lib/gacha/pull";
-import { ensureHydrated, flushStores } from "@/lib/store";
+import { ensureBatchesRecovered, flushStores } from "@/lib/store";
 
 /**
  * POST /api/forge/pull
@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   const auth = await requireApiUser(req);
   if (!auth.ok) return auth.response;
 
-  await ensureHydrated();
+  await ensureBatchesRecovered();
   const result = createPull(auth.user.uid);
   if (!result.ok) {
     await flushStores();

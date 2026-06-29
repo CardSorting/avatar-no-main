@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { SessionUser } from "@/lib/types";
 
 const GUEST_STEPS = [

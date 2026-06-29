@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/firebase/session";
 import { listCollection } from "@/lib/marketplace";
 import { getUserCredits } from "@/lib/credits";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ensureHydrated } from "@/lib/store";
 import { AvatarImage } from "@/components/AvatarImage";
 import { isGeneratedAvatarUrl } from "@/lib/batches/client/preload-policy";

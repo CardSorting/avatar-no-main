@@ -1,5 +1,5 @@
 import { PortraitImage } from "@/components/PortraitImage";
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { CharacterHub } from "@/lib/marketplace";
 import { LandingSectionHeader } from "./LandingSectionHeader";
 

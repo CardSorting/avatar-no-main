@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 /**
  * Billing success landing. Stripe redirects here (STRIPE_CHECKOUT_SUCCESS_URL)

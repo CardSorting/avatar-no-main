@@ -47,20 +47,21 @@ export class ResilientSseConnection {
     this.cleanupPendingConnect();
 
     if (typeof window !== "undefined") {
-      if (document.readyState === "complete") {
+      if (document.readyState === "complete" || document.readyState === "interactive") {
         this.open();
       } else {
-        const handleLoad = () => {
+        const handleInteractive = () => {
           this.cleanupPendingConnect();
           this.open();
         };
-        this.loadListener = handleLoad;
-        window.addEventListener("load", handleLoad);
-        // Safety fallback in case the window load event is delayed by external assets
+        this.loadListener = handleInteractive;
+        window.addEventListener("DOMContentLoaded", handleInteractive);
+        window.addEventListener("load", handleInteractive);
+        // Safety fallback in case event is delayed by external assets or blocking scripts
         this.pendingConnectTimer = setTimeout(() => {
           this.cleanupPendingConnect();
           this.open();
-        }, 1000);
+        }, 500);
       }
     } else {
       this.open();
@@ -77,6 +78,7 @@ export class ResilientSseConnection {
 
   private cleanupPendingConnect(): void {
     if (this.loadListener) {
+      window.removeEventListener("DOMContentLoaded", this.loadListener);
       window.removeEventListener("load", this.loadListener);
       this.loadListener = null;
     }
