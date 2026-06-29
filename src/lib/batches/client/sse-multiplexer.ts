@@ -37,6 +37,12 @@ interface MultiplexerSubscription {
  * Singleton SSE multiplexer — one EventSource for all app topics (Apollo/Relay-style).
  * Reference-counts topics and routes frames to subscribers by `frame.topic`.
  */
+declare global {
+  interface Window {
+    __sseMultiplexer?: SseMultiplexer;
+  }
+}
+
 class SseMultiplexer {
   private static instance: SseMultiplexer | null = null;
 
@@ -50,6 +56,12 @@ class SseMultiplexer {
   private deferredCleanupTimer: ReturnType<typeof setTimeout> | undefined;
 
   static get(): SseMultiplexer {
+    if (typeof window !== "undefined") {
+      if (!window.__sseMultiplexer) {
+        window.__sseMultiplexer = new SseMultiplexer();
+      }
+      return window.__sseMultiplexer;
+    }
     if (!SseMultiplexer.instance) {
       SseMultiplexer.instance = new SseMultiplexer();
     }
