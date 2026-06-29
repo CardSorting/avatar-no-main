@@ -1,26 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useEventStream, type StreamEvent } from "@/hooks/useEventStream";
 import type { TimeRemaining } from "@/lib/types";
 
-/** Client-side countdown from unix cycle end + SSE reconciliation. */
+/** Client-side countdown from unix cycle end. */
 export function useBannerCountdown(cycleEndsAt: number, initialSeconds: number) {
   const [endsAt, setEndsAt] = useState(cycleEndsAt);
   const [remaining, setRemaining] = useState(initialSeconds);
-
-  useEventStream(["gacha:rotation"], (e: StreamEvent) => {
-    if (e.event === "rotation_tick") {
-      const payload = e.payload as { secondsRemaining?: number; cycleEndsAt?: number };
-      if (typeof payload.cycleEndsAt === "number") setEndsAt(payload.cycleEndsAt);
-      if (typeof payload.secondsRemaining === "number") setRemaining(payload.secondsRemaining);
-    }
-    if (e.event === "rotation_changed") {
-      const banner = (e.payload as { banner?: { cycleEndsAt?: number; secondsRemaining?: number } })?.banner;
-      if (banner?.cycleEndsAt) setEndsAt(banner.cycleEndsAt);
-      if (typeof banner?.secondsRemaining === "number") setRemaining(banner.secondsRemaining);
-    }
-  });
 
   useEffect(() => {
     const tick = () => setRemaining(Math.max(0, endsAt - Math.floor(Date.now() / 1000)));

@@ -3,9 +3,7 @@
 import { PortraitImage } from "@/components/PortraitImage";
 import Link from "@/components/Link";
 import { useState } from "react";
-import { useEventStream, type StreamEvent } from "@/hooks/useEventStream";
 import { useBannerCountdown } from "@/hooks/useBannerCountdown";
-import { StreamConnectionIndicator } from "@/components/StreamConnectionIndicator";
 import type { BannerCharacter, RotationBanner, RotationScheduleEntry } from "@/lib/types";
 
 type BannerPayload = Pick<
@@ -43,12 +41,7 @@ export function FeaturedBanner({
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const { remaining, timeRemaining } = useBannerCountdown(banner.cycleEndsAt, banner.secondsRemaining);
 
-  const connectionStatus = useEventStream(["gacha:rotation"], (e: StreamEvent) => {
-    if (e.event === "rotation_changed") {
-      const next = (e.payload as { banner?: BannerPayload })?.banner;
-      if (next) setBanner((prev) => ({ ...prev, ...next }));
-    }
-  });
+
 
   const featured = banner.featured.length > 0 ? banner.featured : banner.upcoming.slice(0, 3);
   const rotationExhausted = banner.pullSummary.rotationExhausted;
@@ -143,7 +136,6 @@ export function FeaturedBanner({
           {remaining <= 0 && <span className="ml-2 text-neonSoft">Rotating…</span>}
         </div>
         <div className="flex items-center gap-3">
-          <StreamConnectionIndicator status={connectionStatus} />
           <Link
             href={forgeHref}
             className="rounded-lg bg-neon px-4 py-2 text-xs font-semibold text-white transition hover:bg-neonSoft"
