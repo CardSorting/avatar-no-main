@@ -17,7 +17,8 @@ import { getShareIdByBatchId } from "../../studio/registry";
 import { finalizeStudioMint, failStudioMint } from "../../studio/mint-lifecycle";
 import { refundCredits } from "../../credits";
 import { flushStores } from "../../store";
-import { getDb } from "../../firestore/admin";
+import { dbEnabled } from "../../db/pool";
+import * as queueStore from "../../db/queue-store";
 import {
   type AvatarJob,
   type Batch,
@@ -88,7 +89,7 @@ export interface QueueEntry {
 }
 
 function isFirestore(): boolean {
-  return process.env.STORE_BACKEND === "firestore";
+  return dbEnabled();
 }
 
 function genId(prefix: string): string {
@@ -190,21 +191,16 @@ function collectionMetrics(state: BatchState): Record<string, unknown> | null {
 async function enqueue(state: BatchState, jobs: AvatarJob[]): Promise<void> {
   if (isFirestore()) {
     try {
-      const db = await getDb();
-      const b = db.batch();
-      for (const job of jobs) {
-        const ref = db.collection("orchestration_queue").doc(job.id);
-        b.set(ref, {
-          jobId: job.id,
-          batchId: job.batchId,
-          userId: job.userId,
-          status: "pending",
-          createdAt: new Date().toISOString(),
-          startedAt: null,
-          workerId: null
-        } satisfies QueueEntry);
-      }
-      await b.commit();
+      const entries = jobs.map((job) => ({
+        jobId: job.id,
+        batchId: job.batchId,
+        userId: job.userId,
+        status: "pending" as const,
+        createdAt: new Date().toISOString(),
+        startedAt: null,
+        workerId: null,
+      }));
+      await queueStore.enqueueJobs(entries);
     } catch (e) {
       console.error("[scheduler] enqueue failed:", e);
     }
@@ -232,74 +228,8 @@ function reserveSlot(userId: string): void {
 }
 
 async function claimNextJob(): Promise<{ batchId: string; jobId: string; userId: string } | null> {
-  const db = await getDb();
-
-  return db.runTransaction(async (transaction) => {
-    const limits = batchLimits();
-
-    // 1. Release active leases that have timed out (> 2 minutes old)
-    const timeoutThreshold = new Date(Date.now() - 2 * 60 * 1000).toISOString();
-    const timedOutQuery = db.collection("orchestration_queue")
-      .where("status", "==", "dispatched")
-      .where("startedAt", "<", timeoutThreshold);
-    const timedOutSnap = await transaction.get(timedOutQuery);
-    for (const doc of timedOutSnap.docs) {
-      transaction.update(doc.ref, {
-        status: "pending",
-        startedAt: null,
-        workerId: null
-      });
-    }
-
-    // 2. Fetch all active (dispatched) jobs in the queue
-    const activeQuery = db.collection("orchestration_queue").where("status", "==", "dispatched");
-    const activeSnap = await transaction.get(activeQuery);
-
-    const userInFlight = new Map<string, number>();
-    let totalInFlight = 0;
-
-    for (const doc of activeSnap.docs) {
-      const isTimedOut = timedOutSnap.docs.some(td => td.id === doc.id);
-      if (isTimedOut) continue;
-
-      const data = doc.data() as QueueEntry;
-      userInFlight.set(data.userId, (userInFlight.get(data.userId) ?? 0) + 1);
-      totalInFlight++;
-    }
-
-    if (totalInFlight >= limits.maxGlobalConcurrency) {
-      return null;
-    }
-
-    // 3. Fetch oldest pending jobs
-    const pendingQuery = db.collection("orchestration_queue")
-      .where("status", "==", "pending")
-      .orderBy("createdAt", "asc")
-      .limit(50);
-    const pendingSnap = await transaction.get(pendingQuery);
-
-    for (const doc of pendingSnap.docs) {
-      const data = doc.data() as QueueEntry;
-      const userCount = userInFlight.get(data.userId) ?? 0;
-      if (userCount >= limits.maxPerUserConcurrency) {
-        continue;
-      }
-
-      transaction.update(doc.ref, {
-        status: "dispatched",
-        startedAt: new Date().toISOString(),
-        workerId
-      });
-
-      return {
-        batchId: data.batchId,
-        jobId: data.jobId,
-        userId: data.userId
-      };
-    }
-
-    return null;
-  });
+  const limits = batchLimits();
+  return queueStore.claimNextJob(limits.maxGlobalConcurrency, limits.maxPerUserConcurrency, workerId);
 }
 
 async function ensureBatchLoaded(batchId: string): Promise<void> {
@@ -428,7 +358,7 @@ export function report(
 
   // Completed or failed terminal callbacks
   if (isFirestore()) {
-    getDb().then(db => db.collection("orchestration_queue").doc(jobId).delete().catch(() => {}));
+    void queueStore.removeJob(jobId);
   }
 
   if (event === "completed") {
@@ -728,40 +658,17 @@ async function calculateEstimatedWaitTime(state: BatchState): Promise<number> {
 
   if (isFirestore()) {
     try {
-      const db = await getDb();
-      
-      const jobDoc = await db.collection("orchestration_queue").doc(firstPendingJob.id).get();
-      if (!jobDoc.exists) return 5;
-      const jobData = jobDoc.data() as QueueEntry;
+      const jobData = await queueStore.getJobEntry(firstPendingJob.id);
+      if (!jobData) return 5;
       const jobCreatedAt = jobData.createdAt;
 
-      const globalAheadSnap = await db.collection("orchestration_queue")
-        .where("status", "==", "pending")
-        .where("createdAt", "<", jobCreatedAt)
-        .count()
-        .get();
-      const N_pending_ahead = globalAheadSnap.data().count;
-
-      const userAheadSnap = await db.collection("orchestration_queue")
-        .where("userId", "==", firstPendingJob.userId)
-        .where("status", "==", "pending")
-        .where("createdAt", "<", jobCreatedAt)
-        .count()
-        .get();
-      const M_pending_ahead_for_user = userAheadSnap.data().count;
-
-      const activeGlobalSnap = await db.collection("orchestration_queue")
-        .where("status", "==", "dispatched")
-        .count()
-        .get();
-      const activeGlobal = activeGlobalSnap.data().count;
-
-      const activeUserSnap = await db.collection("orchestration_queue")
-        .where("userId", "==", firstPendingJob.userId)
-        .where("status", "==", "dispatched")
-        .count()
-        .get();
-      const activeUser = activeUserSnap.data().count;
+      const N_pending_ahead = await queueStore.countPendingAhead(jobCreatedAt);
+      const M_pending_ahead_for_user = await queueStore.countPendingAheadForUser(
+        firstPendingJob.userId,
+        jobCreatedAt,
+      );
+      const activeGlobal = await queueStore.countActiveGlobal();
+      const activeUser = await queueStore.countActiveForUser(firstPendingJob.userId);
 
       const N = N_pending_ahead + activeGlobal;
       const M = M_pending_ahead_for_user + activeUser;
@@ -813,14 +720,7 @@ export function cancelBatch(batchId: string, userId: string): { ok: boolean; err
   state.cancelled = true;
 
   if (isFirestore()) {
-    getDb().then(async db => {
-      const snap = await db.collection("orchestration_queue").where("batchId", "==", batchId).get();
-      const b = db.batch();
-      for (const doc of snap.docs) {
-        b.delete(doc.ref);
-      }
-      await b.commit();
-    }).catch(() => {});
+    void queueStore.cancelBatchJobs(batchId).catch(() => {});
   }
 
   // Remove still-queued entries for this batch up front (file mode).

@@ -32,7 +32,7 @@ function ensure(): Map<string, Auction> {
 }
 
 function persist(): void {
-  if (process.env.STORE_BACKEND === "firestore") return; // per-doc write-through below
+  if (process.env.STORE_BACKEND === "postgres") return; // per-doc write-through below
   try {
     const p = storePath();
     fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -47,11 +47,11 @@ const auctionPending: Promise<void>[] = [];
 let marketHydrated = false;
 
 function auctionStore() {
-  return import("../firestore/doc-store").then((m) => m.docStore<Auction>("marketplace_auctions"));
+  return import("../db/doc-store").then((m) => m.docStore<Auction>("marketplace_auctions"));
 }
 
 function writeThroughAuction(a: Auction): void {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   auctionPending.push(
     (async () => {
       const store = await auctionStore();
@@ -76,7 +76,7 @@ export async function flushMarketplace(): Promise<void> {
 /** Cold-start hydration from Firestore (no-op in file mode). */
 export async function ensureMarketplaceHydrated(): Promise<void> {
   if (marketHydrated) return;
-  if (process.env.STORE_BACKEND !== "firestore") {
+  if (process.env.STORE_BACKEND !== "postgres") {
     marketHydrated = true;
     return;
   }

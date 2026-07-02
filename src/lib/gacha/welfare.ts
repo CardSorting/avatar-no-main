@@ -15,7 +15,7 @@ import { GACHA_DATA_DIR } from "../config";
  *
  * Persistence mirrors the other stores: file-backed JSON in dev
  * (pity.json / spark.json / sr_floor.json under GACHA_DATA_DIR), with Firestore
- * doc write-through + cold-start hydration when STORE_BACKEND=firestore. The
+ * doc write-through + cold-start hydration when STORE_BACKEND=postgres. The
  * in-memory map is authoritative per process (single-writer model, documented
  * in MIGRATION.md).
  */
@@ -64,7 +64,7 @@ function fileFor(track: Track): string {
 function loadTrack<T>(track: Track, store: TrackStore<T>, parse: (raw: Record<string, unknown>) => T): void {
   if (store.loaded) return;
   // Firestore hydration happens via ensureWelfareHydrated(); this is the file path.
-  if (process.env.STORE_BACKEND !== "firestore") {
+  if (process.env.STORE_BACKEND !== "postgres") {
     try {
       const p = fileFor(track);
       if (fs.existsSync(p)) {
@@ -79,7 +79,7 @@ function loadTrack<T>(track: Track, store: TrackStore<T>, parse: (raw: Record<st
 }
 
 function persistTrack<T>(track: Track, store: TrackStore<T>): void {
-  if (process.env.STORE_BACKEND === "firestore") return; // doc write-through below
+  if (process.env.STORE_BACKEND === "postgres") return; // doc write-through below
   try {
     const p = fileFor(track);
     fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -96,13 +96,13 @@ function persistTrack<T>(track: Track, store: TrackStore<T>): void {
 const welfarePending: Promise<void>[] = [];
 
 function welfareStore(track: Track) {
-  return import("../firestore/doc-store").then((m) =>
+  return import("../db/doc-store").then((m) =>
     m.docStore<{ uid: string; state: unknown }>(`welfare_${track}`),
   );
 }
 
 function writeThrough<T>(track: Track, uid: string, state: T): void {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   welfarePending.push(
     (async () => {
       const s = await welfareStore(track);
@@ -117,7 +117,7 @@ export async function flushWelfare(): Promise<void> {
 }
 
 export async function ensureWelfareHydrated(): Promise<void> {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   if (stores.pity.loaded && stores.spark.loaded && stores.sr_floor.loaded) return;
   for (const track of ["pity", "spark", "sr_floor"] as const) {
     const docs = await (await welfareStore(track)).loadAll();

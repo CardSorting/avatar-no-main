@@ -40,7 +40,7 @@ function ensureLikes(): Map<string, Set<string>> {
 }
 
 function persistLikes(): void {
-  if (process.env.STORE_BACKEND === "firestore") return;
+  if (process.env.STORE_BACKEND === "postgres") return;
   try {
     const p = likesPath();
     fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -55,13 +55,13 @@ function persistLikes(): void {
 }
 
 function likesStore() {
-  return import("../firestore/doc-store").then((m) =>
+  return import("../db/doc-store").then((m) =>
     m.docStore<{ collectionId: string; uids: string[] }>("studio_likes"),
   );
 }
 
 function writeThroughLike(collectionId: string, uids: string[]): void {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   likesPending.push(
     (async () => {
       const store = await likesStore();
@@ -77,7 +77,7 @@ export async function flushStudioLikes(): Promise<void> {
 
 export async function ensureStudioLikesHydrated(): Promise<void> {
   if (likesHydrated) return;
-  if (process.env.STORE_BACKEND !== "firestore") {
+  if (process.env.STORE_BACKEND !== "postgres") {
     likesHydrated = true;
     return;
   }

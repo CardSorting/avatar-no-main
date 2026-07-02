@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "@/components/Link";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { listBundles, bundleToPublic } from "@/lib/credits/bundles";
 import { stripeConfigured } from "@/lib/payments/stripe";
 import { ensureHydrated } from "@/lib/store";

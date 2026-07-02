@@ -12,7 +12,7 @@ import type { AvatarJob, Batch } from "./model";
  * Persists each batch together with its jobs as one record, so a restart can
  * reconstruct in-flight orchestration (see engine.recoverActiveBatches). File-
  * backed JSON in dev (batches.json under GACHA_DATA_DIR); Firestore doc-per-batch
- * write-through + cold-start hydration when STORE_BACKEND=firestore.
+ * write-through + cold-start hydration when STORE_BACKEND=postgres.
  *
  * Mirrors the other stores: in-memory projection is authoritative per process;
  * this layer is durability + hydration only.
@@ -30,7 +30,7 @@ function filePath(): string {
 }
 
 function isFirestore(): boolean {
-  return process.env.STORE_BACKEND === "firestore";
+  return process.env.STORE_BACKEND === "postgres";
 }
 
 // ---- file backend (whole-collection snapshot) ----
@@ -90,7 +90,7 @@ function writeFileRecords(records: Record<string, BatchRecord>): void {
 // ---- Firestore backend (one doc per batch) ----
 
 function bStore() {
-  return import("../../firestore/doc-store").then((m) => m.docStore<BatchRecord>("batches"));
+  return import("../../db/doc-store").then((m) => m.docStore<BatchRecord>("batches"));
 }
 
 /**

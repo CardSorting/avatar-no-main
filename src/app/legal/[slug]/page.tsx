@@ -15,7 +15,7 @@ const PAGES: Record<string, { title: string; body: string }> = {
   },
   privacy: {
     title: "Privacy Policy",
-    body: `${BRAND.name} uses Firebase Authentication (Google sign-in) and stores your collection, credits, and marketplace activity. We do not sell personal data. Full policy migrated from docs/legal.md.`,
+    body: `${BRAND.name} uses Auth.js (secure session cookies, bcrypt-hashed passwords) and stores your collection, credits, and marketplace activity. We do not sell personal data.`,
   },
   marketplace: {
     title: "Marketplace Rules",

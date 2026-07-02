@@ -1,11 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { GACHA_DATA_DIR } from "../config";
-import { firestoreEnabled } from "../firestore/admin";
+import { dbEnabled } from "../db/pool";
 import type { CreatorCollection } from "./types";
 import {
-  listPublicCollectionsFromFirestore,
-  syncPublicCollectionToFirestore,
+  listPublicCollectionsFromPostgres,
+  syncPublicCollectionToPostgres,
 } from "./public-collections-sync";
 
 /**
@@ -59,7 +59,7 @@ function ensure(): Map<string, PublicCollectionEntry> {
 }
 
 function persist(): void {
-  if (process.env.STORE_BACKEND === "firestore") return;
+  if (process.env.STORE_BACKEND === "postgres") return;
   try {
     const p = filePath();
     fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -96,7 +96,7 @@ export function publishToDiscovery(collection: CreatorCollection): PublicCollect
   };
   ensure().set(entry.id, entry);
   persist();
-  void syncPublicCollectionToFirestore(entry);
+  void syncPublicCollectionToPostgres(entry);
   return entry;
 }
 
@@ -112,7 +112,7 @@ export function syncDiscoveryStats(collection: CreatorCollection): void {
     updatedAt: new Date().toISOString(),
   });
   persist();
-  void syncPublicCollectionToFirestore(existing);
+  void syncPublicCollectionToPostgres(existing);
 }
 
 export function listDiscovery(opts: { limit?: number; creatorId?: string } = {}): PublicCollectionEntry[] {
@@ -127,8 +127,8 @@ export function listDiscovery(opts: { limit?: number; creatorId?: string } = {})
 export async function listDiscoveryAsync(
   opts: { limit?: number; creatorId?: string } = {},
 ): Promise<PublicCollectionEntry[]> {
-  if (firestoreEnabled()) {
-    const rows = await listPublicCollectionsFromFirestore(opts);
+  if (dbEnabled()) {
+    const rows = await listPublicCollectionsFromPostgres(opts);
     if (rows.length > 0) return rows;
   }
   return listDiscovery(opts);

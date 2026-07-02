@@ -107,7 +107,7 @@ function appendLine(entry: LedgerEntry): void {
 //
 // The in-memory projection is authoritative within the process, exactly as the
 // Elixir Ledger GenServer was on its single BEAM node. When STORE_BACKEND=
-// firestore, each appended entry is also written through to Firestore; API
+// postgres, each appended entry is also written through to PostgreSQL; API
 // routes call flushLedger() before responding so a spend is durable before it
 // is acknowledged. hydrateLedger() loads Firestore state on cold start.
 const pendingWrites: Promise<void>[] = [];
@@ -115,17 +115,17 @@ let hydrated = false;
 
 async function hydrateLedger(): Promise<void> {
   if (hydrated) return;
-  const { firestoreEnabled } = await import("../firestore/admin");
-  if (!firestoreEnabled()) {
+  const { dbEnabled } = await import("../db/pool");
+  if (!dbEnabled()) {
     hydrated = true;
     return;
   }
-  const { loadEntries } = await import("../firestore/ledger-store");
+  const { loadEntries } = await import("../db/ledger-store");
   const entries = await loadEntries();
   const state = initialState();
   for (const entry of entries) applyEntry(state, entry);
   const verified = verifyChain(state);
-  if (!verified.ok) throw new Error(`ledger_corrupt(firestore): ${verified.error}`);
+  if (!verified.ok) throw new Error(`ledger_corrupt(postgres): ${verified.error}`);
   journal = state;
   hydrated = true;
 }
@@ -133,9 +133,9 @@ async function hydrateLedger(): Promise<void> {
 function writeThrough(entry: LedgerEntry): void {
   // Fire the durable Firestore write; tracked so flushLedger can await it.
   const p = (async () => {
-    const { firestoreEnabled } = await import("../firestore/admin");
-    if (!firestoreEnabled()) return;
-    const { appendEntry } = await import("../firestore/ledger-store");
+    const { dbEnabled } = await import("../db/pool");
+    if (!dbEnabled()) return;
+    const { appendEntry } = await import("../db/ledger-store");
     const res = await appendEntry(entry);
     if (!res.ok) {
       // In the single-writer model this should not happen; surface loudly.
@@ -193,7 +193,7 @@ export function record(
   // Durable persistence: append to the JSONL file in dev/file mode, OR
   // write through to Firestore in production. Either way the in-memory
   // projection is updated immediately (single-writer model).
-  if (process.env.STORE_BACKEND === "firestore") {
+  if (process.env.STORE_BACKEND === "postgres") {
     writeThrough(built.entry);
   } else {
     appendLine(built.entry);

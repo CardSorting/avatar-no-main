@@ -10,12 +10,12 @@ import { ensureStudioHydrated, flushStudio } from "./studio/store";
 import { ensureMintHistoryHydrated, flushMintHistory } from "./studio/mint-history";
 import { ensureStudioLikesHydrated, flushStudioLikes } from "./studio/likes";
 import { ensureStudioWelfareHydrated, flushStudioWelfare } from "./studio/welfare";
-import { storeBackend } from "./firestore/admin";
+import { storeBackend } from "./db/pool";
 
 /**
  * Unified persistence orchestration.
  *
- * Selects the backend like Elixir's Store.impl() (STORE_BACKEND=firestore vs the
+ * Selects the backend like Elixir's Store.impl() (STORE_BACKEND=postgres vs the
  * default file/in-memory dev stores), and exposes two lifecycle hooks for API
  * routes:
  *
@@ -35,7 +35,7 @@ let hydrateOnce: Promise<void> | null = null;
 let recoverOnce: Promise<void> | null = null;
 
 export async function ensureHydrated(): Promise<void> {
-  if (storeBackend() === "firestore" && !hydrateOnce) {
+  if (storeBackend() === "postgres" && !hydrateOnce) {
     hydrateOnce = Promise.all([
       ensureLedgerHydrated(),
       ensureRegistryHydrated(),
@@ -74,7 +74,7 @@ export async function ensureBatchesRecovered(): Promise<void> {
 }
 
 export async function flushStores(): Promise<void> {
-  if (storeBackend() !== "firestore") return;
+  if (storeBackend() !== "postgres") return;
   await Promise.all([
     flushLedger(),
     flushRegistry(),

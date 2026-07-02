@@ -1,4 +1,4 @@
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { subscribe, isPublicTopic, topics, type BusEvent } from "@/lib/events/bus";
 import { getBatch } from "@/lib/batches/orchestration";
 

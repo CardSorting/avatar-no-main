@@ -7,7 +7,7 @@ import { GACHA_DATA_DIR } from "../config";
  * Port of legacy Elixir marketplace/saved_listings.ex.
  *
  * Keys are "characterId:auctionId". File-backed in dev (saved_listings.json);
- * Firestore doc-per-user write-through + hydration when STORE_BACKEND=firestore.
+ * Firestore doc-per-user write-through + hydration when STORE_BACKEND=postgres.
  */
 
 let byUser: Map<string, string[]> | null = null;
@@ -25,7 +25,7 @@ function listingKey(characterId: string, auctionId: string): string {
 function ensure(): Map<string, string[]> {
   if (byUser) return byUser;
   byUser = new Map();
-  if (process.env.STORE_BACKEND !== "firestore") {
+  if (process.env.STORE_BACKEND !== "postgres") {
     try {
       const p = filePath();
       if (fs.existsSync(p)) {
@@ -43,7 +43,7 @@ function ensure(): Map<string, string[]> {
 }
 
 function persist(): void {
-  if (process.env.STORE_BACKEND === "firestore") return; // doc write-through below
+  if (process.env.STORE_BACKEND === "postgres") return; // doc write-through below
   try {
     const p = filePath();
     fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -58,13 +58,13 @@ function persist(): void {
 // ---- Firestore (marketplace_saved_listings, one doc per user) ----
 
 function slStore() {
-  return import("../firestore/doc-store").then((m) =>
+  return import("../db/doc-store").then((m) =>
     m.docStore<{ uid: string; keys: string[] }>("marketplace_saved_listings"),
   );
 }
 
 function writeThrough(uid: string, keys: string[]): void {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   pending.push(
     (async () => {
       const s = await slStore();
@@ -79,7 +79,7 @@ export async function flushSavedListings(): Promise<void> {
 }
 
 export async function ensureSavedListingsHydrated(): Promise<void> {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   if (loaded && byUser) return;
   const rows = await (await slStore()).loadAll();
   const m = new Map<string, string[]>();

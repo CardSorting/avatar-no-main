@@ -1,12 +1,12 @@
 # GALX
 
-Prompt-led avatar generation with sealed-case gacha pulls, Firebase authentication, SSE updates, and a character-centric auction marketplace. The app is now a Next.js App Router + TypeScript codebase.
+Prompt-led avatar generation with sealed-case gacha pulls, Google OAuth (Auth.js), SSE updates, and a character-centric auction marketplace. The app is a Next.js App Router + TypeScript codebase backed by PostgreSQL.
 
 ## Quick Start
 
 ```sh
 cp .env.example .env
-# Set OPENROUTER_API_KEY and NEXT_PUBLIC_FIREBASE_* in .env
+# Set OPENROUTER_API_KEY, GOOGLE_CLIENT_ID/SECRET, AUTH_SECRET in .env
 npm install
 npm run dev
 ```
@@ -18,7 +18,7 @@ Open `http://localhost:3000`. See [docs/development.md](docs/development.md) for
 | Surface | URL | Description |
 |---------|-----|-------------|
 | Landing | `/` | Persona grid, featured gacha banner teaser, live pull feed |
-| Login | `/login` | Firebase sign-in |
+| Login | `/login` | Google sign-in (Auth.js) |
 | Forge | `/forge` | Open packs from the featured rotation |
 | Credits | `/forge/credits` | Credit bundles and checkout |
 | My avatars | `/forge/collection` | Generating, owned, and listed avatars |
@@ -54,14 +54,27 @@ Additional verification scripts live under `scripts/verify-*.mts` and can be run
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `OPENROUTER_API_KEY` | — | Required for real image generation |
-| `NEXT_PUBLIC_FIREBASE_*` | — | Firebase browser client config |
-| `FIREBASE_PROJECT_ID` | falls back to public project id | Server-side Firebase |
-| `SECRET_KEY_BASE` | dev fallback | HMAC signing secret for browser session cookie |
-| `STORE_BACKEND` | `file` | `file` or `firestore` |
+| `GOOGLE_CLIENT_ID` | — | Google OAuth client ID (Auth.js sign-in) |
+| `GOOGLE_CLIENT_SECRET` | — | Google OAuth client secret |
+| `AUTH_SECRET` | — | Auth.js JWT session encryption secret |
+| `STORE_BACKEND` | `file` | `file` or `postgres` |
+| `DATABASE_URL` | — | PostgreSQL connection string (when `STORE_BACKEND=postgres`) |
+| `SECRET_KEY_BASE` | dev fallback | HMAC signing secret for legacy session cookie |
 | `GACHA_DATA_DIR` | `.tmp/gacha` | Registry, stock, watchlist, marketplace local data |
 | `LEDGER_DATA_DIR` | `.tmp/ledger` | Dev credits ledger |
 | `GENERATED_DIR` | `.tmp/generated` | Dev generated-image storage |
 | `B2_*` | — | Optional Backblaze B2 image storage |
+
+## Deployment
+
+The app deploys to **Azure Container Apps** via Docker. See `Dockerfile` and `scripts/deploy-azure.sh`.
+
+```sh
+# Build and deploy
+bash scripts/deploy-azure.sh
+```
+
+Production uses `STORE_BACKEND=postgres` with **Azure Database for PostgreSQL — Flexible Server**. Tables are created lazily on first use.
 
 ## Docs
 
@@ -69,26 +82,10 @@ Additional verification scripts live under `scripts/verify-*.mts` and can be run
 |-------|-------------|
 | [docs/README.md](docs/README.md) | Documentation hub and API map |
 | [docs/development.md](docs/development.md) | Local dev, scripts, verification, data reset |
-| [docs/authentication.md](docs/authentication.md) | Firebase browser + API auth |
 | [docs/gacha-system.md](docs/gacha-system.md) | Rotation, booster cases, pulls, realtime |
 | [docs/gacha-content.md](docs/gacha-content.md) | Adding characters, variations, portraits |
 | [docs/batches.md](docs/batches.md) | Batch API, collections, limits |
 | [docs/marketplace.md](docs/marketplace.md) | Marketplace UX, auctions, bids, credits |
 | [docs/marketplace-api.md](docs/marketplace-api.md) | Marketplace JSON API reference |
-| [docs/production.md](docs/production.md) | Production deploy and Firestore |
+| [docs/production.md](docs/production.md) | Production deploy and PostgreSQL |
 | [docs/contributing.md](docs/contributing.md) | Contribution workflow |
-
-## Production
-
-```sh
-npm run build
-npm run start
-```
-
-For Cloud Run + Firebase rules deployment:
-
-```sh
-npm run deploy:firebase
-```
-
-See [docs/production.md](docs/production.md) for required environment variables and Firestore notes.

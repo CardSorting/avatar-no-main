@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { getBatch, batchDetail } from "@/lib/batches/orchestration";
 import { batchDetailToGenerationState, type BatchDetailResponse } from "@/lib/batches/client/stream-events";
 import { findCharacter, teasePortraitUrl } from "@/lib/gacha/catalog";

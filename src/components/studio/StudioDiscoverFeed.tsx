@@ -2,10 +2,6 @@
 
 import { useCallback, useState } from "react";
 
-import {
-  clientRowToDiscoveryEntry,
-  fetchPublicCollections,
-} from "@/lib/firebase/public-collections";
 import type { PublicCollectionEntry } from "@/lib/studio/discovery";
 import { DiscoverEntryCard } from "./DiscoverEntryCard";
 
@@ -14,25 +10,12 @@ interface StudioDiscoverFeedProps {
   creatorId?: string;
 }
 
-const FIRESTORE_ENABLED = Boolean(process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID);
-
 async function loadDiscoverEntries(
   creatorId?: string,
 ): Promise<PublicCollectionEntry[]> {
   const limit = 48;
   const params = new URLSearchParams({ limit: String(limit) });
   if (creatorId) params.set("creatorId", creatorId);
-
-  if (FIRESTORE_ENABLED) {
-    try {
-      const rows = await fetchPublicCollections({ limit, creatorId });
-      if (rows.length > 0) {
-        return rows.map(clientRowToDiscoveryEntry);
-      }
-    } catch {
-      /* fall through to API */
-    }
-  }
 
   const res = await fetch(`/api/studio/discover?${params}`);
   if (!res.ok) return [];
@@ -43,29 +26,22 @@ async function loadDiscoverEntries(
 export function StudioDiscoverFeed({ initial, creatorId }: StudioDiscoverFeedProps) {
   const [entries, setEntries] = useState(initial);
   const [refreshing, setRefreshing] = useState(false);
-  const [source, setSource] = useState<"firestore" | "api">(
-    FIRESTORE_ENABLED && initial.length > 0 ? "firestore" : "api",
-  );
 
   const refresh = useCallback(async () => {
     setRefreshing(true);
     try {
       const rows = await loadDiscoverEntries(creatorId);
       setEntries(rows);
-      setSource(FIRESTORE_ENABLED && rows.length > 0 ? "firestore" : "api");
     } finally {
       setRefreshing(false);
     }
   }, [creatorId]);
 
-
-
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-gray-500">
-          Feed · {source === "firestore" ? "Firestore direct" : "API"} · updates on mints and
-          publishes
+          Feed · API · updates on mints and publishes
         </p>
         <button
           type="button"

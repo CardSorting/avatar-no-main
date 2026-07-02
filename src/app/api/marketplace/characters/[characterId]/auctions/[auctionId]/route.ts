@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
 import { getListing, cancelAuction } from "@/lib/marketplace";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { ensureHydrated, flushStores } from "@/lib/store";
 
 /**

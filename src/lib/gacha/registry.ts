@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { GACHA_DATA_DIR } from "../config";
-import { getDb } from "../firestore/admin";
+import { getPool, dbEnabled } from "../db/pool";
 import { upgradeLegacyCdnUrl } from "../generation/image-storage";
 import { templateId, parseTemplateId } from "./catalog";
 import { consume, restore } from "./stock";
@@ -96,7 +96,7 @@ function ensureState(): RegistryState {
 }
 
 function persist(s: RegistryState): void {
-  if (process.env.STORE_BACKEND === "firestore") {
+  if (process.env.STORE_BACKEND === "postgres") {
     // In Firestore mode, individual instance docs are written through by the
     // mutators (see writeThroughInstance). The whole-file snapshot is skipped.
     return;
@@ -116,14 +116,14 @@ const instancePending: Promise<void>[] = [];
 let registryHydrated = false;
 
 function instanceStore() {
-  // Lazy import keeps firebase-admin out of file-mode cold starts.
-  return import("../firestore/doc-store").then((m) =>
+  // Lazy import keeps pg out of file-mode cold starts.
+  return import("../db/doc-store").then((m) =>
     m.docStore<Record<string, unknown>>("gacha_instances"),
   );
 }
 
 function writeThroughInstance(e: InstanceEntry): void {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   instancePending.push(
     (async () => {
       const store = await instanceStore();
@@ -139,7 +139,7 @@ function writeThroughInstance(e: InstanceEntry): void {
 }
 
 function removeInstance(collectibleId: string): void {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   instancePending.push(
     (async () => {
       const store = await instanceStore();
@@ -157,7 +157,7 @@ export async function flushRegistry(): Promise<void> {
 /** Cold-start hydration from Firestore (no-op in file mode). */
 export async function ensureRegistryHydrated(): Promise<void> {
   if (registryHydrated) return;
-  if (process.env.STORE_BACKEND !== "firestore") {
+  if (process.env.STORE_BACKEND !== "postgres") {
     registryHydrated = true;
     return;
   }
@@ -393,26 +393,29 @@ export async function getCharacterBaseImageUrl(characterId: string): Promise<str
   const cached = s.byCharacterBaseImage.get(characterId);
   if (cached) return cached;
 
-  if (process.env.STORE_BACKEND === "firestore") {
+  if (dbEnabled()) {
     try {
-      const db = await getDb();
-      const snap = await db
-        .collection("gacha_instances")
-        .where("characterId", "==", characterId)
-        .where("status", "==", "collected")
-        .limit(1)
-        .get();
-
-      if (!snap.empty) {
-        const doc = snap.docs[0].data();
-        const imageUrl = doc.imageUrl as string | undefined;
-        if (imageUrl) {
-          s.byCharacterBaseImage.set(characterId, imageUrl);
-          return imageUrl;
+      const pool = getPool();
+      const client = await pool.connect();
+      try {
+        const res = await client.query(
+          `SELECT payload->>'imageUrl' AS image_url FROM gacha_instances
+           WHERE payload->>'characterId' = $1 AND payload->>'status' = 'collected'
+           LIMIT 1`,
+          [characterId],
+        );
+        if (res.rows.length > 0) {
+          const imageUrl = res.rows[0].image_url as string | undefined;
+          if (imageUrl) {
+            s.byCharacterBaseImage.set(characterId, imageUrl);
+            return imageUrl;
+          }
         }
+      } finally {
+        client.release();
       }
     } catch (e) {
-      console.error(`[registry] failed to query base image from firestore for ${characterId}:`, e);
+      console.error(`[registry] failed to query base image from db for ${characterId}:`, e);
     }
   }
 

@@ -47,7 +47,7 @@ function ensureStates(): Map<string, WelfareState> {
 }
 
 function persistStates(): void {
-  if (process.env.STORE_BACKEND === "firestore") return;
+  if (process.env.STORE_BACKEND === "postgres") return;
   try {
     const p = welfarePath();
     fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -58,11 +58,11 @@ function persistStates(): void {
 }
 
 function welfareStore() {
-  return import("../firestore/doc-store").then((m) => m.docStore<WelfareState>("studio_welfare"));
+  return import("../db/doc-store").then((m) => m.docStore<WelfareState>("studio_welfare"));
 }
 
 function writeThrough(uid: string, state: WelfareState): void {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   welfarePending.push(
     (async () => {
       const store = await welfareStore();
@@ -78,7 +78,7 @@ export async function flushStudioWelfare(): Promise<void> {
 
 export async function ensureStudioWelfareHydrated(): Promise<void> {
   if (welfareHydrated) return;
-  if (process.env.STORE_BACKEND !== "firestore") {
+  if (process.env.STORE_BACKEND !== "postgres") {
     welfareHydrated = true;
     return;
   }

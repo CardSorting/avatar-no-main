@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  output: "standalone",
   // Gacha portraits live under collection/gacha/media and are served through
   // the /gacha/characters/:id/portrait API route. We allow remote patterns in
   // case images are later moved to a CDN / Backblaze B2 bucket (B2_PUBLIC_URL).

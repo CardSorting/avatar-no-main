@@ -2,7 +2,7 @@ import Link from "@/components/Link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getListing } from "@/lib/marketplace";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { BidPanel } from "@/components/BidPanel";
 import { SaveListingButton } from "@/components/SaveListingButton";
 import { ensureHydrated } from "@/lib/store";

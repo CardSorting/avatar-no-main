@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { listSellable } from "@/lib/marketplace";
 import { SellForm } from "@/components/SellForm";
 import { ensureHydrated } from "@/lib/store";

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/Link";
 import { brandTitle } from "@/lib/branding";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { ensureHydrated } from "@/lib/store";
 import { browseCollections } from "@/lib/studio";
 import { recentMints } from "@/lib/studio/activity";

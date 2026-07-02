@@ -16,7 +16,7 @@ import {
 import { headshotFromPhotoPrompt, customizeAvatarPrompt, mintVariantPrompt } from "./prompts";
 import { customizationToRecipe, recipeStyleName, recipeSectionLines } from "./recipes";
 import { validateCustomization, sanitizeTags, validateTitle } from "./validation";
-import { reserveMintSlot, rollbackMintReserve, reserveSellBackSlot, rollbackSellBackReserve } from "./firestore-mint";
+import { reserveMintSlot, rollbackMintReserve, reserveSellBackSlot, rollbackSellBackReserve } from "./mint-reserve";
 import { recordStudioMint, checkStudioMintWelfare } from "./welfare";
 import { clawbackRoyaltyOnSell } from "./mint-lifecycle";
 import { attachMintBatch } from "./registry";

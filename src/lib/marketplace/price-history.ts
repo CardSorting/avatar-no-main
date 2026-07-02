@@ -8,7 +8,7 @@ import { GACHA_DATA_DIR } from "../config";
  *
  * Appends a row when an auction settles with a winning bid. File-backed in dev
  * (price_history.json under GACHA_DATA_DIR); Firestore write-through +
- * cold-start hydration when STORE_BACKEND=firestore.
+ * cold-start hydration when STORE_BACKEND=postgres.
  */
 
 interface SaleEntry {
@@ -31,7 +31,7 @@ function filePath(): string {
 function ensure(): SaleEntry[] {
   if (entries) return entries;
   entries = [];
-  if (process.env.STORE_BACKEND !== "firestore") {
+  if (process.env.STORE_BACKEND !== "postgres") {
     try {
       const p = filePath();
       if (fs.existsSync(p)) {
@@ -58,7 +58,7 @@ function normalize(raw: Partial<SaleEntry>): SaleEntry {
 }
 
 function persist(): void {
-  if (process.env.STORE_BACKEND === "firestore") return; // doc write-through below
+  if (process.env.STORE_BACKEND === "postgres") return; // doc write-through below
   try {
     const p = filePath();
     fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -71,11 +71,11 @@ function persist(): void {
 // ---- Firestore (marketplace_price_history collection, one doc per sale) ----
 
 function phStore() {
-  return import("../firestore/doc-store").then((m) => m.docStore<SaleEntry>("marketplace_price_history"));
+  return import("../db/doc-store").then((m) => m.docStore<SaleEntry>("marketplace_price_history"));
 }
 
 function writeThrough(entry: SaleEntry): void {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   pending.push(
     (async () => {
       const s = await phStore();
@@ -90,7 +90,7 @@ export async function flushPriceHistory(): Promise<void> {
 }
 
 export async function ensurePriceHistoryHydrated(): Promise<void> {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   if (loaded && entries) return;
   const rows = await (await phStore()).loadAll();
   entries = rows.map(normalize);

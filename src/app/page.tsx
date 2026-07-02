@@ -5,7 +5,7 @@ import { recentPulls, liveStats } from "@/lib/gacha/activity";
 import { loadIndex } from "@/lib/gacha/catalog";
 import { packCost } from "@/lib/gacha/pull";
 import { browseHubs, recentSales, endingSoonAuctions } from "@/lib/marketplace";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { ensureHydrated } from "@/lib/store";
 import { BRAND, brandTitle } from "@/lib/branding";
 import nextDynamic from "next/dynamic";

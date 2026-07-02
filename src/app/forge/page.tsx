@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { currentBanner } from "@/lib/gacha/rotation";
 import { recentPulls } from "@/lib/gacha/activity";
 import { getUserCredits } from "@/lib/credits";

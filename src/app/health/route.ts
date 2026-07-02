@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { config } from "@/lib/config";
+import { dbEnabled } from "@/lib/db/pool";
 import { loadIndex } from "@/lib/gacha/catalog";
 
 /**
@@ -22,8 +22,8 @@ export async function GET() {
 
   return NextResponse.json({
     status: catalogOk ? "ok" : "degraded",
-    authMode: config.verifyFirebaseSignature ? "firebase_verified" : "claims_only",
-    firebaseProjectConfigured: Boolean(config.firebase.projectId),
+    authMode: "authjs_session",
+    databaseConfigured: dbEnabled(),
     catalog: { ok: catalogOk, characters },
   });
 }

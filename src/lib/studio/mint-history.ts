@@ -29,7 +29,7 @@ function filePath(): string {
 function ensure(): MintHistoryEntry[] {
   if (entries) return entries;
   entries = [];
-  if (process.env.STORE_BACKEND !== "firestore") {
+  if (process.env.STORE_BACKEND !== "postgres") {
     try {
       const p = filePath();
       if (fs.existsSync(p)) {
@@ -45,7 +45,7 @@ function ensure(): MintHistoryEntry[] {
 }
 
 function persist(): void {
-  if (process.env.STORE_BACKEND === "firestore") return;
+  if (process.env.STORE_BACKEND === "postgres") return;
   try {
     const p = filePath();
     fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -56,11 +56,11 @@ function persist(): void {
 }
 
 function mhStore() {
-  return import("../firestore/doc-store").then((m) => m.docStore<MintHistoryEntry>("studio_mint_history"));
+  return import("../db/doc-store").then((m) => m.docStore<MintHistoryEntry>("studio_mint_history"));
 }
 
 function writeThrough(entry: MintHistoryEntry): void {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   pending.push(
     (async () => {
       const s = await mhStore();
@@ -76,7 +76,7 @@ export async function flushMintHistory(): Promise<void> {
 }
 
 export async function ensureMintHistoryHydrated(): Promise<void> {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   if (loaded && entries) return;
   entries = await (await mhStore()).loadAll();
   loaded = true;

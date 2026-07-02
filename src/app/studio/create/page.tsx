@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { brandTitle } from "@/lib/branding";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { getUserCredits } from "@/lib/credits";
 import { ensureHydrated } from "@/lib/store";
 import { StudioWizard } from "@/components/studio/StudioWizard";

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { getUserCredits } from "@/lib/credits";
 import { ensureHydrated } from "@/lib/store";
 import { BRAND, brandTitle } from "@/lib/branding";
@@ -10,6 +10,8 @@ import { BRAND, brandTitle } from "@/lib/branding";
 /**
  * Root layout. Replaces legacy Phoenix components/layouts/{root,app}.html.heex.
  */
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: {
     default: brandTitle(),

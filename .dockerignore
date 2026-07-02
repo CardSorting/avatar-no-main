@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.gitignore
+.tmp
+.DS_Store
+*.log
+.env
+.env.local
+.env*.local
+tsconfig.tsbuildinfo
+collection/*
+!collection/.gitkeep
+!collection/gacha/
+!collection/gacha/**

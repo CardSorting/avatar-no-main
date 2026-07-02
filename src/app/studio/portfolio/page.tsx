@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "@/components/Link";
 import { brandTitle } from "@/lib/branding";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { ensureHydrated } from "@/lib/store";
 import { listSharesByOwner, getCollectionForRead } from "@/lib/studio";
 import { listCreatorCollections } from "@/lib/studio/store";

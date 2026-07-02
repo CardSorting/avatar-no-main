@@ -45,7 +45,7 @@ function loadMap<T extends { id: string }>(filePath: string): Map<string, T> {
 }
 
 function persistMap<T>(filePath: string, map: Map<string, T>): void {
-  if (process.env.STORE_BACKEND === "firestore") return;
+  if (process.env.STORE_BACKEND === "postgres") return;
   try {
     fs.mkdirSync(path.dirname(filePath), { recursive: true });
     fs.writeFileSync(filePath, JSON.stringify({ items: Array.from(map.values()) }, null, 2));
@@ -123,7 +123,7 @@ const studioPending: Promise<void>[] = [];
 let studioHydrated = false;
 
 function studioStore<T>(collection: string) {
-  return import("../firestore/doc-store").then((m) => m.docStore<T>(`studio_${collection}`));
+  return import("../db/doc-store").then((m) => m.docStore<T>(`studio_${collection}`));
 }
 
 function writeThrough<T extends { id: string }>(
@@ -131,7 +131,7 @@ function writeThrough<T extends { id: string }>(
   item: T,
   fields: Record<string, unknown>,
 ): void {
-  if (process.env.STORE_BACKEND !== "firestore") return;
+  if (process.env.STORE_BACKEND !== "postgres") return;
   studioPending.push(
     (async () => {
       const store = await studioStore<T>(collection);
@@ -147,7 +147,7 @@ export async function flushStudio(): Promise<void> {
 
 export async function ensureStudioHydrated(): Promise<void> {
   if (studioHydrated) return;
-  if (process.env.STORE_BACKEND !== "firestore") {
+  if (process.env.STORE_BACKEND !== "postgres") {
     studioHydrated = true;
     return;
   }

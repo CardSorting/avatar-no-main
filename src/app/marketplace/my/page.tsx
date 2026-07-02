@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "@/components/Link";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import {
   listSellerAuctions,
   listBidderAuctions,

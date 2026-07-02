@@ -4,9 +4,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Link from "@/components/Link";
 import type { SessionUser } from "@/lib/types";
-import { signOut } from "@/lib/firebase/client";
+import { signOut } from "@/lib/auth/client";
 
-/** Sign-in / sign-out controls driven by the Firebase web client. */
+/** Sign-in / sign-out controls driven by the email-based auth system. */
 export function AuthButtons({ user }: { user: SessionUser | null }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { currentUser } from "@/lib/firebase/session";
+import { currentUser } from "@/lib/auth/session";
 import { listCollection } from "@/lib/marketplace";
 import { getUserCredits } from "@/lib/credits";
 import Link from "@/components/Link";

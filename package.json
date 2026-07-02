@@ -34,18 +34,20 @@
     "generate:collection-portrait:cron:install": "bash scripts/install-collection-portrait-cron.sh",
     "generate:collection-portrait:cron:uninstall": "bash scripts/install-collection-portrait-cron.sh --uninstall",
     "generate:collection-portrait:daemon": "bash scripts/run-collection-portrait-daemon.sh",
-    "generate:collection-portrait:daemon:stop": "bash scripts/stop-collection-portrait-daemon.sh",
-    "deploy:firebase": "node scripts/deploy-firebase.mjs"
+    "generate:collection-portrait:daemon:stop": "bash scripts/stop-collection-portrait-daemon.sh"
   },
   "dependencies": {
-    "firebase": "^11.1.0",
-    "firebase-admin": "^13.0.2",
+    "bcryptjs": "^3.0.3",
     "next": "15.5.19",
+    "next-auth": "^4.24.14",
+    "pg": "^8.13.1",
     "react": "19.0.0",
     "react-dom": "19.0.0"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.10.7",
+    "@types/pg": "^8.20.0",
     "@types/react": "^19.0.7",
     "@types/react-dom": "^19.0.3",
     "autoprefixer": "^10.4.20",
