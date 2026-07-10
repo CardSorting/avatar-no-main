@@ -23,12 +23,23 @@ try {
   assert.ok(untouched.serverTime > 0, "wallet snapshots include server time for cooldown alignment");
   assert.equal(journal.listEntries().length, 0, "reading a wallet does not mutate the ledger");
 
+  const provisioned = credits.ensureUserCredits("spendable-welcome-user");
+  assert.equal(provisioned.ok, true, "mutating domains can provision the displayed welcome balance");
+  assert.equal(
+    journal.balance("user:spendable-welcome-user"),
+    credits.getUserCredits("spendable-welcome-user").creditsRemaining,
+    "displayed and spendable balances agree after provisioning",
+  );
+
   const claim = credits.claimDrip("wallet-user", "claim-one");
   assert.equal(claim.ok, true, "the first refill is available");
   if (!claim.ok) throw new Error(claim.error);
   assert.equal(claim.value.creditsAdded, 20);
   assert.equal(claim.value.creditsRemaining, 50);
-  assert.deepEqual(journal.listEntries().map((entry) => entry.type), ["grant", "drip"]);
+  assert.deepEqual(
+    journal.listEntries({ account: "user:wallet-user" }).map((entry) => entry.type),
+    ["grant", "drip"],
+  );
 
   const duplicateClaim = credits.claimDrip("wallet-user", "claim-one");
   assert.equal(duplicateClaim.ok, true, "a retried claim replays its original success");
@@ -64,6 +75,27 @@ try {
   assert.equal(partialClaim.ok, true, "a refill can top up the remaining tank capacity");
   if (!partialClaim.ok) throw new Error(partialClaim.error);
   assert.equal(partialClaim.value.creditsAdded, 1, "partial refill reports the exact granted amount");
+
+  credits.ensureUserCredits("self-raise-user");
+  const lowerSelfRaiseBalance = credits.spendCredits("self-raise-user", 24, {
+    requestId: "self-raise-balance",
+    action: "wallet_verification",
+  });
+  assert.equal(lowerSelfRaiseBalance.ok, true);
+  const selfRaise = journal.record(
+    "self-raise-net-movement",
+    "marketplace_bid",
+    [
+      { account: "user:self-raise-user", amount: -15 },
+      { account: "user:self-raise-user", amount: 10 },
+      { account: "sys:revenue", amount: 5 },
+    ],
+  );
+  assert.equal(selfRaise.ok, true, "self-raising a bid checks the net escrow increase");
+  assert.equal(journal.balance("user:self-raise-user"), 1);
+
+  const activity = credits.getUserCredits("wallet-user").recentActivity;
+  assert.ok(activity.some((entry) => entry.label === "Forge pull" || entry.label === "Credits used"), "wallet activity includes spends");
 
   const retiredPurchase = journal.record(
     "retired-purchase",

@@ -256,15 +256,17 @@ export function DripStation({
           </div>
         )}
 
-        {wallet.history.length > 0 && (
+        {wallet.recentActivity.length > 0 && (
           <div className="mt-6 border-t border-edge/60 pt-5 text-left">
-            <h3 className="mb-2.5 text-[10px] font-semibold uppercase tracking-wider text-gray-500">Recent refills</h3>
+            <h3 className="mb-2.5 text-[10px] font-semibold uppercase tracking-wider text-gray-500">Recent wallet activity</h3>
             <div className="space-y-2">
-              {wallet.history.map((entry) => (
+              {wallet.recentActivity.map((entry) => (
                 <div key={entry.id} className="flex items-center justify-between rounded-lg border border-edge/40 bg-ink/30 p-2 text-[11px]">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-bold text-gold">+{entry.amount.toLocaleString()}</span>
-                    <span className="text-gray-400">{entry.type === "drip" ? "Free refill" : "Welcome credits"}</span>
+                    <span className={`font-bold ${entry.amount > 0 ? "text-emerald-400" : "text-gray-300"}`}>
+                      {entry.amount > 0 ? "+" : ""}{entry.amount.toLocaleString()}
+                    </span>
+                    <span className="text-gray-400">{entry.label}</span>
                   </div>
                   <time dateTime={entry.timestamp} className="font-mono text-[10px] text-gray-600">
                     {new Date(entry.timestamp).toLocaleDateString("en-US", { month: "short", day: "numeric" })}, {new Date(entry.timestamp).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}

@@ -207,7 +207,7 @@ export function publishCreatorCollection(
   const fee = launchFee();
   if (fee > 0) {
     const launchId = `studio_launch:${avatarId}`;
-    if (!getEntry(launchId)) {
+    if (!getEntry(`spend:${launchId}`)) {
       const pay = spendCredits(uid, fee, { requestId: launchId, action: "studio_launch" });
       if (!pay.ok) return { ok: false, error: pay.error };
     }

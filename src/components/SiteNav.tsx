@@ -15,7 +15,7 @@ const NAV: Array<{ href: string; label: string; signedInOnly?: boolean; mobileOn
   { href: "/studio/discover", label: "Discover" },
   { href: "/studio/portfolio", label: "My studio", signedInOnly: true },
   { href: "/forge/collection", label: "My avatars", signedInOnly: true },
-  { href: "/forge/credits", label: "Drip Station" },
+  { href: "/forge/credits", label: "Wallet" },
   { href: "/marketplace", label: "Marketplace" },
   { href: "/account", label: "Account", signedInOnly: true, mobileOnly: true },
 ];

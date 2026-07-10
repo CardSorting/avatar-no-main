@@ -3,6 +3,8 @@ import { createUser } from "@/lib/db/user-store";
 import { checkAuthRateLimit } from "@/lib/auth/rate-limit-middleware";
 import { rejectCrossSiteMutation } from "@/lib/auth/request";
 import { normalizeEmail, normalizeName, validateEmail, validateName, validatePassword } from "@/lib/auth/validation";
+import { ensureUserCredits } from "@/lib/credits";
+import { ensureHydrated, flushStores } from "@/lib/store";
 
 /**
  * POST /api/auth/register — create a new user account.
@@ -34,6 +36,16 @@ export async function POST(req: Request) {
 
   try {
     const user = await createUser(email, password!, name ?? undefined);
+    try {
+      await ensureHydrated();
+      const wallet = ensureUserCredits(user.id);
+      if (!wallet.ok) throw new Error(wallet.error);
+      await flushStores();
+    } catch (walletError) {
+      // Account creation remains successful; the wallet mutation paths also
+      // provision idempotently, so a transient wallet outage self-heals later.
+      console.error("[auth] welcome wallet provisioning deferred:", walletError);
+    }
     return NextResponse.json({ ok: true, user: { id: user.id, email: user.email, name: user.name } }, { status: 201 });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Registration failed";

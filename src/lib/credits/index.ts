@@ -34,7 +34,13 @@ export interface UserCredits {
   dripCap: number;
   dripIntervalSeconds: number;
   isDripAvailable: boolean;
-  history: Array<{ id: string; type: string; amount: number; timestamp: string }>;
+  recentActivity: Array<{
+    id: string;
+    type: string;
+    label: string;
+    amount: number;
+    timestamp: string;
+  }>;
   serverTime: number;
 }
 
@@ -45,7 +51,7 @@ function grantTxId(uid: string): string {
 }
 
 /** Idempotently grants the initial balance the first time a user is seen. */
-function ensureAccount(uid: string): CreditResult<void> {
+export function ensureUserCredits(uid: string): CreditResult<void> {
   const txId = grantTxId(uid);
   if (getEntry(txId)) return { ok: true, value: undefined };
   if (INITIAL_CREDITS <= 0) return { ok: false, error: "invalid_amount" };
@@ -80,6 +86,39 @@ export function getLastDripTime(uid: string): number {
   return 0;
 }
 
+function activityLabel(type: string, amount: number, metadata: Record<string, unknown>): string {
+  if (type === "grant") return "Welcome credits";
+  if (type === "drip") return "Free refill";
+  if (type === "refund") return "Credit returned";
+  if (type === "marketplace_bid") return amount > 0 ? "Outbid return" : "Auction escrow";
+  if (type === "marketplace_sale") return "Marketplace proceeds";
+  if (type === "payout") {
+    if (metadata.reason === "studio_mint_royalty") return "Creator royalty";
+    if (metadata.reason === "studio_share_sell_back") return "Studio sell-back";
+    return "Credit payout";
+  }
+  if (type === "collect") {
+    return metadata.reason === "studio_sell_royalty_clawback"
+      ? "Sell-back royalty adjustment"
+      : "Royalty adjustment";
+  }
+  if (type === "purchase") return "Legacy credit grant";
+  if (type === "spend") {
+    const action = String(metadata.action ?? "");
+    const labels: Record<string, string> = {
+      forge_pull: "Forge pull",
+      generate: "Avatar generation",
+      edit: "Avatar edit",
+      studio_headshot: "Studio headshot",
+      studio_customize: "Studio customization",
+      studio_launch: "Collection launch",
+      studio_mint: "Collection mint",
+    };
+    return labels[action] ?? "Credits used";
+  }
+  return amount >= 0 ? "Credits received" : "Credits used";
+}
+
 /** Returns the user's credit summary (Credits.get_user_credits/2). */
 export function getUserCredits(uid: string): UserCredits {
   const account = userAccount(uid);
@@ -90,20 +129,22 @@ export function getUserCredits(uid: string): UserCredits {
   const nextDripTime = lastDripTime === 0 ? 0 : lastDripTime + DRIP_INTERVAL_SECONDS * 1000;
   const isDripAvailable = currentBalance < DRIP_CAP && (lastDripTime === 0 || Date.now() >= nextDripTime);
 
-  // The wallet has one replenishment model: the welcome grant and timed drips.
-  const history = listEntries({ account })
-    .filter((e) => e.type === "grant" || e.type === "drip")
-    .slice(-5)
+  const recentActivity = listEntries({ account })
+    .slice(-12)
     .reverse()
     .map((e) => {
-      const userPosting = e.postings.find((p) => p.account === account);
+      const amount = e.postings
+        .filter((posting) => posting.account === account)
+        .reduce((sum, posting) => sum + posting.amount, 0);
       return {
         id: e.txId,
         type: e.type,
-        amount: userPosting ? userPosting.amount : 0,
+        label: activityLabel(e.type, amount, e.metadata),
+        amount,
         timestamp: e.timestamp,
       };
-    });
+    })
+    .filter((activity) => activity.amount !== 0);
 
   return {
     creditsRemaining: currentBalance,
@@ -116,7 +157,7 @@ export function getUserCredits(uid: string): UserCredits {
     dripCap: DRIP_CAP,
     dripIntervalSeconds: DRIP_INTERVAL_SECONDS,
     isDripAvailable,
-    history,
+    recentActivity,
     serverTime: Date.now(),
   };
 }
@@ -140,7 +181,7 @@ export function spendCredits(
   opts: { model?: string | null; requestId?: string | null; action?: string | null } = {},
 ): CreditResult<{ creditsRemaining: number; previousCredits: number }> {
   if (!Number.isInteger(cost) || cost < 0) return { ok: false, error: "invalid_amount" };
-  const ensured = ensureAccount(uid);
+  const ensured = ensureUserCredits(uid);
   if (!ensured.ok) return ensured;
 
   const account = userAccount(uid);
@@ -181,7 +222,7 @@ export function refundCredits(
 ): CreditResult<number> {
   if (!Number.isInteger(amount) || amount < 0) return { ok: false, error: "invalid_amount" };
   if (amount === 0) return { ok: true, value: balance(userAccount(uid)) };
-  const ensured = ensureAccount(uid);
+  const ensured = ensureUserCredits(uid);
   if (!ensured.ok) return ensured;
 
   const account = userAccount(uid);
@@ -212,7 +253,7 @@ export function payoutFromRevenue(
   opts: { txId: string; reason: string; collectionId?: string },
 ): CreditResult<number> {
   if (!Number.isInteger(amount) || amount <= 0) return { ok: false, error: "invalid_amount" };
-  const ensured = ensureAccount(toUid);
+  const ensured = ensureUserCredits(toUid);
   if (!ensured.ok) return ensured;
 
   const toAccount = userAccount(toUid);
@@ -242,7 +283,7 @@ export function collectFromUser(
   opts: { txId: string; reason: string; collectionId?: string },
 ): CreditResult<number> {
   if (!Number.isInteger(amount) || amount <= 0) return { ok: false, error: "invalid_amount" };
-  const ensured = ensureAccount(fromUid);
+  const ensured = ensureUserCredits(fromUid);
   if (!ensured.ok) return ensured;
 
   const fromAccount = userAccount(fromUid);
@@ -274,7 +315,7 @@ export function claimDrip(uid: string, idempotencyKey?: string): CreditResult<{
   nextDripTime: number;
   duplicate: boolean;
 }> {
-  const ensured = ensureAccount(uid);
+  const ensured = ensureUserCredits(uid);
   if (!ensured.ok) return ensured;
 
   const account = userAccount(uid);

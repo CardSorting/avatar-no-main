@@ -237,11 +237,20 @@ export function record(
   const built = buildEntry(seq, prevHash, txId, type, postings, metadata);
   if (!built.ok) return { ok: false, error: built.error };
 
-  // Reject if it would drive a user balance negative (insufficient funds).
-  for (const p of built.entry.postings) {
-    if (isUserAccount(p.account)) {
-      const next = (state.balances[p.account] ?? 0) + p.amount;
-      if (next < 0) return { ok: false, error: "insufficient_credits" };
+  // Validate the net movement per user account. Transactions such as raising
+  // your own auction bid debit the new escrow and refund the old escrow in one
+  // entry; checking individual postings would reject a solvent net movement.
+  const netUserMovements = new Map<string, number>();
+  for (const posting of built.entry.postings) {
+    if (!isUserAccount(posting.account)) continue;
+    netUserMovements.set(
+      posting.account,
+      (netUserMovements.get(posting.account) ?? 0) + posting.amount,
+    );
+  }
+  for (const [account, movement] of netUserMovements) {
+    if ((state.balances[account] ?? 0) + movement < 0) {
+      return { ok: false, error: "insufficient_credits" };
     }
   }
 

@@ -8,6 +8,7 @@ import {
 } from "../gacha/registry";
 import { balance, record } from "../credits/journal";
 import { userAccount, REVENUE } from "../credits/accounts";
+import { ensureUserCredits } from "../credits";
 import { listCreatorCollections } from "../studio/store";
 import {
   resolveStudioShare,
@@ -422,12 +423,17 @@ export function placeBid(
   if (!isActive(auction)) return { ok: false, error: "auction_not_active" };
   if (auction.sellerUid === bidderUid) return { ok: false, error: "cannot_bid_on_own_auction" };
   if (!Number.isInteger(amount) || amount < minimumBid(auction)) return { ok: false, error: "bid_too_low" };
-  if (balance(userAccount(bidderUid)) < amount) return { ok: false, error: "insufficient_credits" };
 
   // Escrow postings (Marketplace.escrow_bid/3): bidder -> revenue, refund prior
   // bidder, net revenue delta = amount - previousBid.
   const previousUid = auction.highestBidderUid;
   const previousBid = auction.currentBid;
+  const ensured = ensureUserCredits(bidderUid);
+  if (!ensured.ok) return { ok: false, error: ensured.error };
+  const requiredCredits = previousUid === bidderUid ? amount - previousBid : amount;
+  if (balance(userAccount(bidderUid)) < requiredCredits) {
+    return { ok: false, error: "insufficient_credits" };
+  }
   const bidSeq = auction.bidCount + 1;
   const txId = `marketplace_bid:${auction.id}:${bidSeq}`;
   const revenueDelta = amount - previousBid;
