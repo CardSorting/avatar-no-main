@@ -1,6 +1,6 @@
 # Documentation
 
-Galx (Avatar Forge) is a Next.js App Router application for prompt-led avatar generation, sealed-case gacha pulls, Google OAuth (Auth.js), SSE updates, and a character-centric auction marketplace.
+Galx (Avatar Forge) is a Next.js App Router application for prompt-led avatar generation, sealed-case gacha pulls, first-party Auth.js accounts, SSE updates, and a character-centric auction marketplace.
 
 ## Start Here
 
@@ -32,7 +32,7 @@ Auth.js (email login) -> Next.js route handlers/server components
 
 ## Decommissioned
 
-- **Firebase Auth** → replaced by Auth.js (NextAuth) with Google OAuth
+- **Firebase Auth** → replaced by Auth.js email/password accounts
 - **Firestore** → replaced by PostgreSQL (JSONB doc-store + ledger)
 - **Cloud Run** → replaced by Azure Container Apps
 

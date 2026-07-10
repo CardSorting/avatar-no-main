@@ -189,7 +189,7 @@ export interface LiveStats {
   pullsToday: number;
 }
 
-/** Authenticated user resolved from the Firebase session cookie. */
+/** Authenticated account resolved from the Auth.js session cookie. */
 export interface SessionUser {
   uid: string;
   email: string | null;

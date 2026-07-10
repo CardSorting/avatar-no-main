@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { createUser } from "@/lib/db/user-store";
 import { checkAuthRateLimit } from "@/lib/auth/rate-limit-middleware";
+import { rejectCrossSiteMutation } from "@/lib/auth/request";
+import { normalizeEmail, normalizeName, validateEmail, validateName, validatePassword } from "@/lib/auth/validation";
 
 /**
  * POST /api/auth/register — create a new user account.
@@ -9,6 +11,9 @@ import { checkAuthRateLimit } from "@/lib/auth/rate-limit-middleware";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
+  const crossSite = rejectCrossSiteMutation(req);
+  if (crossSite) return crossSite;
+
   // Rate limit check
   const rateLimit = checkAuthRateLimit(req, "register");
   if (rateLimit) return rateLimit;
@@ -20,28 +25,19 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const email = body.email?.trim().toLowerCase();
+  const email = normalizeEmail(body.email);
   const password = body.password;
-  const name = body.name?.trim();
+  const name = normalizeName(body.name);
 
-  if (!email || !email.includes("@")) {
-    return NextResponse.json({ error: "Valid email required" }, { status: 400 });
-  }
-  if (!password || password.length < 8) {
-    return NextResponse.json({ error: "Password must be at least 8 characters" }, { status: 400 });
-  }
-
-  // In dev mode without PostgreSQL, accept anything
-  if (process.env.STORE_BACKEND !== "postgres") {
-    return NextResponse.json({ ok: true });
-  }
+  const validationError = validateEmail(email) ?? validateName(name) ?? validatePassword(password);
+  if (validationError) return NextResponse.json({ error: validationError }, { status: 400 });
 
   try {
-    await createUser(email, password, name);
-    return NextResponse.json({ ok: true });
+    const user = await createUser(email, password!, name ?? undefined);
+    return NextResponse.json({ ok: true, user: { id: user.id, email: user.email, name: user.name } }, { status: 201 });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Registration failed";
-    if (msg.includes("already exists")) {
+    if (msg === "ACCOUNT_EXISTS") {
       return NextResponse.json({ error: "An account with this email already exists" }, { status: 409 });
     }
     console.error("[auth] register failed:", err);

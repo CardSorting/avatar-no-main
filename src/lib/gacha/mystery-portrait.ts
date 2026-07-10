@@ -97,13 +97,14 @@ function readDataUrl(filePath: string): string | null {
   try {
     if (!fs.existsSync(filePath)) return null;
     const bytes = fs.readFileSync(filePath);
-    return `data:image/png;base64,${bytes.toString("base64")}`;
+    const mime = path.extname(filePath).toLowerCase() === ".webp" ? "image/webp" : "image/png";
+    return `data:${mime};base64,${bytes.toString("base64")}`;
   } catch {
     return null;
   }
 }
 
-/** Neutral bust silhouette for pack-reveal tease UI (not used in generation). */
+/** Shared gacha art for catalog/reveal UI (never used as a generation reference). */
 export function generationBaseDataUrl(): string | null {
   if (generationBaseDataUrlCache !== undefined) return generationBaseDataUrlCache;
   generationBaseDataUrlCache = readDataUrl(GENERATION_BASE_PATH);
@@ -116,6 +117,7 @@ export function generationBaseDataUrl(): string | null {
  */
 export function resolveGenerationReferenceImage(imagePath: string): string | null {
   if (isMysteryPlaceholderPortrait(imagePath)) return null;
+  if (path.resolve(imagePath) === path.resolve(GENERATION_BASE_PATH)) return null;
   return readDataUrl(imagePath);
 }
 

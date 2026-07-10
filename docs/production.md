@@ -1,6 +1,6 @@
 # Production Deployment
 
-Running Galx in production with the Next.js app, Firestore persistence, and optional B2 image storage.
+Running Galx in production with the Next.js app, PostgreSQL persistence, and optional B2 image storage.
 
 For local development see [Development](development.md). For CI see [CI](ci.md).
 
@@ -8,29 +8,26 @@ For local development see [Development](development.md). For CI see [CI](ci.md).
 
 | Concern | Dev / test | Production |
 |---------|------------|------------|
-| HTTP server | Next.js on `PORT` | Next.js on Cloud Run or equivalent |
+| HTTP server | Next.js on `PORT` | Next.js on Azure Container Apps or equivalent |
 | Catalog | `collection/gacha` | Bundled with release artifact |
-| Runtime stores | Local JSON under `.tmp` | Firestore with `STORE_BACKEND=firestore` |
+| Runtime stores | Local JSON under `.tmp` | PostgreSQL with `STORE_BACKEND=postgres` |
 | Generated images | `.tmp/generated` | Backblaze B2 via `B2_*` |
-| Firebase verification | Can disable locally | Must verify signatures |
+| Accounts | `.tmp/auth/users.json` | PostgreSQL `users` table |
 
 ## Required Environment Variables
 
 | Variable | Purpose |
 |----------|---------|
-| `SECRET_KEY_BASE` | HMAC signing for browser session cookie |
+| `AUTH_SECRET` | Auth.js JWT session signing/encryption |
 | `OPENROUTER_API_KEY` | Image generation |
-| `NEXT_PUBLIC_FIREBASE_*` | Browser Firebase client config |
-| `FIREBASE_PROJECT_ID` | Server token verification |
-| `STORE_BACKEND=firestore` | Firestore persistence |
-| `GOOGLE_APPLICATION_CREDENTIALS` or `FIREBASE_SERVICE_ACCOUNT_JSON` | Firestore/Firebase Admin credentials |
+| `STORE_BACKEND=postgres` | PostgreSQL persistence |
+| `DATABASE_URL` | PostgreSQL connection string |
 
 Recommended:
 
 | Variable | Purpose |
 |----------|---------|
 | `APP_HOST` | Public hostname used by deployment helper |
-| `VERIFY_FIREBASE_SIGNATURE` | `true` |
 | `B2_*` | CDN-backed generated image storage — see [CDN and DNS setup](cdn-dns.md) |
 | `SETTLE_CRON_SECRET` | Protect `/api/internal/settle` |
 
@@ -47,22 +44,13 @@ npm run build
 npm run start
 ```
 
-## Cloud Run + Firestore Deploy
+## Azure deployment
 
 ```sh
-npm run deploy:firebase
+bash scripts/deploy-azure.sh
 ```
 
-The deploy helper:
-
-1. Loads `.env`.
-2. Deploys the repository root to Cloud Run.
-3. Applies Firestore rules and indexes.
-4. Creates custom domain mappings for `APP_HOST` and `www.APP_HOST`.
-
-## Firestore Notes
-
-Marketplace, batch, registry, stock, saved listing, price history, welfare, and ledger stores support Firestore write-through and cold-start hydration. The ledger appends entries in a Firestore transaction.
+The application lazily creates and migrates its PostgreSQL tables on first use.
 
 ## Pre-Flight Checklist
 
@@ -70,7 +58,7 @@ Marketplace, batch, registry, stock, saved listing, price history, welfare, and 
 - [ ] Sign in at `/login`
 - [ ] Open `/forge` and create a pull
 - [ ] Check `/api/gacha/rotation`
-- [ ] Create a test listing and bid with two Firebase users
+- [ ] Create a test listing and bid with two accounts
 - [ ] Confirm generated images use B2 URLs in production ([CDN/DNS checklist](cdn-dns.md#verify-the-setup))
 - [ ] Confirm `/api/internal/settle` is protected by `SETTLE_CRON_SECRET`
 

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireApiUser } from "@/lib/api/auth";
 import { placeBid } from "@/lib/marketplace";
 import { ensureHydrated, flushStores } from "@/lib/store";
+import { getUserCredits } from "@/lib/credits";
 
 /**
  * POST /api/marketplace/characters/:characterId/auctions/:auctionId/bids
@@ -38,5 +39,8 @@ export async function POST(
   const result = placeBid(auth.user.uid, characterId, auctionId, amount);
   await flushStores();
   if (!result.ok) return NextResponse.json({ error: result.error }, { status: STATUS[result.error] ?? 400 });
-  return NextResponse.json(result.value);
+  return NextResponse.json({
+    ...result.value,
+    creditsRemaining: getUserCredits(auth.user.uid).creditsRemaining,
+  });
 }

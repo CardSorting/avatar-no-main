@@ -80,16 +80,15 @@ function cleaned(recipe: VariationRecipe): Record<string, unknown> {
  */
 export function recipeToPromptForMysteryCharacter(
   styleName: string,
-  _recipe: VariationRecipe,
+  recipe: VariationRecipe,
   characterName: string,
 ): string {
   return [
     `1girl, solo, portrait, upper body, looking at viewer.`,
     `A close-up head-and-shoulders portrait of ${characterName}.`,
-    `Original anime fantasy character with subtle ${styleName} archetype energy — neutral before costume overlay.`,
+    `Original anime fantasy character rendered as the ${styleName} gacha collectible variant.`,
     "Living anime character portrait — not a figurine, collectible figure, statue, or sculpture on a stand.",
-    "Simple casual neckline clothing only — no armor, horns, or themed costume yet.",
-    "Background: smooth soft gradient only.",
+    ...recipeSections(cleaned(recipe)),
     "Head-and-shoulders portrait with both shoulders visible.",
     "Square 1:1 solo avatar portrait, masterpiece, best quality, highly detailed.",
   ].join(" ");

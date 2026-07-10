@@ -32,10 +32,10 @@ export function resolvePullGenerationSpec(
   const recipe = variationRecipe(variation);
   const mystery = isMysteryPlaceholderPortrait(character.imagePath);
 
-  if (mystery) {
+  if (mystery || !portraitAvailable(character)) {
     return {
       mode: "text_to_image",
-      portraitKind: "mystery",
+      portraitKind: mystery ? "mystery" : "missing",
       prompt: recipeToPromptForMysteryCharacter(variation.name, recipe, character.name),
       referenceImage: null,
       characterId: character.id,
@@ -43,13 +43,16 @@ export function resolvePullGenerationSpec(
     };
   }
 
-  if (!portraitAvailable(character)) {
-    return { error: "missing_character_image" };
-  }
-
   const referenceImage = resolveGenerationReferenceImage(character.imagePath);
   if (!referenceImage) {
-    return { error: "missing_character_image" };
+    return {
+      mode: "text_to_image",
+      portraitKind: "missing",
+      prompt: recipeToPromptForMysteryCharacter(variation.name, recipe, character.name),
+      referenceImage: null,
+      characterId: character.id,
+      variationId: variation.id,
+    };
   }
 
   return {

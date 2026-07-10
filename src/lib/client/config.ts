@@ -4,7 +4,7 @@
  */
 export const CLIENT_CONFIG = {
   /** Next.js link prefetching default behavior. */
-  defaultPrefetch: false,
+  defaultPrefetch: null,
 
   gacha: {
     /** Theatrical pack-opening countdown duration (seconds). */

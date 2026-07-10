@@ -9,6 +9,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "verify:auth": "node --import tsx scripts/verify-auth.mts",
+    "verify:auth:http": "node scripts/verify-auth-http.mjs",
     "verify:batch-stream": "npx tsx scripts/verify-batch-stream.mts",
     "verify:mystery-generation": "npx tsx scripts/verify-mystery-generation.mts",
     "verify:generation-gateway": "npx tsx scripts/verify-generation-gateway.mts",
@@ -53,6 +55,7 @@
     "autoprefixer": "^10.4.20",
     "postcss": "^8.5.1",
     "tailwindcss": "^3.4.17",
+    "tsx": "^4.23.0",
     "typescript": "^5.7.3"
   }
 }

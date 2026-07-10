@@ -1,7 +1,8 @@
 import type { NextAuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { verifyCredentials } from "../db/user-store";
-import { recordFailedAttempt, clearFailedAttempts } from "./failed-attempts";
+import { getUserById, verifyCredentials } from "../db/user-store";
+import { loginLock } from "./failed-attempts";
+import { normalizeEmail } from "./validation";
 
 /**
  * Auth.js (NextAuth v4) with Credentials provider (email + password).
@@ -13,7 +14,7 @@ import { recordFailedAttempt, clearFailedAttempts } from "./failed-attempts";
  *   - Secure session cookies (httpOnly, Secure, SameSite=Lax)
  *   - JWT-based sessions with automatic rotation
  *
- * In development (STORE_BACKEND != postgres), accepts any email after 5+ fails.
+ * Accounts are real in both local-file and PostgreSQL modes.
  */
 
 export const authOptions: NextAuthOptions = {
@@ -25,33 +26,26 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials, _req) {
-        const email = credentials?.email?.trim().toLowerCase();
+        const email = normalizeEmail(credentials?.email);
         const password = credentials?.password;
 
         if (!email || !password) return null;
 
-        // In development without PostgreSQL, accept any email/password combo
-        if (process.env.STORE_BACKEND !== "postgres") {
-          return { id: email, email, name: email.split("@")[0] };
-        }
-
-        // Check lockout
-        const delay = await recordFailedAttempt(email);
+        const delay = await loginLock.check(email);
         if (delay > 0) {
-          throw new Error(`Too many attempts. Retry after ${Math.ceil(delay / 1000)}s.`);
+          throw new Error(`Account temporarily locked. Try again in ${Math.ceil(delay / 60_000)} minute(s).`);
         }
 
         const user = await verifyCredentials(email, password);
         if (!user) {
-          // recordFailedAttempt was already called above; Auth.js returns null for wrong creds
+          await loginLock.fail(email);
           return null;
         }
 
-        // Success — clear the failure counter
-        await clearFailedAttempts(email);
+        await loginLock.clear(user.id);
 
         return {
-          id: user.email,
+          id: user.id,
           email: user.email,
           name: user.name ?? user.email.split("@")[0],
         };
@@ -76,7 +70,7 @@ export const authOptions: NextAuthOptions = {
       },
     },
   },
-  secret: process.env.NEXTAUTH_SECRET ?? process.env.SECRET_KEY_BASE ?? "dev-insecure-change-in-prod",
+  secret: process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET ?? process.env.SECRET_KEY_BASE ?? "dev-insecure-change-in-prod",
   pages: {
     signIn: "/login",
     error: "/login",
@@ -84,13 +78,16 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async jwt({ token, user }) {
       if (user) {
-        token.uid = user.email ?? user.id;
+        token.uid = user.id;
+        const account = await getUserById(user.id);
+        token.authVersion = account?.authVersion ?? 1;
       }
       return token;
     },
     async session({ session, token }) {
       if (session.user && token.uid) {
         (session.user as { uid?: string }).uid = token.uid as string;
+        (session.user as { authVersion?: number }).authVersion = Number(token.authVersion ?? 1);
       }
       return session;
     },

@@ -1,143 +1,111 @@
-# Authentication
+# Authentication and accounts
 
-Galx uses **Firebase Authentication** for identity. The Phoenix backend never stores passwords — it verifies Firebase ID tokens and maps the Firebase UID (`sub` claim) to `user_id` everywhere (gacha ownership, batches, marketplace bids).
+Galx uses Auth.js (NextAuth v4) with email/password credentials. Passwords are
+hashed with bcrypt and never returned to the browser. The same account behavior
+works with the local file backend and PostgreSQL.
 
-## Browser flow (LiveView)
+## User journeys
 
-```mermaid
-sequenceDiagram
-  participant User
-  participant Login as LoginLive
-  participant Firebase as Firebase Auth JS
-  participant API as POST /auth/session
-  participant LV as Authenticated LiveView
+- `/login` provides both sign-in and account creation. Successful authentication
+  honors a same-site `callbackUrl` and otherwise continues to `/forge`.
+- `/account` lets a signed-in user update their display name or email, rotate
+  their password, and delete their account.
+- Email changes require the current password. Password changes invalidate all
+  existing sessions and return the current browser to sign-in.
+- Deleted users fail session validation immediately, even when an old signed JWT
+  cookie still exists.
 
-  User->>Login: email / provider sign-in
-  Login->>Firebase: getIdToken()
-  Firebase-->>Login: ID token
-  Login->>API: { idToken } + CSRF
-  API-->>Login: { ok, uid }
-  Login->>LV: redirect /forge
-  Note over LV: session[:firebase_uid]
+## Identity model
+
+Every account has a stable random `id`. Domain ownership (credits, avatars,
+collections, bids, and listings) uses this id—not the email address—so changing
+an email does not orphan user data.
+
+Existing PostgreSQL users are migrated lazily: the former email identity is
+backfilled as the stable id to preserve all existing ownership references. New
+accounts receive UUIDs.
+
+## Sessions
+
+Auth.js issues a signed, HTTP-only, SameSite=Lax JWT session cookie. Production
+cookies are Secure. The session lasts seven days and includes the stable user id
+and an account `authVersion`.
+
+Server components and API guards resolve the account from storage on every
+request. A missing account or mismatched `authVersion` is unauthenticated. This
+allows deletion and password changes to revoke JWT sessions without maintaining
+a separate server-side session table.
+
+Browser requests to authenticated JSON endpoints use the session cookie; there
+is no Firebase bearer-token flow. Protected APIs return `401` with
+`{"error":"Not authenticated"}` when no valid account session is present.
+
+## Persistence
+
+| Backend | Account storage |
+|---------|-----------------|
+| `STORE_BACKEND=file` (default) | `.tmp/auth/users.json` |
+| `STORE_BACKEND=postgres` | `users` table, created/migrated lazily |
+
+Set `AUTH_DATA_FILE` to override the local account-file path. The local file is
+written atomically with owner-only permissions and is development storage, not a
+multi-instance production database.
+
+## Security controls
+
+- bcrypt cost factor 12
+- Auth.js CSRF protection for credential callbacks
+- same-origin validation on custom account mutations
+- per-IP rate limits for registration and credential callbacks
+- per-account lockout for 15 minutes after ten failed password checks
+- constant-cost dummy password verification for unknown emails
+- generic credential errors to limit account enumeration
+- stable session secret via `AUTH_SECRET` (or `NEXTAUTH_SECRET`)
+
+Registration returns a conflict for an existing email so a user receives useful
+feedback during account setup. Production deployments should add centralized
+rate limiting if they run more than one application replica; the bundled limiter
+is process-local.
+
+## Routes
+
+| Route | Method | Purpose |
+|-------|--------|---------|
+| `/api/auth/register` | `POST` | Create an account |
+| `/api/auth/[...nextauth]` | Auth.js | Sign-in, sign-out, session, CSRF |
+| `/api/account/profile` | `PATCH` | Update name/email |
+| `/api/account/password` | `PUT` | Change password and revoke sessions |
+| `/api/account` | `DELETE` | Delete the account login/profile |
+
+Account deletion removes authentication and profile data. Public marketplace
+transaction records may remain so historical sales and ledger integrity are not
+silently rewritten.
+
+## Configuration
+
+```env
+# Generate with: openssl rand -base64 48
+AUTH_SECRET=replace-with-a-stable-secret
+
+# Production
+STORE_BACKEND=postgres
+DATABASE_URL=postgresql://user:password@host:5432/galx
+
+# Optional canonical deployment URL
+NEXTAUTH_URL=https://example.com
 ```
 
-1. User visits `/login` (guest-only live session — signed-in users redirect to `/forge`).
-2. `firebase_auth.js` loads Firebase compat SDK and signs the user in.
-3. Client posts the fresh ID token to `POST /auth/session` with the Phoenix CSRF token.
-4. `AuthController` verifies the token and stores `firebase_uid`, `id_token`, and `user_email` in the session.
-5. Protected routes (`/forge`, `/batches/:id`, etc.) use `LiveUser.on_mount(:require_auth)` and redirect to `/login` when the session is empty.
+Never use the built-in development secret in production. Every replica must use
+the same secret or sessions will fail when traffic moves between instances.
 
-Sign out: `DELETE /auth/session` drops the session cookie.
-
-### Session fields
-
-| Key | Purpose |
-|-----|---------|
-| `firebase_uid` | Primary user id for all domain logic |
-| `id_token` | Last verified token (optional client refresh) |
-| `user_email` | Display in nav when present in token claims |
-
-`FetchSessionUser` plug assigns `@user_id`, `@firebase_uid`, and `@user_email` on every browser request so public pages can show signed-in nav state.
-
-## API flow
-
-Protected JSON routes use the `:firebase_auth` pipeline:
-
-```text
-Authorization: Bearer <Firebase ID token>
-```
-
-`AvatarBackendWeb.Plugs.FirebaseAuth` extracts the bearer token, calls `AvatarBackend.FirebaseAuth.verify_token/1`, and assigns `user_id` / `firebase_uid` on success. Invalid or missing tokens return **401** `{"error":"Unauthorized"}`.
-
-Routes using this plug include all `/api/batches/*` mutations, gacha watchlist, marketplace sell/bid, and `POST /api/avatar`.
-
-Public JSON (no bearer required): gacha rotation, recent pulls, marketplace browse, character portraits.
-
-## Token verification
-
-| Setting | Default | Behavior |
-|---------|---------|----------|
-| `VERIFY_FIREBASE_SIGNATURE` | `true` | Full JWKS signature check against Google certs |
-| `false` | — | Claim-only decode — **local dev / tests only** |
-
-Server reads Firebase project config from `FIREBASE_PROJECT_ID` or `NEXT_PUBLIC_FIREBASE_PROJECT_ID`. Service account credentials (`GOOGLE_APPLICATION_CREDENTIALS` or `FIREBASE_SERVICE_ACCOUNT_JSON`) back `AvatarBackend.FirebaseAdmin` for admin operations when needed.
-
-## Environment variables
-
-Client (injected into LiveView pages):
-
-```text
-NEXT_PUBLIC_FIREBASE_API_KEY
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-NEXT_PUBLIC_FIREBASE_PROJECT_ID
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
-NEXT_PUBLIC_FIREBASE_APP_ID
-```
-
-Server (optional aliases fall back to `NEXT_PUBLIC_*`):
-
-```text
-FIREBASE_PROJECT_ID
-VERIFY_FIREBASE_SIGNATURE
-GOOGLE_APPLICATION_CREDENTIALS
-FIREBASE_SERVICE_ACCOUNT_JSON
-```
-
-See `.env.example` for the full list.
-
-## Route access matrix
-
-| Area | Public browse | Requires auth |
-|------|---------------|---------------|
-| Landing `/` | Yes | — |
-| Marketplace home, closing soon, recent sales, collections, listing detail | Yes | Bid, sell, `/marketplace/my` |
-| Gacha rotation API | Yes | Watchlist, opening packs |
-| Forge `/forge*` | — | Yes |
-| Batch reveal `/batches/:id` | — | Yes |
-| `POST /api/avatar` | — | Yes |
-| `POST /api/batches` | — | Yes |
-
-## Examples
-
-**Establish browser session (after Firebase client sign-in):**
+## Verification
 
 ```sh
-curl -X POST http://localhost:3000/auth/session \
-  -H "Content-Type: application/json" \
-  -d '{"idToken":"'"$FIREBASE_ID_TOKEN"'"}'
-```
-
-**Authenticated API call:**
-
-```sh
-curl http://localhost:3000/api/gacha/watchlist \
-  -H "Authorization: Bearer $FIREBASE_ID_TOKEN"
-```
-
-**Sign out:**
-
-```sh
-curl -X DELETE http://localhost:3000/auth/session \
-  -b cookies.txt -c cookies.txt
-```
-
-## Testing
-
-Use local verification with Firebase test tokens or `VERIFY_FIREBASE_SIGNATURE=false`
-for claim-only development checks. Keep signature verification enabled in
-production.
-
-```sh
+npm run verify:auth
 npm run typecheck
 npm run build
 ```
 
-## Related
-
-- [Contributing](contributing.md)
-- [Roadmap](roadmap.md)
-- [Development guide](development.md) — Firebase setup in `.env`
-- [Gacha system](gacha-system.md) — forge requires sign-in
-- [Batches API](batches.md) — all batch routes require bearer token
-- [Marketplace](marketplace.md) — bids and listings require bearer token; browse/closing soon/recent sales are public
+`verify:auth` uses a temporary file store and covers account creation,
+duplicates, credentials, stable ids, profile updates, password rotation,
+lockout/reset, and deletion.

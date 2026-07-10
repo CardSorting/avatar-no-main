@@ -26,7 +26,7 @@ batch completes, fails, or is cancelled.
 
 ## HTTP routes
 
-All routes under `/api/batches` require `Authorization: Bearer <Firebase ID token>` unless noted.
+All routes under `/api/batches` require a valid Auth.js account session unless noted.
 
 | Method | Path | Description |
 |--------|------|-------------|
@@ -133,7 +133,7 @@ Protected by `BATCH_WEBHOOK_SECRET` when configured. The default in-process queu
 | `BATCH_WEBHOOK_SECRET` | — | Internal callback auth |
 | `BATCH_WEBHOOK_TIMEOUT_MS` | `10000` | Callback HTTP timeout |
 | `B2_*` | — | Optional image CDN storage |
-| `GOOGLE_APPLICATION_CREDENTIALS` | — | Firestore batch store (prod) |
+| `DATABASE_URL` | — | PostgreSQL batch store (prod) |
 
 ## Related
 
@@ -141,6 +141,6 @@ Protected by `BATCH_WEBHOOK_SECRET` when configured. The default in-process queu
 - [Roadmap](roadmap.md) — marketplace OpenAPI, webhooks
 - [Gacha system](gacha-system.md) — pull → batch → reveal flow
 - [Gacha content](gacha-content.md) — recipe JSON used in prompts
-- [Authentication](authentication.md) — bearer token required
+- [Authentication](authentication.md) — account session required
 - [Development](development.md) — collection test scripts
 - [Marketplace](marketplace.md) — list finished `inst_*` avatars after batch reveal

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useBatchGeneration } from "@/hooks/useBatchGeneration";
+import { broadcastCreditBalance } from "@/lib/client/wallet-events";
 
 import { AvatarImage } from "@/components/AvatarImage";
 import { BondingCurveChart } from "./BondingCurveChart";
@@ -44,6 +45,7 @@ export function MintPanel({
   const router = useRouter();
   const [credits, setCredits] = useState(initialCredits);
   const [busy, setBusy] = useState(false);
+  const [refreshing, startRefresh] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [batchId, setBatchId] = useState<string | null>(null);
   const [sellSuccess, setSellSuccess] = useState<number | null>(null);
@@ -90,9 +92,12 @@ export function MintPanel({
         );
         return;
       }
-      if (data.creditsRemaining != null) setCredits(data.creditsRemaining);
+      if (data.creditsRemaining != null) {
+        setCredits(data.creditsRemaining);
+        broadcastCreditBalance(data.creditsRemaining);
+      }
       if (data.batch?.id) setBatchId(data.batch.id);
-      router.refresh();
+      startRefresh(() => router.refresh());
     } catch {
       setError("Network error.");
     } finally {
@@ -131,8 +136,11 @@ export function MintPanel({
           return;
         }
         if (data.creditsReturned != null) setSellSuccess(data.creditsReturned);
-        if (data.creditsRemaining != null) setCredits(data.creditsRemaining);
-        router.refresh();
+        if (data.creditsRemaining != null) {
+          setCredits(data.creditsRemaining);
+          broadcastCreditBalance(data.creditsRemaining);
+        }
+        startRefresh(() => router.refresh());
       } catch {
         setError("Network error.");
       } finally {
@@ -202,11 +210,11 @@ export function MintPanel({
 
       <button
         type="button"
-        disabled={busy || isGenerating || soldOut || graduated || !canAfford}
+        disabled={busy || refreshing || isGenerating || soldOut || graduated || !canAfford}
         onClick={mint}
         className="mt-4 w-full rounded-xl bg-neon px-4 py-3 text-sm font-semibold text-white hover:bg-neonSoft disabled:opacity-40"
       >
-        {isGenerating ? "Generating variant…" : busy ? "Minting…" : graduated ? "Graduated" : soldOut ? "Sold out" : canAfford ? `Mint for ${currentPrice} credits` : "Insufficient credits"}
+        {isGenerating ? "Generating variant…" : busy ? "Minting…" : refreshing ? "Updating…" : graduated ? "Graduated" : soldOut ? "Sold out" : canAfford ? `Mint for ${currentPrice} credits` : "Insufficient credits"}
       </button>
 
       {userShares.length > 0 && !graduated && (
@@ -220,7 +228,7 @@ export function MintPanel({
                   <span>#{s.shareIndex} · paid {s.mintPrice} cr</span>
                   <button
                     type="button"
-                    disabled={busy}
+                    disabled={busy || refreshing}
                     onClick={() => sellShare(s.id)}
                     className="rounded-lg border border-edge px-2 py-1 hover:border-neon/40"
                   >

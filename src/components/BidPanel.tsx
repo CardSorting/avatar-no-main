@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import Link from "@/components/Link";
+import { broadcastCreditBalance } from "@/lib/client/wallet-events";
 
 /** Client bid form posting to the bids API (MarketplaceLive bid event). */
 export function BidPanel({
@@ -19,11 +20,14 @@ export function BidPanel({
   const router = useRouter();
   const [amount, setAmount] = useState(minimumBid);
   const [busy, setBusy] = useState(false);
+  const [refreshing, startRefresh] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState(false);
 
   async function placeBid() {
     setBusy(true);
     setError(null);
+    setSuccess(false);
     try {
       const res = await fetch(
         `/api/marketplace/characters/${characterId}/auctions/${auctionId}/bids`,
@@ -33,7 +37,7 @@ export function BidPanel({
           body: JSON.stringify({ amount }),
         },
       );
-      const data = (await res.json()) as { error?: string };
+      const data = (await res.json()) as { error?: string; creditsRemaining?: number };
       if (!res.ok) {
         setError(
           data.error === "insufficient_credits"
@@ -46,7 +50,9 @@ export function BidPanel({
         );
         return;
       }
-      router.refresh();
+      if (data.creditsRemaining != null) broadcastCreditBalance(data.creditsRemaining);
+      setSuccess(true);
+      startRefresh(() => router.refresh());
     } catch {
       setError("Network error.");
     } finally {
@@ -75,10 +81,10 @@ export function BidPanel({
         />
         <button
           onClick={placeBid}
-          disabled={busy || amount < minimumBid}
+          disabled={busy || refreshing || amount < minimumBid}
           className="rounded-md bg-neon px-4 py-2 text-sm font-medium text-white shadow-glow transition hover:bg-neonSoft disabled:opacity-50"
         >
-          {busy ? "Placing…" : "Place bid"}
+          {busy ? "Placing…" : refreshing ? "Updating…" : "Place bid"}
         </button>
       </div>
       {error && (
@@ -91,6 +97,7 @@ export function BidPanel({
           )}
         </div>
       )}
+      {success && !error && <p role="status" className="mt-2 text-sm text-emerald-400">Bid placed successfully.</p>}
       <p className="mt-2 text-[11px] text-gray-600">
         Bids escrow credits immediately. If you are outbid, your credits are returned automatically.
       </p>

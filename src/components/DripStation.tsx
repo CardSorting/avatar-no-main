@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "@/components/Link";
+import { broadcastCreditBalance } from "@/lib/client/wallet-events";
 
 interface DripInfo {
   creditsRemaining: number;
@@ -20,7 +21,6 @@ interface DripInfo {
 }
 
 export function DripStation({ initialCredits }: { initialCredits: DripInfo }) {
-  const router = useRouter();
   const [credits, setCredits] = useState(initialCredits.creditsRemaining);
   const [nextDrip, setNextDrip] = useState(initialCredits.nextDripTime);
   const [isAvailable, setIsAvailable] = useState(initialCredits.isDripAvailable);
@@ -102,6 +102,7 @@ export function DripStation({ initialCredits }: { initialCredits: DripInfo }) {
       }
 
       setCredits(data.creditsRemaining);
+      broadcastCreditBalance(data.creditsRemaining);
       // set new cooldown
       const newNextDrip = Date.now() + initialCredits.dripIntervalSeconds * 1000;
       setNextDrip(newNextDrip);
@@ -118,7 +119,6 @@ export function DripStation({ initialCredits }: { initialCredits: DripInfo }) {
       setParticles(newParticles);
       setTimeout(() => setParticles([]), 2000);
 
-      router.refresh();
     } catch {
       setError("Network error. Please try again.");
     } finally {

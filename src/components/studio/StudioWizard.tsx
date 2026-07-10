@@ -66,6 +66,7 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
   const [step, setStep] = useState<Step>("upload");
   const [credits, setCredits] = useState(initialCredits);
   const [busy, setBusy] = useState(false);
+  const [navigating, setNavigating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const [uploadPreview, setUploadPreview] = useState<string | null>(null);
@@ -181,7 +182,10 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
         );
         return;
       }
-      if (data.collection?.id) router.push(`/studio/collections/${data.collection.id}`);
+      if (data.collection?.id) {
+        setNavigating(true);
+        router.push(`/studio/collections/${data.collection.id}`);
+      }
     } catch {
       setError("Network error.");
     } finally {
@@ -338,11 +342,11 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
               </label>
               <button
                 type="button"
-                disabled={busy || !title.trim()}
+                disabled={busy || navigating || !title.trim()}
                 onClick={publishCollection}
                 className="w-full rounded-xl bg-neon px-4 py-3 text-sm font-semibold text-white hover:bg-neonSoft disabled:opacity-50"
               >
-                {busy ? "Publishing…" : "Publish collection (5 credits)"}
+                {busy ? "Publishing…" : navigating ? "Opening collection…" : "Publish collection (5 credits)"}
               </button>
             </>
           )}

@@ -16,7 +16,7 @@ function sniffImageContentType(bytes: Buffer): string {
 /**
  * GET /gacha/characters/:characterId/portrait
  * Streams the character reference image from collection/gacha/media with a 1-hour
- * cache header, or proxies/falls back to placeholder or base image (direct bytes, no redirects).
+ * cache header, or falls back to one shared gacha placeholder (direct bytes, no redirects).
  */
 export const dynamic = "force-dynamic";
 
@@ -55,21 +55,22 @@ export async function GET(
 
   const placeholderPath = generationBasePath();
 
-  // 2. If no card has been opened/generated, check if it's a mystery placeholder
+  // 2. Mystery collections use the shared user-facing placeholder.
   if (isMysteryPlaceholderPortrait(character.imagePath)) {
     if (fs.existsSync(placeholderPath)) {
       const bytes = fs.readFileSync(placeholderPath);
       return new NextResponse(new Uint8Array(bytes), {
         status: 200,
         headers: {
-          "Content-Type": "image/png",
+          "Content-Type": "image/webp",
           "Cache-Control": "public, max-age=3600, stale-while-revalidate=600",
         },
       });
     }
   }
 
-  // 3. For standard characters, try to serve their reference art from local file
+  // 3. Custom art remains visible when present; every missing portrait shares
+  // the same fallback file instead of requiring a per-collection copy.
   const filePath = portraitPath(characterId);
   const pathServing = (filePath && fs.existsSync(filePath)) ? filePath : placeholderPath;
 

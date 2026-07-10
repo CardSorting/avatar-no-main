@@ -191,7 +191,10 @@ Inline `variations` array on the manifest (≥ 8 entries). Overrides index libra
 | Null Tide | voidseekers | `null_tide.png` ✓ |
 | Neon Runner | voidseekers | `neon_runner.png` ✓ |
 
-Each character manifest points at `media/<character_id>.png`. Pulls fail with `:missing_character_image` when that file is absent.
+Each character manifest may point at `media/<character_id>.png`. When that file
+is absent, the catalog uses one shared user-facing gacha placeholder and the pull
+generates directly from the character recipe. The placeholder is never supplied
+to the image model as reference art.
 
 ### Shared variations (8)
 
@@ -248,7 +251,7 @@ All nine roster characters now have portraits. New characters still follow the s
 | Index has at least 8 variations | `insufficient_variations` |
 | Each character resolves to at least 8 variations | `insufficient_variations` |
 | Duplicate variation `id` | `:duplicate_variation` |
-| Missing portrait file | `:missing_character_image` (blocks pulls for that character) |
+| Missing portrait file | Shared gacha placeholder in the UI; text-to-image recipe generation |
 | Invalid JSON | `:invalid_catalog` |
 
 ```sh

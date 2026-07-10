@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { brandTitle, BRAND } from "@/lib/branding";
 
 export const metadata: Metadata = {
-  title: brandTitle("Sign in"),
-  description: `Sign in to ${BRAND.name} with Google to open packs and trade on the marketplace.`,
+  title: brandTitle("Account access"),
+  description: `Sign in or create a ${BRAND.name} account to create, collect, and trade.`,
 };
 
 export default function LoginLayout({ children }: { children: React.ReactNode }) {

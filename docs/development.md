@@ -5,14 +5,14 @@ Local setup, scripts, verification, and common troubleshooting for Galx.
 ## Prerequisites
 
 - Node.js 22+
-- Firebase project for sign-in and API auth
+- No external identity provider is required; local accounts use `.tmp/auth/users.json`
 - OpenRouter API key for real image generation
 
 ## First-Time Setup
 
 ```sh
 cp .env.example .env
-# Edit .env: OPENROUTER_API_KEY, NEXT_PUBLIC_FIREBASE_*
+# Edit .env: OPENROUTER_API_KEY and AUTH_SECRET
 npm install
 npm run dev
 ```
@@ -40,11 +40,12 @@ avatar-no-main/
 | `npm run build` | Production build |
 | `npm run start` | Start built Next.js app |
 | `npm run typecheck` | TypeScript check |
+| `npm run verify:auth` | Isolated account lifecycle verification |
 | `npm run trigger:collection` | POST a programmatic collection batch |
 | `npm run sync:gacha` | Expand collection recipes and refresh `collection/gacha` |
 | `npm run generate:mystery-placeholders` | Generate placeholder portrait PNGs |
 | `npm run apply:mystery-placeholders` | Apply generated placeholder portraits |
-| `npm run deploy:firebase` | Deploy Cloud Run service plus Firestore rules/indexes |
+| `bash scripts/deploy-azure.sh` | Deploy to Azure Container Apps |
 
 ## Environment Variables
 
@@ -53,15 +54,15 @@ See `.env.example` for the authoritative list. Common local values:
 | Variable | Required locally | Notes |
 |----------|------------------|-------|
 | `OPENROUTER_API_KEY` | For real images | Use `OPENROUTER_MOCK=1` for offline generation tests |
-| `NEXT_PUBLIC_FIREBASE_*` | For sign-in | Firebase web client config |
+| `AUTH_SECRET` | Yes | Stable Auth.js session-signing secret |
 | `PORT` | No | Next defaults to 3000 |
 | `SECRET_KEY_BASE` | Recommended | HMAC signing secret for session cookie |
 | `GACHA_DATA_DIR` | No | Default `.tmp/gacha` |
 | `LEDGER_DATA_DIR` | No | Default `.tmp/ledger` |
 | `GENERATED_DIR` | No | Default `.tmp/generated` |
-| `VERIFY_FIREBASE_SIGNATURE` | No | Set `false` only for local claim-only token checks |
+| `AUTH_DATA_FILE` | No | Default `.tmp/auth/users.json` |
 
-Production additionally needs Firestore credentials when `STORE_BACKEND=firestore`.
+Production additionally needs PostgreSQL when `STORE_BACKEND=postgres`.
 
 ## Verification
 
@@ -89,6 +90,7 @@ npx tsx scripts/verify-programmatic.mts
 | Gacha registry, stock, watchlists | `GACHA_DATA_DIR` | Delete `.tmp/gacha` |
 | Credits | `LEDGER_DATA_DIR` | Delete `.tmp/ledger` |
 | Generated images | `GENERATED_DIR` | Delete `.tmp/generated` |
+| Local accounts | `AUTH_DATA_FILE` | Delete `.tmp/auth` |
 
 ```sh
 npm run clean
@@ -98,8 +100,8 @@ npm run clean
 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
-| Redirect to `/login` on protected pages | No session | Sign in at `/login`; check Firebase env vars |
-| API returns 401 | Missing or expired bearer token | Refresh Firebase ID token |
+| Redirect to `/login` on protected pages | No valid account session | Sign in at `/login`; verify `AUTH_SECRET` is stable |
+| API returns 401 | Missing, revoked, or deleted-account session | Sign in again |
 | Pull fails “reference image missing” | Portrait PNG absent | Add `collection/gacha/media/<id>.png` |
 | No generated images | Missing `OPENROUTER_API_KEY` | Set key or use `OPENROUTER_MOCK=1` |
 | Avatar pull completes but image blank | Wrong CDN path and/or stale batch URL; SSE event mismatch (fixed in app) | [Root cause checklist](cdn-dns.md#root-cause-checklist-investigated); restart dev server; or comment out `B2_*` for local `/generated/` URLs |
@@ -112,7 +114,8 @@ After marketplace, forge, auth, or layout changes, spot-check:
 | Route | What to verify |
 |-------|----------------|
 | `/` | Featured banner, pull feed, links |
-| `/login` | Firebase sign-in and session creation |
+| `/login` | Registration, sign-in, validation, and callback redirect |
+| `/account` | Name/email updates, password rotation, deletion |
 | `/forge` | Pull button, welfare meters, batch redirect |
 | `/forge/collection` | Generating, owned, listed states |
 | `/marketplace` | Browse cards, signed-in/guest states |

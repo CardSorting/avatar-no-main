@@ -7,6 +7,7 @@ import { browseCollections } from "@/lib/studio";
 import { recentMints } from "@/lib/studio/activity";
 import { CollectionCard } from "@/components/studio/CollectionCard";
 import { StudioLiveActivity } from "@/components/studio/StudioLiveActivity";
+import { LinkPendingIndicator } from "@/components/LinkPendingIndicator";
 
 export const metadata: Metadata = {
   title: brandTitle("Studio"),
@@ -108,11 +109,13 @@ export default async function StudioPage({
                 <Link
                   key={s.id}
                   href={`/studio?sort=${s.id}`}
-                  className={`rounded-md px-3 py-1 text-xs transition ${
+                  scroll={false}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs transition ${
                     sort === s.id ? "bg-neon text-white" : "text-gray-400 hover:text-white"
                   }`}
                 >
                   {s.label}
+                  <LinkPendingIndicator />
                 </Link>
               ))}
             </div>

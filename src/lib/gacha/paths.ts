@@ -7,7 +7,8 @@ export const GACHA_MEDIA_DIR = path.join(GACHA_DIR, "media");
 /** Mystery silhouette templates (never sent to generation providers). */
 export const GACHA_PLACEHOLDERS_DIR = path.join(GACHA_MEDIA_DIR, "placeholders");
 
-export const GENERATION_BASE_FILENAME = "generation-base.png";
+/** Shared user-facing art for collections that do not have a revealed card yet. */
+export const GENERATION_BASE_FILENAME = "default-gacha-collection.webp";
 export const GENERATION_BASE_PATH = path.join(GACHA_PLACEHOLDERS_DIR, GENERATION_BASE_FILENAME);
 
 /** Pack-reveal tease route — UI only, never an OpenRouter reference. */

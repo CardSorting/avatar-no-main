@@ -21,6 +21,7 @@ export function SellForm({ sellable, preselect }: { sellable: SellableItem[]; pr
   const [startPrice, setStartPrice] = useState(100);
   const [days, setDays] = useState(7);
   const [busy, setBusy] = useState(false);
+  const [navigating, setNavigating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function submit() {
@@ -42,6 +43,7 @@ export function SellForm({ sellable, preselect }: { sellable: SellableItem[]; pr
         setError(data.error ?? "Failed to create listing.");
         return;
       }
+      setNavigating(true);
       router.push(`/marketplace/characters/${data.characterId}/listings/${data.id}`);
     } catch {
       setError("Network error.");
@@ -113,10 +115,10 @@ export function SellForm({ sellable, preselect }: { sellable: SellableItem[]; pr
 
       <button
         onClick={submit}
-        disabled={busy || !selected || startPrice < 1}
+        disabled={busy || navigating || !selected || startPrice < 1}
         className="rounded-lg bg-neon px-6 py-3 font-medium text-white shadow-glow transition hover:bg-neonSoft disabled:opacity-50"
       >
-        {busy ? "Listing…" : "Create listing"}
+        {busy ? "Listing…" : navigating ? "Opening listing…" : "Create listing"}
       </button>
     </div>
   );

@@ -10,8 +10,8 @@ export interface LinkProps
 
 /**
  * Custom Next.js Link component wrapper.
- * Defaults prefetch to CLIENT_CONFIG.defaultPrefetch to prevent dynamic rendering bottlenecks during viewport entry,
- * while matching React Ref forwarding standards.
+ * Uses Next.js intelligent prefetching by default. Large/infinite lists can
+ * still opt out explicitly with prefetch={false}.
  */
 export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(
   ({ prefetch = CLIENT_CONFIG.defaultPrefetch, ...props }, ref) => {

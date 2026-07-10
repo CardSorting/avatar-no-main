@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/Link";
+import { broadcastCreditBalance } from "@/lib/client/wallet-events";
 import { useRouter } from "next/navigation";
 import { TierChip } from "./TierChip";
 import type { RarityTier } from "@/lib/types";
@@ -40,6 +41,7 @@ export function ForgePullPanel({
   const router = useRouter();
   const [credits, setCredits] = useState(initialCredits);
   const [busy, setBusy] = useState(false);
+  const [navigating, setNavigating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<PullResponse["pull"] | null>(null);
   const [batchId, setBatchId] = useState<string | null>(null);
@@ -65,6 +67,8 @@ export function ForgePullPanel({
       setResult(data.pull);
       setBatchId(data.batch.id);
       setCredits(data.creditsRemaining);
+      broadcastCreditBalance(data.creditsRemaining);
+      setNavigating(true);
       router.push(data.openingPath ?? `/forge/packs/${data.pull.collectibleId}`);
     } catch {
       setError("Network error. Try again.");
@@ -82,10 +86,10 @@ export function ForgePullPanel({
         </div>
         <button
           onClick={openPack}
-          disabled={busy || !canPull || credits < packCost}
+          disabled={busy || navigating || !canPull || credits < packCost}
           className="rounded-lg bg-neon px-6 py-3 font-medium text-white shadow-glow transition hover:bg-neonSoft disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {busy ? "Opening…" : `Open pack — ${packCost} credits`}
+          {busy ? "Opening…" : navigating ? "Entering reveal…" : `Open pack — ${packCost} credits`}
         </button>
       </div>
 

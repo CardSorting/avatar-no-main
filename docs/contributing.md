@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. Sign-in requires Firebase values in `.env`.
+Open `http://localhost:3000`. Create a local account at `/login`; no external identity provider is required.
 
 Keep pull requests small and reviewable:
 
@@ -70,7 +70,7 @@ docs/
 - Prefer existing local helpers and store patterns before adding abstractions.
 - Keep domain logic in `src/lib`; keep route handlers thin.
 - Public API responses use camelCase keys.
-- Do not commit secrets, `.env`, Firebase service accounts, or API keys.
+- Do not commit secrets, `.env`, account data, database credentials, or API keys.
 - For catalog changes, keep character ids stable and ensure portraits exist at `collection/gacha/media/<character_id>.png`.
 
 ## Pull Request Checklist

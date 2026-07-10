@@ -68,7 +68,7 @@ export function AvatarImage({
         fill
         unoptimized
         sizes={sizes}
-        className={`${className}${loaded ? "" : " opacity-0"}`}
+        className={`${className} transition-opacity duration-200 ease-out motion-reduce:transition-none ${loaded ? "opacity-100" : "opacity-0"}`}
         onLoad={() => {
           markImagePreloaded(currentSrc);
           setLoaded(true);

@@ -4,7 +4,7 @@ import { generationBasePath } from "@/lib/gacha/mystery-portrait";
 
 /**
  * GET /gacha/assets/generation-tease
- * Neutral bust silhouette for pack-reveal UI tease only (not used in generation).
+ * Shared collection placeholder for catalog/reveal UI only (not used in generation).
  */
 export const dynamic = "force-dynamic";
 
@@ -17,7 +17,7 @@ export async function GET() {
   return new NextResponse(new Uint8Array(bytes), {
     status: 200,
     headers: {
-      "Content-Type": "image/png",
+      "Content-Type": "image/webp",
       "Cache-Control": "public, max-age=86400",
     },
   });

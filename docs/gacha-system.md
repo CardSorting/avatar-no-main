@@ -246,7 +246,7 @@ Marketplace bids and ownership use separate `marketplace:*` topics — see [Live
 |------|----------------------------|---------|
 | `:rotation_exhausted` | Featured cases are empty — *N* cards remain in other collections. Browse All Cases or wait for the next banner. | All 3 featured characters have zero stock; off-banner collections may still have sealed case stock (`poolSummary.offRotationSlots`) |
 | `:sold_out` | Every sealed case has been fully opened | No stock left anywhere in the catalog |
-| `:missing_character_image` | A character reference image is missing | Portrait file absent under `collection/gacha/media/` |
+| Missing character portrait | Shared gacha placeholder is shown; generation proceeds from the recipe without a reference image |
 | `:already_claimed` | That print run was just claimed by another pull | Race on the last slot of a variation |
 | `:catalog_not_found` | Gacha catalog is missing | `index.json` not found |
 | `:invalid_catalog` | Gacha catalog is invalid | JSON or schema validation failed |
@@ -294,7 +294,7 @@ Portraits are served as static files with `Cache-Control: public, max-age=3600`.
 
 ### Authenticated
 
-Requires `Authorization: Bearer <Firebase ID token>`. See [Authentication](authentication.md).
+Requires a valid Auth.js account session. See [Authentication](authentication.md).
 
 ```text
 GET  /api/gacha/watchlist

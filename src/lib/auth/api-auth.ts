@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
-import { authOptions } from "./auth.config";
 import type { SessionUser } from "../types";
+import { currentUser } from "./session";
 
 /**
  * API request authentication guard.
@@ -19,18 +18,9 @@ function unauthorized(message = "Unauthorized"): NextResponse {
 
 /** Resolves the authenticated user from the Auth.js session cookie. */
 export async function requireApiUser(_req: Request): Promise<AuthOutcome> {
-  const session = await getServerSession(authOptions);
-  if (!session?.user) {
+  const user = await currentUser();
+  if (!user) {
     return { ok: false, response: unauthorized("Not authenticated") };
   }
-
-  const uid = (session.user as { uid?: string }).uid ?? session.user.email ?? "";
-  const user: SessionUser = {
-    uid,
-    email: session.user.email ?? null,
-    name: session.user.name ?? null,
-    picture: session.user.image ?? null,
-  };
-
   return { ok: true, user };
 }

@@ -31,7 +31,7 @@ Implementation: `src/app/legal/[slug]/page.tsx`.
 
 ### Privacy policy
 
-- Firebase Authentication (email/identity provider data handled by Google)
+- First-party account authentication (email and bcrypt password hash)
 - What is stored: registry ownership, watchlists, ledger, auction history, saved listings
 - Image generation prompts sent to OpenRouter
 - Optional B2/CDN URLs for generated images
@@ -56,7 +56,7 @@ Implementation: `src/app/legal/[slug]/page.tsx`.
 
 | Service | Purpose | Policy link |
 |---------|---------|-------------|
-| Firebase Auth | Sign-in | [Google Firebase Terms](https://firebase.google.com/terms) |
+| Auth.js | Session handling | [Auth.js](https://authjs.dev/) |
 | OpenRouter | Image generation | [OpenRouter](https://openrouter.ai/) |
 | Backblaze B2 (optional) | Image CDN | [Backblaze Terms](https://www.backblaze.com/company/terms.html) |
 

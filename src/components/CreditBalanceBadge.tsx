@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "@/components/Link";
+import { subscribeCreditBalance } from "@/lib/client/wallet-events";
 
 interface CreditBalanceBadgeProps {
   credits: number;
@@ -13,6 +15,11 @@ export function CreditBalanceBadge({
   size = "md",
   interactive = true,
 }: CreditBalanceBadgeProps) {
+  const [displayCredits, setDisplayCredits] = useState(credits);
+
+  useEffect(() => setDisplayCredits(credits), [credits]);
+  useEffect(() => subscribeCreditBalance(setDisplayCredits), []);
+
   const sizeClasses = {
     sm: "px-2.5 py-0.5 text-xs gap-1",
     md: "px-3.5 py-1 text-sm gap-1.5",
@@ -41,7 +48,7 @@ export function CreditBalanceBadge({
         </svg>
       </span>
       <span className={interactive ? "group-hover:text-neonSoft transition-colors" : ""}>
-        {credits.toLocaleString()}
+        {displayCredits.toLocaleString()}
       </span>
       {interactive && (
         <span className="ml-0.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-neon/20 border border-neonSoft/30 text-neonSoft font-bold text-[10px] shadow-[0_0_6px_rgba(124,92,255,0.2)] group-hover:bg-neon group-hover:text-white group-hover:border-neon transition duration-300">

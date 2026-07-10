@@ -2,11 +2,13 @@
 
 import Link from "@/components/Link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import type { SessionUser } from "@/lib/types";
 import { AuthButtons } from "./AuthButtons";
 import { CreditBalanceBadge } from "./CreditBalanceBadge";
+import { LinkPendingIndicator } from "./LinkPendingIndicator";
 
-const NAV: Array<{ href: string; label: string; signedInOnly?: boolean }> = [
+const NAV: Array<{ href: string; label: string; signedInOnly?: boolean; mobileOnly?: boolean }> = [
   { href: "/", label: "Home" },
   { href: "/forge", label: "Forge" },
   { href: "/studio", label: "Studio" },
@@ -15,6 +17,7 @@ const NAV: Array<{ href: string; label: string; signedInOnly?: boolean }> = [
   { href: "/forge/collection", label: "My avatars", signedInOnly: true },
   { href: "/forge/credits", label: "Drip Station" },
   { href: "/marketplace", label: "Marketplace" },
+  { href: "/account", label: "Account", signedInOnly: true, mobileOnly: true },
 ];
 
 /** Responsive navigation with mobile drawer — standard app shell pattern. */
@@ -26,14 +29,25 @@ export function SiteNav({
   creditsRemaining: number | null;
 }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const links = NAV.filter((n) => !n.signedInOnly || user);
+  const activeHref = links
+    .map((link) => link.href)
+    .filter((href) => pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)))
+    .sort((a, b) => b.length - a.length)[0];
 
   return (
     <>
       <nav className="hidden items-center gap-6 text-sm text-gray-300 sm:flex" aria-label="Main">
-        {links.map((n) => (
-          <Link key={n.href} href={n.href} className="transition hover:text-white">
+        {links.filter((n) => !n.mobileOnly).map((n) => (
+          <Link
+            key={n.href}
+            href={n.href}
+            aria-current={activeHref === n.href ? "page" : undefined}
+            className={`inline-flex items-center gap-1.5 transition hover:text-white ${activeHref === n.href ? "text-white" : ""}`}
+          >
             {n.label}
+            <LinkPendingIndicator />
           </Link>
         ))}
       </nav>
@@ -65,10 +79,12 @@ export function SiteNav({
               <Link
                 key={n.href}
                 href={n.href}
+                aria-current={activeHref === n.href ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-2 py-3 text-sm text-gray-300 transition hover:bg-panel hover:text-white"
+                className={`flex items-center justify-between rounded-lg px-2 py-3 text-sm transition hover:bg-panel hover:text-white ${activeHref === n.href ? "bg-panel text-white" : "text-gray-300"}`}
               >
                 {n.label}
+                <LinkPendingIndicator />
               </Link>
             ))}
           </nav>

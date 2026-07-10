@@ -24,6 +24,13 @@ export function PortraitImage({ src, alt, className, sizes, priority = false }: 
   const slotHeldRef = useRef(false);
   const [inView, setInView] = useState(priority);
   const [mayLoad, setMayLoad] = useState(priority);
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setLoaded(false);
+    setFailed(false);
+  }, [src]);
 
   useEffect(() => {
     if (priority) return;
@@ -70,9 +77,20 @@ export function PortraitImage({ src, alt, className, sizes, priority = false }: 
     }
   };
 
+  const handleLoad = () => {
+    setLoaded(true);
+    setFailed(false);
+    handleDone();
+  };
+
+  const handleError = () => {
+    setFailed(true);
+    handleDone();
+  };
+
   return (
     <div ref={rootRef} className="absolute inset-0">
-      {mayLoad ? (
+      {mayLoad && (
         <Image
           src={src}
           alt={alt}
@@ -80,12 +98,13 @@ export function PortraitImage({ src, alt, className, sizes, priority = false }: 
           unoptimized
           sizes={sizes}
           priority={priority}
-          className={className}
-          onLoad={handleDone}
-          onError={handleDone}
+          className={`${className ?? "object-cover"} transition-opacity duration-200 ease-out motion-reduce:transition-none ${loaded ? "opacity-100" : "opacity-0"}`}
+          onLoad={handleLoad}
+          onError={handleError}
         />
-      ) : (
-        <div className="absolute inset-0 animate-pulse bg-panelMuted" aria-hidden />
+      )}
+      {!loaded && (
+        <div className={`absolute inset-0 bg-panelMuted ${failed ? "" : "animate-pulse motion-reduce:animate-none"}`} aria-hidden />
       )}
     </div>
   );

@@ -1,9 +1,9 @@
 /**
- * Global portrait decode queue — only one collection portrait loads at a time
- * so landing/forge grids with 1000+ characters do not crash the browser.
+ * Global portrait decode queue. A small pool avoids both browser overload and
+ * the visible one-card-at-a-time waterfall caused by serial loading.
  */
 
-const MAX_CONCURRENT = 1;
+const MAX_CONCURRENT = 4;
 
 let active = 0;
 const waiters: Array<() => void> = [];

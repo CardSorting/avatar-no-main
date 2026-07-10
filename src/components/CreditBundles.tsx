@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
+import { broadcastCreditBalance } from "@/lib/client/wallet-events";
 
 interface PublicBundle {
   id: string;
@@ -15,7 +15,7 @@ interface PublicBundle {
 /**
  * Credit bundle purchase grid. Posts to /api/credits/checkout. When Stripe is
  * configured the response carries a hosted checkoutUrl to redirect to; in dev
- * fallback the credits are granted immediately and we refresh.
+ * fallback the credits are granted immediately and the shared wallet UI updates.
  */
 export function CreditBundles({
   bundles,
@@ -26,7 +26,6 @@ export function CreditBundles({
   checkoutAvailable: boolean;
   cooldownRemainingSeconds?: number;
 }) {
-  const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [timeLeft, setTimeLeft] = useState(cooldownRemainingSeconds);
@@ -65,7 +64,7 @@ export function CreditBundles({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ bundleId }),
       });
-      const data = (await res.json()) as { checkoutUrl?: string; error?: string; mode?: string };
+      const data = (await res.json()) as { checkoutUrl?: string; error?: string; mode?: string; creditsRemaining?: number };
       if (!res.ok) {
         setError(data.error ?? "Checkout failed.");
         return;
@@ -76,7 +75,7 @@ export function CreditBundles({
         return;
       }
       // Dev direct fulfillment — balance updated immediately.
-      router.refresh();
+      if (data.creditsRemaining != null) broadcastCreditBalance(data.creditsRemaining);
     } catch {
       setError("Network error.");
     } finally {

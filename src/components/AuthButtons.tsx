@@ -5,6 +5,7 @@ import { useState } from "react";
 import Link from "@/components/Link";
 import type { SessionUser } from "@/lib/types";
 import { signOut } from "@/lib/auth/client";
+import { LinkPendingIndicator } from "./LinkPendingIndicator";
 
 /** Sign-in / sign-out controls driven by the email-based auth system. */
 export function AuthButtons({ user }: { user: SessionUser | null }) {
@@ -15,6 +16,7 @@ export function AuthButtons({ user }: { user: SessionUser | null }) {
     setBusy(true);
     try {
       await signOut();
+      router.replace("/");
       router.refresh();
     } finally {
       setBusy(false);
@@ -24,7 +26,10 @@ export function AuthButtons({ user }: { user: SessionUser | null }) {
   if (user) {
     return (
       <div className="flex items-center gap-3 text-sm">
-        <span className="hidden text-gray-300 sm:inline">{user.name ?? user.email ?? user.uid}</span>
+        <Link href="/account" className="hidden max-w-40 items-center gap-1.5 truncate text-gray-300 transition hover:text-white sm:inline-flex">
+          <span className="truncate">{user.name ?? user.email ?? user.uid}</span>
+          <LinkPendingIndicator />
+        </Link>
         <button
           onClick={handleSignOut}
           disabled={busy}
@@ -39,9 +44,10 @@ export function AuthButtons({ user }: { user: SessionUser | null }) {
   return (
     <Link
       href="/login"
-      className="rounded-md bg-neon px-3 py-1.5 text-sm font-medium text-white shadow-glow transition hover:bg-neonSoft"
+      className="inline-flex items-center gap-1.5 rounded-md bg-neon px-3 py-1.5 text-sm font-medium text-white shadow-glow transition hover:bg-neonSoft"
     >
       Sign in
+      <LinkPendingIndicator />
     </Link>
   );
 }

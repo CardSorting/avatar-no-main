@@ -21,8 +21,8 @@ import type { RarityTier } from "../types";
  *   3. charge pack credits (ledger spend)
  *   4. claim a unique instance (consumes stock, status=pending)
  *   5. enqueue async generation batch. Characters with custom reference art use
- *      img2img style-edit; mystery catalog portraits use text-to-image from the
- *      recipe prompt only (no placeholder reference).
+ *      img2img style-edit; all collections without art use text-to-image from
+ *      the recipe only. The shared UI placeholder is never sent to a provider.
  *   6. record community activity
  *
  * The pull returns immediately with a pending batch. The reveal page / forge UI

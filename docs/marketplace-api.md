@@ -6,10 +6,10 @@ All paths are prefixed with `/api`. Responses use **camelCase** keys unless note
 
 ## Authentication
 
-| Scope | Header |
-|-------|--------|
+| Scope | Authentication |
+|-------|----------------|
 | Public browse | None |
-| Mutations | `Authorization: Bearer <Firebase ID token>` |
+| Account endpoints and mutations | Auth.js session cookie |
 
 → [Authentication](authentication.md)
 
@@ -67,7 +67,8 @@ Each history row includes `salePrice`, `salePriceLabel`, `floorPrice`, `floorPri
 
 ## Authenticated endpoints
 
-Require valid Firebase bearer token. `user_id` is the token `sub` claim.
+Require a valid Auth.js account session. The stable account id is resolved
+server-side; clients cannot select a `user_id`.
 
 ### `GET /api/marketplace/my-auctions`
 
@@ -178,7 +179,7 @@ Maps returned by `Auction.to_map/1` + `Presenter`:
 | `characterId` | string | Hub slug |
 | `variationId` | string | Style variation |
 | `collectibleId` | string | Owned `inst_*` id |
-| `sellerUid` | string | Firebase UID |
+| `sellerUid` | string | Stable account id |
 | `imageUrl` | string | Generated avatar URL |
 | `status` | string | `active`, `sold`, `cancelled`, `expired` |
 | `startPrice` | integer | Credits |

@@ -1,12 +1,12 @@
 # GALX
 
-Prompt-led avatar generation with sealed-case gacha pulls, Google OAuth (Auth.js), SSE updates, and a character-centric auction marketplace. The app is a Next.js App Router + TypeScript codebase backed by PostgreSQL.
+Prompt-led avatar generation with sealed-case gacha pulls, first-party accounts (Auth.js), SSE updates, and a character-centric auction marketplace. The app is a Next.js App Router + TypeScript codebase backed by PostgreSQL in production and local JSON stores in development.
 
 ## Quick Start
 
 ```sh
 cp .env.example .env
-# Set OPENROUTER_API_KEY, GOOGLE_CLIENT_ID/SECRET, AUTH_SECRET in .env
+# Set OPENROUTER_API_KEY and a stable AUTH_SECRET in .env
 npm install
 npm run dev
 ```
@@ -18,7 +18,8 @@ Open `http://localhost:3000`. See [docs/development.md](docs/development.md) for
 | Surface | URL | Description |
 |---------|-----|-------------|
 | Landing | `/` | Persona grid, featured gacha banner teaser, live pull feed |
-| Login | `/login` | Google sign-in (Auth.js) |
+| Account access | `/login` | Email/password sign-in and registration |
+| Account settings | `/account` | Profile, email, password, and deletion |
 | Forge | `/forge` | Open packs from the featured rotation |
 | Credits | `/forge/credits` | Credit bundles and checkout |
 | My avatars | `/forge/collection` | Generating, owned, and listed avatars |
@@ -54,8 +55,6 @@ Additional verification scripts live under `scripts/verify-*.mts` and can be run
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `OPENROUTER_API_KEY` | — | Required for real image generation |
-| `GOOGLE_CLIENT_ID` | — | Google OAuth client ID (Auth.js sign-in) |
-| `GOOGLE_CLIENT_SECRET` | — | Google OAuth client secret |
 | `AUTH_SECRET` | — | Auth.js JWT session encryption secret |
 | `STORE_BACKEND` | `file` | `file` or `postgres` |
 | `DATABASE_URL` | — | PostgreSQL connection string (when `STORE_BACKEND=postgres`) |

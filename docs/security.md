@@ -1,88 +1,68 @@
 # Security
 
-Security model for Galx: authentication, authorization, secrets, and production hardening. Not a formal audit — see [Roadmap](roadmap.md) for observability and compliance work.
+Security model for Galx authentication, authorization, secrets, and production
+hardening. This is implementation guidance, not a formal audit.
 
 ## Authentication
 
 | Surface | Mechanism |
 |---------|-----------|
-| Browser LiveView | Firebase sign-in → `POST /auth/session` → signed Phoenix session cookie |
-| JSON API | `Authorization: Bearer <Firebase ID token>` |
-| Internal job callbacks | Optional `BATCH_WEBHOOK_SECRET` (batches only) |
+| Browser and same-origin JSON APIs | Auth.js signed, HTTP-only JWT session cookie |
+| Credentials | Email/password; bcrypt cost factor 12 |
+| Internal job callbacks | Endpoint-specific bearer secret |
 
-Firebase UIDs (`sub` claim) are the canonical `user_id` for ownership, bids, and ledger entries.
+Stable account ids are canonical ownership ids for credits, avatars, batches,
+and marketplace records. Server components and protected route handlers resolve
+the persisted account on every request and reject deleted or session-revoked
+accounts.
 
-→ [Authentication](authentication.md)
+See [Authentication and accounts](authentication.md) for account lifecycle,
+lockouts, CSRF controls, and session revocation.
 
 ## Authorization patterns
 
 | Action | Check |
 |--------|-------|
-| Open pack / forge | Valid session or bearer |
+| Open pack / forge | Valid account session |
 | Place bid | Authenticated; not seller; sufficient credits |
 | Create listing | Authenticated; owns collectible; has generated image |
 | Cancel listing | Authenticated seller; zero bids; still active |
 | Settle auction | Authenticated (manual); auto-settler in background |
-| Browse marketplace | Public — no token required |
+| Browse marketplace | Public |
 
-Domain modules enforce rules (`:not_owner`, `:cannot_bid_on_own_auction`, etc.) before mutating state. Controllers map atoms to HTTP status codes — see [Marketplace API — Error catalog](marketplace-api.md#error-catalog).
+Domain modules enforce ownership and business rules before mutating state. API
+handlers never accept a caller-supplied user id as identity.
 
 ## Credits and escrow
 
-Bids **escrow credits** from the ledger. Outbid users are refunded when a higher bid lands. Production enables `require_spend_request_id: true` to reduce duplicate-spend races.
+Bids escrow credits from the ledger. Outbid users are refunded when a higher bid
+lands. Idempotency keys protect supported spend paths from duplicate mutations.
 
-→ [ADR 003 — credits escrow](decisions/003-credits-escrow-for-bids.md)
+## Secrets
 
-## Secrets handling
+Never commit `.env`, `AUTH_SECRET`, `OPENROUTER_API_KEY`, database credentials,
+storage keys, Stripe secrets, or callback secrets. Generate `AUTH_SECRET` with:
 
-**Never commit:**
+```sh
+openssl rand -base64 48
+```
 
-- `.env` with real keys
-- Firebase service account JSON
-- `OPENROUTER_API_KEY`
-- `SECRET_KEY_BASE`
-- `BATCH_WEBHOOK_SECRET`
+All application replicas must use the same value. The development fallback is
+not suitable for production.
 
-Use `.env.example` as the template. CI runs tests without repository secrets.
+## Production checklist
 
-Contributors: see [Contributing — Pull request checklist](contributing.md#pull-request-checklist).
+- Use `STORE_BACKEND=postgres`; the local account file is single-process dev storage.
+- Terminate TLS and ensure production cookies are Secure.
+- Keep `AUTH_SECRET` stable and out of build artifacts/logs.
+- Add centralized/distributed rate limiting when running multiple replicas.
+- Restrict database and image-storage credentials to the application identity.
+- Protect `/api/internal/*` routes with their documented secrets.
+- Run `npm run verify:auth`, `npm run typecheck`, and `npm run build` before deploy.
 
-## Production hardening
+## Public data
 
-From `config/prod.exs`:
-
-| Flag | Effect |
-|------|--------|
-| `strict_production_hardening: true` | Stricter runtime checks |
-| `VERIFY_FIREBASE_SIGNATURE` | Must be `true` — verify JWT signatures against Google JWKS |
-| `require_spend_request_id: true` | Idempotent credit spends |
-
-Do not disable signature verification in production.
-
-## Public data exposure
-
-These endpoints are intentionally unauthenticated:
-
-- Gacha rotation and recent pulls (community feed)
-- Marketplace browse, recent sales, listing detail
-- Character portraits
-- `GET /health`
-
-Listing detail exposes seller UID and bid counts — by design for transparency. Do not put PII in listing titles or descriptions.
-
-## Firestore access
-
-Production marketplace, batches, and ledger use Firestore via service account credentials on the server. Clients never receive Firestore credentials — only Firebase Auth tokens and HTTP API responses.
-
-→ [Production — Firestore layout](production.md#firestore-layout)
-
-## Reporting issues
-
-Use the [bug report template](../.github/ISSUE_TEMPLATE/bug_report.md). For sensitive security findings, contact maintainers privately rather than opening a public issue with exploit details.
-
-## Related
-
-- [Authentication](authentication.md)
-- [Production](production.md)
-- [Marketplace API](marketplace-api.md)
-- [Roadmap — Platform](roadmap.md#platform--production--planned)
+Gacha rotation, recent pulls, marketplace browsing, sale history, listing detail,
+and character portraits are intentionally public. Do not put PII in public
+listing or collection fields. Historical transaction records can remain after
+account deletion to preserve ledger and marketplace integrity.

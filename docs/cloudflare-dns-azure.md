@@ -31,7 +31,7 @@ Cloudflare terminates TLS and forwards requests to the Azure Container Apps defa
   curl -sI https://galx-web.xyz12345.eastus.azurecontainerapps.io/health
   # Expect: 200 OK
   ```
-- You have a Google OAuth client ID/secret configured for `https://galx.ai` (and `http://localhost:3000` for dev) in the Google Cloud Console
+- You have a stable `AUTH_SECRET` configured for every application replica
 
 ## Step 1 — Azure Container App custom domain
 
@@ -130,24 +130,14 @@ In your Container App → **Custom domains**:
 | Minimum TLS Version | **1.2** | Broad compatibility + security |
 | Opportunistic Encryption | **On** | Harmless optimization |
 
-## Step 4 — Auth.js / NextAuth callbacks
+## Step 4 — Auth.js session configuration
 
-Update your `.env` / Azure Container App environment variables so Google OAuth accepts the new domain:
+Update your `.env` / Azure Container App environment variables:
 
 ```env
 NEXTAUTH_URL=https://galx.ai
 AUTH_SECRET=<your-auth-secret>
-GOOGLE_CLIENT_ID=<your-google-client-id>
-GOOGLE_CLIENT_SECRET=<your-google-client-secret>
 ```
-
-In the **Google Cloud Console → APIs & Services → Credentials**, add or update the OAuth 2.0 redirect URI:
-
-```
-https://galx.ai/api/auth/callback/google
-```
-
-Also add `http://localhost:3000/api/auth/callback/google` for local dev.
 
 ## Step 5 — Verify
 
@@ -176,7 +166,7 @@ curl -s https://galx.ai/health
 ```sh
 # Visit in browser:
 open https://galx.ai/login
-# Sign in with Google → should redirect back to /forge
+# Create an account or sign in → should redirect back to /forge
 ```
 
 ### www redirect (if configured)
@@ -197,9 +187,9 @@ Once the custom domain is **Active** in Azure Container Apps, you can delete the
 | `ERR_SSL_VERSION_OR_CIPHER_MISMATCH` | SSL mode is Full (strict) but no origin cert uploaded to Azure | Upload Cloudflare origin certificate to Container App custom domain binding |
 | `522 Connection timed out` | Azure Container App not responding or custom domain not bound | Confirm Container App is running and `galx.ai` is added to custom domains |
 | `404 Not Found` / default Azure welcome page | Custom domain not wired to the app | Check Container App ingress config; ensure `galx.ai` is in the hostname list |
-| Auth.js "redirect_uri_mismatch" | `NEXTAUTH_URL` doesn't match the domain or Google Cloud Console missing redirect URI | Set `NEXTAUTH_URL=https://galx.ai` and add the callback in Google Console |
+| Auth.js redirects to the wrong host | `NEXTAUTH_URL` does not match the public domain | Set `NEXTAUTH_URL=https://galx.ai` |
 | `ERR_TOO_MANY_REDIRECTS` | SSL/TLS loop (e.g. Cloudflare Flexible + app redirect to HTTPS) | Set Cloudflare SSL to **Full (strict)** and disable app-level HTTPS redirect |
-| Google sign-in works but session drops on refresh | `AUTH_SECRET` not consistent across container restarts | Set `AUTH_SECRET` as a fixed value (not auto-generated) in env vars |
+| Sign-in works but session drops on refresh | `AUTH_SECRET` not consistent across container restarts | Set `AUTH_SECRET` as a fixed value (not auto-generated) in env vars |
 | Image generation succeeds but avatars show blank | `B2_PUBLIC_URL` or image CDN DNS not configured separately | See [cdn-dns.md](cdn-dns.md) for the `cdn.galx.ai` setup |
 
 ## Related

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 
 interface CollectionLikeButtonProps {
   collectionId: string;
@@ -14,7 +13,6 @@ export function CollectionLikeButton({
   initialLikes,
   initialLiked,
 }: CollectionLikeButtonProps) {
-  const router = useRouter();
   const [likes, setLikes] = useState(initialLikes);
   const [liked, setLiked] = useState(initialLiked);
   const [busy, setBusy] = useState(false);
@@ -28,7 +26,6 @@ export function CollectionLikeButton({
       const data = (await res.json()) as { liked: boolean; likesCount: number };
       setLiked(data.liked);
       setLikes(data.likesCount);
-      router.refresh();
     } finally {
       setBusy(false);
     }
