@@ -41,7 +41,7 @@ lands. Idempotency keys protect supported spend paths from duplicate mutations.
 ## Secrets
 
 Never commit `.env`, `AUTH_SECRET`, `OPENROUTER_API_KEY`, database credentials,
-storage keys, Stripe secrets, or callback secrets. Generate `AUTH_SECRET` with:
+storage keys, or callback secrets. Generate `AUTH_SECRET` with:
 
 ```sh
 openssl rand -base64 48

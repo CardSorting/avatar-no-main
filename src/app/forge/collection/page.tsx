@@ -50,7 +50,7 @@ export default async function MyAvatarsPage() {
         </div>
         <div className="text-right">
           <p className="text-xs text-gray-500 mb-1">Your Wallet Balance</p>
-          <CreditBalanceBadge credits={credits.creditsRemaining} size="md" />
+          <CreditBalanceBadge credits={credits.creditsRemaining} walletKey={user.uid} size="md" />
         </div>
       </div>
 

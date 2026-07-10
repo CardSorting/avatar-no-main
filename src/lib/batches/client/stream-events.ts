@@ -2,7 +2,7 @@
  * Client-side batch generation stream contract.
  *
  * Normalizes orchestrator SSE event names (avatar_*) and legacy aliases
- * (generation_*) into a single reducer — the pattern used by Stripe, Shopify,
+ * (generation_*) into a single reducer — a common event-stream pattern used by
  * and similar APIs that version event names while keeping one consumer.
  */
 

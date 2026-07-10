@@ -21,7 +21,7 @@ Open `http://localhost:3000`. See [docs/development.md](docs/development.md) for
 | Account access | `/login` | Email/password sign-in and registration |
 | Account settings | `/account` | Profile, email, password, and deletion |
 | Forge | `/forge` | Open packs from the featured rotation |
-| Credits | `/forge/credits` | Credit bundles and checkout |
+| Credits | `/forge/credits` | Free timed credit refills and wallet status |
 | My avatars | `/forge/collection` | Generating, owned, and listed avatars |
 | Marketplace | `/marketplace` | Browse, bid, sell, and track marketplace activity |
 | Character hub | `/marketplace/characters/:id` | Active listings and price history |
@@ -61,6 +61,10 @@ Additional verification scripts live under `scripts/verify-*.mts` and can be run
 | `SECRET_KEY_BASE` | dev fallback | HMAC signing secret for legacy session cookie |
 | `GACHA_DATA_DIR` | `.tmp/gacha` | Registry, stock, watchlist, marketplace local data |
 | `LEDGER_DATA_DIR` | `.tmp/ledger` | Dev credits ledger |
+| `INITIAL_CREDITS` | `30` | Welcome credits granted on first wallet use |
+| `DRIP_AMOUNT` | `20` | Credits granted by an available refill |
+| `DRIP_CAP` | `50` | Balance ceiling for free refill claims |
+| `DRIP_INTERVAL_SECONDS` | `18000` | Seconds between refill claims |
 | `GENERATED_DIR` | `.tmp/generated` | Dev generated-image storage |
 | `B2_*` | — | Optional Backblaze B2 image storage |
 

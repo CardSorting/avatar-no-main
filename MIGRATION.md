@@ -75,8 +75,7 @@ PubSub live updates would be reintroduced with SSE (see "Not yet ported").
 | `firebase_admin.ex`, `firestore/rest.ex`       | `src/lib/firestore/admin.ts`                         | **ported** (firebase-admin SDK: auth/transactions/increment) |
 | `ledger/store/firestore.ex`                    | `src/lib/firestore/ledger-store.ts`                  | **ported** (hash-chain head CAS via transaction) |
 | `*/store/firestore.ex` (registry, marketplace) | `src/lib/firestore/doc-store.ts` + per-store hydrate/write-through | **ported** (doc write-through + cold-start hydrate) |
-| `payments/stripe.ex`                           | `src/lib/payments/stripe.ts`                         | **ported** (raw checkout session + HMAC webhook verify) |
-| `credit_bundles.ex`, `credit_purchases.ex`     | `src/lib/credits/bundles.ts` + checkout/webhook routes | **ported** (catalog + idempotent ledger fulfillment) |
+| Legacy payment and credit-purchase modules     | Removed                                               | **retired** — credits are free and replenished only by timed drip claims |
 | `events.ex` (Phoenix.PubSub wrapper)           | `src/lib/events/bus.ts` + `app/api/events/stream`    | **ported** (in-process bus + SSE transport) |
 | `gacha/broadcasts.ex`, `marketplace/broadcasts.ex` | `src/lib/marketplace/broadcasts.ts` + inline gacha/batch emits | **ported** (same topics + event names) |
 | `marketplace/price_history.ex`                 | `src/lib/marketplace/price-history.ts`               | **ported** (sale snapshots on settle, per-character history) |
@@ -109,7 +108,7 @@ Everything else — gacha core + welfare, ledger, marketplace (price history /
 saved listings / auto-settlement), single + multi-job generation with
 concurrency caps and tiered collection trees, **durable batch persistence +
 startup crash recovery**, **declarative programmatic batch expansion**,
-Firestore persistence, Stripe payments, and SSE realtime — is ported and
+database persistence, free credit drips, and SSE realtime — is ported and
 verified. Every persistent store (ledger, registry, stock, marketplace,
 price-history, saved-listings, welfare, **batches**) supports both the dev file
 backend and Firestore, and unfinished batches are replayed after a restart from
@@ -201,20 +200,17 @@ either backend.
   with cold-start hydration + transactional write-through for the ledger and
   doc write-through for registry, stock, marketplace, price-history,
   saved-listings, and welfare — i.e. every mutable store.
-- **Credit purchases**: `/forge/credits` lists bundles and starts checkout.
-  With `STRIPE_SECRET_KEY` set, `/api/credits/checkout` creates a real hosted
-  Stripe Checkout session and `/api/internal/credits/stripe` verifies the
-  webhook HMAC signature and fulfills credits onto the ledger (idempotent on
-  the Stripe session id). Without Stripe configured, checkout falls back to
-  dev direct-fulfillment so the flow is testable locally.
+- **Free credit drip**: `/forge/credits` is the wallet refill station. New users
+  receive welcome credits, then claim capped refills on the configured interval;
+  there are no paid bundles or payment-provider routes.
 - Verification scripts (run with `npx tsx`):
   - `scripts/verify-generation.mts` — generation pipeline, **11/11** pass.
   - `scripts/verify-marketplace.mts` — pull→list→bid→settle + ledger integrity,
     **21/21** pass.
   - `scripts/verify-firestore.mts` — backend selector + lifecycle no-op guards
     (incl. stock hooks), **10/10** pass.
-  - `scripts/verify-stripe.mts` — bundle catalog + webhook signature
-    (valid/tampered/stale/missing) + idempotent fulfillment, **17/17** pass.
+  - `scripts/verify-wallet.mts` — welcome balance, timed drip, spend, payout,
+    clawback, and ledger-chain integrity.
   - `scripts/verify-events.mts` — event bus delivery/isolation/unsubscribe +
     topic authorization, **19/19** pass.
   - `scripts/verify-welfare.mts` — pity/spark/SR-floor counters, soft/hard pity,

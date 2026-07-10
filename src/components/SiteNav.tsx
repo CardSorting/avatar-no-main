@@ -54,7 +54,7 @@ export function SiteNav({
 
       <div className="flex items-center gap-3 sm:gap-4">
         {user && creditsRemaining !== null && (
-          <CreditBalanceBadge credits={creditsRemaining} size="sm" />
+          <CreditBalanceBadge credits={creditsRemaining} walletKey={user.uid} size="sm" />
         )}
         <AuthButtons user={user} />
         <button

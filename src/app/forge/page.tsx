@@ -34,7 +34,7 @@ export default async function ForgePage() {
         </div>
         <div className="text-right">
           <p className="mb-1 text-xs text-gray-500">Your Wallet Balance</p>
-          <CreditBalanceBadge credits={creditsRemaining} size="md" />
+          <CreditBalanceBadge credits={creditsRemaining} walletKey={user.uid} size="md" />
         </div>
       </div>
 

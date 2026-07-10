@@ -84,7 +84,7 @@ class BatchGenerationSubscription {
     for (const listener of this.listeners) listener();
   }
 
-  /** Stripe-style: invalidate peers immediately; broadcast authoritative snapshot after REST. */
+  /** Invalidate peers immediately; broadcast the authoritative snapshot after REST. */
   private syncTabsAfterRest(wasTerminal: boolean): void {
     if (!wasTerminal && isBatchTerminal(this.state.status)) {
       invalidateBatchAcrossTabs(this.batchId);

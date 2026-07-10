@@ -22,18 +22,21 @@ export interface Posting {
 
 export type EntryType =
   | "grant"
-  | "purchase"
   | "spend"
   | "refund"
   | "adjustment"
   | "transfer"
   | "marketplace_bid"
   | "marketplace_sale"
-  | "drip";
+  | "drip"
+  | "payout"
+  | "collect";
+
+/** Historical ledgers may contain purchases from the retired paid-credit flow. */
+export type StoredEntryType = EntryType | "purchase";
 
 const ENTRY_TYPES: ReadonlySet<string> = new Set([
   "grant",
-  "purchase",
   "spend",
   "refund",
   "adjustment",
@@ -41,6 +44,8 @@ const ENTRY_TYPES: ReadonlySet<string> = new Set([
   "marketplace_bid",
   "marketplace_sale",
   "drip",
+  "payout",
+  "collect",
 ]);
 
 export interface LedgerEntry {
@@ -48,7 +53,7 @@ export interface LedgerEntry {
   prevHash: string;
   txId: string;
   timestamp: string;
-  type: EntryType;
+  type: StoredEntryType;
   postings: Posting[];
   metadata: Record<string, unknown>;
   hash: string;
@@ -182,7 +187,7 @@ export function fromJsonl(line: string): LedgerEntry | null {
     prevHash: String(map.prev_hash),
     txId: String(map.tx_id),
     timestamp: String(map.timestamp),
-    type: map.type as EntryType,
+    type: map.type as StoredEntryType,
     postings: decoded,
     metadata: (map.metadata as Record<string, unknown>) ?? {},
     hash: String(map.hash),

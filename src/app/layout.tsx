@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AsyncSiteHeader, SiteHeaderSkeleton } from "@/components/AsyncSiteHeader";
 import { BRAND, brandTitle } from "@/lib/branding";
+import { WalletProvider } from "@/components/WalletProvider";
 
 /**
  * Root layout. Replaces legacy Phoenix components/layouts/{root,app}.html.heex.
@@ -39,13 +40,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen bg-ink text-[#e7e7ef] antialiased" suppressHydrationWarning>
-        <div className="flex min-h-screen flex-col">
-          <Suspense fallback={<SiteHeaderSkeleton />}>
-            <AsyncSiteHeader />
-          </Suspense>
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-        </div>
+        <WalletProvider>
+          <div className="flex min-h-screen flex-col">
+            <Suspense fallback={<SiteHeaderSkeleton />}>
+              <AsyncSiteHeader />
+            </Suspense>
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+          </div>
+        </WalletProvider>
       </body>
     </html>
   );

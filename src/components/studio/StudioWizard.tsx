@@ -11,6 +11,8 @@ import {
   EXPRESSIONS,
 } from "@/lib/studio/presets";
 import type { StudioAvatar, StudioCustomization } from "@/lib/studio/types";
+import Link from "@/components/Link";
+import { broadcastCreditBalance } from "@/lib/client/wallet-events";
 
 type Step = "upload" | "headshot" | "customize" | "publish";
 
@@ -123,7 +125,10 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
         return;
       }
       if (data.avatar) setHeadshot(data.avatar as StudioAvatar);
-      if (typeof data.creditsRemaining === "number") setCredits(data.creditsRemaining);
+      if (typeof data.creditsRemaining === "number") {
+        setCredits(data.creditsRemaining);
+        broadcastCreditBalance(data.creditsRemaining);
+      }
       setStep("headshot");
     } catch {
       setError("Network error.");
@@ -147,7 +152,10 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
         return;
       }
       if (data.avatar) setStyled(data.avatar as StudioAvatar);
-      if (typeof data.creditsRemaining === "number") setCredits(data.creditsRemaining);
+      if (typeof data.creditsRemaining === "number") {
+        setCredits(data.creditsRemaining);
+        broadcastCreditBalance(data.creditsRemaining);
+      }
       setStep("publish");
     } catch {
       setError("Network error.");
@@ -173,7 +181,7 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
           subtitle: subtitle.trim() || undefined,
         }),
       });
-      const data = (await res.json()) as { error?: string; collection?: { id: string } };
+      const data = (await res.json()) as { error?: string; collection?: { id: string }; creditsRemaining?: number };
       if (!res.ok) {
         setError(
           data.error === "insufficient_credits"
@@ -181,6 +189,10 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
             : "Failed to publish collection.",
         );
         return;
+      }
+      if (typeof data.creditsRemaining === "number") {
+        setCredits(data.creditsRemaining);
+        broadcastCreditBalance(data.creditsRemaining);
       }
       if (data.collection?.id) {
         setNavigating(true);
@@ -219,9 +231,14 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
       </div>
 
       {error && (
-        <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm text-red-300">
-          {error}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm text-red-300" role="alert">
+          <span>{error}</span>
+          {error.includes("credits") && (
+            <Link href="/forge/credits?returnTo=%2Fstudio%2Fcreate" className="font-medium text-neonSoft hover:text-white">
+              Refill →
+            </Link>
+          )}
+        </div>
       )}
 
       <div className="grid gap-8 lg:grid-cols-2">

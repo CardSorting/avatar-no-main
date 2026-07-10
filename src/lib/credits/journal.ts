@@ -22,13 +22,14 @@ import { isUserAccount } from "./accounts";
  * values are idempotent (return the existing entry).
  *
  * Process-level singleton with a JSONL file store
- * (.tmp/ledger/credits.jsonl by default). Production should use Firestore.
+ * (.tmp/ledger/credits.jsonl by default) and PostgreSQL durability in production.
  */
 
 interface JournalState {
   entries: LedgerEntry[];
   balances: Record<string, number>;
   txIndex: Map<string, LedgerEntry>;
+  accountEntries: Map<string, LedgerEntry[]>;
 }
 
 let journal: JournalState | null = null;
@@ -38,15 +39,22 @@ function ledgerPath(): string {
 }
 
 function initialState(): JournalState {
-  return { entries: [], balances: {}, txIndex: new Map() };
+  return { entries: [], balances: {}, txIndex: new Map(), accountEntries: new Map() };
 }
 
 function applyEntry(state: JournalState, entry: LedgerEntry): void {
+  const touchedAccounts = new Set<string>();
   for (const p of entry.postings) {
     state.balances[p.account] = (state.balances[p.account] ?? 0) + p.amount;
+    touchedAccounts.add(p.account);
   }
   state.entries.push(entry);
   state.txIndex.set(entry.txId, entry);
+  for (const account of touchedAccounts) {
+    const entries = state.accountEntries.get(account) ?? [];
+    entries.push(entry);
+    state.accountEntries.set(account, entries);
+  }
 }
 
 function userBalancesNegative(balances: Record<string, number>): boolean {
@@ -103,15 +111,25 @@ function appendLine(entry: LedgerEntry): void {
   fs.appendFileSync(p, toJsonl(entry) + "\n");
 }
 
-// ---- Firestore durability (production backend) ----
+// ---- PostgreSQL durability (production backend) ----
 //
-// The in-memory projection is authoritative within the process, exactly as the
-// Elixir Ledger GenServer was on its single BEAM node. When STORE_BACKEND=
-// postgres, each appended entry is also written through to PostgreSQL; API
-// routes call flushLedger() before responding so a spend is durable before it
-// is acknowledged. hydrateLedger() loads Firestore state on cold start.
-const pendingWrites: Promise<void>[] = [];
+// The in-memory projection serves synchronous domain operations within a
+// process. When STORE_BACKEND=postgres, entries are queued in journal order and
+// committed before mutation routes respond; PostgreSQL remains authoritative.
+const pendingEntries: LedgerEntry[] = [];
+let flushTail: Promise<void> = Promise.resolve();
+let syncTail: Promise<void> = Promise.resolve();
 let hydrated = false;
+
+async function loadPostgresJournal(): Promise<JournalState> {
+  const { loadEntries } = await import("../db/ledger-store");
+  const entries = await loadEntries();
+  const state = initialState();
+  for (const entry of entries) applyEntry(state, entry);
+  const verified = verifyChain(state);
+  if (!verified.ok) throw new Error(`ledger_corrupt(postgres): ${verified.error}`);
+  return state;
+}
 
 async function hydrateLedger(): Promise<void> {
   if (hydrated) return;
@@ -120,40 +138,77 @@ async function hydrateLedger(): Promise<void> {
     hydrated = true;
     return;
   }
-  const { loadEntries } = await import("../db/ledger-store");
-  const entries = await loadEntries();
-  const state = initialState();
-  for (const entry of entries) applyEntry(state, entry);
-  const verified = verifyChain(state);
-  if (!verified.ok) throw new Error(`ledger_corrupt(postgres): ${verified.error}`);
-  journal = state;
+  journal = await loadPostgresJournal();
   hydrated = true;
 }
 
-function writeThrough(entry: LedgerEntry): void {
-  // Fire the durable Firestore write; tracked so flushLedger can await it.
-  const p = (async () => {
-    const { dbEnabled } = await import("../db/pool");
-    if (!dbEnabled()) return;
-    const { appendEntry } = await import("../db/ledger-store");
-    const res = await appendEntry(entry);
-    if (!res.ok) {
-      // In the single-writer model this should not happen; surface loudly.
-      console.error(`[ledger] Firestore write-through failed for ${entry.txId}: ${res.error}`);
-    }
-  })();
-  pendingWrites.push(p);
-}
-
-/** Awaits all pending Firestore writes (call before responding to a mutation). */
-export async function flushLedger(): Promise<void> {
-  const inflight = pendingWrites.splice(0, pendingWrites.length);
-  await Promise.allSettled(inflight);
-}
-
-/** Cold-start hydration from Firestore (no-op in file mode). */
-export async function ensureLedgerHydrated(): Promise<void> {
+async function syncPostgresJournal(): Promise<void> {
   await hydrateLedger();
+  const { dbEnabled } = await import("../db/pool");
+  if (!dbEnabled() || pendingEntries.length > 0) return;
+
+  // Do not compare against the durable head while this process is still
+  // committing entries from a previous request.
+  await flushTail;
+  if (pendingEntries.length > 0) return;
+
+  const state = ensureJournal();
+  const { loadJournalSince } = await import("../db/ledger-store");
+  const durable = await loadJournalSince(state.entries.length);
+  const localHead = state.entries[state.entries.length - 1];
+
+  if (durable.headSeq < state.entries.length) {
+    journal = await loadPostgresJournal();
+    return;
+  }
+
+  for (const entry of durable.entries) applyEntry(state, entry);
+  const syncedHead = state.entries[state.entries.length - 1];
+  const hashesMatch =
+    durable.headSeq === state.entries.length &&
+    durable.headHash === (syncedHead?.hash ?? GENESIS_HASH);
+
+  if (!hashesMatch || (durable.headSeq === 0 && localHead && durable.headHash === GENESIS_HASH)) {
+    journal = await loadPostgresJournal();
+    return;
+  }
+
+  const verified = verifyChain(state);
+  if (!verified.ok) throw new Error(`ledger_corrupt(postgres): ${verified.error}`);
+}
+
+function writeThrough(entry: LedgerEntry): void {
+  pendingEntries.push(entry);
+}
+
+/** Commits pending entries in chain order and rejects when durability fails. */
+export async function flushLedger(): Promise<void> {
+  const run = flushTail.then(async () => {
+    const inflight = pendingEntries.splice(0, pendingEntries.length);
+    if (inflight.length === 0) return;
+
+    const { appendEntry } = await import("../db/ledger-store");
+    for (const entry of inflight) {
+      const result = await appendEntry(entry);
+      if (!result.ok) {
+        // Discard the rejected local projection before any caller can continue
+        // using credits that PostgreSQL never accepted.
+        journal = await loadPostgresJournal();
+        throw new Error(`ledger_write_failed:${result.error}:${entry.txId}`);
+      }
+    }
+  });
+
+  // Keep the queue usable after an individual request observes the rejection.
+  flushTail = run.catch(() => undefined);
+  await run;
+}
+
+/** Cold-start hydration from PostgreSQL (no-op in file mode). */
+export async function ensureLedgerHydrated(): Promise<void> {
+  const run = syncTail.then(syncPostgresJournal);
+  syncTail = run.catch(() => undefined);
+  await run;
 }
 
 export type RecordResult =
@@ -190,9 +245,8 @@ export function record(
     }
   }
 
-  // Durable persistence: append to the JSONL file in dev/file mode, OR
-  // write through to Firestore in production. Either way the in-memory
-  // projection is updated immediately (single-writer model).
+  // Durable persistence: append to JSONL in dev or queue a PostgreSQL append.
+  // Mutation routes flush the queue before acknowledging the operation.
   if (process.env.STORE_BACKEND === "postgres") {
     writeThrough(built.entry);
   } else {
@@ -215,10 +269,7 @@ export function getEntry(txId: string): LedgerEntry | undefined {
 /** Lists entries, optionally filtered by account, newest-last (Ledger.list_entries/1). */
 export function listEntries(opts: { account?: string; limit?: number } = {}): LedgerEntry[] {
   const state = ensureJournal();
-  let entries = state.entries;
-  if (opts.account) {
-    entries = entries.filter((e) => e.postings.some((p) => p.account === opts.account));
-  }
+  let entries = opts.account ? (state.accountEntries.get(opts.account) ?? []) : state.entries;
   if (opts.limit && opts.limit > 0) entries = entries.slice(-opts.limit);
   return entries;
 }

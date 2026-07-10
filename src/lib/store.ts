@@ -35,22 +35,26 @@ let hydrateOnce: Promise<void> | null = null;
 let recoverOnce: Promise<void> | null = null;
 
 export async function ensureHydrated(): Promise<void> {
-  if (storeBackend() === "postgres" && !hydrateOnce) {
-    hydrateOnce = Promise.all([
-      ensureLedgerHydrated(),
-      ensureRegistryHydrated(),
-      ensureStockHydrated(),
-      ensureMarketplaceHydrated(),
-      ensurePriceHistoryHydrated(),
-      ensureSavedListingsHydrated(),
-      ensureWelfareHydrated(),
-      ensureStudioHydrated(),
-      ensureMintHistoryHydrated(),
-      ensureStudioLikesHydrated(),
-      ensureStudioWelfareHydrated(),
-    ]).then(() => undefined);
+  if (storeBackend() === "postgres") {
+    if (!hydrateOnce) {
+      hydrateOnce = Promise.all([
+        ensureLedgerHydrated(),
+        ensureRegistryHydrated(),
+        ensureStockHydrated(),
+        ensureMarketplaceHydrated(),
+        ensurePriceHistoryHydrated(),
+        ensureSavedListingsHydrated(),
+        ensureWelfareHydrated(),
+        ensureStudioHydrated(),
+        ensureMintHistoryHydrated(),
+        ensureStudioLikesHydrated(),
+        ensureStudioWelfareHydrated(),
+      ]).then(() => undefined);
+    }
+    await hydrateOnce;
+    // Other replicas may have extended the ledger since this process started.
+    await ensureLedgerHydrated();
   }
-  if (hydrateOnce) await hydrateOnce;
 
   // Batch crash recovery runs once per process, in both backends, after any
   // Firestore hydration so persisted batches/jobs are present.

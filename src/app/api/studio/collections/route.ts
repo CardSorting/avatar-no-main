@@ -6,6 +6,7 @@ import { browseCollections, publishCreatorCollection } from "@/lib/studio";
 import { collectionToMap } from "@/lib/studio/presenter";
 import { validateTitle, validateTags, sanitizeTags } from "@/lib/studio/validation";
 import type { CollectionSort } from "@/lib/studio/store";
+import { getUserCredits } from "@/lib/credits";
 
 export const dynamic = "force-dynamic";
 
@@ -90,5 +91,8 @@ export async function POST(req: Request) {
   }
 
   await flushStores();
-  return NextResponse.json({ collection: collectionToMap(result.value) }, { status: 201 });
+  return NextResponse.json({
+    collection: collectionToMap(result.value),
+    creditsRemaining: getUserCredits(auth.user.uid).creditsRemaining,
+  }, { status: 201 });
 }

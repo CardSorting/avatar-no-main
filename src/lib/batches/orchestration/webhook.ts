@@ -6,8 +6,8 @@ import { type Batch } from "./model";
  * Port of legacy Elixir batches/webhook.ex.
  *
  * Fire-and-forget HTTPS POST with an optional HMAC-SHA256 signature header
- * (BATCH_WEBHOOK_SECRET) in the same `t=<ts>,v1=<hex>` shape as the Stripe
- * verifier we already ported. No-op when the batch has no webhook URL.
+ * (BATCH_WEBHOOK_SECRET) in a `t=<ts>,v1=<hex>` signature shape. No-op when the
+ * batch has no webhook URL.
  */
 
 function webhookSecret(): string | null {

@@ -1,6 +1,6 @@
 /**
  * Job privacy layer — separates in-memory dispatch state from durable and
- * client-visible projections (Stripe-style: never persist secrets in the event log).
+ * client-visible projections (never persist secrets in the event log).
  */
 
 import { findCharacter } from "../gacha/catalog";

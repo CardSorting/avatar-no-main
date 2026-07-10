@@ -1,24 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "@/components/Link";
-import { subscribeCreditBalance } from "@/lib/client/wallet-events";
+import { useWallet } from "./WalletProvider";
+import { LinkPendingIndicator } from "./LinkPendingIndicator";
 
 interface CreditBalanceBadgeProps {
   credits: number;
+  walletKey: string;
   size?: "sm" | "md" | "lg";
   interactive?: boolean;
 }
 
 export function CreditBalanceBadge({
   credits,
+  walletKey,
   size = "md",
   interactive = true,
 }: CreditBalanceBadgeProps) {
-  const [displayCredits, setDisplayCredits] = useState(credits);
+  const { scope, balance, scopeWallet, seedBalance, refresh } = useWallet();
+  const displayCredits = scope === walletKey && balance != null ? balance : credits;
 
-  useEffect(() => setDisplayCredits(credits), [credits]);
-  useEffect(() => subscribeCreditBalance(setDisplayCredits), []);
+  useEffect(() => {
+    scopeWallet(walletKey);
+    seedBalance(credits);
+    void refresh();
+  }, [credits, scopeWallet, seedBalance, refresh, walletKey]);
 
   const sizeClasses = {
     sm: "px-2.5 py-0.5 text-xs gap-1",
@@ -43,6 +50,7 @@ export function CreditBalanceBadge({
           className={`${iconSizes[size]} filter drop-shadow-[0_0_3px_rgba(255,209,102,0.45)]`}
           viewBox="0 0 24 24"
           fill="currentColor"
+          aria-hidden="true"
         >
           <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
         </svg>
@@ -51,7 +59,7 @@ export function CreditBalanceBadge({
         {displayCredits.toLocaleString()}
       </span>
       {interactive && (
-        <span className="ml-0.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-neon/20 border border-neonSoft/30 text-neonSoft font-bold text-[10px] shadow-[0_0_6px_rgba(124,92,255,0.2)] group-hover:bg-neon group-hover:text-white group-hover:border-neon transition duration-300">
+        <span aria-hidden="true" className="ml-0.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-neon/20 border border-neonSoft/30 text-neonSoft font-bold text-[10px] shadow-[0_0_6px_rgba(124,92,255,0.2)] group-hover:bg-neon group-hover:text-white group-hover:border-neon transition duration-300">
           +
         </span>
       )}
@@ -59,7 +67,16 @@ export function CreditBalanceBadge({
   );
 
   if (interactive) {
-    return <Link href="/forge/credits" className="inline-block">{badgeContent}</Link>;
+    return (
+      <Link
+        href="/forge/credits"
+        className="inline-flex min-h-9 items-center"
+        aria-label={`${displayCredits.toLocaleString()} credits. Open Drip Station.`}
+      >
+        {badgeContent}
+        <LinkPendingIndicator className="ml-1 text-neonSoft" />
+      </Link>
+    );
   }
 
   return badgeContent;

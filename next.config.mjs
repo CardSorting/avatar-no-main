@@ -5,10 +5,8 @@ const nextConfig = {
   // Disable tree-shaking of node_modules in standalone output. The app
   // imports next-auth, bcryptjs, and pg dynamically at runtime which Next.js
   // cannot detect during static analysis.
-  experimental: {
-    outputFileTracingIncludes: {
-      "/**": ["./node_modules/next-auth/**/*", "./node_modules/bcryptjs/**/*"],
-    },
+  outputFileTracingIncludes: {
+    "/**": ["./node_modules/next-auth/**/*", "./node_modules/bcryptjs/**/*"],
   },
   // Gacha portraits live under collection/gacha/media and are served through
   // the /gacha/characters/:id/portrait API route. We allow remote patterns in

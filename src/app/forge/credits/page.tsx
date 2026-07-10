@@ -5,6 +5,7 @@ import { getUserCredits } from "@/lib/credits";
 import { ensureHydrated } from "@/lib/store";
 import { DripStation } from "@/components/DripStation";
 import { BRAND, brandTitle } from "@/lib/branding";
+import { safeCallbackUrl } from "@/lib/auth/validation";
 
 export const metadata: Metadata = {
   title: brandTitle("Drip Station"),
@@ -17,9 +18,20 @@ export const metadata: Metadata = {
  */
 export const dynamic = "force-dynamic";
 
-export default async function CreditsPage() {
+export default async function CreditsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ returnTo?: string }>;
+}) {
+  const params = await searchParams;
+  const returnTo = typeof params.returnTo === "string"
+    ? safeCallbackUrl(params.returnTo, "/forge")
+    : null;
+  const walletPath = returnTo
+    ? `/forge/credits?returnTo=${encodeURIComponent(returnTo)}`
+    : "/forge/credits";
   const user = await currentUser();
-  if (!user) redirect("/login");
+  if (!user) redirect(`/login?callbackUrl=${encodeURIComponent(walletPath)}`);
 
   await ensureHydrated();
   const credits = getUserCredits(user.uid);
@@ -33,7 +45,7 @@ export default async function CreditsPage() {
         </p>
       </div>
 
-      <DripStation initialCredits={credits} />
+      <DripStation initialCredits={credits} returnTo={returnTo} walletKey={user.uid} />
     </div>
   );
 }

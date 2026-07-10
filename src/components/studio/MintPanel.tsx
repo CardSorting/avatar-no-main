@@ -8,6 +8,7 @@ import { broadcastCreditBalance } from "@/lib/client/wallet-events";
 import { AvatarImage } from "@/components/AvatarImage";
 import { BondingCurveChart } from "./BondingCurveChart";
 import { GenerationProgressBar } from "@/components/GenerationProgressBar";
+import Link from "@/components/Link";
 
 function idempotencyKey(): string {
   return `mint_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
@@ -216,6 +217,15 @@ export function MintPanel({
       >
         {isGenerating ? "Generating variant…" : busy ? "Minting…" : refreshing ? "Updating…" : graduated ? "Graduated" : soldOut ? "Sold out" : canAfford ? `Mint for ${currentPrice} credits` : "Insufficient credits"}
       </button>
+
+      {!canAfford && !soldOut && !graduated && (
+        <Link
+          href={`/forge/credits?returnTo=${encodeURIComponent(`/studio/collections/${collectionId}`)}`}
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-neon/40 px-4 py-2 text-sm font-medium text-neonSoft transition hover:bg-neon/10"
+        >
+          Refill at Drip Station →
+        </Link>
+      )}
 
       {userShares.length > 0 && !graduated && (
         <div className="mt-4 border-t border-edge pt-4">

@@ -22,7 +22,7 @@ set -euo pipefail
 # App secrets (set as Container App secrets, not env vars):
 #   OPENROUTER_API_KEY, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, AUTH_SECRET,
 #   DATABASE_URL or PGHOST/PGPORT/PGUSER/PGPASSWORD/PGDATABASE,
-#   SECRET_KEY_BASE, B2_* (if used), STRIPE_* (if used)
+#   SECRET_KEY_BASE, B2_* (if used)
 # =========================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

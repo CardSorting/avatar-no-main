@@ -27,7 +27,7 @@ Optional targeted verification scripts live in `scripts/verify-*.mts` and can be
 
 ## Secrets
 
-CI needs no repository secrets for the default workflow. Tests and builds should not require live OpenRouter, Stripe, Firebase Admin, or Firestore credentials.
+CI needs no repository secrets for the default workflow. Tests and builds should not require live OpenRouter, Firebase Admin, or database credentials.
 
 ## Related
 

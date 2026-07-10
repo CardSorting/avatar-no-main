@@ -91,7 +91,10 @@ export function BidPanel({
         <div className="mt-2 text-sm text-ur flex flex-wrap items-center gap-1.5 font-medium">
           <span>{error}</span>
           {error.includes("credits") && (
-            <Link href="/forge/credits" className="text-neonSoft hover:underline ml-1">
+            <Link
+              href={`/forge/credits?returnTo=${encodeURIComponent(`/marketplace/characters/${characterId}/listings/${auctionId}`)}`}
+              className="ml-1 text-neonSoft hover:underline"
+            >
               Refill at Drip Station →
             </Link>
           )}

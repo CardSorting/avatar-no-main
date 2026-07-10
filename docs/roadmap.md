@@ -181,7 +181,7 @@ Contributing portraits: [Gacha content](gacha-content.md).
 | **Firestore marketplace in staging** | Planned | Dev uses `Store.InMemory`; validate Firestore adapter under load |
 | **Legal / policy pages** | Done | `/legal/terms`, `/legal/privacy`, `/legal/marketplace` — draft copy in [legal.md](legal.md) |
 | **Observability** | Exploring | Structured logs for bid/settle; health check extensions |
-| **Credit purchase flow** | Exploring | Today credits come from forge/game loop; no Stripe checkout in tree |
+| **Free credit drip** | Done | Welcome credits and timed capped refills are the only wallet replenishment model |
 
 ---
 
@@ -219,7 +219,6 @@ Contributing portraits: [Gacha content](gacha-content.md).
 **Please coordinate before starting:**
 
 - Buy-now / offers (domain model change)
-- Credit purchase / Stripe (payments + compliance)
 - Firestore schema migrations
 
 ---

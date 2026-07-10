@@ -14,5 +14,7 @@ export async function GET(req: Request) {
   await ensureHydrated();
   const auth = await requireApiUser(req);
   if (!auth.ok) return auth.response;
-  return NextResponse.json(getUserCredits(auth.user.uid));
+  return NextResponse.json(getUserCredits(auth.user.uid), {
+    headers: { "Cache-Control": "private, no-store" },
+  });
 }

@@ -28,7 +28,7 @@ async function ensureTables(client: PoolClient): Promise<void> {
   await client.query(`
     CREATE TABLE IF NOT EXISTS ${ENTRIES} (
       tx_id TEXT PRIMARY KEY,
-      seq INTEGER NOT NULL,
+      seq INTEGER NOT NULL UNIQUE,
       prev_hash TEXT NOT NULL,
       hash TEXT NOT NULL,
       type TEXT NOT NULL,
@@ -48,7 +48,10 @@ async function ensureTables(client: PoolClient): Promise<void> {
       tx_id TEXT,
       updated_at TIMESTAMPTZ DEFAULT now()
     );
-    CREATE INDEX IF NOT EXISTS idx_${ENTRIES}_seq ON ${ENTRIES}(seq);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_${ENTRIES}_seq_unique ON ${ENTRIES}(seq);
+    INSERT INTO ${META} (key, seq, hash, tx_id)
+    VALUES ('${HEAD}', 0, '${GENESIS_HASH}', NULL)
+    ON CONFLICT (key) DO NOTHING;
   `);
   tablesReady = true;
 }
@@ -64,6 +67,34 @@ export async function loadEntries(): Promise<LedgerEntry[]> {
       `SELECT entry_json FROM ${ENTRIES} ORDER BY seq ASC`,
     );
     return res.rows.map((r: Record<string, unknown>) => r.entry_json as LedgerEntry);
+  } finally {
+    client.release();
+  }
+}
+
+/** Returns a consistent journal delta up to the head visible at query time. */
+export async function loadJournalSince(seq: number): Promise<{
+  entries: LedgerEntry[];
+  headSeq: number;
+  headHash: string;
+}> {
+  if (!dbEnabled()) return { entries: [], headSeq: 0, headHash: GENESIS_HASH };
+  const pool = getPool();
+  const client = await pool.connect();
+  try {
+    await ensureTables(client);
+    const headRes = await client.query(`SELECT seq, hash FROM ${META} WHERE key = $1`, [HEAD]);
+    const headSeq = headRes.rows.length > 0 ? Number(headRes.rows[0].seq) : 0;
+    const headHash = headRes.rows.length > 0 ? String(headRes.rows[0].hash) : GENESIS_HASH;
+    const entriesRes = await client.query(
+      `SELECT entry_json FROM ${ENTRIES} WHERE seq > $1 AND seq <= $2 ORDER BY seq ASC`,
+      [seq, headSeq],
+    );
+    return {
+      entries: entriesRes.rows.map((row: Record<string, unknown>) => row.entry_json as LedgerEntry),
+      headSeq,
+      headHash,
+    };
   } finally {
     client.release();
   }
@@ -88,14 +119,14 @@ export async function appendEntry(entry: LedgerEntry): Promise<AppendResult> {
     return await withTx(async (client) => {
       await ensureTables(client);
 
-      // Idempotency check
-      const existing = await client.query(`SELECT 1 FROM ${ENTRIES} WHERE tx_id = $1`, [entry.txId]);
-      if (existing.rows.length > 0) return { ok: true };
-
-      // Read head
+      // Lock the seeded head before either checking idempotency or appending.
+      // This also serializes concurrent first writes to an empty journal.
       const headRes = await client.query(`SELECT seq, hash FROM ${META} WHERE key = $1 FOR UPDATE`, [HEAD]);
       const headSeq = headRes.rows.length > 0 ? (headRes.rows[0].seq as number) : 0;
       const headHash = headRes.rows.length > 0 ? (headRes.rows[0].hash as string) : GENESIS_HASH;
+
+      const existing = await client.query(`SELECT 1 FROM ${ENTRIES} WHERE tx_id = $1`, [entry.txId]);
+      if (existing.rows.length > 0) return { ok: true };
 
       const valid =
         (headSeq === 0 && entry.seq === 1 && entry.prevHash === GENESIS_HASH) ||

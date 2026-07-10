@@ -12,7 +12,7 @@ const SECTIONS = [
   { id: "faq", label: "FAQ" },
 ] as const;
 
-/** Sticky in-page nav with scroll spy — Stripe / SaaS landing pattern. */
+/** Sticky in-page navigation with scroll spy. */
 export function LandingSectionNav() {
   const [active, setActive] = useState<string>(SECTIONS[0].id);
 
