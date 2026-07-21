@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AvatarImage } from "@/components/AvatarImage";
 import { BondingCurveChart } from "./BondingCurveChart";
@@ -13,6 +13,7 @@ import {
 import type { StudioAvatar, StudioCustomization } from "@/lib/studio/types";
 import Link from "@/components/Link";
 import { broadcastCreditBalance } from "@/lib/client/wallet-events";
+import { useWallet } from "@/components/WalletProvider";
 
 type Step = "upload" | "headshot" | "customize" | "publish";
 
@@ -65,8 +66,15 @@ function PresetGrid({
 export function StudioWizard({ initialCredits }: { initialCredits: number }) {
   const router = useRouter();
   const accentId = useId();
+  const { balance, scope, scopeWallet, seedBalance } = useWallet();
   const [step, setStep] = useState<Step>("upload");
-  const [credits, setCredits] = useState(initialCredits);
+  const [localCredits, setLocalCredits] = useState(initialCredits);
+  const credits = scope === "studio_wizard" && balance != null ? balance : localCredits;
+
+  useEffect(() => {
+    scopeWallet("studio_wizard");
+    seedBalance(initialCredits);
+  }, [initialCredits, scopeWallet, seedBalance]);
   const [busy, setBusy] = useState(false);
   const [navigating, setNavigating] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -126,7 +134,7 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
       }
       if (data.avatar) setHeadshot(data.avatar as StudioAvatar);
       if (typeof data.creditsRemaining === "number") {
-        setCredits(data.creditsRemaining);
+        setLocalCredits(data.creditsRemaining);
         broadcastCreditBalance(data.creditsRemaining);
       }
       setStep("headshot");
@@ -153,7 +161,7 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
       }
       if (data.avatar) setStyled(data.avatar as StudioAvatar);
       if (typeof data.creditsRemaining === "number") {
-        setCredits(data.creditsRemaining);
+        setLocalCredits(data.creditsRemaining);
         broadcastCreditBalance(data.creditsRemaining);
       }
       setStep("publish");
@@ -191,7 +199,7 @@ export function StudioWizard({ initialCredits }: { initialCredits: number }) {
         return;
       }
       if (typeof data.creditsRemaining === "number") {
-        setCredits(data.creditsRemaining);
+        setLocalCredits(data.creditsRemaining);
         broadcastCreditBalance(data.creditsRemaining);
       }
       if (data.collection?.id) {

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useCallback, useTransition } from "react";
+import { useState, useCallback, useEffect, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useBatchGeneration } from "@/hooks/useBatchGeneration";
 import { broadcastCreditBalance } from "@/lib/client/wallet-events";
+import { useWallet } from "@/components/WalletProvider";
 
 import { AvatarImage } from "@/components/AvatarImage";
 import { BondingCurveChart } from "./BondingCurveChart";
@@ -44,7 +45,15 @@ export function MintPanel({
   coverImageUrl,
 }: MintPanelProps) {
   const router = useRouter();
-  const [credits, setCredits] = useState(initialCredits);
+  const { balance, scope, scopeWallet, seedBalance } = useWallet();
+  const [localCredits, setLocalCredits] = useState(initialCredits);
+  const credits = scope === "mint_panel" && balance != null ? balance : localCredits;
+
+  useEffect(() => {
+    scopeWallet("mint_panel");
+    seedBalance(initialCredits);
+  }, [initialCredits, scopeWallet, seedBalance]);
+
   const [busy, setBusy] = useState(false);
   const [refreshing, startRefresh] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -94,7 +103,7 @@ export function MintPanel({
         return;
       }
       if (data.creditsRemaining != null) {
-        setCredits(data.creditsRemaining);
+        setLocalCredits(data.creditsRemaining);
         broadcastCreditBalance(data.creditsRemaining);
       }
       if (data.batch?.id) setBatchId(data.batch.id);
@@ -138,7 +147,7 @@ export function MintPanel({
         }
         if (data.creditsReturned != null) setSellSuccess(data.creditsReturned);
         if (data.creditsRemaining != null) {
-          setCredits(data.creditsRemaining);
+          setLocalCredits(data.creditsRemaining);
           broadcastCreditBalance(data.creditsRemaining);
         }
         startRefresh(() => router.refresh());

@@ -32,8 +32,8 @@ try {
   );
 
   const claim = credits.claimDrip("wallet-user", "claim-one");
+  if (!claim.ok) throw new Error(`the first refill failed: ${claim.error}`);
   assert.equal(claim.ok, true, "the first refill is available");
-  if (!claim.ok) throw new Error(claim.error);
   assert.equal(claim.value.creditsAdded, 20);
   assert.equal(claim.value.creditsRemaining, 50);
   assert.deepEqual(
@@ -42,8 +42,8 @@ try {
   );
 
   const duplicateClaim = credits.claimDrip("wallet-user", "claim-one");
+  if (!duplicateClaim.ok) throw new Error(`a retried claim failed: ${duplicateClaim.error}`);
   assert.equal(duplicateClaim.ok, true, "a retried claim replays its original success");
-  if (!duplicateClaim.ok) throw new Error(duplicateClaim.error);
   assert.equal(duplicateClaim.value.duplicate, true);
   assert.equal(duplicateClaim.value.creditsRemaining, 50);
 
@@ -72,8 +72,8 @@ try {
   });
   assert.equal(partialPayout.ok, true);
   const partialClaim = credits.claimDrip("partial-user", "partial-claim");
+  if (!partialClaim.ok) throw new Error(`partial refill failed: ${partialClaim.error}`);
   assert.equal(partialClaim.ok, true, "a refill can top up the remaining tank capacity");
-  if (!partialClaim.ok) throw new Error(partialClaim.error);
   assert.equal(partialClaim.value.creditsAdded, 1, "partial refill reports the exact granted amount");
 
   credits.ensureUserCredits("self-raise-user");
@@ -82,17 +82,32 @@ try {
     action: "wallet_verification",
   });
   assert.equal(lowerSelfRaiseBalance.ok, true);
-  const selfRaise = journal.record(
-    "self-raise-net-movement",
-    "marketplace_bid",
-    [
-      { account: "user:self-raise-user", amount: -15 },
-      { account: "user:self-raise-user", amount: 10 },
-      { account: "sys:revenue", amount: 5 },
-    ],
+  const selfRaise = credits.escrowMarketplaceBid(
+    "self-raise-user",
+    "auc_test",
+    1,
+    15,
+    "self-raise-user",
+    10,
   );
-  assert.equal(selfRaise.ok, true, "self-raising a bid checks the net escrow increase");
+  assert.equal(selfRaise.ok, true, "self-raising a bid via escrowMarketplaceBid succeeds");
   assert.equal(journal.balance("user:self-raise-user"), 1);
+
+  // Settle marketplace sale test
+  credits.ensureUserCredits("seller-user");
+  credits.ensureUserCredits("buyer-user");
+  credits.ensureUserCredits("creator-royalty-user");
+  const sale = credits.settleMarketplaceSale("auc_test", "seller-user", "buyer-user", 100, 5, "creator-royalty-user");
+  assert.equal(sale.ok, true, "settling marketplace sale transfers funds from revenue to seller and creator");
+  assert.equal(journal.balance("user:seller-user"), 125, "seller gets 95 (100 - 5 royalty) + 30 starting balance");
+  assert.equal(journal.balance("user:creator-royalty-user"), 35, "creator gets 5 royalty + 30 starting balance");
+
+  // Deterministic spend & refund txId test
+  const detSpend1 = credits.spendCredits("wallet-user", 2, { requestId: "det_test", action: "det_test" });
+  const detSpend2 = credits.spendCredits("wallet-user", 2, { requestId: "det_test", action: "det_test" });
+  assert.equal(detSpend1.ok, true);
+  assert.equal(detSpend2.ok, true);
+  assert.equal(detSpend2.value.duplicate, true, "subsequent spend calls with identical requestId yield deterministic duplicate txId");
 
   const activity = credits.getUserCredits("wallet-user").recentActivity;
   assert.ok(activity.some((entry) => entry.label === "Forge pull" || entry.label === "Credits used"), "wallet activity includes spends");

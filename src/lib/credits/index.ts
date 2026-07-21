@@ -162,13 +162,17 @@ export function getUserCredits(uid: string): UserCredits {
   };
 }
 
+export { getEntry } from "./journal";
+export { creditCost } from "../batches/orchestration/model";
+
 function spendTxId(requestId: string | null, uid: string, cost: number, action: string | null): string {
   if (requestId) return `spend:${requestId}`;
-  const fingerprint = crypto
+  const seed = crypto
     .createHash("sha256")
-    .update(JSON.stringify({ uid, cost, action }))
-    .digest("hex");
-  return `spend:${fingerprint}:${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    .update(JSON.stringify({ uid, cost, action, nonce: crypto.randomUUID() }))
+    .digest("hex")
+    .slice(0, 32);
+  return `spend:${uid}:${seed}`;
 }
 
 /**
@@ -179,7 +183,7 @@ export function spendCredits(
   uid: string,
   cost: number,
   opts: { model?: string | null; requestId?: string | null; action?: string | null } = {},
-): CreditResult<{ creditsRemaining: number; previousCredits: number }> {
+): CreditResult<{ creditsRemaining: number; previousCredits: number; duplicate?: boolean }> {
   if (!Number.isInteger(cost) || cost < 0) return { ok: false, error: "invalid_amount" };
   const ensured = ensureUserCredits(uid);
   if (!ensured.ok) return ensured;
@@ -187,7 +191,7 @@ export function spendCredits(
   const account = userAccount(uid);
   if (cost === 0) {
     const cur = balance(account);
-    return { ok: true, value: { creditsRemaining: cur, previousCredits: cur } };
+    return { ok: true, value: { creditsRemaining: cur, previousCredits: cur, duplicate: false } };
   }
 
   const txId = spendTxId(opts.requestId ?? null, uid, cost, opts.action ?? null);
@@ -202,13 +206,18 @@ export function spendCredits(
   );
   if (!res.ok) return { ok: false, error: res.error };
   const remaining = balance(account);
-  return { ok: true, value: { creditsRemaining: remaining, previousCredits: remaining + cost } };
+  const previousCredits = res.duplicate ? remaining : remaining + cost;
+  return { ok: true, value: { creditsRemaining: remaining, previousCredits, duplicate: res.duplicate } };
 }
 
 function refundTxId(requestId: string | null, uid: string, amount: number): string {
   if (requestId) return `refund:${requestId}`;
-  const fingerprint = crypto.createHash("sha256").update(JSON.stringify({ uid, amount })).digest("hex");
-  return `refund:${fingerprint}:${Date.now()}_${Math.random().toString(36).slice(2)}`;
+  const seed = crypto
+    .createHash("sha256")
+    .update(JSON.stringify({ uid, amount, nonce: crypto.randomUUID() }))
+    .digest("hex")
+    .slice(0, 32);
+  return `refund:${uid}:${seed}`;
 }
 
 /**
@@ -307,6 +316,93 @@ export function collectFromUser(
   return { ok: true, value: balance(fromAccount) };
 }
 
+/**
+ * Escrows credits for a marketplace auction bid (Marketplace.escrow_bid/3).
+ * Debits bidder -> revenue, refunds previous bidder (if any) -> user, net revenue delta = amount - previousBid.
+ */
+export function escrowMarketplaceBid(
+  bidderUid: string,
+  auctionId: string,
+  bidSeq: number,
+  amount: number,
+  previousUid: string | null,
+  previousBid: number,
+): CreditResult<{ duplicate: boolean }> {
+  const ensured = ensureUserCredits(bidderUid);
+  if (!ensured.ok) return ensured;
+
+  const bidderAcct = userAccount(bidderUid);
+  const requiredCredits = previousUid === bidderUid ? amount - previousBid : amount;
+  if (balance(bidderAcct) < requiredCredits) {
+    return { ok: false, error: "insufficient_credits" };
+  }
+
+  const txId = `marketplace_bid:${auctionId}:${bidSeq}`;
+  const revenueDelta = amount - previousBid;
+
+  const postings = [{ account: bidderAcct, amount: -amount }];
+  if (previousUid && previousBid > 0) {
+    postings.push({ account: userAccount(previousUid), amount: previousBid });
+  }
+  postings.push({ account: REVENUE, amount: revenueDelta });
+
+  const res = record(txId, "marketplace_bid", postings, {
+    uid: bidderUid,
+    auctionId,
+    amount,
+    previousBidderUid: previousUid,
+    previousBid,
+  });
+  if (!res.ok) return { ok: false, error: res.error };
+  return { ok: true, value: { duplicate: res.duplicate } };
+}
+
+/**
+ * Settles a marketplace sale from escrowed revenue to seller (and creator secondary royalty if applicable).
+ */
+export function settleMarketplaceSale(
+  auctionId: string,
+  sellerUid: string,
+  buyerUid: string,
+  amount: number,
+  secondaryRoyalty = 0,
+  creatorId?: string,
+): CreditResult<{ duplicate: boolean }> {
+  const ensuredSeller = ensureUserCredits(sellerUid);
+  if (!ensuredSeller.ok) return ensuredSeller;
+  if (secondaryRoyalty > 0 && creatorId) {
+    const ensuredCreator = ensureUserCredits(creatorId);
+    if (!ensuredCreator.ok) return ensuredCreator;
+  }
+
+  const saleTx = `marketplace_sale:${auctionId}`;
+  const sellerProceeds = amount - secondaryRoyalty;
+
+  const salePostings = [
+    { account: REVENUE, amount: -amount },
+    { account: userAccount(sellerUid), amount: sellerProceeds },
+  ];
+  if (secondaryRoyalty > 0 && creatorId) {
+    salePostings.push({ account: userAccount(creatorId), amount: secondaryRoyalty });
+  }
+
+  const res = record(
+    saleTx,
+    "marketplace_sale",
+    salePostings,
+    {
+      uid: buyerUid,
+      sellerUid,
+      amount,
+      auctionId,
+      secondaryRoyalty,
+      creatorId,
+    },
+  );
+  if (!res.ok) return { ok: false, error: res.error };
+  return { ok: true, value: { duplicate: res.duplicate } };
+}
+
 export function claimDrip(uid: string, idempotencyKey?: string): CreditResult<{
   creditsAdded: number;
   creditsRemaining: number;
@@ -381,3 +477,4 @@ export function claimDrip(uid: string, idempotencyKey?: string): CreditResult<{
     },
   };
 }
+

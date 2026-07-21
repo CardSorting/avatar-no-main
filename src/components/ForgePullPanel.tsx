@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/Link";
 import { broadcastCreditBalance } from "@/lib/client/wallet-events";
+import { useWallet } from "@/components/WalletProvider";
 import { useRouter } from "next/navigation";
 import { TierChip } from "./TierChip";
 import type { RarityTier } from "@/lib/types";
@@ -39,7 +40,15 @@ export function ForgePullPanel({
   oddsLabel: string;
 }) {
   const router = useRouter();
-  const [credits, setCredits] = useState(initialCredits);
+  const { balance, scope, scopeWallet, seedBalance } = useWallet();
+  const [localCredits, setLocalCredits] = useState(initialCredits);
+  const credits = scope === "forge_panel" && balance != null ? balance : localCredits;
+
+  useEffect(() => {
+    scopeWallet("forge_panel");
+    seedBalance(initialCredits);
+  }, [initialCredits, scopeWallet, seedBalance]);
+
   const [busy, setBusy] = useState(false);
   const [navigating, setNavigating] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -66,7 +75,7 @@ export function ForgePullPanel({
       }
       setResult(data.pull);
       setBatchId(data.batch.id);
-      setCredits(data.creditsRemaining);
+      setLocalCredits(data.creditsRemaining);
       broadcastCreditBalance(data.creditsRemaining);
       setNavigating(true);
       router.push(data.openingPath ?? `/forge/packs/${data.pull.collectibleId}`);

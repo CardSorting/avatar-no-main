@@ -6,9 +6,7 @@ import {
   getCollectible,
   transferOwnership,
 } from "../gacha/registry";
-import { balance, record } from "../credits/journal";
-import { userAccount, REVENUE } from "../credits/accounts";
-import { ensureUserCredits } from "../credits";
+import { escrowMarketplaceBid, settleMarketplaceSale } from "../credits";
 import { listCreatorCollections } from "../studio/store";
 import {
   resolveStudioShare,
@@ -424,32 +422,18 @@ export function placeBid(
   if (auction.sellerUid === bidderUid) return { ok: false, error: "cannot_bid_on_own_auction" };
   if (!Number.isInteger(amount) || amount < minimumBid(auction)) return { ok: false, error: "bid_too_low" };
 
-  // Escrow postings (Marketplace.escrow_bid/3): bidder -> revenue, refund prior
-  // bidder, net revenue delta = amount - previousBid.
   const previousUid = auction.highestBidderUid;
   const previousBid = auction.currentBid;
-  const ensured = ensureUserCredits(bidderUid);
-  if (!ensured.ok) return { ok: false, error: ensured.error };
-  const requiredCredits = previousUid === bidderUid ? amount - previousBid : amount;
-  if (balance(userAccount(bidderUid)) < requiredCredits) {
-    return { ok: false, error: "insufficient_credits" };
-  }
   const bidSeq = auction.bidCount + 1;
-  const txId = `marketplace_bid:${auction.id}:${bidSeq}`;
-  const revenueDelta = amount - previousBid;
 
-  const postings = [{ account: userAccount(bidderUid), amount: -amount }];
-  if (previousUid && previousBid > 0) postings.push({ account: userAccount(previousUid), amount: previousBid });
-  postings.push({ account: REVENUE, amount: revenueDelta });
-
-  const res = record(txId, "marketplace_bid", postings, {
-    uid: bidderUid,
-    auctionId: auction.id,
+  const res = escrowMarketplaceBid(
+    bidderUid,
+    auction.id,
+    bidSeq,
     amount,
-    previousBidderUid: previousUid,
+    previousUid,
     previousBid,
-  });
-  // Duplicate tx ids are idempotent (record returns ok with duplicate=true).
+  );
   if (!res.ok) return { ok: false, error: res.error };
 
   const updated = store.updateAuction(characterId, auctionId, {
@@ -498,7 +482,6 @@ export function settleAuction(characterId: string, auctionId: string): MarketRes
   const buyerUid = auction.highestBidderUid;
   const amount = auction.currentBid;
 
-  const saleTx = `marketplace_sale:${auction.id}`;
   const studioCollection = isStudioShareId(auction.collectibleId)
     ? resolveStudioCollection(characterId)
     : undefined;
@@ -506,28 +489,14 @@ export function settleAuction(characterId: string, auctionId: string): MarketRes
     studioCollection && SECONDARY_ROYALTY_BPS > 0
       ? Math.floor((amount * SECONDARY_ROYALTY_BPS) / 10_000)
       : 0;
-  const sellerProceeds = amount - secondaryRoyalty;
 
-  const salePostings = [
-    { account: REVENUE, amount: -amount },
-    { account: userAccount(auction.sellerUid), amount: sellerProceeds },
-  ];
-  if (secondaryRoyalty > 0 && studioCollection) {
-    salePostings.push({ account: userAccount(studioCollection.creatorId), amount: secondaryRoyalty });
-  }
-
-  const saleRes = record(
-    saleTx,
-    "marketplace_sale",
-    salePostings,
-    {
-      uid: buyerUid,
-      sellerUid: auction.sellerUid,
-      amount,
-      auctionId: auction.id,
-      secondaryRoyalty,
-      creatorId: studioCollection?.creatorId,
-    },
+  const saleRes = settleMarketplaceSale(
+    auction.id,
+    auction.sellerUid,
+    buyerUid,
+    amount,
+    secondaryRoyalty,
+    studioCollection?.creatorId,
   );
   if (!saleRes.ok) return { ok: false, error: saleRes.error };
 

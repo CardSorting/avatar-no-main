@@ -1,6 +1,5 @@
 import crypto from "node:crypto";
-import { spendCredits, refundCredits, getUserCredits, payoutFromRevenue, collectFromUser } from "../credits";
-import { getEntry } from "../credits/journal";
+import { spendCredits, refundCredits, getUserCredits, payoutFromRevenue, collectFromUser, getEntry } from "../credits";
 import { creditCost } from "../batches/orchestration";
 import { startBatch } from "../batches/orchestration/engine";
 import type { Batch } from "../batches/orchestration/model";
