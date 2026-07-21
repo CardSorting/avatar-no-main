@@ -12,7 +12,7 @@ const EDIT_MODEL =
   process.env.COLLECTION_EDIT_MODEL?.trim() ||
   process.env.GEMINI_EDIT_MODEL?.trim() ||
   process.env.BATCH_EDIT_MODEL?.trim() ||
-  "flux-2-klein-9b";
+  "google/gemini-2.5-flash-image";
 
 const COLLECTION_BASE_MODEL =
   process.env.COLLECTION_BASE_MODEL?.trim() || "google/gemini-2.5-flash-image";

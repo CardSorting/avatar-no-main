@@ -4,6 +4,7 @@ import Link from "@/components/Link";
 import { AvatarImage } from "./AvatarImage";
 import { GenerationProgress } from "./GenerationProgress";
 import { GenerationRevealFrame } from "./GenerationRevealFrame";
+import { TcgCardFrame } from "./TcgCardFrame";
 import { useBatchGeneration } from "@/hooks/useBatchGeneration";
 import { useImagePreload } from "@/hooks/useImagePreload";
 import { useLinkPreload } from "@/hooks/useLinkPreload";
@@ -68,30 +69,32 @@ export function BatchReveal({
         isGenerating={generation.isGenerating}
         progress={generation.progress}
       >
-        <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-2xl border border-edge bg-panelMuted">
+        <div className="flex flex-col items-center">
           {showImage ? (
-            <AvatarImage
-              src={displayUrl}
-              allowFallback={false}
-              preloaded={showImage}
-              alt="Generated avatar"
-              sizes="(max-width: 768px) 90vw, 448px"
-              className="object-cover"
-              emptyLabel="Generated image unavailable"
+            <TcgCardFrame
+              avatarUrl={displayUrl}
+              characterName="Generated Avatar"
+              variationName="Ascended Batch Print"
+              tier="ssr"
+              collectibleId={batchId}
             />
-          ) : generation.isGenerating ? (
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="rounded-full bg-black/70 px-4 py-2 text-sm text-neonSoft">
-                Generating…
-              </span>
+          ) : (
+            <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-2xl border border-edge bg-panelMuted">
+              {generation.isGenerating ? (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="rounded-full bg-black/70 px-4 py-2 text-sm text-neonSoft">
+                    Generating…
+                  </span>
+                </div>
+              ) : generation.status === "completed" && displayUrl && !imagePreloadFailed ? (
+                <GenerationProgress />
+              ) : imagePreloadFailed ? (
+                <div className="absolute inset-0 flex items-center justify-center px-4 text-center text-sm text-gray-400">
+                  Image failed to load
+                </div>
+              ) : null}
             </div>
-          ) : generation.status === "completed" && displayUrl && !imagePreloadFailed ? (
-            <GenerationProgress />
-          ) : imagePreloadFailed ? (
-            <div className="absolute inset-0 flex items-center justify-center px-4 text-center text-sm text-gray-400">
-              Image failed to load
-            </div>
-          ) : null}
+          )}
         </div>
 
         <p className="mt-4 text-center text-sm text-gray-500">{statusLabel}</p>

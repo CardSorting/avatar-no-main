@@ -251,6 +251,7 @@ export function listCollection(ownerUid: string): Array<Record<string, unknown>>
       imageUrl: entry.imageUrl,
       referenceImageUrl,
       batchId: entry.batchId,
+      gachaTier: entry.gachaTier || "r",
       collectedAt: entry.collectedAt,
     };
     if (entry.status === "pending") {

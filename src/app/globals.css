@@ -2,120 +2,96 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
-}
-
-html,
 body {
-  background: #07070b;
+  background-color: #07070b;
   color: #e7e7ef;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* 3D Perspective Utilities */
+.perspective-1000 {
+  perspective: 1000px;
 }
 
-/* Rarity tier chip helpers (UR/SSR/SR/R). */
-.tier-ur {
-  color: #ff5ca8;
-  border-color: #ff5ca8;
-}
-.tier-ssr {
-  color: #ffb347;
-  border-color: #ffb347;
-}
-.tier-sr {
-  color: #9b8cff;
-  border-color: #9b8cff;
-}
-.tier-r {
-  color: #9ca3af;
-  border-color: #6b7280;
+.preserve-3d {
+  transform-style: preserve-3d;
 }
 
-/* Landing page motion + backdrop utilities. */
-@keyframes landing-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-.landing-marquee-track {
-  animation: landing-marquee 40s linear infinite;
+.rotate-y-180 {
+  transform: rotateY(180deg);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .landing-marquee-track {
-    animation: none;
-  }
+/* MASTERPIECE TCG FOIL FINISH OPTICS */
+.tcg-foil-prismatic {
+  background: linear-gradient(
+    115deg,
+    rgba(255, 215, 0, 0.45) 0%,
+    rgba(255, 92, 168, 0.4) 20%,
+    rgba(167, 139, 255, 0.45) 40%,
+    rgba(56, 189, 248, 0.4) 60%,
+    rgba(52, 211, 153, 0.4) 80%,
+    rgba(255, 215, 0, 0.45) 100%
+  );
+  background-size: 300% 300%;
+  animation: foil-prismatic-sweep 6s ease-in-out infinite;
+  mix-blend-mode: color-dodge;
+  filter: contrast(1.2) brightness(1.1);
 }
 
-.landing-grid {
-  background-image:
-    linear-gradient(to right, rgba(35, 35, 47, 0.35) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(35, 35, 47, 0.35) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+.tcg-foil-cosmic {
+  background: radial-gradient(
+    circle at var(--foil-x, 50%) var(--foil-y, 50%),
+    rgba(236, 72, 153, 0.5) 0%,
+    rgba(192, 132, 252, 0.4) 35%,
+    rgba(56, 189, 248, 0.35) 70%,
+    rgba(15, 23, 42, 0.1) 100%
+  );
+  background-size: 200% 200%;
+  animation: foil-cosmic-pulse 8s ease-in-out infinite;
+  mix-blend-mode: color-dodge;
 }
 
-.scrollbar-none {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.tcg-foil-diamond {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(56, 189, 248, 0.3) 30%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(167, 139, 255, 0.3) 70%,
+    rgba(255, 255, 255, 0.5) 100%
+  );
+  background-size: 250% 250%;
+  animation: foil-diamond-facet 5s ease-in-out infinite;
+  mix-blend-mode: overlay;
 }
 
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
+.tcg-foil-matte {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
 }
 
-.landing-carousel {
-  scroll-padding-inline: 1rem;
+@keyframes foil-prismatic-sweep {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
-@keyframes route-enter {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes foil-cosmic-pulse {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  100% { background-position: 0% 0%; }
 }
 
-.route-enter {
-  animation: route-enter 170ms ease-out both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html:focus-within {
-    scroll-behavior: auto;
-  }
-
-  .route-enter,
-  .route-skeleton,
-  .animate-float,
-  .animate-drip-flow,
-  .animate-particle,
-  .animate-ping,
-  .animate-pulse {
-    animation: none !important;
-  }
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-@layer components {
-  .auth-input {
-    @apply w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-gray-600 hover:border-white/20 focus:border-neon/60 focus:ring-2 focus:ring-neon/10;
-  }
+@keyframes foil-diamond-facet {
+  0% { background-position: 100% 0%; }
+  50% { background-position: 0% 100%; }
+  100% { background-position: 100% 0%; }
 }

@@ -8,6 +8,7 @@ import { GenerationProgress } from "./GenerationProgress";
 import { GenerationProgressBar } from "./GenerationProgressBar";
 import { GenerationStatusFooter } from "./GenerationStatusFooter";
 import { TierChip } from "./TierChip";
+import { TcgCardFrame } from "./TcgCardFrame";
 import { usePackReveal } from "@/hooks/usePackReveal";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { clearImagePreloadCache, markImagePreloadFailed } from "@/lib/batches/client/image-preload-cache";
@@ -96,62 +97,72 @@ export function PackOpeningReveal({ pack, batch }: PackOpeningRevealProps) {
           </div>
 
           {opened && (
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="relative aspect-[3/4] w-full max-w-[19rem] overflow-hidden rounded-xl border border-gold/60 bg-ink shadow-glow">
-                <AvatarImage
-                  key={reveal.displaySrc ?? "pending"}
-                  src={reveal.displaySrc}
-                  fallbackSrc={null}
-                  allowFallback={false}
-                  preloaded={reveal.showGenerated && reveal.imageReady}
-                  onLoadError={(failedUrl) => {
-                    if (reveal.generatedUrl && failedUrl === reveal.generatedUrl) {
-                      markImagePreloadFailed(failedUrl);
-                      setImageRenderFailed(true);
-                    }
-                  }}
-                  alt={pack.displayName}
-                  sizes="(max-width: 1024px) 80vw, 320px"
-                  className={`object-cover${reducedMotion ? "" : " transition duration-700"} ${
-                    teaseBlur ? "blur-md grayscale opacity-50 scale-105" : "scale-100 blur-0 grayscale-0 opacity-100"
-                  }`}
-                  emptyLabel={
-                    reveal.phase === "unavailable"
-                      ? "Image failed to load"
-                      : reveal.phase === "finalizing"
-                        ? "Loading avatar…"
-                        : "Awaiting image"
-                  }
-                />
-
-                {reveal.phase === "countdown" && !reducedMotion && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/40 backdrop-blur-sm">
-                    <div className="flex h-20 w-20 animate-pulse items-center justify-center rounded-full border-2 border-neon bg-black/60 shadow-glow">
-                      <span className="text-3xl font-black tracking-wider text-neon">{reveal.countdown}</span>
-                    </div>
-                    <span className="mt-3 text-[10px] font-bold uppercase tracking-[0.25em] text-neon animate-pulse">
-                      Revealing
-                    </span>
-                  </div>
-                )}
-
-                {reveal.phase === "finalizing" && reveal.showGenerated === false && (
-                  <GenerationProgress
-                    sublabel={
-                      reveal.generationMode === "text_to_image" ? "Forging" : "Finalizing"
+            <div className="flex flex-col items-center">
+              {reveal.phase === "countdown" || reveal.phase === "finalizing" || !reveal.showGenerated ? (
+                <div className="relative aspect-[3/4] w-full max-w-[19rem] overflow-hidden rounded-xl border border-gold/60 bg-ink shadow-glow">
+                  <AvatarImage
+                    key={reveal.displaySrc ?? "pending"}
+                    src={reveal.displaySrc}
+                    fallbackSrc={null}
+                    allowFallback={false}
+                    preloaded={reveal.showGenerated && reveal.imageReady}
+                    onLoadError={(failedUrl) => {
+                      if (reveal.generatedUrl && failedUrl === reveal.generatedUrl) {
+                        markImagePreloadFailed(failedUrl);
+                        setImageRenderFailed(true);
+                      }
+                    }}
+                    alt={pack.displayName}
+                    sizes="(max-width: 1024px) 80vw, 320px"
+                    className={`object-cover${reducedMotion ? "" : " transition duration-700"} ${
+                      teaseBlur ? "blur-md grayscale opacity-50 scale-105" : "scale-100 blur-0 grayscale-0 opacity-100"
+                    }`}
+                    emptyLabel={
+                      reveal.phase === "unavailable"
+                        ? "Image failed to load"
+                        : reveal.phase === "finalizing"
+                          ? "Loading avatar…"
+                          : "Awaiting image"
                     }
                   />
-                )}
 
-                <div className="absolute inset-x-0 bottom-0 bg-black/75 p-4 backdrop-blur">
-                  <div className="flex items-center gap-2">
-                    <TierChip tier={pack.tier} />
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-gray-400">Pack {packCode}</span>
+                  {reveal.phase === "countdown" && !reducedMotion && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/40 backdrop-blur-sm">
+                      <div className="flex h-20 w-20 animate-pulse items-center justify-center rounded-full border-2 border-neon bg-black/60 shadow-glow">
+                        <span className="text-3xl font-black tracking-wider text-neon">{reveal.countdown}</span>
+                      </div>
+                      <span className="mt-3 text-[10px] font-bold uppercase tracking-[0.25em] text-neon animate-pulse">
+                        Revealing
+                      </span>
+                    </div>
+                  )}
+
+                  {reveal.phase === "finalizing" && reveal.showGenerated === false && (
+                    <GenerationProgress
+                      sublabel={
+                        reveal.generationMode === "text_to_image" ? "Forging" : "Finalizing"
+                      }
+                    />
+                  )}
+
+                  <div className="absolute inset-x-0 bottom-0 bg-black/75 p-4 backdrop-blur">
+                    <div className="flex items-center gap-2">
+                      <TierChip tier={pack.tier} />
+                      <span className="text-[10px] uppercase tracking-[0.18em] text-gray-400">Pack {packCode}</span>
+                    </div>
+                    <h2 className="mt-2 text-base font-semibold text-white">{pack.displayName}</h2>
+                    <p className="mt-1 text-xs text-gray-400">{reveal.statusLabel}</p>
                   </div>
-                  <h2 className="mt-2 text-base font-semibold text-white">{pack.displayName}</h2>
-                  <p className="mt-1 text-xs text-gray-400">{reveal.statusLabel}</p>
                 </div>
-              </div>
+              ) : (
+                <TcgCardFrame
+                  avatarUrl={reveal.displaySrc}
+                  characterName={pack.characterName}
+                  variationName={pack.variationName}
+                  tier={pack.tier}
+                  collectibleId={pack.collectibleId}
+                />
+              )}
             </div>
           )}
         </div>
