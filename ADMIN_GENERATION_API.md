@@ -45,6 +45,7 @@ All backend model IDs are supported:
 
 | Model ID | Tier | Notes |
 |----------|------|-------|
+| `flux-2-klein-9b` | FAST | Distilled fast model (25 steps) |
 | `wai-illustrious` | PREMIUM | Hires fix enabled |
 | `nova-3d-cg-xl` | PREMIUM | 3D/CGI quality tags |
 | `z-image-turbo-a100` | FAST | 1–9 steps |

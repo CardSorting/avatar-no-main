@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Trigger AnimaDex collection batch generation (admin anima API).
+ * Trigger AnimaDex collection batch generation (admin flux-2-klein-9b API).
  * Wraps generate-animadex-collection.mts with manifest-aware batch selection.
  *
  * Usage:
@@ -103,7 +103,7 @@ async function main() {
     console.log(`No --collection/--all specified; running first batch: ${first.collectionName} (${first.id})`);
   }
 
-  console.log(`AnimaDex batch trigger — ${recipes.length} recipe(s), model: anima`);
+  console.log(`AnimaDex batch trigger — ${recipes.length} recipe(s), model: flux-2-klein-9b`);
   if (opts.dryRun) console.log('(dry-run)');
 
   for (const [index, recipe] of recipes.entries()) {

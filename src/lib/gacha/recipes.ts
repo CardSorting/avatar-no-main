@@ -38,11 +38,32 @@ export function variationRecipe(variation: Variation | undefined): VariationReci
   return variation?.recipe ?? {};
 }
 
+function naturalSentence(label: string, text: string): string {
+  const trimmed = text.trim();
+  if (!trimmed) return "";
+  const key = label.toLowerCase();
+  let sentenceStr = trimmed;
+  if (key === "background") {
+    sentenceStr = sentenceStr.toLowerCase().startsWith("background") ? sentenceStr : `Background featuring ${sentenceStr}`;
+  } else if (key === "costume") {
+    sentenceStr = sentenceStr.toLowerCase().startsWith("wearing") ? sentenceStr : `Wearing costume: ${sentenceStr}`;
+  } else if (key === "accessories") {
+    sentenceStr = sentenceStr.toLowerCase().startsWith("accessories") ? sentenceStr : `Accessories include ${sentenceStr}`;
+  } else if (key === "vfx") {
+    sentenceStr = sentenceStr.toLowerCase().startsWith("visual") || sentenceStr.toLowerCase().startsWith("vfx") ? sentenceStr : `Visual effects: ${sentenceStr}`;
+  } else if (key === "facial expression") {
+    sentenceStr = sentenceStr.toLowerCase().startsWith("facial") ? sentenceStr : `Facial expression showing ${sentenceStr}`;
+  } else if (key === "additional elements") {
+    sentenceStr = sentenceStr.toLowerCase().startsWith("additional") ? sentenceStr : `Additional elements include ${sentenceStr}`;
+  }
+  return sentenceStr.endsWith(".") ? sentenceStr : `${sentenceStr}.`;
+}
+
 function sectionText(label: string, value: unknown): string | null {
   if (value == null) return null;
   if (typeof value === "object") {
     const obj = value as Record<string, unknown>;
-    if (typeof obj.description === "string") return `${label}: ${obj.description}`;
+    if (typeof obj.description === "string") return naturalSentence(label, obj.description);
     const parts: string[] = [];
     for (const v of Object.values(obj)) {
       if (v && typeof v === "object" && typeof (v as Record<string, unknown>).description === "string") {
@@ -51,9 +72,9 @@ function sectionText(label: string, value: unknown): string | null {
         parts.push(v);
       }
     }
-    return parts.length ? `${label}: ${parts.join(", ")}` : null;
+    return parts.length ? naturalSentence(label, parts.join(", ")) : null;
   }
-  if (typeof value === "string") return `${label}: ${value}`;
+  if (typeof value === "string") return naturalSentence(label, value);
   return null;
 }
 
@@ -84,12 +105,9 @@ export function recipeToPromptForMysteryCharacter(
   characterName: string,
 ): string {
   return [
-    `1girl, solo, portrait, upper body, looking at viewer.`,
-    `A close-up head-and-shoulders portrait of ${characterName}.`,
-    `Original anime fantasy character rendered as the ${styleName} gacha collectible variant.`,
-    "Living anime character portrait — not a figurine, collectible figure, statue, or sculpture on a stand.",
+    `A close-up head-and-shoulders portrait of ${characterName}, rendered as the ${styleName} gacha collectible variant.`,
+    "Living anime character portrait with clear feature rendering.",
     ...recipeSections(cleaned(recipe)),
-    "Head-and-shoulders portrait with both shoulders visible.",
     "Square 1:1 solo avatar portrait, masterpiece, best quality, highly detailed.",
   ].join(" ");
 }
@@ -117,11 +135,10 @@ export function recipeToPrompt(
 export function collectionBasePrompt(recipeId: string, _recipe?: VariationRecipe): string {
   const subject = humanizeRecipeId(recipeId).toLowerCase();
   return [
-    "1girl, solo, portrait, upper body, looking at viewer.",
     `A close-up head-and-shoulders portrait of an original anime fantasy character embodying ${subject} archetype energy — neutral before costume overlay.`,
     "Living anime character portrait — not a figurine or statue.",
     "Simple casual neckline clothing only.",
-    "Background: smooth soft gradient only.",
+    "Smooth soft gradient background.",
     "Square 1:1 solo avatar portrait, masterpiece, best quality, highly detailed.",
   ].join(" ");
 }

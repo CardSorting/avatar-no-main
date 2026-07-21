@@ -72,7 +72,7 @@ export const ANIMA_FLOW_DEFAULTS = { steps: 30, cfg: 4.5, scheduler: 'FlowMatchE
 export const PROMPT_REVISION = 'base-edit-v5';
 
 export const ANIMADEX_EDIT_MODEL =
-  process.env.ANIMADEX_EDIT_MODEL?.trim() || 'google/gemini-2.5-flash-image';
+  process.env.ANIMADEX_EDIT_MODEL?.trim() || 'flux-2-klein-9b';
 
 export const ANIMADEX_BASE_MODEL =
   process.env.ANIMADEX_BASE_MODEL?.trim() || 'wai-illustrious';

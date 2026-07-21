@@ -2,22 +2,28 @@
  * Shared PFP base-edit prompt specs for gacha collection and AnimaDex pipelines.
  */
 
-export const COLLECTION_PROMPT_REVISION = 'base-edit-v2-anima';
+export const COLLECTION_PROMPT_REVISION = 'base-edit-v3-klein';
 
-/** Gacha collection base stage — anima family (Modal flow match). */
+/** Gacha collection base stage — klein family (Flux 2 Klein 9B flow match). */
 export const COLLECTION_BASE_MODEL =
-  process.env.COLLECTION_BASE_MODEL?.trim() || 'anima';
+  process.env.COLLECTION_BASE_MODEL?.trim() || 'google/gemini-2.5-flash-image';
 
-export const COLLECTION_ANIMA_DEFAULTS = {
-  steps: 30,
-  cfg: 4.5,
+export const COLLECTION_KLEIN_DEFAULTS = {
+  steps: 25,
+  cfg: 3.5,
   scheduler: 'FlowMatchEuler',
 };
 
-/** Admin API params when the collection base model is anima / fwaun / kiwimix. */
+/** Admin API params when the collection base model is klein / anima / fwaun / kiwimix. */
 export function collectionBaseGenerationParams(modelId = COLLECTION_BASE_MODEL) {
-  if (modelId === 'anima' || modelId === 'fwaun' || modelId === 'kiwimix') {
-    return { ...COLLECTION_ANIMA_DEFAULTS };
+  if (
+    modelId === 'flux-2-klein-9b' ||
+    modelId === 'klein' ||
+    modelId === 'anima' ||
+    modelId === 'fwaun' ||
+    modelId === 'kiwimix'
+  ) {
+    return { ...COLLECTION_KLEIN_DEFAULTS };
   }
   return {};
 }
@@ -26,7 +32,7 @@ export const COLLECTION_EDIT_MODEL =
   process.env.COLLECTION_EDIT_MODEL?.trim() ||
   process.env.ANIMADEX_EDIT_MODEL?.trim() ||
   process.env.GEMINI_EDIT_MODEL?.trim() ||
-  'google/gemini-2.5-flash-image';
+  'flux-2-klein-9b';
 
 export const BASE_RENDER_SPEC =
   'Polished high-quality anime portrait, soft cel shading and gentle gradients — not thick lineart, sketch, or flat color blocks';
@@ -179,7 +185,6 @@ export function buildGachaCategoryBasePrompt(categoryId) {
   const seed = `${categoryId}:category-base:${COLLECTION_PROMPT_REVISION}`;
 
   return [
-    sentence('1girl, solo, portrait, upper body, looking at viewer'),
     sentence(`A close-up head-and-shoulders portrait of an ${lead}`),
     sentence(BASE_RENDER_SPEC),
     sentence(BASE_LIVING_SPEC),
@@ -203,7 +208,6 @@ export function buildGachaArchetypeBasePrompt({ categoryId, recipeId, seed = '' 
   const compositionSeed = seed || `${categoryId}:${recipeId}:${COLLECTION_PROMPT_REVISION}`;
 
   return [
-    sentence('1girl, solo, portrait, upper body, looking at viewer'),
     sentence(
       `A close-up head-and-shoulders portrait of an original anime fantasy character embodying ${subject.toLowerCase()} archetype energy — neutral before costume overlay`,
     ),

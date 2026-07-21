@@ -56,7 +56,7 @@ if (unassigned.length > 0) {
 
 const next = {
   promptStrategy: 'base_edit_character_then_recipe',
-  baseModel: 'anima',
+  baseModel: 'flux-2-klein-9b',
   editModel: 'google/gemini-2.5-flash-image',
   basePrompt: buildGachaCategoryBasePrompt('mythic_beasts'),
   model: 'google/gemini-2.5-flash-image',

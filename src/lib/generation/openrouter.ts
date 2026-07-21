@@ -16,6 +16,8 @@ const MODEL_ALIASES: Record<string, string> = {
   "google/nano-banana-2-hd": DEFAULT_MODEL,
   "gemini-2.5-flash-image": DEFAULT_MODEL,
   "gemini-3.1-flash-image": DEFAULT_MODEL,
+  "flux-2-klein-9b": DEFAULT_MODEL,
+  "klein": DEFAULT_MODEL,
 };
 
 export interface GeneratePayload {

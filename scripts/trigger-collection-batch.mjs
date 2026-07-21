@@ -146,7 +146,7 @@ async function createBatch(spec, index, total) {
   const label = spec.categoryName || spec.category || `batch-${index + 1}`;
   console.log(`\nPOST ${url} [${index + 1}/${total}] ${label}`);
   console.log('  strategy:', spec.promptStrategy || 'base_edit_character_then_recipe');
-  console.log('  base model:', spec.baseModel || 'anima');
+  console.log('  base model:', spec.baseModel || 'flux-2-klein-9b');
   console.log('  edit model:', spec.editModel || 'google/gemini-2.5-flash-image');
 
   await validateExpansion(spec);

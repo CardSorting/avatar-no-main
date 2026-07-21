@@ -8,21 +8,30 @@ import type { AvatarJob } from "../batches/orchestration/model";
 import { DEFAULT_MODEL, handleAvatar, type GenResult } from "./openrouter";
 import { generateAdminImage } from "./admin-generation";
 
-const GEMINI_EDIT_MODEL =
-  process.env.GEMINI_EDIT_MODEL?.trim() || process.env.BATCH_EDIT_MODEL?.trim() || DEFAULT_MODEL;
+const EDIT_MODEL =
+  process.env.COLLECTION_EDIT_MODEL?.trim() ||
+  process.env.GEMINI_EDIT_MODEL?.trim() ||
+  process.env.BATCH_EDIT_MODEL?.trim() ||
+  "flux-2-klein-9b";
 
 const COLLECTION_BASE_MODEL =
-  process.env.COLLECTION_BASE_MODEL?.trim() || "anima";
+  process.env.COLLECTION_BASE_MODEL?.trim() || "google/gemini-2.5-flash-image";
 
-const COLLECTION_ANIMA_DEFAULTS = {
-  steps: 30,
-  cfg: 4.5,
+const COLLECTION_KLEIN_DEFAULTS = {
+  steps: 25,
+  cfg: 3.5,
   scheduler: "FlowMatchEuler",
 } as const;
 
 function collectionBaseAdminParams(modelId: string) {
-  if (modelId === "anima" || modelId === "fwaun" || modelId === "kiwimix") {
-    return COLLECTION_ANIMA_DEFAULTS;
+  if (
+    modelId === "flux-2-klein-9b" ||
+    modelId === "klein" ||
+    modelId === "anima" ||
+    modelId === "fwaun" ||
+    modelId === "kiwimix"
+  ) {
+    return COLLECTION_KLEIN_DEFAULTS;
   }
   return {};
 }
@@ -63,7 +72,7 @@ export async function runBatchJobGeneration(
     return handleAvatar({
       action: "generate",
       prompt: job.prompt,
-      model: GEMINI_EDIT_MODEL,
+      model: EDIT_MODEL,
       referenceImage: job.referenceImage,
       generationMode: "image_to_image",
     });

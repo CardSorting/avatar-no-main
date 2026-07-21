@@ -13,7 +13,7 @@ export const DEFAULT_ADMIN_PORTRAIT_MODELS = [
   "wai-illustrious",
   "nova-3d-cg-xl",
   "z-image-turbo-a100",
-  "anima",
+  "flux-2-klein-9b",
   "rin-anime-blend",
   "nova-furry-xl",
   "fwaun",
@@ -31,7 +31,7 @@ export const ADMIN_FAST_FALLBACK_MODEL = "z-image-turbo-a100";
 const MODEL_STYLE_FAMILIES: readonly (readonly string[])[] = [
   ["wai-illustrious", "nova-3d-cg-xl"],
   ["z-image-turbo-a100"],
-  ["anima", "fwaun", "kiwimix"],
+  ["flux-2-klein-9b", "fwaun", "kiwimix"],
   ["rin-anime-blend", "rin-anime-popcute"],
   ["ani-detox", "veretoon-v10"],
   ["crystal-cuteness", "scyrax-pastel"],
@@ -45,6 +45,13 @@ const FLOW_PARAMS = [
   { steps: 32, cfg: 4.5, scheduler: "FlowMatchEuler" },
   { steps: 36, cfg: 5.0, scheduler: "FlowMatchEuler" },
   { steps: 40, cfg: 5.5, scheduler: "FlowMatchEuler" },
+] as const;
+
+const KLEIN_PARAMS = [
+  { steps: 20, cfg: 3.0, scheduler: "FlowMatchEuler" },
+  { steps: 25, cfg: 3.5, scheduler: "FlowMatchEuler" },
+  { steps: 28, cfg: 4.0, scheduler: "FlowMatchEuler" },
+  { steps: 30, cfg: 4.25, scheduler: "FlowMatchEuler" },
 ] as const;
 
 const SDXL_PARAMS = [
@@ -77,6 +84,8 @@ const PREMIUM_PARAMS = [
 
 const MODEL_PARAM_ROTATIONS: Record<string, readonly { steps: number; cfg: number; scheduler: string }[]> = {
   "z-image-turbo-a100": TURBO_PARAMS,
+  "flux-2-klein-9b": KLEIN_PARAMS,
+  klein: KLEIN_PARAMS,
   anima: FLOW_PARAMS,
   fwaun: FLOW_PARAMS,
   kiwimix: FLOW_PARAMS,
@@ -97,6 +106,12 @@ const PROMPT_SUFFIX_POOLS: Record<string, readonly string[]> = {
     "ultra detailed, sharp focus, rich colors, professional illustration",
     "highly detailed, dramatic lighting, polished anime art",
     "8k detail, vivid palette, clean linework, gallery quality",
+  ],
+  klein: [
+    "expressive anime portrait, vibrant colors, soft lighting",
+    "cinematic anime character portrait, clean composition, crisp focus",
+    "modern anime style, vivid palette, detailed hair and features",
+    "high quality anime illustration, studio lighting, smooth gradients",
   ],
   anima: [
     "anime illustration, vivid colors, clean lineart",
@@ -150,6 +165,8 @@ const MODEL_PROMPT_PREFIXES: Record<string, readonly string[]> = {
     "cgi character render, volumetric light,",
   ],
   "z-image-turbo-a100": ["anime portrait,", "stylized character art,"],
+  "flux-2-klein-9b": ["expressive anime portrait,", "cinematic anime character artwork,"],
+  klein: ["expressive anime portrait,", "cinematic anime character artwork,"],
   anima: ["anime illustration,", "modern anime portrait,"],
   fwaun: ["anime character art,", "expressive anime portrait,"],
   kiwimix: ["detailed anime portrait,", "vivid anime illustration,"],
@@ -165,16 +182,16 @@ const MODEL_PROMPT_PREFIXES: Record<string, readonly string[]> = {
 
 /** Category → models that suit the theme (used when building combo queues). */
 const CATEGORY_MODEL_AFFINITY: Record<string, readonly string[]> = {
-  mythic_beasts: ["wai-illustrious", "nova-furry-xl", "nova-3d-cg-xl", "veretoon-v10", "anima"],
+  mythic_beasts: ["wai-illustrious", "nova-furry-xl", "nova-3d-cg-xl", "veretoon-v10", "flux-2-klein-9b"],
   abyssal_depths: ["ani-detox", "wai-illustrious", "rin-anime-blend", "nova-3d-cg-xl", "fwaun"],
   fae_sylvan: ["scyrax-pastel", "crystal-cuteness", "rin-anime-popcute", "kiwimix", "fwaun"],
-  wild_frontier: ["nova-furry-xl", "fwaun", "anima", "veretoon-v10", "kiwimix"],
+  wild_frontier: ["nova-furry-xl", "fwaun", "flux-2-klein-9b", "veretoon-v10", "kiwimix"],
   undead_legion: ["ani-detox", "wai-illustrious", "rin-anime-blend", "veretoon-v10"],
   dark_arcane: ["ani-detox", "wai-illustrious", "nova-3d-cg-xl", "rin-anime-blend"],
   celestial_orders: ["wai-illustrious", "crystal-cuteness", "rin-anime-popcute", "z-image-turbo-a100"],
-  elemental_cosmic: ["nova-3d-cg-xl", "wai-illustrious", "z-image-turbo-a100", "anima"],
+  elemental_cosmic: ["nova-3d-cg-xl", "wai-illustrious", "z-image-turbo-a100", "flux-2-klein-9b"],
   eastern_spirits: ["rin-anime-blend", "rin-anime-popcute", "kiwimix", "wai-illustrious", "scyrax-pastel"],
-  brutish_horde: ["veretoon-v10", "ani-detox", "nova-furry-xl", "fwaun", "anima"],
+  brutish_horde: ["veretoon-v10", "ani-detox", "nova-furry-xl", "fwaun", "flux-2-klein-9b"],
 };
 
 function modelCooldown(): number {
@@ -186,7 +203,7 @@ function modelStyleBucket(modelId: string): string {
   if (modelId === "wai-illustrious") return "premium";
   if (modelId === "nova-3d-cg-xl") return "cgi";
   if (modelId === "z-image-turbo-a100") return "turbo";
-  if (["anima", "fwaun", "kiwimix"].includes(modelId)) return "anima";
+  if (["flux-2-klein-9b", "klein", "anima", "fwaun", "kiwimix"].includes(modelId)) return "klein";
   if (["rin-anime-blend", "rin-anime-popcute"].includes(modelId)) return "rin";
   if (modelId === "nova-furry-xl") return "furry";
   return "sdxl";
@@ -428,7 +445,7 @@ export function nextAdminModelPick(options?: AdminModelPickOptions | string): Ad
 
   let pick: AdminModelPick;
   if (mode === "round-robin") {
-    const modelId = models[state.roundRobinIndex % models.length] ?? models[0] ?? "anima";
+    const modelId = models[state.roundRobinIndex % models.length] ?? models[0] ?? "flux-2-klein-9b";
     state.roundRobinIndex += 1;
     pick = buildPickForModel(modelId);
   } else {
@@ -556,21 +573,36 @@ export async function generateAdminImage(input: AdminGenerateInput): Promise<Gen
       body: JSON.stringify(body),
     });
   } catch (err) {
-    return { ok: false, error: `Admin generation request failed: ${String(err)}` };
+    console.warn(`Admin generation endpoint request failed (${err}), falling back to OpenRouter...`);
+    const { handleAvatar } = await import("./openrouter");
+    return handleAvatar({
+      action: "generate",
+      prompt: body.prompt as string,
+      model: "google/gemini-2.5-flash-image",
+    });
   }
 
   let enqueueJson: AdminGenerateResponse;
   try {
     enqueueJson = (await enqueueRes.json()) as AdminGenerateResponse;
   } catch {
-    return { ok: false, error: `Admin generation returned invalid JSON (${enqueueRes.status})` };
+    console.warn(`Admin generation returned non-JSON status ${enqueueRes.status}, falling back to OpenRouter...`);
+    const { handleAvatar } = await import("./openrouter");
+    return handleAvatar({
+      action: "generate",
+      prompt: body.prompt as string,
+      model: "google/gemini-2.5-flash-image",
+    });
   }
 
   if (!enqueueRes.ok || !enqueueJson.requestId) {
-    return {
-      ok: false,
-      error: enqueueJson.error ?? `Admin generation enqueue failed (${enqueueRes.status})`,
-    };
+    console.warn(`Admin generation enqueue failed (${enqueueRes.status}), falling back to OpenRouter...`);
+    const { handleAvatar } = await import("./openrouter");
+    return handleAvatar({
+      action: "generate",
+      prompt: body.prompt as string,
+      model: "google/gemini-2.5-flash-image",
+    });
   }
 
   const requestId = enqueueJson.requestId;
